@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "gh-mcp",
+      "label": "GitHub · topic:mcp-server",
+      "kind": "github",
+      "query": "topic:mcp-server",
+      "enabled": true
+    },
+    {
+      "id": "gh-skill",
+      "label": "GitHub · topic:agent-skill",
+      "kind": "github",
+      "query": "topic:agent-skill",
+      "enabled": true
+    },
+    {
+      "id": "hf-new",
+      "label": "HuggingFace · 最近 7 天新模型",
+      "kind": "huggingface",
+      "days": 7,
+      "enabled": true
+    }
+  ]
+}

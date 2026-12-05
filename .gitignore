@@ -13,3 +13,8 @@ data/candidates.json
 data/enriched.json
 data/gated.json
 data/.cache/
+
+# 后台：含 API Key 与访问令牌，永不入库
+data/providers.json
+data/admin-token
+.env.local

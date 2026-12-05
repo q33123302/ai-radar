@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI 雷达 · 后台</title>
+<style>
+  :root {
+    --bg:#0f1115; --fg:#e8eaed; --muted:#9aa0a6; --line:#262a31; --card:#161a20;
+    --accent:#6ee7b7; --warn:#fbbf24; --bad:#f87171; --radius:10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; }
+  a { color:var(--accent); text-decoration:none; }
+  header { border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; position:sticky; top:0; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(8px); z-index:5; }
+  .brand { font-weight:650; display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); }
+  .stats { display:flex; gap:18px; margin-left:auto; font-size:13px; color:var(--muted); flex-wrap:wrap; }
+  .stats b { color:var(--fg); font-variant-numeric:tabular-nums; }
+  main { padding:24px; max-width:1180px; margin:0 auto; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:28px 0 12px; font-weight:600; }
+  h2:first-child { margin-top:0; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+  .field { display:flex; flex-direction:column; gap:4px; }
+  .field label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  input, select, textarea {
+    font:inherit; font-size:13px; background:var(--bg); color:var(--fg);
+    border:1px solid var(--line); border-radius:8px; padding:7px 10px; min-width:0;
+  }
+  input:focus, select:focus, textarea:focus { outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent); outline-offset:-1px; }
+  button {
+    font:inherit; font-size:13px; cursor:pointer; border-radius:8px;
+    border:1px solid var(--line); background:var(--bg); color:var(--fg); padding:7px 14px;
+  }
+  button:hover { border-color:var(--muted); }
+  button.primary { background:color-mix(in srgb,var(--accent) 16%,transparent); border-color:var(--accent); color:var(--accent); }
+  button.danger { color:var(--bad); border-color:color-mix(in srgb,var(--bad) 40%,var(--line)); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:8px 10px 8px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+  td.mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; }
+  .pill { font-size:11px; border:1px solid var(--line); border-radius:999px; padding:1px 8px; color:var(--muted); }
+  .pill.ok { color:var(--accent); border-color:color-mix(in srgb,var(--accent) 40%,var(--line)); }
+  .pill.warn { color:var(--warn); border-color:color-mix(in srgb,var(--warn) 40%,var(--line)); }
+  .pill.bad { color:var(--bad); border-color:color-mix(in srgb,var(--bad) 40%,var(--line)); }
+  .tasks { display:flex; gap:8px; flex-wrap:wrap; }
+  #log { background:#0a0c10; border:1px solid var(--line); border-radius:var(--radius); padding:12px; height:280px; overflow:auto; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; line-height:1.5; white-space:pre-wrap; word-break:break-all; margin-top:12px; }
+  #log .err { color:var(--bad); }
+  .hint { font-size:12px; color:var(--muted); margin:8px 0 0; }
+  .empty { color:var(--muted); font-size:13px; padding:12px 0; }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--card); border:1px solid var(--accent); color:var(--accent); padding:9px 18px; border-radius:999px; font-size:13px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.show { opacity:1; }
+  .toast.err { border-color:var(--bad); color:var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span> AI 雷达 · 后台</div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <h2>任务</h2>
+  <div class="panel">
+    <div class="tasks" id="tasks"></div>
+    <p class="hint" id="running-hint"></p>
+    <div id="log"><span style="color:#5f6368">选一个任务开始。日志会实时出现在这里。</span></div>
+  </div>
+
+  <h2>模型频道 <span class="pill" id="models-state"></span></h2>
+  <div class="panel">
+    <table id="models-table"></table>
+    <p class="empty" id="models-empty" hidden>还没有模型。下面加一个，或跑「抓取 HuggingFace 模型」。</p>
+
+    <h2 style="margin-top:22px">手动添加模型</h2>
+    <div class="row">
+      <div class="field" style="flex:2"><label>模型 id</label><input id="m-id" placeholder="Qwen/Qwen2.5-7B-Instruct" /></div>
+      <div class="field"><label>参数量</label><input id="m-params" placeholder="7000000000" size="14" /></div>
+      <div class="field"><label>量化</label>
+        <select id="m-quant">
+          <option value="">未标注（按 BF16 估）</option>
+          <option>GGUF</option><option>AWQ 4-bit</option><option>GPTQ</option>
+          <option>EXL2</option><option>MLX</option><option>INT4</option><option>INT8</option>
+          <option>FP16</option><option>BF16</option>
+        </select>
+      </div>
+      <div class="field"><label>协议</label><input id="m-license" placeholder="apache-2.0" size="12" /></div>
+      <button class="primary" id="m-add">添加</button>
+    </div>
+    <p class="hint">参数量填数字（7000000000 或 7e9）。显存估算按「权重 + 8k 上下文 KV 余量」自动算，与抓取脚本同一口径。</p>
+  </div>
+
+  <h2>LLM 提供商</h2>
+  <div class="panel">
+    <table id="providers-table"></table>
+    <p class="empty" id="providers-empty" hidden>还没有提供商。</p>
+    <h2 style="margin-top:22px">添加 / 更新提供商</h2>
+    <div class="row">
+      <div class="field"><label>id</label><input id="p-id" placeholder="default" size="10" /></div>
+      <div class="field"><label>名称</label><input id="p-label" placeholder="DeepSeek" size="12" /></div>
+      <div class="field" style="flex:2"><label>base_url</label><input id="p-base" placeholder="https://api.deepseek.com/v1" /></div>
+      <div class="field"><label>model</label><input id="p-model" placeholder="deepseek-chat" size="14" /></div>
+      <div class="field" style="flex:2"><label>api_key</label><input id="p-key" type="password" placeholder="留空则用环境变量 LLM_API_KEY" /></div>
+      <button class="primary" id="p-add">保存</button>
+    </div>
+    <p class="hint">写入 <code>data/providers.json</code>（已在 .gitignore，不会提交）。四语摘要脚本会优先用它。</p>
+  </div>
+
+  <h2>抓取源</h2>
+  <div class="panel">
+    <table id="sources-table"></table>
+    <p class="empty" id="sources-empty" hidden>还没有抓取源。</p>
+    <h2 style="margin-top:22px">添加 / 更新抓取源</h2>
+    <div class="row">
+      <div class="field"><label>id</label><input id="s-id" placeholder="gh-mcp" size="10" /></div>
+      <div class="field"><label>名称</label><input id="s-label" placeholder="GitHub · topic:mcp-server" /></div>
+      <div class="field"><label>类型</label>
+        <select id="s-kind"><option value="github">github</option><option value="huggingface">huggingface</option></select>
+      </div>
+      <div class="field" style="flex:2"><label>查询 / 天数</label><input id="s-query" placeholder="topic:mcp-server 或 7" /></div>
+      <button class="primary" id="s-add">保存</button>
+    </div>
+    <p class="hint">GitHub 源填 topic 查询；HuggingFace 源填天数。改完需重跑对应任务才会生效（当前脚本读的是内置查询，二期会读这里）。</p>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var token = new URLSearchParams(location.search).get('token') || sessionStorage.getItem('admin-token') || '';
+  if (token) sessionStorage.setItem('admin-token', token);
+
+  var state = null;
+  var pollTimer = null;
+
+  function api(path, opts) {
+    opts = opts || {};
+    return fetch(path, {
+      method: opts.method || 'GET',
+      headers: Object.assign({ 'Authorization': 'Bearer ' + token }, opts.body ? { 'Content-Type': 'application/json' } : {}),
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+        return j;
+      });
+    });
+  }
+
+  function toast(msg, isErr) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (isErr ? ' err' : '');
+    setTimeout(function () { el.className = 'toast'; }, 2200);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function renderStats() {
+    if (!state) return;
+    var c = state.counts;
+    var env = state.env;
+    document.getElementById('stats').innerHTML =
+      '<span>项目 <b>' + c.projects + '</b>（A ' + c.tier_a + ' / B ' + c.tier_b + '）</span>' +
+      '<span>模型 <b>' + c.models + '</b></span>' +
+      '<span>GitHub token <span class="pill ' + (env.github_token ? 'ok' : 'warn') + '">' + (env.github_token ? '已设置' : '未设置') + '</span></span>' +
+      '<span>LLM key <span class="pill ' + (env.llm_key ? 'ok' : 'warn') + '">' + (env.llm_key ? '已设置' : '未设置') + '</span></span>' +
+      (state.last_run ? '<span>上次抓取 ' + esc(state.last_run.slice(0, 16).replace('T', ' ')) + '</span>' : '');
+  }
+
+  function renderTasks() {
+    var box = document.getElementById('tasks');
+    box.innerHTML = state.tasks.map(function (t) {
+      var running = state.running && state.running.name === t.id;
+      return '<button data-task="' + t.id + '"' + (state.running ? ' disabled' : '') + '>' +
+        (running ? '⏳ ' : '') + esc(t.label) + '</button>';
+    }).join('');
+    document.getElementById('running-hint').textContent = state.running
+      ? '正在运行：' + state.running.name + '（同一时间只允许一个任务）'
+      : '';
+  }
+
+  function renderModels() {
+    var list = state.models || [];
+    document.getElementById('models-empty').hidden = list.length > 0;
+    document.getElementById('models-state').textContent = state.counts.models_enabled ? '已上线' : '未上线';
+    document.getElementById('models-state').className = 'pill ' + (state.counts.models_enabled ? 'ok' : 'warn');
+
+    document.getElementById('models-table').innerHTML = list.length ? (
+      '<thead><tr><th>模型</th><th>参数</th><th>量化</th><th>显存下限</th><th></th></tr></thead><tbody>' +
+      list.map(function (m) {
+        return '<tr><td class="mono">' + esc(m.id) + '</td>' +
+          '<td>' + esc(m.params_human || '—') + '</td>' +
+          '<td>' + esc(m.quantization || '—') + '</td>' +
+          '<td>' + (m.vram ? esc(m.vram.min_vram_gb) + ' GB' : '—') + '</td>' +
+          '<td><button class="danger" data-del-model="' + esc(m.slug) + '">删除</button></td></tr>';
+      }).join('') + '</tbody>'
+    ) : '';
+  }
+
+  function renderProviders() {
+    var list = state.providers || [];
+    document.getElementById('providers-empty').hidden = list.length > 0;
+    document.getElementById('providers-table').innerHTML = list.length ? (
+      '<thead><tr><th>id</th><th>名称</th><th>base_url</th><th>model</th><th>key</th><th></th></tr></thead><tbody>' +
+      list.map(function (p) {
+        return '<tr><td class="mono">' + esc(p.id) + '</td><td>' + esc(p.label) + '</td>' +
+          '<td class="mono">' + esc(p.base_url) + '</td><td class="mono">' + esc(p.model) + '</td>' +
+          '<td>' + (p.api_key ? '<span class="pill ok">已填</span>' : '<span class="pill warn">用环境变量</span>') + '</td>' +
+          '<td><button class="danger" data-del-provider="' + esc(p.id) + '">删除</button></td></tr>';
+      }).join('') + '</tbody>'
+    ) : '';
+  }
+
+  function renderSources() {
+    var list = state.sources || [];
+    document.getElementById('sources-empty').hidden = list.length > 0;
+    document.getElementById('sources-table').innerHTML = list.length ? (
+      '<thead><tr><th>id</th><th>名称</th><th>类型</th><th>查询</th><th></th></tr></thead><tbody>' +
+      list.map(function (s) {
+        return '<tr><td class="mono">' + esc(s.id) + '</td><td>' + esc(s.label) + '</td>' +
+          '<td>' + esc(s.kind) + '</td><td class="mono">' + esc(s.query || (s.days ? s.days + ' 天' : '—')) + '</td>' +
+          '<td><button class="danger" data-del-source="' + esc(s.id) + '">删除</button></td></tr>';
+      }).join('') + '</tbody>'
+    ) : '';
+  }
+
+  function renderAll() {
+    renderStats();
+    renderTasks();
+    renderModels();
+    renderProviders();
+    renderSources();
+  }
+
+  function refresh() {
+    return api('/api/state').then(function (s) { state = s; renderAll(); return s; });
+  }
+
+  /* ── 任务日志轮询 ── */
+  var activeJob = null;
+
+  function watchJob(id) {
+    activeJob = id;
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(function () {
+      api('/api/job/' + id).then(function (job) {
+        var log = document.getElementById('log');
+        log.innerHTML = job.log.map(function (l) {
+          return '<span class="' + (l.stream === 'err' ? 'err' : '') + '">' + esc(l.text) + '</span>';
+        }).join('') || '<span style="color:#5f6368">（暂无输出）</span>';
+        log.scrollTop = log.scrollHeight;
+
+        if (job.status !== 'running') {
+          clearInterval(pollTimer);
+          pollTimer = null;
+          toast(job.status === 'done' ? '任务完成' : '任务失败（exit ' + job.exitCode + '）', job.status !== 'done');
+          refresh();
+        }
+      }).catch(function () { /* 后台重启后 job 会消失，静默停止 */ clearInterval(pollTimer); pollTimer = null; });
+    }, 800);
+  }
+
+  /* ── 事件 ── */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button');
+    if (!t) return;
+
+    if (t.dataset.task) {
+      t.disabled = true;
+      api('/api/task', { method: 'POST', body: { name: t.dataset.task } })
+        .then(function (r) { toast('已启动：' + t.dataset.task); watchJob(r.job.id); refresh(); })
+        .catch(function (err) { toast(err.message, true); t.disabled = false; });
+      return;
+    }
+
+    if (t.dataset.delModel) {
+      if (!confirm('删除模型 ' + t.dataset.delModel + '？')) return;
+      api('/api/models/delete', { method: 'POST', body: { slug: t.dataset.delModel } })
+        .then(function () { toast('已删除'); refresh(); })
+        .catch(function (err) { toast(err.message, true); });
+      return;
+    }
+
+    if (t.dataset.delProvider) {
+      if (!confirm('删除提供商 ' + t.dataset.delProvider + '？')) return;
+      api('/api/providers/delete', { method: 'POST', body: { id: t.dataset.delProvider } })
+        .then(function () { toast('已删除'); refresh(); })
+        .catch(function (err) { toast(err.message, true); });
+      return;
+    }
+
+    if (t.dataset.delSource) {
+      if (!confirm('删除抓取源 ' + t.dataset.delSource + '？')) return;
+      api('/api/sources/delete', { method: 'POST', body: { id: t.dataset.delSource } })
+        .then(function () { toast('已删除'); refresh(); })
+        .catch(function (err) { toast(err.message, true); });
+      return;
+    }
+  });
+
+  document.getElementById('m-add').addEventListener('click', function () {
+    var paramsRaw = document.getElementById('m-params').value.trim();
+    var params = paramsRaw ? Number(paramsRaw) : null;
+    if (paramsRaw && !Number.isFinite(params)) return toast('参数量必须是数字', true);
+
+    api('/api/models', {
+      method: 'POST',
+      body: {
+        id: document.getElementById('m-id').value,
+        params: params,
+        quantization: document.getElementById('m-quant').value,
+        license: document.getElementById('m-license').value,
+      },
+    }).then(function () {
+      toast('已添加，模型频道自动上线');
+      document.getElementById('m-id').value = '';
+      document.getElementById('m-params').value = '';
+      document.getElementById('m-license').value = '';
+      refresh();
+    }).catch(function (err) { toast(err.message, true); });
+  });
+
+  document.getElementById('p-add').addEventListener('click', function () {
+    api('/api/providers', {
+      method: 'POST',
+      body: {
+        id: document.getElementById('p-id').value,
+        label: document.getElementById('p-label').value,
+        base_url: document.getElementById('p-base').value,
+        model: document.getElementById('p-model').value,
+        api_key: document.getElementById('p-key').value,
+      },
+    }).then(function () { toast('已保存'); document.getElementById('p-key').value = ''; refresh(); })
+      .catch(function (err) { toast(err.message, true); });
+  });
+
+  document.getElementById('s-add').addEventListener('click', function () {
+    var q = document.getElementById('s-query').value.trim();
+    var kind = document.getElementById('s-kind').value;
+    api('/api/sources', {
+      method: 'POST',
+      body: {
+        id: document.getElementById('s-id').value,
+        label: document.getElementById('s-label').value,
+        kind: kind,
+        query: kind === 'github' ? q : undefined,
+        days: kind === 'huggingface' ? Number(q) || 7 : undefined,
+      },
+    }).then(function () { toast('已保存'); refresh(); })
+      .catch(function (err) { toast(err.message, true); });
+  });
+
+  refresh().catch(function (err) {
+    document.getElementById('stats').innerHTML = '<span class="pill bad">' + esc(err.message) + '</span>';
+  });
+})();
+</script>
+</body>
+</html>
