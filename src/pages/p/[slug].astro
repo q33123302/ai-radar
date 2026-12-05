@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectView from '../../components/ProjectView.astro';
-import { ui } from '../../i18n/site';
+import { ui, langPrefix } from '../../i18n/site';
 import { projects, projectBySlug, localized, indexable, thinContent, dailyDates } from '../../lib/registry';
 
 export function getStaticPaths() {
@@ -13,12 +13,39 @@ const { slug } = Astro.params as { slug: string };
 const p = projectBySlug(slug)!;
 const text = localized(slug, lang);
 const t = ui(lang);
+const site = 'https://ai.dengwolai.com';
 
 // 防薄内容：tier B 的日韩页 + 正文过短的页一律 noindex
 const noindex = !indexable(p, lang) || thinContent(text);
 const title = `${p.repo.full_name} — ${t.siteName}`;
 const desc = text?.one_liner ?? p.repo.full_name;
+
+const pageUrl = `${site}${langPrefix(lang)}/p/${slug}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: p.repo.full_name,
+    url: pageUrl,
+    codeRepository: p.repo.html_url,
+    description: desc,
+    isAccessibleForFree: true,
+    ...(p.repo.language ? { programmingLanguage: p.repo.language } : {}),
+    ...(p.repo.license && p.repo.license !== 'NOASSERTION' ? { license: p.repo.license } : {}),
+    ...(p.repo.homepage ? { sameAs: [p.repo.homepage] } : {}),
+    ...(p.repo.language ? { targetProduct: { '@type': 'SoftwareApplication', name: 'Model Context Protocol client' } } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${site}${langPrefix(lang) || ''}/` },
+      { '@type': 'ListItem', position: 2, name: p.category, item: `${site}${langPrefix(lang)}/c/${p.category}/` },
+      { '@type': 'ListItem', position: 3, name: p.repo.full_name, item: pageUrl },
+    ],
+  },
+];
 ---
-<Base lang={lang} path={`p/${slug}`} title={title} desc={desc} noindex={noindex} latestDaily={dailyDates()[0] ?? null}>
+<Base lang={lang} path={`p/${slug}`} title={title} desc={desc} noindex={noindex} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
   <ProjectView p={p} lang={lang} />
 </Base>

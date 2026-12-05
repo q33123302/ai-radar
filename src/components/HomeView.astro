@@ -17,9 +17,22 @@ const reg = registry();
 // 今日榜：优先当天入库，其次按 star 排序取前 6
 const todayKey = new Date().toISOString().slice(0, 10);
 const today = all.filter((p) => p.last_seen === todayKey);
+
+/**
+ * 首屏排序：**配置完整的优先**。
+ *
+ * 之前纯按 star 排，n8n（21 万星）和 worldmonitor 占住前两位，但它们是泛 AI 项目，
+ * 卡片右下角写着「配置待补 →」—— 首屏第一印象就是「点进去没东西」。
+ * 这里把「有可复制配置」提到第一位，同档内再按 star 排。
+ */
 const top = (today.length ? today : all)
   .slice()
-  .sort((a, b) => b.metrics.stars - a.metrics.stars)
+  .sort((a, b) => {
+    const aHas = a.install.configs.length > 0 ? 1 : 0;
+    const bHas = b.install.configs.length > 0 ? 1 : 0;
+    if (aHas !== bHas) return bHas - aHas;
+    return b.metrics.stars - a.metrics.stars;
+  })
   .slice(0, 6);
 ---
 <section class="hero">

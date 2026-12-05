@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import HomeView from '../../components/HomeView.astro';
-import { ui, type Lang } from '../../i18n/site';
+import { ui, langPrefix, type Lang } from '../../i18n/site';
 import { dailyDates } from '../../lib/registry';
 
 export function getStaticPaths() {
@@ -10,7 +10,23 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params as { lang: Lang };
 const t = ui(lang);
+const site = 'https://ai.dengwolai.com';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: t.siteName,
+  alternateName: '每日开源 AI 雷达',
+  url: `${site}${langPrefix(lang)}/`,
+  description: t.home.desc,
+  inLanguage: ['zh-Hans', 'en', 'ja', 'ko'],
+  publisher: {
+    '@type': 'Organization',
+    name: 'DengWoLai',
+    url: 'https://dengwolai.com',
+  },
+};
 ---
-<Base lang={lang} path="" title={t.home.title} desc={t.home.desc} latestDaily={dailyDates()[0] ?? null}>
+<Base lang={lang} path="" title={t.home.title} desc={t.home.desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
   <HomeView lang={lang} />
 </Base>

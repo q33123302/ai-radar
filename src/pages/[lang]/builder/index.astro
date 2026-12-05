@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import BuilderView from '../../../components/BuilderView.astro';
-import { ui, type Lang } from '../../../i18n/site';
+import { ui, langPrefix, type Lang } from '../../../i18n/site';
 import { BUILDER_UI } from '../../../i18n/builder';
 import { dailyDates } from '../../../lib/registry';
 
@@ -12,7 +12,23 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 const t = ui(lang);
 const b = BUILDER_UI[lang];
+const site = 'https://ai.dengwolai.com';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: b.h1,
+  url: `${site}${langPrefix(lang)}/builder/`,
+  description: b.desc,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  inLanguage: ['zh-Hans', 'en', 'ja', 'ko'],
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  isAccessibleForFree: true,
+  publisher: { '@type': 'Organization', name: 'DengWoLai', url: 'https://dengwolai.com' },
+};
 ---
-<Base lang={lang} path="builder" title={`${b.title} — ${t.siteName}`} desc={b.desc} latestDaily={dailyDates()[0] ?? null}>
+<Base lang={lang} path="builder" title={`${b.title} — ${t.siteName}`} desc={b.desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
   <BuilderView lang={lang} />
 </Base>

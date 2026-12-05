@@ -20,9 +20,11 @@ interface Props {
   desc: string;
   noindex?: boolean;
   latestDaily?: string | null;
+  /** schema.org 结构化数据，单个对象或数组 */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { lang, path, title, desc, noindex = false, latestDaily = null } = Astro.props;
+const { lang, path, title, desc, noindex = false, latestDaily = null, jsonLd } = Astro.props;
 const t = ui(lang);
 const site = Astro.site?.origin ?? 'https://ai.dengwolai.com';
 const alternates = langAlternates(site, path);
@@ -50,6 +52,14 @@ const canonical = cleanPath
     <meta property="og:site_name" content={t.siteName} />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {jsonLd && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd]).replace(/<\//g, '<\\/')}
+      />
+    )}
+    <!-- pvuv.ai 访问统计：defer 加载，不阻塞渲染；与主站同一套，站点独立 -->
+    <script defer src="https://www.pvuv.ai/f.js" data-site="FJcw7NFV" data-api="https://in.pvuv.ai"></script>
   </head>
   <body>
     <a class="skip" href="#main">{lang === 'zh' ? '跳到主要内容' : 'Skip to main content'}</a>
