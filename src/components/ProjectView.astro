@@ -1,6 +1,6 @@
 ---
 /** 详情页视图：8 块内容齐全，是防薄内容的主战场。 */
-import { ui, projectHref, catHref, type Lang } from '../i18n/site';
+import { ui, projectHref, catHref, homeHref, type Lang } from '../i18n/site';
 import { localized, siblings, type Project } from '../lib/registry';
 
 interface Props { p: Project; lang: Lang }
@@ -14,6 +14,14 @@ const days = Math.floor((Date.now() - new Date(p.metrics.pushed_at).getTime()) /
 const fetched = p.last_seen;
 const readmeQuote = text?.source_quote ?? '';
 ---
+<nav class="crumbs" aria-label="breadcrumb">
+  <a href={homeHref(lang)}>{t.nav.home}</a>
+  <span class="sep">/</span>
+  <a href={catHref(p.category, lang)}>{p.category}</a>
+  <span class="sep">/</span>
+  <span>{p.repo.full_name}</span>
+</nav>
+
 <header class="detail-head">
   <h1>{p.repo.full_name}</h1>
   {text?.one_liner && <p class="one-liner">{text.one_liner}</p>}
