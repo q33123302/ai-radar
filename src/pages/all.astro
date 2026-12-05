@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import ListView from '../components/ListView.astro';
+import { ui } from '../i18n/site';
+import { projects, dailyDates } from '../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+const list = projects().sort((a, b) => b.metrics.stars - a.metrics.stars);
+---
+<Base lang={lang} path="all" title={`${t.list.title} — ${t.siteName}`} desc={t.list.desc} latestDaily={dailyDates()[0] ?? null}>
+  <ListView lang={lang} heading={t.list.title} sub={t.list.desc} list={list} />
+</Base>

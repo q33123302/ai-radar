@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+/**
+ * 第 5 段：合并进 registry.json + 当日增量 + 更新水位。
+ *
+ * 合并规则：
+ *  - 以 GitHub repo id 为主键（不是 full_name —— 仓库改名后 full_name 会变）。
+ *  - tier C 且从未入过库的项目不写入（避免 registry 无限膨胀）。
+ *  - 曾经 A/B、这次掉到 C 的项目保留但标 C（页面自动消失，历史仍可查）。
+ *  - 今日窗口外的老项目原样保留，last_seen 不动。
+ */
+
+import path from 'node:path';
+import { readJson, writeJson, DATA } from './lib.mjs';
+
+const GATED = path.join(DATA, 'gated.json');
+const REGISTRY = path.join(DATA, 'registry.json');
+const STATE = path.join(DATA, 'state.json');
+const DAILY_DIR = path.join(DATA, 'daily');
+
+const today = new Date().toISOString().slice(0, 10);
+
+function toRegistryEntry(x) {
+  return {
+    id: x.id,
+    slug: x.slug,
+    kind: x.kind,
+    repo: {
+      full_name: x.full_name,
+      html_url: x.html_url,
+      homepage: x.homepage || '',
+      default_branch: x.default_branch,
+      license: x.license,
+      language: x.language,
+      size_kb: x.size_kb,
+    },
+    metrics: {
+      stars: x.stars,
+      forks: x.forks,
+      open_issues: x.open_issues,
+      created_at: x.created_at,
+      pushed_at: x.pushed_at,
+      archived: false,
+      fork: false,
+    },
+    gate: { passed: x.gate.passed, score: x.gate.score, tier: x.gate.tier, reasons: x.gate.reasons },
+    category: x.category,
+    tags: (x.topics ?? []).slice(0, 8),
+    clients: x.clients ?? [],
+    transport: x.transport ?? [],
+    security: x.security ?? { needs_api_key: null, runs_local: null, network_access: null, needs_root: null },
+    install: {
+      commands: (x.commands ?? []).slice(0, 4),
+      configs: (x.configs ?? []).slice(0, 3),
+    },
+    i18n_status: {},
+    first_seen: x.first_seen ?? today,
+    last_seen: today,
+  };
+}
+
+(async () => {
+  const gated = readJson(GATED, null);
+  if (!gated) {
+    console.error('缺少 data/gated.json，先跑 gate.mjs');
+    process.exit(1);
+  }
+
+  const prev = readJson(REGISTRY, { schema: 1, generated_at: null, counts: {}, projects: [] });
+  const byId = new Map((prev.projects ?? []).map((p) => [p.id, p]));
+
+  const added = [];
+  let updated = 0;
+
+  for (const x of gated.items) {
+    const existing = byId.get(x.id);
+
+    // 从未入过库 + 这次是 C 档 → 不写
+    if (!existing && (!x.gate.passed || x.gate.tier === 'C')) continue;
+
+    const entry = toRegistryEntry(x);
+    if (existing) {
+      entry.first_seen = existing.first_seen ?? today;
+      entry.i18n_status = existing.i18n_status ?? {};
+      byId.set(x.id, entry);
+      updated++;
+    } else {
+      byId.set(x.id, entry);
+      added.push(x.slug);
+    }
+  }
+
+  // 只保留会生成页面的项目 + 曾入库现在降级的（tier C 保留，页面不生成）
+  const projects = [...byId.values()].sort((a, b) => b.metrics.stars - a.metrics.stars);
+
+  const counts = {
+    total: projects.length,
+    tier_a: projects.filter((p) => p.gate.tier === 'A').length,
+    tier_b: projects.filter((p) => p.gate.tier === 'B').length,
+    pending: projects.filter((p) => p.gate.tier === 'C').length,
+  };
+
+  writeJson(REGISTRY, {
+    schema: 1,
+    generated_at: new Date().toISOString(),
+    counts,
+    projects,
+  });
+
+  // 当日增量：只有真正新入库的项目
+  if (added.length) {
+    const newOnes = projects.filter((p) => added.includes(p.slug));
+    const highlights = newOnes
+      .slice()
+      .sort((a, b) => b.gate.score - a.gate.score)
+      .slice(0, 3)
+      .map((p) => ({ slug: p.slug, reason: `score ${p.gate.score} · ★${p.metrics.stars}` }));
+
+    writeJson(path.join(DAILY_DIR, `${today}.json`), {
+      date: today,
+      added: added.sort(),
+      highlights,
+    });
+  }
+
+  // 水位：seen_ids 只保留最近 90 天的，避免 JSON 无限增长
+  const state = readJson(STATE, { seen_ids: [], runs: [] });
+  const seen = new Set(state.seen_ids ?? []);
+  for (const x of gated.items) seen.add(x.id);
+  const runs = [...(state.runs ?? []), { date: today, candidates: gated.counts.total, added: added.length }].slice(-90);
+
+  writeJson(STATE, {
+    last_run: new Date().toISOString(),
+    last_date: today,
+    seen_ids: [...seen].slice(-30000),
+    runs,
+  });
+
+  console.log(`registry: ${counts.total} 个（A ${counts.tier_a} / B ${counts.tier_b} / C ${counts.pending}）`);
+  console.log(`本次新增 ${added.length} 个 · 更新 ${updated} 个`);
+  if (added.length) console.log(`→ data/daily/${today}.json`);
+})();

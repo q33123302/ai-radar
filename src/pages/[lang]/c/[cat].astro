@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ListView from '../../../components/ListView.astro';
+import { ui, type Lang } from '../../../i18n/site';
+import { byCategory, dailyDates } from '../../../lib/registry';
+
+export function getStaticPaths() {
+  const langs: Lang[] = ['en', 'ja', 'ko'];
+  const cats = [...byCategory().keys()];
+  return langs.flatMap((lang) => cats.map((cat) => ({ params: { lang, cat } })));
+}
+
+const { lang, cat } = Astro.params as { lang: Lang; cat: string };
+const t = ui(lang);
+const list = (byCategory().get(cat) ?? []).sort((a, b) => b.metrics.stars - a.metrics.stars);
+---
+<Base lang={lang} path={`c/${cat}`} title={`${cat} — ${t.siteName}`} desc={`${cat} · ${t.list.desc}`} latestDaily={dailyDates()[0] ?? null}>
+  <ListView lang={lang} heading={cat} sub={t.list.desc} list={list} />
+</Base>

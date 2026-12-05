@@ -1,0 +1,28 @@
+{
+  "name": "ai-radar",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ai.dengwolai.com — 每日开源 AI 雷达（四语）",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/radar/schema.mjs --validate",
+    "selftest": "node scripts/radar/selftest.mjs",
+    "test": "npm run selftest",
+    "radar": "node scripts/radar/fetch.mjs && node scripts/radar/enrich.mjs && node scripts/radar/gate.mjs && node scripts/radar/i18n.mjs && node scripts/radar/emit.mjs",
+    "radar:gate": "node scripts/radar/gate.mjs",
+    "radar:models": "node scripts/radar/models.mjs",
+    "indexnow": "node scripts/indexnow.mjs --changed",
+    "deploy": "wrangler pages deploy dist --project-name=ai-radar --branch=main"
+  },
+  "dependencies": {
+    "astro": "^5.1.0",
+    "remark-cjk-friendly": "^2.3.4",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--servers",
+  "lang": "zh",
+  "generated_at": "2026-12-05T15:41:58.287Z",
+  "model": "seed",
+  "readme_sha": null,
+  "one_liner": "官方参考实现，让 AI 通过标准协议读写本地文件、跑 Git 命令、抓网页。",
+  "problem": "模型本身碰不到你的磁盘和仓库，得靠一个本地进程把文件读写暴露成工具。",
+  "features": [
+    "文件读写与目录遍历",
+    "Git 操作",
+    "网页抓取"
+  ],
+  "source_quote": "Reference implementations for the Model Context Protocol, including filesystem, git and fetch servers.",
+  "quality": {
+    "grounded": false,
+    "review": "seed"
+  }
+}

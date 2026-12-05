@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectView from '../../components/ProjectView.astro';
+import { ui } from '../../i18n/site';
+import { projects, projectBySlug, localized, indexable, thinContent, dailyDates } from '../../lib/registry';
+
+export function getStaticPaths() {
+  return projects().map((p) => ({ params: { slug: p.slug } }));
+}
+
+const lang = 'zh' as const;
+const { slug } = Astro.params as { slug: string };
+const p = projectBySlug(slug)!;
+const text = localized(slug, lang);
+const t = ui(lang);
+
+// 防薄内容：tier B 的日韩页 + 正文过短的页一律 noindex
+const noindex = !indexable(p, lang) || thinContent(text);
+const title = `${p.repo.full_name} — ${t.siteName}`;
+const desc = text?.one_liner ?? p.repo.full_name;
+---
+<Base lang={lang} path={`p/${slug}`} title={title} desc={desc} noindex={noindex} latestDaily={dailyDates()[0] ?? null}>
+  <ProjectView p={p} lang={lang} />
+</Base>

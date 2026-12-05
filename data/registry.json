@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-05T15:41:58.287Z",
+  "counts": {
+    "total": 6,
+    "tier_a": 4,
+    "tier_b": 2,
+    "pending": 0
+  },
+  "projects": [
+    {
+      "id": 902100001,
+      "slug": "modelcontextprotocol--servers",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "modelcontextprotocol/servers",
+        "html_url": "https://github.com/modelcontextprotocol/servers",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "TypeScript",
+        "size_kb": 0
+      },
+      "metrics": {
+        "stars": 62000,
+        "forks": 5800,
+        "open_issues": 320,
+        "created_at": "2024-11-19T00:00:00Z",
+        "pushed_at": "2026-12-04T18:22:00Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 95,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "dev-tools",
+      "tags": [
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "filesystem"
+      ],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "vscode",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": false,
+        "runs_local": true,
+        "network_access": false,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx -y @modelcontextprotocol/server-filesystem /path/to/dir"
+          },
+          {
+            "label": "docker",
+            "cmd": "docker run -i --rm mcp/filesystem /path/to/dir"
+          }
+        ],
+        "configs": [
+          {
+            "client": "claude-desktop",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/path/to/dir\"]\n    }\n  }\n}"
+          }
+        ]
+      },
+      "i18n_status": {
+        "zh": "ok"
+      },
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": 902100002,
+      "slug": "microsoft--playwright-mcp",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "microsoft/playwright-mcp",
+        "html_url": "https://github.com/microsoft/playwright-mcp",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "size_kb": 0
+      },
+      "metrics": {
+        "stars": 18400,
+        "forks": 1200,
+        "open_issues": 96,
+        "created_at": "2025-03-21T00:00:00Z",
+        "pushed_at": "2026-12-05T09:10:00Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 92,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "browser",
+      "tags": [
+        "mcp",
+        "playwright",
+        "browser-automation",
+        "llm"
+      ],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "vscode",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": false,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx @playwright/mcp@latest"
+          }
+        ],
+        "configs": [
+          {
+            "client": "claude-desktop",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"playwright\": {\n      \"command\": \"npx\",\n      \"args\": [\"@playwright/mcp@latest\"]\n    }\n  }\n}"
+          }
+        ]
+      },
+      "i18n_status": {
+        "zh": "ok"
+      },
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": 902100003,
+      "slug": "upstash--context7",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "upstash/context7",
+        "html_url": "https://github.com/upstash/context7",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "TypeScript",
+        "size_kb": 0
+      },
+      "metrics": {
+        "stars": 38000,
+        "forks": 1900,
+        "open_issues": 140,
+        "created_at": "2025-03-01T00:00:00Z",
+        "pushed_at": "2026-12-05T06:40:00Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 90,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "search",
+      "tags": [
+        "mcp",
+        "documentation",
+        "llm",
+        "cursor"
+      ],
+      "clients": [
+        "cursor",
+        "claude-desktop",
+        "vscode",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": false,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx -y @upstash/context7-mcp"
+          }
+        ],
+        "configs": [
+          {
+            "client": "cursor",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"context7\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@upstash/context7-mcp\"]\n    }\n  }\n}"
+          }
+        ]
+      },
+      "i18n_status": {
+        "zh": "ok"
+      },
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": 902100004,
+      "slug": "github--github-mcp-server",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "github/github-mcp-server",
+        "html_url": "https://github.com/github/github-mcp-server",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "Go",
+        "size_kb": 0
+      },
+      "metrics": {
+        "stars": 22600,
+        "forks": 2100,
+        "open_issues": 180,
+        "created_at": "2025-02-14T00:00:00Z",
+        "pushed_at": "2026-12-05T11:05:00Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 88,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "dev-tools",
+      "tags": [
+        "mcp",
+        "github",
+        "devtools",
+        "go"
+      ],
+      "clients": [
+        "claude-desktop",
+        "vscode",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": true,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "docker",
+            "cmd": "docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server"
+          }
+        ],
+        "configs": [
+          {
+            "client": "claude-desktop",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"docker\",\n      \"args\": [\"run\", \"-i\", \"--rm\", \"-e\", \"GITHUB_PERSONAL_ACCESS_TOKEN\", \"ghcr.io/github/github-mcp-server\"],\n      \"env\": { \"GITHUB_PERSONAL_ACCESS_TOKEN\": \"<your-token>\" }\n    }\n  }\n}"
+          }
+        ]
+      },
+      "i18n_status": {
+        "zh": "ok"
+      },
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": 902100005,
+      "slug": "supabase-community--supabase-mcp",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "supabase-community/supabase-mcp",
+        "html_url": "https://github.com/supabase-community/supabase-mcp",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "size_kb": 0
+      },
+      "metrics": {
+        "stars": 2600,
+        "forks": 210,
+        "open_issues": 44,
+        "created_at": "2025-04-08T00:00:00Z",
+        "pushed_at": "2026-12-04T22:15:00Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 64,
+        "tier": "B",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "data",
+      "tags": [
+        "mcp",
+        "supabase",
+        "database",
+        "postgres"
+      ],
+      "clients": [
+        "cursor",
+        "claude-desktop",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": true,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx -y @supabase/mcp-server-supabase@latest --access-token=<token>"
+          }
+        ],
+        "configs": [
+          {
+            "client": "cursor",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"supabase\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@supabase/mcp-server-supabase@latest\", \"--access-token=<token>\"]\n    }\n  }\n}"
+          }
+        ]
+      },
+      "i18n_status": {
+        "zh": "ok"
+      },
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": 902100006,
+      "slug": "exa-labs--exa-mcp-server",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "exa-labs/exa-mcp-server",
+        "html_url": "https://github.com/exa-labs/exa-mcp-server",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "TypeScript",
+        "size_kb": 0
+      },
+      "metrics": {
+        "stars": 2900,
+        "forks": 240,
+        "open_issues": 38,
+        "created_at": "2025-03-27T00:00:00Z",
+        "pushed_at": "2026-12-03T16:30:00Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 61,
+        "tier": "B",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "search",
+      "tags": [
+        "mcp",
+        "search",
+        "web-search",
+        "exa"
+      ],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": true,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx -y exa-mcp-server"
+          }
+        ],
+        "configs": [
+          {
+            "client": "claude-desktop",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"exa\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"exa-mcp-server\"],\n      \"env\": { \"EXA_API_KEY\": \"<your-key>\" }\n    }\n  }\n}"
+          }
+        ]
+      },
+      "i18n_status": {
+        "zh": "ok"
+      },
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+---
+/** 项目卡片：列表页与首页共用。只显示摘要层信息，详情进详情页。 */
+import { ui, projectHref, type Lang } from '../i18n/site';
+import type { Project, LocalizedText } from '../lib/registry';
+
+interface Props {
+  p: Project;
+  lang: Lang;
+  text: LocalizedText | null;
+}
+
+const { p, lang, text } = Astro.props;
+const t = ui(lang);
+const days = Math.floor((Date.now() - new Date(p.metrics.pushed_at).getTime()) / 86400000);
+const freshness = days <= 7 ? 'fresh' : days <= 60 ? 'warm' : 'cold';
+const summary = text?.one_liner ?? p.repo.full_name;
+const [owner, name] = p.repo.full_name.split('/');
+---
+<article class="card">
+  <header class="card-head">
+    <a class="card-title" href={projectHref(p.slug, lang)}>{name}</a>
+    <span class={`badge tier-${p.gate.tier.toLowerCase()}`}>{p.gate.tier}</span>
+  </header>
+  <p class="card-owner">{owner}</p>
+  <p class="card-sum">{summary}</p>
+  <ul class="tags">
+    {p.clients.slice(0, 4).map((c) => <li>{c}</li>)}
+  </ul>
+  <footer class="card-foot">
+    <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>
+    {p.repo.license && <span class="metric">{p.repo.license}</span>}
+    <span class="metric">{t.card.updated} {days}d</span>
+    <a class="card-cta" href={projectHref(p.slug, lang)}>{p.install.configs.length ? t.card.view : t.card.noConfig} →</a>
+  </footer>
+</article>

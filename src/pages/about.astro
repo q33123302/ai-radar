@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/site';
+import { ABOUT } from '../i18n/about';
+import { dailyDates } from '../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+const a = ABOUT[lang];
+---
+<Base lang={lang} path="about" title={`${a.title} — ${t.siteName}`} desc={a.paras[0]} latestDaily={dailyDates()[0] ?? null}>
+  <section class="hero">
+    <h1>{a.h1}</h1>
+  </section>
+  {a.paras.map((p) => <p>{p}</p>)}
+</Base>

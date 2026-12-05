@@ -1,0 +1,369 @@
+/**
+ * 四语路由与界面文案。
+ *
+ * 与主站 tools-farm/src/i18n/site.ts 同构：LANGS + prefix 约定
+ * （中文无前缀，其余 /en /ja /ko），langAlternates 生成 hreflang。
+ *
+ * 与主站的关键差异：主站工具页只做首页/about/privacy 三语，详情页保持英文；
+ * 本站在详情页就做真四语 —— 所以这里的 detail 段必须完整，不留半成品。
+ */
+
+export type Lang = 'zh' | 'en' | 'ja' | 'ko';
+
+export const LANGS: {
+  code: Lang;
+  htmlLang: string;
+  hreflang: string;
+  label: string;
+  shortLabel: string;
+  prefix: string;
+}[] = [
+  { code: 'zh', htmlLang: 'zh-Hans', hreflang: 'zh-Hans', label: '简体中文', shortLabel: '中文', prefix: '' },
+  { code: 'en', htmlLang: 'en', hreflang: 'en', label: 'English', shortLabel: 'EN', prefix: '/en' },
+  { code: 'ja', htmlLang: 'ja', hreflang: 'ja', label: '日本語', shortLabel: '日本語', prefix: '/ja' },
+  { code: 'ko', htmlLang: 'ko', hreflang: 'ko', label: '한국어', shortLabel: '한국어', prefix: '/ko' },
+];
+
+export const LANG_MAP = new Map(LANGS.map((l) => [l.code, l]));
+export const DEFAULT_LANG: Lang = 'zh';
+
+export function langPrefix(lang: Lang): string {
+  return LANG_MAP.get(lang)?.prefix ?? '';
+}
+
+/** 中文无前缀 → '/daily/2026-12-05/'；英文 → '/en/daily/2026-12-05/' */
+function withPrefix(path: string, lang: Lang): string {
+  const pre = langPrefix(lang);
+  const clean = path.replace(/^\/+/, '');
+  return clean ? `${pre}/${clean}` : `${pre || ''}/`;
+}
+
+export const homeHref = (lang: Lang) => withPrefix('', lang);
+export const dailyHref = (date: string, lang: Lang) => withPrefix(`daily/${date}`, lang);
+export const projectHref = (slug: string, lang: Lang) => withPrefix(`p/${slug}`, lang);
+export const catHref = (cat: string, lang: Lang) => withPrefix(`c/${cat}`, lang);
+export const clientHref = (client: string, lang: Lang) => withPrefix(`for/${client}`, lang);
+export const tagHref = (tag: string, lang: Lang) => withPrefix(`t/${tag}`, lang);
+
+/** hreflang 全组 + x-default（指向英文，与主站一致） */
+export function langAlternates(site: string, pathWithoutLeadingSlash = '') {
+  const clean = pathWithoutLeadingSlash.replace(/^\/+/, '');
+  const url = (lang: Lang) => {
+    const pre = langPrefix(lang);
+    return clean ? `${site}${pre}/${clean}/` : `${site}${pre || ''}/`;
+  };
+  return [
+    ...LANGS.map((l) => ({ hreflang: l.hreflang, href: url(l.code) })),
+    { hreflang: 'x-default', href: url('en') },
+  ];
+}
+
+/* ────────────────────────── 界面文案 ────────────────────────── */
+
+export const UI: Record<
+  Lang,
+  {
+    siteName: string;
+    tagline: string;
+    nav: { home: string; daily: string; all: string; clients: string; about: string };
+    home: {
+      title: string;
+      desc: string;
+      h1: string;
+      lead: string;
+      todayFmt: (n: number, total: number) => string;
+      topTitle: string;
+      catTitle: string;
+      whyTitle: string;
+      whyParas: string[];
+      latestDaily: string;
+    };
+    list: { title: string; desc: string; empty: string; countFmt: (n: number) => string };
+    card: { stars: string; updated: string; license: string; view: string; noConfig: string };
+    detail: {
+      oneLiner: string;
+      problem: string;
+      clients: string;
+      install: string;
+      config: string;
+      copy: string;
+      copied: string;
+      status: string;
+      lastUpdate: string;
+      license: string;
+      stars: string;
+      openIssues: string;
+      archived: string;
+      security: string;
+      needsApiKey: string;
+      runsLocal: string;
+      network: string;
+      needsRoot: string;
+      yes: string;
+      no: string;
+      unknown: string;
+      source: string;
+      sourceNote: string;
+      alternatives: string;
+      fetchedAt: string;
+      repo: string;
+      transport: string;
+    };
+    daily: { title: string; desc: string; addedFmt: (n: number) => string; prev: string; next: string; highlights: string };
+    footer: { langLabel: string; dataNote: string; feedback: string; backHome: string };
+    notFound: { title: string; h1: string; desc: string; back: string };
+  }
+> = {
+  zh: {
+    siteName: 'AI 开源雷达',
+    tagline: '每日开源 AI 雷达',
+    nav: { home: '今日', daily: '每日汇总', all: '全部项目', clients: '按客户端', about: '关于' },
+    home: {
+      title: '每日开源 AI 雷达 — MCP Server / Agent Skill / AI 工具每日更新',
+      desc: '每天自动发现新发布的 MCP Server、Agent Skill 与开源 AI 工具，附中文摘要、适用客户端标签、可复制的配置 JSON 与安全维护状态。',
+      h1: '每日开源 AI 雷达',
+      lead: '每天从 GitHub 公开数据里筛出新发布、真正能用的 MCP Server 与 AI 工具，配好配置 JSON 再发出来。',
+      todayFmt: (n, total) => `今日新增 ${n} 个通过质量门槛，累计收录 ${total} 个`,
+      topTitle: '今日值得看',
+      catTitle: '按分类浏览',
+      whyTitle: '为什么这不是又一个 GitHub 列表',
+      whyParas: [
+        '大多数 MCP 目录站直接搬 GitHub 英文简介，你点进去还得自己翻 README 找配置。这里每条都经过四道门槛：README 完整、近期有提交、有可解析的配置块、简介不是空壳——过不了的不会出现在列表里。',
+        '每条项目页都带可一键复制的 mcpServers 配置、适用客户端标签、是否需要 API Key 与是否本地运行。不需要你先读完一篇英文 README 才知道能不能用。',
+      ],
+      latestDaily: '查看最近一期每日汇总 →',
+    },
+    list: { title: '项目列表', desc: '按分类、客户端与更新时间筛选', empty: '暂无符合条件的项目', countFmt: (n) => `共 ${n} 个项目` },
+    card: { stars: 'Star', updated: '更新', license: '协议', view: '查看配置', noConfig: '配置待补' },
+    detail: {
+      oneLiner: '一句话说清',
+      problem: '解决什么问题',
+      clients: '适用客户端',
+      install: '安装命令',
+      config: '一键配置',
+      copy: '复制',
+      copied: '已复制',
+      status: '维护状态',
+      lastUpdate: '最近提交',
+      license: '协议',
+      stars: 'Star',
+      openIssues: '待处理 issue',
+      archived: '已归档',
+      security: '安全标记',
+      needsApiKey: '需要 API Key',
+      runsLocal: '本地运行',
+      network: '访问网络',
+      needsRoot: '需要 root',
+      yes: '是',
+      no: '否',
+      unknown: '未标注',
+      source: '原文摘录',
+      sourceNote: '以下为仓库 README 原文，未做改写，用于核对上面的摘要。',
+      alternatives: '同类替代',
+      fetchedAt: '数据抓取于',
+      repo: '仓库地址',
+      transport: '传输方式',
+      missing: '本项目的该语言摘要尚未生成，下面显示仓库基本信息。',
+    },
+    daily: {
+      title: '每日汇总',
+      desc: '当日新增并通过质量门槛的开源 AI 项目',
+      addedFmt: (n) => `当日新增 ${n} 个项目`,
+      prev: '前一天',
+      next: '后一天',
+      highlights: '当日看点',
+    },
+    footer: { langLabel: '语言', dataNote: '数据来自 GitHub 公开 API，每日自动更新。摘要为本站衍生内容，原文版权归各仓库作者。', feedback: '反馈', backHome: '返回首页' },
+    notFound: { title: '页面不存在', h1: '页面走丢了（404）', desc: '这个地址没有对应的项目或页面。', back: '返回首页' },
+  },
+  en: {
+    siteName: 'AI Open Radar',
+    tagline: 'Daily open-source AI radar',
+    nav: { home: 'Today', daily: 'Daily digest', all: 'All projects', clients: 'By client', about: 'About' },
+    home: {
+      title: 'Daily Open-Source AI Radar — New MCP Servers, Agent Skills & AI Tools',
+      desc: 'New MCP servers, agent skills and open-source AI tools discovered daily, each with a one-line summary, client tags, copy-ready config JSON and maintenance status.',
+      h1: 'Daily Open-Source AI Radar',
+      lead: 'Every day we scan public GitHub data for newly released MCP servers and AI tools that actually work, then ship the config JSON with them.',
+      todayFmt: (n, total) => `${n} passed the quality gate today · ${total} indexed in total`,
+      topTitle: 'Worth a look today',
+      catTitle: 'Browse by category',
+      whyTitle: 'Why this is not another GitHub list',
+      whyParas: [
+        'Most MCP directories copy the English GitHub blurb and leave you to dig through the README for config. Every entry here passes four gates: complete README, recent commits, a parseable config block, and a description that is not an empty shell. Fail any and it never reaches the list.',
+        'Each project page ships a copy-ready mcpServers block, client tags, and whether it needs an API key or runs locally. You do not have to read a full README to find out if it works.',
+      ],
+      latestDaily: 'See the latest daily digest →',
+    },
+    list: { title: 'Projects', desc: 'Filter by category, client and last update', empty: 'No projects match these filters', countFmt: (n) => `${n} projects` },
+    card: { stars: 'Stars', updated: 'Updated', license: 'License', view: 'View config', noConfig: 'Config pending' },
+    detail: {
+      oneLiner: 'In one line',
+      problem: 'What it solves',
+      clients: 'Works with',
+      install: 'Install',
+      config: 'Copy-ready config',
+      copy: 'Copy',
+      copied: 'Copied',
+      status: 'Maintenance',
+      lastUpdate: 'Last commit',
+      license: 'License',
+      stars: 'Stars',
+      openIssues: 'Open issues',
+      archived: 'Archived',
+      security: 'Security flags',
+      needsApiKey: 'Needs API key',
+      runsLocal: 'Runs locally',
+      network: 'Network access',
+      needsRoot: 'Needs root',
+      yes: 'Yes',
+      no: 'No',
+      unknown: 'Not stated',
+      source: 'Source excerpt',
+      sourceNote: 'Verbatim README excerpt, unedited, so you can check the summary above.',
+      alternatives: 'Similar projects',
+      fetchedAt: 'Data fetched',
+      repo: 'Repository',
+      transport: 'Transport',
+      missing: 'The summary for this language has not been generated yet. Repository basics are shown below.',
+    },
+    daily: {
+      title: 'Daily digest',
+      desc: 'Open-source AI projects that passed the quality gate that day',
+      addedFmt: (n) => `${n} projects added that day`,
+      prev: 'Previous day',
+      next: 'Next day',
+      highlights: 'Highlights',
+    },
+    footer: { langLabel: 'Language', dataNote: 'Data from the public GitHub API, refreshed daily. Summaries are derived content; original copyright belongs to each repository author.', feedback: 'Feedback', backHome: 'Back home' },
+    notFound: { title: 'Page not found', h1: 'Page not found (404)', desc: 'This address has no matching project or page.', back: 'Back home' },
+  },
+  ja: {
+    siteName: 'AI オープンソースレーダー',
+    tagline: '毎日のオープンソース AI レーダー',
+    nav: { home: '今日', daily: '日次まとめ', all: '全プロジェクト', clients: 'クライアント別', about: 'このサイトについて' },
+    home: {
+      title: '毎日更新のオープンソース AI レーダー — 新着 MCP サーバー・Agent Skill・AI ツール',
+      desc: '新着の MCP サーバー、Agent Skill、オープンソース AI ツールを毎日自動収集。日本語の要約、対応クライアント、コピー可能な設定 JSON、メンテナンス状況を掲載します。',
+      h1: '毎日のオープンソース AI レーダー',
+      lead: 'GitHub の公開データから、実際に使える新着 MCP サーバーと AI ツールを毎日選別し、設定 JSON と一緒に公開しています。',
+      todayFmt: (n, total) => `本日 ${n} 件が品質基準を通過・累計 ${total} 件を収録`,
+      topTitle: '今日の注目',
+      catTitle: 'カテゴリから探す',
+      whyTitle: 'よくある GitHub リストとの違い',
+      whyParas: [
+        '多くの MCP ディレクトリは英語の GitHub 説明文をそのまま載せるだけで、設定は README を自分で探す必要があります。当サイトは 4 つの基準（README が十分、最近のコミットあり、設定ブロックを抽出可能、説明が空でない）をすべて満たしたものだけを掲載します。',
+        '各プロジェクトページにはコピー可能な mcpServers 設定、対応クライアント、API キーの要否、ローカル実行かどうかを明記しています。英語の README を読み切らなくても使えるか判断できます。',
+      ],
+      latestDaily: '最新の日次まとめを見る →',
+    },
+    list: { title: 'プロジェクト一覧', desc: 'カテゴリ・クライアント・更新日で絞り込み', empty: '条件に一致するプロジェクトがありません', countFmt: (n) => `全 ${n} 件` },
+    card: { stars: 'スター', updated: '更新', license: 'ライセンス', view: '設定を見る', noConfig: '設定未取得' },
+    detail: {
+      oneLiner: 'ひとことで言うと',
+      problem: '解決する課題',
+      clients: '対応クライアント',
+      install: 'インストール',
+      config: '設定（コピー可）',
+      copy: 'コピー',
+      copied: 'コピーしました',
+      status: 'メンテナンス状況',
+      lastUpdate: '最終コミット',
+      license: 'ライセンス',
+      stars: 'スター',
+      openIssues: '未対応 issue',
+      archived: 'アーカイブ済み',
+      security: 'セキュリティ表示',
+      needsApiKey: 'API キー必須',
+      runsLocal: 'ローカル実行',
+      network: 'ネットワーク接続',
+      needsRoot: 'root 権限',
+      yes: 'はい',
+      no: 'いいえ',
+      unknown: '未記載',
+      source: '原文抜粋',
+      sourceNote: '以下はリポジトリ README の原文です（改変なし）。上の要約と照合できます。',
+      alternatives: '類似プロジェクト',
+      fetchedAt: 'データ取得日時',
+      repo: 'リポジトリ',
+      transport: 'トランスポート',
+      missing: 'この言語の要約はまだ生成されていません。以下はリポジトリの基本情報です。',
+    },
+    daily: {
+      title: '日次まとめ',
+      desc: 'その日に品質基準を通過した新着オープンソース AI プロジェクト',
+      addedFmt: (n) => `当日 ${n} 件を追加`,
+      prev: '前日',
+      next: '翌日',
+      highlights: '当日の注目点',
+    },
+    footer: { langLabel: '言語', dataNote: 'データは GitHub 公開 API から毎日自動更新しています。要約は当サイトによる二次生成物で、原文の著作権は各リポジトリ作者に帰属します。', feedback: 'ご意見', backHome: 'ホームへ戻る' },
+    notFound: { title: 'ページが見つかりません', h1: 'ページが見つかりません (404)', desc: 'このアドレスに対応するプロジェクトやページはありません。', back: 'ホームへ戻る' },
+  },
+  ko: {
+    siteName: 'AI 오픈소스 레이더',
+    tagline: '매일 업데이트되는 오픈소스 AI 레이더',
+    nav: { home: '오늘', daily: '일일 요약', all: '전체 프로젝트', clients: '클라이언트별', about: '소개' },
+    home: {
+      title: '매일 업데이트되는 오픈소스 AI 레이더 — 신규 MCP 서버 · Agent Skill · AI 도구',
+      desc: '새로 공개된 MCP 서버, Agent Skill, 오픈소스 AI 도구를 매일 자동 수집합니다. 한국어 요약, 지원 클라이언트, 복사 가능한 설정 JSON, 유지보수 상태를 함께 제공합니다.',
+      h1: '매일 업데이트되는 오픈소스 AI 레이더',
+      lead: 'GitHub 공개 데이터에서 실제로 쓸 수 있는 신규 MCP 서버와 AI 도구를 매일 선별해 설정 JSON과 함께 올립니다.',
+      todayFmt: (n, total) => `오늘 ${n}개가 품질 기준을 통과 · 누적 ${total}개 수록`,
+      topTitle: '오늘 볼 만한 것',
+      catTitle: '카테고리별 보기',
+      whyTitle: '또 하나의 GitHub 목록이 아닌 이유',
+      whyParas: [
+        '대부분의 MCP 디렉터리는 영어 GitHub 소개문만 그대로 옮겨 두고, 설정은 README에서 직접 찾아야 합니다. 이 사이트는 네 가지 기준(README 충실, 최근 커밋 존재, 설정 블록 추출 가능, 설명이 빈 껍데기가 아님)을 모두 통과한 항목만 게재합니다.',
+        '각 프로젝트 페이지에는 복사 가능한 mcpServers 설정, 지원 클라이언트, API 키 필요 여부, 로컬 실행 여부가 표시됩니다. 영어 README를 끝까지 읽지 않아도 쓸 수 있는지 판단할 수 있습니다.',
+      ],
+      latestDaily: '최신 일일 요약 보기 →',
+    },
+    list: { title: '프로젝트 목록', desc: '카테고리·클라이언트·업데이트 기준 필터', empty: '조건에 맞는 프로젝트가 없습니다', countFmt: (n) => `총 ${n}개` },
+    card: { stars: '스타', updated: '업데이트', license: '라이선스', view: '설정 보기', noConfig: '설정 미수집' },
+    detail: {
+      oneLiner: '한 줄 요약',
+      problem: '해결하는 문제',
+      clients: '지원 클라이언트',
+      install: '설치 명령',
+      config: '바로 쓰는 설정',
+      copy: '복사',
+      copied: '복사됨',
+      status: '유지보수 상태',
+      lastUpdate: '최근 커밋',
+      license: '라이선스',
+      stars: '스타',
+      openIssues: '미해결 이슈',
+      archived: '보관됨',
+      security: '보안 표시',
+      needsApiKey: 'API 키 필요',
+      runsLocal: '로컬 실행',
+      network: '네트워크 접근',
+      needsRoot: 'root 권한',
+      yes: '예',
+      no: '아니오',
+      unknown: '명시 없음',
+      source: '원문 발췌',
+      sourceNote: '아래는 저장소 README 원문이며 편집하지 않았습니다. 위 요약과 대조할 수 있습니다.',
+      alternatives: '유사 프로젝트',
+      fetchedAt: '데이터 수집 시각',
+      repo: '저장소',
+      transport: '전송 방식',
+      missing: '이 언어의 요약은 아직 생성되지 않았습니다. 아래는 저장소 기본 정보입니다.',
+    },
+    daily: {
+      title: '일일 요약',
+      desc: '해당 일자에 품질 기준을 통과한 신규 오픈소스 AI 프로젝트',
+      addedFmt: (n) => `당일 ${n}개 추가`,
+      prev: '이전 날',
+      next: '다음 날',
+      highlights: '당일 주요 항목',
+    },
+    footer: { langLabel: '언어', dataNote: '데이터는 GitHub 공개 API에서 매일 자동 갱신됩니다. 요약은 이 사이트가 생성한 2차 저작물이며 원문 저작권은 각 저장소 작성자에게 있습니다.', feedback: '의견 보내기', backHome: '홈으로' },
+    notFound: { title: '페이지를 찾을 수 없습니다', h1: '페이지를 찾을 수 없습니다 (404)', desc: '이 주소에 해당하는 프로젝트나 페이지가 없습니다.', back: '홈으로' },
+  },
+};
+
+export function ui(lang: Lang) {
+  return UI[lang];
+}

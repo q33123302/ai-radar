@@ -1,0 +1,116 @@
+/**
+ * 四道准入门 + 打分 —— 纯函数，无 IO。
+ *
+ * 单独抽出来的原因：`scripts/radar/selftest.mjs` 要能直接测这套判定，
+ * 而不是在测试里复制一份逻辑（复制出来的测试永远通过，等于没测）。
+ * 阈值改动必须同步 /about/ 页面的公开文案。
+ */
+
+export const README_MIN = 1500;
+export const DESC_MIN = 40;
+export const TOPIC_RE = /mcp|agent|skill|llm|claude|cursor/i;
+export const INSTALL_SECTION_RE = /##\s*(install|setup|usage|quick\s*start|getting\s*started|配置|安装|使い方|설치)/i;
+
+export function daysSince(iso, now = Date.now()) {
+  return Math.floor((now - new Date(iso).getTime()) / 86400000);
+}
+
+/** 门 1：README 完整度 */
+export function gateReadme(x) {
+  if ((x.readme_len ?? 0) < README_MIN) return false;
+  const head = x.readme_head ?? '';
+  return INSTALL_SECTION_RE.test(head) || (x.commands ?? []).length > 0;
+}
+
+/** 门 2：活跃度 */
+export function gateActive(x, now = Date.now()) {
+  const d = daysSince(x.pushed_at, now);
+  const createdDays = daysSince(x.created_at, now);
+  if (x.stars >= 20) return true;
+  if (x.stars >= 5 && d <= 60) return true;
+  if (createdDays <= 7 && x.stars >= 3) return true;
+  return false;
+}
+
+/** 门 3：非空壳 */
+export function gateSubstance(x) {
+  if ((x.description ?? '').trim().length < DESC_MIN) return false;
+  return (x.topics ?? []).some((t) => TOPIC_RE.test(t));
+}
+
+/** 门 4：可解析配置 */
+export function gateConfig(x) {
+  return (x.configs ?? []).length > 0 || (x.commands ?? []).length > 0;
+}
+
+export function score(x, now = Date.now()) {
+  let s = 0;
+  s += Math.min(20, Math.round((Math.min(x.readme_len ?? 0, 6000) / 6000) * 20));
+  s += Math.min(25, Math.round((Math.log10(Math.max(x.stars, 1)) / 4) * 25));
+  const d = daysSince(x.pushed_at, now);
+  s += Math.max(0, Math.round(20 * (1 - Math.min(d, 180) / 180)));
+  s += (x.configs ?? []).length > 0 ? 14 : (x.commands ?? []).length > 0 ? 8 : 0;
+  if (x.license) s += 5;
+  s += Math.min(10, Math.round(((x.description ?? '').length / 200) * 10));
+  return Math.min(100, s);
+}
+
+/** 单条评估：返回 checks + passed + score */
+export function evaluate(x, now = Date.now()) {
+  const checks = {
+    readme: gateReadme(x),
+    active: gateActive(x, now),
+    substance: gateSubstance(x),
+    config: gateConfig(x),
+  };
+  const passed = checks.readme && checks.active && checks.substance && checks.config;
+  return {
+    passed,
+    score: score(x, now),
+    reasons: Object.entries(checks).filter(([, v]) => v).map(([k]) => k),
+    checks,
+  };
+}
+
+/**
+ * 批量分档：当日 Top N 无条件直升 A 档。
+ *
+ * Top N 不看 score —— 今日最值得看的项目就是它，哪怕分数因为仓库年轻而偏低。
+ * 剩下的按 score + star 双条件判 A，避免「分高但没人用」的空项目占 A 档。
+ */
+export function assignTiers(items, { topN = 20, aMinScore = 70, aMinStars = 100, bMinScore = 40 } = {}) {
+  const passed = items.filter((x) => x.gate.passed).sort((a, b) => b.gate.score - a.gate.score);
+  const top = new Set(passed.slice(0, topN).map((x) => x.id));
+
+  return items.map((x) => {
+    if (!x.gate.passed) return { ...x, gate: { ...x.gate, tier: 'C' } };
+    const tier = top.has(x.id)
+      ? 'A'
+      : x.gate.score >= aMinScore && x.stars >= aMinStars
+        ? 'A'
+        : x.gate.score >= bMinScore
+          ? 'B'
+          : 'C';
+    return { ...x, gate: { ...x.gate, tier } };
+  });
+}
+
+/* ───────────── 摘要幻觉校验（i18n.mjs 与 selftest 共用） ───────────── */
+
+/**
+ * source_quote 必须字面出现在 README 里。
+ * 这是防「编造功能」最有效的一道机械校验：LLM 可以编一句听起来很像的话，
+ * 但编不出原文里逐字存在的句子。
+ */
+export function quoteIsGrounded(quote, head) {
+  if (!quote || quote.length < 15) return false;
+  const norm = (s) => s.replace(/\s+/g, ' ').trim().toLowerCase();
+  return norm(head ?? '').includes(norm(quote));
+}
+
+/** 摘要是否够长（按语种给阈值） */
+export function summaryTooShort(oneLiner, problem, features, lang) {
+  const body = [oneLiner, problem, ...(features ?? [])].join('');
+  const n = body.replace(/\s+/g, '').length;
+  return n < (lang === 'en' ? 200 : 80);
+}

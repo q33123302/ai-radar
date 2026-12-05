@@ -1,0 +1,139 @@
+---
+/** 详情页视图：8 块内容齐全，是防薄内容的主战场。 */
+import { ui, projectHref, catHref, type Lang } from '../i18n/site';
+import { localized, siblings, type Project } from '../lib/registry';
+
+interface Props { p: Project; lang: Lang }
+const { p, lang } = Astro.props;
+const t = ui(lang);
+const text = localized(p.slug, lang);
+const rel = siblings(p, 3);
+
+const tri = (v: boolean | null) => (v === true ? t.detail.yes : v === false ? t.detail.no : t.detail.unknown);
+const days = Math.floor((Date.now() - new Date(p.metrics.pushed_at).getTime()) / 86400000);
+const fetched = p.last_seen;
+const readmeQuote = text?.source_quote ?? '';
+---
+<header class="detail-head">
+  <h1>{p.repo.full_name}</h1>
+  {text?.one_liner && <p class="one-liner">{text.one_liner}</p>}
+  {!text && <p class="muted">{t.detail.missing}</p>}
+  <div class="meta-row">
+    <span>★ {p.metrics.stars.toLocaleString()}</span>
+    {p.repo.license && <span>{t.detail.license}: {p.repo.license}</span>}
+    <span>{t.detail.lastUpdate}: {days}d</span>
+    <span>{t.detail.transport}: {p.transport.join(' / ') || '—'}</span>
+    <a href={p.repo.html_url} rel="noopener nofollow">{t.detail.repo} ↗</a>
+  </div>
+</header>
+
+{text?.problem && (
+  <section class="block">
+    <h2>{t.detail.problem}</h2>
+    <p>{text.problem}</p>
+    {text.features?.length ? (
+      <ul>
+        {text.features.map((f) => <li>{f}</li>)}
+      </ul>
+    ) : null}
+  </section>
+)}
+
+<section class="block">
+  <h2>{t.detail.clients}</h2>
+  <ul class="flags">
+    {p.clients.map((c) => <li class="on">{c}</li>)}
+  </ul>
+</section>
+
+{p.install.commands.length > 0 && (
+  <section class="block">
+    <h2>{t.detail.install}</h2>
+    {p.install.commands.map((c) => (
+      <div class="code-wrap">
+        <pre><code>{c.cmd}</code></pre>
+        <button class="copy" data-copy={c.cmd}>{t.detail.copy}</button>
+      </div>
+    ))}
+  </section>
+)}
+
+{p.install.configs.length > 0 && (
+  <section class="block">
+    <h2>{t.detail.config}</h2>
+    {p.install.configs.map((c) => (
+      <div class="code-wrap">
+        <pre><code>{c.snippet}</code></pre>
+        <button class="copy" data-copy={c.snippet}>{t.detail.copy}</button>
+      </div>
+    ))}
+  </section>
+)}
+
+<section class="block">
+  <h2>{t.detail.security}</h2>
+  <ul class="flags">
+    <li class={p.security.needs_api_key ? 'on' : ''}>{t.detail.needsApiKey}: {tri(p.security.needs_api_key)}</li>
+    <li class={p.security.runs_local ? 'on' : ''}>{t.detail.runsLocal}: {tri(p.security.runs_local)}</li>
+    <li class={p.security.network_access ? 'on' : ''}>{t.detail.network}: {tri(p.security.network_access)}</li>
+    <li class={p.security.needs_root ? 'on' : ''}>{t.detail.needsRoot}: {tri(p.security.needs_root)}</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>{t.detail.status}</h2>
+  <table class="kv">
+    <tr><th>{t.detail.lastUpdate}</th><td>{new Date(p.metrics.pushed_at).toISOString().slice(0, 10)}（{days}d）</td></tr>
+    <tr><th>{t.detail.stars}</th><td>{p.metrics.stars.toLocaleString()}</td></tr>
+    <tr><th>{t.detail.openIssues}</th><td>{p.metrics.open_issues.toLocaleString()}</td></tr>
+    <tr><th>{t.detail.license}</th><td>{p.repo.license ?? '—'}</td></tr>
+    <tr><th>{t.detail.archived}</th><td>{p.metrics.archived ? t.detail.yes : t.detail.no}</td></tr>
+    <tr><th>{t.detail.fetchedAt}</th><td>{fetched}</td></tr>
+  </table>
+</section>
+
+{readmeQuote && (
+  <section class="block">
+    <h2>{t.detail.source}</h2>
+    <p class="muted">{t.detail.sourceNote}</p>
+    <blockquote>{readmeQuote}</blockquote>
+  </section>
+)}
+
+{rel.length > 0 && (
+  <section class="block">
+    <h2>{t.detail.alternatives}</h2>
+    <div class="cats">
+      {rel.map((x) => (
+        <a href={projectHref(x.slug, lang)}>{x.repo.full_name.split('/')[1]}<span class="n">★{x.metrics.stars.toLocaleString()}</span></a>
+      ))}
+      <a href={catHref(p.category, lang)}>→ {p.category}</a>
+    </div>
+  </section>
+)}
+
+<script is:inline>
+  // 复制按钮：navigator.clipboard 在 http 下不可用，回退 execCommand。
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy') || '';
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '✓';
+        setTimeout(function () { btn.textContent = old; }, 1200);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+</script>

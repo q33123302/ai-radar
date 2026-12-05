@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeView from '../components/HomeView.astro';
+import { ui } from '../i18n/site';
+import { dailyDates } from '../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+---
+<Base lang={lang} path="" title={t.home.title} desc={t.home.desc} latestDaily={dailyDates()[0] ?? null}>
+  <HomeView lang={lang} />
+</Base>

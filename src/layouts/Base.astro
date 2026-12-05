@@ -1,0 +1,97 @@
+---
+/**
+ * 全站骨架：head（canonical + 四语 hreflang + robots）+ 导航 + 语言切换 + 页脚。
+ *
+ * path 传「去掉语言前缀」的路径（如 `p/foo--bar`、`daily/2026-12-05`），
+ * 由 langAlternates 展开成四语 URL —— 这样 hreflang 永远和实际路由同源，
+ * 不会出现某语缺页却仍声明 alternate 的断链。
+ */
+import { LANGS, langAlternates, langPrefix, homeHref, dailyHref, ui, type Lang } from '../i18n/site';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  /** 无语言前缀的路径，如 'p/foo--bar'；首页传 '' */
+  path: string;
+  title: string;
+  desc: string;
+  noindex?: boolean;
+  latestDaily?: string | null;
+}
+
+const { lang, path, title, desc, noindex = false, latestDaily = null } = Astro.props;
+const t = ui(lang);
+const site = Astro.site?.origin ?? 'https://ai.dengwolai.com';
+const alternates = langAlternates(site, path);
+// canonical 必须与 hreflang 同形（带尾斜杠），否则 Cloudflare Pages 会 308，
+// 而 GSC 里 canonical 与实际 URL 不一致会被判为「重复网页」。
+const cleanPath = path.replace(/^\/+/, '').replace(/\/+$/, '');
+const canonical = cleanPath
+  ? `${site}${langPrefix(lang)}/${cleanPath}/`
+  : `${site}${langPrefix(lang) || ''}/`;
+---
+<!doctype html>
+<html lang={LANGS.find((l) => l.code === lang)?.htmlLang ?? 'zh-Hans'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={t.siteName} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'zh' ? '跳到主要内容' : 'Skip to main content'}</a>
+
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a class="brand" href={homeHref(lang)}>
+          <span class="dot" aria-hidden="true"></span>
+          <span>{t.siteName}</span>
+        </a>
+        <nav class="nav" aria-label="primary">
+          <a href={homeHref(lang)}>{t.nav.home}</a>
+          {latestDaily && <a href={dailyHref(latestDaily, lang)}>{t.nav.daily}</a>}
+          <a href={`${langPrefix(lang)}/all/`}>{t.nav.all}</a>
+          <a href={`${langPrefix(lang)}/for/claude-desktop/`}>{t.nav.clients}</a>
+        </nav>
+        <nav class="langs" aria-label={t.footer.langLabel}>
+          {LANGS.map((l) => (
+            <a
+              href={cleanPath ? `${l.prefix}/${cleanPath}/` : `${l.prefix || ''}/`}
+              aria-current={l.code === lang ? 'true' : undefined}
+              hreflang={l.hreflang}
+            >
+              {l.shortLabel}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <p class="muted">{t.footer.dataNote}</p>
+        <p class="muted">
+          <a href={`${langPrefix(lang)}/about/`}>{t.nav.about}</a>
+          <span aria-hidden="true"> · </span>
+          <a href={`mailto:hi@dengwolai.com`}>{t.footer.feedback}</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://dengwolai.com">{lang === 'zh' ? '主站' : 'Main site'}</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

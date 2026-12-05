@@ -1,0 +1,46 @@
+---
+/** 每日汇总视图。 */
+import { ui, dailyHref, projectHref, type Lang } from '../i18n/site';
+import { daily, projectsOfDaily, localized } from '../lib/registry';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props { lang: Lang; date: string }
+const { lang, date } = Astro.props;
+const t = ui(lang);
+const d = daily(date);
+const list = projectsOfDaily(date);
+
+const prev = d ? new Date(new Date(date).getTime() - 86400000).toISOString().slice(0, 10) : null;
+const next = new Date(new Date(date).getTime() + 86400000).toISOString().slice(0, 10);
+const today = new Date().toISOString().slice(0, 10);
+const hasNext = next <= today;
+---
+<section class="hero" style="padding-bottom:8px">
+  <h1 style="font-size:clamp(24px,3vw,32px)">{t.daily.title} · {date}</h1>
+  <p class="lead">{t.daily.desc}</p>
+  <p class="counter">{t.daily.addedFmt(list.length)}</p>
+</section>
+
+{list.length === 0 ? (
+  <p class="muted">{t.list.empty}</p>
+) : (
+  <div class="grid">
+    {list.map((p) => <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} />)}
+  </div>
+)}
+
+{d && d.highlights.length > 0 && (
+  <section>
+    <h2 class="sec">{t.daily.highlights}</h2>
+    <ul>
+      {d.highlights.map((h) => <li>{h.reason} · <a href={projectHref(h.slug, lang)}>{h.slug}</a></li>)}
+    </ul>
+  </section>
+)}
+
+<section>
+  <p class="muted">
+    <a href={dailyHref(prev!, lang)}>← {t.daily.prev}</a>
+    {hasNext && <> · <a href={dailyHref(next, lang)}>{t.daily.next} →</a></>}
+  </p>
+</section>

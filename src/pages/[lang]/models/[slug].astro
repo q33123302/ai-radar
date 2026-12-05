@@ -1,0 +1,53 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { ui, type Lang } from '../../../i18n/site';
+import { MODEL_UI } from '../../../i18n/models';
+import { models, modelBySlug, modelIndexable } from '../../../lib/models';
+import { dailyDates } from '../../../lib/registry';
+
+export function getStaticPaths() {
+  const langs: Lang[] = ['en', 'ja', 'ko'];
+  return langs.flatMap((lang) => models().map((m) => ({ params: { lang, slug: m.slug } })));
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const m0 = modelBySlug(slug)!;
+const t = ui(lang);
+const m = MODEL_UI[lang];
+const noindex = !modelIndexable(m0, lang);
+---
+<Base lang={lang} path={`models/${slug}`} title={`${m0.id} — ${t.siteName}`} desc={`${m0.id} ${m0.params_human ?? ''} ${m0.quantization ?? ''}`} noindex={noindex} latestDaily={dailyDates()[0] ?? null}>
+  <header class="detail-head">
+    <h1>{m0.id}</h1>
+    <div class="meta-row">
+      <span>{m.detail.downloads}: {m0.downloads.toLocaleString()}</span>
+      <span>{m.detail.likes}: {m0.likes.toLocaleString()}</span>
+      {m0.license && <span>{m.detail.license}: {m0.license}</span>}
+      <a href={`https://huggingface.co/${m0.id}`} rel="noopener nofollow">HuggingFace ↗</a>
+    </div>
+  </header>
+
+  <section class="block">
+    <h2>{m.detail.params}</h2>
+    <table class="kv">
+      <tr><th>{m.detail.params}</th><td>{m0.params_human ?? m.detail.unknown}</td></tr>
+      <tr><th>{m.detail.quant}</th><td>{m0.quantization ?? m.detail.unknown}</td></tr>
+      <tr><th>{m.detail.pipeline}</th><td>{m0.pipeline_tag ?? m.detail.unknown}</td></tr>
+      <tr><th>{m.detail.created}</th><td>{new Date(m0.created_at).toISOString().slice(0, 10)}</td></tr>
+      <tr><th>{m.detail.gated}</th><td>{m0.gated ? '✓' : '—'}</td></tr>
+    </table>
+  </section>
+
+  {m0.vram && (
+    <section class="block">
+      <h2>{m.detail.vram}</h2>
+      <table class="kv">
+        <tr><th>Weights</th><td>{m0.vram.weights_gb} GB</td></tr>
+        <tr><th>KV cache ({m0.vram.context_tokens} ctx)</th><td>{m0.vram.kv_cache_gb} GB</td></tr>
+        <tr><th>{m.detail.vram}</th><td><strong>{m0.vram.min_vram_gb} GB</strong></td></tr>
+      </table>
+      <p class="muted">{m.detail.vramNote}</p>
+      <p class="muted">{m0.vram.basis === 'assumed-bf16' ? m.detail.assumed : m.detail.declared}</p>
+    </section>
+  )}
+</Base>

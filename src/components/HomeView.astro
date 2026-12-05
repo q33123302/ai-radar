@@ -1,0 +1,62 @@
+---
+/** 首页视图：四语共用，靠 lang 决定文案与链接。 */
+import { ui, catHref, dailyHref, type Lang } from '../i18n/site';
+import { projects, byCategory, dailyDates, localized, registry } from '../lib/registry';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui(lang);
+
+const all = projects();
+const cats = byCategory();
+const dates = dailyDates();
+const latestDaily = dates[0] ?? null;
+const reg = registry();
+
+// 今日榜：优先当天入库，其次按 star 排序取前 6
+const todayKey = new Date().toISOString().slice(0, 10);
+const today = all.filter((p) => p.last_seen === todayKey);
+const top = (today.length ? today : all)
+  .slice()
+  .sort((a, b) => b.metrics.stars - a.metrics.stars)
+  .slice(0, 6);
+---
+<section class="hero">
+  <h1>{t.home.h1}</h1>
+  <p class="lead">{t.home.lead}</p>
+  <p class="counter">{t.home.todayFmt(today.length, reg.counts.total)}</p>
+</section>
+
+<section>
+  <h2 class="sec">{t.home.topTitle}</h2>
+  {top.length === 0 ? (
+    <p class="muted">{t.list.empty}</p>
+  ) : (
+    <div class="grid">
+      {top.map((p) => <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} />)}
+    </div>
+  )}
+</section>
+
+<section>
+  <h2 class="sec">{t.home.catTitle}</h2>
+  <div class="cats">
+    {[...cats.entries()].map(([cat, list]) => (
+      <a href={catHref(cat, lang)}>{cat}<span class="n">{list.length}</span></a>
+    ))}
+  </div>
+</section>
+
+{latestDaily && (
+  <section>
+    <p><a href={dailyHref(latestDaily, lang)}>{t.home.latestDaily}</a></p>
+  </section>
+)}
+
+<section>
+  <h2 class="sec">{t.home.whyTitle}</h2>
+  <div class="why">
+    {t.home.whyParas.map((p) => <p>{p}</p>)}
+  </div>
+</section>

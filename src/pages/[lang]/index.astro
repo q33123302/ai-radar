@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomeView from '../../components/HomeView.astro';
+import { ui, type Lang } from '../../i18n/site';
+import { dailyDates } from '../../lib/registry';
+
+export function getStaticPaths() {
+  return (['en', 'ja', 'ko'] as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = ui(lang);
+---
+<Base lang={lang} path="" title={t.home.title} desc={t.home.desc} latestDaily={dailyDates()[0] ?? null}>
+  <HomeView lang={lang} />
+</Base>

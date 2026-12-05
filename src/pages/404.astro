@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/site';
+import { dailyDates } from '../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+---
+<Base lang={lang} path="404" title={t.notFound.title} desc={t.notFound.desc} noindex latestDaily={dailyDates()[0] ?? null}>
+  <section class="hero">
+    <h1>{t.notFound.h1}</h1>
+    <p class="lead">{t.notFound.desc}</p>
+    <p><a href="/">{t.notFound.back} →</a></p>
+  </section>
+</Base>

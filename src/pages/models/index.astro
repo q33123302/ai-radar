@@ -1,0 +1,46 @@
+---
+/** 模型频道列表（二期）。一期 enabled=false → 渲染 noindex 占位页，不产生薄页。 */
+import Base from '../../layouts/Base.astro';
+import { ui } from '../../i18n/site';
+import { MODEL_UI } from '../../i18n/models';
+import { modelsEnabled, models } from '../../lib/models';
+import { dailyDates } from '../../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+const m = MODEL_UI[lang];
+const on = modelsEnabled();
+const list = models();
+---
+<Base lang={lang} path="models" title={`${m.title} — ${t.siteName}`} desc={m.desc} noindex={!on} latestDaily={dailyDates()[0] ?? null}>
+  {on ? (
+    <>
+      <section class="hero">
+        <h1>{m.title}</h1>
+        <p class="lead">{m.desc}</p>
+        <p class="counter">{m.list.countFmt(list.length)}</p>
+      </section>
+      <div class="grid">
+        {list.map((x) => (
+          <article class="card">
+            <header class="card-head">
+              <a class="card-title" href={`/models/${x.slug}/`}>{x.id}</a>
+            </header>
+            <p class="card-owner">{x.author}</p>
+            <ul class="tags">
+              {x.params_human && <li>{m.detail.params} {x.params_human}</li>}
+              {x.quantization && <li>{x.quantization}</li>}
+              {x.vram && <li>{x.vram.min_vram_gb} GB</li>}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </>
+  ) : (
+    <section class="hero">
+      <h1>{m.comingSoon.h1}</h1>
+      {m.comingSoon.body.map((p) => <p class="lead">{p}</p>)}
+      <p><a href="/">← {t.notFound.back}</a></p>
+    </section>
+  )}
+</Base>
