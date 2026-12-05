@@ -19,6 +19,7 @@ import {
   README_MIN,
 } from './gates.mjs';
 import { estimateVram, detectQuantization, toModelEntry } from './hf.mjs';
+import { extractConfig, detectSecurity, detectTransport, detectCategory } from './lib.mjs';
 
 let pass = 0;
 let fail = 0;
@@ -224,6 +225,62 @@ test('参数量格式化：70B', () => {
 test('slug 生成：大写与下划线归一', () => {
   const e = toModelEntry({ id: 'Qwen/Qwen2.5_7B-Instruct', createdAt: '2026-01-01T00:00:00Z', safetensors: { total: 7e9 }, tags: ['bf16'] });
   assert.equal(e.slug, 'qwen-qwen2-5-7b-instruct');
+});
+
+console.log('\n── README 解析器（真实世界踩过的坑）──');
+
+test('尾逗号 JSON 能解析（exa-labs README 的真实写法）', () => {
+  const md = '```json\n{\n  "mcpServers": {\n    "exa": {\n      "url": "https://mcp.exa.ai/mcp",\n    }\n  }\n}\n```';
+  const r = extractConfig(md);
+  assert.equal(r.configs.length, 1, '尾逗号不该导致整块丢弃');
+  assert.ok(r.configs[0].snippet.includes('mcp.exa.ai'));
+});
+
+test('连续解析多个 README 不泄漏正则 lastIndex', () => {
+  const md = '```json\n{"mcpServers":{"a":{}}}\n```';
+  for (let i = 0; i < 5; i++) {
+    const r = extractConfig(md);
+    assert.equal(r.configs.length, 1, `第 ${i + 1} 次调用漏抓了`);
+  }
+});
+
+test('无 mcpServers 的普通 JSON 块不收', () => {
+  const r = extractConfig('```json\n{"name":"x","version":"1.0.0"}\n```');
+  assert.equal(r.configs.length, 0);
+});
+
+test('安全标记：配置块 env 里有 API_KEY → true', () => {
+  const md = '```json\n{"mcpServers":{"x":{"command":"npx","env":{"EXA_API_KEY":"k"}}}}\n```';
+  const s = detectSecurity(md, extractConfig(md));
+  assert.equal(s.needs_api_key, true);
+});
+
+test('安全标记：零配置项目不因正文提到 api key 就误判', () => {
+  const md = 'Playwright MCP runs locally. No API key needed. Some other tools require an API key.';
+  const s = detectSecurity(md, { configs: [], commands: [] });
+  assert.equal(s.needs_api_key, false, '应识别 "No API key needed" 而不是被后半句带偏');
+});
+
+test('传输方式：配置块有 url + streamable-http → http', () => {
+  const md = '```json\n{"mcpServers":{"x":{"type":"streamable-http","url":"https://x/mcp"}}}\n```';
+  assert.deepEqual(detectTransport(md, extractConfig(md)), ['http']);
+});
+
+test('传输方式：配置块有 command → stdio', () => {
+  const md = '```json\n{"mcpServers":{"x":{"command":"npx","args":["-y","x"]}}}\n```';
+  assert.deepEqual(detectTransport(md, extractConfig(md)), ['stdio']);
+});
+
+test('分类：supabase 归 data 不归 dev-tools', () => {
+  assert.equal(detectCategory(['supabase', 'database', 'postgres'], ''), 'data');
+});
+
+test('分类：exa 归 search', () => {
+  assert.equal(detectCategory(['search', 'web-search'], ''), 'search');
+});
+
+test('分类：无匹配归 other，不硬塞 dev-tools', () => {
+  assert.equal(detectCategory([], 'A tiny utility.'), 'other');
 });
 
 console.log('\n── 时间工具 ──');

@@ -84,8 +84,8 @@ async function readme(c) {
       configs: parsed.configs,
       commands: parsed.commands,
       clients: detectClients(md, parsed),
-      security: detectSecurity(md),
-      transport: detectTransport(md),
+      security: detectSecurity(md, parsed),
+      transport: detectTransport(md, parsed),
       category: detectCategory(c.topics, c.description),
       skipped: false,
     });

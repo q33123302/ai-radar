@@ -156,7 +156,29 @@ export function stripBadges(md) {
     .trim();
 }
 
-const CODE_BLOCK = /```(\w*)\n([\s\S]*?)```/g;
+/**
+ * 宽松 JSON 解析。
+ *
+ * 真实 README 里的配置块经常带尾逗号（`"url": "...",` 紧跟 `}`），
+ * 严格 JSON.parse 会直接失败。这类块如果丢掉，用户就看不到配置，
+ * 而项目本身是好的 —— 所以去尾逗号后重试一次，成功则用规范化后的 JSON 输出
+ * （保证用户复制出去能直接粘进客户端配置）。
+ */
+export function parseJsonLoose(text) {
+  const t = (text ?? '').trim();
+  if (!t) return null;
+  try {
+    return JSON.parse(t);
+  } catch {
+    // 尾逗号：`, }` / `, ]`
+    const fixed = t.replace(/,(\s*[}\]])/g, '$1');
+    try {
+      return JSON.parse(fixed);
+    } catch {
+      return null;
+    }
+  }
+}
 
 /** 从 README 抽可执行配置块与安装命令 */
 export function extractConfig(readme) {
@@ -164,25 +186,25 @@ export function extractConfig(readme) {
   const commands = [];
   const seenCmd = new Set();
 
+  // 正则必须在这里新建：带 g 标志的正则对象在模块级共享时，
+  // 多次调用之间 lastIndex 不会复位，第二个仓库起就会从错误位置开始扫，
+  // 静默漏抓后面的所有配置块（单测只调一次，抓不到这个 bug）。
+  const CODE_BLOCK = /```(\w*)\n([\s\S]*?)```/g;
+
   // 1) fenced code blocks
   let m;
   while ((m = CODE_BLOCK.exec(readme)) !== null) {
     const lang = (m[1] || '').toLowerCase();
     const body = m[2].trim();
 
-    // mcpServers JSON（可能嵌在更大的 json 里）
+    // mcpServers / servers JSON 块
     if (lang === 'json' || body.includes('"mcpServers"') || body.includes('"servers"')) {
-      const snippet = body.includes('"mcpServers"')
-        ? body.slice(body.indexOf('{', body.indexOf('"mcpServers"') - 200) >= 0 ? body.indexOf('{', Math.max(0, body.indexOf('"mcpServers"') - 200)) : 0)
-        : null;
-      const candidate = snippet ?? body;
-      if (candidate.includes('"mcpServers"') || (lang === 'json' && candidate.trim().startsWith('{'))) {
-        try {
-          JSON.parse(candidate);
-          configs.push({ client: 'generic', format: 'json', snippet: candidate });
-        } catch {
-          // 不合法 JSON 就不收 —— 页面给一个解析不了的配置比不给更糟
-        }
+      const start = body.search(/^\s*\{/m);
+      const candidate = start >= 0 ? body.slice(start) : body;
+      const obj = parseJsonLoose(candidate);
+      if (obj && typeof obj === 'object' && (obj.mcpServers || obj.servers)) {
+        // 用规范化后的 JSON：原文可能带尾逗号/奇怪缩进，规范化后用户可直接复制
+        configs.push({ client: 'generic', format: 'json', snippet: JSON.stringify(obj, null, 2) });
       }
     }
 
@@ -232,15 +254,55 @@ export function detectClients(readme, configs) {
 
 /* ───────────────────────── 安全标记 ───────────────────────── */
 
-export function detectSecurity(readme) {
-  const needsApiKey = /\b(api[_\s-]?key|access[_\s-]?token|bearer\s+token|secret[_\s-]?key)\b/i.test(readme)
-    ? true
-    : /env(ironment)?\s*variable/i.test(readme) && /token|key/i.test(readme)
-      ? true
-      : null; // null = 未标注，页面显示「未标注」而不是「否」
+/**
+ * 安全标记。
+ *
+ * 判定顺序从「最硬的证据」到「最软的措辞」：
+ *   1. 配置块的 env 里有 XXX_API_KEY / XXX_TOKEN 字段  → 确定要 key
+ *   2. 安装命令里有 -e XXX_TOKEN / --access-token      → 确定要 key
+ *   3. README 有「get your API key」这类明确指引        → 大概率要 key
+ *   4. README 明说 no API key required                 → 确定不要
+ *   5. 都没有                                          → null（页面显示「未标注」，不猜）
+ *
+ * 早期版本只看 README 里出现 "api key" 就判 true，
+ * 结果 playwright-mcp 这种零配置项目被误标成「需要 API Key」。
+ */
+export function detectSecurity(readme, configs = { configs: [], commands: [] }) {
+  let needsApiKey = null;
 
-  const runsLocal = /docker run|npx|uvx|pip install|npm install/i.test(readme) ? true : null;
-  const networkAccess = /https?:\/\/|fetch\(|api\s+request|remote\s+server|sse\b/i.test(readme) ? true : null;
+  for (const c of configs.configs ?? []) {
+    const snip = c.snippet ?? '';
+    if (/"env"\s*:\s*\{[^}]*"[A-Z0-9_]*(?:API_KEY|TOKEN|SECRET|KEY)[A-Z0-9_]*"\s*:/i.test(snip)) {
+      needsApiKey = true;
+      break;
+    }
+  }
+
+  if (needsApiKey === null) {
+    for (const c of configs.commands ?? []) {
+      if (/(?:-e\s+["']?[A-Z0-9_]*(?:TOKEN|KEY|SECRET)|--access-token|--api-key)/i.test(c.cmd)) {
+        needsApiKey = true;
+        break;
+      }
+    }
+  }
+
+  if (needsApiKey === null && /\b(get|obtain|create|generate)\s+(your\s+)?(an?\s+)?(api\s*key|access\s*token|personal\s+access\s+token)\b/i.test(readme)) {
+    needsApiKey = true;
+  }
+
+  if (needsApiKey === null && /\b(no\s+api\s+key|without\s+an?\s+api\s+key|no\s+authentication\s+(is\s+)?required)\b/i.test(readme)) {
+    needsApiKey = false;
+  }
+
+  // 本地运行：有本地安装命令或本地配置块
+  const runsLocal =
+    (configs.commands ?? []).some((c) => /^(npx|uvx|pip|npm|pnpm|bunx|docker)/.test(c.cmd)) ||
+    (configs.configs ?? []).some((c) => /"command"\s*:/.test(c.snippet ?? ''))
+      ? true
+      : null;
+
+  const networkAccess = /https?:\/\/|fetch\(|remote\s+server|\bsse\b|streamable/i.test(readme) ? true : null;
   const needsRoot = /\bsudo\b|\broot\s+(required|privilege)/i.test(readme) ? true : false;
 
   return { needs_api_key: needsApiKey, runs_local: runsLocal, network_access: networkAccess, needs_root: needsRoot };
@@ -248,30 +310,57 @@ export function detectSecurity(readme) {
 
 /* ───────────────────────── 传输方式 ───────────────────────── */
 
-export function detectTransport(readme) {
-  const out = [];
-  if (/stdio/i.test(readme)) out.push('stdio');
-  if (/\bsse\b/i.test(readme)) out.push('sse');
-  if (/streamable\s*http|http\s*transport/i.test(readme)) out.push('http');
-  return out.length ? out : ['stdio'];
+/**
+ * 传输方式。优先从配置块推断 —— 配置块里的 "url" / "command" 是硬事实，
+ * README 正文里提到 "sse" 可能只是在讲别人的方案。
+ */
+export function detectTransport(readme, configs = { configs: [] }) {
+  const out = new Set();
+
+  for (const c of configs.configs ?? []) {
+    const s = c.snippet ?? '';
+    if (/"url"\s*:/.test(s)) {
+      out.add(/"type"\s*:\s*"http"|streamable/i.test(s) ? 'http' : 'sse');
+    }
+    if (/"command"\s*:/.test(s)) out.add('stdio');
+  }
+
+  if (out.size === 0) {
+    if (/stdio/i.test(readme)) out.add('stdio');
+    if (/\bsse\b/i.test(readme)) out.add('sse');
+    if (/streamable\s*http/i.test(readme)) out.add('http');
+  }
+
+  return out.size ? [...out] : ['stdio'];
 }
 
 /* ───────────────────────── 分类 ───────────────────────── */
 
+/**
+ * 分类。先看 topics（作者自己打的标签，最准），再看 description 前 300 字。
+ *
+ * 规则顺序 = 具体到泛化：browser/data/cloud 这类具体领域排在 dev-tools 之前，
+ * 否则任何 README 里出现 "code" 都会被归到 dev-tools（早期版本就是这样，
+ * 6 个真实样本全被判成 dev-tools）。
+ */
 const CATEGORY_RULES = [
-  ['dev-tools', /\b(git|github|gitlab|code|repo|ide|debug|lint|test|build)\b/i],
-  ['browser', /\b(browser|playwright|puppeteer|scrape|crawl|selenium)\b/i],
-  ['data', /\b(database|sql|postgres|mysql|sqlite|mongo|redis|vector|qdrant|neo4j)\b/i],
-  ['cloud', /\b(aws|azure|gcp|kubernetes|docker|cloudflare|vercel|deploy)\b/i],
-  ['productivity', /\b(notion|slack|jira|linear|calendar|gmail|email|todo|obsidian)\b/i],
-  ['search', /\b(search|serp|rag|retrieval|embedding|knowledge)\b/i],
-  ['media', /\b(image|video|audio|pdf|ocr|design|figma)\b/i],
-  ['agent', /\b(agent|orchestrat|workflow|multi-agent|autonomous)\b/i],
+  ['browser', /\b(browser|playwright|puppeteer|selenium|web\s*automation|scrap\w*)\b/i],
+  ['data', /\b(database|postgres|postgresql|mysql|sqlite|mongodb?|redis|supabase|vector\s*(db|store)|qdrant|neo4j)\b/i],
+  ['cloud', /\b(aws|azure|gcp|google\s*cloud|kubernetes|k8s|docker|terraform|cloudflare|vercel)\b/i],
+  ['productivity', /\b(notion|slack|jira|linear|calendar|gmail|outlook|obsidian|todoist)\b/i],
+  ['search', /\b(web[-_\s]?search|search[-_\s]?engine|serp|rag|retrieval|embedding|knowledge[-_\s]?base|search)\b/i],
+  ['media', /\b(image|video|audio|pdf|ocr|figma|design|screenshot)\b/i],
+  ['dev-tools', /\b(github|gitlab|pull\s*request|issue\s*tracker|code\s*review|linter|debugger|repository)\b/i],
+  ['agent', /\b(agent|orchestrat|multi-agent|autonomous|workflow)\b/i],
 ];
 
 export function detectCategory(topics, description) {
-  const hay = `${(topics ?? []).join(' ')} ${description ?? ''}`;
-  for (const [cat, re] of CATEGORY_RULES) if (re.test(hay)) return cat;
+  const t = (topics ?? []).join(' ').toLowerCase();
+  for (const [cat, re] of CATEGORY_RULES) if (re.test(t)) return cat;
+
+  const d = (description ?? '').slice(0, 300);
+  for (const [cat, re] of CATEGORY_RULES) if (re.test(d)) return cat;
+
   return 'other';
 }
 
