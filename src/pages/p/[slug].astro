@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectView from '../../components/ProjectView.astro';
-import { ui, langPrefix } from '../../i18n/site';
+import { ui, langPrefix, LANGS, type Lang } from '../../i18n/site';
 import { projects, projectBySlug, localized, indexable, thinContent, dailyDates } from '../../lib/registry';
 
 export function getStaticPaths() {
@@ -19,6 +19,11 @@ const site = 'https://ai.dengwolai.com';
 const noindex = !indexable(p, lang) || thinContent(text);
 const title = `${p.repo.full_name} — ${t.siteName}`;
 const desc = text?.one_liner ?? p.repo.full_name;
+
+// hreflang 只指向真正可索引的语言版本 —— 否则会出现「alternate 指向 noindex 页」
+const altLangs: Lang[] = LANGS.map((l) => l.code).filter(
+  (code) => indexable(p, code) && !thinContent(localized(slug, code))
+);
 
 const pageUrl = `${site}${langPrefix(lang)}/p/${slug}/`;
 const jsonLd = [
@@ -46,6 +51,6 @@ const jsonLd = [
   },
 ];
 ---
-<Base lang={lang} path={`p/${slug}`} title={title} desc={desc} noindex={noindex} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
+<Base lang={lang} path={`p/${slug}`} title={title} desc={desc} noindex={noindex} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd} altLangs={altLangs}>
   <ProjectView p={p} lang={lang} />
 </Base>

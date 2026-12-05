@@ -1,0 +1,19 @@
+{
+  "slug": "microsoft--playwright-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-05T20:45:48.622Z",
+  "model": "deepseek-v4.1-flash (translated from zh)",
+  "readme_sha": null,
+  "one_liner": "Give the model a real browser, using the accessibility tree instead of screenshots to understand and operate pages.",
+  "problem": "Screenshot-only approaches are both slow and easily blocked by anti-bot measures, and the model still needs pixel-level reasoning to click the right button.",
+  "features": [
+    "Real Chromium operation",
+    "Accessibility tree snapshots",
+    "Forms and navigation"
+  ],
+  "source_quote": "Playwright MCP server: give LLMs a real browser through accessibility snapshots instead of screenshots.",
+  "quality": {
+    "grounded": false,
+    "review": "translated"
+  }
+}

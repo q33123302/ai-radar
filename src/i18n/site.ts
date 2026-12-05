@@ -31,11 +31,16 @@ export function langPrefix(lang: Lang): string {
   return LANG_MAP.get(lang)?.prefix ?? '';
 }
 
-/** 中文无前缀 → '/daily/2026-12-05/'；英文 → '/en/daily/2026-12-05/' */
+/**
+ * 中文无前缀 → '/daily/2026-12-05/'；英文 → '/en/daily/2026-12-05/'。
+ *
+ * **必须带尾斜杠**：Cloudflare Pages 的 build.format=directory 会把无尾斜杠的地址
+ * 308 重定向到带斜杠版本。内链少一个 `/`，用户每次点击和爬虫每次抓取都多一跳。
+ */
 function withPrefix(path: string, lang: Lang): string {
   const pre = langPrefix(lang);
-  const clean = path.replace(/^\/+/, '');
-  return clean ? `${pre}/${clean}` : `${pre || ''}/`;
+  const clean = path.replace(/^\/+/, '').replace(/\/+$/, '');
+  return clean ? `${pre}/${clean}/` : `${pre || ''}/`;
 }
 
 export const homeHref = (lang: Lang) => withPrefix('', lang);
@@ -45,16 +50,29 @@ export const catHref = (cat: string, lang: Lang) => withPrefix(`c/${cat}`, lang)
 export const clientHref = (client: string, lang: Lang) => withPrefix(`for/${client}`, lang);
 export const tagHref = (tag: string, lang: Lang) => withPrefix(`t/${tag}`, lang);
 
-/** hreflang 全组 + x-default（指向英文，与主站一致） */
-export function langAlternates(site: string, pathWithoutLeadingSlash = '') {
-  const clean = pathWithoutLeadingSlash.replace(/^\/+/, '');
+/**
+ * hreflang 全组 + x-default（指向英文，与主站一致）。
+ *
+ * `langs` 参数用来排除**不可索引**的语言版本：当某个语言页被标了 noindex，
+ * 却仍出现在其他语言的 alternate 里，Google 会认为 hreflang 互指关系被破坏。
+ * 调用方传入「该页在各语言下都可索引」的列表；默认全语种。
+ */
+export function langAlternates(site: string, pathWithoutLeadingSlash = '', langs?: Lang[]) {
+  // 注意区分 undefined 与空数组：undefined = 没传（默认全语种）；
+  // 空数组 = 明确「没有任何可索引语言」，此时不应回退，直接返回空组。
+  const allowed = langs === undefined ? LANGS.map((l) => l.code) : langs;
+  if (allowed.length === 0) return [];
+
+  const clean = pathWithoutLeadingSlash.replace(/^\/+/, '').replace(/\/+$/, '');
   const url = (lang: Lang) => {
     const pre = langPrefix(lang);
     return clean ? `${site}${pre}/${clean}/` : `${site}${pre || ''}/`;
   };
+  const xDefault = allowed.includes('en') ? 'en' : allowed[0];
+
   return [
-    ...LANGS.map((l) => ({ hreflang: l.hreflang, href: url(l.code) })),
-    { hreflang: 'x-default', href: url('en') },
+    ...allowed.map((code) => ({ hreflang: LANG_MAP.get(code)!.hreflang, href: url(code) })),
+    { hreflang: 'x-default', href: url(xDefault) },
   ];
 }
 
@@ -78,7 +96,19 @@ export const UI: Record<
       whyParas: string[];
       latestDaily: string;
     };
-    list: { title: string; desc: string; empty: string; countFmt: (n: number) => string };
+    list: {
+    title: string;
+    desc: string;
+    empty: string;
+    countFmt: (n: number) => string;
+    searchPlaceholder: string;
+    sortLabel: string;
+    sortStars: string;
+    sortScore: string;
+    sortUpdated: string;
+    noMatch: string;
+    clear: string;
+  };
     card: { stars: string; updated: string; license: string; view: string; noConfig: string };
     detail: {
       oneLiner: string;
@@ -128,12 +158,12 @@ export const UI: Record<
       catTitle: '按分类浏览',
       whyTitle: '为什么这不是又一个 GitHub 列表',
       whyParas: [
-        '大多数 MCP 目录站直接搬 GitHub 英文简介，你点进去还得自己翻 README 找配置。这里每条都经过四道门槛：README 完整、近期有提交、有可解析的配置块、简介不是空壳——过不了的不会出现在列表里。',
-        '每条项目页都带可一键复制的 mcpServers 配置、适用客户端标签、是否需要 API Key 与是否本地运行。不需要你先读完一篇英文 README 才知道能不能用。',
+        '大多数 MCP 目录站直接搬 GitHub 英文简介，你点进去还得自己翻 README 找配置。这里每条都经过四道门槛：README 完整、近期有提交、有可解析的配置块或安装命令、简介不是空壳——过不了的不会出现在列表里。',
+        '能直接配 mcpServers 的项目给出可粘贴的 JSON；纯 CLI 工具（仓库本身没有 JSON 配置）给出可执行的安装命令，并在卡片上标明。不需要你先读完一篇英文 README 才知道能不能用。',
       ],
       latestDaily: '查看最近一期每日汇总 →',
     },
-    list: { title: '项目列表', desc: '按分类、客户端与更新时间筛选', empty: '暂无符合条件的项目', countFmt: (n) => `共 ${n} 个项目` },
+    list: { title: '项目列表', desc: '按分类、客户端与更新时间筛选', empty: '暂无符合条件的项目', countFmt: (n) => `共 ${n} 个项目`, searchPlaceholder: '搜索项目名、分类或客户端…', sortLabel: '排序', sortStars: '按 Star', sortScore: '按质量分', sortUpdated: '按最近更新', noMatch: '没有匹配的项目', clear: '清除筛选' },
     card: { stars: 'Star', updated: '更新', license: '协议', view: '查看配置', noConfig: '配置待补' },
     detail: {
       oneLiner: '一句话说清',
@@ -190,12 +220,12 @@ export const UI: Record<
       catTitle: 'Browse by category',
       whyTitle: 'Why this is not another GitHub list',
       whyParas: [
-        'Most MCP directories copy the English GitHub blurb and leave you to dig through the README for config. Every entry here passes four gates: complete README, recent commits, a parseable config block, and a description that is not an empty shell. Fail any and it never reaches the list.',
-        'Each project page ships a copy-ready mcpServers block, client tags, and whether it needs an API key or runs locally. You do not have to read a full README to find out if it works.',
+        'Most MCP directories copy the English GitHub blurb and leave you to dig through the README for config. Every entry here passes four gates: complete README, recent commits, a parseable config block **or** install command, and a description that is not an empty shell. Fail any and it never reaches the list.',
+        'Projects with a JSON config get a paste-ready mcpServers block; pure CLI tools (no JSON in the repo) get a runnable install command, labelled as such on the card. You do not have to read a full README to find out if it works.',
       ],
       latestDaily: 'See the latest daily digest →',
     },
-    list: { title: 'Projects', desc: 'Filter by category, client and last update', empty: 'No projects match these filters', countFmt: (n) => `${n} projects` },
+    list: { title: 'Projects', desc: 'Filter by category, client and last update', empty: 'No projects match these filters', countFmt: (n) => `${n} projects`, searchPlaceholder: 'Search name, category or client…', sortLabel: 'Sort', sortStars: 'By stars', sortScore: 'By quality score', sortUpdated: 'By last update', noMatch: 'No matching projects', clear: 'Clear filters' },
     card: { stars: 'Stars', updated: 'Updated', license: 'License', view: 'View config', noConfig: 'Config pending' },
     detail: {
       oneLiner: 'In one line',
@@ -252,12 +282,12 @@ export const UI: Record<
       catTitle: 'カテゴリから探す',
       whyTitle: 'よくある GitHub リストとの違い',
       whyParas: [
-        '多くの MCP ディレクトリは英語の GitHub 説明文をそのまま載せるだけで、設定は README を自分で探す必要があります。当サイトは 4 つの基準（README が十分、最近のコミットあり、設定ブロックを抽出可能、説明が空でない）をすべて満たしたものだけを掲載します。',
-        '各プロジェクトページにはコピー可能な mcpServers 設定、対応クライアント、API キーの要否、ローカル実行かどうかを明記しています。英語の README を読み切らなくても使えるか判断できます。',
+        '多くの MCP ディレクトリは英語の GitHub 説明文をそのまま載せるだけで、設定は README を自分で探す必要があります。当サイトは 4 つの基準（README が十分、最近のコミットあり、設定ブロックまたはインストールコマンドを抽出可能、説明が空でない）をすべて満たしたものだけを掲載します。',
+        'mcpServers をそのまま貼れるプロジェクトには JSON を、JSON を持たない純粋な CLI ツールには実行可能なインストールコマンドを（カード上で区別して）掲載しています。英語の README を読み切らなくても使えるか判断できます。',
       ],
       latestDaily: '最新の日次まとめを見る →',
     },
-    list: { title: 'プロジェクト一覧', desc: 'カテゴリ・クライアント・更新日で絞り込み', empty: '条件に一致するプロジェクトがありません', countFmt: (n) => `全 ${n} 件` },
+    list: { title: 'プロジェクト一覧', desc: 'カテゴリ・クライアント・更新日で絞り込み', empty: '条件に一致するプロジェクトがありません', countFmt: (n) => `全 ${n} 件`, searchPlaceholder: '名前・カテゴリ・クライアントで検索…', sortLabel: '並び順', sortStars: 'スター順', sortScore: '品質スコア順', sortUpdated: '更新日順', noMatch: '一致するプロジェクトがありません', clear: '絞り込みを解除' },
     card: { stars: 'スター', updated: '更新', license: 'ライセンス', view: '設定を見る', noConfig: '設定未取得' },
     detail: {
       oneLiner: 'ひとことで言うと',
@@ -314,12 +344,12 @@ export const UI: Record<
       catTitle: '카테고리별 보기',
       whyTitle: '또 하나의 GitHub 목록이 아닌 이유',
       whyParas: [
-        '대부분의 MCP 디렉터리는 영어 GitHub 소개문만 그대로 옮겨 두고, 설정은 README에서 직접 찾아야 합니다. 이 사이트는 네 가지 기준(README 충실, 최근 커밋 존재, 설정 블록 추출 가능, 설명이 빈 껍데기가 아님)을 모두 통과한 항목만 게재합니다.',
-        '각 프로젝트 페이지에는 복사 가능한 mcpServers 설정, 지원 클라이언트, API 키 필요 여부, 로컬 실행 여부가 표시됩니다. 영어 README를 끝까지 읽지 않아도 쓸 수 있는지 판단할 수 있습니다.',
+        '대부분의 MCP 디렉터리는 영어 GitHub 소개문만 그대로 옮겨 두고, 설정은 README에서 직접 찾아야 합니다. 이 사이트는 네 가지 기준(README 충실, 최근 커밋 존재, 설정 블록 또는 설치 명령 추출 가능, 설명이 빈 껍데기가 아님)을 모두 통과한 항목만 게재합니다.',
+        'mcpServers를 바로 붙일 수 있는 프로젝트에는 JSON을, JSON이 없는 순수 CLI 도구에는 실행 가능한 설치 명령을 (카드에서 구분해) 제공합니다. 영어 README를 끝까지 읽지 않아도 쓸 수 있는지 판단할 수 있습니다.',
       ],
       latestDaily: '최신 일일 요약 보기 →',
     },
-    list: { title: '프로젝트 목록', desc: '카테고리·클라이언트·업데이트 기준 필터', empty: '조건에 맞는 프로젝트가 없습니다', countFmt: (n) => `총 ${n}개` },
+    list: { title: '프로젝트 목록', desc: '카테고리·클라이언트·업데이트 기준 필터', empty: '조건에 맞는 프로젝트가 없습니다', countFmt: (n) => `총 ${n}개`, searchPlaceholder: '이름·분류·클라이언트 검색…', sortLabel: '정렬', sortStars: '스타순', sortScore: '품질 점수순', sortUpdated: '최근 업데이트순', noMatch: '일치하는 프로젝트가 없습니다', clear: '필터 해제' },
     card: { stars: '스타', updated: '업데이트', license: '라이선스', view: '설정 보기', noConfig: '설정 미수집' },
     detail: {
       oneLiner: '한 줄 요약',

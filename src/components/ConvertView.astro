@@ -8,6 +8,7 @@
 import { ui, type Lang } from '../i18n/site';
 import { CONVERT_UI } from '../i18n/convert';
 import { FORMATS, RULE_FILES } from '../lib/convert';
+import { mdInline } from '../lib/md';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -27,7 +28,7 @@ const SAMPLE = '{\n  "mcpServers": {\n    "filesystem": {\n      "command": "npx
 ---
 <section class="hero">
   <h1>{c.h1}</h1>
-  <p class="lead">{c.lead}</p>
+  <p class="lead" set:html={mdInline(c.lead)}></p>
   <p class="muted">{c.privacy}</p>
 </section>
 

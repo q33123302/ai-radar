@@ -1,0 +1,19 @@
+{
+  "slug": "upstash--context7",
+  "lang": "ja",
+  "generated_at": "2026-12-05T20:45:38.905Z",
+  "model": "deepseek-v4.1-flash (translated from zh)",
+  "readme_sha": null,
+  "one_liner": "ライブラリ名とバージョンで最新ドキュメントを取得し、そのままコンテキストに挿入して、モデルが古い API の書き方を使うのを避けます。",
+  "problem": "モデルの学習データはある時点で止まっているため、新しいバージョンのライブラリのコードを書くときに、存在しなくなった関数を呼び出してしまうことがよくあります。",
+  "features": [
+    "バージョンごとにドキュメントを取得",
+    "コンテキストに自動挿入",
+    "主要なライブラリに対応"
+  ],
+  "source_quote": "Up-to-date code documentation for LLMs and AI code editors, injected straight into the prompt.",
+  "quality": {
+    "grounded": false,
+    "review": "translated"
+  }
+}

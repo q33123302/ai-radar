@@ -22,12 +22,14 @@ interface Props {
   latestDaily?: string | null;
   /** schema.org 结构化数据，单个对象或数组 */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** 可索引的语言版本；缺省全部。用于避免 hreflang 指向 noindex 页 */
+  altLangs?: Lang[];
 }
 
-const { lang, path, title, desc, noindex = false, latestDaily = null, jsonLd } = Astro.props;
+const { lang, path, title, desc, noindex = false, latestDaily = null, jsonLd, altLangs } = Astro.props;
 const t = ui(lang);
 const site = Astro.site?.origin ?? 'https://ai.dengwolai.com';
-const alternates = langAlternates(site, path);
+const alternates = langAlternates(site, path, altLangs);
 // canonical 必须与 hreflang 同形（带尾斜杠），否则 Cloudflare Pages 会 308，
 // 而 GSC 里 canonical 与实际 URL 不一致会被判为「重复网页」。
 const cleanPath = path.replace(/^\/+/, '').replace(/\/+$/, '');
@@ -50,8 +52,15 @@ const canonical = cleanPath
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={t.siteName} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={`${site}/og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={LANGS.find((l) => l.code === lang)?.htmlLang ?? 'zh-Hans'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={`${site}/og.png`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {jsonLd && (
       <script
         type="application/ld+json"

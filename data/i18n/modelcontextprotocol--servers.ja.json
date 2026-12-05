@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--servers",
+  "lang": "ja",
+  "generated_at": "2026-12-05T20:45:32.739Z",
+  "model": "deepseek-v4.1-flash (translated from zh)",
+  "readme_sha": null,
+  "one_liner": "公式リファレンス実装。AI が標準プロトコルを通じてローカルファイルの読み書き、Git コマンドの実行、Web ページの取得を行えるようにする。",
+  "problem": "モデル自体はあなたのディスクやリポジトリに触れることができないため、ローカルプロセスがファイルの読み書きをツールとして公開する必要がある。",
+  "features": [
+    "ファイルの読み書きとディレクトリ走査",
+    "Git 操作",
+    "Web ページの取得"
+  ],
+  "source_quote": "Reference implementations for the Model Context Protocol, including filesystem, git and fetch servers.",
+  "quality": {
+    "grounded": false,
+    "review": "translated"
+  }
+}

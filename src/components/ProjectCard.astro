@@ -16,7 +16,15 @@ const freshness = days <= 7 ? 'fresh' : days <= 60 ? 'warm' : 'cold';
 const summary = text?.one_liner ?? p.repo.full_name;
 const [owner, name] = p.repo.full_name.split('/');
 ---
-<article class="card">
+<article
+  class="card"
+  data-name={p.repo.full_name.toLowerCase()}
+  data-cat={p.category}
+  data-clients={(p.clients ?? []).join(' ')}
+  data-stars={p.metrics.stars}
+  data-score={p.gate.score}
+  data-updated={p.metrics.pushed_at}
+>
   <header class="card-head">
     <a class="card-title" href={projectHref(p.slug, lang)}>{name}</a>
     <span class={`badge tier-${p.gate.tier.toLowerCase()}`}>{p.gate.tier}</span>

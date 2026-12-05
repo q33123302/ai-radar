@@ -1,0 +1,19 @@
+{
+  "slug": "upstash--context7",
+  "lang": "en",
+  "generated_at": "2026-12-05T20:45:36.707Z",
+  "model": "deepseek-v4.1-flash (translated from zh)",
+  "readme_sha": null,
+  "one_liner": "Pull the latest docs by library name and version and drop them straight into the context, so the model avoids outdated API usage.",
+  "problem": "Model training data stops at a certain point in time, so when writing code for newer library versions it often calls functions that no longer exist.",
+  "features": [
+    "Fetch docs by version",
+    "Automatically inject into context",
+    "Supports mainstream libraries"
+  ],
+  "source_quote": "Up-to-date code documentation for LLMs and AI code editors, injected straight into the prompt.",
+  "quality": {
+    "grounded": false,
+    "review": "translated"
+  }
+}

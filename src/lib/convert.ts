@@ -5,11 +5,14 @@
  *    Claude Desktop / Claude Code / Cursor / Gemini → JSON 的 `mcpServers`
  *    VS Code                                       → JSON 的 `servers`（键名不同！）
  *    Codex                                         → TOML 的 `[mcp_servers.x]`
+ *    远程地址字段名：Windsurf 用 serverUrl，Gemini CLI 用 httpUrl，其余用 url
  *
  * 格式表带 verified 日期：这几家 2025 年改过至少两轮（Codex 从 config.json 迁到
  * config.toml，Cursor 从 .cursorrules 迁到 .cursor/rules/*.mdc）。
  * 硬编码不写日期，三个月后就是错的。
  */
+
+import { serversToToml, parseTomlServers } from './toml';
 
 export interface FormatDef {
   id: string;
@@ -17,6 +20,14 @@ export interface FormatDef {
   file: string;
   syntax: 'json' | 'toml';
   rootKey: 'mcpServers' | 'servers' | 'toml';
+  /**
+   * 远程服务地址字段名。各家不一样：
+   *   Claude / Cursor / VS Code / Codex → url
+   *   Windsurf                          → serverUrl
+   *   Gemini CLI                        → httpUrl
+   * 早期四个 JSON 目标都写死 url，导致转换结果完全一致、粘过去不生效。
+   */
+  remoteKey: 'url' | 'serverUrl' | 'httpUrl';
   verified: string;
 }
 
@@ -27,6 +38,7 @@ export const FORMATS: FormatDef[] = [
     file: 'claude_desktop_config.json（桌面版）· .mcp.json（Claude Code 项目级）',
     syntax: 'json',
     rootKey: 'mcpServers',
+    remoteKey: 'url',
     verified: '2026-12-05',
   },
   {
@@ -35,6 +47,7 @@ export const FORMATS: FormatDef[] = [
     file: '.cursor/mcp.json（项目级）· ~/.cursor/mcp.json（全局）',
     syntax: 'json',
     rootKey: 'mcpServers',
+    remoteKey: 'url',
     verified: '2026-12-05',
   },
   {
@@ -43,6 +56,7 @@ export const FORMATS: FormatDef[] = [
     file: '.vscode/mcp.json',
     syntax: 'json',
     rootKey: 'servers',
+    remoteKey: 'url',
     verified: '2026-12-05',
   },
   {
@@ -51,6 +65,7 @@ export const FORMATS: FormatDef[] = [
     file: '~/.codex/config.toml',
     syntax: 'toml',
     rootKey: 'toml',
+    remoteKey: 'url',
     verified: '2026-12-05',
   },
   {
@@ -59,6 +74,7 @@ export const FORMATS: FormatDef[] = [
     file: '~/.gemini/settings.json',
     syntax: 'json',
     rootKey: 'mcpServers',
+    remoteKey: 'httpUrl',
     verified: '2026-12-05',
   },
   {
@@ -67,12 +83,12 @@ export const FORMATS: FormatDef[] = [
     file: '~/.codeium/windsurf/mcp_config.json',
     syntax: 'json',
     rootKey: 'mcpServers',
+    remoteKey: 'serverUrl',
     verified: '2026-12-05',
   },
 ];
 
-/** 规则文件（Markdown 类）在各工具里的位置。内容是纯文本，不转换，只告诉用户放哪。 */
-export const RULE_FILES: { tool: string; path: string; note: string }[] = [
+/** 规则文件（Markdown 类）在各工具里的位置。内容是纯文本，不转换，只告诉用户放哪。 */export const RULE_FILES: { tool: string; path: string; note: string }[] = [
   { tool: 'Claude Code', path: 'CLAUDE.md', note: '项目根目录；也读 ~/.claude/CLAUDE.md' },
   { tool: 'Codex CLI', path: 'AGENTS.md', note: '项目根目录；Codex 认这个，不认 CLAUDE.md' },
   { tool: 'Cursor', path: '.cursor/rules/*.mdc', note: '旧的 .cursorrules 仍兼容，但新格式是 mdc 目录' },
@@ -111,47 +127,7 @@ function parseJsonLoose(text: string): unknown | null {
   }
 }
 
-/** 极简 TOML 解析：只认 [mcp_servers.x] 与 key = value */
-function parseToml(text: string): Servers {
-  const servers: Servers = {};
-  let cur: Record<string, unknown> | null = null;
-
-  for (const raw of text.split('\n')) {
-    const line = raw.trim();
-    if (!line || line.startsWith('#')) continue;
-
-    const section = line.match(/^\[mcp_servers\.([^\]]+)\]$/);
-    if (section) {
-      cur = {};
-      servers[section[1]] = cur;
-      continue;
-    }
-    if (!cur) continue;
-
-    const kv = line.match(/^([A-Za-z0-9_.]+)\s*=\s*(.+)$/);
-    if (!kv) continue;
-
-    const key = kv[1];
-    const rawVal = kv[2].trim();
-    let val: unknown;
-    try {
-      val = JSON.parse(rawVal);
-    } catch {
-      val = rawVal.replace(/^["']|["']$/g, '');
-    }
-
-    // env.XXX = "v" → { env: { XXX: "v" } }
-    if (key.startsWith('env.')) {
-      const envKey = key.slice(4);
-      const env = (cur.env ?? {}) as Record<string, unknown>;
-      env[envKey] = val;
-      cur.env = env;
-    } else {
-      cur[key] = val;
-    }
-  }
-  return servers;
-}
+/** 极简 TOML 解析：只认 [mcp_servers.x] 与 [mcp_servers.x.env] 子表 */
 
 export function parseInput(text: string): ParseResult {
   const t = text.trim();
@@ -170,7 +146,7 @@ export function parseInput(text: string): ParseResult {
   }
 
   if (/\[mcp_servers\./.test(t)) {
-    const servers = parseToml(t);
+    const servers = parseTomlServers(t) as Servers;
     if (!Object.keys(servers).length) {
       return { ok: false, servers: {}, syntax: 'toml', error: 'no-servers' };
     }
@@ -182,33 +158,26 @@ export function parseInput(text: string): ParseResult {
 
 /* ───────────────────── 输出 ───────────────────── */
 
-function toToml(servers: Servers): string {
-  const out: string[] = [];
-  for (const [name, def] of Object.entries(servers)) {
-    const key = name.replace(/[^a-zA-Z0-9_-]/g, '_');
-    out.push(`[mcp_servers.${key}]`);
-    for (const [k, v] of Object.entries(def ?? {})) {
-      if (k === 'env' && v && typeof v === 'object') {
-        for (const [ek, ev] of Object.entries(v as Record<string, unknown>)) {
-          out.push(`env.${ek} = ${JSON.stringify(ev)}`);
-        }
-      } else {
-        out.push(`${k} = ${JSON.stringify(v)}`);
-      }
-    }
-    out.push('');
-  }
-  return out.join('\n').trim();
-}
-
 export function renderOutput(servers: Servers, formatId: string): { text: string; format: 'json' | 'toml' } {
   const fmt = FORMATS.find((f) => f.id === formatId) ?? FORMATS[0];
 
   if (fmt.syntax === 'toml') {
-    return { text: toToml(servers), format: 'toml' };
+    return { text: serversToToml(servers), format: 'toml' };
   }
+
+  // 远程服务的地址字段名各家不同，必须按目标客户端改名，否则「转换成功但粘过去不生效」
+  const mapped: Servers = {};
+  for (const [name, def] of Object.entries(servers)) {
+    const d = { ...(def ?? {}) } as Record<string, unknown>;
+    if (typeof d.url === 'string' && fmt.remoteKey !== 'url') {
+      d[fmt.remoteKey] = d.url;
+      delete d.url;
+    }
+    mapped[name] = d;
+  }
+
   return {
-    text: JSON.stringify({ [fmt.rootKey]: servers }, null, 2),
+    text: JSON.stringify({ [fmt.rootKey]: mapped }, null, 2),
     format: 'json',
   };
 }

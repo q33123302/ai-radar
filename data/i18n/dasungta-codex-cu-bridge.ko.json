@@ -1,0 +1,19 @@
+{
+  "slug": "dasungta-codex-cu-bridge",
+  "lang": "ko",
+  "generated_at": "2026-12-05T20:44:39.344Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "efaef1d7ee54c7b8531d7b83d8d547b3e1c21033",
+  "one_liner": "Codex 컴퓨터 유즈를 재사용하는 제로 의존성 브리지",
+  "problem": "이것이 없으면 각 에이전트가 로컬 Codex 네이티브 macOS Computer Use 엔진을 직접 호출할 수 없고, 제로 Token과 허용 목록 제어도 없다.",
+  "features": [
+    "Codex Token 소모 제로",
+    "단일 파일, npm 의존성 없음",
+    "Touch ID 허용 목록"
+  ],
+  "source_quote": "ChatGPT cua_node -> SkyComputerUseService（macOS AX + 截屏）",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

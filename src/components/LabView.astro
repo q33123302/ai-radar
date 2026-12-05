@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Lang } from '../i18n/site';
 import { LAB_UI } from '../i18n/lab';
+import { mdInline } from '../lib/md';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -91,12 +92,12 @@ const summaryLines = data
 
     <h2 class="sec">{l.findingsTitle}</h2>
     <div class="why">
-      {l.findings.map((f) => <p set:html={f} />)}
+      {l.findings.map((f) => <p set:html={mdInline(f)} />)}
     </div>
 
     <h2 class="sec">{l.methodTitle}</h2>
     <div class="why">
-      {l.method.map((m) => <p set:html={m} />)}
+      {l.method.map((m) => <p set:html={mdInline(m)} />)}
     </div>
     <p class="muted"><code>{l.rerun}</code></p>
   </>

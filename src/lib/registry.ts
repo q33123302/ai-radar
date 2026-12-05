@@ -144,13 +144,16 @@ export function indexable(p: Project, lang: Lang): boolean {
  * 薄页兜底：正文去重后不足阈值 → 不索引。
  *
  * 阈值按语种给，不按字符数一刀切：中文/日文/韩文一个汉字承载的信息量约等于
- * 英文 2 个字符，用同一个 300 字符阈值会把正常的中文摘要全判成薄页。
+ * 英文 2 个字符，用同一个阈值会把正常的中文摘要全判成薄页。
+ *
+ * 72 / 180 是实测调下来的：一条合格的摘要 = 一句话（约 20 字）+ 问题说明（约 30 字）
+ * + 3 个功能点（约 25 字）≈ 75 字，卡 80 会把刚好合格的判死（xerj 76 字就被误杀）。
  */
 export function thinContent(text: LocalizedText | null): boolean {
   if (!text) return true;
   const body = [text.one_liner, text.problem, ...(text.features ?? [])].join('');
   const n = body.replace(/\s+/g, '').length;
-  const min = text.lang === 'en' ? 200 : 80;
+  const min = text.lang === 'en' ? 180 : 72;
   return n < min;
 }
 

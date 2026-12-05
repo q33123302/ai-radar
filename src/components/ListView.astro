@@ -1,5 +1,5 @@
 ---
-/** 列表视图：全部项目 / 分类 / 客户端 / 标签 共用。 */
+/** 列表视图：全部项目 / 分类 / 客户端 / 标签 共用，带前端筛选与排序。 */
 import { ui, type Lang } from '../i18n/site';
 import type { Project } from '../lib/registry';
 import { localized } from '../lib/registry';
@@ -21,10 +21,75 @@ const t = ui(lang);
   <p class="counter">{t.list.countFmt(list.length)}</p>
 </section>
 
+<div class="filters">
+  <input id="flt-q" type="search" placeholder={t.list.searchPlaceholder} aria-label={t.list.searchPlaceholder} />
+  <label class="filter-sort">
+    <span>{t.list.sortLabel}</span>
+    <select id="flt-sort">
+      <option value="stars">{t.list.sortStars}</option>
+      <option value="score">{t.list.sortScore}</option>
+      <option value="updated">{t.list.sortUpdated}</option>
+    </select>
+  </label>
+  <span class="muted" id="flt-count"></span>
+  <button id="flt-clear" type="button">{t.list.clear}</button>
+</div>
+
 {list.length === 0 ? (
   <p class="muted">{t.list.empty}</p>
 ) : (
-  <div class="grid">
-    {list.map((p) => <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} />)}
-  </div>
+  <>
+    <div class="grid" id="flt-list">
+      {list.map((p) => <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} />)}
+    </div>
+    <p class="muted" id="flt-empty" hidden>{t.list.noMatch}</p>
+  </>
 )}
+
+<script>
+  const q = document.getElementById('flt-q') as HTMLInputElement | null;
+  const sort = document.getElementById('flt-sort') as HTMLSelectElement | null;
+  const list = document.getElementById('flt-list');
+  const empty = document.getElementById('flt-empty');
+  const count = document.getElementById('flt-count');
+  const clear = document.getElementById('flt-clear');
+
+  if (q && sort && list && empty && count && clear) {
+    const cards = Array.from(list.querySelectorAll<HTMLElement>('.card'));
+
+    const apply = () => {
+      const term = q.value.trim().toLowerCase();
+      let shown = 0;
+
+      for (const card of cards) {
+        const hay = `${card.dataset.name ?? ''} ${card.dataset.cat ?? ''} ${card.dataset.clients ?? ''}`.toLowerCase();
+        const ok = !term || hay.includes(term);
+        card.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      }
+
+      const key = sort.value;
+      const ordered = cards.slice().sort((a, b) => {
+        if (key === 'stars') return Number(b.dataset.stars ?? 0) - Number(a.dataset.stars ?? 0);
+        if (key === 'score') return Number(b.dataset.score ?? 0) - Number(a.dataset.score ?? 0);
+        return (b.dataset.updated ?? '').localeCompare(a.dataset.updated ?? '');
+      });
+      ordered.forEach((card, i) => {
+        card.style.order = String(i);
+      });
+
+      count.textContent = `${shown} / ${cards.length}`;
+      empty.hidden = shown > 0;
+    };
+
+    q.addEventListener('input', apply);
+    sort.addEventListener('change', apply);
+    clear.addEventListener('click', () => {
+      q.value = '';
+      apply();
+      q.focus();
+    });
+
+    apply();
+  }
+</script>

@@ -2,8 +2,8 @@
 import Base from '../../../layouts/Base.astro';
 import ListView from '../../../components/ListView.astro';
 import { ui, type Lang } from '../../../i18n/site';
-import { byTag, dailyDates } from '../../../lib/registry';
-import { tagPages } from '../../../lib/urls';
+import { projects, dailyDates } from '../../../lib/registry';
+import { tagPages, normalizeTag } from '../../../lib/urls';
 
 export function getStaticPaths() {
   const langs: Lang[] = ['en', 'ja', 'ko'];
@@ -13,7 +13,9 @@ export function getStaticPaths() {
 
 const { lang, tag } = Astro.params as { lang: Lang; tag: string };
 const t = ui(lang);
-const list = (byTag().get(tag) ?? []).sort((a, b) => b.metrics.stars - a.metrics.stars);
+const list = projects()
+  .filter((p) => (p.tags ?? []).some((x) => normalizeTag(x) === tag))
+  .sort((a, b) => b.metrics.stars - a.metrics.stars);
 ---
 <Base lang={lang} path={`t/${tag}`} title={`#${tag} — ${t.siteName}`} desc={`#${tag} · ${t.list.desc}`} latestDaily={dailyDates()[0] ?? null}>
   <ListView lang={lang} heading={`#${tag}`} sub={t.list.desc} list={list} />

@@ -1,0 +1,19 @@
+{
+  "slug": "microsoft--playwright-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-05T20:45:53.339Z",
+  "model": "deepseek-v4.1-flash (translated from zh)",
+  "readme_sha": null,
+  "one_liner": "실제 브라우저를 모델에 제공하고, 스크린샷 대신 접근성 트리로 페이지를 이해하고 조작합니다.",
+  "problem": "순수 스크린샷 방식은 느릴 뿐 아니라 안티 크롤링에 쉽게 막히고, 모델이 버튼을 정확히 클릭하려면 픽셀 수준 추론이 필요합니다.",
+  "features": [
+    "실제 Chromium 조작",
+    "접근성 트리 스냅샷",
+    "폼과 내비게이션"
+  ],
+  "source_quote": "Playwright MCP server: give LLMs a real browser through accessibility snapshots instead of screenshots.",
+  "quality": {
+    "grounded": false,
+    "review": "translated"
+  }
+}

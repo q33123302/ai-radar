@@ -12,6 +12,7 @@
  */
 
 import type { Project } from './registry';
+import { serversToToml } from './toml';
 
 export const BUILDER_CLIENTS = ['claude-code', 'cursor', 'codex', 'vscode'] as const;
 export type BuilderClient = (typeof BUILDER_CLIENTS)[number];
@@ -54,6 +55,7 @@ export interface BuilderItem {
   owner: string;
   category: string;
   clients: string[];
+  transport: string[];
   tool_count: number | null;
   configs: { client: string; format: string; snippet: string }[];
   commands: { label: string; cmd: string }[];
@@ -70,6 +72,7 @@ export function toBuilderItem(p: Project): BuilderItem {
     owner,
     category: p.category,
     clients: p.clients,
+    transport: p.transport ?? [],
     tool_count: p.tool_count ?? null,
     configs: p.install.configs,
     commands: p.install.commands,
@@ -80,13 +83,23 @@ export function toBuilderItem(p: Project): BuilderItem {
 }
 
 /**
- * 客户端兼容：claude-code 与 claude-desktop 共用同一份 MCP 配置格式，
- * 所以标了 claude-desktop 的项目对 claude-code 用户同样可用。
+ * 客户端兼容判定。
+ *
+ * Codex 是个特例：抓取端从来不会给项目打 `codex` 标签（它不是一个 MCP 客户端品牌，
+ * 而是一个能跑任意 CLI 的 agent），所以只查 `clients.includes('codex')` 永远 0 结果。
+ * 正确的判据是「能不能通过 CLI 跑」+「传输方式是否被支持」。
  */
 function supportsClient(item: BuilderItem, client: BuilderClient): boolean {
   if (item.clients.includes(client)) return true;
   if (client === 'claude-code' && item.clients.includes('claude-desktop')) return true;
   if (client === 'vscode' && item.clients.includes('cursor')) return true; // 同为 JSON mcpServers 系
+
+  if (client === 'codex') {
+    if (item.clients.includes('cli')) return true;
+    const t = item.transport ?? [];
+    if (t.includes('stdio') || t.includes('http')) return true;
+  }
+
   return false;
 }
 
@@ -163,33 +176,13 @@ export function mergeServers(items: BuilderItem[]): { servers: Record<string, un
   return { servers, missing };
 }
 
-/** 把 server 定义转成 TOML（Codex 的 ~/.codex/config.toml 格式） */
-function toToml(servers: Record<string, unknown>): string {
-  const lines: string[] = [];
-  for (const [name, raw] of Object.entries(servers)) {
-    const s = raw as Record<string, unknown>;
-    lines.push(`[mcp_servers.${name.replace(/[^a-zA-Z0-9_-]/g, '_')}]`);
-    if (typeof s.command === 'string') lines.push(`command = ${JSON.stringify(s.command)}`);
-    if (Array.isArray(s.args)) lines.push(`args = ${JSON.stringify(s.args)}`);
-    if (typeof s.url === 'string') lines.push(`url = ${JSON.stringify(s.url)}`);
-    if (typeof s.type === 'string') lines.push(`type = ${JSON.stringify(s.type)}`);
-    if (s.env && typeof s.env === 'object') {
-      for (const [k, v] of Object.entries(s.env as Record<string, string>)) {
-        lines.push(`env.${k} = ${JSON.stringify(v)}`);
-      }
-    }
-    lines.push('');
-  }
-  return lines.join('\n').trim();
-}
-
 /**
  * 按目标客户端输出配置文本。
  *
  * 各家的真实差异（这是互转器存在的理由）：
  *   Claude / Cursor / Gemini  → JSON 的 `mcpServers`
  *   VS Code                   → JSON 的 `servers`（不是 mcpServers）
- *   Codex                     → TOML 的 `[mcp_servers.x]`
+ *   Codex                     → TOML 的 `[mcp_servers.x]`（headers 必须转成 http_headers 内联表）
  */
 export function renderConfig(
   items: BuilderItem[],
@@ -198,7 +191,7 @@ export function renderConfig(
   const { servers, missing } = mergeServers(items);
 
   if (client === 'codex') {
-    return { text: toToml(servers), format: 'toml', missing };
+    return { text: serversToToml(servers), format: 'toml', missing };
   }
   if (client === 'vscode') {
     return { text: JSON.stringify({ servers }, null, 2), format: 'json', missing };

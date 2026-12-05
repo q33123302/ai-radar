@@ -210,12 +210,27 @@ export function extractConfig(readme) {
 
     // 安装命令
     if (/^(bash|sh|shell|console|zsh|powershell|cmd)$/.test(lang) || /^(npx|uvx|pip|docker|claude)\b/m.test(body)) {
-      for (const line of body.split('\n')) {
-        const cmd = line.replace(/^\$\s*/, '').trim();
-        if (/^(npx|uvx|pip3?|docker|claude mcp add|npm i|pnpm dlx|bunx)\b/.test(cmd) && !seenCmd.has(cmd)) {
-          seenCmd.add(cmd);
-          commands.push({ label: cmd.split(/\s+/)[0], cmd });
-        }
+      /**
+       * 先合并 `\` 续行，再按行切。
+       *
+       * 不合并的话，多行命令会被切成半截：README 里写成
+       *   docker run -d -p 3000:3000 \
+       *     -v data:/data image
+       * 的条目，提取出来只有 `docker run -d -p 3000:3000 \` —— 复制出去跑不了。
+       * 实测约 25% 的项目受影响。
+       */
+      const joined = body.replace(/\\\s*\n\s*/g, ' ');
+
+      for (const rawLine of joined.split('\n')) {
+        const cmd = rawLine.replace(/^\$\s*/, '').trim();
+        if (!/^(npx|uvx|pip3?|docker|claude mcp add|npm i|pnpm dlx|bunx)\b/.test(cmd)) continue;
+        // 带省略号的命令是 README 里的示意写法，不是可执行命令
+        if (/(…|\.\.\.)\s*$/.test(cmd)) continue;
+        // 只有动词没有参数的残句也丢掉
+        if (cmd.split(/\s+/).length < 2) continue;
+        if (seenCmd.has(cmd)) continue;
+        seenCmd.add(cmd);
+        commands.push({ label: cmd.split(/\s+/)[0], cmd });
       }
     }
   }

@@ -10,6 +10,7 @@ import { ui, projectHref, type Lang } from '../i18n/site';
 import { BUILDER_UI } from '../i18n/builder';
 import { projects } from '../lib/registry';
 import { BUILDER_CLIENTS, SCENARIOS, toBuilderItem, recommend, renderConfig } from '../lib/builder';
+import { mdInline } from '../lib/md';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -63,7 +64,7 @@ const json = JSON.stringify(payload).replace(/<\//g, '<\\/');
 ---
 <section class="hero">
   <h1>{b.h1}</h1>
-  <p class="lead">{b.lead}</p>
+  <p class="lead" set:html={mdInline(b.lead)}></p>
 </section>
 
 <div class="builder">
@@ -89,7 +90,7 @@ const json = JSON.stringify(payload).replace(/<\//g, '<\\/');
     <div class="builder-head">
       <h2 id="result-title"></h2>
       <p class="token-line" id="token-line"></p>
-      <p class="muted" id="token-caveat">{b.tokenCaveat}</p>
+      <p class="muted" id="token-caveat" set:html={mdInline(b.tokenCaveat)}></p>
       <p class="muted" id="token-unknown" hidden></p>
     </div>
 
@@ -109,7 +110,7 @@ const json = JSON.stringify(payload).replace(/<\//g, '<\\/');
 <section>
   <h2 class="sec">{b.whyTitle}</h2>
   <div class="why">
-    {b.whyParas.map((p) => <p>{p}</p>)}
+    {b.whyParas.map((p) => <p set:html={mdInline(p)} />)}
   </div>
 </section>
 

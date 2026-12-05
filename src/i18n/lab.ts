@@ -83,7 +83,7 @@ export const LAB_UI: Record<
       '结果写入 `data/lab.json`，本页直接读它 —— 页面上看到的就是解析器输出的原样。',
       '`tool_count` 只数 README 的 Tools 段里**最外层**列表项。playwright 数出 72、github 数出 97，而实际工具数分别约 21 与 40+ —— 部分 README 把子分类也列成条目。这个字段只作量级参考，不用于精确计费。',
     ],
-    rerun: '重新生成：`node scripts/radar/lab.mjs`',
+    rerun: '重新生成：node scripts/radar/lab.mjs',
   },
   en: {
     nav: 'Benchmark',
@@ -128,7 +128,7 @@ export const LAB_UI: Record<
       'Results land in `data/lab.json`; this page reads that file directly, so what you see is the parser output verbatim.',
       '`tool_count` counts only the **outermost** list items in a README’s Tools section. Playwright counts 72 and GitHub counts 97, while their real tool counts are roughly 21 and 40+ — some READMEs list subcategories as entries too. Treat this field as an order-of-magnitude signal, not for exact accounting.',
     ],
-    rerun: 'Regenerate: `node scripts/radar/lab.mjs`',
+    rerun: 'Regenerate: node scripts/radar/lab.mjs',
   },
   ja: {
     nav: '実測',
@@ -173,7 +173,7 @@ export const LAB_UI: Record<
       '結果は `data/lab.json` に書き出し、このページはそれを直接読みます。表示はパーサー出力そのままです。',
       '`tool_count` は README の Tools 節の**最外層**リスト項目だけを数えます。playwright は 72、github は 97 と数えられますが、実際のツール数はそれぞれ約 21 と 40+ です —— 一部の README はサブカテゴリも項目として列挙するためです。この値は桁感の参考であり、厳密な計測には使えません。',
     ],
-    rerun: '再生成：`node scripts/radar/lab.mjs`',
+    rerun: '再生成：node scripts/radar/lab.mjs',
   },
   ko: {
     nav: '실측',
@@ -218,6 +218,6 @@ export const LAB_UI: Record<
       '결과는 `data/lab.json`에 기록되고 이 페이지가 그대로 읽습니다.',
       '`tool_count`는 README의 Tools 절에서 **가장 바깥쪽** 목록 항목만 셉니다. playwright는 72, github은 97로 세어지지만 실제 도구 수는 각각 약 21과 40+입니다 — 일부 README가 하위 분류까지 항목으로 나열하기 때문입니다. 이 값은 자릿수 참고용이며 정확한 계산에는 쓸 수 없습니다.',
     ],
-    rerun: '재생성: `node scripts/radar/lab.mjs`',
+    rerun: '재생성: node scripts/radar/lab.mjs',
   },
 };

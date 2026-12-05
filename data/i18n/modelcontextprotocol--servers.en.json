@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--servers",
+  "lang": "en",
+  "generated_at": "2026-12-05T20:45:30.753Z",
+  "model": "deepseek-v4.1-flash (translated from zh)",
+  "readme_sha": null,
+  "one_liner": "Official reference implementation that lets AI read and write local files, run Git commands, and fetch web pages through a standard protocol.",
+  "problem": "The model itself cannot touch your disk or repositories; a local process must expose file read/write as tools.",
+  "features": [
+    "File read/write and directory traversal",
+    "Git operations",
+    "Web scraping"
+  ],
+  "source_quote": "Reference implementations for the Model Context Protocol, including filesystem, git and fetch servers.",
+  "quality": {
+    "grounded": false,
+    "review": "translated"
+  }
+}

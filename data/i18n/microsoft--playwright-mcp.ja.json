@@ -1,0 +1,19 @@
+{
+  "slug": "microsoft--playwright-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-05T20:45:51.203Z",
+  "model": "deepseek-v4.1-flash (translated from zh)",
+  "readme_sha": null,
+  "one_liner": "実際のブラウザをモデルに渡し、スクリーンショットではなくアクセシビリティツリーでページを理解し操作する。",
+  "problem": "スクリーンショットのみの手法は遅く、アンチボット対策に妨げられやすく、モデルがボタンを正しくクリックするにはピクセル単位の推論が必要になる。",
+  "features": [
+    "実際の Chromium 操作",
+    "アクセシビリティツリーのスナップショット",
+    "フォームとナビゲーション"
+  ],
+  "source_quote": "Playwright MCP server: give LLMs a real browser through accessibility snapshots instead of screenshots.",
+  "quality": {
+    "grounded": false,
+    "review": "translated"
+  }
+}

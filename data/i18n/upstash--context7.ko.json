@@ -1,0 +1,19 @@
+{
+  "slug": "upstash--context7",
+  "lang": "ko",
+  "generated_at": "2026-12-05T20:45:41.570Z",
+  "model": "deepseek-v4.1-flash (translated from zh)",
+  "readme_sha": null,
+  "one_liner": "라이브러리 이름과 버전에 따라 최신 문서를 가져와 컨텍스트에 직접 넣어, 모델이 구식 API 사용법을 쓰는 것을 방지합니다.",
+  "problem": "모델 학습 데이터가 특정 시점에 멈춰 있어, 최신 버전 라이브러리의 코드를 작성할 때 이미 존재하지 않는 함수를 호출하는 경우가 많습니다.",
+  "features": [
+    "버전별 문서 가져오기",
+    "컨텍스트 자동 주입",
+    "주요 라이브러리 지원"
+  ],
+  "source_quote": "Up-to-date code documentation for LLMs and AI code editors, injected straight into the prompt.",
+  "quality": {
+    "grounded": false,
+    "review": "translated"
+  }
+}
