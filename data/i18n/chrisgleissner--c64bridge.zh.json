@@ -1,13 +1,17 @@
 {
   "slug": "chrisgleissner--c64bridge",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.501Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:05:32.512Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "04f921b4eecd09692a413cea8b7ee7496be733a0",
-  "one_liner": "MCP server to control and program the Commodore 64 Ultimate,",
-  "problem": "MCP server to control and program the Commodore 64 Ultimate, Ultimate 64, Ultimate II, or VICE.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "把 VICE 模拟器或 Ultimate 硬件接入编码智能体的 MCP 服务器",
+  "problem": "没有它，编码智能体无法在 C64 上运行程序、读屏幕或内存、设断点来验证和修复代码，也无法操作真实硬件。",
+  "features": [
+    "运行程序并调试",
+    "上传程序、挂载磁盘",
+    "制作并播放 SID 音乐"
+  ],
+  "source_quote": "C64 Bridge is a Model Context Protocol (MCP) server that connects coding agents such as Claude Code and Codex to the VICE emulator or to Ultimate hardware.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

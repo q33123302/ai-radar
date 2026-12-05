@@ -1,0 +1,19 @@
+{
+  "slug": "goldziher--basemind",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:03:51.745Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "05fb45debc742c4f538c62fb29c3486a5ca909b2",
+  "one_liner": "코딩 agent를 위한 코드·git·문서·메모리 로컬 인덱스, MCP와 CLI로 제공",
+  "problem": "이것이 없으면 agent가 파일 전체를 열고 grep해야 해 토큰을 낭비하고 구조를 얻지 못한다.",
+  "features": [
+    "개요와 심볼 단위로 읽기",
+    "결과에 경로와 행 번호 표기",
+    "코드·git·문서·메모리 통합 검색"
+  ],
+  "source_quote": "An agent reads a file's outline, one symbol's body or a list of call sites instead of opening and grepping whole files.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

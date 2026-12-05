@@ -1,0 +1,19 @@
+{
+  "slug": "reticlehq--reticle",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:00:24.002Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b8b0a6fd1f835b192ee2c278d9b2675d5a532d1a",
+  "one_liner": "AI 에이전트의 '완료' 주장을 실제 앱에서 검증하고 근거와 함께 판정을 반환한다",
+  "problem": "이것이 없으면 에이전트의 변경이 실제로 동작하는지 확인할 수 없어, 자기 보고만 남는다.",
+  "features": [
+    "실제 브라우저·데스크톱 구동",
+    "pass·fail·cannot tell 판정",
+    "근거와 file:line 제시"
+  ],
+  "source_quote": "It drives the real app, in your browser or on your desktop, and reads what happened. Then it returns a verdict, **pass · fail · cannot tell**, with the evidence.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "neumyor--openswarm",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:06:45.049Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "16d42cdebd718f7908adad24a7d1a9d470e83cfc",
+  "one_liner": "Adds swarm mode to your coding agent, turning one agent into a team",
+  "problem": "A single agent works through a big task one step at a time, its context fills with everything it has read, and nobody checks its work but itself. OpenSwarm adds a coordinator, parallel workers, and built-in review.",
+  "features": [
+    "Fresh context per worker",
+    "Real parallelism across workers",
+    "Built-in review sends fixes back"
+  ],
+  "source_quote": "Turn any coding agent into a team.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

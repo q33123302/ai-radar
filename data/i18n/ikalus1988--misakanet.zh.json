@@ -1,13 +1,17 @@
 {
   "slug": "ikalus1988--misakanet",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.425Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:01:00.617Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "75a6758e9204ca47c83a959aa6983c0f91e860cb",
-  "one_liner": "Failure-memory MCP server for coding agents: 1.2k+ verified",
-  "problem": "Failure-memory MCP server for coding agents: 1.2k+ verified lessons, a provenance gate in CI, and an open benchmark corpus.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为 AI 编程代理提供 git 支撑的故障记忆库，复用已验证修复",
+  "problem": "代理遇到报错时没有记忆，只能靠猜，浪费轮次和上下文；同一个故障被反复付出代价。",
+  "features": [
+    "git 支撑的故障记忆库",
+    "经验按证据分级审核",
+    "BM25 检索，可选语义回退"
+  ],
+  "source_quote": "Git-backed failure memory for AI coding agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

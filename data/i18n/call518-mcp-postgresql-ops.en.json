@@ -1,0 +1,19 @@
+{
+  "slug": "call518-mcp-postgresql-ops",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:03:11.053Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "459b49d2f09865005b3f68d4dceb2f9901a04faa",
+  "one_liner": "Read-only PostgreSQL observability for AI assistants",
+  "problem": "Without it, AI assistants cannot inspect PostgreSQL slow queries, locks, bloat, VACUUM, or replication through natural language.",
+  "features": [
+    "Read-only, no arbitrary SQL",
+    "Slow queries, locks, bloat",
+    "PG 12–18, no extensions"
+  ],
+  "source_quote": "MCP-PostgreSQL-Ops lets Claude, OpenWebUI, and other MCP clients inspect a\nPostgreSQL server through natural-language questions.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

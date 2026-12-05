@@ -1,0 +1,19 @@
+{
+  "slug": "dagucloud--dagu",
+  "lang": "ja",
+  "generated_at": "2026-12-05T16:59:41.122Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "382ad35297f5237daa2786209a976bd299aa3cd2",
+  "one_liner": "既存スクリプトをスケジュール・再試行付きワークフローに",
+  "problem": "なければ、スクリプトは通常cronで実行され、依存関係・再試行・履歴がありません。",
+  "features": [
+    "単一バイナリ",
+    "YAMLでDAG定義",
+    "外部DB不要"
+  ],
+  "source_quote": "Dagu turns existing scripts and runbooks into production workflows with scheduling, retries, human tasks, and run history.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

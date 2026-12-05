@@ -1,13 +1,17 @@
 {
   "slug": "tensorpass--aiconnect",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.500Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:05:29.586Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "eb0dab1a9b45ef1e479ebcdece72bf6c115bc1b5",
-  "one_liner": "AI Connect is the open source SDK of TensorPass for websites",
-  "problem": "AI Connect is the open source SDK of TensorPass for websites. Add an AI chat, a search bar that answers or an AI mode that runs on each visitor's own ChatGPT, Claude, Gemini or OpenRouter account through the AI Wallet browser extension. It works with React, Web Components, MCP tools and the OpenAI, Anthropic and Vercel AI SDKs.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "让网站 AI 聊天运行在访客自己的 AI 账户上，站点零推理成本",
+  "problem": "没有它，网站得自备模型厂商 API Key，为每位访客的 token 付费，还要承受单 Key 限流和滥用成本。",
+  "features": [
+    "访客自带 ChatGPT 等账户",
+    "站点不持有厂商密钥",
+    "一行脚本加一个元素接入"
+  ],
+  "source_quote": "Add an AI chat to your website that answers on each visitor's own ChatGPT, Claude or Gemini plan.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

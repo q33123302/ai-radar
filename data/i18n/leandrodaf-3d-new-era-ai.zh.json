@@ -1,13 +1,17 @@
 {
   "slug": "leandrodaf-3d-new-era-ai",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.441Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:01:59.226Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "c772e485ca7db4acbde8675b8c784d29c9194774",
-  "one_liner": "Open-source home design and floor plan editor in Rust (a Swe",
-  "problem": "Open-source home design and floor plan editor in Rust (a Sweet Home 3D alternative) with a built-in MCP server: your AI agent draws walls, furnishes rooms, checks lighting and ergonomics, and renders photos — live, on your own machine.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "开源 Rust 家装与平面图编辑器，AI 经 MCP 实时参与设计。",
+  "problem": "没有它，平面图与室内设计只能手动操作，AI 无法直接画墙、布置家具并实时看到结果。",
+  "features": [
+    "AI 经 MCP 画墙与布置",
+    "检查采光、人体工学并渲染",
+    "改动实时上屏可撤销"
+  ],
+  "source_quote": "An open-source **home design, floor plan and interior design editor** written in Rust,\nbuilt so that **your AI can design with you**.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

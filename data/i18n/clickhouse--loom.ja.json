@@ -1,0 +1,19 @@
+{
+  "slug": "clickhouse--loom",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:02:03.478Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "cbf6d6ba8988d28d27f3a81e9895b40312e4b8be",
+  "one_liner": "AIエージェント向けの共有長期記憶・文書検索・コード索引",
+  "problem": "これがないと、エージェントはセッションごとにゼロから始まり、あるエージェントが学んだ内容を次のエージェントが見つけられない。リポジトリの定義や呼び出し元、変更影響も照会できない。",
+  "features": [
+    "エージェント間で記憶を共有",
+    "文書検索",
+    "リポジトリのコード索引"
+  ],
+  "source_quote": "Shared memory, document search and code intelligence for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "eliransu--enterplace",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:06:00.141Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ded408ea9f21e6ae15ab6babee0e0750de8b36db",
+  "one_liner": "Self-hosted AI gateway giving each model request an identity, a policy decision and a verifiable audit record.",
+  "problem": "Without it, teams share provider keys and cannot say who used which model under what budget, or prove what was sent.",
+  "features": [
+    "Per-request caller identity",
+    "Policy-gated models and budgets",
+    "Hash-chained audit log"
+  ],
+  "source_quote": "Every model request gets an identity, a policy decision and a tamper-evident audit record before it reaches a provider.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

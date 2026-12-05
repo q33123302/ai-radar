@@ -1,13 +1,17 @@
 {
   "slug": "mocasus--unprompted",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.423Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:00:59.958Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "d6e00cf66dbc2d577f433d74e1f4af3eedbf41a1",
-  "one_liner": "Art-directed web design engine & anti-slop filter for AI cod",
-  "problem": "Art-directed web design engine & anti-slop filter for AI coding agents: 7 WCAG-checked archetypes, Tailwind v4 & shadcn exporters, 67-check evidence gate + auto-fixer, and a 6-tool MCP server.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "让 AI 编码代理先定设计方向，再用 67 项检查证明结果",
+  "problem": "AI 编码代理能写出可用的代码，却常常没有视觉主张，只剩渐变、光斑和千篇一律的卡片；风格提示只是把一种默认换成另一种。",
+  "features": [
+    "六项契约约束设计决策",
+    "67 项确定性检查与证据",
+    "七种内置设计原型"
+  ],
+  "source_quote": "AI coding agents can produce working code with no visual point of view.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

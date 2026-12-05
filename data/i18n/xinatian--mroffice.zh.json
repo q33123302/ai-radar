@@ -1,13 +1,17 @@
 {
   "slug": "xinatian--mroffice",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.401Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:09:38.755Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "6a93e51427f7428cb9b0fe142a0b537a489fdcf5",
-  "one_liner": "MR Office is now part of MRNote → github.com/mrnote-ai/MRNot",
-  "problem": "MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors closest to Microsoft Office (documents, spreadsheets, presentations, PDF, code) continue there with the MRNote AI workspace: notebooks, canvas, databases, calendar. Copilot edits real Word, Excel and PowerPoint files; MCP for Claude, ChatGPT, Codex.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "开源 Office 编辑器：文档、表格、演示、PDF、代码，AI 可改真实 Office 文件",
+  "problem": "没有它，各类文件要分别找编辑器，也无法把同一套编辑器自行构建、运行和嵌入。",
+  "features": [
+    "文档、表格、演示、PDF、代码",
+    "AI编辑真实Office文件",
+    "可自行构建、运行与嵌入"
+  ],
+  "source_quote": "This repository publishes the source code of its editors: the same editors MR Office runs, which you can build, run and embed on your own.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

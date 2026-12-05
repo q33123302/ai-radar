@@ -1,13 +1,17 @@
 {
   "slug": "dollarkillerx--nexadesk",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.486Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:04:27.483Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "41d269a173acaebfdd240cb605c6c587d9a290dc",
-  "one_liner": "Open-source remote desktop for macOS and Windows: low-latenc",
-  "problem": "Open-source remote desktop for macOS and Windows: low-latency HEVC/H.264, control from any browser, LAN / Tailscale / self-hosted, and AI agents over MCP",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "低延迟远程控制 macOS 与 Windows，可从任意浏览器操作",
+  "problem": "没有它，跨网络操作 Mac 和 Windows 往往要依赖第三方托管服务或自建中转，浏览器端也无法直接接入。",
+  "features": [
+    "HEVC/H.264 低延迟画面",
+    "浏览器免安装控制",
+    "AI 代理操作已授权电脑"
+  ],
+  "source_quote": "Lightweight, low-latency remote control: a sharp picture, a keyboard for Mac and Windows, control from any browser, and AI agents that operate the computers you allow",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

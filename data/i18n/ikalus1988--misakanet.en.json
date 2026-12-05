@@ -1,0 +1,19 @@
+{
+  "slug": "ikalus1988--misakanet",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:01:00.618Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "75a6758e9204ca47c83a959aa6983c0f91e860cb",
+  "one_liner": "Git-backed failure memory so coding agents reuse already-verified fixes.",
+  "problem": "Without it, an agent has no memory of the last time it hit an error, so it guesses and burns turns and context.",
+  "features": [
+    "Each lesson is a Markdown file",
+    "Graded by evidence, reviewed like code",
+    "BM25 first, optional semantic fallback"
+  ],
+  "source_quote": "Git-backed failure memory for AI coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "goldziher--basemind",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:03:51.742Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "05fb45debc742c4f538c62fb29c3486a5ca909b2",
+  "one_liner": "A local index of code, git history, documents and memory for coding agents, over MCP and a CLI.",
+  "problem": "Without it, an agent opens and greps whole files, burning tokens and getting no structure back.",
+  "features": [
+    "Read outlines and single symbols",
+    "Results cite path and line",
+    "Code, git, docs, memory in one index"
+  ],
+  "source_quote": "An agent reads a file's outline, one symbol's body or a list of call sites instead of opening and grepping whole files.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

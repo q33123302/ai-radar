@@ -1,13 +1,17 @@
 {
   "slug": "karlmoriaty-axurerp-return-rp",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.505Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:05:39.797Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "aaaf33380429f04f4cfa40d529a568efbd9b2a86",
-  "one_liner": "Axure RP 9/11 native prototype generator with an AI-native S",
-  "problem": "Axure RP 9/11 native prototype generator with an AI-native Studio canvas, CLI and MCP. Turn screenshots, briefs or RP/1 source into editable .rp files. Axure RP 9/11 原生原型生成器：把截图、需求或 RP/1 源码变成可继续编辑的 .rp。",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "把截图、需求或 RP/1 源码转成可继续编辑的原生 .rp 文件",
+  "problem": "没有它，AI 产出的只是难以继续编辑的原型，无法在 Axure 里接着改。",
+  "features": [
+    "截图/需求/RP-1 转原生 .rp",
+    "RP/1 文本源可版本化按层修改",
+    "结构检查与浏览器交互验证"
+  ],
+  "source_quote": "Turn a screenshot, a brief or RP/1 source into a native `.rp` you can keep editing, not another prototype screenshot.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

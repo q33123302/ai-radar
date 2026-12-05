@@ -1,13 +1,17 @@
 {
   "slug": "onehumanbeing-esp32-iphone-agent",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.398Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T16:59:25.473Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "a5d350b3574e99ad9916a5d4a44f34e9dc3b0f3d",
-  "one_liner": "Manina AI: let an AI model use a real iPhone with a $7 ESP32",
-  "problem": "Manina AI: let an AI model use a real iPhone with a $7 ESP32: AirPlay eyes, USB HID hands, any OpenAI-compatible vision model. No Mac, no developer account, no jailbreak.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "用7美元ESP32让AI模型像人一样操作真iPhone",
+  "problem": "没有它，让AI操控iPhone就得越狱或额外接一台电脑，普通用户很难复现。",
+  "features": [
+    "AirPlay 充当眼睛",
+    "USB/蓝牙 HID 当手",
+    "免越狱、无需电脑"
+  ],
+  "source_quote": "An AI agent that uses a real iPhone like a person.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

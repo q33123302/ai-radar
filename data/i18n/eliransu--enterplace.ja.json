@@ -1,0 +1,19 @@
+{
+  "slug": "eliransu--enterplace",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:06:00.143Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ded408ea9f21e6ae15ab6babee0e0750de8b36db",
+  "one_liner": "全リクエストに身元・ポリシー判断・監査記録を付けるセルフホストAIゲートウェイ",
+  "problem": "なければチームはプロバイダキーを共有するしかなく、誰がどのモデルをどの予算で使ったかを示せず、送信内容も証明できない。",
+  "features": [
+    "リクエストごとに呼び出し元を識別",
+    "ポリシーでモデルと予算を制限",
+    "ハッシュチェーン監査ログ"
+  ],
+  "source_quote": "Every model request gets an identity, a policy decision and a tamper-evident audit record before it reaches a provider.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

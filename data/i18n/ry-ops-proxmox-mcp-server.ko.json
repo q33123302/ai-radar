@@ -1,0 +1,19 @@
+{
+  "slug": "ry-ops-proxmox-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:03:38.576Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5e93c17babe9087fc4214a28e4668391dc289792",
+  "one_liner": "Claude가 MCP로 Proxmox VE 전체 API를 호출해 가상화 환경을 관리하는 서버.",
+  "problem": "이것이 없으면 Claude 등 MCP 클라이언트가 Proxmox VE를 직접 조회·변경할 수 없어 CLI나 웹 UI를 수동으로 써야 한다.",
+  "features": [
+    "Proxmox VE API 전체 지원",
+    "읽기 전용 모드와 보호 게스트",
+    "이름으로 Ubuntu/Kali 배포"
+  ],
+  "source_quote": "<b>Talk to your Proxmox cluster.</b> A Model Context Protocol server that gives Claude, or any MCP client, the <b>whole Proxmox VE API</b>: 372 tools across VMs, containers, storage, clustering, Ceph, SDN and more.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

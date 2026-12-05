@@ -1,0 +1,19 @@
+{
+  "slug": "yantrikos-yantrikdb-server",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:02:57.178Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "26db20391967d93b7fb915f6a0393cca4d153257",
+  "one_liner": "A memory database for AI agents that forgets, consolidates, and detects contradictions.",
+  "problem": "Vector databases store memories but don't manage them: with no consolidation, forgetting, or conflict resolution, recall quality degrades as memories pile up and your agent just gets noisier.",
+  "features": [
+    "Fades stale memories via temporal decay",
+    "Consolidates duplicates, detects contradictions",
+    "Embed as library, server, or MCP"
+  ],
+  "source_quote": "A memory database that forgets, consolidates, and detects contradictions.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "gogoymh-auto-ontology-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:00:59.848Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fec4e7f5b55f62955eaf224c65bb9a1ce699789c",
+  "one_liner": "시맨틱 레이어와 개인 지식 베이스를 MCP 클라이언트에 연결",
+  "problem": "없으면 모델이 테이블 관계를 추측해 잘못된 SQL을 조용히 반환하고, 개인 자료의 사실과 출처를 추적하기 어렵다.",
+  "features": [
+    "온톨로지 기반 SQL 검증",
+    "출처 추적 지식 베이스",
+    "LLM API 키 불필요"
+  ],
+  "source_quote": "**Auto Ontology MCP** (`auto-ontology-mcp`) brings [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology)'s semantic layer to any MCP client, for two jobs:",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

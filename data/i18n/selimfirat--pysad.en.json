@@ -1,0 +1,19 @@
+{
+  "slug": "selimfirat--pysad",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:01:49.547Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4922daa7da513186228bd95ab6c0e12cd1a07523",
+  "one_liner": "Streaming anomaly detection that scores and learns from each point as it arrives.",
+  "problem": "Batch detectors need a complete dataset before training, so they cannot score points that arrive one at a time or keep up with concept drift in a stream.",
+  "features": [
+    "Score and learn per point",
+    "Calibrated alerts, drift handling",
+    "Multivariate & univariate API"
+  ],
+  "source_quote": "PySAD scores and learns from each point as it arrives, with calibrated alerts, drift handling, and prequential evaluation—in pure Python, NumPy, SciPy, and scikit-learn.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

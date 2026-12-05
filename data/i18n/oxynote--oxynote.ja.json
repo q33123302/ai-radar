@@ -1,0 +1,19 @@
+{
+  "slug": "oxynote--oxynote",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:00:51.111Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e71aae2f4ddd66e944a8a8d2958ea0e9caf2113a",
+  "one_liner": "説明ページにライブ指標とログを埋め込む wiki",
+  "problem": "なければ、説明・グラフ・ログが別ツールに分散し、手作業で結び付ける必要がある。",
+  "features": [
+    "ページ内にライブグラフとログ",
+    "Prometheus・Loki・SQL クエリ",
+    "下書き・差分・承認で変更"
+  ],
+  "source_quote": "A self-hosted workspace that puts live metric charts and logs inside the\npages that explain them.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

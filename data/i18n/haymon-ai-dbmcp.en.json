@@ -1,0 +1,19 @@
+{
+  "slug": "haymon-ai-dbmcp",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:06:56.785Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "840cb6e7463a236263dfe1d0aa1cbdf4f4302326",
+  "one_liner": "Privacy-first MCP server for SQL databases that redacts sensitive data by default",
+  "problem": "Without it, AI clients would see sensitive values such as emails, phone numbers, and card numbers in query results.",
+  "features": [
+    "Default query redaction",
+    "48 built-in data types",
+    "Column rules follow data"
+  ],
+  "source_quote": "Out of the box, dbmcp redacts e-mail addresses, phone numbers, bank and card numbers, national IDs, API keys, and other pattern-detected values inside the server, so the AI client never sees them.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

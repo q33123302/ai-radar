@@ -1,0 +1,19 @@
+{
+  "slug": "ysunyang4--nexus",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:01:16.961Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "372f126beaf848f83a56bcedfa40182a17e44b43",
+  "one_liner": "AIにローカル実行層を提供し、タスク・記憶・ロールバックを自分のマシンに保存",
+  "problem": "これがなければ、AIの作業はチャット画面内に閉じ込められ、タスク状態や記憶、チェックポイントをローカルに保持できず、操作の巻き戻しもできない。",
+  "features": [
+    "チェックポイントとロールバック",
+    "タスクと記憶の永続化",
+    "Web AI・ローカルLLM・MCP接続"
+  ],
+  "source_quote": "Nexus is a local runtime that keeps tasks, memory and rollback state outside the chat window.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

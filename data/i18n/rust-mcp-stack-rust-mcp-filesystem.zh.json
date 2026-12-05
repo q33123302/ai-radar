@@ -1,13 +1,17 @@
 {
   "slug": "rust-mcp-stack-rust-mcp-filesystem",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.461Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:03:00.083Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "08b74cc08f3b1048590cdde96e17d6afaee681cc",
-  "one_liner": "Blazing-fast, asynchronous MCP server for seamless filesyste",
-  "problem": "Blazing-fast, asynchronous MCP server for seamless filesystem operations.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "纯 Rust 异步 MCP 文件系统服务器",
+  "problem": "没有它，MCP 客户端就缺少这个纯 Rust 的异步文件系统 MCP 服务器。",
+  "features": [
+    "异步文件系统操作",
+    "默认只读更安全",
+    "高级 Glob 搜索"
+  ],
+  "source_quote": "Rust MCP Filesystem is a blazingly fast, asynchronous, and lightweight MCP (Model Context Protocol) server designed for efficient handling of various filesystem operations.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

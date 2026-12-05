@@ -1,0 +1,19 @@
+{
+  "slug": "eternalnight996-memory-eternal",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:02:33.122Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "425b938eea1ab0c25217beacf0e2239548320d8c",
+  "one_liner": "AI にローカル優先・クラウド同期可能な長期記憶を与え、端末や Agent をまたいで使う",
+  "problem": "これがないと、PC やクライアントを変えるたびにコンテキストを入れ直す必要があり、記憶も複数の Agent で共有できない。",
+  "features": [
+    "ローカル SQLite でオフライン動作",
+    "ローカルとクラウドを再起動なしで切替",
+    "利用者ごとに独立した SQLite"
+  ],
+  "source_quote": "记忆库跟着人走，不跟着机器走。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

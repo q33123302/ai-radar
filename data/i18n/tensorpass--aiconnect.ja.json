@@ -1,0 +1,19 @@
+{
+  "slug": "tensorpass--aiconnect",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:05:29.588Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "eb0dab1a9b45ef1e479ebcdece72bf6c115bc1b5",
+  "one_liner": "サイトのAIチャットを訪問者自身のAIアカウントで動かし、サイトの推論コストはゼロ",
+  "problem": "これがないと、サイトが自前のプロバイダーAPIキーを用意し、訪問者ごとのトークン費用や単一キーのレート制限、不正利用コストを負うことになる。",
+  "features": [
+    "訪問者が自分のAIアカウントを持参",
+    "サイトはプロバイダー鍵を持たない",
+    "scriptタグ1行と要素1つで導入"
+  ],
+  "source_quote": "Add an AI chat to your website that answers on each visitor's own ChatGPT, Claude or Gemini plan.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

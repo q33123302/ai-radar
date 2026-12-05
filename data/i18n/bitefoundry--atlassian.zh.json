@@ -1,13 +1,17 @@
 {
   "slug": "bitefoundry--atlassian",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.554Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:08:10.041Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "7dd2cb74bcb4a29e56db22a7ddb0daafa689153f",
-  "one_liner": "Jira and Confluence in the terminal. Read and edit issues an",
-  "problem": "Jira and Confluence in the terminal. Read and edit issues and pages with compact JSON, paged results, and a read-only MCP mode. Includes CLI, TUI, and HTTP.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "在终端读写 Jira 事项与 Confluence 页面，并通过 MCP 连接智能体",
+  "problem": "没有它，只能在 Jira 与 Confluence 的网页界面里操作，终端工作流和智能体难以直接读写这些内容。",
+  "features": [
+    "TUI、CLI、HTTP 与 MCP 四种接口",
+    "SQLite FTS5 离线统一搜索",
+    "MCP 服务支持只读模式"
+  ],
+  "source_quote": "Read and edit Jira issues and Confluence pages from the terminal.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

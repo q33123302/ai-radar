@@ -1,13 +1,17 @@
 {
   "slug": "nybaywatch--agrusscanner",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.519Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:06:20.379Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "9c67aea873b927ba4e745eec5994470e009ae81f",
-  "one_liner": "Windows network scanner that finds AI/ML services and MCP se",
-  "problem": "Windows network scanner that finds AI/ML services and MCP servers on your network (shadow AI discovery). Signed, self-updating detection signatures. Runs as an MCP server too.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "扫描网络发现主机、端口，并识别影子 AI 与 MCP 服务",
+  "problem": "没有它，网络中私自部署的 LLM 与 GPU 服务难以被发现，影子 AI 始终不可见。",
+  "features": [
+    "AI/ML 服务深度探测",
+    "内置 ping 与端口扫描",
+    "可作为 MCP 服务器运行"
+  ],
+  "source_quote": "Network reconnaissance tool with deep AI/ML service detection. Scans your network to discover hosts, open ports, and identifies AI services running across your infrastructure.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

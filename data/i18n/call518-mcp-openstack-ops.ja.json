@@ -1,0 +1,19 @@
+{
+  "slug": "call518-mcp-openstack-ops",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:05:19.793Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e80780ab038c6f5f965576a9aeae824a393c8a09",
+  "one_liner": "AI が自然言語で OpenStack プロジェクトを点検・操作",
+  "problem": "これがないと、AI アシスタントは「停止中のインスタンスはどれか」といった依頼を OpenStack API 呼び出しに変換できず、手作業での確認が必要になる。",
+  "features": [
+    "既定は読み取り専用",
+    "単一プロジェクトに限定",
+    "128 のツールを搭載"
+  ],
+  "source_quote": "MCP-OpenStack-Ops lets an AI assistant such as Claude or a model in OpenWebUI inspect and operate an OpenStack project in plain language.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "selimfirat--pysad",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:01:49.549Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4922daa7da513186228bd95ab6c0e12cd1a07523",
+  "one_liner": "도착하는 각 포인트를 즉시 점수화·학습하는 스트리밍 이상 탐지",
+  "problem": "배치 탐지기는 고정된 데이터셋으로 학습하므로 하나씩 도착하는 포인트를 실시간으로 점수화하거나 개념 드리프트에 적응하기 어렵다.",
+  "features": [
+    "포인트별 점수화·학습",
+    "보정된 경보와 드리프트 처리",
+    "다변량·단변량 통합 인터페이스"
+  ],
+  "source_quote": "PySAD scores and learns from each point as it arrives, with calibrated alerts, drift handling, and prequential evaluation—in pure Python, NumPy, SciPy, and scikit-learn.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

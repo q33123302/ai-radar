@@ -1,13 +1,17 @@
 {
   "slug": "pskoett-pmx-canvas",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.529Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:06:42.343Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "3a60c07ff3a8248463c27c053e51df8d49873b9c",
-  "one_liner": "PMX Canvas is a shared board where you and your AI agents co",
-  "problem": "PMX Canvas is a shared board where you and your AI agents collect and present the data and evidence behind your work. Curate that material into context for your agent's next step, then bring the results back onto the board to review and build on. You both add and edit material on the same board, in real time. Pin context to focus input and output.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "与AI代理共享的画布，汇集证据并整理为上下文",
+  "problem": "证据散落在聊天和文件里，你得反复解释背景，代理只能从碰巧看到的内容开始工作。",
+  "features": [
+    "固定卡片与画板聚焦",
+    "结论与来源相互链接",
+    "快照、备份与HTML导出"
+  ],
+  "source_quote": "PMX Canvas is a shared board where you and your AI agents collect and present the data and evidence behind your work.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

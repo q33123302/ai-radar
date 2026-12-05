@@ -1,13 +1,17 @@
 {
   "slug": "michaelzhao9-cms-harness",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.496Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:05:06.179Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "e14b82b1b73b437d42addce9290891e8ac9eb16d",
-  "one_liner": "A whole app environment in one Rust binary, built to be run",
-  "problem": "A whole app environment in one Rust binary, built to be run by AI: say what you need, it builds the pages, back end and data as drafts, and you publish. 一个让 AI 来搭、由人发布的应用环境。",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "一个 Rust 程序即后端与后台，前端原样接入，按需生长出接口和数据",
+  "problem": "没有它，每个 Web 产品都要自己写 API、建库、做登录权限和后台管理，交付后每次小改还得回到开发者手里。",
+  "features": [
+    "前端原样接入，接口与表自动生长",
+    "预览即画布，改动写回代码",
+    "数据存普通 SQLite 文件"
+  ],
+  "source_quote": "No back end to write, no admin to build. Data in plain SQLite files. No Node, no Redis, no build step.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,13 +1,17 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.498Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:05:13.712Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "079b0193d8d0f4041293da2f397b6475dbc67ab5",
-  "one_liner": "Deterministic sub-2ms safety gate, tool router & runtime hyp",
-  "problem": "Deterministic sub-2ms safety gate, tool router & runtime hypervisor (pure stdlib + Rust/WASM) for AI coding agents (Claude Code, Codex, MCP), robotics & NVIDIA Isaac (GPU CBF, nvblox ESDF, ROS 2, Unitree, per-env AoI), and 12 high-consequence domains. Features IFC tainting, transactional VFS & regression replay.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "在工具执行前本地拦截危险命令与泄漏的确定性策略引擎",
+  "problem": "没有它，语法错误、破坏性命令和密钥外泄只能靠多轮报错重试发现，浪费提示词与时间。",
+  "features": [
+    "执行前拦截破坏性命令",
+    "检测密钥外泄与语法错误",
+    "支持严格/开发策略配置"
+  ],
+  "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

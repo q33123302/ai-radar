@@ -1,0 +1,19 @@
+{
+  "slug": "michaelzhao9-cms-harness",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:05:06.181Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e14b82b1b73b437d42addce9290891e8ac9eb16d",
+  "one_liner": "Rustバイナリ1つが、作るすべてのWeb製品のバックエンドと管理画面になる",
+  "problem": "これがなければ、API・DB・ログイン・権限・管理画面を毎回自作することになり、納品後の小さな変更も開発者に戻ってくる。",
+  "features": [
+    "フロントはそのまま、APIと表が自動で育つ",
+    "プレビューがキャンバス、編集はコードへ",
+    "データは普通のSQLiteファイル"
+  ],
+  "source_quote": "No back end to write, no admin to build. Data in plain SQLite files. No Node, no Redis, no build step.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

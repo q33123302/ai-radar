@@ -1,0 +1,19 @@
+{
+  "slug": "drtikov--microbrainsforagents",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:05:13.715Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "079b0193d8d0f4041293da2f397b6475dbc67ab5",
+  "one_liner": "LLM 코딩 에이전트용 결정론적 사전 실행 정책 게이트",
+  "problem": "이것이 없으면 구문 오류, 파괴적 명령, 비밀 유출이 값비싼 다중 턴 재시도 후에야 드러난다.",
+  "features": [
+    "실행 전 파괴적 명령 차단",
+    "키 유출·구문 오류 탐지",
+    "strict / dev 정책 프로필"
+  ],
+  "source_quote": "It sits directly in front of tool execution and shell invocation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

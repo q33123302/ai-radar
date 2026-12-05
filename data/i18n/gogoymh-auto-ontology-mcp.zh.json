@@ -1,13 +1,17 @@
 {
   "slug": "gogoymh-auto-ontology-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.424Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:00:59.844Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "fec4e7f5b55f62955eaf224c65bb9a1ce699789c",
-  "one_liner": "NVIDIA Auto Ontology's semantic layer and a personal knowled",
-  "problem": "NVIDIA Auto Ontology's semantic layer and a personal knowledge base as an MCP server for Claude, ChatGPT and other MCP clients. No LLM API key needed.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "把数据库语义层与个人知识库接入 MCP 客户端",
+  "problem": "没有它，模型只能猜表关系，Text-to-SQL 出错也不易察觉；个人资料也难留存可追溯的事实与原文。",
+  "features": [
+    "本体校验 SQL 查询",
+    "个人知识库保留出处",
+    "无需 LLM API 密钥"
+  ],
+  "source_quote": "**Auto Ontology MCP** (`auto-ontology-mcp`) brings [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology)'s semantic layer to any MCP client, for two jobs:",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

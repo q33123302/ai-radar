@@ -1,13 +1,17 @@
 {
   "slug": "euzohn--zfundpilot",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.527Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:06:36.414Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "0c161a934abf8934965d6a3cdc530ed6c19691f5",
-  "one_liner": "自托管中国基金组合分析与风险管理工具 — 自动净值更新 / 收益与回撤 / AI 投顾 / 定投回测 / 基金筛选 /",
-  "problem": "自托管中国基金组合分析与风险管理工具 — 自动净值更新 / 收益与回撤 / AI 投顾 / 定投回测 / 基金筛选 / 分红检测 | Self-hosted China fund portfolio analyzer: auto NAV sync, returns/risk analytics, AI advisor, DCA backtest, fund screener, dividend detection",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "自托管中国基金组合分析工具，自动拉净值、算收益与风险、给结构建议",
+  "problem": "没有它，交易分散在多个渠道、净值靠手动更新，收益与风险敞口难以量化。",
+  "features": [
+    "多渠道交易与持仓汇总",
+    "自动净值更新与收益分析",
+    "AI 投顾与 MCP 适配"
+  ],
+  "source_quote": "ZFundPilot 是一个**自托管的中国基金组合分析工具**。记录每一笔交易，自动拉取净值，计算收益与风险，给出结构优化建议。",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

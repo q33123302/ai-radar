@@ -1,13 +1,17 @@
 {
   "slug": "hridaya423--phonedriver",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.432Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:01:25.509Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "fcb79a2512161e89f611a3e0cbdaaedafc5cf6d4",
-  "one_liner": "MCP server and CLI that lets AI agents (Claude Code, Codex,",
-  "problem": "MCP server and CLI that lets AI agents (Claude Code, Codex, Cursor) see and control Android phones and iPhones. Reads the screen as text. Asks before it pays.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "让 AI 代理以文本读取并操控 Android 与 iPhone 屏幕的 MCP 服务与 CLI",
+  "problem": "没有它，AI 代理看不到手机屏幕、点不了按钮，也无法在点付款前先征求你的同意。",
+  "features": [
+    "真机与模拟器均可",
+    "可经 MCP 或命令行使用",
+    "点付款前先征求同意"
+  ],
+  "source_quote": "phonedriver gives an AI agent the controls of a phone, an Android phone or an iPhone, real or virtual.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

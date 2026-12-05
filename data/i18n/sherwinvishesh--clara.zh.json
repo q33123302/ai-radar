@@ -1,13 +1,17 @@
 {
   "slug": "sherwinvishesh--clara",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.417Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:00:46.152Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "cd24379be32c9d1865a3b85bbc6877fb69c88af2",
-  "one_liner": "Project management for software teams that work with coding",
-  "problem": "Project management for software teams that work with coding agents. The board is Markdown in your repo; people use a CLI and a web board, agents use MCP.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "人与编码代理共用的仓库内 Markdown 项目管理看板",
+  "problem": "没有它，看板要依赖服务器、数据库和账号，代理也无法通过 MCP 使用同一块看板认领工单。",
+  "features": [
+    "看板是仓库内 Markdown 文件夹",
+    "命令行与网页看板共用",
+    "代理经 MCP 认领工单"
+  ],
+  "source_quote": "Project management for software teams that work with coding agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,13 +1,17 @@
 {
   "slug": "toprakahmetaydogmus--tzeroalgorithm",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.468Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:03:22.514Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "f02db036b36fd49d4d008f658103f228547db2b3",
-  "one_liner": "Deterministic AST Context Compressor & MCP Server for Cursor",
-  "problem": "Deterministic AST Context Compressor & MCP Server for Cursor, Claude & Local LLMs. Cuts prompt tokens by 85–95% with 100% Zero-Leak security.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为 AI 编程助手仅提供所需代码，本地压缩上下文并扫描密钥。",
+  "problem": "不使用时，编辑器会把整个项目送给 AI，浪费额度，还可能让密钥离开本机。",
+  "features": [
+    "保留当前文件完整",
+    "其他文件转为大纲",
+    "本地扫描密钥泄露"
+  ],
+  "source_quote": "Give your AI coding assistant only the code it actually needs — spend less, stay safe, and get clearer answers.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

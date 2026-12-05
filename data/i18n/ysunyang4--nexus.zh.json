@@ -1,13 +1,17 @@
 {
   "slug": "ysunyang4--nexus",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.428Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:01:16.959Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "372f126beaf848f83a56bcedfa40182a17e44b43",
-  "one_liner": "A local runtime for AI agents — persistent execution with ch",
-  "problem": "A local runtime for AI agents — persistent execution with checkpoints and rollback for web AI, local LLMs, and MCP clients. Tasks, memory, and checkpoints are stored on your own machine.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为 AI 提供本地执行层，任务、记忆与回滚状态都存在自己机器上",
+  "problem": "没有它，AI 的作业被限制在聊天窗口里，任务状态、项目记忆与检查点无法持久保存，也无法回滚本地操作。",
+  "features": [
+    "检查点与回滚",
+    "任务记忆持久化",
+    "连接网页 AI 与本地模型"
+  ],
+  "source_quote": "Nexus is a local runtime that keeps tasks, memory and rollback state outside the chat window.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

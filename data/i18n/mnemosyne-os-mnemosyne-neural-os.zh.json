@@ -1,13 +1,17 @@
 {
   "slug": "mnemosyne-os-mnemosyne-neural-os",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.542Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:10:41.179Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "d3a62f6a3c6b84c98f521bb0767754440ffd82a1",
-  "one_liner": "A control room for AI memory. Your files and conversations b",
-  "problem": "A control room for AI memory. Your files and conversations become searchable memory any model you connect can draw on, and you decide what enters, what moves and what leaves. Vaults live on your hardware. Windows, macOS, Linux.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "在本地为 AI 保存文档与对话的长期记忆，按你的许可供模型读取。",
+  "problem": "没有它，文档与 AI 对话散落各处，跨会话无法形成可检索的长期记忆，模型也难以真正了解你。",
+  "features": [
+    "本地保存文档与对话记忆",
+    "按你的许可供 AI 读取",
+    "桌面端支持三大系统"
+  ],
+  "source_quote": "Mnemosyne OS is a desktop app that keeps a long-term memory of your documents, notes and AI conversations on your own computer, and lets the AIs you use read it, only where you allow.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

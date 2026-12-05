@@ -1,0 +1,19 @@
+{
+  "slug": "reticlehq--reticle",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:00:24.001Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b8b0a6fd1f835b192ee2c278d9b2675d5a532d1a",
+  "one_liner": "AI エージェントの「完了」を実アプリで動かして検証し、証拠付きで判定を返す",
+  "problem": "これがないと、エージェントの変更が本当に動くかを確かめられず、自己申告のまま問題が残る。",
+  "features": [
+    "実ブラウザとデスクトップを操作",
+    "判定は pass・fail・cannot tell",
+    "証拠と file:line を返す"
+  ],
+  "source_quote": "It drives the real app, in your browser or on your desktop, and reads what happened. Then it returns a verdict, **pass · fail · cannot tell**, with the evidence.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

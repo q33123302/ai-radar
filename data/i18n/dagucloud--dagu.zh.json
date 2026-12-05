@@ -1,13 +1,17 @@
 {
   "slug": "dagucloud--dagu",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.402Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T16:59:41.120Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "382ad35297f5237daa2786209a976bd299aa3cd2",
-  "one_liner": "Self-hostable workflow orchestrator for teams whose main wor",
-  "problem": "Self-hostable workflow orchestrator for teams whose main work isn't orchestration. Declarative YAML over your scripts, SSH commands, containers, etc; keep workflows separate from business logic. One binary, no database, runs on limited H/W resources. Alternative to Airflow / Cron / Job Scheduler.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "将现有脚本转成可调度、可重试的工作流",
+  "problem": "没有它，脚本通常只能靠 cron 运行，缺少依赖、重试和运行历史。",
+  "features": [
+    "单二进制部署",
+    "YAML 定义 DAG",
+    "无需外部数据库"
+  ],
+  "source_quote": "Dagu turns existing scripts and runbooks into production workflows with scheduling, retries, human tasks, and run history.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

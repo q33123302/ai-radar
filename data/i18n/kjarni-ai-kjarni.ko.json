@@ -1,0 +1,19 @@
+{
+  "slug": "kjarni-ai-kjarni",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:06:07.103Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b3f5008c27c7577ca1c215ae63e7da24c8d7aac6",
+  "one_liner": "하나의 Rust 네이티브 엔진으로 여러 언어에서 트랜스포머 모델을 로컬 실행",
+  "problem": "없으면 언어마다 추론 스택을 따로 갖추고 PyTorch나 ONNX Runtime에 의존해야 한다.",
+  "features": [
+    "다국어 공용 네이티브 엔진",
+    "모델 자동 다운로드 후 오프라인",
+    "PyTorch와 동일한 출력"
+  ],
+  "source_quote": "Kjarni is a transformer inference library: local AI inference as one native engine for Python, C#, Go, C++, Rust and the browser.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

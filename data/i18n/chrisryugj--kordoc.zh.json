@@ -1,13 +1,17 @@
 {
   "slug": "chrisryugj--kordoc",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.405Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:09:34.282Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "e34fba87630755bbbbc81314dd03b509b9382973",
-  "one_liner": "📄 한국 공문서를 AI가 읽고 쓰게 합니다. HWP·HWPX·PDF·오피스·스캔 이미지를 Markdown으",
-  "problem": "📄 한국 공문서를 AI가 읽고 쓰게 합니다. HWP·HWPX·PDF·오피스·스캔 이미지를 Markdown으로, Markdown을 HWPX 공문서로 바꾸고 양식 채우기·신구대조·서식 보존 편집까지. 라이브러리·CLI·MCP 서버 | Korean documents for AI: HWP, HWPX, PDF, Office and scans to Markdown, and Markdown back to HWPX. Library, CLI and MCP server.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "把韩国公文转成 Markdown 供 AI 读写",
+  "problem": "韩国公文散落在 HWP、HWPX、PDF、Office 和扫描件里，AI 无法直接读取。kordoc 把这些格式统一转成 Markdown 和结构化数据，也能反向生成公文。",
+  "features": [
+    "多格式文档转 Markdown",
+    "Markdown 生成 HWPX",
+    "库／CLI／HTTP API／MCP"
+  ],
+  "source_quote": "한국 공문서를 AI가 읽고 쓸 수 있게 합니다. HWP 3.x·5.x, HWPX, HWPML, PDF, XLS·XLSX, DOCX, PPTX, 이미지(PNG·JPG·WebP·TIFF·GIF·BMP·AVIF·HEIC·PCX)를 Markdown과 구조화 데이터로 바꾸고, Markdown에서 HWPX·HWP 공문서를 만듭니다.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

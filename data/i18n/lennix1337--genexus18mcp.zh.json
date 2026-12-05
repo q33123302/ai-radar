@@ -1,13 +1,17 @@
 {
   "slug": "lennix1337--genexus18mcp",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.508Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:05:45.961Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "9d51c41449c6fed949f7014bee7114bc1612c3d0",
-  "one_liner": "GeneXus MCP server with native SDK support for GeneXus 16–18",
-  "problem": "GeneXus MCP server with native SDK support for GeneXus 16–18 plus basic legacy compatibility for GeneXus 8, 9, 10.1–10.3, and 15 via reflection/COM drivers.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "让 AI 助手直接读写并重构 GeneXus 知识库",
+  "problem": "没有它，AI 助手看不到也改不了知识库，每次查询和修改都得手动走 IDE。",
+  "features": [
+    "原生 SDK 读写对象与源码",
+    "对话内构建、重组并测试",
+    "跨知识库重命名与影响分析"
+  ],
+  "source_quote": "This server gives Claude, Cursor and any MCP client direct, validated access to the KB.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

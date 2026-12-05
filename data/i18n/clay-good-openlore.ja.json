@@ -1,0 +1,19 @@
+{
+  "slug": "clay-good-openlore",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:01:42.699Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1c7cd391960935e7b3f1af03bf2c379517a7b09f",
+  "one_liner": "AIコーディングエージェント向けのローカルで決定論的なコード知能とガードレール",
+  "problem": "これがなければ、エージェントはセッションごとにコードベースを忘れ、推測で関数名を変え、存在しないヘルパーを呼び、テストを緩めてしまう。",
+  "features": [
+    "呼び出しとテストをグラフ化",
+    "編集の前後で変更を検査",
+    "根拠をファイルと行で提示"
+  ],
+  "source_quote": "Code intelligence and guardrails for AI coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

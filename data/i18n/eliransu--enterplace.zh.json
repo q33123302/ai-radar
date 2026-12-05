@@ -1,13 +1,17 @@
 {
   "slug": "eliransu--enterplace",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.512Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:06:00.140Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "ded408ea9f21e6ae15ab6babee0e0750de8b36db",
-  "one_liner": "Self-hosted AI gateway. Coding agents, apps and MCP clients",
-  "problem": "Self-hosted AI gateway. Coding agents, apps and MCP clients call models through it, and each request gets a person's name, a budget, guardrails and a line in an audit log you can verify. One Docker image, in your cloud.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为模型请求加上身份、策略与可验证审计日志的自托管 AI 网关",
+  "problem": "没有它，团队只能共用 provider key，谁用了哪个模型、花了多少预算、请求是否留痕都无从约束与核查。",
+  "features": [
+    "每个请求识别调用者身份",
+    "按策略限定模型与预算",
+    "哈希链审计日志可验证"
+  ],
+  "source_quote": "Every model request gets an identity, a policy decision and a tamper-evident audit record before it reaches a provider.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

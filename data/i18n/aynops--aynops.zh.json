@@ -1,13 +1,17 @@
 {
   "slug": "aynops--aynops",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.543Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:10:39.449Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "dd0d441c923691bf14160dd2ee9c59ee4f09034b",
-  "one_liner": "An Open Sourced Model Context Protocol (MCP) Local server th",
-  "problem": "An Open Sourced Model Context Protocol (MCP) Local server that gives AI Clients real-time cybersecurity reconnaissance capabilities",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为 AI 客户端提供实时网络安全侦察与 OSINT 能力",
+  "problem": "LLM 缺少原始套接字访问和实时网络侦察能力，受训练截止与静态环境限制，难以审计攻击面。",
+  "features": [
+    "实时网络安全侦察",
+    "攻击面映射",
+    "自动化 OSINT 遥测"
+  ],
+  "source_quote": "A high-performance Model Context Protocol (MCP) server that brings real-time cybersecurity reconnaissance, attack surface mapping, and automated OSINT telemetry directly to AI agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

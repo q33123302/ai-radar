@@ -1,0 +1,19 @@
+{
+  "slug": "tiwe0--runidbg",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:10:22.318Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "35a938f8406879d0b76cc65c892f0d2a05b632c7",
+  "one_liner": "순수 Rust 기반 Android ARM64 .so 에뮬레이터·Trace·역공학 엔진",
+  "problem": "이것이 없으면 Android ARM64 .so 분석이 JVM 기반 에뮬레이터와 실기 환경 구성으로 분산되고 Trace·오염 분석·시간 여행이 분리됩니다.",
+  "features": [
+    "순수 Rust, JVM 불필요",
+    "제로카피 하이브리드 Trace",
+    "4개 ARM64 백엔드"
+  ],
+  "source_quote": "Rust + unidbg + ... = runidbg",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

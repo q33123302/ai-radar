@@ -1,13 +1,17 @@
 {
   "slug": "selimfirat--pysad",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.439Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:01:49.545Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "4922daa7da513186228bd95ab6c0e12cd1a07523",
-  "one_liner": "Streaming anomaly detection in Python: 50+ online multivaria",
-  "problem": "Streaming anomaly detection in Python: 50+ online multivariate and univariate detectors (LODA, RRCF, Half-Space Trees, xStream, DAMP, SAND) with calibrated alerts, drift handling, and prequential evaluation.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "在逐点到达的数据流上做在线异常检测，边打分边学习",
+  "problem": "批量检测器需等完整数据集才能训练，无法对逐个到达的数据点实时打分，也难以应对数据流中的概念漂移。",
+  "features": [
+    "逐点打分并在线学习",
+    "校准告警与漂移处理",
+    "多变量与单变量统一接口"
+  ],
+  "source_quote": "PySAD scores and learns from each point as it arrives, with calibrated alerts, drift handling, and prequential evaluation—in pure Python, NumPy, SciPy, and scikit-learn.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

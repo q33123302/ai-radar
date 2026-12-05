@@ -1,0 +1,19 @@
+{
+  "slug": "chrisryugj--kordoc",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:09:34.285Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e34fba87630755bbbbc81314dd03b509b9382973",
+  "one_liner": "韓国公文書をMarkdown化しAIが読み書き",
+  "problem": "韓国の公文書はHWP・HWPX・PDF・Office・スキャン画像に分散し、AIがそのまま読めません。kordocはこれらをMarkdownと構造化データに変換し、MarkdownからHWPX公文書も生成します。",
+  "features": [
+    "各種文書をMarkdown化",
+    "MarkdownからHWPX生成",
+    "ライブラリ・CLI・MCP"
+  ],
+  "source_quote": "한국 공문서를 AI가 읽고 쓸 수 있게 합니다. HWP 3.x·5.x, HWPX, HWPML, PDF, XLS·XLSX, DOCX, PPTX, 이미지(PNG·JPG·WebP·TIFF·GIF·BMP·AVIF·HEIC·PCX)를 Markdown과 구조화 데이터로 바꾸고, Markdown에서 HWPX·HWP 공문서를 만듭니다.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

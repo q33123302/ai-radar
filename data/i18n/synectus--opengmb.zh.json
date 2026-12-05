@@ -1,13 +1,17 @@
 {
   "slug": "synectus--opengmb",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.526Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:06:34.263Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "4d071bb77204fa02dbc74e300e1ae0628f0f1b8b",
-  "one_liner": "Open-source Google Business Profile manager: reviews, posts,",
-  "problem": "Open-source Google Business Profile manager: reviews, posts, profile edits, rank tracking and keyword research for every location, with approval rules before anything goes live and an MCP server for AI agents. Self-host with Docker.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "统一管理多地 Google Business Profile 的评论、帖子和资料编辑",
+  "problem": "多地点商家资料、评论和帖子分散，管理成本随地点增加；AI 生成的内容缺少审核就直接发布。",
+  "features": [
+    "评论、帖子、资料统一管理",
+    "规则校验后需人工审批",
+    "MCP 工具供 AI 代理调用"
+  ],
+  "source_quote": "OpenGMB manages Google Business Profiles for local businesses and the agencies that run them.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

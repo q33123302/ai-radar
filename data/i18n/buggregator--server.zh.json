@@ -1,13 +1,17 @@
 {
   "slug": "buggregator--server",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.416Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:00:40.574Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "8574668cb0e46ee8b21b3d98b60ad996525cbf6e",
-  "one_liner": "One local debugging server, one binary: catches errors, dump",
-  "problem": "One local debugging server, one binary: catches errors, dumps, emails, logs, profiles and HTTP from your app in development. Speaks Sentry, Ray, VarDumper, Monolog, SMTP, XHProf. Mock server, Xdebug in the browser, MCP for AI agents.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "用一个二进制捕获开发中应用发来的错误、dump、邮件、日志、性能分析与 HTTP 请求",
+  "problem": "没有它，开发时的错误、邮件、日志和性能数据要分别接入不同工具才能查看，信息分散。",
+  "features": [
+    "单二进制接收全部事件",
+    "假 SMTP 与 Mock Server",
+    "浏览器内 Xdebug 调试"
+  ],
+  "source_quote": "One ~40 MB binary catches the errors, dumps, emails, logs, profiles and HTTP requests your app sends in development — through the SDKs and protocols you already use.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

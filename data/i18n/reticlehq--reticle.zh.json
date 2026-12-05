@@ -1,13 +1,17 @@
 {
   "slug": "reticlehq--reticle",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.413Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:00:23.998Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "b8b0a6fd1f835b192ee2c278d9b2675d5a532d1a",
-  "one_liner": "Proof for what your AI agent does. Reticle drives the real a",
-  "problem": "Proof for what your AI agent does. Reticle drives the real app, in the browser or on the desktop, and returns pass, fail or cannot tell, with the evidence.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "验证 AI 代理声称的「完成」：驱动真实应用并给出判定与证据",
+  "problem": "没有它，AI 代理说改好了也无从核实，只能相信自我声明，问题会一路留到上线之后。",
+  "features": [
+    "驱动真实浏览器与桌面应用",
+    "判定：通过 · 失败 · 无法判断",
+    "附上证据与 file:line"
+  ],
+  "source_quote": "It drives the real app, in your browser or on your desktop, and reads what happened. Then it returns a verdict, **pass · fail · cannot tell**, with the evidence.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

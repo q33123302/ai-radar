@@ -1,13 +1,17 @@
 {
   "slug": "eternalnight996-memory-eternal",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.453Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:02:33.119Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "425b938eea1ab0c25217beacf0e2239548320d8c",
-  "one_liner": "🧠 给 AI 一个可信的第二大脑：本地 SQLite · 先审核再入库 · 不可篡改审计 · 记忆账本。🕷 蜘蛛侠皮",
-  "problem": "🧠 给 AI 一个可信的第二大脑：本地 SQLite · 先审核再入库 · 不可篡改审计 · 记忆账本。🕷 蜘蛛侠皮肤 · 🔍 自建集 R@5 99.1% / LongMemEval-S 97.2% · 🧩 一个库接入 DSH / Claude Code / Codex / Cursor / 任意 MCP · ⭐ MIT 开源 · 🚀 零依赖开箱即用",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "给 AI 一个本地优先、可云端同步的长期记忆库，跨设备跨 Agent 复用",
+  "problem": "没有它，换电脑或换客户端就要重新喂上下文，本机记忆也无法在多个 Agent 之间共享。",
+  "features": [
+    "本地 SQLite 离线优先可用",
+    "本地库与云端库热切换",
+    "一人一库物理隔离"
+  ],
+  "source_quote": "记忆库跟着人走，不跟着机器走。",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

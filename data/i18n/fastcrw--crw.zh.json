@@ -1,13 +1,17 @@
 {
   "slug": "fastcrw--crw",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.413Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:10:11.876Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "4ecb986b4f664bcea17dbb57f309b2cd6071634b",
-  "one_liner": "Fast, lightweight Firecrawl/Tavily alternative in Rust. Web",
-  "problem": "Fast, lightweight Firecrawl/Tavily alternative in Rust. Web scraper, crawler & search API with MCP server for AI agents. Drop-in Firecrawl-compatible API (/scrape, /crawl, /search). 2.3x faster than Tavily, 1.5x faster than Firecrawl in 1K-URL benchmarks. 6 MB RAM, single binary. Self-host or use managed cloud.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "一个引擎将网址转为整洁 Markdown 或结构化 JSON",
+  "problem": "没有它，搜索、抓取、映射、爬取和提取需要分别处理。",
+  "features": [
+    "搜索、抓取、映射、爬取、提取",
+    "Markdown/JSON",
+    "本地单二进制运行"
+  ],
+  "source_quote": "Turn URLs into clean <strong>markdown</strong> or structured\n  <strong>JSON</strong> with one engine for search, scrape, map, crawl, and extract.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,13 +1,17 @@
 {
   "slug": "jonashertner--opencaselaw",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.489Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:04:40.757Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "3e7b9397f333216cd891ee9b18430b63ce651cbd",
-  "one_liner": "Open Swiss legal corpus + MCP server: 1M+ court decisions (1",
-  "problem": "Open Swiss legal corpus + MCP server: 1M+ court decisions (1875–today), 24k laws, 10M-edge citation graph, 45 MCP tools. CC0 data, MIT code. Live at mcp.opencaselaw.ch",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "开放瑞士判例与法规，支持 MCP 与 API 检索",
+  "problem": "没有它，瑞士联邦与各州判例、法规需要自行分散收集，判例之间的引用关系也难以追踪。",
+  "features": [
+    "百万级判例，1875 年至今",
+    "可追踪判例间引用关系",
+    "MCP、REST、CLI、Parquet"
+  ],
+  "source_quote": "Open Swiss case law and legislation for legal research and AI.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

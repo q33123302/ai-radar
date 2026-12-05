@@ -1,0 +1,19 @@
+{
+  "slug": "kitfunso-hippo-memory",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:00:44.531Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "affaef057d54e1dabb2f7e47a1a69bbd0df79d45",
+  "one_liner": "Stores what you teach one coding agent in your repo so every agent shares it",
+  "problem": "Switch agents and you start over: the rules you corrected and lessons learned are gone.",
+  "features": [
+    "One repo store, all agents read it",
+    "Rules load before your first prompt",
+    "SQLite with markdown mirrors"
+  ],
+  "source_quote": "Inspired by the human hippocampus, hippo saves what you teach one coding agent in your repo, and your other agents read it, so switching agents stops meaning starting over.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

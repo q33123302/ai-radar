@@ -1,0 +1,19 @@
+{
+  "slug": "higangssh--homebutler",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:01:39.457Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2f3ec791f87638bc8da8bca5e942e73936810f7f",
+  "one_liner": "Reports only server changes worth mentioning",
+  "problem": "Without it, you see a graph of right now and must decide yourself whether a change matters.",
+  "features": [
+    "Snapshot comparison",
+    "Auto-prunes old snapshots",
+    "Built-in MCP server"
+  ],
+  "source_quote": "HomeButler remembers what your server looked like last time, decides what is worth saying, and says it",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

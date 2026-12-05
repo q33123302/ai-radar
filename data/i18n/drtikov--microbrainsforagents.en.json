@@ -1,0 +1,19 @@
+{
+  "slug": "drtikov--microbrainsforagents",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:05:13.713Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "079b0193d8d0f4041293da2f397b6475dbc67ab5",
+  "one_liner": "Deterministic pre-flight policy gate and tool router for LLM coding agents",
+  "problem": "Without it, syntax errors, destructive commands and secret exfiltration surface only after costly multi-turn retry loops.",
+  "features": [
+    "Blocks destructive commands pre-execution",
+    "Catches leaked keys, syntax errors",
+    "Strict / dev policy profiles"
+  ],
+  "source_quote": "It sits directly in front of tool execution and shell invocation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

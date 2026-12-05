@@ -1,13 +1,17 @@
 {
   "slug": "contextstream-mcp-server",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.509Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:05:56.913Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "a722e626ac8b73549278aad99b409958062145e6",
-  "one_liner": "The context platform for AI agents: sub-100ms semantic code",
-  "problem": "The context platform for AI agents: sub-100ms semantic code search, dependency graphs, team decisions, and MachineStream warm remote builds.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为 AI 代理提供快速代码搜索、依赖图与团队决策的上下文平台",
+  "problem": "没有它，代理只能看到代码本身，缺少团队已保存的决策、依赖关系和远程构建上下文。",
+  "features": [
+    "亚100毫秒语义代码搜索",
+    "实时依赖图与团队决策",
+    "MachineStream 热远程构建"
+  ],
+  "source_quote": "Your agent knows code. Give it the decisions, graph, and warm builds behind yours.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

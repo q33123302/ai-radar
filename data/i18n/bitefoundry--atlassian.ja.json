@@ -1,0 +1,19 @@
+{
+  "slug": "bitefoundry--atlassian",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:08:10.044Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7dd2cb74bcb4a29e56db22a7ddb0daafa689153f",
+  "one_liner": "Jira 課題と Confluence ページをターミナルから読み書き",
+  "problem": "これがないと Jira と Confluence の Web UI で作業するしかなく、ターミナルの作業やエージェントから直接読み書きできない。",
+  "features": [
+    "TUI・CLI・HTTP・MCP の4形態",
+    "SQLite FTS5 によるオフライン検索",
+    "MCP の読み取り専用モード"
+  ],
+  "source_quote": "Read and edit Jira issues and Confluence pages from the terminal.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

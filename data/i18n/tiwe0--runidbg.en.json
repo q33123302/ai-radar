@@ -1,0 +1,19 @@
+{
+  "slug": "tiwe0--runidbg",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:10:22.316Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "35a938f8406879d0b76cc65c892f0d2a05b632c7",
+  "one_liner": "Pure-Rust Android ARM64 .so emulator, tracer, and reverse-engineering engine.",
+  "problem": "Without it, Android ARM64 .so analysis is split across JVM-based emulators, tracers, and real-device environment setup.",
+  "features": [
+    "Pure Rust, zero JVM",
+    "Zero-copy hybrid trace",
+    "Four ARM64 backends"
+  ],
+  "source_quote": "Rust + unidbg + ... = runidbg",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

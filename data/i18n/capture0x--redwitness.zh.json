@@ -1,13 +1,17 @@
 {
   "slug": "capture0x--redwitness",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.469Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:03:25.538Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "5c851c0d63dafd7cfc620b95e8ba90f0c27d139e",
-  "one_liner": "AI penetration testing platform: find prompt injection, jail",
-  "problem": "AI penetration testing platform: find prompt injection, jailbreaks, data leaks and poisoned MCP tools in LLM apps, RAG and agents. Signed scopes, replay-verified evidence, client-ready reports.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "对 LLM 应用做授权的 AI 渗透测试，验证注入等漏洞",
+  "problem": "没有它，聊天机器人、RAG 与 AI 代理中的提示注入、越狱和数据泄露只能靠人工摸索，发现难以复现和举证。",
+  "features": [
+    "签名范围限定测试",
+    "逐字证据与复放验证",
+    "生成客户可用报告"
+  ],
+  "source_quote": "AI penetration testing platform for LLM applications",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

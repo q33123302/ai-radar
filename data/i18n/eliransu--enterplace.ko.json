@@ -1,0 +1,19 @@
+{
+  "slug": "eliransu--enterplace",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:06:00.144Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ded408ea9f21e6ae15ab6babee0e0750de8b36db",
+  "one_liner": "모든 모델 요청에 신원·정책 판단·검증 가능한 감사 기록을 붙이는 셀프호스팅 AI 게이트웨이",
+  "problem": "없으면 팀이 제공자 키를 공유하게 되어 누가 어떤 모델을 어떤 예산으로 썼는지 밝히거나 전송 내용을 증명할 수 없다.",
+  "features": [
+    "요청마다 호출자 신원 식별",
+    "정책으로 모델·예산 제한",
+    "해시 체인 감사 로그"
+  ],
+  "source_quote": "Every model request gets an identity, a policy decision and a tamper-evident audit record before it reaches a provider.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

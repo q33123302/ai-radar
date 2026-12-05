@@ -1,13 +1,17 @@
 {
   "slug": "ghost1412--shortsflow",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.555Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:08:14.896Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "6ee8f457520bbd8d7dd4a2d6ef8d676c22f0cbf4",
-  "one_liner": "Self-hosted Opus Clip / Klap / Vizard alternative: turn long",
-  "problem": "Self-hosted Opus Clip / Klap / Vizard alternative: turn long videos into captioned 9:16 Shorts with local Whisper, face tracking, active-speaker cuts and Remotion captions. MCP-ready, MIT.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "把播客或访谈长视频在本地转成带字幕的9:16竖屏短片",
+  "problem": "如果没有它，你就得把视频上传到托管剪辑服务，或者自己手动裁切画面、加字幕。",
+  "features": [
+    "本地 Whisper 生成字幕",
+    "裁切跟随人脸与说话人",
+    "无需账号、密钥或上传"
+  ],
+  "source_quote": "Drop in a podcast or interview, get captioned vertical clips.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

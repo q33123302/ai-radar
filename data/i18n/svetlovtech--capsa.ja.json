@@ -1,0 +1,19 @@
+{
+  "slug": "svetlovtech--capsa",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:06:07.220Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "585b6113c93ca4be93b0bddbee4337ac81b5be05",
+  "one_liner": "AIエージェント向け自ホスト型メモリと知識ベース、意味・語句で検索",
+  "problem": "これがないと、エージェントの記憶はベクトルストアと語句インデックスを別々に運用し、検索ごとにモデル呼び出しが必要になる。",
+  "features": [
+    "意味と語句の両方で検索",
+    "HelixDB サーバー1台で完結",
+    "OKF markdown を平文保存"
+  ],
+  "source_quote": "**capsa** is a memory and knowledge base for AI agents over your own HelixDB.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

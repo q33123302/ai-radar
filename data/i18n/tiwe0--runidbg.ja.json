@@ -1,0 +1,19 @@
+{
+  "slug": "tiwe0--runidbg",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:10:22.317Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "35a938f8406879d0b76cc65c892f0d2a05b632c7",
+  "one_liner": "純 Rust の Android ARM64 .so エミュレータ・Trace・逆工学エンジン",
+  "problem": "これがないと、Android ARM64 .so 解析は JVM 系エミュレータや実機環境構築に分散し、Trace・汚染解析・時間旅行が分断されます。",
+  "features": [
+    "純 Rust・JVM 不要",
+    "ゼロコピー混合 Trace",
+    "4 エンジン ARM64"
+  ],
+  "source_quote": "Rust + unidbg + ... = runidbg",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "haymon-ai-dbmcp",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:06:56.787Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "840cb6e7463a236263dfe1d0aa1cbdf4f4302326",
+  "one_liner": "SQL 데이터베이스용 프라이버시 우선 MCP 서버, 기본적으로 민감 데이터 마스킹",
+  "problem": "이것이 없으면 AI 클라이언트가 쿼리 결과의 이메일, 전화번호, 카드번호 등 민감한 값을 그대로 보게 됩니다.",
+  "features": [
+    "쿼리 결과 기본 마스킹",
+    "48개 내장 데이터 유형",
+    "열 규칙이 데이터를 따름"
+  ],
+  "source_quote": "Out of the box, dbmcp redacts e-mail addresses, phone numbers, bank and card numbers, national IDs, API keys, and other pattern-detected values inside the server, so the AI client never sees them.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "contextstream-mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:05:56.915Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a722e626ac8b73549278aad99b409958062145e6",
+  "one_liner": "AIエージェントに高速コード検索・依存グラフ・チーム決定を渡すコンテキスト基盤",
+  "problem": "これがないと、エージェントはコードしか見えず、保存されたチーム決定や依存関係、ウォームビルドの文脈が欠けます。",
+  "features": [
+    "100ms未満のセマンティック検索",
+    "リアルタイム依存グラフ",
+    "チーム決定とウォームビルド"
+  ],
+  "source_quote": "Your agent knows code. Give it the decisions, graph, and warm builds behind yours.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

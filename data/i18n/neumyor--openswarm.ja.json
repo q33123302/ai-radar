@@ -1,0 +1,19 @@
+{
+  "slug": "neumyor--openswarm",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:06:45.050Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "16d42cdebd718f7908adad24a7d1a9d470e83cfc",
+  "one_liner": "既存のコーディング agent に swarm モードを追加し、チーム化する",
+  "problem": "単一の agent は大きなタスクを一歩ずつ進め、読んだ内容でコンテキストが埋まり、自分の作業を自分でしか確認しない。OpenSwarm はコーディネーター、並列 worker、内蔵レビューを加える。",
+  "features": [
+    "worker ごとに新しいコンテキスト",
+    "複数 worker の真の並列実行",
+    "内蔵レビューが修正を差し戻す"
+  ],
+  "source_quote": "Turn any coding agent into a team.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

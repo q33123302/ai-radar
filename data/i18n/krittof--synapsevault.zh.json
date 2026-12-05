@@ -1,13 +1,17 @@
 {
   "slug": "krittof--synapsevault",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.540Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:07:28.110Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "f1fc5511f08e3da3a75d17ca7e0f273c4aa1e35f",
-  "one_liner": "Local-first, zero-dependency Python 3.11+ unified memory lib",
-  "problem": "Local-first, zero-dependency Python 3.11+ unified memory library for multi-Agent AI workflows (Cursor, Claude Code, Codex, Antigravity, DeepSeek Harness, MCP)",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为多 Agent AI 工作流提供本地优先、零依赖的结构化长期记忆库",
+  "problem": "没有它，你在不同 AI 助手之间切换时，需要反复重述偏好、架构决策和调试经验。",
+  "features": [
+    "本地优先长期记忆",
+    "零依赖 Python 标准库",
+    "多 Agent 自动召回"
+  ],
+  "source_quote": "Stop repeating your preferences, architecture decisions, and debugging lessons every time you switch between **Cursor**, **Claude Code**, **OpenAI Codex**, **Antigravity**, **DeepSeek Harness (`dsh`)**, or any MCP-compatible AI assistant.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

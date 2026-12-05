@@ -1,0 +1,19 @@
+{
+  "slug": "reticlehq--reticle",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:00:24.000Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b8b0a6fd1f835b192ee2c278d9b2675d5a532d1a",
+  "one_liner": "Checks an AI agent's \"done\" claim by driving the real app and returning a verdict with evidence.",
+  "problem": "Without it, nothing verifies that an agent's change actually works, so self-reported success goes unchecked.",
+  "features": [
+    "Drives real browser and desktop apps",
+    "Verdict: pass, fail, cannot tell",
+    "Returns evidence and file:line"
+  ],
+  "source_quote": "It drives the real app, in your browser or on your desktop, and reads what happened. Then it returns a verdict, **pass · fail · cannot tell**, with the evidence.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

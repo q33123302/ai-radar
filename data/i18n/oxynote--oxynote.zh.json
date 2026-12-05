@@ -1,13 +1,17 @@
 {
   "slug": "oxynote--oxynote",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.419Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:00:51.109Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "e71aae2f4ddd66e944a8a8d2958ea0e9caf2113a",
-  "one_liner": "An open‑source technical wiki connected to the systems it de",
-  "problem": "An open‑source technical wiki connected to the systems it describes",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "自托管 wiki，把实时指标图表和日志嵌入说明页面",
+  "problem": "没有它，说明、指标图表和日志分散在多个工具里，出故障时只能手动关联。",
+  "features": [
+    "页面内嵌实时图表与日志",
+    "运行 Prometheus/Loki/SQL 查询",
+    "修改经草稿、差异与审批"
+  ],
+  "source_quote": "A self-hosted workspace that puts live metric charts and logs inside the\npages that explain them.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

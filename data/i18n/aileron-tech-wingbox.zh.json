@@ -1,13 +1,17 @@
 {
   "slug": "aileron-tech-wingbox",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.546Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:07:42.612Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "6436d5deb86720de958e71cc7bb82719a5f51097",
-  "one_liner": "Give your coding agent a map of your codebase: 2-4x cheaper,",
-  "problem": "Give your coding agent a map of your codebase: 2-4x cheaper, no missed files. Local code graph with blast radius, find usages and architecture layers for Claude Code, Codex, Gemini CLI, Cursor and GitHub Copilot, plus an MCP server. Python, TypeScript, Rust, C, C++, C#, Java, Go, Ruby, PHP, Dart. No model, nothing leaves your machine.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为AI编码代理构建本地代码图，看清改动影响",
+  "problem": "没有它，代理只能靠自身搜索，容易漏掉一次改动触及的文件，每次回答成本更高。",
+  "features": [
+    "静态解析生成本地代码图",
+    "改动影响范围一目了然",
+    "可作为技能与MCP服务器"
+  ],
+  "source_quote": "It helps developers and AI coding agents find the right module, trace dependencies, measure change impact, and read only the source files that matter.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

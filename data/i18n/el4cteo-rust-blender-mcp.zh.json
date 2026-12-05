@@ -1,13 +1,17 @@
 {
   "slug": "el4cteo-rust-blender-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.481Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:04:08.051Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "fdc89810b7d960dcd587251b38ef145efe0ca922",
-  "one_liner": "Blender MCP, in Rust. 20x faster tool calls.",
-  "problem": "Blender MCP, in Rust. 20x faster tool calls.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "Rust 实现的 Blender MCP 服务器，让 AI 代理快速、事务化地操控 Blender",
+  "problem": "没有它，模型只能手写 Python 脚本来驱动 Blender，改动难以撤销，失败也无法回滚。",
+  "features": [
+    "26 个类型化工具",
+    "每次改动即事务，可回滚",
+    "可查看视口、相机与贴图"
+  ],
+  "source_quote": "Blender MCP, in Rust. 20x faster tool calls.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

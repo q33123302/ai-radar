@@ -1,13 +1,17 @@
 {
   "slug": "higangssh--homebutler",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.435Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:01:39.455Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "2f3ec791f87638bc8da8bca5e942e73936810f7f",
-  "one_liner": "🏠 Tells you what changed on your server — only what's worth",
-  "problem": "🏠 Tells you what changed on your server — only what's worth telling. Single Go binary, no database, nothing running on the machines it watches. MCP server built in.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "单文件 Go 工具，对比服务器快照并只报告值得说的变化",
+  "problem": "没有它，你只能看当前状态图，还得自己判断哪些变化重要。",
+  "features": [
+    "快照对比变化",
+    "默认保留 30 份快照",
+    "内置 MCP 服务"
+  ],
+  "source_quote": "HomeButler remembers what your server looked like last time, decides what is worth saying, and says it",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

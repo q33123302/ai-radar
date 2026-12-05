@@ -1,13 +1,17 @@
 {
   "slug": "asobeast--asobeast",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.455Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:02:41.477Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "4f6a415151454569e26b22712cd7fdf7a8f3dce5",
-  "one_liner": "Open-source ASO tool and keyword rank tracker for the App St",
-  "problem": "Open-source ASO tool and keyword rank tracker for the App Store and Google Play. Try asobeast.com free for 7 days or self-host with Docker (AGPL-3.0). Built-in MCP server.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "开源 ASO 工具，每日追踪 App Store 与 Google Play 关键词排名",
+  "problem": "没有它，你看不到应用在每个关键词上的每日排名，也难以判断每次商店列表更新后排名和曝光如何变化。",
+  "features": [
+    "每日追踪各国关键词排名",
+    "查看更新后 7/14/28 天变化",
+    "按规则排序下一步优化动作"
+  ],
+  "source_quote": "AsoBeast is an open-source App Store Optimization (ASO) tool and keyword rank tracker for the Apple App Store and Google Play.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

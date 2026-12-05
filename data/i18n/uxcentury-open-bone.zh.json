@@ -1,13 +1,17 @@
 {
   "slug": "uxcentury-open-bone",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.518Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:06:12.528Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "008849f5a9cd6cd68380558ea794a7130d2d383c",
-  "one_liner": "Open-source 2D skeletal animation (Spine-style rigging) with",
-  "problem": "Open-source 2D skeletal animation (Spine-style rigging) with Rive-style state machines, sandboxed scripting and an MCP server for AI agents",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "开源2D骨骼动画工具，Spine式绑定加Rive式状态机，多引擎播放",
+  "problem": "没有它，骨骼绑定、交互状态机与多引擎播放要分散在多套工具里完成，格式还互不兼容。",
+  "features": [
+    "Spine式绑定与IK约束",
+    "Rive式状态机与沙箱脚本",
+    "MCP服务器让AI代理动手编辑"
+  ],
+  "source_quote": "Open-source 2D skeletal animation. Rig it like Spine, make it interactive like Rive, play it in every engine, and let an AI agent animate it for you.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

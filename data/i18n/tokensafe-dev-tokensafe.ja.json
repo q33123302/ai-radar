@@ -1,0 +1,19 @@
+{
+  "slug": "tokensafe-dev-tokensafe",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:05:55.694Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bc607639ca96c3266fb7e6b205f6e588f4e72177",
+  "one_liner": "ローカル導入で、エージェントの読み取りを削減し、鍵を守り、実行確認とマージ判定を行う。",
+  "problem": "これがないと、エージェントは冗長なコンテキストを読み続けてトークンを浪費し、未検証の変更がメインブランチに入り込みます。",
+  "features": [
+    "BM25 コード全文検索",
+    "画像の自動縮小",
+    "冗長コンテキスト削除"
+  ],
+  "source_quote": "TokenSafe cuts what your agent reads and keeps your keys on your machine.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

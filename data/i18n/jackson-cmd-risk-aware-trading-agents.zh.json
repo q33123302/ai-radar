@@ -1,13 +1,17 @@
 {
   "slug": "jackson-cmd-risk-aware-trading-agents",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.429Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:09:57.395Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "2919a9d3dbfc783fb91eec54b76d3281906309bd",
-  "one_liner": "AI trading agents for US stocks with news backtesting that c",
-  "problem": "AI trading agents for US stocks with news backtesting that can't see the future: a public LLM trading agent leaderboard (rta-bench-1), frozen point-in-time 2020/2022/2026 markets (prices, VIX, news), a look-ahead check on every run, LLM agents over MCP, and paper/live trading on 10 brokers. 风险感知美股交易智能体 · 新闻回测 · LLM 榜单",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "按新闻发布分钟回放回测的 LLM 美股交易智能体与公开榜单",
+  "problem": "多数新闻回测按日历日把头条对齐价格，收盘后发布的头条会在当日收盘被成交，结果偏乐观。它让每条头条按发布分钟到达、订单在下一开盘成交，并在每次运行时做前视检查。",
+  "features": [
+    "冻结2020/2022/2026市场",
+    "每次运行都做前视检查",
+    "宏观日历与VIX风控"
+  ],
+  "source_quote": "Here every headline arrives at the minute it was published and orders fill at the next open, through three frozen markets: the 2020 crash, the 2022 bear market and 2026.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

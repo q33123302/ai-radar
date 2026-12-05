@@ -1,0 +1,19 @@
+{
+  "slug": "erkamyaman-safe-anything",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:00:36.851Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6f476159eaab86b9edabd88cf8a65882871d05b4",
+  "one_liner": "코드 취약점·유출된 시크릿·의존성·AI 에이전트 설정을 한 명령으로 점검",
+  "problem": "이것이 없으면 XSS, SQL 인젝션, 유출된 시크릿, 위험한 모바일·클라우드 설정, 취약한 의존성, 그리고 AI 에이전트의 권한을 결정하는 설정 파일을 모두 손으로 찾아야 합니다. 모든 발견 사항에는 해당 줄과 이유, 수정 방법이 함께 제공됩니다.",
+  "features": [
+    "XSS와 SQL 인젝션 탐지",
+    "유출된 시크릿 탐지",
+    "MCP·에이전트 설정 점검"
+  ],
+  "source_quote": "Every finding comes with the line, the reason and the fix.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

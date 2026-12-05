@@ -1,0 +1,19 @@
+{
+  "slug": "anandapurva55-agentic-claims-adjudication-aws",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:03:17.113Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4abe30d00398f85932d59780e32873818e261dc5",
+  "one_liner": "自動車保険の損害査定をマルチエージェントAIで支援し、人が最終判断する",
+  "problem": "これがないと、査定担当は申請書・修理見積・写真・約款を手作業で突き合わせる必要があり、誤った判断は保険会社か顧客を損なう。",
+  "features": [
+    "役割別エージェント4体",
+    "ルールが承認/拒否/照会を提案",
+    "全件を人が最終承認"
+  ],
+  "source_quote": "AI agents read the claim and check it against the policy, rules recommend approve, deny or refer along with the amount, and the adjuster makes the final call.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

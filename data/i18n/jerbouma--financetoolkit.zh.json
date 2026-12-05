@@ -1,13 +1,17 @@
 {
   "slug": "jerbouma--financetoolkit",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.400Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T16:59:34.573Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "d09cf9ff032a277e48fc76022f0e243f1b4ffe78",
-  "one_liner": "Transparent and Efficient Financial Analysis",
-  "problem": "Transparent and Efficient Financial Analysis",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "开源金融分析工具，公开全部计算方法，统一指标口径",
+  "problem": "同一财务指标在不同数据源的算法不一、结果差异大，且底层方法往往不透明，容易误读。它把所有计算方法写明，避免依赖无法核查的指标。",
+  "features": [
+    "1400+ 方法计算过程透明",
+    "覆盖股票、期权、加密货币等资产",
+    "可作为 MCP 服务器查询"
+  ],
+  "source_quote": "Beyond Equities, it supports Options, Currencies, Cryptocurrencies, ETFs, Mutual Funds, Indices, Money Markets, Commodities, Key Economic Indicators and more, allowing you to obtain historical data as well as important performance and risk measurements such as the Sharpe Ratio and Value at Risk.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

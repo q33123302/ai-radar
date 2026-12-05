@@ -1,13 +1,17 @@
 {
   "slug": "neumyor--openswarm",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.532Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:06:45.047Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "16d42cdebd718f7908adad24a7d1a9d470e83cfc",
-  "one_liner": "Turn any coding agent into a team. Swarm mode for Claude Cod",
-  "problem": "Turn any coding agent into a team. Swarm mode for Claude Code, Codex, DeepSeek Harness, Cursor, Gemini CLI and every MCP client.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为已有编码 agent 加入 swarm 模式，把单 agent 变成团队",
+  "problem": "单个 agent 只能逐步处理大任务，上下文被读过的内容填满，而且只有它自己检查自己的工作。OpenSwarm 让一个协调者带领多个 worker 并行开发，并内置评审。",
+  "features": [
+    "每个 worker 拥有独立上下文",
+    "多 worker 真正并行开发",
+    "内置评审，按名退回修改"
+  ],
+  "source_quote": "Turn any coding agent into a team.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

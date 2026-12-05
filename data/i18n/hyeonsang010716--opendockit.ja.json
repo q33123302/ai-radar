@@ -1,0 +1,19 @@
+{
+  "slug": "hyeonsang010716--opendockit",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:04:59.337Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5730c3add9cc0858e636157ed1a861e38ab2cfbd",
+  "one_liner": "文書をLLM向けMarkdownに変換",
+  "problem": "これがないと、PDFやOffice、HWPなどの表や構造が失われ、解析や視覚モデル連携も別途必要になります。",
+  "features": [
+    "表と構造を保持",
+    "HWP/HWPXに対応",
+    "隔離プロセスで安全変換"
+  ],
+  "source_quote": "Turn any document into clean, LLM-ready Markdown.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

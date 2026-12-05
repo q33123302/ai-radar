@@ -1,13 +1,17 @@
 {
   "slug": "clay-good-openlore",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.438Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:01:42.696Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "1c7cd391960935e7b3f1af03bf2c379517a7b09f",
-  "one_liner": "Deterministic, local-first code and contract intelligence an",
-  "problem": "Deterministic, local-first code and contract intelligence and guardrails for AI coding agents, with no LLM in the hot path.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为 AI 编码代理提供本地、确定性的代码图谱与改动校验",
+  "problem": "没有它，代理每轮会话后忘记代码库，只能靠猜去改名被调用的函数、调用不存在的辅助函数或放宽测试。",
+  "features": [
+    "构建调用与测试图谱",
+    "编辑前后校验改动",
+    "结论附文件行号证据"
+  ],
+  "source_quote": "Code intelligence and guardrails for AI coding agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

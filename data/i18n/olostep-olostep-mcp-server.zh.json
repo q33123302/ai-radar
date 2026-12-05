@@ -1,13 +1,17 @@
 {
   "slug": "olostep-olostep-mcp-server",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.553Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:08:09.931Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "057d67ea3552c71c71a17c62f119c0aab3249905",
-  "one_liner": "MCP server for Olostep — the web scraping, crawling, and sea",
-  "problem": "MCP server for Olostep — the web scraping, crawling, and search infrastructure used by top AI companies. Gives any MCP-compatible AI agent the ability to scrape, crawl, batch-extract, and search the web in real time.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为 MCP 兼容 AI 代理提供实时网页搜索、抓取与爬取的服务器",
+  "problem": "没有它，MCP 兼容的 AI 代理就无法直接获得实时网页搜索、抓取和爬取能力，也难以拿到结构化、适合 LLM 使用的网页数据。",
+  "features": [
+    "抓取网页为结构化格式",
+    "实时网页搜索并返回结果",
+    "从起始 URL 自主爬取整站"
+  ],
+  "source_quote": "This is the official Olostep Model Context Protocol (MCP) server, which gives any MCP-compatible AI agent those capabilities.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

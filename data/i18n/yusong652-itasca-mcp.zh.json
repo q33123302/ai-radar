@@ -1,13 +1,17 @@
 {
   "slug": "yusong652-itasca-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.451Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:02:29.108Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "40d86f90438d6b4a217248e645febbb3cd6fda1b",
-  "one_liner": "MCP server connecting AI agents to ITASCA engines (PFC, FLAC",
-  "problem": "MCP server connecting AI agents to ITASCA engines (PFC, FLAC, 3DEC, MPoint, MassFlow) — run geotechnical & geomechanics simulations through natural conversation",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "让 AI 代理通过自然对话操作 ITASCA 岩土仿真引擎",
+  "problem": "没有它，AI 代理无法查阅引擎文档或运行仿真，用户只能在 GUI 里手动操作并来回搬运代码与结果。",
+  "features": [
+    "按路径浏览并按关键词搜索引擎文档",
+    "交互式 REPL 与仿真后台任务管理",
+    "引擎与代理分离进程，共享同一引擎"
+  ],
+  "source_quote": "Browse documentation, run simulations, and execute code, all through natural conversation.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

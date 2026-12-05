@@ -1,13 +1,17 @@
 {
   "slug": "cranot-roam-code",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.430Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:01:16.019Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "fc2988ae78b6d0a48fa550cb81beb7877479c6ad",
-  "one_liner": "Local codebase intelligence CLI + MCP server for AI coding a",
-  "problem": "Local codebase intelligence CLI + MCP server for AI coding agents: SQLite code graph, 28 languages, 288 commands, 259 MCP tools, change-safety gates, audit evidence, zero API keys.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为编码智能体提供本地代码索引、模式发现与可调用检查",
+  "problem": "没有它，智能体每次都要从零构建分析，难以追踪代码关联或评估改动。",
+  "features": [
+    "可复用的本地代码库索引",
+    "模式发现与候选替代方案",
+    "可随时调用的范围检查"
+  ],
+  "source_quote": "Roam gives your agent a reusable codebase index, pattern findings, candidate algorithmic alternatives, and checks it can call as it works.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

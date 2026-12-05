@@ -19,10 +19,40 @@ import { quoteIsGrounded } from './gates.mjs';
 const GATED = path.join(DATA, 'gated.json');
 const I18N_DIR = path.join(DATA, 'i18n');
 
-const BASE_URL = process.env.LLM_BASE_URL || 'https://api.deepseek.com/v1';
-const API_KEY = process.env.LLM_API_KEY || process.env.DEEPSEEK_API_KEY || '';
-const MODEL = process.env.LLM_MODEL || 'deepseek-chat';
+/**
+ * 提供商优先级：data/providers.json（后台配的）> 环境变量 > 内置默认。
+ *
+ * 早期版本只读环境变量，导致后台里填的 base_url / key 完全没生效 ——
+ * 后台显示「已配置」，实际仍在跑降级模式，这个不一致比没有后台更坑。
+ */
+function loadProvider() {
+  try {
+    const f = JSON.parse(fs.readFileSync(path.join(DATA, 'providers.json'), 'utf8'));
+    const p = (f.llm ?? []).find((x) => x.enabled !== false && x.api_key && x.base_url);
+    if (p) return p;
+  } catch {
+    // 没有配置文件就走环境变量
+  }
+  return null;
+}
+
+const provider = loadProvider();
+
+const BASE_URL = provider?.base_url || process.env.LLM_BASE_URL || 'https://api.deepseek.com/v1';
+const API_KEY = provider?.api_key || process.env.LLM_API_KEY || process.env.DEEPSEEK_API_KEY || '';
+const MODEL = provider?.model || process.env.LLM_MODEL || 'deepseek-chat';
 const BUDGET = Number(process.env.DAILY_BUDGET ?? 200);
+/**
+ * 推理模型（如 deepseek-v4.1-flash）会先消耗一大段 reasoning token 再输出正文。
+ * 实测：max_tokens=900 时 reasoning 占 726、正文被截断成非法 JSON；
+ * max_tokens=3000 时 reasoning 1524 + 正文 977，四语完整。
+ * 所以不能沿用早期按「正文长度」估的 900。
+ */
+const MAX_TOKENS = Number(process.env.LLM_MAX_TOKENS ?? 5000);
+/** 串行 171 个要 20 分钟，并发 3 压到 6 分钟左右 */
+const CONCURRENCY = Number(process.env.I18N_CONCURRENCY ?? 3);
+
+if (provider) console.log(`提供商：${provider.id} · ${BASE_URL} · ${MODEL}`);
 
 const LANGS = ['zh', 'en', 'ja', 'ko'];
 
@@ -52,7 +82,7 @@ ${(x.readme_head || '').slice(0, 3000)}
 
 /** 机械校验：source_quote 必须字面出现在 README 里（实现在 gates.mjs，selftest 同源验证） */
 
-async function callLLM(x) {
+async function callLLM(x, maxTokens = MAX_TOKENS) {
   const res = await fetch(`${BASE_URL}/chat/completions`, {
     method: 'POST',
     headers: {
@@ -62,7 +92,7 @@ async function callLLM(x) {
     body: JSON.stringify({
       model: MODEL,
       temperature: 0.2,
-      max_tokens: 900,
+      max_tokens: maxTokens,
       messages: [
         { role: 'system', content: SYSTEM },
         { role: 'user', content: userPrompt(x) },
@@ -73,7 +103,16 @@ async function callLLM(x) {
   const json = await res.json();
   const raw = json.choices?.[0]?.message?.content ?? '';
   const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
-  return JSON.parse(cleaned);
+  try {
+    return JSON.parse(cleaned);
+  } catch (e) {
+    // 推理模型每次的 reasoning 长度会波动，同样 max_tokens 有时够有时不够。
+    // 截断是最高频的失败原因，重试一次并给双倍预算，比直接丢弃项目划算。
+    if (maxTokens < MAX_TOKENS * 2) {
+      return callLLM(x, maxTokens * 2);
+    }
+    throw e;
+  }
 }
 
 /** 无 key 时的降级：只用 GitHub 描述，不编造 */
@@ -126,11 +165,13 @@ function validLang(v) {
   }
 
   const queue = need.slice(0, BUDGET);
+  const total = queue.length; // queue 会被 shift 光，进度必须用快照长度
   let ok = 0;
   let hallucinated = 0;
   let failed = 0;
+  let done = 0;
 
-  for (const x of queue) {
+  async function processOne(x) {
     try {
       const out = API_KEY ? await callLLM(x) : fallbackZh(x);
 
@@ -138,9 +179,10 @@ function validLang(v) {
       if (!grounded) {
         hallucinated++;
         console.warn(`  ✗ ${x.full_name}：source_quote 在 README 中找不到，判为幻觉，跳过`);
-        continue;
+        return;
       }
 
+      let wrote = 0;
       for (const lang of LANGS) {
         const v = out[lang];
         if (!validLang(v)) continue; // 该语失败就不写文件，页面据此 noindex
@@ -156,15 +198,29 @@ function validLang(v) {
           source_quote: out.source_quote ?? '',
           quality: { grounded, review: 'auto_pass' },
         });
+        wrote++;
       }
-      ok++;
-      if (ok % 20 === 0) console.log(`  已生成 ${ok}...`);
+      if (wrote > 0) ok++;
     } catch (e) {
       failed++;
       console.warn(`  ✗ ${x.full_name}：${String(e.message || e).slice(0, 120)}`);
+    } finally {
+      done++;
+      if (done % 10 === 0) console.log(`  进度 ${done}/${total}（成功 ${ok} · 失败 ${failed}）`);
     }
   }
 
+  // 并发池：每个 worker 从共享队列里取下一个，避免一次性打满 API 限流
+  const workers = Array.from({ length: Math.min(CONCURRENCY, queue.length) }, async () => {
+    while (queue.length) {
+      const x = queue.shift();
+      if (!x) break;
+      await processOne(x);
+    }
+  });
+  await Promise.all(workers);
+
   console.log(`\n完成 ${ok} · 幻觉拦截 ${hallucinated} · 失败 ${failed}`);
-  if (need.length > queue.length) console.log(`超预算跳过 ${need.length - queue.length} 个，明日继续`);
+  const skipped = need.length - total;
+  if (skipped > 0) console.log(`超预算跳过 ${skipped} 个，明日继续`);
 })();

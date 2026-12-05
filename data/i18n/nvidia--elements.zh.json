@@ -1,13 +1,17 @@
 {
   "slug": "nvidia--elements",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.476Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:03:47.667Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "cd8f0082f9d7f8bd8e06311389876338e4688737",
-  "one_liner": "The UI SDK and agent-ready developer toolkit for AI factorie",
-  "problem": "The UI SDK and agent-ready developer toolkit for AI factories, robotics, and autonomous vehicles.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为 AI 工厂、机器人与自动驾驶提供设计系统与 UI 组件",
+  "problem": "没有它，团队需自行拼装面向 AI/ML 负载、机器人与自动驾驶控制台的 UI 与主题，AI 助手也缺少查询组件 API 的入口。",
+  "features": [
+    "Web Components 跨框架运行",
+    "CLI 与 MCP 暴露组件 API",
+    "内置主题与样式工具库"
+  ],
+  "source_quote": "NVIDIA Design System and UI Agent Harness for AI/ML Factories, Robotics, and Autonomous Vehicles.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

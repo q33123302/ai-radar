@@ -1,13 +1,17 @@
 {
   "slug": "mikhailsagalaev--openradar",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.536Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:07:02.711Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "f4ff02c5014ad5e95b12639d071fcc44cb9bdfed",
-  "one_liner": "Open base of job vacancies and freelance orders from every b",
-  "problem": "Open base of job vacancies and freelance orders from every board, RSS and Telegram. Run your own node, share with the hub. No paywalls.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "聚合招聘板、RSS与Telegram的IT与数字类职位及自由订单，去重成单一信息流",
+  "problem": "没有它，求职者得逐个平台翻找职位，还可能为解析器订阅或投递回复付费；openradar 无付费层，任何人都能自建节点。",
+  "features": [
+    "多源抓取并合并重复",
+    "搜索、筛选与0-100评分",
+    "浏览器扩展一键投稿"
+  ],
+  "source_quote": "openradar is an open base of job vacancies and freelance orders in IT, digital and creative industries.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

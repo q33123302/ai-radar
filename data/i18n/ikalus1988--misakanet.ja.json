@@ -1,0 +1,19 @@
+{
+  "slug": "ikalus1988--misakanet",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:01:00.619Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "75a6758e9204ca47c83a959aa6983c0f91e860cb",
+  "one_liner": "コーディングエージェント向け、gitベースの障害記憶で検証済み修正を再利用",
+  "problem": "記憶がなければエージェントは過去のエラーを推測で処理し、ターンとコンテキストを無駄にする。",
+  "features": [
+    "教訓はMarkdownファイル",
+    "証拠で格付けしコード同様にレビュー",
+    "BM25優先、任意のセマンティック補完"
+  ],
+  "source_quote": "Git-backed failure memory for AI coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

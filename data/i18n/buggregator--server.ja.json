@@ -1,0 +1,19 @@
+{
+  "slug": "buggregator--server",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:00:40.576Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8574668cb0e46ee8b21b3d98b60ad996525cbf6e",
+  "one_liner": "開発中のアプリが送るエラー・ダンプ・メール・ログ・プロファイル・HTTP を1バイナリで受信",
+  "problem": "これがないと、デバッグ情報は種類ごとに別のツールへ接続する必要があり、確認が分散してしまう。",
+  "features": [
+    "Sentry・Ray・Monolog 対応",
+    "偽 SMTP とモックサーバー",
+    "ブラウザで Xdebug デバッグ"
+  ],
+  "source_quote": "One ~40 MB binary catches the errors, dumps, emails, logs, profiles and HTTP requests your app sends in development — through the SDKs and protocols you already use.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

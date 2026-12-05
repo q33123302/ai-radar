@@ -1,13 +1,17 @@
 {
   "slug": "yanstd888--9routerx",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.440Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:01:52.290Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "be25b8f241df538915336716a2776bd403b3f49f",
-  "one_liner": "9RouterX (9R Next Go Generation): Single-binary Go AI router",
-  "problem": "9RouterX (9R Next Go Generation): Single-binary Go AI router, LLM gateway & 20-40% token saver. Route Claude Code, Cursor & Codex across 394 providers, 28 OAuth & 248 free models (24 keyless) — OpenAI, Claude, Gemini, DeepSeek, Groq, Ollama & MCP.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "单二进制 Go AI 网关，兼容 OpenAI/Anthropic 并省 20–40% token",
+  "problem": "没有它时，订阅分散、上游限流与 token 账单失控，CLI 工具输出撑爆上下文，只能在客户端各自应付。它在本地网关层统一处理这些瓶颈。",
+  "features": [
+    "单二进制本地网关",
+    "订阅→廉价→免费故障转移",
+    "语义缓存与按密钥治理"
+  ],
+  "source_quote": "High-performance local AI gateway and OpenAI/Anthropic-compatible LLM router compiled into a single Go binary.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

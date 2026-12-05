@@ -1,13 +1,17 @@
 {
   "slug": "andrewngcanton-gif-mcp-superassistant-g",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.445Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:09:53.960Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "d281afe0362a786d5c8ab167fb4b158666b5fb34",
-  "one_liner": "Turn Gemini Web & Google AI Studio into a local coding agent",
-  "problem": "Turn Gemini Web & Google AI Studio into a local coding agent via MCP — read/edit local projects, run commands, and loop tool calls automatically. Enhanced MCP SuperAssistant fork with WebCodex & RTK support.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "把 Gemini 网页版与 AI Studio 变成可读写本地项目的编程助手",
+  "problem": "没有它，只能在网页模型与本地项目之间手动复制粘贴代码和命令结果，多轮工具调用无法自动闭环。",
+  "features": [
+    "自动多轮读码改文件跑测试",
+    "Compact 精简工具说明",
+    "可选 RTK 压缩终端输出"
+  ],
+  "source_quote": "把 Google AI Studio 与 Gemini 网页版订阅变成一个免 API 账单焦虑的本地 AI 编程助手——自动完成「多轮读码 / 搜码 → 改文件 → 跑构建与测试 → 回传结果」的完整闭环。",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

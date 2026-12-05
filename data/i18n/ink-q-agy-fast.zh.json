@@ -1,13 +1,17 @@
 {
   "slug": "ink-q-agy-fast",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.404Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T16:59:51.957Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "c1d538111aa67b623f6a5de6a92f4690ff15f6b0",
-  "one_liner": "Non-invasive MCP accelerator plugin for Google Antigravity (",
-  "problem": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "Antigravity 的本地 MCP 加速插件，降低调用轮次、token 配额与上传流量",
+  "problem": "没有它时，高频搜索、符号大纲、多文件编辑与构建测试检查都分散成多次调用，延迟与 token 消耗更高。",
+  "features": [
+    "批量化的本地工具调用",
+    "每会话注入一次工作区快照",
+    "零依赖且不改动客户端二进制"
+  ],
+  "source_quote": "It cuts agent wall-clock latency, billable token quota, and upload traffic by consolidating high-frequency searches, multi-language symbol outlines, atomic multi-file edits, and build/test checks into batched local calls",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

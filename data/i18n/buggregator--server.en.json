@@ -1,0 +1,19 @@
+{
+  "slug": "buggregator--server",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:00:40.575Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8574668cb0e46ee8b21b3d98b60ad996525cbf6e",
+  "one_liner": "One local binary catching your app's errors, dumps, mail, logs, profiles and HTTP.",
+  "problem": "Without it, each of those streams needs its own tool, so debugging data ends up scattered across several places.",
+  "features": [
+    "Sentry, Ray, Monolog support",
+    "Fake SMTP and mock server",
+    "Xdebug in the browser"
+  ],
+  "source_quote": "One ~40 MB binary catches the errors, dumps, emails, logs, profiles and HTTP requests your app sends in development — through the SDKs and protocols you already use.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

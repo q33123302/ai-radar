@@ -1,13 +1,17 @@
 {
   "slug": "xaviigna--openfactura",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.515Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:06:10.654Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "df5652e40f79d97a1dc003e12da598bc61d32a02",
-  "one_liner": "Facturación electrónica de El Salvador para Developers: una",
-  "problem": "Facturación electrónica de El Salvador para Developers: una API, una CLI y un servidor MCP para emitir DTE ante Hacienda. Código abierto: instálalo en tu servidor o usa openfactura.co",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "面向开发者的萨尔瓦多电子发票 API，签发 DTE 并提交 Hacienda",
+  "problem": "没有它，开发者需自行构建、签名、传输并校验 DTE，还要处理应急与作废流程。",
+  "features": [
+    "11 种 DTE 构造器",
+    "自动计算 IVA 与总计",
+    "API、CLI 与 MCP 三入口"
+  ],
+  "source_quote": "Emite DTE ante Hacienda con una sola API: desde tu código, tu terminal o tu agente de IA.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

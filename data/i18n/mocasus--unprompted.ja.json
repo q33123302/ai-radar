@@ -1,0 +1,19 @@
+{
+  "slug": "mocasus--unprompted",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:00:59.960Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d6e00cf66dbc2d577f433d74e1f4af3eedbf41a1",
+  "one_liner": "AIコーディングエージェントに設計方針を宣言させ、67項目の検査で証明させる",
+  "problem": "AIコーディングエージェントは動くコードを書けても視覚的な主張を持たず、スタイル指示はある既定値を別の既定値に置き換えるだけです。",
+  "features": [
+    "6つの明示的な契約",
+    "67項目の決定論的チェック",
+    "7つの内蔵アーキタイプ"
+  ],
+  "source_quote": "AI coding agents can produce working code with no visual point of view.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

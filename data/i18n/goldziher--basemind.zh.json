@@ -1,13 +1,17 @@
 {
   "slug": "goldziher--basemind",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.475Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:03:51.741Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "05fb45debc742c4f538c62fb29c3486a5ca909b2",
-  "one_liner": "The context and communication layer for coding agents: a loc",
-  "problem": "The context and communication layer for coding agents: a local index of your code, git history, documents and memory served over MCP and a CLI. Pure Rust, 300+ languages.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "为编码 agent 提供代码、git 历史、文档与记忆的本地索引",
+  "problem": "没有它，agent 只能整文件打开和 grep，既浪费 token，也拿不到结构化的结果。",
+  "features": [
+    "按大纲与符号读取，省 token",
+    "结果均带路径与行号",
+    "代码、git、文档、记忆同索引"
+  ],
+  "source_quote": "An agent reads a file's outline, one symbol's body or a list of call sites instead of opening and grepping whole files.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

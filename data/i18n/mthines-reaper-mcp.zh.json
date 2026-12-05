@@ -1,13 +1,17 @@
 {
   "slug": "mthines-reaper-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.510Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:05:54.820Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "4d9d21b5e6256eaf50283836c8c83d8aa85d32aa",
-  "one_liner": "Type what you hear. It measures, decides and makes the chang",
-  "problem": "Type what you hear. It measures, decides and makes the change live in your REAPER session. An MCP server for AI mixing, routing and mastering. Discord: https://discord.gg/Eg8tznuXp4",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "用文字描述听感，AI 在 REAPER 中测量并自动完成混音与母带",
+  "problem": "没有它，你只能在插件窗口里逐项手动调整，为一个小问题耗上一小时。",
+  "features": [
+    "先测量再动手，给你数字",
+    "调用你已安装的插件",
+    "改动前后存快照可 A/B"
+  ],
+  "source_quote": "Type what you hear. It measures, decides and makes the change live in your REAPER session.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

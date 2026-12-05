@@ -1,0 +1,19 @@
+{
+  "slug": "toprakahmetaydogmus--tzeroalgorithm",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:03:22.516Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f02db036b36fd49d4d008f658103f228547db2b3",
+  "one_liner": "Gives AI coding assistants only the code they need, locally trimming context and scanning secrets.",
+  "problem": "Without it, the editor sends the entire project to the AI, wasting limits and risking secret exposure.",
+  "features": [
+    "Keeps current file intact",
+    "Outlines other project files",
+    "Scans for secrets locally"
+  ],
+  "source_quote": "Give your AI coding assistant only the code it actually needs — spend less, stay safe, and get clearer answers.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

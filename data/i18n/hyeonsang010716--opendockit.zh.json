@@ -1,13 +1,17 @@
 {
   "slug": "hyeonsang010716--opendockit",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.493Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:04:59.335Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "5730c3add9cc0858e636157ed1a861e38ab2cfbd",
-  "one_liner": "Convert PDF, Office, HWP/HWPX, OpenDocument, RTF, EPUB, HTML",
-  "problem": "Convert PDF, Office, HWP/HWPX, OpenDocument, RTF, EPUB, HTML, email and images into clean, LLM-ready Markdown.",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "把多种文档转成干净、LLM 就绪的 Markdown",
+  "problem": "没有它，处理 PDF、Office、HWP 等上传文件时，表格和结构容易丢失，还要自行接入解析与视觉模型。",
+  "features": [
+    "保留表格与复杂版式",
+    "原生解析 HWP/HWPX",
+    "隔离进程处理不可信文件"
+  ],
+  "source_quote": "Turn any document into clean, LLM-ready Markdown.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

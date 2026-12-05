@@ -1,0 +1,19 @@
+{
+  "slug": "cranot-roam-code",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:01:16.021Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fc2988ae78b6d0a48fa550cb81beb7877479c6ad",
+  "one_liner": "コーディングエージェント向けのローカルコード索引・パターン検出・実行可能なチェック",
+  "problem": "これがないと、エージェントは分析を毎回ゼロから組み立てる必要があり、コード調査や変更評価が難しくなります。",
+  "features": [
+    "再利用できるローカルコード索引",
+    "パターン検出と代替案の提示",
+    "呼び出せるスコープ付きチェック"
+  ],
+  "source_quote": "Roam gives your agent a reusable codebase index, pattern findings, candidate algorithmic alternatives, and checks it can call as it works.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

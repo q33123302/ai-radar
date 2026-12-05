@@ -1,13 +1,17 @@
 {
   "slug": "mob3net--mob3",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:55:40.507Z",
-  "model": "fallback-description",
+  "generated_at": "2026-12-05T17:05:46.343Z",
+  "model": "deepseek-v4.1-flash",
   "readme_sha": "2ea237ce42b1e2c54fa5eb10f26d8bdc7ca1a9d2",
-  "one_liner": "MOB3 is a terminal web browser built for Vim enthusiasts and",
-  "problem": "MOB3 is a terminal web browser built for Vim enthusiasts and AI agents",
-  "features": [],
-  "source_quote": "",
+  "one_liner": "轻量终端网页浏览器，支持 Vim 操作与 MCP 无头控制",
+  "problem": "没有它，终端用户和 AI 代理就得离开终端，或依赖资源占用更高的主流浏览器。",
+  "features": [
+    "终端内浏览网页",
+    "内置 HTML 与 JS",
+    "Vim 风格键鼠操作"
+  ],
+  "source_quote": "MOB3 is a lightweight terminal web browser with a built-in HTML rendering engine, JavaScript runtime, ANSI renderer and inline image support.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

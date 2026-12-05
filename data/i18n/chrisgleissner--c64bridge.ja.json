@@ -1,0 +1,19 @@
+{
+  "slug": "chrisgleissner--c64bridge",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:05:32.515Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "04f921b4eecd09692a413cea8b7ee7496be733a0",
+  "one_liner": "コーディングエージェントを VICE や Ultimate 実機につなぐ MCP サーバー",
+  "problem": "これがないと、エージェントは C64 プログラムの実行・画面や RAM の読み取り・ブレークポイント設定・実機操作ができない。",
+  "features": [
+    "実行とデバッグ",
+    "実機へ書き込み・マウント",
+    "SID 音楽の作曲・再生"
+  ],
+  "source_quote": "C64 Bridge is a Model Context Protocol (MCP) server that connects coding agents such as Claude Code and Codex to the VICE emulator or to Ultimate hardware.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

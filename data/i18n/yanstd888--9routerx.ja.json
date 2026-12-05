@@ -1,0 +1,19 @@
+{
+  "slug": "yanstd888--9routerx",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:01:52.293Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "be25b8f241df538915336716a2776bd403b3f49f",
+  "one_liner": "単一GoバイナリのAIゲートウェイ。OpenAI/Anthropic互換でトークン20〜40%削減",
+  "problem": "これがないと、サブスクの分散・上流のレート制限・トークン課金の肥大化・CLI文脈の膨張がクライアントごとの対処に留まる。本ツールはゲートウェイ層でローカルに解決する。",
+  "features": [
+    "単一バイナリのGoゲートウェイ",
+    "サブスク→格安→無料のフェイルオーバー",
+    "セマンティックキャッシュと鍵別管理"
+  ],
+  "source_quote": "High-performance local AI gateway and OpenAI/Anthropic-compatible LLM router compiled into a single Go binary.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
