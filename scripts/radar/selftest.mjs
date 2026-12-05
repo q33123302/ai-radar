@@ -20,6 +20,7 @@ import {
 } from './gates.mjs';
 import { estimateVram, detectQuantization, toModelEntry } from './hf.mjs';
 import { extractConfig, detectSecurity, detectTransport, detectCategory } from './lib.mjs';
+import { githubQueries, withWindow, huggingfaceDays, DEFAULT_GITHUB_QUERIES, DEFAULT_HF_DAYS } from './sources.mjs';
 
 let pass = 0;
 let fail = 0;
@@ -281,6 +282,55 @@ test('分类：exa 归 search', () => {
 
 test('分类：无匹配归 other，不硬塞 dev-tools', () => {
   assert.equal(detectCategory([], 'A tiny utility.'), 'other');
+});
+
+console.log('\n── 抓取源（后台配置 → 脚本查询）──');
+
+test('无配置时回退到内置 6 个查询', () => {
+  const qs = githubQueries('2026-11-05', []);
+  assert.equal(qs.length, DEFAULT_GITHUB_QUERIES.length);
+  assert.ok(qs.every((q) => q.q.includes('created:>') || q.q.includes('pushed:>')));
+});
+
+test('有配置时按 kind 分发，忽略 huggingface 源', () => {
+  const qs = githubQueries('2026-11-05', [
+    { id: 'a', kind: 'github', query: 'topic:mcp-server', enabled: true },
+    { id: 'b', kind: 'huggingface', days: 7, enabled: true },
+  ]);
+  assert.equal(qs.length, 1);
+  assert.equal(qs[0].id, 'a');
+  assert.equal(qs[0].q, 'topic:mcp-server created:>2026-11-05');
+});
+
+test('禁用的源不参与抓取', () => {
+  const qs = githubQueries('2026-11-05', [
+    { id: 'a', kind: 'github', query: 'topic:mcp', enabled: false },
+  ]);
+  assert.equal(qs.length, DEFAULT_GITHUB_QUERIES.length, '全禁用时应回退内置默认');
+});
+
+test('用户已写时间窗口时不重复追加', () => {
+  assert.equal(withWindow('topic:x created:>2026-01-01', 'created', '2026-11-05'), 'topic:x created:>2026-01-01');
+  assert.equal(withWindow('topic:x pushed:>2026-01-01', 'created', '2026-11-05'), 'topic:x pushed:>2026-01-01');
+});
+
+test('window=pushed 用 pushed 字段', () => {
+  assert.equal(withWindow('topic:x stars:>=20', 'pushed', '2026-11-05'), 'topic:x stars:>=20 pushed:>2026-11-05');
+});
+
+test('window=none 不加时间窗', () => {
+  assert.equal(withWindow('topic:x', 'none', '2026-11-05'), 'topic:x');
+});
+
+test('projectKind 未指定时从查询猜', () => {
+  const qs = githubQueries('2026-11-05', [{ id: 'a', kind: 'github', query: 'topic:agent-skill', enabled: true }]);
+  assert.equal(qs[0].kind, 'agent-skill');
+});
+
+test('huggingface 天数：有配置用配置，无配置用默认', () => {
+  assert.equal(huggingfaceDays([{ id: 'h', kind: 'huggingface', days: 30, enabled: true }]), 30);
+  assert.equal(huggingfaceDays([]), DEFAULT_HF_DAYS);
+  assert.equal(huggingfaceDays([{ id: 'h', kind: 'huggingface', days: 'x', enabled: true }]), DEFAULT_HF_DAYS);
 });
 
 console.log('\n── 时间工具 ──');

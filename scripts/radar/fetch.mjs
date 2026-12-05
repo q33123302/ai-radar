@@ -11,6 +11,7 @@
 
 import path from 'node:path';
 import { gh, slugify, writeJson, readJson, flushEtags, hasToken, DATA } from './lib.mjs';
+import { githubQueries } from './sources.mjs';
 
 const CANDIDATES = path.join(DATA, 'candidates.json');
 const STATE = path.join(DATA, 'state.json');
@@ -19,19 +20,8 @@ const FULL = process.argv.includes('--no-cache');
 const today = new Date().toISOString().slice(0, 10);
 const since = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10); // 30 天窗口
 
-const QUERIES = [
-  // 新发布的 MCP Server
-  { q: `topic:mcp-server created:>${since}`, kind: 'mcp-server' },
-  // 活跃且有一定星数的 MCP Server（防止新项目全漏）
-  { q: `topic:mcp-server pushed:>${since} stars:>=20`, kind: 'mcp-server' },
-  // 泛 mcp topic（很多项目只打 mcp 不打 mcp-server）
-  { q: `topic:mcp created:>${since}`, kind: 'mcp-server' },
-  // Agent Skill
-  { q: `topic:agent-skill created:>${since}`, kind: 'agent-skill' },
-  { q: `topic:claude-skill created:>${since}`, kind: 'agent-skill' },
-  // 开源 AI 工具（名字或描述里带 mcp）
-  { q: `mcp in:name,description created:>${since} stars:>=10`, kind: 'ai-tool' },
-];
+// 查询来自 data/sources.json（后台可改）；文件缺失时回落到内置默认
+const QUERIES = githubQueries(since);
 
 async function searchPage(q, page) {
   const url = `/search/repositories?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=100&page=${page}`;
@@ -40,6 +30,14 @@ async function searchPage(q, page) {
 }
 
 (async () => {
+  // --dry：只打印将要执行的查询，不消耗配额。改完 sources.json 先用这个核对。
+  if (process.argv.includes('--dry')) {
+    console.log(`窗口起点 since=${since}（30 天）`);
+    console.log(`共 ${QUERIES.length} 个查询：`);
+    for (const q of QUERIES) console.log(`  [${q.kind.padEnd(12)}] ${q.id ?? '-'}  ${q.q}`);
+    return;
+  }
+
   if (!hasToken()) {
     console.warn('! 未检测到 GITHUB_TOKEN：匿名限额 60/h + search 10/min，很可能中途被限速。');
     console.warn('  本地调试请先 export GITHUB_TOKEN=...；CI 里由 secrets.RADAR_GH_TOKEN 提供。');

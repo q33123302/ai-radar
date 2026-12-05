@@ -114,15 +114,21 @@
     <p class="empty" id="sources-empty" hidden>还没有抓取源。</p>
     <h2 style="margin-top:22px">添加 / 更新抓取源</h2>
     <div class="row">
-      <div class="field"><label>id</label><input id="s-id" placeholder="gh-mcp" size="10" /></div>
-      <div class="field"><label>名称</label><input id="s-label" placeholder="GitHub · topic:mcp-server" /></div>
+      <div class="field"><label>id</label><input id="s-id" placeholder="gh-mcp-new" size="10" /></div>
+      <div class="field"><label>名称</label><input id="s-label" placeholder="GitHub · 新发布 MCP Server" /></div>
       <div class="field"><label>类型</label>
         <select id="s-kind"><option value="github">github</option><option value="huggingface">huggingface</option></select>
       </div>
       <div class="field" style="flex:2"><label>查询 / 天数</label><input id="s-query" placeholder="topic:mcp-server 或 7" /></div>
+      <div class="field"><label>时间窗</label>
+        <select id="s-window"><option value="created">created（新发布）</option><option value="pushed">pushed（近期活跃）</option><option value="none">不加</option></select>
+      </div>
+      <div class="field"><label>项目类型</label>
+        <select id="s-projectkind"><option value="mcp-server">mcp-server</option><option value="agent-skill">agent-skill</option><option value="ai-tool">ai-tool</option></select>
+      </div>
       <button class="primary" id="s-add">保存</button>
     </div>
-    <p class="hint">GitHub 源填 topic 查询；HuggingFace 源填天数。改完需重跑对应任务才会生效（当前脚本读的是内置查询，二期会读这里）。</p>
+    <p class="hint">改完用「校验数据 + 自检」里的 fetch --dry 核对：<code>node scripts/radar/fetch.mjs --dry</code> 会打印实际要跑的查询，不消耗配额。时间窗只会追加，不会重复（查询里已写 created:/pushed: 时自动跳过）。</p>
   </div>
 </main>
 
@@ -353,6 +359,8 @@
         kind: kind,
         query: kind === 'github' ? q : undefined,
         days: kind === 'huggingface' ? Number(q) || 7 : undefined,
+        window: kind === 'github' ? document.getElementById('s-window').value : undefined,
+        projectKind: kind === 'github' ? document.getElementById('s-projectkind').value : undefined,
       },
     }).then(function () { toast('已保存'); refresh(); })
       .catch(function (err) { toast(err.message, true); });

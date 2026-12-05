@@ -2,17 +2,57 @@
   "schema": 1,
   "sources": [
     {
-      "id": "gh-mcp",
-      "label": "GitHub · topic:mcp-server",
+      "id": "gh-mcp-new",
+      "label": "GitHub · 新发布 MCP Server",
       "kind": "github",
       "query": "topic:mcp-server",
+      "window": "created",
+      "projectKind": "mcp-server",
       "enabled": true
     },
     {
-      "id": "gh-skill",
-      "label": "GitHub · topic:agent-skill",
+      "id": "gh-mcp-active",
+      "label": "GitHub · 活跃 MCP Server（stars≥20）",
+      "kind": "github",
+      "query": "topic:mcp-server stars:>=20",
+      "window": "pushed",
+      "projectKind": "mcp-server",
+      "enabled": true
+    },
+    {
+      "id": "gh-mcp-generic",
+      "label": "GitHub · topic:mcp（泛标签）",
+      "kind": "github",
+      "query": "topic:mcp",
+      "window": "created",
+      "projectKind": "mcp-server",
+      "enabled": true
+    },
+    {
+      "id": "gh-agent-skill",
+      "label": "GitHub · Agent Skill",
       "kind": "github",
       "query": "topic:agent-skill",
+      "window": "created",
+      "projectKind": "agent-skill",
+      "enabled": true
+    },
+    {
+      "id": "gh-claude-skill",
+      "label": "GitHub · Claude Skill",
+      "kind": "github",
+      "query": "topic:claude-skill",
+      "window": "created",
+      "projectKind": "agent-skill",
+      "enabled": true
+    },
+    {
+      "id": "gh-ai-tool",
+      "label": "GitHub · 开源 AI 工具（名称/描述含 mcp）",
+      "kind": "github",
+      "query": "mcp in:name,description stars:>=10",
+      "window": "created",
+      "projectKind": "ai-tool",
       "enabled": true
     },
     {

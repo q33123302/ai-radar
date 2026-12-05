@@ -299,6 +299,9 @@ function upsertSource(input) {
     kind: String(input.kind ?? 'github').trim(),
     query: input.query ? String(input.query).trim() : undefined,
     days: input.days ? Number(input.days) : undefined,
+    // window/projectKind 直接决定 fetch.mjs 生成什么查询，必须落盘
+    window: input.window ? String(input.window) : undefined,
+    projectKind: input.projectKind ? String(input.projectKind) : undefined,
     enabled: input.enabled !== false,
   };
   const i = file.sources.findIndex((s) => s.id === id);

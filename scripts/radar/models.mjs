@@ -12,9 +12,11 @@
 import path from 'node:path';
 import { recentModels, toModelEntry } from './hf.mjs';
 import { writeJson, DATA } from './lib.mjs';
+import { huggingfaceDays } from './sources.mjs';
 
 const FILE = path.join(DATA, 'models.json');
-const DAYS = Number(process.env.HF_DAYS ?? 7);
+// 天数来自 data/sources.json 的 huggingface 源；没有配置时回落到环境变量 / 7 天
+const DAYS = huggingfaceDays() || Number(process.env.HF_DAYS ?? 7);
 const LIMIT = Number(process.env.HF_LIMIT ?? 200);
 
 /** 二期准入门：拿不到参数量或量化信息的模型不进库（与项目页同一思路） */
