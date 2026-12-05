@@ -28,7 +28,7 @@ const [owner, name] = p.repo.full_name.split('/');
   </ul>
   <footer class="card-foot">
     <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>
-    {p.repo.license && <span class="metric">{p.repo.license}</span>}
+    {p.repo.license && p.repo.license !== 'NOASSERTION' && <span class="metric">{p.repo.license}</span>}
     <span class="metric">{t.card.updated} {days}d</span>
     <a class="card-cta" href={projectHref(p.slug, lang)}>{p.install.configs.length ? t.card.view : t.card.noConfig} →</a>
   </footer>

@@ -20,7 +20,7 @@ const readmeQuote = text?.source_quote ?? '';
   {!text && <p class="muted">{t.detail.missing}</p>}
   <div class="meta-row">
     <span>★ {p.metrics.stars.toLocaleString()}</span>
-    {p.repo.license && <span>{t.detail.license}: {p.repo.license}</span>}
+    {p.repo.license && p.repo.license !== 'NOASSERTION' && <span>{t.detail.license}: {p.repo.license}</span>}
     <span>{t.detail.lastUpdate}: {days}d</span>
     <span>{t.detail.transport}: {p.transport.join(' / ') || '—'}</span>
     <a href={p.repo.html_url} rel="noopener nofollow">{t.detail.repo} ↗</a>

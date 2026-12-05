@@ -29,7 +29,9 @@ function toRegistryEntry(x) {
       html_url: x.html_url,
       homepage: x.homepage || '',
       default_branch: x.default_branch,
-      license: x.license,
+      // GitHub 对「有 LICENSE 文件但识别不出类型」的仓库返回 NOASSERTION，
+      // 直接显示会在页面上变成一个像协议名的怪词，按未知处理。
+      license: x.license === 'NOASSERTION' ? null : x.license,
       language: x.language,
       size_kb: x.size_kb,
     },
