@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-12-05T16:41:18.210Z",
+  "parser_version": "loose-json + category-v2",
+  "samples": [
+    {
+      "repo": "modelcontextprotocol/servers",
+      "ok": true,
+      "readme_len": 10819,
+      "configs": 3,
+      "commands": 4,
+      "clients": [
+        "claude-desktop",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "category": "dev-tools",
+      "tool_count": null,
+      "api_key": null,
+      "passes_gate1": true,
+      "passes_gate4": true
+    },
+    {
+      "repo": "microsoft/playwright-mcp",
+      "ok": true,
+      "readme_len": 65276,
+      "configs": 3,
+      "commands": 4,
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "vscode",
+        "cline",
+        "windsurf",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "category": "browser",
+      "tool_count": 72,
+      "api_key": null,
+      "passes_gate1": true,
+      "passes_gate4": true
+    },
+    {
+      "repo": "github/github-mcp-server",
+      "ok": true,
+      "readme_len": 125872,
+      "configs": 3,
+      "commands": 1,
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "vscode",
+        "windsurf",
+        "cli"
+      ],
+      "transport": [
+        "http"
+      ],
+      "category": "dev-tools",
+      "tool_count": 97,
+      "api_key": true,
+      "passes_gate1": true,
+      "passes_gate4": true
+    },
+    {
+      "repo": "upstash/context7",
+      "ok": true,
+      "readme_len": 8266,
+      "configs": 0,
+      "commands": 2,
+      "clients": [
+        "cursor",
+        "vscode",
+        "cline",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "category": "dev-tools",
+      "tool_count": null,
+      "api_key": null,
+      "passes_gate1": true,
+      "passes_gate4": true
+    },
+    {
+      "repo": "supabase-community/supabase-mcp",
+      "ok": true,
+      "readme_len": 9005,
+      "configs": 1,
+      "commands": 0,
+      "clients": [
+        "cursor",
+        "windsurf"
+      ],
+      "transport": [
+        "http"
+      ],
+      "category": "data",
+      "tool_count": null,
+      "api_key": null,
+      "passes_gate1": true,
+      "passes_gate4": true
+    },
+    {
+      "repo": "exa-labs/exa-mcp-server",
+      "ok": true,
+      "readme_len": 5463,
+      "configs": 1,
+      "commands": 0,
+      "clients": [
+        "cursor",
+        "vscode",
+        "windsurf"
+      ],
+      "transport": [
+        "http"
+      ],
+      "category": "search",
+      "tool_count": null,
+      "api_key": true,
+      "passes_gate1": true,
+      "passes_gate4": true
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "fetched": 6,
+    "with_config": 5,
+    "with_commands": 4,
+    "with_clients": 6,
+    "gate1_pass": 6,
+    "gate4_pass": 6
+  }
+}

@@ -244,6 +244,19 @@ const SEEDS = [
   },
 ];
 
+/**
+ * 种子里的 tool 数。真实值是 enrich 从 README 的 `## Tools` 段数出来的，
+ * 这里给的是公开文档里的近似值，只为让组合生成器有东西可算。
+ */
+const TOOL_COUNTS = {
+  'modelcontextprotocol/servers': 7,
+  'microsoft/playwright-mcp': 21,
+  'upstash/context7': 2,
+  'github/github-mcp-server': 40,
+  'supabase-community/supabase-mcp': 20,
+  'exa-labs/exa-mcp-server': 5,
+};
+
 function slugify(fullName) {
   const [owner, name] = fullName.split('/');
   return `${owner.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -285,6 +298,7 @@ function slugify(fullName) {
     transport: s.transport,
     security: s.security,
     install: { commands: s.commands, configs: s.configs },
+    tool_count: TOOL_COUNTS[s.full_name] ?? null,
     i18n_status: { zh: 'ok' },
     first_seen: today,
     last_seen: today,

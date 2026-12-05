@@ -25,6 +25,9 @@ export function siteUrls(lang: Lang): SiteUrl[] {
   const urls: SiteUrl[] = [
     { path: '', indexable: true },
     { path: 'all', indexable: true },
+    { path: 'builder', indexable: true },
+    { path: 'convert', indexable: true },
+    { path: 'lab', indexable: true },
     { path: 'about', indexable: true },
   ];
 

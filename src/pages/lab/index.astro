@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import LabView from '../../components/LabView.astro';
+import { ui } from '../../i18n/site';
+import { LAB_UI } from '../../i18n/lab';
+import { dailyDates } from '../../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+const l = LAB_UI[lang];
+---
+<Base lang={lang} path="lab" title={`${l.title} — ${t.siteName}`} desc={l.desc} latestDaily={dailyDates()[0] ?? null}>
+  <LabView lang={lang} />
+</Base>

@@ -1,0 +1,103 @@
+---
+/** 实测页：读 data/lab.json，渲染逐条结果与汇总。 */
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Lang } from '../i18n/site';
+import { LAB_UI } from '../i18n/lab';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = LAB_UI[lang];
+
+interface Sample {
+  repo: string;
+  ok: boolean;
+  readme_len?: number;
+  configs?: number;
+  commands?: number;
+  clients?: string[];
+  transport?: string[];
+  category?: string;
+  tool_count?: number | null;
+  api_key?: boolean | null;
+  passes_gate1?: boolean;
+  passes_gate4?: boolean;
+}
+
+let data: { generated_at: string; samples: Sample[]; summary: Record<string, number> } | null = null;
+try {
+  data = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'data', 'lab.json'), 'utf8'));
+} catch {
+  data = null;
+}
+
+const s = data?.summary ?? {};
+const generated = data?.generated_at ? data.generated_at.slice(0, 10) : '—';
+const summaryLines = data
+  ? l.summary({
+      total: s.total ?? 0,
+      fetched: s.fetched ?? 0,
+      withConfig: s.with_config ?? 0,
+      withCommands: s.with_commands ?? 0,
+      withClients: s.with_clients ?? 0,
+      gate4: s.gate4_pass ?? 0,
+    })
+  : [];
+---
+<section class="hero">
+  <h1>{l.h1}</h1>
+  <p class="lead">{l.lead}</p>
+  <p class="counter">{l.generatedFmt(generated)}</p>
+</section>
+
+{!data && <p class="muted">data/lab.json 尚未生成，先跑 <code>node scripts/radar/lab.mjs</code>。</p>}
+
+{data && (
+  <>
+    <h2 class="sec">{l.summaryTitle}</h2>
+    <ul>
+      {summaryLines.map((x) => <li>{x}</li>)}
+    </ul>
+
+    <h2 class="sec">{l.tableTitle}</h2>
+    <table class="bench">
+      <thead>
+        <tr>
+          <th>{l.cols.repo}</th>
+          <th>{l.cols.readme}</th>
+          <th>{l.cols.configs}</th>
+          <th>{l.cols.commands}</th>
+          <th>{l.cols.clients}</th>
+          <th>{l.cols.category}</th>
+          <th>{l.cols.tools}</th>
+          <th>{l.cols.gate4}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {data.samples.map((x) => (
+          <tr>
+            <td><code>{x.repo}</code></td>
+            <td class="num">{x.ok ? x.readme_len?.toLocaleString() : '—'}</td>
+            <td class="num">{x.ok ? x.configs : '—'}</td>
+            <td class="num">{x.ok ? x.commands : '—'}</td>
+            <td>{x.ok ? (x.clients?.join(', ') || l.unknown) : '—'}</td>
+            <td>{x.ok ? x.category : '—'}</td>
+            <td class="num">{x.ok ? (x.tool_count ?? l.unknown) : '—'}</td>
+            <td class={x.ok && x.passes_gate4 ? 'yes' : 'no'}>{x.ok ? (x.passes_gate4 ? l.yes : l.no) : '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2 class="sec">{l.findingsTitle}</h2>
+    <div class="why">
+      {l.findings.map((f) => <p set:html={f} />)}
+    </div>
+
+    <h2 class="sec">{l.methodTitle}</h2>
+    <div class="why">
+      {l.method.map((m) => <p set:html={m} />)}
+    </div>
+    <p class="muted"><code>{l.rerun}</code></p>
+  </>
+)}

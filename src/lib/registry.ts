@@ -59,6 +59,8 @@ export interface Project {
     commands: { label: string; cmd: string }[];
     configs: { client: string; format: string; snippet: string }[];
   };
+  /** README 里能数出的 tool 数；null = 未标注（组合器的 Token 估算靠它，不编） */
+  tool_count: number | null;
   i18n_status: Partial<Record<Lang, 'ok' | 'stale' | 'failed'>>;
   first_seen: string;
   last_seen: string;

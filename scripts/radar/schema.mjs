@@ -58,6 +58,7 @@ const Project = z.object({
     commands: z.array(z.object({ label: z.string(), cmd: z.string() })),
     configs: z.array(z.object({ client: z.string(), format: z.string(), snippet: z.string() })),
   }),
+  tool_count: z.number().int().nonnegative().nullable(),
   first_seen: z.string(),
   last_seen: z.string(),
 });

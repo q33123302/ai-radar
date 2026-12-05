@@ -1,0 +1,218 @@
+---
+/**
+ * 组合生成器视图。
+ *
+ * 20 组组合（4 客户端 × 5 场景）在构建期全部算好内联进页面，
+ * 浏览器只做切换 —— 不在客户端重新实现一遍推荐算法，
+ * 避免「页面显示的推荐」和「服务端算的推荐」两套逻辑漂移。
+ */
+import { ui, projectHref, type Lang } from '../i18n/site';
+import { BUILDER_UI } from '../i18n/builder';
+import { projects } from '../lib/registry';
+import { BUILDER_CLIENTS, SCENARIOS, toBuilderItem, recommend, renderConfig } from '../lib/builder';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui(lang);
+const b = BUILDER_UI[lang];
+
+const items = projects().map(toBuilderItem);
+
+const combos: Record<string, unknown> = {};
+for (const client of BUILDER_CLIENTS) {
+  for (const scenario of SCENARIOS) {
+    const r = recommend(items, { client, scenario });
+    const cfg = renderConfig(r.items, client);
+    combos[`${client}:${scenario}`] = {
+      slugs: r.items.map((i) => i.slug),
+      tokens: r.tokens,
+      config: cfg.text,
+      format: cfg.format,
+      missing: cfg.missing,
+      dropped: r.dropped,
+    };
+  }
+}
+
+const payload = {
+  items: items.map((i) => ({
+    slug: i.slug,
+    name: i.name,
+    owner: i.owner,
+    category: i.category,
+    tool_count: i.tool_count,
+    stars: i.stars,
+  })),
+  combos,
+  prefix: lang === 'zh' ? '' : `/${lang}`,
+  tpl: {
+    resultTitle: b.resultTitleTpl,
+    tokenLine: b.tokenLineTpl,
+    tokenUnknown: b.tokenUnknown(0).replace('0', '{n}'),
+    missing: b.missing('{names}'),
+    tools: b.toolsFmt(0).replace('0', '{n}'),
+    noToolCount: b.noToolCount,
+    viewDetail: b.viewDetail,
+    empty: b.empty,
+    copy: b.copy,
+  },
+};
+
+// </script> 会提前闭合内联 JSON，必须转义
+const json = JSON.stringify(payload).replace(/<\//g, '<\\/');
+---
+<section class="hero">
+  <h1>{b.h1}</h1>
+  <p class="lead">{b.lead}</p>
+</section>
+
+<div class="builder">
+  <div class="field">
+    <span class="field-label">{b.clientLabel}</span>
+    <div class="chips" data-group="client">
+      {BUILDER_CLIENTS.map((c, i) => (
+        <button class="chip" data-value={c} aria-pressed={i === 0 ? 'true' : 'false'}>{b.clients[c]}</button>
+      ))}
+    </div>
+  </div>
+
+  <div class="field">
+    <span class="field-label">{b.scenarioLabel}</span>
+    <div class="chips" data-group="scenario">
+      {SCENARIOS.map((s, i) => (
+        <button class="chip" data-value={s} aria-pressed={i === 0 ? 'true' : 'false'}>{b.scenarios[s]}</button>
+      ))}
+    </div>
+  </div>
+
+  <div class="builder-out">
+    <div class="builder-head">
+      <h2 id="result-title"></h2>
+      <p class="token-line" id="token-line"></p>
+      <p class="muted" id="token-caveat">{b.tokenCaveat}</p>
+      <p class="muted" id="token-unknown" hidden></p>
+    </div>
+
+    <div class="grid" id="cards"></div>
+
+    <h2 class="sec">{b.configTitle}</h2>
+    <div class="code-wrap">
+      <pre><code id="cfg"></code></pre>
+      <button class="copy" id="cfg-copy">{b.copy}</button>
+    </div>
+    <p class="muted" id="cfg-missing" hidden></p>
+  </div>
+
+  <p class="muted dedupe-note">{b.dedupeNote}</p>
+</div>
+
+<section>
+  <h2 class="sec">{b.whyTitle}</h2>
+  <div class="why">
+    {b.whyParas.map((p) => <p>{p}</p>)}
+  </div>
+</section>
+
+<script type="application/json" id="builder-data" set:html={json} />
+<script is:inline>
+  (function () {
+    var data = JSON.parse(document.getElementById('builder-data').textContent);
+    var bySlug = {};
+    data.items.forEach(function (i) { bySlug[i.slug] = i; });
+
+    var state = { client: 'claude-code', scenario: 'frontend' };
+
+    function fmt(tpl, map) {
+      return tpl.replace(/\{(\w+)\}/g, function (_, k) { return map[k] !== undefined ? map[k] : ''; });
+    }
+
+    function render() {
+      var key = state.client + ':' + state.scenario;
+      var c = data.combos[key];
+      if (!c) return;
+
+      document.getElementById('result-title').textContent = fmt(data.tpl.resultTitle, { n: c.slugs.length });
+
+      var tokenLine = document.getElementById('token-line');
+      var tokenUnknown = document.getElementById('token-unknown');
+      if (c.tokens) {
+        tokenLine.textContent = fmt(data.tpl.tokenLine, { total: c.tokens.total.toLocaleString(), perTool: c.tokens.perTool });
+        tokenLine.hidden = false;
+        if (c.tokens.unknown > 0) {
+          tokenUnknown.textContent = fmt(data.tpl.tokenUnknown, { n: c.tokens.unknown });
+          tokenUnknown.hidden = false;
+        } else {
+          tokenUnknown.hidden = true;
+        }
+      } else {
+        tokenLine.hidden = true;
+        tokenUnknown.hidden = true;
+      }
+
+      var cards = document.getElementById('cards');
+      if (!c.slugs.length) {
+        cards.innerHTML = '<p class="muted">' + data.tpl.empty + '</p>';
+      } else {
+        cards.innerHTML = c.slugs.map(function (slug) {
+          var i = bySlug[slug];
+          if (!i) return '';
+          var toolLabel = i.tool_count != null
+            ? fmt(data.tpl.tools, { n: i.tool_count })
+            : data.tpl.noToolCount;
+          return '<article class="card">' +
+            '<header class="card-head"><a class="card-title" href="' + data.prefix + '/p/' + i.slug + '/">' + i.name + '</a></header>' +
+            '<p class="card-owner">' + i.owner + '</p>' +
+            '<ul class="tags"><li>' + i.category + '</li><li>' + toolLabel + '</li><li>★ ' + i.stars.toLocaleString() + '</li></ul>' +
+            '<footer class="card-foot"><a class="card-cta" href="' + data.prefix + '/p/' + i.slug + '/">' + data.tpl.viewDetail + ' →</a></footer>' +
+            '</article>';
+        }).join('');
+      }
+
+      document.getElementById('cfg').textContent = c.config;
+
+      var miss = document.getElementById('cfg-missing');
+      if (c.missing && c.missing.length) {
+        miss.textContent = fmt(data.tpl.missing, { names: c.missing.join(', ') });
+        miss.hidden = false;
+      } else {
+        miss.hidden = true;
+      }
+    }
+
+    document.querySelectorAll('.chips').forEach(function (group) {
+      var kind = group.getAttribute('data-group');
+      group.addEventListener('click', function (e) {
+        var btn = e.target.closest('.chip');
+        if (!btn) return;
+        group.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', 'true');
+        state[kind] = btn.getAttribute('data-value');
+        render();
+      });
+    });
+
+    var copyBtn = document.getElementById('cfg-copy');
+    copyBtn.addEventListener('click', function () {
+      var text = document.getElementById('cfg').textContent;
+      var done = function () {
+        var old = copyBtn.textContent;
+        copyBtn.textContent = '✓';
+        setTimeout(function () { copyBtn.textContent = old; }, 1200);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+
+    render();
+  })();
+</script>

@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import BuilderView from '../../components/BuilderView.astro';
+import { ui } from '../../i18n/site';
+import { BUILDER_UI } from '../../i18n/builder';
+import { dailyDates } from '../../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+const b = BUILDER_UI[lang];
+---
+<Base lang={lang} path="builder" title={`${b.title} — ${t.siteName}`} desc={b.desc} latestDaily={dailyDates()[0] ?? null}>
+  <BuilderView lang={lang} />
+</Base>

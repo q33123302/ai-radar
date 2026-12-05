@@ -334,6 +334,67 @@ export function detectTransport(readme, configs = { configs: [] }) {
   return out.size ? [...out] : ['stdio'];
 }
 
+/* ───────────────────────── 工具数量 ───────────────────────── */
+
+/**
+ * 从 README 数出这个 server 暴露多少个 tool。
+ *
+ * 三种来源，按可靠度：
+ *   1. `## Tools` 段下的列表项（作者自己列的，最准）
+ *   2. `tools/list` 响应示例里的 `"name": "xxx"` 数量
+ *   3. 都找不到 → null（页面上显示「未标注」，不编一个数字）
+ *
+ * 这个数字是「上下文 Token 估算」的唯一输入，编了就等于骗人。
+ */
+export function extractToolCount(readme) {
+  const lines = readme.split('\n');
+
+  // README 里可能有多处 Tools 小节（目录、Core automation、Reference…），
+  // 遇第一个就 break 会数到 0。这里全部数一遍取最大。
+  const sections = [];
+  let cur = null;
+
+  for (const line of lines) {
+    if (/^#{1,4}\s/.test(line)) {
+      if (cur) sections.push(cur);
+      cur = /^#{1,4}\s*(tools|available\s+tools|工具|ツール|도구)\s*$/i.test(line.trim())
+        ? { indents: [], min: Infinity }
+        : null;
+      continue;
+    }
+    if (!cur) continue;
+    const m = line.match(/^(\s*)[-*]\s+\S/);
+    if (!m) continue;
+    const indent = m[1].length;
+    cur.indents.push(indent);
+    cur.min = Math.min(cur.min, indent);
+  }
+  if (cur) sections.push(cur);
+
+  /**
+   * 只数「最外层」列表项。
+   *
+   * playwright 的 README 里每个 tool 是这样写的：
+   *   - **browser_click**
+   *     - Title: ...
+   *     - Parameters:
+   *       - `element` (string): ...
+   * 参数说明也是 `- xxx`，缩进更深。把所有层都数进去会得到 511 而不是 21。
+   */
+  const counts = sections.map((s) => s.indents.filter((i) => i === s.min).length);
+  const best = counts.length ? Math.max(...counts) : 0;
+
+  if (best >= 3 && best <= 200) return best;
+
+  // 兜底：tools/list 示例里的 "name": "..."
+  const names = readme.match(/"name"\s*:\s*"[a-z][a-z0-9_-]*"/g);
+  if (names && names.length >= 3 && names.length <= 200) return names.length;
+
+  if (best >= 1 && best < 3) return best;
+
+  return null;
+}
+
 /* ───────────────────────── 分类 ───────────────────────── */
 
 /**

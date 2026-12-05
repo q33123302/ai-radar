@@ -1,0 +1,164 @@
+---
+/**
+ * 配置互转器视图。
+ *
+ * 关键约束：转换逻辑通过 `<script>` 打包进浏览器执行，页面不发任何请求。
+ * 配置里常带 API Key，所以这里连一个 fetch 都不能有。
+ */
+import { ui, type Lang } from '../i18n/site';
+import { CONVERT_UI } from '../i18n/convert';
+import { FORMATS, RULE_FILES } from '../lib/convert';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui(lang);
+const c = CONVERT_UI[lang];
+
+const i18nPayload = {
+  statusEmpty: c.statusEmpty,
+  errors: c.errors,
+  detected: c.detected(0, 0).replace('0', '{syntax}').replace('0', '{n}'),
+  verifiedFmt: c.verifiedFmt('{date}'),
+  warningsTitle: c.warningsTitle,
+};
+const json = JSON.stringify(i18nPayload).replace(/<\//g, '<\\/');
+
+const SAMPLE = '{\n  "mcpServers": {\n    "filesystem": {\n      "command": "npx",\n      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]\n    }\n  }\n}';
+---
+<section class="hero">
+  <h1>{c.h1}</h1>
+  <p class="lead">{c.lead}</p>
+  <p class="muted">{c.privacy}</p>
+</section>
+
+<div class="conv-bar">
+  <span class="field-label">{c.targetLabel}</span>
+  <select id="target">
+    {FORMATS.map((f) => <option value={f.id}>{f.label}</option>)}
+  </select>
+  <span class="conv-status" id="status">{c.statusEmpty}</span>
+  <button class="chip" id="sample" type="button">{c.trySample}</button>
+</div>
+
+<div class="conv">
+  <div class="conv-pane">
+    <h2>{c.inputLabel}</h2>
+    <textarea id="src" placeholder={c.placeholder} spellcheck="false"></textarea>
+  </div>
+  <div class="conv-pane">
+    <h2>{c.outputLabel}</h2>
+    <div class="code-wrap">
+      <textarea id="out" readonly spellcheck="false"></textarea>
+      <button class="copy" id="copy" type="button">{c.copy}</button>
+    </div>
+    <p class="verified" id="verified"></p>
+  </div>
+</div>
+
+<section class="block" id="warnings" hidden>
+  <h2>{c.warningsTitle}</h2>
+  <ul id="warn-list"></ul>
+</section>
+
+<section class="block">
+  <h2>{c.ruleTitle}</h2>
+  <p class="muted">{c.ruleNote}</p>
+  <table class="bench">
+    <thead>
+      <tr><th>{c.ruleColTool}</th><th>{c.ruleColPath}</th><th>{c.ruleColNote}</th></tr>
+    </thead>
+    <tbody>
+      {RULE_FILES.map((r) => (
+        <tr><td>{r.tool}</td><td><code>{r.path}</code></td><td class="muted">{r.note}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</section>
+
+<script type="application/json" id="conv-i18n" set:html={json} />
+<script type="application/json" id="conv-sample" set:html={JSON.stringify(SAMPLE)} />
+<script>
+  import { parseInput, renderOutput, detectWarnings, FORMATS } from '../lib/convert';
+
+  const i18n = JSON.parse(document.getElementById('conv-i18n').textContent);
+  const SAMPLE = JSON.parse(document.getElementById('conv-sample').textContent);
+  const src = document.getElementById('src');
+  const out = document.getElementById('out');
+  const status = document.getElementById('status');
+  const target = document.getElementById('target');
+  const verified = document.getElementById('verified');
+  const warnings = document.getElementById('warnings');
+  const warnList = document.getElementById('warn-list');
+
+  function fmt(tpl, map) {
+    return tpl.replace(/\{(\w+)\}/g, (_, k) => (map[k] !== undefined ? map[k] : ''));
+  }
+
+  function update() {
+    const raw = src.value;
+
+    if (!raw.trim()) {
+      status.textContent = i18n.statusEmpty;
+      status.className = 'conv-status';
+      out.value = '';
+      verified.textContent = '';
+      warnings.hidden = true;
+      return;
+    }
+
+    const r = parseInput(raw);
+    if (!r.ok) {
+      status.textContent = i18n.errors[r.error] || 'error';
+      status.className = 'conv-status err';
+      out.value = '';
+      verified.textContent = '';
+      warnings.hidden = true;
+      return;
+    }
+
+    const count = Object.keys(r.servers).length;
+    status.textContent = fmt(i18n.detected, { syntax: r.syntax.toUpperCase(), n: count });
+    status.className = 'conv-status ok';
+
+    const rendered = renderOutput(r.servers, target.value);
+    out.value = rendered.text;
+
+    const f = FORMATS.find((x) => x.id === target.value);
+    verified.textContent = f ? fmt(i18n.verifiedFmt, { date: f.verified }) : '';
+
+    const w = detectWarnings(r, target.value);
+    if (w.length) {
+      warnList.innerHTML = w.map((x) => '<li>' + x.replace(/[<>&]/g, (ch) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[ch])) + '</li>').join('');
+      warnings.hidden = false;
+    } else {
+      warnings.hidden = true;
+    }
+  }
+
+  src.addEventListener('input', update);
+  target.addEventListener('change', update);
+
+  document.getElementById('sample').addEventListener('click', () => {
+    src.value = SAMPLE;
+    update();
+  });
+
+  const copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', () => {
+    const text = out.value;
+    if (!text) return;
+    const done = () => {
+      const old = copyBtn.textContent;
+      copyBtn.textContent = '✓';
+      setTimeout(() => { copyBtn.textContent = old; }, 1200);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      out.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+    }
+  });
+
+  update();
+</script>

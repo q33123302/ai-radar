@@ -52,6 +52,7 @@ function toRegistryEntry(x) {
       commands: (x.commands ?? []).slice(0, 4),
       configs: (x.configs ?? []).slice(0, 3),
     },
+    tool_count: x.tool_count ?? null,
     i18n_status: {},
     first_seen: x.first_seen ?? today,
     last_seen: today,

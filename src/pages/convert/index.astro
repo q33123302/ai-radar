@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import ConvertView from '../../components/ConvertView.astro';
+import { ui } from '../../i18n/site';
+import { CONVERT_UI } from '../../i18n/convert';
+import { dailyDates } from '../../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+const c = CONVERT_UI[lang];
+---
+<Base lang={lang} path="convert" title={`${c.title} — ${t.siteName}`} desc={c.desc} latestDaily={dailyDates()[0] ?? null}>
+  <ConvertView lang={lang} />
+</Base>

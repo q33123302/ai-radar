@@ -9,7 +9,7 @@
  */
 
 import path from 'node:path';
-import { gh, readJson, writeJson, flushEtags, stripBadges, extractConfig, detectClients, detectSecurity, detectTransport, detectCategory, daysSince, DATA } from './lib.mjs';
+import { gh, readJson, writeJson, flushEtags, stripBadges, extractConfig, extractToolCount, detectClients, detectSecurity, detectTransport, detectCategory, daysSince, DATA } from './lib.mjs';
 
 const CANDIDATES = path.join(DATA, 'candidates.json');
 const ENRICHED = path.join(DATA, 'enriched.json');
@@ -58,7 +58,7 @@ async function readme(c) {
         out.push({ ...c, ...old, meta: c });
         reused++;
       } else {
-        out.push({ ...c, readme_len: 0, readme_sha: null, configs: [], commands: [], clients: [], security: null, transport: [], category: detectCategory(c.topics, c.description), skipped: true });
+        out.push({ ...c, readme_len: 0, readme_sha: null, configs: [], commands: [], tool_count: null, clients: [], security: null, transport: [], category: detectCategory(c.topics, c.description), skipped: true });
         skipped++;
       }
       continue;
@@ -83,6 +83,7 @@ async function readme(c) {
       readme_head: clean.slice(0, 4000), // 给 i18n 段用的原文，不进 registry
       configs: parsed.configs,
       commands: parsed.commands,
+      tool_count: extractToolCount(md),
       clients: detectClients(md, parsed),
       security: detectSecurity(md, parsed),
       transport: detectTransport(md, parsed),

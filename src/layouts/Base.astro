@@ -7,6 +7,9 @@
  * 不会出现某语缺页却仍声明 alternate 的断链。
  */
 import { LANGS, langAlternates, langPrefix, homeHref, dailyHref, ui, type Lang } from '../i18n/site';
+import { BUILDER_UI } from '../i18n/builder';
+import { CONVERT_UI } from '../i18n/convert';
+import { LAB_UI } from '../i18n/lab';
 import '../styles/global.css';
 
 interface Props {
@@ -59,9 +62,11 @@ const canonical = cleanPath
         </a>
         <nav class="nav" aria-label="primary">
           <a href={homeHref(lang)}>{t.nav.home}</a>
-          {latestDaily && <a href={dailyHref(latestDaily, lang)}>{t.nav.daily}</a>}
+          <a href={`${langPrefix(lang)}/builder/`}>{BUILDER_UI[lang].nav}</a>
           <a href={`${langPrefix(lang)}/all/`}>{t.nav.all}</a>
-          <a href={`${langPrefix(lang)}/for/claude-desktop/`}>{t.nav.clients}</a>
+          <a href={`${langPrefix(lang)}/convert/`}>{CONVERT_UI[lang].nav}</a>
+          <a href={`${langPrefix(lang)}/lab/`}>{LAB_UI[lang].nav}</a>
+          {latestDaily && <a href={dailyHref(latestDaily, lang)}>{t.nav.daily}</a>}
         </nav>
         <nav class="langs" aria-label={t.footer.langLabel}>
           {LANGS.map((l) => (
