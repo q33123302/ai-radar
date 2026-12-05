@@ -1,0 +1,4 @@
+# Cloudflare Pages 默认把 /xxx.html 308 重定向到 /xxx。
+# Google Search Console 的 HTML 文件验证要求该地址返回 200，
+# 所以这里用 rewrite（最后一段 200 = 内部重写而非重定向）。
+/google6e40e8d087666a4a.html  /google6e40e8d087666a4a  200
