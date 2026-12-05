@@ -1,0 +1,19 @@
+{
+  "slug": "emirmrkaljevic--usb-rea",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:01:09.070Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0940f774b53e2dcc17daf702cbcfb17f7441b173",
+  "one_liner": "Infers USB protocols from captures, writes a pyusb driver",
+  "problem": "When the vendor only ships a Windows app, without it you would guess protocol bytes by eye in Wireshark.",
+  "features": [
+    "Reads usbmon/USBPcap captures",
+    "Report links claims to frame numbers",
+    "Writes a standalone pyusb driver"
+  ],
+  "source_quote": "usb-rea reads a USB capture (pcap or pcapng, from usbmon or USBPcap) and does the step after Wireshark: it infers the command and protocol structure from labelled actions, then writes a Markdown report and a standalone pyusb driver.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "clay-good--openlore",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:01:42.697Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1c7cd391960935e7b3f1af03bf2c379517a7b09f",
+  "one_liner": "Local, deterministic code intelligence and guardrails for AI coding agents.",
+  "problem": "Without it, agents forget the codebase after every session and guess: renaming functions still called elsewhere, calling helpers that do not exist, or loosening tests until they pass.",
+  "features": [
+    "Maps callers, tests, decisions",
+    "Checks edits before and after",
+    "Every finding carries proof"
+  ],
+  "source_quote": "Code intelligence and guardrails for AI coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

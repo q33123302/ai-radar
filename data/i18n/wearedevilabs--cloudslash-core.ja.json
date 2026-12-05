@@ -1,0 +1,19 @@
+{
+  "slug": "wearedevilabs--cloudslash-core",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:03:07.225Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "826b0a1cc5e540333d5fac7502b7464b1387a096",
+  "one_liner": "クラウドやクラスタをローカル依存グラフ化し、ポリシーと影響範囲を分析",
+  "problem": "これがないと、クラウド横断のトポロジーやブラストラディウスを手作業で把握するしかなく、スキャンごとの CEL ポリシー検証も自動化できない。",
+  "features": [
+    "ローカル BadgerDB グラフ",
+    "cel-go ポリシーエンジン",
+    "7タブTUI・読み取り専用MCP"
+  ],
+  "source_quote": "Open-source, local-first infrastructure graph, CEL policy engine, 7-tab Go TUI & local MCP server for AI agents — powered by SDK-free gRPC plugins.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

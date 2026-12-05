@@ -1,0 +1,19 @@
+{
+  "slug": "kitfunso--hippo-memory",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:00:44.533Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "affaef057d54e1dabb2f7e47a1a69bbd0df79d45",
+  "one_liner": "코딩 에이전트에게 가르친 내용을 저장소에 담아 모든 에이전트가 공유",
+  "problem": "에이전트를 바꾸면 배운 것을 처음부터 다시 가르쳐야 하고 고친 규칙은 사라집니다.",
+  "features": [
+    "하나의 저장소를 모든 에이전트가 공유",
+    "첫 프롬프트 전에 규칙 로드",
+    "SQLite와 markdown 미러"
+  ],
+  "source_quote": "Inspired by the human hippocampus, hippo saves what you teach one coding agent in your repo, and your other agents read it, so switching agents stops meaning starting over.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

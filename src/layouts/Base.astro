@@ -71,7 +71,12 @@ const canonical = cleanPath
     <script defer src="https://www.pvuv.ai/f.js" data-site="FJcw7NFV" data-api="https://in.pvuv.ai"></script>
   </head>
   <body>
-    <a class="skip" href="#main">{lang === 'zh' ? '跳到主要内容' : 'Skip to main content'}</a>
+    <a class="skip" href="#main">{
+      lang === 'zh' ? '跳到主要内容'
+      : lang === 'ja' ? '本文へスキップ'
+      : lang === 'ko' ? '본문으로 건너뛰기'
+      : 'Skip to main content'
+    }</a>
 
     <header class="site-head">
       <div class="wrap head-row">

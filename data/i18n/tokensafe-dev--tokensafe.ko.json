@@ -1,0 +1,19 @@
+{
+  "slug": "tokensafe-dev--tokensafe",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:05:55.695Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bc607639ca96c3266fb7e6b205f6e588f4e72177",
+  "one_liner": "로컬 설치로 에이전트 읽기를 줄이고 키를 보호하며 실행 확인과 병합 게이트를 제공합니다.",
+  "problem": "없으면 에이전트가 중복 컨텍스트를 읽어 토큰을 낭비하고, 검증되지 않은 변경이 메인 브랜치에 들어갑니다.",
+  "features": [
+    "BM25 코드 검색",
+    "이미지 자동 축소",
+    "중복 컨텍스트 정리"
+  ],
+  "source_quote": "TokenSafe cuts what your agent reads and keeps your keys on your machine.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

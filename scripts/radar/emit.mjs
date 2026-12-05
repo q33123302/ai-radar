@@ -112,15 +112,18 @@ function toRegistryEntry(x) {
   // 当日增量：只有真正新入库的项目
   if (added.length) {
     const newOnes = projects.filter((p) => added.includes(p.slug));
-    const highlights = newOnes
-      .slice()
-      .sort((a, b) => b.gate.score - a.gate.score)
-      .slice(0, 3)
-      .map((p) => ({ slug: p.slug, reason: `score ${p.gate.score} · ★${p.metrics.stars}` }));
+
+    /**
+     * 按质量分排序，不再按 owner 字母序 ——
+     * 之前 `/daily/2026-12-05/` 第一条是 `21stware/bowel`（mihomo 代理客户端），
+     * 纯粹因为 `21` 排在字母表最前，跟「当日值得看」完全没关系。
+     */
+    const ordered = newOnes.slice().sort((a, b) => b.gate.score - a.gate.score || b.metrics.stars - a.metrics.stars);
+    const highlights = ordered.slice(0, 3).map((p) => ({ slug: p.slug, reason: `score ${p.gate.score} · ★${p.metrics.stars}` }));
 
     writeJson(path.join(DAILY_DIR, `${today}.json`), {
       date: today,
-      added: added.sort(),
+      added: ordered.map((p) => p.slug),
       highlights,
     });
   }

@@ -1,0 +1,19 @@
+{
+  "slug": "ggozad--haiku-rag",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:00:51.128Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "87407091a440d18baa3e73231a0b15aa433870ce",
+  "one_liner": "내장 LanceDB 기반 로컬 문서 RAG, 페이지 인용 포함 답변",
+  "problem": "이것이 없으면 문서 파싱, 하이브리드 검색, 인용 추적을 직접 조합해야 한다.",
+  "features": [
+    "하이브리드 검색과 리랭킹",
+    "Docling 다형식 문서 파싱",
+    "답변에 페이지·제목 인용"
+  ],
+  "source_quote": "Open-source agentic RAG that answers questions about your own documents with citations to page numbers and section headings.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

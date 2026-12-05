@@ -1,0 +1,19 @@
+{
+  "slug": "jatin-roopchandani--lore",
+  "lang": "zh",
+  "generated_at": "2026-12-05T17:01:59.565Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "754f683ea45e112aa0661d396e38a1a06c5f3e31",
+  "one_liner": "把电子书变成知识图谱，逐句引用原文回答，且不剧透未读章节",
+  "problem": "没有它，读者只能自己翻找原文，答案难以核实，还容易被后续章节剧透。",
+  "features": [
+    "每句答案标注原文出处",
+    "按阅读进度防剧透",
+    "可跨系列书籍提问"
+  ],
+  "source_quote": "LORE is an open-source AI reader for your e-books.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

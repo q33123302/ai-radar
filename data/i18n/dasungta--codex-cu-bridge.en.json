@@ -1,0 +1,19 @@
+{
+  "slug": "dasungta--codex-cu-bridge",
+  "lang": "en",
+  "generated_at": "2026-12-05T20:44:39.343Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "efaef1d7ee54c7b8531d7b83d8d547b3e1c21033",
+  "one_liner": "Zero-dependency macOS CLI/MCP bridge to Codex computer use",
+  "problem": "Without it, agents cannot call the local Codex native macOS Computer Use engine directly, and there is no zero-token or allowlist control.",
+  "features": [
+    "Zero Codex token usage",
+    "Single file, no npm deps",
+    "Touch ID allowlist"
+  ],
+  "source_quote": "ChatGPT cua_node -> SkyComputerUseService（macOS AX + 截屏）",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

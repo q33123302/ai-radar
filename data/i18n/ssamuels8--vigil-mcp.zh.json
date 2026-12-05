@@ -1,0 +1,19 @@
+{
+  "slug": "ssamuels8--vigil-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-05T17:06:38.201Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0bd0f5602e41211b9158237db92c785589f5b3ea",
+  "one_liner": "按你的历史为每个项目自动算出最省额度的设置",
+  "problem": "没有它，Claude Code 对所有项目都用同一个 400k 压缩阈值，长会话的额度大半花在重复读取上。",
+  "features": [
+    "重放真实历史会话选最省设置",
+    "每个项目单独调阈值",
+    "每日自动重算零配置"
+  ],
+  "source_quote": "Your Claude Code limit, stretched. Automatically.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

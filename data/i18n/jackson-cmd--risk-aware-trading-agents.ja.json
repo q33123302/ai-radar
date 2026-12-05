@@ -1,0 +1,19 @@
+{
+  "slug": "jackson-cmd--risk-aware-trading-agents",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:09:57.397Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2919a9d3dbfc783fb91eec54b76d3281906309bd",
+  "one_liner": "ニュースを公開された分単位で再生して検証するLLM米国株取引エージェントと公開ランキング",
+  "problem": "多くのニュース・バックテストは見出しをカレンダー日で価格に結合するため、引け後に公開された見出しがその日の引けで取引されてしまう。ここでは各見出しが公開された分に届き、注文は次の寄付で約定し、実行ごとに先読み検査を行う。",
+  "features": [
+    "2020/2022/2026の固定市場",
+    "実行ごとに先読み検査",
+    "VIXとマクロカレンダー"
+  ],
+  "source_quote": "Here every headline arrives at the minute it was published and orders fill at the next open, through three frozen markets: the 2020 crash, the 2022 bear market and 2026.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

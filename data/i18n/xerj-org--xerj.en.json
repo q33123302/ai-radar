@@ -1,0 +1,19 @@
+{
+  "slug": "xerj-org--xerj",
+  "lang": "en",
+  "generated_at": "2026-12-05T16:58:57.113Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5e119d13d2822e08eda0920df6616896cf982556",
+  "one_liner": "An offline AI search engine that compiles questions into small programs.",
+  "problem": "Without it, most AI search finds text and then asks a language model to write the answer, which adds seconds and per-question cost.",
+  "features": [
+    "Turns questions into small programs",
+    "Runs offline on four CPU cores",
+    "No embeddings to build, no GPU"
+  ],
+  "source_quote": "An AI-native search engine in one Rust binary.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

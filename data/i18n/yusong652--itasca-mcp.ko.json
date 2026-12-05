@@ -1,0 +1,19 @@
+{
+  "slug": "yusong652--itasca-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:02:29.112Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "40d86f90438d6b4a217248e645febbb3cd6fda1b",
+  "one_liner": "AI 에이전트가 대화로 ITASCA 지반공학 시뮬레이션을 실행",
+  "problem": "이것이 없으면 에이전트가 엔진 문서를 찾거나 시뮬레이션을 실행할 수 없어, GUI 조작과 코드 전달을 사람이 직접 해야 한다.",
+  "features": [
+    "엔진 문서 경로 탐색과 키워드 검색",
+    "실시간 REPL과 백그라운드 작업 제어",
+    "엔진과 에이전트를 별도 프로세스로 유지"
+  ],
+  "source_quote": "Browse documentation, run simulations, and execute code, all through natural conversation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

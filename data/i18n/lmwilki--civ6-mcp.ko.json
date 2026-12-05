@@ -1,0 +1,19 @@
+{
+  "slug": "lmwilki--civ6-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:02:12.782Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0d82071fc907049d6374fc4613ec1df55bbb0cdb",
+  "one_liner": "LLM 에이전트가 문명 VI 한 게임을 완주하도록 하는 MCP 서버",
+  "problem": "이것이 없으면 LLM이 게임 상태를 직접 읽거나 유닛과 도시를 조작할 수 없고, 비전 모델 없이 한 판을 끝내기도 어렵다.",
+  "features": [
+    "76개 도구로 게임 루프 전반 지원",
+    "상태 읽기·유닛 이동·도시 관리",
+    "턴 전후 스냅샷으로 결과 보고"
+  ],
+  "source_quote": "An MCP server that lets LLM agents play full games of Civilization VI.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,6 +1,7 @@
 ---
 /** 详情页视图：8 块内容齐全，是防薄内容的主战场。 */
-import { ui, projectHref, catHref, homeHref, type Lang } from '../i18n/site';
+import { ui, projectHref, catHref, homeHref, categoryLabel, langPrefix, type Lang } from '../i18n/site';
+import { CONVERT_UI } from '../i18n/convert';
 import { localized, siblings, type Project } from '../lib/registry';
 
 interface Props { p: Project; lang: Lang }
@@ -17,7 +18,7 @@ const readmeQuote = text?.source_quote ?? '';
 <nav class="crumbs" aria-label="breadcrumb">
   <a href={homeHref(lang)}>{t.nav.home}</a>
   <span class="sep">/</span>
-  <a href={catHref(p.category, lang)}>{p.category}</a>
+  <a href={catHref(p.category, lang)}>{categoryLabel(p.category, lang)}</a>
   <span class="sep">/</span>
   <span>{p.repo.full_name}</span>
 </nav>
@@ -31,7 +32,7 @@ const readmeQuote = text?.source_quote ?? '';
     {p.repo.license && p.repo.license !== 'NOASSERTION' && <span>{t.detail.license}: {p.repo.license}</span>}
     <span>{t.detail.lastUpdate}: {days}d</span>
     <span>{t.detail.transport}: {p.transport.join(' / ') || '—'}</span>
-    <a href={p.repo.html_url} rel="noopener nofollow">{t.detail.repo} ↗</a>
+    <a href={p.repo.html_url} rel="noopener nofollow" target="_blank">{t.detail.repo} ↗</a>
   </div>
 </header>
 
@@ -75,6 +76,14 @@ const readmeQuote = text?.source_quote ?? '';
         <button class="copy" data-copy={c.snippet}>{t.detail.copy}</button>
       </div>
     ))}
+    <p class="muted">
+      <a href={`${langPrefix(lang)}/convert/`}>
+        {lang === 'zh' ? '要用 VS Code / Codex 格式？去配置互转 →'
+          : lang === 'ja' ? 'VS Code / Codex 形式が必要？設定変換へ →'
+          : lang === 'ko' ? 'VS Code / Codex 형식이 필요하면? 설정 변환으로 →'
+          : 'Need VS Code / Codex format? Open the converter →'}
+      </a>
+    </p>
   </section>
 )}
 
@@ -115,7 +124,7 @@ const readmeQuote = text?.source_quote ?? '';
       {rel.map((x) => (
         <a href={projectHref(x.slug, lang)}>{x.repo.full_name.split('/')[1]}<span class="n">★{x.metrics.stars.toLocaleString()}</span></a>
       ))}
-      <a href={catHref(p.category, lang)}>→ {p.category}</a>
+      <a href={catHref(p.category, lang)}>→ {categoryLabel(p.category, lang)}</a>
     </div>
   </section>
 )}

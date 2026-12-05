@@ -1,0 +1,19 @@
+{
+  "slug": "ink-q--agy-fast",
+  "lang": "en",
+  "generated_at": "2026-12-05T16:59:51.958Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "c1d538111aa67b623f6a5de6a92f4690ff15f6b0",
+  "one_liner": "Local MCP accelerator for Google Antigravity that cuts turns, token quota, and upload traffic.",
+  "problem": "Without it, frequent searches, symbol outlines, multi-file edits, and build/test checks run as separate calls, raising latency and token use.",
+  "features": [
+    "Batched local tool calls",
+    "One workspace snapshot per session",
+    "Zero dependencies, no client patching"
+  ],
+  "source_quote": "It cuts agent wall-clock latency, billable token quota, and upload traffic by consolidating high-frequency searches, multi-language symbol outlines, atomic multi-file edits, and build/test checks into batched local calls",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

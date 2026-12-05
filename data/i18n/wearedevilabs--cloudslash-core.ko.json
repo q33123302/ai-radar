@@ -1,0 +1,19 @@
+{
+  "slug": "wearedevilabs--cloudslash-core",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:03:07.226Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "826b0a1cc5e540333d5fac7502b7464b1387a096",
+  "one_liner": "클라우드·클러스터를 로컬 의존성 그래프로 만들어 정책과 영향 범위를 분석",
+  "problem": "이것이 없으면 클라우드 전반의 토폴로지와 블래스트 레디우스를 수작업으로 파악해야 하고, 매 스캔마다 CEL 정책 검증을 자동 실행할 수 없다.",
+  "features": [
+    "로컬 BadgerDB 그래프",
+    "cel-go 정책 엔진",
+    "7탭 TUI·읽기 전용 MCP"
+  ],
+  "source_quote": "Open-source, local-first infrastructure graph, CEL policy engine, 7-tab Go TUI & local MCP server for AI agents — powered by SDK-free gRPC plugins.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

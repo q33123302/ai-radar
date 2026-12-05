@@ -1,0 +1,19 @@
+{
+  "slug": "ggozad--haiku-rag",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:00:51.127Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "87407091a440d18baa3e73231a0b15aa433870ce",
+  "one_liner": "埋め込みLanceDB上のローカル文書RAG、ページ引用付きで回答",
+  "problem": "これがないと、文書解析・ハイブリッド検索・引用の追跡を自分で組み合わせる必要がある。",
+  "features": [
+    "ハイブリッド検索と再ランキング",
+    "Doclingで多形式を解析",
+    "回答にページと見出しを引用"
+  ],
+  "source_quote": "Open-source agentic RAG that answers questions about your own documents with citations to page numbers and section headings.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

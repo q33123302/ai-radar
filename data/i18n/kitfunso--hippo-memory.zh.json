@@ -1,0 +1,19 @@
+{
+  "slug": "kitfunso--hippo-memory",
+  "lang": "zh",
+  "generated_at": "2026-12-05T17:00:44.529Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "affaef057d54e1dabb2f7e47a1a69bbd0df79d45",
+  "one_liner": "把教给编码 agent 的经验存进仓库，让所有 agent 共享同一份记忆",
+  "problem": "换一个 agent 就得从头教一遍，之前纠正过的规则和积累的经验全部丢失。",
+  "features": [
+    "教一次，所有 agent 共享",
+    "规则在首次提问前加载",
+    "SQLite 存储加 markdown 镜像"
+  ],
+  "source_quote": "Inspired by the human hippocampus, hippo saves what you teach one coding agent in your repo, and your other agents read it, so switching agents stops meaning starting over.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

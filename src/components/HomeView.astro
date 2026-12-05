@@ -1,7 +1,7 @@
 ---
 /** 首页视图：四语共用，靠 lang 决定文案与链接。 */
-import { ui, catHref, dailyHref, type Lang } from '../i18n/site';
-import { projects, byCategory, dailyDates, localized, registry } from '../lib/registry';
+import { ui, catHref, dailyHref, categoryLabel, type Lang } from '../i18n/site';
+import { projects, byCategory, dailyDates, daily, localized, registry } from '../lib/registry';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props { lang: Lang }
@@ -17,6 +17,15 @@ const reg = registry();
 // 今日榜：优先当天入库，其次按 star 排序取前 6
 const todayKey = new Date().toISOString().slice(0, 10);
 const today = all.filter((p) => p.last_seen === todayKey);
+
+/**
+ * 「今日新增」的数字必须和 /daily/ 页一致。
+ *
+ * 之前首页用 today.length（177，含 seed 项目），而 daily 页用 added.length（171），
+ * 两处对不上。统一以当日增量文件为准，没有文件时才退回 today。
+ */
+const latestDailyFile = latestDaily ? daily(latestDaily) : null;
+const todayAdded = latestDailyFile?.added.length ?? today.length;
 
 /**
  * 首屏排序：**配置完整的优先**。
@@ -38,7 +47,7 @@ const top = (today.length ? today : all)
 <section class="hero">
   <h1>{t.home.h1}</h1>
   <p class="lead">{t.home.lead}</p>
-  <p class="counter">{t.home.todayFmt(today.length, reg.counts.total)}</p>
+  <p class="counter">{t.home.todayFmt(todayAdded, reg.counts.total)}</p>
 </section>
 
 <section>
@@ -56,7 +65,11 @@ const top = (today.length ? today : all)
   <h2 class="sec">{t.home.catTitle}</h2>
   <div class="cats">
     {[...cats.entries()].map(([cat, list]) => (
-      <a href={catHref(cat, lang)}>{cat}<span class="n">{list.length}</span></a>
+      <a href={catHref(cat, lang)}>
+        {categoryLabel(cat, lang)}
+        <span class="n" aria-hidden="true">{list.length}</span>
+        <span class="sr-only">（{list.length}）</span>
+      </a>
     ))}
   </div>
 </section>

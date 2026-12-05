@@ -133,14 +133,20 @@ export function hasToken() {
 
 /* ───────────────────────── slug ───────────────────────── */
 
-/** owner/Repo.Name → owner--repo-name（语言无关，四语共用） */
+/**
+ * owner/Repo.Name → owner--repo-name
+ *
+ * 必须**无条件**用 `--` 分隔 owner 和 repo。早期实现只在「恰好两段」时替换，
+ * 于是 `DeusData/codebase-memory-mcp` 得到 `deusdata-codebase-memory-mcp`（单横杠），
+ * 而 `upstash/context7` 得到 `upstash--context7`（双横杠）—— 同一批数据里两种风格混用，
+ * 改版时无法可靠地把 URL 拆回 owner/repo。
+ */
 export function slugify(fullName) {
-  return fullName
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .replace(/-{3,}/g, '--')
-    .replace(/^([^-]+)-([^-]+)$/, '$1--$2');
+  const [owner = '', repo = ''] = String(fullName).split('/');
+  const clean = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const o = clean(owner);
+  const r = clean(repo);
+  return r ? `${o}--${r}` : o;
 }
 
 /* ───────────────────────── README 处理 ───────────────────────── */

@@ -1,0 +1,19 @@
+{
+  "slug": "lmwilki--civ6-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:02:12.780Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0d82071fc907049d6374fc4613ec1df55bbb0cdb",
+  "one_liner": "An MCP server that lets LLM agents play full games of Civilization VI.",
+  "problem": "Without it, an LLM cannot read game state or act on units and cities directly, and cannot play a full game without a vision model.",
+  "features": [
+    "76 tools cover the full gameplay loop",
+    "Read state, move units, manage cities",
+    "Turn snapshots report what happened"
+  ],
+  "source_quote": "An MCP server that lets LLM agents play full games of Civilization VI.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

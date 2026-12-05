@@ -1,0 +1,19 @@
+{
+  "slug": "jerry-token--serialbot",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:08:01.055Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "961332f142b8b337d42bb5688583cec1725171cf",
+  "one_liner": "내장 MCP 서버로 AI 에이전트가 직접 플래시·읽기·검증하는 시리얼 보조 도구",
+  "problem": "펌웨어 동작 여부는 보드에서 판가름 나지만 에이전트는 시리얼 포트를 볼 수 없어, 사람이 플래시하고 로그를 읽어 채팅에 붙여야 한다.",
+  "features": [
+    "MCP 서버 내장",
+    "AI가 로그 직접 읽기",
+    "포트 변경은 승인 필요"
+  ],
+  "source_quote": "The verification loop for embedded hardware: a lightweight serial assistant whose built-in MCP server lets AI agents flash, read and verify real boards themselves",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

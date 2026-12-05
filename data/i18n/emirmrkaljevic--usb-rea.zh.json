@@ -1,0 +1,19 @@
+{
+  "slug": "emirmrkaljevic--usb-rea",
+  "lang": "zh",
+  "generated_at": "2026-12-05T17:01:09.069Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0940f774b53e2dcc17daf702cbcfb17f7441b173",
+  "one_liner": "从 USB 抓包推断协议并生成 pyusb 驱动",
+  "problem": "厂商只提供 Windows 应用时，没有它就只能对着 Wireshark 帧手工猜协议字节。",
+  "features": [
+    "读取 usbmon/USBPcap 抓包",
+    "报告每条结论链接帧号",
+    "输出独立 pyusb 驱动"
+  ],
+  "source_quote": "usb-rea reads a USB capture (pcap or pcapng, from usbmon or USBPcap) and does the step after Wireshark: it infers the command and protocol structure from labelled actions, then writes a Markdown report and a standalone pyusb driver.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

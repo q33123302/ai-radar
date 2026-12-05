@@ -109,7 +109,7 @@ export const UI: Record<
     noMatch: string;
     clear: string;
   };
-    card: { stars: string; updated: string; license: string; view: string; noConfig: string };
+    card: { stars: string; updated: string; license: string; view: string; noConfig: string; legendA: string; legendB: string };
     detail: {
       oneLiner: string;
       problem: string;
@@ -164,7 +164,15 @@ export const UI: Record<
       latestDaily: '查看最近一期每日汇总 →',
     },
     list: { title: '项目列表', desc: '按分类、客户端与更新时间筛选', empty: '暂无符合条件的项目', countFmt: (n) => `共 ${n} 个项目`, searchPlaceholder: '搜索项目名、分类或客户端…', sortLabel: '排序', sortStars: '按 Star', sortScore: '按质量分', sortUpdated: '按最近更新', noMatch: '没有匹配的项目', clear: '清除筛选' },
-    card: { stars: 'Star', updated: '更新', license: '协议', view: '查看配置', noConfig: '配置待补' },
+    card: {
+      stars: 'Star',
+      updated: '更新',
+      license: '协议',
+      view: '查看配置',
+      noConfig: '配置待补',
+      legendA: 'A 档：质量分 ≥70 且 Star ≥100（或当日 Top20），四语全部进索引',
+      legendB: 'B 档：通过四道门槛但未达 A，日/韩页暂不索引，等获得搜索展现再升档',
+    },
     detail: {
       oneLiner: '一句话说清',
       problem: '解决什么问题',
@@ -226,7 +234,15 @@ export const UI: Record<
       latestDaily: 'See the latest daily digest →',
     },
     list: { title: 'Projects', desc: 'Filter by category, client and last update', empty: 'No projects match these filters', countFmt: (n) => `${n} projects`, searchPlaceholder: 'Search name, category or client…', sortLabel: 'Sort', sortStars: 'By stars', sortScore: 'By quality score', sortUpdated: 'By last update', noMatch: 'No matching projects', clear: 'Clear filters' },
-    card: { stars: 'Stars', updated: 'Updated', license: 'License', view: 'View config', noConfig: 'Config pending' },
+    card: {
+      stars: 'Stars',
+      updated: 'Updated',
+      license: 'License',
+      view: 'View config',
+      noConfig: 'Config pending',
+      legendA: 'Tier A: score ≥70 and stars ≥100 (or today’s Top 20); all four languages indexed',
+      legendB: 'Tier B: passed the gates but below A; JA/KO stay unindexed until they earn search impressions',
+    },
     detail: {
       oneLiner: 'In one line',
       problem: 'What it solves',
@@ -288,7 +304,15 @@ export const UI: Record<
       latestDaily: '最新の日次まとめを見る →',
     },
     list: { title: 'プロジェクト一覧', desc: 'カテゴリ・クライアント・更新日で絞り込み', empty: '条件に一致するプロジェクトがありません', countFmt: (n) => `全 ${n} 件`, searchPlaceholder: '名前・カテゴリ・クライアントで検索…', sortLabel: '並び順', sortStars: 'スター順', sortScore: '品質スコア順', sortUpdated: '更新日順', noMatch: '一致するプロジェクトがありません', clear: '絞り込みを解除' },
-    card: { stars: 'スター', updated: '更新', license: 'ライセンス', view: '設定を見る', noConfig: '設定未取得' },
+    card: {
+      stars: 'スター',
+      updated: '更新',
+      license: 'ライセンス',
+      view: '設定を見る',
+      noConfig: '設定未取得',
+      legendA: 'A ランク：スコア 70 以上かつスター 100 以上（または当日 Top20）。4 言語すべて索引',
+      legendB: 'B ランク：4 基準は通過したが A 未満。日韓ページは検索表示を得るまで索引しません',
+    },
     detail: {
       oneLiner: 'ひとことで言うと',
       problem: '解決する課題',
@@ -350,7 +374,15 @@ export const UI: Record<
       latestDaily: '최신 일일 요약 보기 →',
     },
     list: { title: '프로젝트 목록', desc: '카테고리·클라이언트·업데이트 기준 필터', empty: '조건에 맞는 프로젝트가 없습니다', countFmt: (n) => `총 ${n}개`, searchPlaceholder: '이름·분류·클라이언트 검색…', sortLabel: '정렬', sortStars: '스타순', sortScore: '품질 점수순', sortUpdated: '최근 업데이트순', noMatch: '일치하는 프로젝트가 없습니다', clear: '필터 해제' },
-    card: { stars: '스타', updated: '업데이트', license: '라이선스', view: '설정 보기', noConfig: '설정 미수집' },
+    card: {
+      stars: '스타',
+      updated: '업데이트',
+      license: '라이선스',
+      view: '설정 보기',
+      noConfig: '설정 미수집',
+      legendA: 'A 등급: 점수 70 이상 & 스타 100 이상(또는 당일 Top20). 4개 언어 모두 색인',
+      legendB: 'B 등급: 네 기준은 통과했지만 A 미만. 일/한 페이지는 검색 노출을 얻을 때까지 색인하지 않음',
+    },
     detail: {
       oneLiner: '한 줄 요약',
       problem: '해결하는 문제',
@@ -396,4 +428,60 @@ export const UI: Record<
 
 export function ui(lang: Lang) {
   return UI[lang];
+}
+
+/**
+ * 分类的本地化名称。
+ * 之前页面直接裸用英文 slug（首页「按分类浏览」显示 agent / dev-tools / other），
+ * 中文和日韩用户看到的是英文单词，且无障碍读屏会把「agent」和后面的计数连读成「agent40」。
+ */
+export const CATEGORY_LABELS: Record<Lang, Record<string, string>> = {
+  zh: {
+    agent: '智能体',
+    'dev-tools': '开发工具',
+    data: '数据',
+    search: '搜索',
+    media: '媒体',
+    browser: '浏览器',
+    cloud: '云服务',
+    productivity: '效率工具',
+    other: '其他',
+  },
+  en: {
+    agent: 'Agents',
+    'dev-tools': 'Dev tools',
+    data: 'Data',
+    search: 'Search',
+    media: 'Media',
+    browser: 'Browser',
+    cloud: 'Cloud',
+    productivity: 'Productivity',
+    other: 'Other',
+  },
+  ja: {
+    agent: 'エージェント',
+    'dev-tools': '開発ツール',
+    data: 'データ',
+    search: '検索',
+    media: 'メディア',
+    browser: 'ブラウザ',
+    cloud: 'クラウド',
+    productivity: '生産性',
+    other: 'その他',
+  },
+  ko: {
+    agent: '에이전트',
+    'dev-tools': '개발 도구',
+    data: '데이터',
+    search: '검색',
+    media: '미디어',
+    browser: '브라우저',
+    cloud: '클라우드',
+    productivity: '생산성',
+    other: '기타',
+  },
+};
+
+export function categoryLabel(cat: string, lang: Lang): string {
+  return CATEGORY_LABELS[lang]?.[cat] ?? cat;
 }

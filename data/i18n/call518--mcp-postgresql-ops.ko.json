@@ -1,0 +1,19 @@
+{
+  "slug": "call518--mcp-postgresql-ops",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:03:11.056Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "459b49d2f09865005b3f68d4dceb2f9901a04faa",
+  "one_liner": "AI에 PostgreSQL 읽기 전용 관측 제공",
+  "problem": "없으면 AI가 PostgreSQL의 느린 쿼리, 잠금, 팽창 등을 직접 확인할 수 없다.",
+  "features": [
+    "읽기 전용, 임의 SQL 없음",
+    "느린 쿼리·잠금·팽창",
+    "PG 12–18, 확장 불필요"
+  ],
+  "source_quote": "MCP-PostgreSQL-Ops lets Claude, OpenWebUI, and other MCP clients inspect a\nPostgreSQL server through natural-language questions.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

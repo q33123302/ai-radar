@@ -1,0 +1,19 @@
+{
+  "slug": "call518--mcp-openstack-ops",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:05:19.792Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e80780ab038c6f5f965576a9aeae824a393c8a09",
+  "one_liner": "Plain-language OpenStack project ops for AI assistants",
+  "problem": "Without it, an AI assistant cannot turn requests like \"which instances are stopped?\" into OpenStack API calls, so operators must check resources by hand.",
+  "features": [
+    "Read-only by default",
+    "One project per server",
+    "128 tools, 72 read-only"
+  ],
+  "source_quote": "MCP-OpenStack-Ops lets an AI assistant such as Claude or a model in OpenWebUI inspect and operate an OpenStack project in plain language.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

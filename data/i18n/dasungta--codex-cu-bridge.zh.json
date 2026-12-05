@@ -1,0 +1,19 @@
+{
+  "slug": "dasungta--codex-cu-bridge",
+  "lang": "zh",
+  "generated_at": "2026-12-05T20:44:39.342Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "efaef1d7ee54c7b8531d7b83d8d547b3e1c21033",
+  "one_liner": "零依赖 macOS CLI/MCP 桥接，复用 Codex 原生桌面操控",
+  "problem": "没有它，各类 Agent 无法直接调用本机 Codex 原生 macOS Computer Use 引擎，也缺少零 Token 与授权管控。",
+  "features": [
+    "零 Codex Token 消耗",
+    "单文件零 npm 依赖",
+    "Touch ID 白名单"
+  ],
+  "source_quote": "ChatGPT cua_node -> SkyComputerUseService（macOS AX + 截屏）",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

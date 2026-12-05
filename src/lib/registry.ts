@@ -221,10 +221,24 @@ export function projectsOfDaily(date: string): Project[] {
   return d.added.map((s) => all.get(s)).filter(Boolean) as Project[];
 }
 
-/** 同分类的其它项目，用于详情页内链（防孤岛） */
+/**
+ * 同分类的其它项目，用于详情页内链（防孤岛）。
+ *
+ * 只按 category 匹配会错配：`pascalorg/editor`（3D 建筑建模）归在 media 下，
+ * 结果推荐的同类是视频剪辑、语音识别、文档工具。改成**共同标签优先**，
+ * 同分类只作为兜底，再按 star 排。
+ */
 export function siblings(p: Project, limit = 3): Project[] {
+  const own = new Set(p.tags ?? []);
   return projects()
-    .filter((x) => x.slug !== p.slug && x.category === p.category)
-    .sort((a, b) => b.metrics.stars - a.metrics.stars)
-    .slice(0, limit);
+    .filter((x) => x.slug !== p.slug)
+    .map((x) => ({
+      x,
+      shared: (x.tags ?? []).filter((t) => own.has(t)).length,
+      sameCat: x.category === p.category ? 1 : 0,
+    }))
+    .filter((s) => s.shared > 0 || s.sameCat === 1)
+    .sort((a, b) => b.shared - a.shared || b.sameCat - a.sameCat || b.x.metrics.stars - a.x.metrics.stars)
+    .slice(0, limit)
+    .map((s) => s.x);
 }

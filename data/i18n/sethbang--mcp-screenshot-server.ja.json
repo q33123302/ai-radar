@@ -1,0 +1,19 @@
+{
+  "slug": "sethbang--mcp-screenshot-server",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:06:31.554Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "82f478d122ff399a302a1b8e27b4c42b78e6d187",
+  "one_liner": "AI アシスタントに Web・OS のスクショ機能を渡す MCP サーバー",
+  "problem": "これがないと AI は画面を文章で説明するしかなく、Web ページや OS 画面を自分で撮影できない。",
+  "features": [
+    "Puppeteer で Web を撮影",
+    "OS ツールで全画面などを撮影",
+    "SSRF・コマンド注入を防止"
+  ],
+  "source_quote": "An [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that provides AI assistants with screenshot capabilities — both web page capture via [Puppeteer](https://pptr.dev/) and cross-platform system screenshots using native OS tools.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

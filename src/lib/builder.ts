@@ -145,10 +145,22 @@ export function recommend(
 export function estimateTokens(items: BuilderItem[]) {
   const known = items.filter((i) => i.tool_count != null);
   if (known.length === 0) return null;
+
   const perTool = 110;
   const serverOverhead = 40;
-  const total = known.reduce((sum, i) => sum + (i.tool_count as number) * perTool + serverOverhead, 0);
-  return { total, known: known.length, unknown: items.length - known.length, perTool };
+  const toolsTotal = known.reduce((sum, i) => sum + (i.tool_count as number), 0);
+  const serversTotal = items.length;
+  const total = toolsTotal * perTool + serversTotal * serverOverhead;
+
+  return {
+    total,
+    toolsTotal,
+    serversTotal,
+    known: known.length,
+    unknown: items.length - known.length,
+    perTool,
+    serverOverhead,
+  };
 }
 
 /* ───────────────────── 配置合并与格式转换 ───────────────────── */

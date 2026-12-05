@@ -1,0 +1,19 @@
+{
+  "slug": "timoncool--google-ai-mode-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:10:41.964Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4d4f53d206d0f322fbacebf051347f8366ca638c",
+  "one_liner": "Claude에 브라우저로 Google AI 인용 답변 제공",
+  "problem": "이것이 없으면 Claude가 인용된 답변 하나를 얻기 위해 5~10개 페이지를 직접 읽어야 합니다.",
+  "features": [
+    "약 3초 만에 인용 답변",
+    "탭 없이 숨겨진 프레임에서 실행",
+    "API 키 없이 내 Chrome 사용"
+  ],
+  "source_quote": "This MCP server hands that answer to your agent: Claude asks a question, a small browser extension asks Google in your own Chrome, signed in as you, and the answer comes back as clean Markdown with citations.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

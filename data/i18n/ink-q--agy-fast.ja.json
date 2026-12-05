@@ -1,0 +1,19 @@
+{
+  "slug": "ink-q--agy-fast",
+  "lang": "ja",
+  "generated_at": "2026-12-05T16:59:51.959Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "c1d538111aa67b623f6a5de6a92f4690ff15f6b0",
+  "one_liner": "Google Antigravity を高速化するローカル MCP プラグイン",
+  "problem": "導入しないと、検索・シンボル概要・編集・ビルド確認が個別呼び出しに分かれ、遅延とトークン消費が増える。",
+  "features": [
+    "ローカル呼び出しを一括化",
+    "セッション毎にスナップショット",
+    "依存ゼロ・クライアント無改変"
+  ],
+  "source_quote": "It cuts agent wall-clock latency, billable token quota, and upload traffic by consolidating high-frequency searches, multi-language symbol outlines, atomic multi-file edits, and build/test checks into batched local calls",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

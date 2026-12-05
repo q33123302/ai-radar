@@ -1,0 +1,19 @@
+{
+  "slug": "heratiki--locallama-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-05T17:06:13.976Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1c2d04eb3da37438e5c61046533406deace9329e",
+  "one_liner": "비용 기준으로 코딩 작업을 분배하는 MCP 서버",
+  "problem": "없으면 코딩 작업이 곧바로 유료 모델로 향하고 로컬·무료 자원은 놀아 토큰 비용이 커진다.",
+  "features": [
+    "로컬→무료→유료 라우팅",
+    "task_id 비동기 처리",
+    "비용·지연·품질 기준 판단"
+  ],
+  "source_quote": "Local-first, provider-neutral Model Context Protocol server for coding-agent workflows.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

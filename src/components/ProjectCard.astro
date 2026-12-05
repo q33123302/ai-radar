@@ -1,6 +1,6 @@
 ---
 /** 项目卡片：列表页与首页共用。只显示摘要层信息，详情进详情页。 */
-import { ui, projectHref, type Lang } from '../i18n/site';
+import { ui, projectHref, categoryLabel, type Lang } from '../i18n/site';
 import type { Project, LocalizedText } from '../lib/registry';
 
 interface Props {
@@ -27,7 +27,10 @@ const [owner, name] = p.repo.full_name.split('/');
 >
   <header class="card-head">
     <a class="card-title" href={projectHref(p.slug, lang)}>{name}</a>
-    <span class={`badge tier-${p.gate.tier.toLowerCase()}`}>{p.gate.tier}</span>
+    <span
+      class={`badge tier-${p.gate.tier.toLowerCase()}`}
+      title={`${p.gate.tier === 'A' ? t.card.legendA : t.card.legendB}（score ${p.gate.score}）`}
+    >{p.gate.tier}</span>
   </header>
   <p class="card-owner">{owner}</p>
   <p class="card-sum">{summary}</p>

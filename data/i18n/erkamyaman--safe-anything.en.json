@@ -1,0 +1,19 @@
+{
+  "slug": "erkamyaman--safe-anything",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:00:36.849Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6f476159eaab86b9edabd88cf8a65882871d05b4",
+  "one_liner": "One command scans code, secrets, dependencies and AI agent setups",
+  "problem": "Without it, XSS, SQL injection, leaked secrets, risky mobile and cloud config, vulnerable dependencies, and the agent files that decide what your AI may do all have to be hunted down by hand. Every finding comes with the line, the reason and the fix.",
+  "features": [
+    "Finds XSS and SQL injection",
+    "Catches leaked secrets",
+    "Checks MCP and agent config"
+  ],
+  "source_quote": "Every finding comes with the line, the reason and the fix.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

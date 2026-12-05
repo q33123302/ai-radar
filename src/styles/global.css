@@ -266,7 +266,29 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 .site-foot { border-top: 1px solid var(--line); margin-top: 60px; padding: 26px 0 40px; }
 .muted { color: var(--muted); font-size: 13px; margin: 0 0 6px; }
 
-@media (max-width: 640px) {
-  .nav { order: 3; width: 100%; margin-left: 0; gap: 14px; overflow-x: auto; }
-  .langs { margin-left: auto; }
+@media (max-width: 720px) {
+  /* 移动端 header 换行成 4 行 189px 且 sticky，滚动时吃掉近 1/4 屏幕 —— 取消吸顶 */
+  .site-head { position: static; }
+  .head-row { min-height: 52px; gap: 8px; padding: 8px 0; }
+  .brand { font-size: 0.95rem; }
+  .brand-mark { width: 24px; height: 24px; }
+  /* 导航横向可滚，不再换行堆叠 */
+  .nav {
+    order: 3; width: 100%; margin-left: 0;
+    flex-wrap: nowrap; overflow-x: auto; gap: 4px;
+    padding: 2px 0 6px;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; padding: 5px 9px; font-size: 0.84rem; }
+  .langs { margin-left: auto; font-size: 0.76rem; }
+  .langs a { padding: 3px 8px; }
 }
+
+/* 宽表格横向滚动容器（/lab/ 在 390px 上会撑出 512px） */
+.table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll > table { min-width: 520px; }
+
+/* 徽章图例 */
+.legend { display: inline-flex; align-items: center; gap: 10px; font-size: 0.76rem; color: var(--faint); }
+.legend .badge { cursor: help; }

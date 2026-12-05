@@ -1,0 +1,19 @@
+{
+  "slug": "ry-ops--proxmox-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:03:38.574Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5e93c17babe9087fc4214a28e4668391dc289792",
+  "one_liner": "MCP server exposing the full Proxmox VE API so Claude can manage VMs, containers, storage and clusters.",
+  "problem": "Without it, Claude and other MCP clients cannot directly query or change Proxmox VE, leaving manual CLI or web UI work.",
+  "features": [
+    "Full Proxmox VE API access",
+    "Read-only mode and protected guests",
+    "Deploy Ubuntu/Kali VMs by name"
+  ],
+  "source_quote": "<b>Talk to your Proxmox cluster.</b> A Model Context Protocol server that gives Claude, or any MCP client, the <b>whole Proxmox VE API</b>: 372 tools across VMs, containers, storage, clustering, Ceph, SDN and more.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

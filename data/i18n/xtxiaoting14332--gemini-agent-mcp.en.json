@@ -1,0 +1,19 @@
+{
+  "slug": "xtxiaoting14332--gemini-agent-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:06:17.546Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "755f258458f61614da0b3f3ee50c207d49ac008d",
+  "one_liner": "Let Gemini reach local machines behind NAT via remote MCP",
+  "problem": "Without it, Gemini Web or CLI clients cannot inspect local workspaces, edit files, track diffs, or run shell commands. A lightweight gateway plus a Go client binary bridge the two sides.",
+  "features": [
+    "Remote MCP to local machines",
+    "Read, edit and diff files",
+    "Run shell commands"
+  ],
+  "source_quote": "A remote MCP (Model Context Protocol) agent harness that lets Gemini Web or CLI clients inspect workspaces, read and edit files, track diffs, and execute shell commands on local machines behind NAT via a lightweight gateway and Go client binary.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

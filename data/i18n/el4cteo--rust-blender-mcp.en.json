@@ -1,0 +1,19 @@
+{
+  "slug": "el4cteo--rust-blender-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-05T17:04:08.052Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fdc89810b7d960dcd587251b38ef145efe0ca922",
+  "one_liner": "Blender MCP server in Rust that lets AI agents drive Blender through fast, transactional tool calls.",
+  "problem": "Without it, models have to hand-write Python to drive Blender, and changes are hard to undo or roll back when something fails.",
+  "features": [
+    "26 typed tools",
+    "Every change is a transaction",
+    "Sees viewport, camera, textures"
+  ],
+  "source_quote": "Blender MCP, in Rust. 20x faster tool calls.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

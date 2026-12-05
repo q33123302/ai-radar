@@ -1,0 +1,19 @@
+{
+  "slug": "lmwilki--civ6-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:02:12.781Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0d82071fc907049d6374fc4613ec1df55bbb0cdb",
+  "one_liner": "LLMエージェントが『Civilization VI』を完全にプレイできるMCPサーバー",
+  "problem": "これがないと、LLMはゲーム状態を直接読んだりユニットや都市を操作できず、視覚モデルなしで1ゲームを完走するのも難しい。",
+  "features": [
+    "76ツールでゲームループ全体を網羅",
+    "状態読取・移動・都市管理",
+    "ターン前後のスナップショット報告"
+  ],
+  "source_quote": "An MCP server that lets LLM agents play full games of Civilization VI.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

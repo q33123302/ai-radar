@@ -137,7 +137,13 @@ const json = JSON.stringify(payload).replace(/<\//g, '<\\/');
       var tokenLine = document.getElementById('token-line');
       var tokenUnknown = document.getElementById('token-unknown');
       if (c.tokens) {
-        tokenLine.textContent = fmt(data.tpl.tokenLine, { total: c.tokens.total.toLocaleString(), perTool: c.tokens.perTool });
+        tokenLine.textContent = fmt(data.tpl.tokenLine, {
+          total: c.tokens.total.toLocaleString(),
+          tools: c.tokens.toolsTotal,
+          servers: c.tokens.serversTotal,
+          perTool: c.tokens.perTool,
+          serverOverhead: c.tokens.serverOverhead,
+        });
         tokenLine.hidden = false;
         if (c.tokens.unknown > 0) {
           tokenUnknown.textContent = fmt(data.tpl.tokenUnknown, { n: c.tokens.unknown });

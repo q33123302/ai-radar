@@ -1,0 +1,19 @@
+{
+  "slug": "tokensafe-dev--tokensafe",
+  "lang": "zh",
+  "generated_at": "2026-12-05T17:05:55.690Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bc607639ca96c3266fb7e6b205f6e588f4e72177",
+  "one_liner": "本地安装，压缩代理读取的上下文并守住密钥，附带运行检查与合并门禁。",
+  "problem": "没有它，代理会反复读取冗余上下文、浪费 token，密钥可能离开本机，主分支也更容易被破坏。",
+  "features": [
+    "BM25 代码全文搜索",
+    "超大截图自动降采样",
+    "冗余规则与转写清理"
+  ],
+  "source_quote": "TokenSafe cuts what your agent reads and keeps your keys on your machine.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

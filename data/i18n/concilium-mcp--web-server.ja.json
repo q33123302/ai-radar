@@ -1,0 +1,19 @@
+{
+  "slug": "concilium-mcp--web-server",
+  "lang": "ja",
+  "generated_at": "2026-12-05T17:07:07.007Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0dab01ea5878b0d73bb35cde007701d491b9f7ca",
+  "one_liner": "AIエージェントがMCPで読み書きできる自己ホスト型ナレッジベース",
+  "problem": "これがなければ、エージェントはMarkdownファイルの集まりしか扱えず、意味検索や安全な書き戻し、チャットをまたぐ記憶がありません。",
+  "features": [
+    "チームノートワークスペース",
+    "意味検索と全文検索の併用",
+    "MCP経由のエージェント記憶"
+  ],
+  "source_quote": "A team notes workspace, like Obsidian or Notion, that Claude and your own agents can search, read and write through MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

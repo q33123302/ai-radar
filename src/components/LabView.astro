@@ -61,7 +61,8 @@ const summaryLines = data
     </ul>
 
     <h2 class="sec">{l.tableTitle}</h2>
-    <table class="bench">
+    <div class="table-scroll">
+      <table class="bench">
       <thead>
         <tr>
           <th>{l.cols.repo}</th>
@@ -89,6 +90,7 @@ const summaryLines = data
         ))}
       </tbody>
     </table>
+    </div>
 
     <h2 class="sec">{l.findingsTitle}</h2>
     <div class="why">
