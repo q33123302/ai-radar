@@ -7,7 +7,7 @@
  */
 import { ui, catHref, categoryLabel, type Lang } from '../i18n/site';
 import type { Project } from '../lib/registry';
-import { localized } from '../lib/registry';
+import { localized, isTrueMcp, hasConfig } from '../lib/registry';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props {
@@ -36,6 +36,7 @@ const orderedGroups = [...groups.entries()].sort((a, b) => {
 });
 
 const withConfigCount = list.filter((p) => p.install.configs.length > 0).length;
+const docMcpCount = list.filter((p) => isTrueMcp(p)).length;
 ---
 <section class="hero" style="padding-bottom:8px">
   <h1 style="font-size:clamp(24px,3vw,32px)">{heading}</h1>
@@ -52,6 +53,10 @@ const withConfigCount = list.filter((p) => p.install.configs.length > 0).length;
       <option value="score">{t.list.sortScore}</option>
       <option value="updated">{t.list.sortUpdated}</option>
     </select>
+  </label>
+  <label class="filter-only">
+    <input id="flt-mcp" type="checkbox" />
+    <span>{t.list.onlyMcp}</span>
   </label>
   <label class="filter-only">
     <input id="flt-config" type="checkbox" />
@@ -95,10 +100,11 @@ const withConfigCount = list.filter((p) => p.install.configs.length > 0).length;
 
 <p class="muted" id="flt-empty" hidden>{t.list.noMatch}</p>
 
-<script define:vars={{ grouped, withConfigCount }}>
+<script define:vars={{ grouped, withConfigCount, docMcpCount }}>
   const q = document.getElementById('flt-q');
   const sort = document.getElementById('flt-sort');
   const onlyConfig = document.getElementById('flt-config');
+  const onlyMcp = document.getElementById('flt-mcp');
   const empty = document.getElementById('flt-empty');
   const count = document.getElementById('flt-count');
   const clear = document.getElementById('flt-clear');
@@ -108,21 +114,25 @@ const withConfigCount = list.filter((p) => p.install.configs.length > 0).length;
 
   if (q && sort && onlyConfig && empty && count && clear) {
     const cards = [...container.querySelectorAll('.card')];
-    const onlyLabel = onlyConfig.parentElement.querySelector('span');
-
-    // 把项目数写进「只看带配置」标签，避免写死的数字过期
-    if (onlyLabel && withConfigCount) {
-      onlyLabel.textContent = onlyLabel.textContent.replace(/（\d+）|\(\d+\)/, '') + `（${withConfigCount}）`;
-    }
+    const syncLabel = (input, n) => {
+      const s = input?.parentElement?.querySelector('span');
+      if (s && n) s.textContent = s.textContent.replace(/（\d+）|\(\d+\)/, '') + `（${n}）`;
+    };
+    syncLabel(onlyConfig, withConfigCount);
+    syncLabel(onlyMcp, docMcpCount);
 
     const apply = () => {
       const term = q.value.trim().toLowerCase();
       const needConfig = onlyConfig.checked;
+      const needMcp = onlyMcp ? onlyMcp.checked : false;
       let shown = 0;
 
       for (const card of cards) {
         const hay = `${card.dataset.name ?? ''} ${card.dataset.cat ?? ''} ${card.dataset.clients ?? ''}`.toLowerCase();
-        const ok = (!term || hay.includes(term)) && (!needConfig || card.dataset.config === '1');
+        const ok =
+          (!term || hay.includes(term)) &&
+          (!needConfig || card.dataset.config === '1') &&
+          (!needMcp || card.dataset.mcp === '1');
         card.style.display = ok ? '' : 'none';
         if (ok) shown++;
       }
@@ -152,9 +162,11 @@ const withConfigCount = list.filter((p) => p.install.configs.length > 0).length;
     q.addEventListener('input', apply);
     sort.addEventListener('change', apply);
     onlyConfig.addEventListener('change', apply);
+    onlyMcp?.addEventListener('change', apply);
     clear.addEventListener('click', () => {
       q.value = '';
       onlyConfig.checked = false;
+      if (onlyMcp) onlyMcp.checked = false;
       apply();
       q.focus();
     });

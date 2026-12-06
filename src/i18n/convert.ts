@@ -31,7 +31,7 @@ export const CONVERT_UI: Record<
 > = {
   zh: {
     nav: '配置互转',
-    title: 'AI 编程工具配置互转 — MCP 配置与规则文件格式转换',
+    title: 'MCP 配置互转：Claude / Cursor / Codex TOML 本地转换',
     desc: '把 Claude / Cursor / VS Code / Codex / Gemini 的 MCP 配置互相转换，纯浏览器本地完成，绝不上传你的 API Key。',
     h1: 'AI 编程工具配置互转',
     lead: '粘贴任意一家的 MCP 配置，转成另一家的格式。全部在浏览器里完成 —— 配置里常带 API Key，所以这个工具不会发出任何网络请求。',
@@ -61,7 +61,7 @@ export const CONVERT_UI: Record<
   },
   en: {
     nav: 'Converter',
-    title: 'AI coding tool config converter — MCP config and rules file formats',
+    title: 'MCP config converter: Claude / Cursor / Codex TOML, locally',
     desc: 'Convert MCP config between Claude / Cursor / VS Code / Codex / Gemini. Runs entirely in your browser; your API keys are never uploaded.',
     h1: 'AI coding tool config converter',
     lead: 'Paste one tool’s MCP config, get another’s format. Everything runs in your browser — configs often carry API keys, so this page makes no network requests.',

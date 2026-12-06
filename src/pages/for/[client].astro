@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ListView from '../../components/ListView.astro';
 import { ui } from '../../i18n/site';
 import { byClient, dailyDates } from '../../lib/registry';
+import { clientSeo } from '../../lib/seo';
 
 export function getStaticPaths() {
   return [...byClient().keys()].map((client) => ({ params: { client } }));
@@ -12,7 +13,8 @@ const lang = 'zh' as const;
 const { client } = Astro.params as { client: string };
 const t = ui(lang);
 const list = (byClient().get(client) ?? []).sort((a, b) => b.metrics.stars - a.metrics.stars);
+const seo = clientSeo(client, list.length, list.filter((p) => p.install.configs.length > 0).length, lang);
 ---
-<Base lang={lang} path={`for/${client}`} title={`${client} — ${t.siteName}`} desc={`${t.detail.clients}: ${client}`} latestDaily={dailyDates()[0] ?? null}>
-  <ListView lang={lang} heading={client} sub={t.list.desc} list={list} />
+<Base lang={lang} path={`for/${client}`} title={`${seo.title} — ${t.siteName}`} desc={seo.desc} latestDaily={dailyDates()[0] ?? null}>
+  <ListView lang={lang} heading={seo.h1} sub={seo.intro} list={list} />
 </Base>

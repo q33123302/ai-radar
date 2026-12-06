@@ -149,6 +149,62 @@ export function indexable(p: Project, lang: Lang): boolean {
  * 72 / 180 是实测调下来的：一条合格的摘要 = 一句话（约 20 字）+ 问题说明（约 30 字）
  * + 3 个功能点（约 25 字）≈ 75 字，卡 80 会把刚好合格的判死（xerj 76 字就被误杀）。
  */
+/**
+ * MCP 强度分级（0–3）。
+ *
+ * 为什么不能一刀切 `topics 含 mcp`：`nukeop/nuclear`（音乐播放器）的 topics 是
+ * `desktop-app, linux, mac, mcp, mcp-server, music, music-player, react` ——
+ * MCP 排在第 4 位，说明它只是「顺带支持 MCP」，主业是音乐播放器。
+ * 但它既有 mcp topic 又有配置块，用二元判定会把它当成真 MCP 推进首屏。
+ *
+ * 分级依据（从强到弱）：
+ *   3  仓库名里就是 MCP（firecrawl-mcp-server）
+ *   3  topics 前 3 位就是 MCP 核心标签（github/github-mcp-server）
+ *   2  能解析出真实的 mcpServers 配置块，但标签里没有 MCP
+ *   1  标签里有 MCP 但排在后面（顺带支持）
+ *   0  只是泛 AI 工具
+ */
+export function mcpStrength(p: Project): number {
+  const name = p.repo.full_name.toLowerCase();
+  if (/\bmcp\b/.test(name)) return 3;
+
+  const tags = (p.tags ?? []).map((t) => String(t).toLowerCase());
+  const core = ['mcp', 'mcp-server', 'model-context-protocol'];
+  const idx = tags.findIndex((t) => core.includes(t));
+  if (idx >= 0 && idx <= 2) return 3;
+  if (idx >= 0) return 1;
+
+  if (p.install.configs.some((c) => /mcpServers|mcp_servers/i.test(c.snippet))) return 2;
+  return 0;
+}
+
+/** 是否算「真 MCP」（强度 2 以上） */
+export function isTrueMcp(p: Project): boolean {
+  return mcpStrength(p) >= 2;
+}
+
+/** 有可直接粘贴的配置（比「有命令」硬） */
+export function hasConfig(p: Project): boolean {
+  return p.install.configs.length > 0;
+}
+
+/**
+ * 列表/首屏排序权重：MCP 强度权重远大于「有配置」，因为一个带 mcpServers 的
+ * 音乐播放器不该压过 firecrawl-mcp-server。同分再按 star。
+ */
+export function rankScore(p: Project): number {
+  return mcpStrength(p) * 2 + (hasConfig(p) ? 1 : 0);
+}
+
+/**
+ * 薄页兜底：正文去重后不足阈值 → 不索引。
+ *
+ * 阈值按语种给，不按字符数一刀切：中文/日文/韩文一个汉字承载的信息量约等于
+ * 英文 2 个字符，用同一个阈值会把正常的中文摘要全判成薄页。
+ *
+ * 72 / 180 是实测调下来的：一条合格的摘要 = 一句话（约 20 字）+ 问题说明（约 30 字）
+ * + 3 个功能点（约 25 字）≈ 75 字，卡 80 会把刚好合格的判死（xerj 76 字就被误杀）。
+ */
 export function thinContent(text: LocalizedText | null): boolean {
   if (!text) return true;
   const body = [text.one_liner, text.problem, ...(text.features ?? [])].join('');

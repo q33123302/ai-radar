@@ -1,7 +1,7 @@
 ---
 /** 首页视图：四语共用，靠 lang 决定文案与链接。 */
 import { ui, catHref, dailyHref, categoryLabel, type Lang } from '../i18n/site';
-import { projects, byCategory, dailyDates, daily, localized, registry } from '../lib/registry';
+import { projects, byCategory, dailyDates, daily, localized, registry, rankScore, isTrueMcp, hasConfig } from '../lib/registry';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props { lang: Lang }
@@ -35,18 +35,17 @@ const todayAdded = latestDailyFile?.added.length ?? today.length;
 const withConfigCount = all.filter((p) => p.install.configs.length > 0).length;
 
 /**
- * 首屏排序：**配置完整的优先**。
+ * 首屏排序：真 MCP + 有配置优先。
  *
- * 之前纯按 star 排，n8n（21 万星）和 worldmonitor 占住前两位，但它们是泛 AI 项目，
- * 卡片右下角写着「配置待补 →」—— 首屏第一印象就是「点进去没东西」。
- * 这里把「有可复制配置」提到第一位，同档内再按 star 排。
+ * 之前只按「有配置」排，于是 21 万星的通用工作流平台 n8n、16 万星的旅游规划器
+ * TREK 都能压过 context7 这类真 MCP。现在按 rankScore（真 MCP 2 分 + 有配置 1 分）
+ * 分档，同档内再按 star —— 首屏第一眼必须像「MCP 站」而不是「自动采集站」。
  */
 const top = (today.length ? today : all)
   .slice()
   .sort((a, b) => {
-    const aHas = a.install.configs.length > 0 ? 1 : 0;
-    const bHas = b.install.configs.length > 0 ? 1 : 0;
-    if (aHas !== bHas) return bHas - aHas;
+    const rd = rankScore(b) - rankScore(a);
+    if (rd !== 0) return rd;
     return b.metrics.stars - a.metrics.stars;
   })
   .slice(0, 6);

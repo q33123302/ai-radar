@@ -38,7 +38,7 @@ export interface TokenUI {
 export const TOKEN_UI: Record<Lang, TokenUI> = {
   zh: {
     nav: 'Token 计算器',
-    title: 'MCP 常驻上下文计算器',
+    title: 'MCP Token 计算器：算清 mcpServers 吃掉多少上下文',
     h1: 'MCP Token 成本计算器',
     lead: '粘贴你的 `mcpServers` 配置，算清这些 server 会**常驻占用多少上下文**——装太多会挤掉模型读文件和推理的空间。',
     inputTitle: '粘贴配置',

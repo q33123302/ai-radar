@@ -1,0 +1,138 @@
+/**
+ * 分类页 / 客户端页的标题与描述生成。
+ *
+ * 为什么必须单独写：原来 `/c/browser/` 的 title 是 `browser — AI 开源雷达`、
+ * `/for/cursor/` 的 desc 是 `适用客户端: cursor`。这种标题就算排到首页前 5，
+ * 点击率也接近 0 —— 用户搜的是「cursor mcp server」，不是「cursor」。
+ *
+ * 公式：核心搜索词 + 具体数量 / 代表工具 + 差异化钩子（可复制配置 / 免翻文档）。
+ */
+import type { Lang } from '../i18n/site';
+
+/** 客户端的可读名（URL slug → 展示名） */
+export const CLIENT_LABEL: Record<string, string> = {
+  'claude-desktop': 'Claude Desktop',
+  'claude-code': 'Claude Code',
+  cursor: 'Cursor',
+  vscode: 'VS Code',
+  cline: 'Cline',
+  windsurf: 'Windsurf',
+  cli: 'CLI / Codex',
+  codex: 'Codex',
+};
+
+export function clientLabel(slug: string): string {
+  return CLIENT_LABEL[slug] ?? slug;
+}
+
+/** 客户端页 title / desc / h1 / intro */
+export function clientSeo(client: string, total: number, withConfig: number, lang: Lang) {
+  const name = clientLabel(client);
+
+  const T = {
+    zh: {
+      title: `${name} 必装 MCP Server（${total} 个，${withConfig} 个可复制 mcp.json）`,
+      desc: `${name} 能用的 MCP Server 清单：${total} 个已过质量门槛，其中 ${withConfig} 个带可直接粘贴的配置。含工具数、上下文占用与安全标记，复制即用，不用翻英文 README。`,
+      h1: `${name} MCP Server 推荐清单`,
+      intro: `共 ${total} 个通过质量门槛，其中 ${withConfig} 个带可复制的 \`mcp.json\`。点卡片看配置，或用下方筛选只挑「带配置」的。`,
+    },
+    en: {
+      title: `Best MCP Servers for ${name} (${total} listed, ${withConfig} copy-ready)`,
+      desc: `${total} MCP servers that work with ${name}, ${withConfig} of them with a paste-ready config. Tool counts, context cost and security flags included — no need to dig through English READMEs.`,
+      h1: `Best MCP Servers for ${name}`,
+      intro: `${total} servers passed the quality gates, ${withConfig} with a copy-ready \`mcp.json\`. Open a card for the config, or use the filters to show only config-ready ones.`,
+    },
+    ja: {
+      title: `${name} 向け MCP Server おすすめ（${total} 件・${withConfig} 件は設定コピー可）`,
+      desc: `${name} で使える MCP Server ${total} 件。うち ${withConfig} 件はそのまま貼れる設定付き。ツール数・コンテキスト消費・セキュリティ表示も掲載。英語 README を読み解く必要はありません。`,
+      h1: `${name} 向け MCP Server 一覧`,
+      intro: `品質基準を通過した ${total} 件のうち、${withConfig} 件にコピー可能な \`mcp.json\` があります。カードから設定を確認できます。`,
+    },
+    ko: {
+      title: `${name}용 MCP Server 추천 (${total}개, ${withConfig}개 설정 복사 가능)`,
+      desc: `${name}에서 쓸 수 있는 MCP Server ${total}개. 그중 ${withConfig}개는 바로 붙여넣을 수 있는 설정이 있습니다. 도구 수, 컨텍스트 소비, 보안 표시 포함 — 영어 README를 읽지 않아도 됩니다.`,
+      h1: `${name}용 MCP Server 목록`,
+      intro: `품질 기준을 통과한 ${total}개 중 ${withConfig}개에 복사 가능한 \`mcp.json\`이 있습니다. 카드에서 설정을 확인하세요.`,
+    },
+  }[lang];
+
+  return T;
+}
+
+/** 分类页的本地化名称与 SEO 文案 */
+export function categorySeo(cat: string, total: number, withConfig: number, lang: Lang) {
+  // 分类的「核心搜索词」—— 用真实开发者会搜的说法，而不是 agent/other 这种内部 slug
+  const KEY: Record<string, Record<string, string>> = {
+    browser: {
+      zh: '浏览器自动化 MCP Server',
+      en: 'Browser Automation MCP Servers',
+      ja: 'ブラウザ自動化 MCP Server',
+      ko: '브라우저 자동화 MCP Server',
+    },
+    'dev-tools': {
+      zh: '代码与 Git MCP Server',
+      en: 'DevTools & Git MCP Servers',
+      ja: '開発ツール・Git MCP Server',
+      ko: '개발 도구 & Git MCP Server',
+    },
+    data: {
+      zh: '数据库与知识图谱 MCP Server',
+      en: 'Database & Knowledge Graph MCP Servers',
+      ja: 'データベース・知識グラフ MCP Server',
+      ko: '데이터베이스 & 지식 그래프 MCP Server',
+    },
+    search: {
+      zh: '搜索与文档检索 MCP Server',
+      en: 'Search & Documentation MCP Servers',
+      ja: '検索・ドキュメント検索 MCP Server',
+      ko: '검색 & 문서 조회 MCP Server',
+    },
+    media: {
+      zh: '多媒体处理 MCP Server 与 AI 工具',
+      en: 'Media Processing MCP Servers & AI Tools',
+      ja: 'メディア処理 MCP Server',
+      ko: '미디어 처리 MCP Server',
+    },
+    cloud: {
+      zh: '云服务与部署 MCP Server',
+      en: 'Cloud & Deployment MCP Servers',
+      ja: 'クラウド・デプロイ MCP Server',
+      ko: '클라우드 & 배포 MCP Server',
+    },
+    agent: {
+      zh: 'AI Agent 与编排工具',
+      en: 'AI Agents & Orchestration Tools',
+      ja: 'AI エージェント・オーケストレーション',
+      ko: 'AI 에이전트 & 오케스트레이션',
+    },
+    productivity: {
+      zh: '效率工具 MCP Server',
+      en: 'Productivity MCP Servers',
+      ja: '生産性 MCP Server',
+      ko: '생산성 MCP Server',
+    },
+    other: {
+      zh: '其他开源 AI 工具',
+      en: 'Other Open-Source AI Tools',
+      ja: 'その他のオープンソース AI ツール',
+      ko: '기타 오픈소스 AI 도구',
+    },
+  };
+
+  const key = KEY[cat]?.[lang] ?? cat;
+  const suffix = {
+    zh: `（${total} 个，${withConfig} 个可复制配置）`,
+    en: ` (${total} listed, ${withConfig} copy-ready)`,
+    ja: `（${total} 件・${withConfig} 件は設定コピー可）`,
+    ko: ` (${total}개, ${withConfig}개 설정 복사 가능)`,
+  }[lang];
+
+  const desc = {
+    zh: `${key}推荐：${total} 个已过质量门槛，其中 ${withConfig} 个带可直接粘贴的 mcpServers 配置。含工具数、上下文占用与是否需 API Key。`,
+    en: `${key}: ${total} entries passed the quality gates, ${withConfig} with a paste-ready mcpServers config. Tool counts, context cost and API-key requirements included.`,
+    ja: `${key}：品質基準を通過した ${total} 件、うち ${withConfig} 件はそのまま貼れる mcpServers 設定付き。`,
+    ko: `${key}: 품질 기준을 통과한 ${total}개, 그중 ${withConfig}개는 바로 붙여넣을 수 있는 mcpServers 설정이 있습니다.`,
+  }[lang];
+
+  return { key, title: `${key}${suffix}`, desc };
+}

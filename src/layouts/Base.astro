@@ -30,6 +30,16 @@ interface Props {
 const { lang, path, title, desc, noindex = false, latestDaily = null, jsonLd, altLangs } = Astro.props;
 const t = ui(lang);
 const site = Astro.site?.origin ?? 'https://ai.dengwolai.com';
+/**
+ * 标题长度控制。
+ *
+ * SERP 中文标题大约 30 字就截断，把「— AI 开源雷达」这 8 字后缀挂在长标题后面，
+ * 等于是把真正的搜索词挤掉。主站的做法是「短标题才加品牌后缀」，这里照搬：
+ * 超过 30 字就去掉后缀，只在 30 字以内时保留品牌名。
+ */
+const TITLE_MAX = 30;
+const bareTitle = title.replace(new RegExp(`\\s*[—–-]\\s*${t.siteName}\\s*$`), '');
+const displayTitle = [...title].length <= TITLE_MAX ? title : bareTitle;
 const alternates = langAlternates(site, path, altLangs);
 // canonical 必须与 hreflang 同形（带尾斜杠），否则 Cloudflare Pages 会 308，
 // 而 GSC 里 canonical 与实际 URL 不一致会被判为「重复网页」。
@@ -43,13 +53,13 @@ const canonical = cleanPath
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{displayTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={displayTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={t.siteName} />

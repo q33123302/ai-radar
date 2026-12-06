@@ -109,6 +109,7 @@ export const UI: Record<
     noMatch: string;
     clear: string;
     onlyConfig: string;
+    onlyMcp: string;
   };
     card: { stars: string; updated: string; license: string; view: string; noConfig: string; legendA: string; legendB: string };
     detail: {
@@ -164,7 +165,7 @@ export const UI: Record<
       ],
       latestDaily: '查看最近一期每日汇总 →',
     },
-    list: { title: '项目列表', desc: '按分类、客户端与更新时间筛选', empty: '暂无符合条件的项目', countFmt: (n) => `共 ${n} 个项目`, searchPlaceholder: '搜索项目名、分类或客户端…', sortLabel: '排序', sortStars: '按 Star', sortScore: '按质量分', sortUpdated: '按最近更新', noMatch: '没有匹配的项目', clear: '清除筛选', onlyConfig: '只看带配置（85）' },
+    list: { title: '开源 MCP Server 与 AI 工具大全', desc: '按分类、客户端与更新时间筛选', empty: '暂无符合条件的项目', countFmt: (n) => `共 ${n} 个项目`, searchPlaceholder: '搜索项目名、分类或客户端…', sortLabel: '排序', sortStars: '按 Star', sortScore: '按质量分', sortUpdated: '按最近更新', noMatch: '没有匹配的项目', clear: '清除筛选', onlyConfig: '只看带配置', onlyMcp: '只看真 MCP' },
     card: {
       stars: 'Star',
       updated: '更新',
@@ -234,7 +235,7 @@ export const UI: Record<
       ],
       latestDaily: 'See the latest daily digest →',
     },
-    list: { title: 'Projects', desc: 'Filter by category, client and last update', empty: 'No projects match these filters', countFmt: (n) => `${n} projects`, searchPlaceholder: 'Search name, category or client…', sortLabel: 'Sort', sortStars: 'By stars', sortScore: 'By quality score', sortUpdated: 'By last update', noMatch: 'No matching projects', clear: 'Clear filters', onlyConfig: 'With config only (85)' },
+    list: { title: 'Open-Source MCP Servers & AI Tools', desc: 'Filter by category, client and last update', empty: 'No projects match these filters', countFmt: (n) => `${n} projects`, searchPlaceholder: 'Search name, category or client…', sortLabel: 'Sort', sortStars: 'By stars', sortScore: 'By quality score', sortUpdated: 'By last update', noMatch: 'No matching projects', clear: 'Clear filters', onlyConfig: 'With config only', onlyMcp: 'MCP servers only' },
     card: {
       stars: 'Stars',
       updated: 'Updated',
@@ -304,7 +305,7 @@ export const UI: Record<
       ],
       latestDaily: '最新の日次まとめを見る →',
     },
-    list: { title: 'プロジェクト一覧', desc: 'カテゴリ・クライアント・更新日で絞り込み', empty: '条件に一致するプロジェクトがありません', countFmt: (n) => `全 ${n} 件`, searchPlaceholder: '名前・カテゴリ・クライアントで検索…', sortLabel: '並び順', sortStars: 'スター順', sortScore: '品質スコア順', sortUpdated: '更新日順', noMatch: '一致するプロジェクトがありません', clear: '絞り込みを解除', onlyConfig: '設定ありのみ（85）' },
+    list: { title: 'プロジェクト一覧', desc: 'カテゴリ・クライアント・更新日で絞り込み', empty: '条件に一致するプロジェクトがありません', countFmt: (n) => `全 ${n} 件`, searchPlaceholder: '名前・カテゴリ・クライアントで検索…', sortLabel: '並び順', sortStars: 'スター順', sortScore: '品質スコア順', sortUpdated: '更新日順', noMatch: '一致するプロジェクトがありません', clear: '絞り込みを解除', onlyConfig: '設定ありのみ', onlyMcp: 'MCP のみ' },
     card: {
       stars: 'スター',
       updated: '更新',
@@ -374,7 +375,7 @@ export const UI: Record<
       ],
       latestDaily: '최신 일일 요약 보기 →',
     },
-    list: { title: '프로젝트 목록', desc: '카테고리·클라이언트·업데이트 기준 필터', empty: '조건에 맞는 프로젝트가 없습니다', countFmt: (n) => `총 ${n}개`, searchPlaceholder: '이름·분류·클라이언트 검색…', sortLabel: '정렬', sortStars: '스타순', sortScore: '품질 점수순', sortUpdated: '최근 업데이트순', noMatch: '일치하는 프로젝트가 없습니다', clear: '필터 해제', onlyConfig: '설정 있는 것만 (85)' },
+    list: { title: '프로젝트 목록', desc: '카테고리·클라이언트·업데이트 기준 필터', empty: '조건에 맞는 프로젝트가 없습니다', countFmt: (n) => `총 ${n}개`, searchPlaceholder: '이름·분류·클라이언트 검색…', sortLabel: '정렬', sortStars: '스타순', sortScore: '품질 점수순', sortUpdated: '최근 업데이트순', noMatch: '일치하는 프로젝트가 없습니다', clear: '필터 해제', onlyConfig: '설정 있는 것만', onlyMcp: 'MCP만' },
     card: {
       stars: '스타',
       updated: '업데이트',

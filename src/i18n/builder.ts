@@ -35,7 +35,7 @@ export const BUILDER_UI: Record<
 > = {
   zh: {
     nav: '组合生成器',
-    title: 'MCP 精简组合生成器 — 选出不冲突的 3–5 个，看清吃掉多少上下文',
+    title: 'MCP 精简组合生成器：3–5 个不冲突配置一键生成',
     desc: '按客户端与场景推荐不冲突的轻量 MCP 组合，估算常驻上下文 Token，一键生成可粘贴的配置。',
     h1: 'MCP 精简组合生成器',
     lead: '装太多 MCP 会让助手变笨 —— 工具定义全部常驻 system prompt，同类 server 还会互相抢活。这里帮你选出 3–5 个不冲突的，并看清大约会吃掉多少上下文。',
@@ -77,7 +77,7 @@ export const BUILDER_UI: Record<
   },
   en: {
     nav: 'Stack builder',
-    title: 'Lean MCP stack builder — pick 3–5 that do not conflict, see the context cost',
+    title: 'Lean MCP stack builder: pick 3-5 non-conflicting servers',
     desc: 'Recommend a non-conflicting lean MCP set for your client and scenario, estimate resident context tokens, and generate a paste-ready config.',
     h1: 'Lean MCP stack builder',
     lead: 'Too many MCP servers make assistants worse: every tool definition sits in the system prompt, and same-category servers compete for the same calls. Pick 3–5 that do not overlap, and see roughly what they cost.',

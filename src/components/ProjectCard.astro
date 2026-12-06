@@ -1,6 +1,7 @@
 ---
 /** 项目卡片：列表页与首页共用。只显示摘要层信息，详情进详情页。 */
 import { ui, projectHref, categoryLabel, type Lang } from '../i18n/site';
+import { isTrueMcp } from '../lib/registry';
 import type { Project, LocalizedText } from '../lib/registry';
 
 interface Props {
@@ -25,6 +26,7 @@ const [owner, name] = p.repo.full_name.split('/');
   data-score={p.gate.score}
   data-updated={p.metrics.pushed_at}
   data-config={p.install.configs.length > 0 ? '1' : '0'}
+  data-mcp={isTrueMcp(p) ? '1' : '0'}
 >
   <header class="card-head">
     <a class="card-title" href={projectHref(p.slug, lang)}>{name}</a>
