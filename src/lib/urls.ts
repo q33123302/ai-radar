@@ -5,7 +5,7 @@
  * 避免出现 sitemap 提交了 noindex 页的自相矛盾。
  */
 import type { Lang } from '../i18n/site';
-import { projects, byCategory, byClient, byTag, localized, indexable, thinContent, dailyDates, projectsOfDaily } from './registry';
+import { projects, byCategory, byClient, byTag, localized, indexable, thinContent, dailyDates, projectsOfDaily, allClients } from './registry';
 import { vsPairs } from './vs';
 
 export interface SiteUrl {
@@ -69,9 +69,28 @@ export function siteUrls(lang: Lang): SiteUrl[] {
     { path: 'about', indexable: true },
   ];
 
-  for (const cat of byCategory().keys()) urls.push({ path: `c/${cat}`, indexable: true });
-  for (const client of byClient().keys()) urls.push({ path: `for/${client}`, indexable: true });
-  for (const tag of tagPages()) urls.push({ path: `t/${tag}`, indexable: true });
+  /**
+   * 分类页：**other 不进 sitemap**。
+   *
+   * `/c/other/`（81 个项目，占全站 23.5%）是全站最大分类，但它是个垃圾桶 ——
+   * 没人会搜「other AI tools」或「其他 MCP」。留着索引只会被 Google 认定
+   * 为「批量生成的低质聚合页」。页面仍可访问（站内筛选入口），只是不索引。
+   */
+  for (const cat of byCategory().keys()) {
+    if (cat === 'other') continue;
+    urls.push({ path: `c/${cat}`, indexable: true });
+  }
+  for (const client of allClients()) urls.push({ path: `for/${client}`, indexable: true });
+
+  /**
+   * 标签页：**全部不进 sitemap**（2026-12 决策）。
+   *
+   * 39 个标签 × 4 语 = 156 个页，而它们与分类页/客户端页大面积撞车
+   * （`/t/agent/` vs `/c/agent/`、`/t/cursor/` vs `/for/cursor/`），
+   * 还有单复数重复（agent-skill / agent-skills）与纯噪音（linux/macos/go/rust）。
+   * 新站抓取预算有限，156 个内耗页会把真正有价值的项目页挤出去。
+   * 标签页保留站内筛选功能，只是不再提交索引（页面自身带 noindex）。
+   */
 
   // 对比页：只有双方在该语言都可索引时才进 sitemap，否则是空壳
   for (const vs of vsPairs()) {

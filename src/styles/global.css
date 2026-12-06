@@ -507,6 +507,30 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 .conf-yes { color: var(--mint-deep); font-weight: 800; font-size: 0.8rem; }
 .conf-no { color: var(--faint); font-weight: 700; font-size: 0.8rem; }
 
+/* ── 首页客户端入口 ──
+   用户更常按「我用 Cursor」找 MCP，而不是按模糊品类。 */
+.clients-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.client-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 16px; border-radius: 999px;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+  font-size: 0.88rem; color: var(--fg);
+  transition: border-color .14s, background-color .14s;
+}
+.client-pill:hover { border-color: var(--pink-line); background: var(--pink2); }
+.client-pill b { font-weight: 850; }
+.client-pill .n { font-size: 0.78rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+/* 客户端页顶部的配置文件卡片 */
+.client-cfg {
+  background: var(--card); border: 1.5px solid var(--pink-line);
+  border-radius: var(--radius-sm); padding: 14px 18px; margin: 4px 0 18px;
+}
+.client-cfg-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.client-cfg-head b { font-weight: 850; }
+.client-cfg-head code { background: var(--inset); padding: 2px 9px; border-radius: 6px; font-size: 0.82rem; }
+.client-virtual { font-size: 0.78rem; color: var(--faint); margin: 6px 0 0; line-height: 1.55; }
+
 /* ── 实测档案库 /lab/ ── */
 .lab-today { margin: 10px 0 26px; }
 .lab-today-card {

@@ -39,7 +39,7 @@ const withConfigCount = list.filter((p) => p.install.configs.length > 0).length;
 const docMcpCount = list.filter((p) => isTrueMcp(p)).length;
 ---
 <section class="hero" style="padding-bottom:8px">
-  <h1 style="font-size:clamp(24px,3vw,32px)">{heading}</h1>
+  {heading && <h1 style="font-size:clamp(24px,3vw,32px)">{heading}</h1>}
   {sub && <p class="lead">{sub}</p>}
   <p class="counter">{t.list.countFmt(list.length)}</p>
 </section>

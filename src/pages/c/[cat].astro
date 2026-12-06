@@ -1,8 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ListView from '../../components/ListView.astro';
-import { ui } from '../../i18n/site';
-import { byCategory, dailyDates } from '../../lib/registry';
+import { ui, langPrefix } from '../../i18n/site';
+import { byCategory, dailyDates, isTrueMcp } from '../../lib/registry';
 import { categorySeo } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -12,9 +12,51 @@ export function getStaticPaths() {
 const lang = 'zh' as const;
 const { cat } = Astro.params as { cat: string };
 const t = ui(lang);
-const list = (byCategory().get(cat) ?? []).sort((a, b) => b.metrics.stars - a.metrics.stars);
+
+// 默认排序：真 MCP + 有配置优先，别让无配置的大仓库把真 MCP 压到底下
+const rank = (p: (typeof list)[number]) =>
+  (isTrueMcp(p) ? 2 : 0) + (p.install.configs.length > 0 ? 1 : 0);
+const list = (byCategory().get(cat) ?? [])
+  .slice()
+  .sort((a, b) => rank(b) - rank(a) || b.metrics.stars - a.metrics.stars);
+
 const seo = categorySeo(cat, list.length, list.filter((p) => p.install.configs.length > 0).length, lang);
+
+const SITE = 'https://ai.dengwolai.com';
+const pageUrl = `${SITE}${langPrefix(lang)}/c/${cat}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: seo.key,
+    description: seo.desc,
+    url: pageUrl,
+    inLanguage: 'zh-Hans',
+    isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${SITE}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: list.length,
+      itemListElement: list.slice(0, 20).map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE}/p/${p.slug}/`,
+        name: p.repo.full_name,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: seo.key, item: pageUrl },
+    ],
+  },
+];
 ---
-<Base lang={lang} path={`c/${cat}`} title={`${seo.title} — ${t.siteName}`} desc={seo.desc} latestDaily={dailyDates()[0] ?? null}>
-  <ListView lang={lang} heading={seo.key} sub={t.list.desc} list={list} />
+<Base
+  jsonLd={jsonLd}
+  noindex={cat === 'other'}
+  lang={lang} path={`c/${cat}`} title={`${seo.title} — ${t.siteName}`} desc={seo.desc} latestDaily={dailyDates()[0] ?? null}>
+  <ListView lang={lang} heading={seo.key} sub={seo.desc} list={list} />
 </Base>

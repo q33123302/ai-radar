@@ -19,11 +19,111 @@ export const CLIENT_LABEL: Record<string, string> = {
   windsurf: 'Windsurf',
   cli: 'CLI / Codex',
   codex: 'Codex',
+  'gemini-cli': 'Gemini CLI',
 };
 
 export function clientLabel(slug: string): string {
   return CLIENT_LABEL[slug] ?? slug;
 }
+
+/**
+ * 各客户端的 MCP 配置文件路径与格式要点。
+ *
+ * 这是 `/for/*` 页面最有价值的部分 —— 搜「cursor mcp 配置」的人要的就是这句话，
+ * 而不是一堆项目卡片。内容与 `/convert/` 的格式表保持同一套口径。
+ */
+export const CLIENT_CONFIG: Record<string, { path: string; syntax: string; note: Record<Lang, string> }> = {
+  'claude-desktop': {
+    path: 'claude_desktop_config.json',
+    syntax: 'JSON · mcpServers',
+    note: {
+      zh: 'Windows 在 %APPDATA%\\Claude\\，macOS 在 ~/Library/Application Support/Claude/。改完需重启 Claude Desktop 才生效。',
+      en: 'Windows: %APPDATA%\\Claude\\; macOS: ~/Library/Application Support/Claude/. Restart Claude Desktop after editing.',
+      ja: 'Windows は %APPDATA%\\Claude\\、macOS は ~/Library/Application Support/Claude/。編集後は Claude Desktop の再起動が必要です。',
+      ko: 'Windows는 %APPDATA%\\Claude\\, macOS는 ~/Library/Application Support/Claude/. 수정 후 Claude Desktop 재시작 필요.',
+    },
+  },
+  'claude-code': {
+    path: '.mcp.json',
+    syntax: 'JSON · mcpServers',
+    note: {
+      zh: '项目级配置放在仓库根目录；也可用 `claude mcp add` 命令写入。与 Claude Desktop 共用同一份格式。',
+      en: 'Project-level file at the repo root; or use `claude mcp add`. Same format as Claude Desktop.',
+      ja: 'プロジェクト直下に置くか `claude mcp add` で追加。Claude Desktop と同じ形式です。',
+      ko: '저장소 루트에 두거나 `claude mcp add`로 추가. Claude Desktop과 같은 형식입니다.',
+    },
+  },
+  cursor: {
+    path: '.cursor/mcp.json',
+    syntax: 'JSON · mcpServers',
+    note: {
+      zh: '项目级在 .cursor/mcp.json，全局在 ~/.cursor/mcp.json。远程服务用 `url` 字段。',
+      en: 'Project: .cursor/mcp.json; global: ~/.cursor/mcp.json. Remote servers use the `url` field.',
+      ja: 'プロジェクトは .cursor/mcp.json、グローバルは ~/.cursor/mcp.json。リモートは `url` を使用。',
+      ko: '프로젝트는 .cursor/mcp.json, 전역은 ~/.cursor/mcp.json. 원격은 `url` 사용.',
+    },
+  },
+  vscode: {
+    path: '.vscode/mcp.json',
+    syntax: 'JSON · **servers**（不是 mcpServers）',
+    note: {
+      zh: '⚠️ VS Code 的根键是 `servers`，不是 `mcpServers` —— 直接粘 Cursor 的配置会失效，用 /convert/ 转一下。',
+      en: '⚠️ VS Code uses `servers`, not `mcpServers` — pasting a Cursor config will silently fail. Convert it first.',
+      ja: '⚠️ VS Code のルートキーは `servers` です（`mcpServers` ではありません）。Cursor の設定をそのまま貼ると動きません。',
+      ko: '⚠️ VS Code의 루트 키는 `servers`입니다 (`mcpServers` 아님). Cursor 설정을 그대로 붙이면 동작하지 않습니다.',
+    },
+  },
+  codex: {
+    path: '~/.codex/config.toml',
+    syntax: 'TOML · [mcp_servers.x]',
+    note: {
+      zh: 'Codex 用 TOML：`[mcp_servers.名字]`，远程服务靠 `url` 识别、自定义头写 `http_headers`。不支持 JSON。',
+      en: 'Codex uses TOML: `[mcp_servers.name]`. Remote servers are detected by `url`; custom headers go in `http_headers`. No JSON.',
+      ja: 'Codex は TOML：`[mcp_servers.名前]`。リモートは `url` で判定し、ヘッダは `http_headers` に書きます。',
+      ko: 'Codex는 TOML: `[mcp_servers.이름]`. 원격은 `url`로 판별하고 헤더는 `http_headers`에 씁니다.',
+    },
+  },
+  'gemini-cli': {
+    path: '~/.gemini/settings.json',
+    syntax: 'JSON · mcpServers（远程用 httpUrl）',
+    note: {
+      zh: 'Gemini CLI 的远程服务字段是 `httpUrl`，不是 `url` —— 这是它和其他 JSON 客户端最大的差异。',
+      en: 'Gemini CLI uses `httpUrl` for remote servers instead of `url` — its main difference from other JSON clients.',
+      ja: 'Gemini CLI のリモートは `httpUrl` フィールドです（`url` ではありません）。他の JSON クライアントとの最大の違いです。',
+      ko: 'Gemini CLI의 원격 필드는 `httpUrl`입니다 (`url` 아님). 다른 JSON 클라이언트와의 가장 큰 차이.',
+    },
+  },
+  windsurf: {
+    path: '~/.codeium/windsurf/mcp_config.json',
+    syntax: 'JSON · mcpServers（远程用 serverUrl）',
+    note: {
+      zh: 'Windsurf 的远程服务字段是 `serverUrl`，不是 `url`。',
+      en: 'Windsurf uses `serverUrl` for remote servers, not `url`.',
+      ja: 'Windsurf のリモートは `serverUrl`（`url` ではありません）。',
+      ko: 'Windsurf의 원격 필드는 `serverUrl`입니다 (`url` 아님).',
+    },
+  },
+  cline: {
+    path: 'VS Code 扩展设置面板',
+    syntax: 'JSON · mcpServers（通过 UI 写入）',
+    note: {
+      zh: 'Cline 在扩展设置里填 MCP 配置，不走本地文件。格式与 Claude Desktop 一致。',
+      en: 'Cline takes MCP config through its extension settings panel, not a local file. Same shape as Claude Desktop.',
+      ja: 'Cline は拡張機能の設定パネルから入力します（ローカルファイルではありません）。形式は Claude Desktop と同じです。',
+      ko: 'Cline은 확장 설정 패널에서 입력합니다(로컬 파일 아님). 형식은 Claude Desktop과 같습니다.',
+    },
+  },
+  cli: {
+    path: '命令行',
+    syntax: 'JSON / TOML / CLI 参数',
+    note: {
+      zh: '通用 CLI 客户端（Claude Code、Codex、Gemini CLI 等）都能跑 stdio 与 http 两类 MCP。',
+      en: 'Any CLI client (Claude Code, Codex, Gemini CLI) can run both stdio and http MCP servers.',
+      ja: 'CLI クライアント（Claude Code / Codex / Gemini CLI など）は stdio と http の両方を扱えます。',
+      ko: 'CLI 클라이언트(Claude Code, Codex, Gemini CLI 등)는 stdio와 http 모두 실행할 수 있습니다.',
+    },
+  },
+};
 
 /** 客户端页 title / desc / h1 / intro */
 export function clientSeo(client: string, total: number, withConfig: number, lang: Lang) {

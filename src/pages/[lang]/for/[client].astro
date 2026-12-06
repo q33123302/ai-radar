@@ -1,21 +1,103 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import ListView from '../../../components/ListView.astro';
-import { ui, type Lang } from '../../../i18n/site';
-import { byClient, dailyDates } from '../../../lib/registry';
-import { clientSeo } from '../../../lib/seo';
+import { ui, langPrefix, type Lang } from '../../../i18n/site';
+import { dailyDates } from '../../../lib/registry';
+import { allClients, clientProjects, VIRTUAL_CLIENTS } from '../../../lib/registry';
+import { clientSeo, clientLabel, CLIENT_CONFIG } from '../../../lib/seo';
 
 export function getStaticPaths() {
   const langs: Lang[] = ['en', 'ja', 'ko'];
-  const clients = [...byClient().keys()];
+  const clients = allClients();
   return langs.flatMap((lang) => clients.map((client) => ({ params: { lang, client } })));
 }
 
-const { lang, client } = Astro.params as { lang: Lang; client: string };
+const lang = (Astro.params as { lang: Lang }).lang;
+const { client } = Astro.params as { client: string };
 const t = ui(lang);
-const list = (byClient().get(client) ?? []).sort((a, b) => b.metrics.stars - a.metrics.stars);
-const seo = clientSeo(client, list.length, list.filter((p) => p.install.configs.length > 0).length, lang);
+
+/**
+ * 排序：带配置的真 MCP 优先。
+ * 「239 个」是标签总数，但其中 108 个只有命令没有配置 —— 把没配置的排后面，
+ * 用户打开就能看到能直接粘的那批。
+ */
+const rank = (p: (typeof list)[number]) =>
+  (p.install.configs.length > 0 ? 2 : 0) + (p.metrics.stars > 1000 ? 1 : 0);
+const list = clientProjects(client)
+  .slice()
+  .sort((a, b) => rank(b) - rank(a) || b.metrics.stars - a.metrics.stars);
+
+const isVirtual = (VIRTUAL_CLIENTS as readonly string[]).includes(client);
+const cfg = CLIENT_CONFIG[client];
+const withConfig = list.filter((p) => p.install.configs.length > 0).length;
+const seo = clientSeo(client, list.length, withConfig, lang);
+
+const SITE = 'https://ai.dengwolai.com';
+const pageUrl = `${SITE}${langPrefix(lang)}/for/${client}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: seo.h1,
+    description: seo.desc,
+    url: pageUrl,
+    inLanguage: lang === 'zh' ? 'zh-Hans' : lang,
+    isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${SITE}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: list.length,
+      itemListElement: list.slice(0, 20).map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE}/p/${p.slug}/`,
+        name: p.repo.full_name,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${SITE}${langPrefix(lang)}/` },
+      { '@type': 'ListItem', position: 2, name: seo.h1, item: pageUrl },
+    ],
+  },
+];
 ---
-<Base lang={lang} path={`for/${client}`} title={`${seo.title} — ${t.siteName}`} desc={seo.desc} latestDaily={dailyDates()[0] ?? null}>
-  <ListView lang={lang} heading={seo.h1} sub={seo.intro} list={list} />
+<Base
+  jsonLd={jsonLd}
+  lang={lang} path={`for/${client}`} title={`${seo.title} — ${t.siteName}`} desc={seo.desc} latestDaily={dailyDates()[0] ?? null}>
+  <section class="hero" style="padding-bottom:6px">
+    <h1 style="font-size:clamp(24px,3vw,32px)">{seo.h1}</h1>
+    <p class="lead">{seo.intro}</p>
+  </section>
+
+  {cfg && (
+    <section class="client-cfg">
+      <div class="client-cfg-head">
+        <b>{clientLabel(client)}</b>
+        <code>{cfg.path}</code>
+        <span class="tier tier-a">{cfg.syntax}</span>
+      </div>
+      <p class="muted">{cfg.note[lang]}</p>
+      <p class="muted">
+        <a href={`${langPrefix(lang)}/convert/`}>
+          {lang === 'zh' ? '格式不对？去配置互转 →' : lang === 'ja' ? '形式が違う？設定変換へ →' : lang === 'ko' ? '형식이 다르면? 설정 변환 →' : 'Wrong format? Convert it →'}
+        </a>
+      </p>
+      {isVirtual && (
+        <p class="client-virtual">
+          {lang === 'zh'
+            ? '注：这个客户端的项目数是按「能力推断」得到的（能跑 stdio/http 或 CLI），不是仓库自报标签 —— 抓取端不会给项目打 codex / claude-code 标签。'
+            : lang === 'ja'
+              ? '注：このクライアントの件数は「能力からの推定」です（stdio/http または CLI が動くもの）。リポジトリの自己申告タグではありません。'
+              : lang === 'ko'
+                ? '참고: 이 클라이언트의 개수는 「능력 기반 추정」입니다(stdio/http 또는 CLI 실행 가능). 저장소 자체 신고 태그가 아닙니다.'
+                : 'Note: counts here are inferred from capability (can run stdio/http or CLI), not self-reported repo tags — the crawler never tags projects as codex / claude-code.'}
+        </p>
+      )}
+    </section>
+  )}
+
+  <ListView lang={lang} heading="" sub="" list={list} />
 </Base>

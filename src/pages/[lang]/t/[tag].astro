@@ -17,6 +17,8 @@ const list = projects()
   .filter((p) => (p.tags ?? []).some((x) => normalizeTag(x) === tag))
   .sort((a, b) => b.metrics.stars - a.metrics.stars);
 ---
-<Base lang={lang} path={`t/${tag}`} title={`#${tag} — ${t.siteName}`} desc={`#${tag} · ${t.list.desc}`} latestDaily={dailyDates()[0] ?? null}>
+<Base
+  noindex={true}
+  lang={lang} path={`t/${tag}`} title={`#${tag} — ${t.siteName}`} desc={`#${tag} · ${t.list.desc}`} latestDaily={dailyDates()[0] ?? null}>
   <ListView lang={lang} heading={`#${tag}`} sub={t.list.desc} list={list} />
 </Base>

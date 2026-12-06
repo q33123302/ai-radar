@@ -13,7 +13,7 @@
  *   4. 必须在两站之间至少有一项实质差异（工具数/传输/客户端/协议），否则不值得单独成页
  */
 import type { Project } from './registry';
-import { projects, localized, indexable, thinContent } from './registry';
+import { projects, localized, indexable, thinContent, mcpStrength } from './registry';
 
 export interface VsPair {
   a: Project;
@@ -30,11 +30,20 @@ function shortName(p: Project): string {
 /**
  * 是否算「同类」。
  *
- * 只看 category 太粗：`media` 里同时躺着视频剪辑、语音识别、3D 建模、文档转换，
- * 两两配对会得到 `autoclip vs editor` 这种毫无意义的对比页（用户实测已经指出过
- * 同类替代推荐错配的同一个问题）。所以要求**同分类且至少共享一个标签**。
+ * 只看 category 太粗：`media` 里同时躺着视频剪辑、语音识别、3D 建模、文档转换。
+ * 只看「共享一个标签」也不够：自动生成曾经产出
+ *   `/vs/forma-vs-nuclear/`（3D 建模引擎 vs 音乐播放器）
+ *   `/vs/spree-vs-trek/`（无头电商 vs 旅行规划器）
+ *   `/vs/n8n-vs-worldmonitor/`（工作流引擎 vs 地缘政治大屏）
+ * 这类跨品类随机配对是 Google 打击 Scaled Content Abuse 的头号靶子。
+ *
+ * 现在要求三者同时成立：
+ *   1. 双方都是**真 MCP**（mcpStrength ≥ 2）—— 排除音乐播放器、电商框架
+ *   2. 同 category
+ *   3. 至少共享一个标签
  */
 function sameKind(a: Project, b: Project): boolean {
+  if (mcpStrength(a) < 2 || mcpStrength(b) < 2) return false;
   if (a.category !== b.category) return false;
   const ta = new Set((a.tags ?? []).map((t) => t.toLowerCase()));
   return (b.tags ?? []).some((t) => ta.has(t.toLowerCase()));

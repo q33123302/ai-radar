@@ -1,7 +1,8 @@
 ---
 /** 首页视图：四语共用，靠 lang 决定文案与链接。 */
-import { ui, catHref, dailyHref, categoryLabel, type Lang } from '../i18n/site';
-import { projects, byCategory, dailyDates, daily, localized, registry, rankScore, isTrueMcp, hasConfig } from '../lib/registry';
+import { ui, catHref, dailyHref, clientHref, categoryLabel, type Lang } from '../i18n/site';
+import { clientLabel } from '../lib/seo';
+import { projects, byCategory, dailyDates, daily, localized, registry, rankScore, isTrueMcp, hasConfig, allClients, clientProjects } from '../lib/registry';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props { lang: Lang }
@@ -68,13 +69,27 @@ const top = (today.length ? today : all)
 </section>
 
 <section>
+  <h2 class="sec">{t.home.clientTitle}</h2>
+  <div class="clients-row">
+    {allClients().map((client) => {
+      const n = clientProjects(client).length;
+      return (
+        <a class="client-pill" href={clientHref(client, lang)}>
+          <b>{clientLabel(client)}</b>
+          <span class="n">{n}</span>
+        </a>
+      );
+    })}
+  </div>
+</section>
+
+<section>
   <h2 class="sec">{t.home.catTitle}</h2>
   <div class="cats">
     {[...cats.entries()].map(([cat, list]) => (
       <a href={catHref(cat, lang)}>
         {categoryLabel(cat, lang)}
-        <span class="n" aria-hidden="true">{list.length}</span>
-        <span class="sr-only">（{list.length}）</span>
+        <span class="n">{list.length}</span>
       </a>
     ))}
   </div>

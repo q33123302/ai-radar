@@ -213,6 +213,43 @@ export function thinContent(text: LocalizedText | null): boolean {
   return n < min;
 }
 
+/**
+ * 客户端 → 项目列表。
+ *
+ * 数据里只有 6 个真实标签（cli / cursor / claude-desktop / vscode / windsurf / cline），
+ * 但 2026 年搜索量最大的是 `claude-code` / `codex` / `gemini-cli` 三个 CLI 客户端，
+ * 而抓取端从来不会给项目打这三个标签（它们不是 MCP 客户端品牌，而是能跑任意 CLI 的 agent）。
+ *
+ * 所以这三个按**能力**推断，且页面必须标明「按能力推断，非仓库自报」：
+ *   claude-code  能用 Claude Desktop 的 JSON 配置，也能跑 CLI
+ *   codex        支持 stdio 或 http 传输即可（Codex 靠 url/command 判定）
+ *   gemini-cli   同 codex
+ */
+export const VIRTUAL_CLIENTS = ['claude-code', 'codex', 'gemini-cli'] as const;
+
+export function clientProjects(client: string): Project[] {
+  const all = projects();
+
+  if (client === 'claude-code') {
+    return all.filter((p) => (p.clients ?? []).includes('claude-desktop') || (p.clients ?? []).includes('cli'));
+  }
+
+  if (client === 'codex' || client === 'gemini-cli') {
+    return all.filter((p) => {
+      if ((p.clients ?? []).includes('cli')) return true;
+      const t = p.transport ?? [];
+      return t.includes('stdio') || t.includes('http');
+    });
+  }
+
+  return all.filter((p) => (p.clients ?? []).includes(client));
+}
+
+/** 全部客户端（6 个真实 + 3 个虚拟），供路由与导航使用 */
+export function allClients(): string[] {
+  return [...byClient().keys(), ...VIRTUAL_CLIENTS];
+}
+
 export function byCategory(): Map<string, Project[]> {
   const map = new Map<string, Project[]>();
   for (const p of projects()) {
