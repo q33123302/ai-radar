@@ -22,7 +22,7 @@
  *   node scripts/radar/probe-mcp.mjs --slug=modelcontextprotocol--servers --visible
  */
 
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -176,8 +176,26 @@ function probe({ bin, args, extraEnv = {} }) {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+
+      /**
+       * 杀整棵进程树，不只是直接子进程。
+       *
+       * Windows 上 `child.kill()` 只作用于当前进程，被它 spawn 的孙进程会活下来
+       * 变成孤儿 —— 实测踩过：`pascalorg/editor` 的 MCP server 拉了个编辑器
+       * web 服务（.pascal/runtime/.../server.js, 端口 18847），探针超时后
+       * child.kill 只杀了 npx 那层，两个孙进程继续占着端口跑了几十分钟。
+       *
+       * `taskkill /T` 才递归（/T = tree），`/F` 强制。POSIX 上退回 kill。
+       */
       try {
-        child.kill('SIGKILL');
+        if (process.platform === 'win32' && child.pid) {
+          spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], {
+            stdio: 'ignore',
+            windowsHide: true,
+          });
+        } else {
+          child.kill('SIGKILL');
+        }
       } catch {}
       resolve({
         ...payload,
