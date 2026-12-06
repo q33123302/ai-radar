@@ -17,7 +17,9 @@
     "radar:lab": "node scripts/radar/lab.mjs",
     "admin": "node scripts/admin/server.mjs",
     "indexnow": "node scripts/indexnow.mjs --changed",
-    "deploy": "wrangler pages deploy dist --project-name=ai-radar --branch=main"
+    "deploy": "wrangler pages deploy dist --project-name=ai-radar --branch=main",
+    "lab:server": "node scripts/radar/run-on-instabox.mjs --batch",
+    "lab:merge": "node scripts/radar/lab-merge.mjs"
   },
   "dependencies": {
     "astro": "^5.1.0",
