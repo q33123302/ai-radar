@@ -194,8 +194,24 @@ if (BATCH) {
     const bin = m ? m[1] : t.cmd.split(/\s+/)[0];
     const args = m ? m[2].split(/\s+/) : t.cmd.split(/\s+/).slice(1);
     process.stderr.write(`  ${t.name} … `);
-    const r = await probe(bin, args);
-    console.error(r.ok ? `✅ ${r.tools?.count} tools / ${r.tools?.approx_tokens} tok / ${r.ms}ms` : `❌ ${r.phase}`);
+
+    /**
+     * 跑两次，取第二次的耗时。
+     *
+     * 第一次大半时间花在 npx 下载包（context7 在 Linux 上首次 1,770ms，
+     * 其中下载占大头），那不是 MCP server 的启动成本。
+     * 第二次包已在缓存里，测到的才是真实冷启动。
+     * tools/token 两次必然一致，用第二次的即可。
+     */
+    const first = await probe(bin, args);
+    const second = first.ok ? await probe(bin, args) : first;
+    const r = second.ok ? { ...second, first_run_ms: first.ms } : second;
+
+    console.error(
+      r.ok
+        ? `✅ ${r.tools?.count} tools / ${r.tools?.approx_tokens} tok / ${r.ms}ms (首次 ${first.ms}ms)`
+        : `❌ ${r.phase}`
+    );
     out.push({ name: t.name, cmd: t.cmd, ...r, ...PLATFORM_INFO });
   }
   console.log(JSON.stringify({ env: PLATFORM_INFO, probed_at: new Date().toISOString(), results: out }, null, 2));

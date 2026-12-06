@@ -1,0 +1,318 @@
+{
+  "env": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.23.3",
+    "cpus": 4,
+    "totalmem_gb": 8
+  },
+  "probed_at": "2026-12-06T08:35:03.559Z",
+  "results": [
+    {
+      "name": "modelcontextprotocol/server-memory",
+      "cmd": "npx -y @modelcontextprotocol/server-memory",
+      "ok": true,
+      "phase": "done",
+      "ms": 372,
+      "serverInfo": {
+        "name": "memory-server",
+        "version": "1.0.0",
+        "protocolVersion": "2025-06-18"
+      },
+      "tools": {
+        "count": 9,
+        "names": [
+          "create_entities",
+          "create_relations",
+          "add_observations",
+          "delete_entities",
+          "delete_observations",
+          "delete_relations",
+          "read_graph",
+          "search_nodes",
+          "open_nodes"
+        ],
+        "schema_bytes": 11065,
+        "approx_tokens": 3074
+      },
+      "stderr": "Knowledge Graph MCP Server running on stdio\n",
+      "first_run_ms": 367,
+      "platform": "linux",
+      "arch": "x64",
+      "node": "v22.23.3",
+      "cpus": 4,
+      "totalmem_gb": 8
+    },
+    {
+      "name": "modelcontextprotocol/server-sequential-thinking",
+      "cmd": "npx -y @modelcontextprotocol/server-sequential-thinking",
+      "ok": true,
+      "phase": "done",
+      "ms": 360,
+      "serverInfo": {
+        "name": "sequential-thinking-server",
+        "version": "1.0.0",
+        "protocolVersion": "2025-06-18"
+      },
+      "tools": {
+        "count": 1,
+        "names": [
+          "sequentialthinking"
+        ],
+        "schema_bytes": 4642,
+        "approx_tokens": 1289
+      },
+      "stderr": "Sequential Thinking MCP Server running on stdio\n",
+      "first_run_ms": 364,
+      "platform": "linux",
+      "arch": "x64",
+      "node": "v22.23.3",
+      "cpus": 4,
+      "totalmem_gb": 8
+    },
+    {
+      "name": "modelcontextprotocol/server-github",
+      "cmd": "npx -y @modelcontextprotocol/server-github",
+      "ok": true,
+      "phase": "done",
+      "ms": 328,
+      "serverInfo": {
+        "name": "github-mcp-server",
+        "version": "0.6.2",
+        "protocolVersion": "2024-11-05"
+      },
+      "tools": {
+        "count": 26,
+        "names": [
+          "create_or_update_file",
+          "search_repositories",
+          "create_repository",
+          "get_file_contents",
+          "push_files",
+          "create_issue",
+          "create_pull_request",
+          "fork_repository",
+          "create_branch",
+          "list_commits",
+          "list_issues",
+          "update_issue",
+          "add_issue_comment",
+          "search_code",
+          "search_issues",
+          "search_users",
+          "get_issue",
+          "get_pull_request",
+          "list_pull_requests",
+          "create_pull_request_review",
+          "merge_pull_request",
+          "get_pull_request_files",
+          "get_pull_request_status",
+          "update_pull_request_branch",
+          "get_pull_request_comments",
+          "get_pull_request_reviews"
+        ],
+        "schema_bytes": 15854,
+        "approx_tokens": 4404
+      },
+      "stderr": "GitHub MCP Server running on stdio\n",
+      "first_run_ms": 323,
+      "platform": "linux",
+      "arch": "x64",
+      "node": "v22.23.3",
+      "cpus": 4,
+      "totalmem_gb": 8
+    },
+    {
+      "name": "microsoft/playwright-mcp",
+      "cmd": "npx @playwright/mcp@latest",
+      "ok": true,
+      "phase": "done",
+      "ms": 478,
+      "serverInfo": {
+        "name": "Playwright",
+        "version": "1.66.0-alpha-2026-11-18",
+        "protocolVersion": "2025-06-18"
+      },
+      "tools": {
+        "count": 25,
+        "names": [
+          "browser_close",
+          "browser_resize",
+          "browser_console_messages",
+          "browser_handle_dialog",
+          "browser_emulate_media",
+          "browser_evaluate",
+          "browser_file_upload",
+          "browser_drop",
+          "browser_find",
+          "browser_fill_form",
+          "browser_press_key",
+          "browser_type",
+          "browser_navigate",
+          "browser_navigate_back",
+          "browser_network_requests",
+          "browser_network_request",
+          "browser_run_code_unsafe",
+          "browser_take_screenshot",
+          "browser_snapshot",
+          "browser_click",
+          "browser_drag",
+          "browser_hover",
+          "browser_select_option",
+          "browser_tabs",
+          "browser_wait_for"
+        ],
+        "schema_bytes": 21199,
+        "approx_tokens": 5889
+      },
+      "stderr": "",
+      "first_run_ms": 534,
+      "platform": "linux",
+      "arch": "x64",
+      "node": "v22.23.3",
+      "cpus": 4,
+      "totalmem_gb": 8
+    },
+    {
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "cmd": "npx chrome-devtools-mcp@latest",
+      "ok": true,
+      "phase": "done",
+      "ms": 397,
+      "serverInfo": {
+        "name": "chrome_devtools",
+        "version": "1.15.0",
+        "protocolVersion": "2025-06-18"
+      },
+      "tools": {
+        "count": 33,
+        "names": [
+          "click",
+          "close_page",
+          "drag",
+          "emulate",
+          "evaluate_script",
+          "fill",
+          "fill_form",
+          "get_console_message",
+          "get_css_styles",
+          "get_network_request",
+          "handle_dialog",
+          "hover",
+          "lighthouse_audit",
+          "list_console_messages",
+          "list_network_requests",
+          "list_pages",
+          "navigate_page",
+          "new_page",
+          "performance_analyze_insight",
+          "performance_start_trace",
+          "performance_stop_trace",
+          "press_key",
+          "resize_page",
+          "screencast_start",
+          "screencast_stop",
+          "select_page",
+          "set_logpoints",
+          "take_heapsnapshot",
+          "take_screenshot",
+          "take_snapshot",
+          "type_text",
+          "upload_file",
+          "wait_for"
+        ],
+        "schema_bytes": 33210,
+        "approx_tokens": 9225
+      },
+      "stderr": "turning off usage statistics. process.env['CI'] || process.env['CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS'] is set.\nchrome-devtools-mcp exposes content of the browser instance to the MCP clients allowing them to inspect,\ndebug, and modify any data in the browser or DevTools.\nAvoid sharing sensitive or personal information that you do not want to share with MCP clients.\nPerformance tools may send trace URLs to the Google CrUX API to fetch real-user experience data. To disable, run with --no-performance-crux.\n[chrome-devtools-mcp] The connecting client did not negotiate the MCP roots capability. Tools that read or write local files will be restricted to the OS temp directory. To restore the previous unrestricted behavior, start the server with --allow-unrestricted-paths.\n",
+      "first_run_ms": 404,
+      "platform": "linux",
+      "arch": "x64",
+      "node": "v22.23.3",
+      "cpus": 4,
+      "totalmem_gb": 8
+    },
+    {
+      "name": "firecrawl/firecrawl-mcp-server",
+      "cmd": "npx -y firecrawl-mcp",
+      "ok": true,
+      "phase": "done",
+      "ms": 443,
+      "serverInfo": {
+        "name": "firecrawl-fastmcp",
+        "version": "3.42.0",
+        "protocolVersion": "2025-06-18"
+      },
+      "tools": {
+        "count": 28,
+        "names": [
+          "firecrawl_scrape",
+          "firecrawl_map",
+          "firecrawl_search",
+          "alexandria_library_search",
+          "alexandria_library_read",
+          "firecrawl_crawl",
+          "firecrawl_check_crawl_status",
+          "firecrawl_agent",
+          "firecrawl_agent_status",
+          "firecrawl_interact",
+          "firecrawl_interact_stop",
+          "firecrawl_parse",
+          "firecrawl_monitor_create",
+          "firecrawl_monitor_list",
+          "firecrawl_monitor_get",
+          "firecrawl_monitor_update",
+          "firecrawl_monitor_delete",
+          "firecrawl_monitor_run",
+          "firecrawl_monitor_checks",
+          "firecrawl_monitor_check",
+          "firecrawl_research_search_papers",
+          "firecrawl_research_inspect_paper",
+          "firecrawl_research_related_papers",
+          "firecrawl_research_read_paper",
+          "firecrawl_research_lookup_protein",
+          "firecrawl_developer_search",
+          "firecrawl_gov_search",
+          "firecrawl_credit_usage"
+        ],
+        "schema_bytes": 98311,
+        "approx_tokens": 27309
+      },
+      "stderr": "No FIRECRAWL_API_KEY or FIRECRAWL_API_URL set — running in keyless mode. firecrawl_scrape and firecrawl_search are free (rate-limited per IP) against the Firecrawl cloud; other tools require an API key (get one free at https://firecrawl.dev).\n",
+      "first_run_ms": 459,
+      "platform": "linux",
+      "arch": "x64",
+      "node": "v22.23.3",
+      "cpus": 4,
+      "totalmem_gb": 8
+    },
+    {
+      "name": "upstash/context7",
+      "cmd": "npx -y @upstash/context7-mcp",
+      "ok": true,
+      "phase": "done",
+      "ms": 467,
+      "serverInfo": {
+        "name": "Context7",
+        "version": "4.9.5",
+        "protocolVersion": "2025-06-18"
+      },
+      "tools": {
+        "count": 2,
+        "names": [
+          "resolve-library-id",
+          "query-docs"
+        ],
+        "schema_bytes": 5599,
+        "approx_tokens": 1555
+      },
+      "stderr": "Context7 Documentation MCP Server v4.9.5 running on stdio\n",
+      "first_run_ms": 493,
+      "platform": "linux",
+      "arch": "x64",
+      "node": "v22.23.3",
+      "cpus": 4,
+      "totalmem_gb": 8
+    }
+  ]
+}
