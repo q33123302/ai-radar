@@ -1,10 +1,12 @@
 {
   "slug": "microsoft--playwright-mcp",
   "repo": "microsoft/playwright-mcp",
-  "probed_at": "2026-12-06T06:57:20.522Z",
+  "first_probed_at": "2026-12-06T17:33:46.777Z",
+  "probed_at": "2026-12-06T17:35:19.200Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 1472,
+  "elapsed_ms": 1660,
   "serverInfo": {
     "name": "Playwright",
     "version": "1.66.0-alpha-2026-11-18",
@@ -40,9 +42,38 @@
     "browser_wait_for"
   ],
   "schema_bytes": 21199,
-  "approx_tokens": 5889,
+  "exact_tokens": 4589,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 4589,
   "readme_tool_count": 21,
+  "used_placeholder_env": null,
   "command": "npx @playwright/mcp@latest",
   "error": null,
-  "stderr": ""
+  "stderr": "",
+  "history": [
+    {
+      "probed_at": "2026-12-06T17:33:46.777Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1496,
+      "real_tool_count": 25,
+      "schema_bytes": 21199,
+      "exact_tokens": 4589,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 4589,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-06T17:35:19.200Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1660,
+      "real_tool_count": 25,
+      "schema_bytes": 21199,
+      "exact_tokens": 4589,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 4589,
+      "error": null
+    }
+  ]
 }

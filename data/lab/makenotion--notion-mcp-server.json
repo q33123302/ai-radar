@@ -2,11 +2,11 @@
   "slug": "makenotion--notion-mcp-server",
   "repo": "makenotion/notion-mcp-server",
   "first_probed_at": "2026-12-06T08:22:47.775Z",
-  "probed_at": "2026-12-06T08:22:47.775Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-06T17:36:51.552Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 4815,
+  "elapsed_ms": 1614,
   "serverInfo": {
     "name": "Notion API",
     "version": "1.0.0",
@@ -41,12 +41,14 @@
     "API-update-page-markdown"
   ],
   "schema_bytes": 76215,
-  "approx_tokens": 21171,
+  "exact_tokens": 17500,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 17500,
   "readme_tool_count": null,
   "used_placeholder_env": null,
   "command": "npx -y @notionhq/notion-mcp-server",
   "error": null,
-  "stderr": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\n",
+  "stderr": "",
   "history": [
     {
       "probed_at": "2026-12-06T08:22:47.775Z",
@@ -56,6 +58,18 @@
       "real_tool_count": 24,
       "schema_bytes": 76215,
       "approx_tokens": 21171,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-06T17:36:51.552Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1614,
+      "real_tool_count": 24,
+      "schema_bytes": 76215,
+      "exact_tokens": 17500,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 17500,
       "error": null
     }
   ]

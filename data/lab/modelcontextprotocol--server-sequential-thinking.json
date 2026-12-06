@@ -2,11 +2,11 @@
   "slug": "modelcontextprotocol--server-sequential-thinking",
   "repo": "modelcontextprotocol/server-sequential-thinking",
   "first_probed_at": "2026-12-06T08:22:15.975Z",
-  "probed_at": "2026-12-06T08:22:26.949Z",
-  "probe_count": 2,
+  "probed_at": "2026-12-06T17:36:58.087Z",
+  "probe_count": 3,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 1575,
+  "elapsed_ms": 1690,
   "serverInfo": {
     "name": "sequential-thinking-server",
     "version": "1.0.0",
@@ -18,7 +18,9 @@
     "sequentialthinking"
   ],
   "schema_bytes": 4642,
-  "approx_tokens": 1289,
+  "exact_tokens": 1003,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1003,
   "readme_tool_count": null,
   "used_placeholder_env": null,
   "command": "npx -y @modelcontextprotocol/server-sequential-thinking",
@@ -43,6 +45,18 @@
       "real_tool_count": 1,
       "schema_bytes": 4642,
       "approx_tokens": 1289,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-06T17:36:58.087Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1690,
+      "real_tool_count": 1,
+      "schema_bytes": 4642,
+      "exact_tokens": 1003,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1003,
       "error": null
     }
   ]

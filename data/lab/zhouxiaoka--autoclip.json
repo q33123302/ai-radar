@@ -1,0 +1,62 @@
+{
+  "slug": "zhouxiaoka--autoclip",
+  "repo": "zhouxiaoka/autoclip",
+  "first_probed_at": "2026-12-06T17:35:02.116Z",
+  "probed_at": "2026-12-06T17:35:02.116Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 10637,
+  "serverInfo": {
+    "name": "autoclip",
+    "version": "1.6.9",
+    "protocolVersion": "2025-06-18",
+    "hasTools": true
+  },
+  "real_tool_count": 20,
+  "real_tool_names": [
+    "get_version",
+    "prepare_media",
+    "render_from_plan",
+    "list_recordings",
+    "start_quick_output",
+    "get_quick_output_status",
+    "clip_video",
+    "start_clip_job",
+    "get_job_status",
+    "get_project",
+    "list_projects",
+    "list_providers",
+    "export_clip",
+    "publish_clip",
+    "publish_bilibili",
+    "get_publish_status",
+    "list_publish_profiles",
+    "check_environment",
+    "cancel_job",
+    "list_styles"
+  ],
+  "schema_bytes": 18056,
+  "exact_tokens": 4411,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 4411,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uvx autoclip-mcp",
+  "error": null,
+  "stderr": "   Building pysrt==1.1.2\nDownloading pywin32 (6.6MiB)\nDownloading pycryptodomex (1.7MiB)\nDownloading sqlalchemy (2.1MiB)\nDownloading google-genai (1.0MiB)\nDownloading pillow (6.9MiB)\nDownloading pydantic-core (1.9MiB)\nDownloading chardet (1.2MiB)\nDownloading openai (1.7MiB)\nDownloading yt-dlp (3.0MiB)\nDownloading dashscope (1.9MiB)\nDownloading autoclip-mcp (26.3MiB)\nDownloading cryptography (3.7MiB)\n      Built pysrt==1.1.2\n Downloaded chardet\n Downloaded pycryptodomex\n Downloaded dashscope\n Downloaded pydantic-core\n Downloaded sqlalchemy\n Downloaded google-genai\n Downloaded yt-dlp\n Downloaded cryptography\n Downloaded pillow\n Downloaded openai\n Downloaded pywin32\n Downloaded autoclip-mcp\nInstalled 110 packages in 1.38s\n",
+  "history": [
+    {
+      "probed_at": "2026-12-06T17:35:02.116Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 10637,
+      "real_tool_count": 20,
+      "schema_bytes": 18056,
+      "exact_tokens": 4411,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 4411,
+      "error": null
+    }
+  ]
+}

@@ -26,6 +26,23 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+/**
+ * 真实 tokenizer（o200k_base，GPT-4o / o 系列用的 BPE 词表）。
+ *
+ * 顶层初始化一次即可 —— `await import` 不能放在非 async 的 socket 回调里，
+ * 而 encoder 是纯函数、无状态，没必要每次 tools/list 都重建。
+ * 没装 js-tiktoken 时 `tokEnc` 为 null，探针退回 bytes/3.6 粗算。
+ */
+let tokEnc = null;
+let tokName = null;
+try {
+  const { getEncoding } = await import('js-tiktoken');
+  tokEnc = getEncoding('o200k_base');
+  tokName = 'o200k_base';
+} catch {
+  /* js-tiktoken 未安装，静默退回粗算 */
+}
+
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const DATA = path.join(ROOT, 'data');
 const OUT_DIR = path.join(DATA, 'lab');
@@ -241,13 +258,35 @@ function probe({ bin, args, extraEnv = {} }) {
             return;
           }
           const list = msg.result?.tools ?? [];
-          const schemaBytes = Buffer.byteLength(JSON.stringify(list), 'utf8');
+          const rawJson = JSON.stringify(list);
+          const schemaBytes = Buffer.byteLength(rawJson, 'utf8');
+
+          /**
+           * Token 计数口径（2026-12 起）：优先用真实 tokenizer（o200k_base），
+           * 拿不到才退回 bytes/3.6 的粗算。
+           *
+           * o200k_base 是 GPT-4o / o 系列用的 BPE 词表，Claude 系实际会略有差异，
+           * 但量级一致，且比「字节数除以固定值」这种拍脑袋口径可复现得多。
+           */
+          let exactTokens = null;
+          let tokenizerName = null;
+          if (tokEnc) {
+            try {
+              exactTokens = tokEnc.encode(rawJson).length;
+              tokenizerName = tokName;
+            } catch {
+              /* 编码失败就退回粗算 */
+            }
+          }
+
           tools = {
             count: list.length,
             names: list.map((t) => t.name).filter(Boolean).slice(0, 200),
             schemaBytes,
-            // 粗算：JSON schema 的 token ≈ 字节数 / 3.6（结构重复度高，压得比自然语言狠）
-            approxTokens: Math.round(schemaBytes / 3.6),
+            exactTokens,
+            tokenizer: tokenizerName,
+            // 兼容老字段：有精确值就用精确值，否则用 bytes/3.6
+            approxTokens: exactTokens ?? Math.round(schemaBytes / 3.6),
           };
           phases.push({ name: 'tools/list-done', at: Date.now() - t0 });
           finish({ ok: true, phase: 'done' });
@@ -359,6 +398,8 @@ for (const p of picks) {
     elapsed_ms: r.ms,
     real_tool_count: r.tools?.count ?? null,
     schema_bytes: r.tools?.schemaBytes ?? null,
+    exact_tokens: r.tools?.exactTokens ?? null,
+    tokenizer: r.tools?.tokenizer ?? null,
     approx_tokens: r.tools?.approxTokens ?? null,
     error: r.error ?? null,
   };
@@ -378,6 +419,10 @@ for (const p of picks) {
     real_tool_count: r.tools?.count ?? null,
     real_tool_names: r.tools?.names ?? [],
     schema_bytes: r.tools?.schemaBytes ?? null,
+    /** 精确 token 数（o200k_base BPE），null 表示没装上 tokenizer */
+    exact_tokens: r.tools?.exactTokens ?? null,
+    tokenizer: r.tools?.tokenizer ?? null,
+    /** 兼容字段：有精确值即是精确值，否则是 bytes/3.6 粗算 */
     approx_tokens: r.tools?.approxTokens ?? null,
     readme_tool_count: p.tool_count ?? null,
     used_placeholder_env: Object.keys(PROBE_ENV).length > 0 ? Object.keys(PROBE_ENV) : null,

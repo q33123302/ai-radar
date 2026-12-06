@@ -2,11 +2,11 @@
   "slug": "firecrawl--firecrawl-mcp-server",
   "repo": "firecrawl/firecrawl-mcp-server",
   "first_probed_at": "2026-12-06T08:08:50.440Z",
-  "probed_at": "2026-12-06T08:08:50.440Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-06T17:36:49.451Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 6170,
+  "elapsed_ms": 1874,
   "serverInfo": {
     "name": "firecrawl-fastmcp",
     "version": "3.42.0",
@@ -45,8 +45,11 @@
     "firecrawl_credit_usage"
   ],
   "schema_bytes": 98311,
-  "approx_tokens": 27309,
+  "exact_tokens": 22055,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 22055,
   "readme_tool_count": null,
+  "used_placeholder_env": null,
   "command": "npx -y firecrawl-mcp",
   "error": null,
   "stderr": "No FIRECRAWL_API_KEY or FIRECRAWL_API_URL set — running in keyless mode. firecrawl_scrape and firecrawl_search are free (rate-limited per IP) against the Firecrawl cloud; other tools require an API key (get one free at https://firecrawl.dev).\n",
@@ -59,6 +62,18 @@
       "real_tool_count": 28,
       "schema_bytes": 98311,
       "approx_tokens": 27309,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-06T17:36:49.451Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1874,
+      "real_tool_count": 28,
+      "schema_bytes": 98311,
+      "exact_tokens": 22055,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 22055,
       "error": null
     }
   ]

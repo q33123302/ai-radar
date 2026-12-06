@@ -2,11 +2,11 @@
   "slug": "ChromeDevTools--chrome-devtools-mcp",
   "repo": "ChromeDevTools/chrome-devtools-mcp",
   "first_probed_at": "2026-12-06T08:08:28.871Z",
-  "probed_at": "2026-12-06T08:08:28.871Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-06T17:36:47.081Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 2584,
+  "elapsed_ms": 1700,
   "serverInfo": {
     "name": "chrome_devtools",
     "version": "1.15.0",
@@ -50,11 +50,14 @@
     "wait_for"
   ],
   "schema_bytes": 33210,
-  "approx_tokens": 9225,
+  "exact_tokens": 7344,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 7344,
   "readme_tool_count": null,
+  "used_placeholder_env": null,
   "command": "npx chrome-devtools-mcp@latest",
   "error": null,
-  "stderr": "npm warn exec The following package was not found and will be installed: chrome-devtools-mcp@1.15.0\nturning off usage statistics. process.env['CI'] || process.env['CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS'] is set.\nchrome-devtools-mcp exposes content of the browser instance to the MCP clients allowing them to inspect,\ndebug, and modify any data in the browser or DevTools.\nAvoid sharing sensitive or personal information that you do not want to share with MCP clients.\nPerformance tools may send trace URLs to the Google CrUX API to fetch real-user experience data. To disable, run with --no-performance-crux.\n[chrome-devtools-mcp] The connecting client did not negotiate the MCP roots capability. Tools that read or write local files will be restricted to the OS temp directory. To restore the previous unrestricted behavior, start the server with --allow-unrestricted-paths.\n",
+  "stderr": "turning off usage statistics. process.env['CI'] || process.env['CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS'] is set.\nchrome-devtools-mcp exposes content of the browser instance to the MCP clients allowing them to inspect,\ndebug, and modify any data in the browser or DevTools.\nAvoid sharing sensitive or personal information that you do not want to share with MCP clients.\nPerformance tools may send trace URLs to the Google CrUX API to fetch real-user experience data. To disable, run with --no-performance-crux.\n[chrome-devtools-mcp] The connecting client did not negotiate the MCP roots capability. Tools that read or write local files will be restricted to the OS temp directory. To restore the previous unrestricted behavior, start the server with --allow-unrestricted-paths.\n",
   "history": [
     {
       "probed_at": "2026-12-06T08:08:28.871Z",
@@ -64,6 +67,18 @@
       "real_tool_count": 33,
       "schema_bytes": 33210,
       "approx_tokens": 9225,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-06T17:36:47.081Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1700,
+      "real_tool_count": 33,
+      "schema_bytes": 33210,
+      "exact_tokens": 7344,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 7344,
       "error": null
     }
   ]

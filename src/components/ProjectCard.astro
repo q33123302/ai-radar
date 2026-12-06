@@ -45,7 +45,16 @@ const fmtTok = (n: number | null | undefined) =>
     <a class="card-title" href={projectHref(p.slug, lang)}>{name}</a>
     <span class="badge-group">
       {probedOk && (
-        <span class="badge badge--probed" title={`真机 tools/list 实测：${probe?.real_tool_count} 个工具`}>
+        <span
+          class="badge badge--probed"
+          title={lang === 'zh'
+            ? `真机 tools/list 实测：${probe?.real_tool_count} 个工具`
+            : lang === 'ja'
+              ? `実機 tools/list 実測：${probe?.real_tool_count} ツール`
+              : lang === 'ko'
+                ? `실기 tools/list 실측: ${probe?.real_tool_count}개 도구`
+                : `Measured via tools/list: ${probe?.real_tool_count} tools`}
+        >
           {lang === 'zh' ? '已实测' : lang === 'ja' ? '実測済' : lang === 'ko' ? '실측됨' : 'probed'}
         </span>
       )}
@@ -68,7 +77,16 @@ const fmtTok = (n: number | null | undefined) =>
   <footer class="card-foot">
     {probedOk ? (
       <>
-        <span class="metric probed-metric" title="真机实测常驻 token">
+        <span
+          class="metric probed-metric"
+          title={lang === 'zh'
+            ? '真机实测常驻 token'
+            : lang === 'ja'
+              ? '実機実測の常駐トークン'
+              : lang === 'ko'
+                ? '실기 실측 상주 토큰'
+                : 'measured resident tokens'}
+        >
           {probe?.real_tool_count} tools · ≈{fmtTok(probe?.approx_tokens)} tok
         </span>
         <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>

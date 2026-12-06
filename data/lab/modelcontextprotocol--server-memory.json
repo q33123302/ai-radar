@@ -2,11 +2,11 @@
   "slug": "modelcontextprotocol--server-memory",
   "repo": "modelcontextprotocol/server-memory",
   "first_probed_at": "2026-12-06T08:22:30.868Z",
-  "probed_at": "2026-12-06T08:22:30.868Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-06T17:36:55.912Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 3830,
+  "elapsed_ms": 1718,
   "serverInfo": {
     "name": "memory-server",
     "version": "1.0.0",
@@ -26,7 +26,9 @@
     "open_nodes"
   ],
   "schema_bytes": 11065,
-  "approx_tokens": 3074,
+  "exact_tokens": 2448,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 2448,
   "readme_tool_count": null,
   "used_placeholder_env": null,
   "command": "npx -y @modelcontextprotocol/server-memory",
@@ -41,6 +43,18 @@
       "real_tool_count": 9,
       "schema_bytes": 11065,
       "approx_tokens": 3074,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-06T17:36:55.912Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1718,
+      "real_tool_count": 9,
+      "schema_bytes": 11065,
+      "exact_tokens": 2448,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 2448,
       "error": null
     }
   ]

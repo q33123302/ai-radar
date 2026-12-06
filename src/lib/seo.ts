@@ -18,10 +18,12 @@ export const CLIENT_LABEL: Record<string, string> = {
   cline: 'Cline',
   windsurf: 'Windsurf',
   /**
-   * `cli` 是「任意命令行客户端」的统称，已有独立的 `/for/codex/` 页面，
-   * 所以这里不能写 "CLI / Codex" —— 会和 Codex 入口撞名、让用户以为点重了。
+   * `cli` 是「任意命令行客户端」的统称，已有独立的 `/for/codex/` 页面。
+   *
+   * 这里必须用**语言中立**的写法：CLIENT_LABEL 是四语共用的，
+   * 写「CLI 通用」会让英文页标题变成 "Best MCP Servers for CLI 通用"。
    */
-  cli: 'CLI 通用',
+  cli: 'CLI',
   codex: 'Codex',
   'gemini-cli': 'Gemini CLI',
 };
@@ -69,7 +71,7 @@ export const CLIENT_CONFIG: Record<string, { path: string; syntax: string; note:
   },
   vscode: {
     path: '.vscode/mcp.json',
-    syntax: 'JSON · **servers**（不是 mcpServers）',
+    syntax: 'JSON · servers (not mcpServers)',
     note: {
       zh: '⚠️ VS Code 的根键是 `servers`，不是 `mcpServers` —— 直接粘 Cursor 的配置会失效，用 /convert/ 转一下。',
       en: '⚠️ VS Code uses `servers`, not `mcpServers` — pasting a Cursor config will silently fail. Convert it first.',
@@ -89,7 +91,7 @@ export const CLIENT_CONFIG: Record<string, { path: string; syntax: string; note:
   },
   'gemini-cli': {
     path: '~/.gemini/settings.json',
-    syntax: 'JSON · mcpServers（远程用 httpUrl）',
+    syntax: 'JSON · mcpServers (httpUrl for remote)',
     note: {
       zh: 'Gemini CLI 的远程服务字段是 `httpUrl`，不是 `url` —— 这是它和其他 JSON 客户端最大的差异。',
       en: 'Gemini CLI uses `httpUrl` for remote servers instead of `url` — its main difference from other JSON clients.',
@@ -99,7 +101,7 @@ export const CLIENT_CONFIG: Record<string, { path: string; syntax: string; note:
   },
   windsurf: {
     path: '~/.codeium/windsurf/mcp_config.json',
-    syntax: 'JSON · mcpServers（远程用 serverUrl）',
+    syntax: 'JSON · mcpServers (serverUrl for remote)',
     note: {
       zh: 'Windsurf 的远程服务字段是 `serverUrl`，不是 `url`。',
       en: 'Windsurf uses `serverUrl` for remote servers, not `url`.',
@@ -108,8 +110,8 @@ export const CLIENT_CONFIG: Record<string, { path: string; syntax: string; note:
     },
   },
   cline: {
-    path: 'VS Code 扩展设置面板',
-    syntax: 'JSON · mcpServers（通过 UI 写入）',
+    path: 'VS Code extension settings',
+    syntax: 'JSON · mcpServers (set via UI)',
     note: {
       zh: 'Cline 在扩展设置里填 MCP 配置，不走本地文件。格式与 Claude Desktop 一致。',
       en: 'Cline takes MCP config through its extension settings panel, not a local file. Same shape as Claude Desktop.',
@@ -118,8 +120,8 @@ export const CLIENT_CONFIG: Record<string, { path: string; syntax: string; note:
     },
   },
   cli: {
-    path: '命令行',
-    syntax: 'JSON / TOML / CLI 参数',
+    path: 'command line',
+    syntax: 'JSON / TOML / CLI flags',
     note: {
       zh: '通用 CLI 客户端（Claude Code、Codex、Gemini CLI 等）都能跑 stdio 与 http 两类 MCP。',
       en: 'Any CLI client (Claude Code, Codex, Gemini CLI) can run both stdio and http MCP servers.',

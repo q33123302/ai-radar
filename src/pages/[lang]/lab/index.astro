@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import LabView from '../../../components/LabView.astro';
-import { ui, type Lang } from '../../../i18n/site';
+import { ui, langPrefix, type Lang } from '../../../i18n/site';
 import { LAB_UI } from '../../../i18n/lab';
 import { dailyDates } from '../../../lib/registry';
 
@@ -9,10 +9,53 @@ export function getStaticPaths() {
   return (['en', 'ja', 'ko'] as Lang[]).map((lang) => ({ params: { lang } }));
 }
 
+
+/** /lab/ 的四语标题与描述（JSON-LD 用） */
+const TITLE_LAB: Record<string, string> = {
+  "zh": "MCP 真机实测榜",
+  "en": "MCP real-machine probe leaderboard",
+  "ja": "MCP 実機実測ランキング",
+  "ko": "MCP 실기 실측 리더보드"
+};
+const DESC_LAB: Record<string, string> = {
+  "zh": "起进程发 initialize + tools/list，量出每个 MCP Server 的真实工具数与常驻 token。跑不通的也如实记录。",
+  "en": "Spawn, initialize, tools/list — measured real tool counts and resident token cost for every MCP server. Failures documented too.",
+  "ja": "プロセス起動 → initialize → tools/list で、各 MCP Server の実ツール数と常駐トークンを実測。失敗例も記録。",
+  "ko": "프로세스 실행 → initialize → tools/list 로 각 MCP Server 의 실제 도구 수와 상주 토큰을 실측. 실패 사례도 기록."
+};
+const LAB_TITLE = {
+  "zh": "MCP 真机实测榜",
+  "en": "MCP real-machine probe leaderboard",
+  "ja": "MCP 実機実測ランキング",
+  "ko": "MCP 실기 실측 리더보드"
+};
+
 const { lang } = Astro.params as { lang: Lang };
 const t = ui(lang);
 const l = LAB_UI[lang];
+/** TechArticle + BreadcrumbList：让搜索引擎识别这是实测数据页而非营销页 */
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: TITLE_LAB[lang] ?? TITLE_LAB.en,
+    description: DESC_LAB[lang] ?? DESC_LAB.en,
+    inLanguage: lang,
+    url: `https://ai.dengwolai.com${langPrefix(lang)}/lab/`,
+    isAccessibleForFree: true,
+    about: { '@type': 'Thing', name: 'Model Context Protocol' },
+    publisher: { '@type': 'Organization', name: t.siteName, url: 'https://ai.dengwolai.com/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `https://ai.dengwolai.com${langPrefix(lang) || ''}/` },
+      { '@type': 'ListItem', position: 2, name: LAB_TITLE[lang] ?? LAB_TITLE.en, item: `https://ai.dengwolai.com${langPrefix(lang)}/lab/` },
+    ],
+  },
+];
 ---
-<Base lang={lang} path="lab" title={`${l.title} — ${t.siteName}`} desc={l.desc} latestDaily={dailyDates()[0] ?? null}>
+<Base lang={lang} path="lab" title={`${l.title} — ${t.siteName}`} desc={l.desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
   <LabView lang={lang} />
 </Base>

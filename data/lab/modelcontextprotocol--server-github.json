@@ -2,11 +2,11 @@
   "slug": "modelcontextprotocol--server-github",
   "repo": "modelcontextprotocol/server-github",
   "first_probed_at": "2026-12-06T08:22:42.846Z",
-  "probed_at": "2026-12-06T08:22:42.846Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-06T17:36:53.689Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 3344,
+  "elapsed_ms": 1578,
   "serverInfo": {
     "name": "github-mcp-server",
     "version": "0.6.2",
@@ -43,12 +43,14 @@
     "get_pull_request_reviews"
   ],
   "schema_bytes": 15854,
-  "approx_tokens": 4404,
+  "exact_tokens": 3548,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 3548,
   "readme_tool_count": null,
   "used_placeholder_env": null,
   "command": "npx -y @modelcontextprotocol/server-github",
   "error": null,
-  "stderr": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated @modelcontextprotocol/server-github@2025.4.8: Archived and unmaintained; no security guarantees. See https://github.com/modelcontextprotocol/servers-archived\nGitHub MCP Server running on stdio\n",
+  "stderr": "GitHub MCP Server running on stdio\n",
   "history": [
     {
       "probed_at": "2026-12-06T08:22:42.846Z",
@@ -58,6 +60,18 @@
       "real_tool_count": 26,
       "schema_bytes": 15854,
       "approx_tokens": 4404,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-06T17:36:53.689Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1578,
+      "real_tool_count": 26,
+      "schema_bytes": 15854,
+      "exact_tokens": 3548,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 3548,
       "error": null
     }
   ]

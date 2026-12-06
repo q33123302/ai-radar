@@ -35,7 +35,7 @@ export const FORMATS: FormatDef[] = [
   {
     id: 'claude',
     label: 'Claude Desktop / Claude Code',
-    file: 'claude_desktop_config.json（桌面版）· .mcp.json（Claude Code 项目级）',
+    file: 'claude_desktop_config.json (desktop) · .mcp.json (Claude Code, project)',
     syntax: 'json',
     rootKey: 'mcpServers',
     remoteKey: 'url',
@@ -44,7 +44,7 @@ export const FORMATS: FormatDef[] = [
   {
     id: 'cursor',
     label: 'Cursor',
-    file: '.cursor/mcp.json（项目级）· ~/.cursor/mcp.json（全局）',
+    file: '.cursor/mcp.json (project) · ~/.cursor/mcp.json (global)',
     syntax: 'json',
     rootKey: 'mcpServers',
     remoteKey: 'url',
@@ -89,12 +89,12 @@ export const FORMATS: FormatDef[] = [
 ];
 
 /** 规则文件（Markdown 类）在各工具里的位置。内容是纯文本，不转换，只告诉用户放哪。 */export const RULE_FILES: { tool: string; path: string; note: string }[] = [
-  { tool: 'Claude Code', path: 'CLAUDE.md', note: '项目根目录；也读 ~/.claude/CLAUDE.md' },
-  { tool: 'Codex CLI', path: 'AGENTS.md', note: '项目根目录；Codex 认这个，不认 CLAUDE.md' },
-  { tool: 'Cursor', path: '.cursor/rules/*.mdc', note: '旧的 .cursorrules 仍兼容，但新格式是 mdc 目录' },
-  { tool: 'Windsurf', path: '.windsurfrules', note: '项目根目录' },
-  { tool: 'GitHub Copilot', path: '.github/copilot-instructions.md', note: '仓库级' },
-  { tool: 'Gemini CLI', path: 'GEMINI.md', note: '项目根目录' },
+  { tool: 'Claude Code', path: 'CLAUDE.md', note: 'project root; also reads ~/.claude/CLAUDE.md' },
+  { tool: 'Codex CLI', path: 'AGENTS.md', note: 'project root; Codex reads this, not CLAUDE.md' },
+  { tool: 'Cursor', path: '.cursor/rules/*.mdc', note: 'legacy .cursorrules still works; new format is the .mdc dir' },
+  { tool: 'Windsurf', path: '.windsurfrules', note: 'project root' },
+  { tool: 'GitHub Copilot', path: '.github/copilot-instructions.md', note: 'repo level' },
+  { tool: 'Gemini CLI', path: 'GEMINI.md', note: 'project root' },
 ];
 
 /* ───────────────────── 解析 ───────────────────── */

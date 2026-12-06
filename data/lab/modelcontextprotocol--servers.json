@@ -1,10 +1,12 @@
 {
   "slug": "modelcontextprotocol--servers",
   "repo": "modelcontextprotocol/servers",
-  "probed_at": "2026-12-06T06:57:18.962Z",
+  "first_probed_at": "2026-12-06T17:32:31.743Z",
+  "probed_at": "2026-12-06T17:34:19.087Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 4415,
+  "elapsed_ms": 1427,
   "serverInfo": {
     "name": "secure-filesystem-server",
     "version": "1.0.0",
@@ -29,9 +31,38 @@
     "list_allowed_directories"
   ],
   "schema_bytes": 13113,
-  "approx_tokens": 3643,
+  "exact_tokens": 2879,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 2879,
   "readme_tool_count": 7,
+  "used_placeholder_env": null,
   "command": "npx -y @modelcontextprotocol/server-filesystem D:\\dsh web\\ai-radar\\data\\.probe-work",
   "error": null,
-  "stderr": "Secure MCP Filesystem Server running on stdio\nClient does not support MCP Roots, using allowed directories set from server args: [ 'D:\\\\dsh web\\\\ai-radar\\\\data\\\\.probe-work' ]\n"
+  "stderr": "Secure MCP Filesystem Server running on stdio\nClient does not support MCP Roots, using allowed directories set from server args: [ 'D:\\\\dsh web\\\\ai-radar\\\\data\\\\.probe-work' ]\n",
+  "history": [
+    {
+      "probed_at": "2026-12-06T17:32:31.743Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1469,
+      "real_tool_count": 14,
+      "schema_bytes": 13113,
+      "exact_tokens": 2879,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 2879,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-06T17:34:19.087Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1427,
+      "real_tool_count": 14,
+      "schema_bytes": 13113,
+      "exact_tokens": 2879,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 2879,
+      "error": null
+    }
+  ]
 }

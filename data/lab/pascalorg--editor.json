@@ -1,0 +1,36 @@
+{
+  "slug": "pascalorg--editor",
+  "repo": "pascalorg/editor",
+  "first_probed_at": "2026-12-06T17:34:51.477Z",
+  "probed_at": "2026-12-06T17:34:51.477Z",
+  "probe_count": 1,
+  "ok": false,
+  "phase": "exit",
+  "elapsed_ms": 25893,
+  "serverInfo": null,
+  "real_tool_count": null,
+  "real_tool_names": [],
+  "schema_bytes": null,
+  "exact_tokens": null,
+  "tokenizer": null,
+  "approx_tokens": null,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx @pascal-app/cli editor",
+  "error": "npm warn exec The following package was not found and will be installed: @pascal-app/cli@1.0.6 ",
+  "stderr": "npm warn exec The following package was not found and will be installed: @pascal-app/cli@1.0.6\n• Preparing your local Pascal editor\n✓ Local data directory ready at C:\\Users\\tenxu\\.pascal\\data\n• Downloading the editor runtime from https://github.com/pascalorg/editor/releases/download/@pascal-app/cli@1.0.6/pascal-web-runtime-1.0.6.tar.gz\n• Downloading the editor runtime 0% (0.0 MB of 125.8 MB)\n• Downloading the editor runtime 11% (14.3 MB of 125.8 MB)\n• Downloading the editor runtime 21% (27.5 MB of 125.8 MB)\n• Downloading the editor runtime 31% (40.0 MB of 125.8 MB)\n• Downloading the editor runtime 40% (51.0 MB of 125.8 MB)\n• Downloading the editor runtime 51% (65.4 MB of 125.8 MB)\n• Downloading the editor runtime 60% (76.5 MB of 125.8 MB)\n• Downloading the editor runtime 71% (89.4 MB of 125.8 MB)\n• Downloading the editor runtime 80% (101.5 MB of 125.8 MB)\n• Downloading the editor runtime 91% (115.6 MB of 125.8 MB)\n• Downloading the editor runtime 100% (125.8 MB of 125.8 MB)\n• Verifying the editor runtime digest\n• Extracting the editor runtime\n• Installing the editor runtime\n✓ Editor runtime 1.0.6 installed\n✓ Local port 18847 selected automatically\n• Starting Pascal on port 18847\n• Checking that the editor is ready\n✓ MCP port 18851 selected automatically\n• Starting Pascal MCP\n• Checking that MCP is ready\n✓ MCP is ready on port 18851\n✓ Pascal Editor and MCP are ready\n",
+  "history": [
+    {
+      "probed_at": "2026-12-06T17:34:51.477Z",
+      "ok": false,
+      "phase": "exit",
+      "elapsed_ms": 25893,
+      "real_tool_count": null,
+      "schema_bytes": null,
+      "exact_tokens": null,
+      "tokenizer": null,
+      "approx_tokens": null,
+      "error": "npm warn exec The following package was not found and will be installed: @pascal-app/cli@1.0.6 "
+    }
+  ]
+}

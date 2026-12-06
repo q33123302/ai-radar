@@ -67,7 +67,14 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: `${s.repo} 实测：${tools ?? '—'} 个工具，约 ${fmtNum(s.approx_tokens)} token`,
+    headline:
+      lang === 'zh'
+        ? `${s.repo} 实测：${tools ?? '—'} 个工具，约 ${fmtNum(s.approx_tokens)} token`
+        : lang === 'ja'
+          ? `${s.repo} 実測：${tools ?? '—'} ツール、約 ${fmtNum(s.approx_tokens)} token`
+          : lang === 'ko'
+            ? `${s.repo} 실측: ${tools ?? '—'}개 도구, 약 ${fmtNum(s.approx_tokens)} token`
+            : `${s.repo} probed: ${tools ?? '—'} tools, ≈${fmtNum(s.approx_tokens)} tokens`,
     url: pageUrl,
     datePublished: day(s.first_probed_at ?? s.probed_at),
     dateModified: day(s.probed_at),
@@ -89,7 +96,15 @@ const jsonLd = [
 <Base
   lang={lang}
   path={pathNoPrefix}
-  title={`${s.repo} 实测：${tools ?? '—'} 个工具 · ${fmtNum(s.approx_tokens)} token`}
+  title={
+    lang === 'zh'
+      ? `${s.repo} 实测：${tools ?? '—'} 个工具 · ${fmtNum(s.approx_tokens)} token`
+      : lang === 'ja'
+        ? `${s.repo} 実測：${tools ?? '—'} ツール · ${fmtNum(s.approx_tokens)} token`
+        : lang === 'ko'
+          ? `${s.repo} 실측: ${tools ?? '—'}개 도구 · ${fmtNum(s.approx_tokens)} token`
+          : `${s.repo} probed: ${tools ?? '—'} tools · ${fmtNum(s.approx_tokens)} tokens`
+  }
   desc={verdict.slice(0, 150)}
   latestDaily={dailyDates()[0] ?? null}
   jsonLd={jsonLd}
@@ -104,7 +119,15 @@ const jsonLd = [
   </nav>
 
   <header class="detail-head">
-    <h1>{s.repo} 实测</h1>
+    <h1>
+      {lang === 'zh'
+        ? `${s.repo} 实测`
+        : lang === 'ja'
+          ? `${s.repo} 実測`
+          : lang === 'ko'
+            ? `${s.repo} 실측`
+            : `${s.repo} — probed`}
+    </h1>
     <p class="one-liner">{verdict}</p>
     <div class="meta-row">
       <span class={s.ok ? 'conf-yes' : 'conf-no'}>{s.ok ? l.ok : l.fail}</span>
@@ -159,7 +182,15 @@ const jsonLd = [
       <ul class="lab-toolnames">
         {(s.real_tool_names ?? []).map((n) => <li><code>{n}</code></li>)}
       </ul>
-      <p class="muted">{l.toolsTitle}：tools/list 原样返回，未经人工改写。</p>
+      <p class="muted">
+        {l.toolsTitle}{lang === 'zh'
+          ? '：tools/list 原样返回，未经人工改写。'
+          : lang === 'ja'
+            ? '：tools/list の生の返り値（加工なし）。'
+            : lang === 'ko'
+              ? ': tools/list 원본 반환값 (가공 없음).'
+              : ': raw tools/list output, not edited by hand.'}
+      </p>
     </section>
   )}
 
@@ -203,7 +234,9 @@ const jsonLd = [
           {siblings(p, 3).map((x) => (
             <li>
               <a href={projectHref(x.slug, lang)}>{x.repo.full_name}</a>
-              {all.has(x.slug) && <span class="tier tier-a">实测</span>}
+              {all.has(x.slug) && (
+        <span class="tier tier-a">{lang === 'zh' ? '实测' : lang === 'ja' ? '実測' : lang === 'ko' ? '실측' : 'probed'}</span>
+      )}
             </li>
           ))}
         </ul>
