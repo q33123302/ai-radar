@@ -1,13 +1,14 @@
 ---
 /**
- * 每日汇总视图。
+ * 每日汇总视图：表格布局（按分类分组）。
  *
- * 2026-12 起按分类分组展示：平铺 73 个项目时完全看不出结构，
- * 用户要的是「今天有哪些新的搜索类 / 浏览器类工具」，而不是一个长列表。
+ * 为什么从卡片网格改表格：168 个新项目用卡片要滚十几屏，扫读效率极低。
+ * 表格一屏能看 15 个，排名 / Star / 配置状态横向对齐，便于「今天有哪些值得看的」。
+ *
+ * 保留分类分组 —— 纯表格 168 行同样劝退，分组后每块 10–20 行刚好。
  */
 import { ui, dailyHref, projectHref, categoryLabel, type Lang } from '../i18n/site';
 import { daily, projectsOfDaily, localized, type Project } from '../lib/registry';
-import ProjectCard from './ProjectCard.astro';
 
 interface Props {
   lang: Lang;
@@ -19,10 +20,7 @@ const t = ui(lang);
 const d = daily(date);
 const list = projectsOfDaily(date);
 
-/**
- * 分组：保持进入时的顺序（已经是 score 降序），
- * 组本身按「组内最高分」排，避免小类被挤到末尾。
- */
+/** 按分类分组，组间按组内最高分排序，避免小类被挤到末尾 */
 const groups = new Map<string, Project[]>();
 for (const p of list) {
   const arr = groups.get(p.category) ?? [];
@@ -35,10 +33,25 @@ const ordered = [...groups.entries()].sort((a, b) => {
   return maxB - maxA;
 });
 
+const fmtStars = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
+
 const prev = d ? new Date(new Date(date).getTime() - 86400000).toISOString().slice(0, 10) : null;
 const next = new Date(new Date(date).getTime() + 86400000).toISOString().slice(0, 10);
 const today = new Date().toISOString().slice(0, 10);
 const hasNext = next <= today;
+
+const L = {
+  rank: lang === 'zh' ? '排名' : lang === 'ja' ? '順位' : lang === 'ko' ? '순위' : '#',
+  project: lang === 'zh' ? '项目' : lang === 'ja' ? 'プロジェクト' : lang === 'ko' ? '프로젝트' : 'Project',
+  desc: lang === 'zh' ? '一句话描述' : lang === 'ja' ? '概要' : lang === 'ko' ? '한 줄 설명' : 'Summary',
+  stars: 'Star',
+  clients: lang === 'zh' ? '客户端' : lang === 'ja' ? 'クライアント' : lang === 'ko' ? '클라이언트' : 'Clients',
+  config: lang === 'zh' ? '配置' : lang === 'ja' ? '設定' : lang === 'ko' ? '설정' : 'Config',
+  hasConfig: lang === 'zh' ? '可复制' : lang === 'ja' ? 'コピー可' : lang === 'ko' ? '복사 가능' : 'ready',
+  noConfig: lang === 'zh' ? 'CLI' : 'CLI',
+  tierA: lang === 'zh' ? 'A 档' : 'Tier A',
+  tierB: lang === 'zh' ? 'B 档' : 'Tier B',
+};
 ---
 <section class="hero" style="padding-bottom:8px">
   <h1 style="font-size:clamp(24px,3vw,32px)">{t.daily.title} · {date}</h1>
@@ -65,8 +78,51 @@ const hasNext = next <= today;
           {categoryLabel(cat, lang)}
           <span class="n">{items.length}</span>
         </h2>
-        <div class="grid">
-          {items.map((p) => <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} />)}
+        <div class="table-scroll">
+          <table class="daily-table">
+            <thead>
+              <tr>
+                <th class="col-rank">{L.rank}</th>
+                <th class="col-proj">{L.project}</th>
+                <th class="col-desc">{L.desc}</th>
+                <th class="col-num">{L.stars}</th>
+                <th class="col-clients">{L.clients}</th>
+                <th class="col-conf">{L.config}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((p, i) => {
+                const text = localized(p.slug, lang);
+                const rank = i + 1;
+                const clients = (p.clients ?? []).slice(0, 3);
+                return (
+                  <tr>
+                    <td class="col-rank">
+                      <span class={`rank-badge rank-${rank <= 3 ? rank : 'n'}`}>{rank}</span>
+                    </td>
+                    <td class="col-proj">
+                      <a href={projectHref(p.slug, lang)}>{p.repo.full_name}</a>
+                      <span class={`tier tier-${p.gate.tier.toLowerCase()}`}>
+                        {p.gate.tier === 'A' ? L.tierA : L.tierB}
+                      </span>
+                    </td>
+                    <td class="col-desc">{text?.one_liner ?? '—'}</td>
+                    <td class="col-num">{fmtStars(p.metrics.stars)}</td>
+                    <td class="col-clients">
+                      {clients.length ? clients.map((c) => <span class="chip-mini">{c}</span>) : '—'}
+                    </td>
+                    <td class="col-conf">
+                      {p.install.configs.length > 0 ? (
+                        <span class="conf-yes">{L.hasConfig}</span>
+                      ) : (
+                        <span class="conf-no">{L.noConfig}</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </section>
     ))}
