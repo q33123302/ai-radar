@@ -1,6 +1,14 @@
 #!/usr/bin/env node
 /**
- * 真机 MCP 协议握手探测。
+ * 真机 MCP 协议握手探测（本地版）。
+ *
+ * ⚠️ 2026-12-07 起：**日常实测请用 `npm run probe:cloud`**，在 InstaBox 云机器跑。
+ *
+ * 本脚本保留给「需要读 registry 批量筛选」的本地开发场景，
+ * 但直接在本机跑有两个已知副作用：
+ *   1. npx 下载会把 ~/.npm/_npx 撑大
+ *   2. 会起 web 服务的 MCP（如 pascalorg/editor）可能留下孤儿进程占端口
+ * 所以不要用于日常实测。详见 docs/LAB-WORKFLOW.md。
  *
  * 为什么值得做：全网 MCP 目录站都在搬 README —— 「72 个 tool」是 README 自述，
  * 实际 `tools/list` 可能只返回 21 个。只有真的起进程、真的发 JSON-RPC，
