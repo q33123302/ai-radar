@@ -22,8 +22,11 @@ export function serversToToml(servers: Record<string, unknown>): string {
 
     if (typeof s.command === 'string') out.push(`command = ${JSON.stringify(s.command)}`);
     if (Array.isArray(s.args)) out.push(`args = ${JSON.stringify(s.args)}`);
+    /**
+     * Codex 的远程 MCP 不需要 `type` 字段 —— 它靠 `url` 是否存在来判定远程，
+     * `type = "http"` 是从 Claude/Cursor 的 JSON 格式里带过来的冗余键。
+     */
     if (typeof s.url === 'string') out.push(`url = ${JSON.stringify(s.url)}`);
-    if (typeof s.type === 'string') out.push(`type = ${JSON.stringify(s.type)}`);
 
     // 远程服务的自定义头：JSON 里叫 headers，Codex 里叫 http_headers，值必须是内联表
     if (s.headers && typeof s.headers === 'object' && !Array.isArray(s.headers)) {

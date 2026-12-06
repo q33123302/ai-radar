@@ -89,7 +89,7 @@ export const UI: Record<
       desc: string;
       h1: string;
       lead: string;
-      todayFmt: (n: number, total: number) => string;
+      todayFmt: (n: number, total: number, configs: number) => string;
       topTitle: string;
       catTitle: string;
       whyTitle: string;
@@ -153,7 +153,7 @@ export const UI: Record<
       desc: '每天自动发现新发布的 MCP Server、Agent Skill 与开源 AI 工具，附中文摘要、适用客户端标签、可复制的配置 JSON 与安全维护状态。',
       h1: '每日开源 AI 雷达',
       lead: '每天从 GitHub 公开数据里筛出新发布、真正能用的 MCP Server 与 AI 工具，配好配置 JSON 再发出来。',
-      todayFmt: (n, total) => `今日新增 ${n} 个通过质量门槛，累计收录 ${total} 个`,
+      todayFmt: (n, total, configs) => `今日新增 ${n} 个通过质量门槛，累计收录 ${total} 个（其中 ${configs} 个可直接复制配置）`,
       topTitle: '今日值得看',
       catTitle: '按分类浏览',
       whyTitle: '为什么这不是又一个 GitHub 列表',
@@ -223,7 +223,7 @@ export const UI: Record<
       desc: 'New MCP servers, agent skills and open-source AI tools discovered daily, each with a one-line summary, client tags, copy-ready config JSON and maintenance status.',
       h1: 'Daily Open-Source AI Radar',
       lead: 'Every day we scan public GitHub data for newly released MCP servers and AI tools that actually work, then ship the config JSON with them.',
-      todayFmt: (n, total) => `${n} passed the quality gate today · ${total} indexed in total`,
+      todayFmt: (n, total, configs) => `${n} passed the quality gate today · ${total} curated (${configs} with a paste-ready config)`,
       topTitle: 'Worth a look today',
       catTitle: 'Browse by category',
       whyTitle: 'Why this is not another GitHub list',
@@ -293,7 +293,7 @@ export const UI: Record<
       desc: '新着の MCP サーバー、Agent Skill、オープンソース AI ツールを毎日自動収集。日本語の要約、対応クライアント、コピー可能な設定 JSON、メンテナンス状況を掲載します。',
       h1: '毎日のオープンソース AI レーダー',
       lead: 'GitHub の公開データから、実際に使える新着 MCP サーバーと AI ツールを毎日選別し、設定 JSON と一緒に公開しています。',
-      todayFmt: (n, total) => `本日 ${n} 件が品質基準を通過・累計 ${total} 件を収録`,
+      todayFmt: (n, total, configs) => `本日 ${n} 件が品質基準を通過・累計 ${total} 件（うち ${configs} 件は設定をそのまま貼れます）`,
       topTitle: '今日の注目',
       catTitle: 'カテゴリから探す',
       whyTitle: 'よくある GitHub リストとの違い',
@@ -363,7 +363,7 @@ export const UI: Record<
       desc: '새로 공개된 MCP 서버, Agent Skill, 오픈소스 AI 도구를 매일 자동 수집합니다. 한국어 요약, 지원 클라이언트, 복사 가능한 설정 JSON, 유지보수 상태를 함께 제공합니다.',
       h1: '매일 업데이트되는 오픈소스 AI 레이더',
       lead: 'GitHub 공개 데이터에서 실제로 쓸 수 있는 신규 MCP 서버와 AI 도구를 매일 선별해 설정 JSON과 함께 올립니다.',
-      todayFmt: (n, total) => `오늘 ${n}개가 품질 기준을 통과 · 누적 ${total}개 수록`,
+      todayFmt: (n, total, configs) => `오늘 ${n}개가 품질 기준을 통과 · 누적 ${total}개 (${configs}개는 설정 바로 붙여넣기 가능)`,
       topTitle: '오늘 볼 만한 것',
       catTitle: '카테고리별 보기',
       whyTitle: '또 하나의 GitHub 목록이 아닌 이유',

@@ -28,6 +28,13 @@ const latestDailyFile = latestDaily ? daily(latestDaily) : null;
 const todayAdded = latestDailyFile?.added.length ?? today.length;
 
 /**
+ * 带可复制配置的项目数。
+ * 口径要和首页文案对齐：累计收录是 registry 总数（177），但其中一部分是纯 CLI 工具、
+ * 仓库里没有 JSON 配置，只能给安装命令。不标清楚会让人以为每条都能直接粘配置。
+ */
+const withConfigCount = all.filter((p) => p.install.configs.length > 0).length;
+
+/**
  * 首屏排序：**配置完整的优先**。
  *
  * 之前纯按 star 排，n8n（21 万星）和 worldmonitor 占住前两位，但它们是泛 AI 项目，
@@ -47,7 +54,7 @@ const top = (today.length ? today : all)
 <section class="hero">
   <h1>{t.home.h1}</h1>
   <p class="lead">{t.home.lead}</p>
-  <p class="counter">{t.home.todayFmt(todayAdded, reg.counts.total)}</p>
+  <p class="counter">{t.home.todayFmt(todayAdded, reg.counts.total, withConfigCount)}</p>
 </section>
 
 <section>
