@@ -49,6 +49,8 @@ export const projectHref = (slug: string, lang: Lang) => withPrefix(`p/${slug}`,
 export const catHref = (cat: string, lang: Lang) => withPrefix(`c/${cat}`, lang);
 export const clientHref = (client: string, lang: Lang) => withPrefix(`for/${client}`, lang);
 export const tagHref = (tag: string, lang: Lang) => withPrefix(`t/${tag}`, lang);
+/** 单条实测详情页（按项目建永久 URL，复测原地更新，不按日期换地址） */
+export const labHref = (slug: string, lang: Lang) => withPrefix(`lab/${slug}`, lang);
 
 /**
  * hreflang 全组 + x-default（指向英文，与主站一致）。

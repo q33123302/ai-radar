@@ -29,6 +29,15 @@ export interface LabUI {
   rerun: string;
   ctaDetail: string;
   empty: string;
+  todayTitle: string;
+  allTitle: string;
+  changesTitle: string;
+  probeCountFmt: (n: number) => string;
+  firstFmt: (d: string) => string;
+  historyTitle: string;
+  toolsTitle: string;
+  envTitle: string;
+  realNamesTitle: string;
 }
 
 export const LAB_UI: Record<Lang, LabUI> = {
@@ -74,6 +83,15 @@ export const LAB_UI: Record<Lang, LabUI> = {
     ],
     rerun: '重新生成：node scripts/radar/probe-mcp.mjs --limit=3 && node scripts/radar/lab-merge.mjs',
     ctaDetail: '看项目详情 →',
+    todayTitle: '今日新测',
+    allTitle: '累计实测',
+    changesTitle: '近期变动',
+    probeCountFmt: (n) => `探测 ${n} 次`,
+    firstFmt: (d) => `首次实测于 ${d}`,
+    historyTitle: '复测历史',
+    toolsTitle: '真实工具清单',
+    envTitle: '环境与可复现配置',
+    realNamesTitle: '工具名',
     empty: '还没有实测数据。',
   },
   en: {
@@ -118,6 +136,15 @@ export const LAB_UI: Record<Lang, LabUI> = {
     ],
     rerun: 'Regenerate: node scripts/radar/probe-mcp.mjs --limit=3 && node scripts/radar/lab-merge.mjs',
     ctaDetail: 'Project details →',
+    todayTitle: 'Probed today',
+    allTitle: 'All probes',
+    changesTitle: 'Recent changes',
+    probeCountFmt: (n) => `probed ${n}×`,
+    firstFmt: (d) => `first probed ${d}`,
+    historyTitle: 'Probe history',
+    toolsTitle: 'Real tool manifest',
+    envTitle: 'Environment & reproducible config',
+    realNamesTitle: 'Tool names',
     empty: 'No probe data yet.',
   },
   ja: {
@@ -162,6 +189,15 @@ export const LAB_UI: Record<Lang, LabUI> = {
     ],
     rerun: '再生成：node scripts/radar/probe-mcp.mjs --limit=3 && node scripts/radar/lab-merge.mjs',
     ctaDetail: 'プロジェクト詳細 →',
+    todayTitle: '本日の実測',
+    allTitle: '累計実測',
+    changesTitle: '最近の変化',
+    probeCountFmt: (n) => `${n} 回実測`,
+    firstFmt: (d) => `初回実測 ${d}`,
+    historyTitle: '再実測の履歴',
+    toolsTitle: '実際のツール一覧',
+    envTitle: '環境と再現可能な設定',
+    realNamesTitle: 'ツール名',
     empty: '実測データはまだありません。',
   },
   ko: {
@@ -206,6 +242,15 @@ export const LAB_UI: Record<Lang, LabUI> = {
     ],
     rerun: '재생성: node scripts/radar/probe-mcp.mjs --limit=3 && node scripts/radar/lab-merge.mjs',
     ctaDetail: '프로젝트 상세 →',
+    todayTitle: '오늘 실측',
+    allTitle: '누적 실측',
+    changesTitle: '최근 변화',
+    probeCountFmt: (n) => `${n}회 실측`,
+    firstFmt: (d) => `최초 실측 ${d}`,
+    historyTitle: '재실측 이력',
+    toolsTitle: '실제 도구 목록',
+    envTitle: '환경 및 재현 가능한 설정',
+    realNamesTitle: '도구 이름',
     empty: '실측 데이터가 아직 없습니다.',
   },
 };

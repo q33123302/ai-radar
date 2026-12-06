@@ -507,6 +507,48 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 .conf-yes { color: var(--mint-deep); font-weight: 800; font-size: 0.8rem; }
 .conf-no { color: var(--faint); font-weight: 700; font-size: 0.8rem; }
 
+/* ── 实测档案库 /lab/ ── */
+.lab-today { margin: 10px 0 26px; }
+.lab-today-card {
+  display: block; background: var(--card);
+  border: 1.5px solid var(--pink-line); border-radius: var(--radius-sm);
+  padding: 16px 18px; box-shadow: var(--shadow-card);
+  transition: border-color .14s, transform .1s;
+}
+.lab-today-card:hover { border-color: var(--accent-ui); transform: translateY(-1px); }
+.lab-today-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.lab-today-head b { font-weight: 850; color: var(--fg); font-size: 0.95rem; }
+.lab-today-line { margin: 0 0 6px; font-size: 0.84rem; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.lab-today-line strong { color: var(--fg); font-size: 1.1rem; font-weight: 850; }
+.lab-today-line em { font-style: normal; color: var(--bad); font-size: 0.78rem; }
+.lab-today-desc { margin: 0; font-size: 0.82rem; line-height: 1.55; }
+
+.lab-date { display: block; font-size: 0.7rem; color: var(--faint); margin-top: 2px; }
+
+.lab-changes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lab-changes li {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 9px 14px; border-radius: var(--radius-sm);
+  background: var(--card); border: 1.5px solid var(--line); font-size: 0.84rem;
+}
+.lab-changes a { font-weight: 750; }
+.lab-diff { font-size: 0.78rem; color: var(--mint-deep); font-weight: 700; }
+.lab-diff strong { color: var(--accent); }
+
+.lab-toolnames { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.lab-toolnames li { margin: 0; }
+.lab-toolnames code {
+  display: inline-block; padding: 3px 9px; border-radius: 999px;
+  background: var(--inset); border: 1px solid var(--line);
+  font-size: 0.76rem; color: var(--ink2);
+}
+
+.lab-stderr {
+  background: var(--inset); border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  padding: 12px 14px; overflow-x: auto; font-size: 0.76rem; line-height: 1.6;
+  color: var(--ink2); white-space: pre-wrap;
+}
+
 /* 页脚：对齐主站 footer.site 的规格（背景色 + 1.5px 上边线 + 大内边距） */
 .site-foot {
   margin-top: 56px;

@@ -1,15 +1,71 @@
 {
-  "generated_at": "2026-12-06T06:58:21.995Z",
+  "generated_at": "2026-12-06T07:16:32.342Z",
   "schema": 2,
   "method": "initialize + tools/list（真机 JSON-RPC 握手，非 README 解析）",
   "summary": {
     "total": 3,
     "ok": 3,
     "failed": 0,
+    "todayCount": 3,
     "countMismatch": 2,
-    "avgTokensPerTool": 424
+    "avgTokensPerTool": 424,
+    "firstProbedAt": "2026-12-06T06:56:47.602Z"
   },
+  "todayProbed": [
+    "microsoft--playwright-mcp",
+    "modelcontextprotocol--servers",
+    "upstash--context7"
+  ],
+  "changes": [],
   "samples": [
+    {
+      "slug": "microsoft--playwright-mcp",
+      "repo": "microsoft/playwright-mcp",
+      "probed_at": "2026-12-06T06:57:20.522Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1472,
+      "serverInfo": {
+        "name": "Playwright",
+        "version": "1.66.0-alpha-2026-11-18",
+        "protocolVersion": "2025-06-18",
+        "hasTools": true
+      },
+      "real_tool_count": 25,
+      "real_tool_names": [
+        "browser_close",
+        "browser_resize",
+        "browser_console_messages",
+        "browser_handle_dialog",
+        "browser_emulate_media",
+        "browser_evaluate",
+        "browser_file_upload",
+        "browser_drop",
+        "browser_find",
+        "browser_fill_form",
+        "browser_press_key",
+        "browser_type",
+        "browser_navigate",
+        "browser_navigate_back",
+        "browser_network_requests",
+        "browser_network_request",
+        "browser_run_code_unsafe",
+        "browser_take_screenshot",
+        "browser_snapshot",
+        "browser_click",
+        "browser_drag",
+        "browser_hover",
+        "browser_select_option",
+        "browser_tabs",
+        "browser_wait_for"
+      ],
+      "schema_bytes": 21199,
+      "approx_tokens": 5889,
+      "readme_tool_count": 21,
+      "command": "npx @playwright/mcp@latest",
+      "error": null,
+      "stderr": ""
+    },
     {
       "slug": "modelcontextprotocol--servers",
       "repo": "modelcontextprotocol/servers",
@@ -71,54 +127,6 @@
       "command": "npx -y @upstash/context7-mcp",
       "error": null,
       "stderr": "Context7 Documentation MCP Server v4.9.5 running on stdio\n"
-    },
-    {
-      "slug": "microsoft--playwright-mcp",
-      "repo": "microsoft/playwright-mcp",
-      "probed_at": "2026-12-06T06:57:20.522Z",
-      "ok": true,
-      "phase": "done",
-      "elapsed_ms": 1472,
-      "serverInfo": {
-        "name": "Playwright",
-        "version": "1.66.0-alpha-2026-11-18",
-        "protocolVersion": "2025-06-18",
-        "hasTools": true
-      },
-      "real_tool_count": 25,
-      "real_tool_names": [
-        "browser_close",
-        "browser_resize",
-        "browser_console_messages",
-        "browser_handle_dialog",
-        "browser_emulate_media",
-        "browser_evaluate",
-        "browser_file_upload",
-        "browser_drop",
-        "browser_find",
-        "browser_fill_form",
-        "browser_press_key",
-        "browser_type",
-        "browser_navigate",
-        "browser_navigate_back",
-        "browser_network_requests",
-        "browser_network_request",
-        "browser_run_code_unsafe",
-        "browser_take_screenshot",
-        "browser_snapshot",
-        "browser_click",
-        "browser_drag",
-        "browser_hover",
-        "browser_select_option",
-        "browser_tabs",
-        "browser_wait_for"
-      ],
-      "schema_bytes": 21199,
-      "approx_tokens": 5889,
-      "readme_tool_count": 21,
-      "command": "npx @playwright/mcp@latest",
-      "error": null,
-      "stderr": ""
     }
   ]
 }

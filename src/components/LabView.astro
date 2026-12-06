@@ -1,15 +1,17 @@
 ---
 /**
- * 实测页：展示真机 MCP 协议握手的结果。
+ * 实测档案库（/lab/）。
  *
- * 与旧版的关键区别：数据来自 `initialize + tools/list` 的真实响应
- * （scripts/radar/probe-mcp.mjs → data/lab/<slug>.json → lab.json），
- * 不是解析 README 得到的推测值。
+ * 设计原则：**累计保留，不清空**。
+ * 每一条实测都是能长期吃搜索流量的资产 —— 每天新测 1–3 个，档案越攒越厚。
+ * 顶部高亮「今日新测」，下面列出累计实测过的全部项目（按最近实测倒序），
+ * 每行同时链向 /lab/<slug>/（实测详情）与 /p/<slug>/（项目详情）。
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { ui, projectHref, type Lang } from '../i18n/site';
+import { ui, projectHref, labHref, categoryLabel, type Lang } from '../i18n/site';
 import { LAB_UI } from '../i18n/lab';
+import { localized } from '../lib/registry';
 import { mdInline } from '../lib/md';
 
 interface Props {
@@ -25,16 +27,29 @@ interface Sample {
   repo: string;
   ok: boolean;
   phase?: string | null;
+  probed_at: string;
+  first_probed_at?: string;
+  probe_count?: number;
   elapsed_ms: number;
   serverInfo?: { name: string | null; version: string | null; protocolVersion: string | null } | null;
   real_tool_count: number | null;
   readme_tool_count: number | null;
   schema_bytes: number | null;
   approx_tokens: number | null;
+  real_tool_names?: string[];
   error?: string | null;
+  history?: { probed_at: string; real_tool_count: number | null; ok: boolean }[];
 }
 
-let lab: { generated_at: string; samples: Sample[]; summary?: Record<string, number | null> } | null = null;
+interface LabFile {
+  generated_at: string;
+  summary?: Record<string, number | null>;
+  todayProbed?: string[];
+  changes?: { slug: string; repo: string; at: string; diffs: { field: string; from: unknown; to: unknown }[] }[];
+  samples: Sample[];
+}
+
+let lab: LabFile | null = null;
 try {
   lab = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'lab.json'), 'utf8'));
 } catch {
@@ -42,6 +57,8 @@ try {
 }
 
 const samples = lab?.samples ?? [];
+const todayProbed = new Set(lab?.todayProbed ?? []);
+const changes = lab?.changes ?? [];
 const okCount = samples.filter((s) => s.ok).length;
 const mismatch = samples.filter(
   (s) => typeof s.real_tool_count === 'number' && s.readme_tool_count != null && s.real_tool_count !== s.readme_tool_count
@@ -50,10 +67,12 @@ const ratios = samples
   .filter((s) => s.ok && s.real_tool_count && s.approx_tokens)
   .map((s) => (s.approx_tokens as number) / (s.real_tool_count as number));
 const avgTok = ratios.length ? Math.round(ratios.reduce((a, b) => a + b, 0) / ratios.length) : null;
-
 const generated = lab?.generated_at ? new Date(lab.generated_at).toISOString().slice(0, 10) : null;
 
 const fmtNum = (n: number | null) => (n == null ? '—' : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
+const day = (iso: string) => String(iso).slice(0, 10);
+
+const todaySamples = samples.filter((s) => todayProbed.has(s.slug));
 ---
 <section class="hero">
   <h1>{l.h1}</h1>
@@ -65,6 +84,36 @@ const fmtNum = (n: number | null) => (n == null ? '—' : n >= 1000 ? `${(n / 10
   <p class="muted">{l.empty}</p>
 ) : (
   <>
+    {todaySamples.length > 0 && (
+      <section class="lab-today">
+        <h2 class="sec">
+          {l.todayTitle}
+          <span class="n">{todaySamples.length}</span>
+        </h2>
+        <div class="grid">
+          {todaySamples.map((s) => {
+            const text = localized(s.slug, lang);
+            return (
+              <a class="lab-today-card" href={labHref(s.slug, lang)}>
+                <div class="lab-today-head">
+                  <b>{s.repo}</b>
+                  <span class={s.ok ? 'conf-yes' : 'conf-no'}>{s.ok ? l.ok : l.fail}</span>
+                </div>
+                <p class="lab-today-line">
+                  <strong>{s.real_tool_count ?? '—'}</strong> tools
+                  {s.readme_tool_count != null && s.real_tool_count !== s.readme_tool_count && (
+                    <em>（README {s.readme_tool_count}）</em>
+                  )}
+                  · ≈{fmtNum(s.approx_tokens)} tok · {s.elapsed_ms}ms
+                </p>
+                {text?.one_liner && <p class="muted lab-today-desc">{text.one_liner}</p>}
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
     <h2 class="sec">{l.summaryTitle}</h2>
     <div class="why">
       {l.summary({ total: samples.length, ok: okCount, failed: samples.length - okCount, mismatch, avgTok }).map((s) => (
@@ -72,7 +121,10 @@ const fmtNum = (n: number | null) => (n == null ? '—' : n >= 1000 ? `${(n / 10
       ))}
     </div>
 
-    <h2 class="sec">{l.tableTitle}</h2>
+    <h2 class="sec">
+      {l.allTitle}
+      <span class="n">{samples.length}</span>
+    </h2>
     <div class="table-scroll">
       <table class="daily-table">
         <thead>
@@ -84,29 +136,30 @@ const fmtNum = (n: number | null) => (n == null ? '—' : n >= 1000 ? `${(n / 10
             <th class="col-num">{l.cols.schema}</th>
             <th class="col-num">{l.cols.tokens}</th>
             <th class="col-num">{l.cols.ms}</th>
+            <th class="col-num">#</th>
           </tr>
         </thead>
         <tbody>
           {samples.map((s) => {
-            const short = s.repo.split('/')[1] ?? s.repo;
-            const differ = typeof s.real_tool_count === 'number' && s.readme_tool_count != null && s.real_tool_count !== s.readme_tool_count;
+            const differ =
+              typeof s.real_tool_count === 'number' && s.readme_tool_count != null && s.real_tool_count !== s.readme_tool_count;
+            const isToday = todayProbed.has(s.slug);
             return (
               <tr>
                 <td class="col-proj">
-                  <a href={projectHref(s.slug, lang)}>{s.repo}</a>
+                  <a href={labHref(s.slug, lang)}>{s.repo}</a>
+                  {isToday && <span class="tier tier-a">NEW</span>}
+                  <span class="lab-date">{day(s.probed_at)}</span>
                 </td>
-                <td>
-                  <span class={s.ok ? 'conf-yes' : 'conf-no'}>{s.ok ? l.ok : l.fail}</span>
-                </td>
-                <td class="col-num">
-                  <strong>{s.real_tool_count ?? '—'}</strong>
-                </td>
+                <td><span class={s.ok ? 'conf-yes' : 'conf-no'}>{s.ok ? l.ok : l.fail}</span></td>
+                <td class="col-num"><strong>{s.real_tool_count ?? '—'}</strong></td>
                 <td class="col-num">
                   {differ ? <span class="conf-no">{s.readme_tool_count}</span> : <span class="muted">{s.readme_tool_count ?? '—'}</span>}
                 </td>
                 <td class="col-num">{fmtNum(s.schema_bytes)}</td>
                 <td class="col-num">{fmtNum(s.approx_tokens)}</td>
                 <td class="col-num">{s.elapsed_ms}ms</td>
+                <td class="col-num muted">{s.probe_count ?? 1}</td>
               </tr>
             );
           })}
@@ -114,6 +167,25 @@ const fmtNum = (n: number | null) => (n == null ? '—' : n >= 1000 ? `${(n / 10
       </table>
     </div>
     <p class="muted">{l.methodNote}</p>
+
+    {changes.length > 0 && (
+      <>
+        <h2 class="sec">{l.changesTitle}</h2>
+        <ul class="lab-changes">
+          {changes.slice(0, 20).map((c) => (
+            <li>
+              <a href={labHref(c.slug, lang)}>{c.repo}</a>
+              <span class="muted">{day(c.at)}</span>
+              {c.diffs.map((d) => (
+                <span class="lab-diff">
+                  {d.field === 'tools' ? l.cols.tools : l.cols.status}: {String(d.from)} → <strong>{String(d.to)}</strong>
+                </span>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
 
     <h2 class="sec">{l.findingsTitle}</h2>
     <div class="why">

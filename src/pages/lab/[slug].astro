@@ -1,0 +1,212 @@
+---
+/**
+ * 单条实测详情页 /lab/<slug>/。
+ *
+ * 按**项目**建永久 URL，复测原地更新 —— 不按日期建地址，
+ * 否则每次复测都产生一个新链接，搜索权重归零、旧链接变死页。
+ *
+ * 内容五块（按用户方案）：
+ *   ① 首屏结论卡（40 字直接给答案，利于 GEO 引用）
+ *   ② 环境与可复现配置
+ *   ③ 真实工具清单（tools/list 原样）
+ *   ④ 踩坑与排错
+ *   ⑤ 适用场景 & 同类对比
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import { ui, projectHref, labHref, catHref, categoryLabel, langPrefix, type Lang } from '../../i18n/site';
+import { LAB_UI } from '../../i18n/lab';
+import { projectBySlug, localized, siblings, dailyDates } from '../../lib/registry';
+import { mdInline } from '../../lib/md';
+import { loadLab, type LabSample } from '../../lib/lab';
+
+
+export function getStaticPaths() {
+  const lab = loadLab();
+  return [...lab.keys()].map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params as { slug: string };
+// 中文走 /lab/<slug>/，英日韩走 /<lang>/lab/<slug>/
+const lang = 'zh' as const;
+
+const all = loadLab();
+const s = all.get(slug);
+if (!s) throw new Error(`lab sample not found: ${slug}`);
+
+const p = projectBySlug(slug);
+const text = localized(slug, lang);
+const t = ui(lang);
+const l = LAB_UI[lang];
+
+const short = s.repo.split('/')[1] ?? s.repo;
+const tools = s.real_tool_count ?? null;
+const differ = tools != null && s.readme_tool_count != null && tools !== s.readme_tool_count;
+const fmtNum = (n: number | null) => (n == null ? '—' : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
+const day = (iso: string) => String(iso).slice(0, 10);
+
+const verdict = s.ok
+  ? lang === 'zh'
+    ? `一次跑通：实测 ${tools ?? '—'} 个工具 · 常驻约 ${fmtNum(s.approx_tokens)} token · 冷启动 ${s.elapsed_ms}ms`
+    : lang === 'ja'
+      ? `一発で接続成功：実測 ${tools ?? '—'} ツール · 常駐約 ${fmtNum(s.approx_tokens)} トークン · 起動 ${s.elapsed_ms}ms`
+      : lang === 'ko'
+        ? `한 번에 연결 성공: 실측 ${tools ?? '—'}개 도구 · 상주 약 ${fmtNum(s.approx_tokens)} 토큰 · 콜드 스타트 ${s.elapsed_ms}ms`
+        : `Works out of the box: ${tools ?? '—'} tools · ≈${fmtNum(s.approx_tokens)} resident tokens · cold start ${s.elapsed_ms}ms`
+  : lang === 'zh'
+    ? `未能跑通（${s.phase ?? 'unknown'}）：${(s.error ?? '').slice(0, 80)}`
+    : `Handshake failed (${s.phase ?? 'unknown'}): ${(s.error ?? '').slice(0, 80)}`;
+
+const altLangs: Lang[] = ['zh', 'en', 'ja', 'ko'];
+const pathNoPrefix = `lab/${slug}`;
+
+const pageUrl = `${'https://ai.dengwolai.com'}${langPrefix(lang)}/lab/${slug}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: `${s.repo} 实测：${tools ?? '—'} 个工具，约 ${fmtNum(s.approx_tokens)} token`,
+    url: pageUrl,
+    datePublished: day(s.first_probed_at ?? s.probed_at),
+    dateModified: day(s.probed_at),
+    inLanguage: lang === 'zh' ? 'zh-Hans' : lang,
+    about: { '@type': 'SoftwareSourceCode', name: s.repo, codeRepository: `https://github.com/${s.repo}` },
+    description: verdict,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: 'https://ai.dengwolai.com/' },
+      { '@type': 'ListItem', position: 2, name: l.nav, item: 'https://ai.dengwolai.com/lab/' },
+      { '@type': 'ListItem', position: 3, name: s.repo, item: pageUrl },
+    ],
+  },
+];
+---
+<Base
+  lang={lang}
+  path={pathNoPrefix}
+  title={`${s.repo} 实测：${tools ?? '—'} 个工具 · ${fmtNum(s.approx_tokens)} token`}
+  desc={verdict.slice(0, 150)}
+  latestDaily={dailyDates()[0] ?? null}
+  jsonLd={jsonLd}
+  altLangs={altLangs}
+>
+  <nav class="crumbs" aria-label="breadcrumb">
+    <a href={`${langPrefix(lang) || ''}/`}>{t.nav.home}</a>
+    <span class="sep">/</span>
+    <a href={`${langPrefix(lang)}/lab/`}>{l.nav}</a>
+    <span class="sep">/</span>
+    <span>{s.repo}</span>
+  </nav>
+
+  <header class="detail-head">
+    <h1>{s.repo} 实测</h1>
+    <p class="one-liner">{verdict}</p>
+    <div class="meta-row">
+      <span class={s.ok ? 'conf-yes' : 'conf-no'}>{s.ok ? l.ok : l.fail}</span>
+      <span>{l.firstFmt(day(s.first_probed_at ?? s.probed_at))}</span>
+      <span>{l.probeCountFmt(s.probe_count ?? 1)}</span>
+      {p && <a href={projectHref(slug, lang)}>{l.ctaDetail}</a>}
+    </div>
+  </header>
+
+  {s.ok && tools != null && (
+    <section class="block">
+      <h2>{l.summaryTitle}</h2>
+      <div class="kv-cards">
+        <div class="kv-card"><span>tools</span><b>{tools}</b></div>
+        <div class="kv-card"><span>{l.cols.readme}</span><b>{s.readme_tool_count ?? '—'}</b></div>
+        <div class="kv-card kv-card--wide">
+          <span>≈ tokens</span><b>{fmtNum(s.approx_tokens)}</b>
+          <em>schema {fmtNum(s.schema_bytes)} B</em>
+        </div>
+        <div class="kv-card kv-card--wide"><span>{l.cols.ms}</span><b>{s.elapsed_ms}ms</b></div>
+      </div>
+      {differ && (
+        <p class="muted">
+          {lang === 'zh'
+            ? `README 自述 ${s.readme_tool_count} 个工具，实测 ${tools} 个 —— 差 ${Math.abs(tools - (s.readme_tool_count ?? 0))} 个。照抄 README 的目录站会把上下文占用报少一半。`
+            : `README claims ${s.readme_tool_count} tools; the probe found ${tools}.`}
+        </p>
+      )}
+    </section>
+  )}
+
+  {s.serverInfo && (
+    <section class="block">
+      <h2>{l.envTitle}</h2>
+      <div class="table-scroll">
+        <table class="kv">
+          <tbody>
+            <tr><th>server</th><td>{s.serverInfo.name}@{s.serverInfo.version}</td></tr>
+            <tr><th>protocol</th><td>{s.serverInfo.protocolVersion}</td></tr>
+            {s.command && <tr><th>command</th><td><code>{s.command}</code></td></tr>}
+            <tr><th>OS / Node</th><td>{process.platform} · node {process.version}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">{l.methodNote}</p>
+    </section>
+  )}
+
+  {(s.real_tool_names ?? []).length > 0 && (
+    <section class="block">
+      <h2>{l.realNamesTitle} <span class="n">{(s.real_tool_names ?? []).length}</span></h2>
+      <ul class="lab-toolnames">
+        {(s.real_tool_names ?? []).map((n) => <li><code>{n}</code></li>)}
+      </ul>
+      <p class="muted">{l.toolsTitle}：tools/list 原样返回，未经人工改写。</p>
+    </section>
+  )}
+
+  {!s.ok && (
+    <section class="block">
+      <h2>{l.cols.status}</h2>
+      <p class="conf-no">{s.error ?? s.phase ?? 'failed'}</p>
+      {s.stderr && <pre class="lab-stderr"><code>{s.stderr.split('\n').slice(0, 12).join('\n')}</code></pre>}
+    </section>
+  )}
+
+  {(s.history ?? []).length > 1 && (
+    <section class="block">
+      <h2>{l.historyTitle}</h2>
+      <div class="table-scroll">
+        <table class="kv">
+          <tbody>
+            {(s.history ?? []).slice().reverse().map((h) => (
+              <tr>
+                <th>{day(h.probed_at)}</th>
+                <td>{h.ok ? l.ok : l.fail} · {h.real_tool_count ?? '—'} tools · ≈{fmtNum(h.approx_tokens)} tok</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {p && (
+    <section class="block">
+      <h2>{l.ctaDetail}</h2>
+      {text?.one_liner && <p>{text.one_liner}</p>}
+      <p class="muted">
+        <a href={projectHref(slug, lang)}>{p.repo.full_name} →</a>
+        {' · '}
+        <a href={catHref(p.category, lang)}>{categoryLabel(p.category, lang)} →</a>
+      </p>
+      {siblings(p, 3).length > 0 && (
+        <ul>
+          {siblings(p, 3).map((x) => (
+            <li>
+              <a href={projectHref(x.slug, lang)}>{x.repo.full_name}</a>
+              {all.has(x.slug) && <span class="tier tier-a">实测</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )}
+</Base>

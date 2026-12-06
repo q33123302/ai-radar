@@ -287,11 +287,40 @@ for (const p of picks) {
     if (r.stderr) console.log(`  stderr 前 3 行：\n${r.stderr.split('\n').slice(0, 3).map((l) => '    ' + l).join('\n')}`);
   }
 
-  // 落盘（每项目一个 json）
+  /**
+   * 落盘策略：**按项目永久保留，复测原地更新**。
+   *
+   * 每次探测往 history 里追加一条（只留最近 12 次），主字段始终是最新一次的结果。
+   * 这样 `/lab/<slug>/` 这个 URL 永久有效，复测不需要换地址，也能展示
+   * 「这个项目三个月前什么样、现在什么样」——工具数变了说明它迭代了。
+   */
+  const outFile = path.join(OUT_DIR, `${p.slug}.json`);
+  let prev = null;
+  try {
+    prev = JSON.parse(fs.readFileSync(outFile, 'utf8'));
+  } catch {
+    prev = null;
+  }
+
+  const snapshot = {
+    probed_at: new Date().toISOString(),
+    ok: r.ok,
+    phase: r.phase,
+    elapsed_ms: r.ms,
+    real_tool_count: r.tools?.count ?? null,
+    schema_bytes: r.tools?.schemaBytes ?? null,
+    approx_tokens: r.tools?.approxTokens ?? null,
+    error: r.error ?? null,
+  };
+
+  const history = [...(prev?.history ?? []), snapshot].slice(-12);
+
   const out = {
     slug: p.slug,
     repo: p.repo.full_name,
-    probed_at: new Date().toISOString(),
+    first_probed_at: prev?.first_probed_at ?? snapshot.probed_at,
+    probed_at: snapshot.probed_at,
+    probe_count: (prev?.probe_count ?? 0) + 1,
     ok: r.ok,
     phase: r.phase,
     elapsed_ms: r.ms,
@@ -304,8 +333,9 @@ for (const p of picks) {
     command: `${c.bin} ${c.args.join(' ')}`,
     error: r.error ?? null,
     stderr: r.stderr ?? '',
+    history,
   };
-  fs.writeFileSync(path.join(OUT_DIR, `${p.slug}.json`), JSON.stringify(out, null, 2));
+  fs.writeFileSync(outFile, JSON.stringify(out, null, 2));
 }
 
 console.log('\n完成。结果写入 data/lab/<slug>.json');
