@@ -52,6 +52,7 @@ const rows = [
 const probed = [pw, cd, fc].filter(Boolean).map((s) => String(s!.probed_at).slice(0, 10)).sort().pop() ?? '—';
 
 const SITE = 'https://ai.dengwolai.com';
+const altLangs: Lang[] = ['zh', 'en'];
 const pageUrl = `${SITE}/en/vs/playwright-mcp-vs-chrome-devtools-mcp/`;
 
 const title = 'Playwright vs Chrome DevTools MCP: Token & Speed Benchmark';
@@ -83,7 +84,8 @@ const jsonLd = [
   },
 ];
 ---
-<Base lang={lang} path="vs/playwright-mcp-vs-chrome-devtools-mcp" title={title} desc={desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
+<Base lang={lang} path="vs/playwright-mcp-vs-chrome-devtools-mcp" title={title} desc={desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}
+  altLangs={altLangs}>
   <nav class="crumbs" aria-label="breadcrumb">
     <a href="/en/">{t.nav.home}</a>
     <span class="sep">/</span>

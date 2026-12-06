@@ -60,4 +60,21 @@ const jsonLd = [
   noindex={cat === 'other'}
   lang={lang} path={`c/${cat}`} title={`${seo.title} — ${t.siteName}`} desc={seo.desc} latestDaily={dailyDates()[0] ?? null}>
   <ListView lang={lang} heading={seo.key} sub={seo.desc} list={list} />
+
+  {/*
+    手工对比页的内链。目前只有中/英两版 —— ja/ko 下链过去会 404，所以不给。
+    英文版占 70% 搜索量，必须和中文版一样挂上。
+  */}
+  {cat === 'browser' && (lang === 'en' || lang === 'zh') && (
+    <section class="block">
+      <h2>{lang === 'en' ? 'Head-to-head' : '横向实测'}</h2>
+      <p class="muted">
+        <a href={`${langPrefix(lang)}/vs/playwright-mcp-vs-chrome-devtools-mcp/`}>
+          {lang === 'en'
+            ? 'Playwright vs Chrome DevTools MCP: Token & Speed Benchmark →'
+            : 'Playwright vs Chrome DevTools MCP 实测：工具数、Token 与速度 →'}
+        </a>
+      </p>
+    </section>
+  )}
 </Base>

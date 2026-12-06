@@ -102,6 +102,17 @@ export function siteUrls(lang: Lang): SiteUrl[] {
     urls.push({ path: `vs/${vs.slug}`, lastmod: vs.a.last_seen, indexable: ok });
   }
 
+  /**
+   * 手工对比页：不走 vsPairs（那是自动配对），必须单独登记。
+   *
+   * 踩过的坑：写完手工页却没进 sitemap —— 因为上面只遍历 vsPairs()，
+   * 手工页不在其中，Google 永远发现不了。新增手工 /vs/ 页时记得在这里补一条。
+   * 目前只有中/英两版，所以只在 zh 和 en 下登记。
+   */
+  if (lang === 'zh' || lang === 'en') {
+    urls.push({ path: 'vs/playwright-mcp-vs-chrome-devtools-mcp', indexable: true });
+  }
+
   for (const p of projects()) {
     const text = localized(p.slug, lang);
     urls.push({
