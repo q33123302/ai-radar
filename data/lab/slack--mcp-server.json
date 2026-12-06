@@ -1,0 +1,44 @@
+{
+  "slug": "slack--mcp-server",
+  "repo": "slack/mcp-server",
+  "first_probed_at": "2026-12-06T18:14:18.593Z",
+  "probed_at": "2026-12-06T18:14:18.593Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 619,
+  "real_tool_count": 8,
+  "real_tool_names": [
+    "slack_list_channels",
+    "slack_post_message",
+    "slack_reply_to_thread",
+    "slack_add_reaction",
+    "slack_get_channel_history",
+    "slack_get_thread_replies",
+    "slack_get_users",
+    "slack_get_user_profile"
+  ],
+  "schema_bytes": 3116,
+  "exact_tokens": 681,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 681,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "(cloud batch)",
+  "error": null,
+  "stderr": "npm warn deprecated @modelcontextprotocol/server-slack@2025.4.25: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.\nStarting Slack MCP Server...\nConnecting server to transport...\nSlack MCP Server running on stdio\nReceived ListToolsRequest\n",
+  "history": [
+    {
+      "probed_at": "2026-12-06T18:14:18.593Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 619,
+      "real_tool_count": 8,
+      "schema_bytes": 3116,
+      "exact_tokens": 681,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 681,
+      "error": null
+    }
+  ]
+}

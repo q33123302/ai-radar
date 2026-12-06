@@ -19,9 +19,13 @@
     "indexnow": "node scripts/indexnow.mjs --changed",
     "deploy": "wrangler pages deploy dist --project-name=ai-radar --branch=main",
     "lab:server": "node scripts/radar/run-on-instabox.mjs --batch",
-    "lab:merge": "node scripts/radar/lab-merge.mjs",
+    "lab:merge": "node scripts/radar/merge-cloud-batch.mjs",
     "gate": "node scripts/radar/gate-build.mjs",
-    "build:gated": "npm run build && npm run gate"
+    "build:gated": "npm run build && npm run gate",
+    "probe:cloud": "node scripts/radar/probe-cloud.mjs",
+    "probe:batch": "node scripts/radar/run-batch-cloud.mjs",
+    "lab:rebuild": "node scripts/radar/build-lab-json.mjs",
+    "lab:publish": "npm run lab:rebuild && npm run build:gated"
   },
   "dependencies": {
     "astro": "^5.1.0",
