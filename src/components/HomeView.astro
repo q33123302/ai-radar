@@ -86,12 +86,18 @@ const top = (today.length ? today : all)
 <section>
   <h2 class="sec">{t.home.catTitle}</h2>
   <div class="cats">
-    {[...cats.entries()].map(([cat, list]) => (
-      <a href={catHref(cat, lang)}>
-        {categoryLabel(cat, lang)}
-        <span class="n">{list.length}</span>
-      </a>
-    ))}
+    {/*
+      隐藏 other：它是「无法归类」的兜底桶，不是真实品类。没人会搜「其他 MCP」，
+      挂在首页只会稀释专业感。页面本身保留（noindex），站内仍可通过筛选到达。
+    */}
+    {[...cats.entries()]
+      .filter(([cat]) => cat !== 'other')
+      .map(([cat, list]) => (
+        <a href={catHref(cat, lang)}>
+          {categoryLabel(cat, lang)}
+          <span class="n">{list.length}</span>
+        </a>
+      ))}
   </div>
 </section>
 

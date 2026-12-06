@@ -17,7 +17,11 @@ export const CLIENT_LABEL: Record<string, string> = {
   vscode: 'VS Code',
   cline: 'Cline',
   windsurf: 'Windsurf',
-  cli: 'CLI / Codex',
+  /**
+   * `cli` 是「任意命令行客户端」的统称，已有独立的 `/for/codex/` 页面，
+   * 所以这里不能写 "CLI / Codex" —— 会和 Codex 入口撞名、让用户以为点重了。
+   */
+  cli: 'CLI 通用',
   codex: 'Codex',
   'gemini-cli': 'Gemini CLI',
 };
