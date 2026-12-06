@@ -1,96 +1,119 @@
 ---
-/** 实测页：读 data/lab.json，渲染逐条结果与汇总。 */
+/**
+ * 实测页：展示真机 MCP 协议握手的结果。
+ *
+ * 与旧版的关键区别：数据来自 `initialize + tools/list` 的真实响应
+ * （scripts/radar/probe-mcp.mjs → data/lab/<slug>.json → lab.json），
+ * 不是解析 README 得到的推测值。
+ */
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Lang } from '../i18n/site';
+import { ui, projectHref, type Lang } from '../i18n/site';
 import { LAB_UI } from '../i18n/lab';
 import { mdInline } from '../lib/md';
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
+
 const { lang } = Astro.props;
+const t = ui(lang);
 const l = LAB_UI[lang];
 
 interface Sample {
+  slug: string;
   repo: string;
   ok: boolean;
-  readme_len?: number;
-  configs?: number;
-  commands?: number;
-  clients?: string[];
-  transport?: string[];
-  category?: string;
-  tool_count?: number | null;
-  api_key?: boolean | null;
-  passes_gate1?: boolean;
-  passes_gate4?: boolean;
+  phase?: string | null;
+  elapsed_ms: number;
+  serverInfo?: { name: string | null; version: string | null; protocolVersion: string | null } | null;
+  real_tool_count: number | null;
+  readme_tool_count: number | null;
+  schema_bytes: number | null;
+  approx_tokens: number | null;
+  error?: string | null;
 }
 
-let data: { generated_at: string; samples: Sample[]; summary: Record<string, number> } | null = null;
+let lab: { generated_at: string; samples: Sample[]; summary?: Record<string, number | null> } | null = null;
 try {
-  data = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'data', 'lab.json'), 'utf8'));
+  lab = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'lab.json'), 'utf8'));
 } catch {
-  data = null;
+  lab = null;
 }
 
-const s = data?.summary ?? {};
-const generated = data?.generated_at ? data.generated_at.slice(0, 10) : '—';
-const summaryLines = data
-  ? l.summary({
-      total: s.total ?? 0,
-      fetched: s.fetched ?? 0,
-      withConfig: s.with_config ?? 0,
-      withCommands: s.with_commands ?? 0,
-      withClients: s.with_clients ?? 0,
-      gate4: s.gate4_pass ?? 0,
-    })
-  : [];
+const samples = lab?.samples ?? [];
+const okCount = samples.filter((s) => s.ok).length;
+const mismatch = samples.filter(
+  (s) => typeof s.real_tool_count === 'number' && s.readme_tool_count != null && s.real_tool_count !== s.readme_tool_count
+).length;
+const ratios = samples
+  .filter((s) => s.ok && s.real_tool_count && s.approx_tokens)
+  .map((s) => (s.approx_tokens as number) / (s.real_tool_count as number));
+const avgTok = ratios.length ? Math.round(ratios.reduce((a, b) => a + b, 0) / ratios.length) : null;
+
+const generated = lab?.generated_at ? new Date(lab.generated_at).toISOString().slice(0, 10) : null;
+
+const fmtNum = (n: number | null) => (n == null ? '—' : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 ---
 <section class="hero">
   <h1>{l.h1}</h1>
-  <p class="lead">{l.lead}</p>
-  <p class="counter">{l.generatedFmt(generated)}</p>
+  <p class="lead" set:html={mdInline(l.lead)}></p>
+  {generated && <p class="counter">{l.generatedFmt(generated)}</p>}
 </section>
 
-{!data && <p class="muted">data/lab.json 尚未生成，先跑 <code>node scripts/radar/lab.mjs</code>。</p>}
-
-{data && (
+{samples.length === 0 ? (
+  <p class="muted">{l.empty}</p>
+) : (
   <>
     <h2 class="sec">{l.summaryTitle}</h2>
-    <ul>
-      {summaryLines.map((x) => <li>{x}</li>)}
-    </ul>
+    <div class="why">
+      {l.summary({ total: samples.length, ok: okCount, failed: samples.length - okCount, mismatch, avgTok }).map((s) => (
+        <p set:html={mdInline(s)} />
+      ))}
+    </div>
 
     <h2 class="sec">{l.tableTitle}</h2>
     <div class="table-scroll">
-      <table class="bench">
-      <thead>
-        <tr>
-          <th>{l.cols.repo}</th>
-          <th>{l.cols.readme}</th>
-          <th>{l.cols.configs}</th>
-          <th>{l.cols.commands}</th>
-          <th>{l.cols.clients}</th>
-          <th>{l.cols.category}</th>
-          <th>{l.cols.tools}</th>
-          <th>{l.cols.gate4}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.samples.map((x) => (
+      <table class="daily-table">
+        <thead>
           <tr>
-            <td><code>{x.repo}</code></td>
-            <td class="num">{x.ok ? x.readme_len?.toLocaleString() : '—'}</td>
-            <td class="num">{x.ok ? x.configs : '—'}</td>
-            <td class="num">{x.ok ? x.commands : '—'}</td>
-            <td>{x.ok ? (x.clients?.join(', ') || l.unknown) : '—'}</td>
-            <td>{x.ok ? x.category : '—'}</td>
-            <td class="num">{x.ok ? (x.tool_count ?? l.unknown) : '—'}</td>
-            <td class={x.ok && x.passes_gate4 ? 'yes' : 'no'}>{x.ok ? (x.passes_gate4 ? l.yes : l.no) : '—'}</td>
+            <th>{l.cols.repo}</th>
+            <th>{l.cols.status}</th>
+            <th class="col-num">{l.cols.tools}</th>
+            <th class="col-num">{l.cols.readme}</th>
+            <th class="col-num">{l.cols.schema}</th>
+            <th class="col-num">{l.cols.tokens}</th>
+            <th class="col-num">{l.cols.ms}</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {samples.map((s) => {
+            const short = s.repo.split('/')[1] ?? s.repo;
+            const differ = typeof s.real_tool_count === 'number' && s.readme_tool_count != null && s.real_tool_count !== s.readme_tool_count;
+            return (
+              <tr>
+                <td class="col-proj">
+                  <a href={projectHref(s.slug, lang)}>{s.repo}</a>
+                </td>
+                <td>
+                  <span class={s.ok ? 'conf-yes' : 'conf-no'}>{s.ok ? l.ok : l.fail}</span>
+                </td>
+                <td class="col-num">
+                  <strong>{s.real_tool_count ?? '—'}</strong>
+                </td>
+                <td class="col-num">
+                  {differ ? <span class="conf-no">{s.readme_tool_count}</span> : <span class="muted">{s.readme_tool_count ?? '—'}</span>}
+                </td>
+                <td class="col-num">{fmtNum(s.schema_bytes)}</td>
+                <td class="col-num">{fmtNum(s.approx_tokens)}</td>
+                <td class="col-num">{s.elapsed_ms}ms</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
+    <p class="muted">{l.methodNote}</p>
 
     <h2 class="sec">{l.findingsTitle}</h2>
     <div class="why">

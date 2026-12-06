@@ -1,139 +1,124 @@
 {
-  "generated_at": "2026-12-05T16:45:06.261Z",
-  "parser_version": "loose-json + category-v2",
+  "generated_at": "2026-12-06T06:58:21.995Z",
+  "schema": 2,
+  "method": "initialize + tools/list（真机 JSON-RPC 握手，非 README 解析）",
+  "summary": {
+    "total": 3,
+    "ok": 3,
+    "failed": 0,
+    "countMismatch": 2,
+    "avgTokensPerTool": 424
+  },
   "samples": [
     {
+      "slug": "modelcontextprotocol--servers",
       "repo": "modelcontextprotocol/servers",
+      "probed_at": "2026-12-06T06:57:18.962Z",
       "ok": true,
-      "readme_len": 10819,
-      "configs": 3,
-      "commands": 4,
-      "clients": [
-        "claude-desktop",
-        "cli"
+      "phase": "done",
+      "elapsed_ms": 4415,
+      "serverInfo": {
+        "name": "secure-filesystem-server",
+        "version": "1.0.0",
+        "protocolVersion": "2025-06-18",
+        "hasTools": true
+      },
+      "real_tool_count": 14,
+      "real_tool_names": [
+        "read_file",
+        "read_text_file",
+        "read_media_file",
+        "read_multiple_files",
+        "write_file",
+        "edit_file",
+        "create_directory",
+        "list_directory",
+        "list_directory_with_sizes",
+        "directory_tree",
+        "move_file",
+        "search_files",
+        "get_file_info",
+        "list_allowed_directories"
       ],
-      "transport": [
-        "stdio"
-      ],
-      "category": "dev-tools",
-      "tool_count": null,
-      "api_key": null,
-      "passes_gate1": true,
-      "passes_gate4": true
+      "schema_bytes": 13113,
+      "approx_tokens": 3643,
+      "readme_tool_count": 7,
+      "command": "npx -y @modelcontextprotocol/server-filesystem D:\\dsh web\\ai-radar\\data\\.probe-work",
+      "error": null,
+      "stderr": "Secure MCP Filesystem Server running on stdio\nClient does not support MCP Roots, using allowed directories set from server args: [ 'D:\\\\dsh web\\\\ai-radar\\\\data\\\\.probe-work' ]\n"
     },
     {
-      "repo": "microsoft/playwright-mcp",
-      "ok": true,
-      "readme_len": 65276,
-      "configs": 3,
-      "commands": 4,
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
-      "transport": [
-        "stdio"
-      ],
-      "category": "browser",
-      "tool_count": 72,
-      "api_key": null,
-      "passes_gate1": true,
-      "passes_gate4": true
-    },
-    {
-      "repo": "github/github-mcp-server",
-      "ok": true,
-      "readme_len": 125872,
-      "configs": 3,
-      "commands": 1,
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
-      "transport": [
-        "http"
-      ],
-      "category": "dev-tools",
-      "tool_count": 97,
-      "api_key": true,
-      "passes_gate1": true,
-      "passes_gate4": true
-    },
-    {
+      "slug": "upstash--context7",
       "repo": "upstash/context7",
+      "probed_at": "2026-12-06T06:56:47.602Z",
       "ok": true,
-      "readme_len": 8266,
-      "configs": 0,
-      "commands": 2,
-      "clients": [
-        "cursor",
-        "vscode",
-        "cline",
-        "cli"
+      "phase": "done",
+      "elapsed_ms": 6568,
+      "serverInfo": {
+        "name": "Context7",
+        "version": "4.9.5",
+        "protocolVersion": "2025-06-18",
+        "hasTools": true
+      },
+      "real_tool_count": 2,
+      "real_tool_names": [
+        "resolve-library-id",
+        "query-docs"
       ],
-      "transport": [
-        "stdio"
-      ],
-      "category": "dev-tools",
-      "tool_count": null,
-      "api_key": null,
-      "passes_gate1": true,
-      "passes_gate4": true
+      "schema_bytes": 5599,
+      "approx_tokens": 1555,
+      "readme_tool_count": 2,
+      "command": "npx -y @upstash/context7-mcp",
+      "error": null,
+      "stderr": "Context7 Documentation MCP Server v4.9.5 running on stdio\n"
     },
     {
-      "repo": "supabase-community/supabase-mcp",
+      "slug": "microsoft--playwright-mcp",
+      "repo": "microsoft/playwright-mcp",
+      "probed_at": "2026-12-06T06:57:20.522Z",
       "ok": true,
-      "readme_len": 9005,
-      "configs": 1,
-      "commands": 0,
-      "clients": [
-        "cursor",
-        "windsurf"
+      "phase": "done",
+      "elapsed_ms": 1472,
+      "serverInfo": {
+        "name": "Playwright",
+        "version": "1.66.0-alpha-2026-11-18",
+        "protocolVersion": "2025-06-18",
+        "hasTools": true
+      },
+      "real_tool_count": 25,
+      "real_tool_names": [
+        "browser_close",
+        "browser_resize",
+        "browser_console_messages",
+        "browser_handle_dialog",
+        "browser_emulate_media",
+        "browser_evaluate",
+        "browser_file_upload",
+        "browser_drop",
+        "browser_find",
+        "browser_fill_form",
+        "browser_press_key",
+        "browser_type",
+        "browser_navigate",
+        "browser_navigate_back",
+        "browser_network_requests",
+        "browser_network_request",
+        "browser_run_code_unsafe",
+        "browser_take_screenshot",
+        "browser_snapshot",
+        "browser_click",
+        "browser_drag",
+        "browser_hover",
+        "browser_select_option",
+        "browser_tabs",
+        "browser_wait_for"
       ],
-      "transport": [
-        "http"
-      ],
-      "category": "data",
-      "tool_count": null,
-      "api_key": null,
-      "passes_gate1": true,
-      "passes_gate4": true
-    },
-    {
-      "repo": "exa-labs/exa-mcp-server",
-      "ok": true,
-      "readme_len": 5463,
-      "configs": 1,
-      "commands": 0,
-      "clients": [
-        "cursor",
-        "vscode",
-        "windsurf"
-      ],
-      "transport": [
-        "http"
-      ],
-      "category": "search",
-      "tool_count": null,
-      "api_key": true,
-      "passes_gate1": true,
-      "passes_gate4": true
+      "schema_bytes": 21199,
+      "approx_tokens": 5889,
+      "readme_tool_count": 21,
+      "command": "npx @playwright/mcp@latest",
+      "error": null,
+      "stderr": ""
     }
-  ],
-  "summary": {
-    "total": 6,
-    "fetched": 6,
-    "with_config": 5,
-    "with_commands": 4,
-    "with_clients": 6,
-    "gate1_pass": 6,
-    "gate4_pass": 6
-  }
+  ]
 }

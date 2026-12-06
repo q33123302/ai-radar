@@ -42,7 +42,7 @@ export const BUILDER_UI: Record<
     clientLabel: '你的客户端',
     scenarioLabel: '你要做的事',
     resultTitleTpl: '推荐 {n} 个',
-    tokenLineTpl: '常驻上下文约 {total} token（{tools} 个 tool × {perTool} + {servers} 个 server × {serverOverhead} 基础开销）',
+    tokenLineTpl: '常驻上下文约 {total} token（{tools} 个 tool × {perTool}(实测校准) + {servers} 个 server × {serverOverhead}）',
     clients: {
       'claude-code': 'Claude Code',
       cursor: 'Cursor',
@@ -84,7 +84,7 @@ export const BUILDER_UI: Record<
     clientLabel: 'Your client',
     scenarioLabel: 'What you are doing',
     resultTitleTpl: '{n} recommended',
-    tokenLineTpl: '~{total} tokens resident ({tools} tools × {perTool} + {servers} servers × {serverOverhead} overhead)',
+    tokenLineTpl: '~{total} tokens resident ({tools} tools × {perTool} (probed) + {servers} servers × {serverOverhead})',
     clients: {
       'claude-code': 'Claude Code',
       cursor: 'Cursor',
@@ -126,7 +126,7 @@ export const BUILDER_UI: Record<
     clientLabel: 'お使いのクライアント',
     scenarioLabel: 'やりたいこと',
     resultTitleTpl: '{n} 個を推奨',
-    tokenLineTpl: '常駐コンテキスト約 {total} トークン（{tools} ツール × {perTool} ＋ {servers} サーバー × {serverOverhead}）',
+    tokenLineTpl: '常駐コンテキスト約 {total} トークン（{tools} ツール × {perTool}(実測校正) ＋ {servers} サーバー × {serverOverhead}）',
     clients: {
       'claude-code': 'Claude Code',
       cursor: 'Cursor',
@@ -168,7 +168,7 @@ export const BUILDER_UI: Record<
     clientLabel: '사용하는 클라이언트',
     scenarioLabel: '하려는 작업',
     resultTitleTpl: '{n}개 추천',
-    tokenLineTpl: '상주 컨텍스트 약 {total} 토큰 ({tools}개 도구 × {perTool} + {servers}개 서버 × {serverOverhead})',
+    tokenLineTpl: '상주 컨텍스트 약 {total} 토큰 ({tools}개 도구 × {perTool}(실측 보정) + {servers}개 서버 × {serverOverhead})',
     clients: {
       'claude-code': 'Claude Code',
       cursor: 'Cursor',

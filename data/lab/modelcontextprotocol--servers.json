@@ -1,0 +1,37 @@
+{
+  "slug": "modelcontextprotocol--servers",
+  "repo": "modelcontextprotocol/servers",
+  "probed_at": "2026-12-06T06:57:18.962Z",
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 4415,
+  "serverInfo": {
+    "name": "secure-filesystem-server",
+    "version": "1.0.0",
+    "protocolVersion": "2025-06-18",
+    "hasTools": true
+  },
+  "real_tool_count": 14,
+  "real_tool_names": [
+    "read_file",
+    "read_text_file",
+    "read_media_file",
+    "read_multiple_files",
+    "write_file",
+    "edit_file",
+    "create_directory",
+    "list_directory",
+    "list_directory_with_sizes",
+    "directory_tree",
+    "move_file",
+    "search_files",
+    "get_file_info",
+    "list_allowed_directories"
+  ],
+  "schema_bytes": 13113,
+  "approx_tokens": 3643,
+  "readme_tool_count": 7,
+  "command": "npx -y @modelcontextprotocol/server-filesystem D:\\dsh web\\ai-radar\\data\\.probe-work",
+  "error": null,
+  "stderr": "Secure MCP Filesystem Server running on stdio\nClient does not support MCP Roots, using allowed directories set from server args: [ 'D:\\\\dsh web\\\\ai-radar\\\\data\\\\.probe-work' ]\n"
+}

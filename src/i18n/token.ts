@@ -61,7 +61,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
     assumption: '有 {n} 个 server 不在我们的数据库里，按每个 5 个工具估算。',
     howTitle: '怎么估的',
     how: [
-      '**每个 tool ≈ 110 token**：MCP 工具定义包含 name、description 和完整的 JSON Schema 参数树，这部分会整段进入系统提示。',
+      '**每个 tool ≈ 250 token（真机实测校准）**：MCP 工具定义包含 name、description 和完整的 JSON Schema 参数树。2026-12-06 对 context7(2)、filesystem(14)、playwright(25) 真机握手，实测密度 236–777 token/tool，中位约 250。',
       '**每个 server 另加 40 token**：握手说明、工具清单前缀等固定开销。',
       '**超过上下文 10% 就该警惕**：200K 窗口下即 20,000 token，通常意味着 30 个以上工具，模型会开始丢细节。',
     ],
@@ -99,7 +99,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
     assumption: '{n} server(s) are not in our database; assumed 5 tools each.',
     howTitle: 'How it is estimated',
     how: [
-      '**~110 tokens per tool**: an MCP tool definition carries name, description and the full JSON Schema parameter tree, all injected into the system prompt.',
+      '**~250 tokens per tool (calibrated by real probes)**: an MCP tool definition carries name, description and the full JSON Schema parameter tree. Probed context7(2), filesystem(14), playwright(25) on 2026-12-06 — measured 236–777 tokens/tool, median ~250.',
       '**+40 tokens per server** for handshake notes and tool-list prefixes.',
       '**Above 10% of context is a red flag**: 20,000 tokens at 200K, usually 30+ tools, and the model starts dropping details.',
     ],

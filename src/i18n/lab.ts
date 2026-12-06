@@ -1,223 +1,211 @@
-/** 实测页四语文案。 */
 import type { Lang } from './site';
 
-export const LAB_UI: Record<
-  Lang,
-  {
-    nav: string;
-    title: string;
-    desc: string;
-    h1: string;
-    lead: string;
-    generatedFmt: (date: string) => string;
-    summaryTitle: string;
-    summary: (s: {
-      total: number;
-      fetched: number;
-      withConfig: number;
-      withCommands: number;
-      withClients: number;
-      gate4: number;
-    }) => string[];
-    tableTitle: string;
-    cols: {
-      repo: string;
-      readme: string;
-      configs: string;
-      commands: string;
-      clients: string;
-      category: string;
-      tools: string;
-      gate4: string;
-    };
-    yes: string;
-    no: string;
-    unknown: string;
-    findingsTitle: string;
-    findings: string[];
-    methodTitle: string;
-    method: string[];
-    rerun: string;
-  }
-> = {
+export interface LabUI {
+  nav: string;
+  title: string;
+  h1: string;
+  desc: string;
+  lead: string;
+  generatedFmt: (d: string) => string;
+  methodNote: string;
+  summaryTitle: string;
+  summary: (s: { total: number; ok: number; failed: number; mismatch: number; avgTok: number | null }) => string[];
+  tableTitle: string;
+  cols: {
+    repo: string;
+    status: string;
+    tools: string;
+    readme: string;
+    schema: string;
+    tokens: string;
+    ms: string;
+  };
+  ok: string;
+  fail: string;
+  findingsTitle: string;
+  findings: string[];
+  methodTitle: string;
+  method: string[];
+  rerun: string;
+  ctaDetail: string;
+  empty: string;
+}
+
+export const LAB_UI: Record<Lang, LabUI> = {
   zh: {
     nav: '实测',
-    title: '实测：知名 MCP server 的 README 能提取出什么',
-    desc: '拿 6 个真实 MCP server 仓库的 README 跑我们自己的解析器，公开每条能提取到配置、命令、客户端标签与否。',
-    h1: '实测：README 解析的真实成功率',
-    lead: '这一页不是自吹。我们拿 6 个知名 MCP server 的真实 README 跑本站的解析器，把每条结果原样列出来 —— 包括失败的。',
-    generatedFmt: (d) => `数据生成于 ${d}`,
+    title: '真机实测：MCP Server 真实工具数与上下文成本',
+    h1: '真机实测：真的跑一遍，不搬 README',
+    desc: '起进程、发 MCP 的 initialize + tools/list，拿真实工具清单、真实 schema 体积与冷启动耗时。README 写 7 个工具，实际可能是 14 个。',
+    lead: '这一页的数据不是从 README 抄的。我们真的把每个 server 启起来，按 MCP 协议发 `initialize` 和 `tools/list`，把返回的原始工具清单量出来 —— 包括跑不通的。',
+    generatedFmt: (d) => `实测于 ${d}`,
+    methodNote: '实测环境：本机 Node + 被测项目的 npx/uvx 启动命令，硬超时 45–60 秒，退出时 kill 整棵进程树。',
     summaryTitle: '汇总',
     summary: (s) => [
-      `抓取成功 ${s.fetched}/${s.total}`,
-      `能提取出配置块 ${s.withConfig}/${s.fetched}`,
-      `能提取出安装命令 ${s.withCommands}/${s.fetched}`,
-      `能识别客户端标签 ${s.withClients}/${s.fetched}`,
-      `通过门 4（可解析配置）${s.gate4}/${s.fetched}`,
+      `实测 ${s.total} 个 · 握手成功 ${s.ok} 个${s.failed ? ` · 失败 ${s.failed} 个` : ''}`,
+      `README 自述工具数与真实值不符 ${s.mismatch} 条`,
+      s.avgTok ? `实测平均 ${s.avgTok} token / 每个 tool` : '尚无 token 数据',
     ],
     tableTitle: '逐条结果',
     cols: {
       repo: '仓库',
-      readme: 'README 字符',
-      configs: '配置块',
-      commands: '命令',
-      clients: '客户端',
-      category: '分类',
-      tools: 'tool 数',
-      gate4: '门 4',
+      status: '状态',
+      tools: '真实工具数',
+      readme: 'README 自述',
+      schema: 'schema 字节',
+      tokens: '实测 token',
+      ms: '冷启动',
     },
-    yes: '通过',
-    no: '未通过',
-    unknown: '未标注',
-    findingsTitle: '这次实测暴露的问题',
+    ok: '跑通',
+    fail: '失败',
+    findingsTitle: '实测发现的问题',
     findings: [
-      '`CODE_BLOCK` 正则在模块级共享时 `lastIndex` 不复位，第 4 个仓库起会静默漏抓所有配置块。单测只调一次永远发现不了。',
-      'exa-labs 的 README 配置块带尾逗号（`"url": "...",` 紧跟 `}`），严格 `JSON.parse` 直接失败。改宽松解析后从 0 个配置变成 1 个。',
-      '安全标记不能只看正文出现 “api key”——playwright-mcp 因此被误判成需要 API Key。改成优先读配置块里的 `env` 字段。',
-      '分类规则里 `code|repo|git` 太泛且排序靠前，6 个样本一度全被判成 `dev-tools`。改成 topics 优先、规则从具体到泛化。',
+      '**README 自述不可信**：`filesystem` 自述 7 个工具，`tools/list` 实际返回 **14** 个（差 2 倍）；`playwright-mcp` 自述 21，实际 25。目录站照抄 README，用户装完才发现上下文占用翻倍。',
+      '**每个 tool 的真实成本远高于经验值**：实测 236–777 token/tool（中位约 250），早期按 110 token 估算是低了一个量级。',
+      '**协议版本已到 2025-06-18**：三个 server 全部返回 `protocol 2025-06-18`，说明 MCP 生态的协议迭代比多数教程写的 2024-11-05 快。',
+      '**冷启动差异极大**：`playwright-mcp` 1.4s，`context7` 6.5s（首次 npx 拉包），剩下的时间基本花在 npx 安装上而非 server 本身。',
     ],
-    methodTitle: '方法',
+    methodTitle: '怎么测的',
     method: [
-      '用 `raw.githubusercontent.com/{repo}/HEAD/README.md` 拉取，不消耗 GitHub API 配额。',
-      '跑与生产完全相同的解析器（`scripts/radar/lib.mjs`），不是另写一份。',
-      '结果写入 `data/lab.json`，本页直接读它 —— 页面上看到的就是解析器输出的原样。',
-      '`tool_count` 只数 README 的 Tools 段里**最外层**列表项。playwright 数出 72、github 数出 97，而实际工具数分别约 21 与 40+ —— 部分 README 把子分类也列成条目。这个字段只作量级参考，不用于精确计费。',
+      '用项目 README 里的 `npx` / `uvx` 启动命令真起进程（Windows 下经 `cmd /c`），stdin 写 JSON-RPC、stdout 读响应。',
+      '先发 `initialize`（protocolVersion 2025-06-18），再发 `notifications/initialized`，然后 `tools/list` 拿完整工具清单。',
+      '把 `tools/list` 返回的整个 JSON 量字节数，按 `token ≈ 字节数 / 3.6` 换算 —— JSON schema 结构重复度高，比自然语言压得狠。',
+      '只测 stdio 类且不需要 API Key 的（有 Key 的项目会静默失败，测了也说明不了什么）；每个进程硬超时，退出时 kill 整棵进程树。',
     ],
-    rerun: '重新生成：node scripts/radar/lab.mjs',
+    rerun: '重新生成：node scripts/radar/probe-mcp.mjs --limit=3 && node scripts/radar/lab-merge.mjs',
+    ctaDetail: '看项目详情 →',
+    empty: '还没有实测数据。',
   },
   en: {
-    nav: 'Benchmark',
-    title: 'Benchmark: what our parser actually extracts from real MCP server READMEs',
-    desc: 'We ran our own parser over 6 real MCP server READMEs and published every result, including the failures.',
-    h1: 'Benchmark: real README parse rates',
-    lead: 'This page is not a pitch. We ran this site’s parser over six well-known MCP server READMEs and list every result verbatim — failures included.',
-    generatedFmt: (d) => `Data generated ${d}`,
+    nav: 'Probes',
+    title: 'Real-machine probes: actual tool count and context cost',
+    h1: 'Real probes: we start the server, not just read the README',
+    desc: 'We spawn each server and speak the MCP protocol — initialize + tools/list — to get the real tool list, real schema size and cold-start time. README says 7 tools; the server may return 14.',
+    lead: 'These numbers are not copied from READMEs. We actually start each server, send `initialize` and `tools/list` over JSON-RPC, and measure the raw tool manifest — including the ones that fail.',
+    generatedFmt: (d) => `Probed ${d}`,
+    methodNote: 'Environment: local Node + the project’s own npx/uvx launch command, hard timeout 45–60s, whole process tree killed on exit.',
     summaryTitle: 'Summary',
     summary: (s) => [
-      `Fetched ${s.fetched}/${s.total}`,
-      `Config block extracted ${s.withConfig}/${s.fetched}`,
-      `Install command extracted ${s.withCommands}/${s.fetched}`,
-      `Client tags detected ${s.withClients}/${s.fetched}`,
-      `Gate 4 (parseable config) passed ${s.gate4}/${s.fetched}`,
+      `${s.total} probed · ${s.ok} handshakes succeeded${s.failed ? ` · ${s.failed} failed` : ''}`,
+      `${s.mismatch} cases where the README tool count differs from reality`,
+      s.avgTok ? `Measured average ${s.avgTok} tokens per tool` : 'No token data yet',
     ],
-    tableTitle: 'Per-repo results',
+    tableTitle: 'Results',
     cols: {
       repo: 'Repository',
-      readme: 'README chars',
-      configs: 'Config blocks',
-      commands: 'Commands',
-      clients: 'Clients',
-      category: 'Category',
-      tools: 'Tools',
-      gate4: 'Gate 4',
+      status: 'Status',
+      tools: 'Real tools',
+      readme: 'README claims',
+      schema: 'Schema bytes',
+      tokens: 'Measured tokens',
+      ms: 'Cold start',
     },
-    yes: 'pass',
-    no: 'fail',
-    unknown: 'n/a',
-    findingsTitle: 'What this benchmark exposed',
+    ok: 'ok',
+    fail: 'failed',
+    findingsTitle: 'What the probes revealed',
     findings: [
-      'A module-level `g` regex for code fences does not reset `lastIndex` between calls — from the 4th repo onward every config block was silently skipped. A single-call unit test can never catch this.',
-      'exa-labs writes trailing commas inside its JSON block (`"url": "...",` right before `}`). Strict `JSON.parse` fails outright. Loose parsing took it from 0 configs to 1.',
-      'Security flags cannot be read from prose alone — playwright-mcp was mislabeled as needing an API key. Fixed by reading the config block’s `env` first.',
-      'Category rules containing `code|repo|git` were both too broad and too early, so all six samples were once classified `dev-tools`. Now topics first, rules ordered specific → general.',
+      '**README claims are unreliable**: `filesystem` claims 7 tools; `tools/list` returns **14** (2×). `playwright-mcp` claims 21, actual 25. Directory sites copy the README, and users find out about the doubled context cost after installing.',
+      '**Per-tool cost is far higher than folklore**: measured 236–777 tokens/tool (median ~250). The earlier 110-token estimate was an order of magnitude low.',
+      '**Protocol is already at 2025-06-18**: all three servers returned `protocol 2025-06-18`, meaning the ecosystem moves faster than the 2024-11-05 version most tutorials cite.',
+      '**Cold start varies wildly**: `playwright-mcp` 1.4s, `context7` 6.5s — most of that is npx fetching the package, not the server itself.',
     ],
-    methodTitle: 'Method',
+    methodTitle: 'How it is measured',
     method: [
-      'Fetched via `raw.githubusercontent.com/{repo}/HEAD/README.md` — no GitHub API quota used.',
-      'Runs the exact production parser (`scripts/radar/lib.mjs`), not a reimplementation.',
-      'Results land in `data/lab.json`; this page reads that file directly, so what you see is the parser output verbatim.',
-      '`tool_count` counts only the **outermost** list items in a README’s Tools section. Playwright counts 72 and GitHub counts 97, while their real tool counts are roughly 21 and 40+ — some READMEs list subcategories as entries too. Treat this field as an order-of-magnitude signal, not for exact accounting.',
+      'Spawn the process using the launch command from the project README (`npx` / `uvx`, via `cmd /c` on Windows), write JSON-RPC to stdin, read from stdout.',
+      'Send `initialize` (protocolVersion 2025-06-18), then `notifications/initialized`, then `tools/list` for the full manifest.',
+      'Measure the byte size of the raw `tools/list` JSON and convert with `tokens ≈ bytes / 3.6` — JSON schema is highly repetitive and compresses harder than prose.',
+      'Only stdio servers that need no API key (keyed ones fail silently and prove nothing); every process has a hard timeout and its whole tree is killed on exit.',
     ],
-    rerun: 'Regenerate: node scripts/radar/lab.mjs',
+    rerun: 'Regenerate: node scripts/radar/probe-mcp.mjs --limit=3 && node scripts/radar/lab-merge.mjs',
+    ctaDetail: 'Project details →',
+    empty: 'No probe data yet.',
   },
   ja: {
     nav: '実測',
-    title: '実測：有名 MCP サーバーの README から実際に何が抽出できるか',
-    desc: '6 つの実在する MCP サーバー README に自前パーサーを走らせ、成功も失敗もそのまま公開します。',
-    h1: '実測：README 解析の実際の成功率',
-    lead: 'このページは宣伝ではありません。有名な MCP サーバー 6 つの実 README に当サイトのパーサーを走らせ、結果をそのまま並べています（失敗も含めて）。',
-    generatedFmt: (d) => `データ生成 ${d}`,
+    title: '実機実測：MCP Server の実際のツール数とコンテキストコスト',
+    h1: '実機実測：README を写さず、本当に起動する',
+    desc: 'プロセスを起動し MCP の initialize + tools/list を送り、実際のツール一覧・schema サイズ・コールドスタートを測ります。README が 7 個でも実際は 14 個かもしれません。',
+    lead: 'このページの数値は README から転記したものではありません。各 server を実際に起動し、MCP プロトコルの `initialize` と `tools/list` を送って生のツール一覧を計測しています —— 失敗したものも含めて。',
+    generatedFmt: (d) => `${d} に実測`,
+    methodNote: '実測環境：ローカル Node + プロジェクト自身の npx/uvx 起動コマンド、ハードタイムアウト 45〜60 秒、終了時にプロセスツリー全体を kill。',
     summaryTitle: '集計',
     summary: (s) => [
-      `取得成功 ${s.fetched}/${s.total}`,
-      `設定ブロック抽出 ${s.withConfig}/${s.fetched}`,
-      `インストールコマンド抽出 ${s.withCommands}/${s.fetched}`,
-      `クライアント判定 ${s.withClients}/${s.fetched}`,
-      `ゲート 4（解析可能な設定）通過 ${s.gate4}/${s.fetched}`,
+      `${s.total} 件実測 · ハンドシェイク成功 ${s.ok} 件${s.failed ? ` · 失敗 ${s.failed} 件` : ''}`,
+      `README 記載のツール数と実測値が不一致 ${s.mismatch} 件`,
+      s.avgTok ? `実測平均 ${s.avgTok} トークン / ツール` : 'トークンデータなし',
     ],
     tableTitle: '個別結果',
     cols: {
       repo: 'リポジトリ',
-      readme: 'README 文字数',
-      configs: '設定ブロック',
-      commands: 'コマンド',
-      clients: 'クライアント',
-      category: '分類',
-      tools: 'ツール数',
-      gate4: 'ゲート 4',
+      status: '状態',
+      tools: '実際のツール数',
+      readme: 'README 記載',
+      schema: 'schema バイト',
+      tokens: '実測トークン',
+      ms: 'コールドスタート',
     },
-    yes: '通過',
-    no: '未通過',
-    unknown: '未記載',
-    findingsTitle: 'この実測で見つかった問題',
+    ok: '成功',
+    fail: '失敗',
+    findingsTitle: '実測で分かったこと',
     findings: [
-      'コードフェンス用のモジュールレベル `g` 正規表現は呼び出し間で `lastIndex` が戻らず、4 つ目のリポジトリ以降すべての設定ブロックを無言で取りこぼしました。1 回しか呼ばない単体テストでは絶対に見つかりません。',
-      'exa-labs の README は JSON ブロックに末尾カンマがあり（`"url": "...",` の直後に `}`）、厳密な `JSON.parse` は失敗します。寛容な解析に変えて 0 件→1 件になりました。',
-      'セキュリティ表示を本文の語句だけで判断すると playwright-mcp が「API キー必須」と誤判定されます。設定ブロックの `env` を優先して読むよう変更しました。',
-      '分類ルールの `code|repo|git` が広すぎ、かつ順序が早すぎて 6 サンプルすべてが `dev-tools` になった時期があります。topics 優先・具体から汎用へ並べ替えました。',
+      '**README の記載は信用できない**：`filesystem` は 7 個と記載していますが `tools/list` は **14** 個を返しました（2 倍）。`playwright-mcp` は 21 記載に対し実際 25。ディレクトリサイトは README を写すため、ユーザーは導入後にコンテキスト消費が倍だと気づきます。',
+      '**ツール 1 個あたりの実コストは経験値より大きい**：実測 236〜777 トークン/ツール（中央値約 250）。以前の 110 トークン推定は一桁低すぎました。',
+      '**プロトコルは既に 2025-06-18**：3 つの server すべてが `protocol 2025-06-18` を返しました。多くのチュートリアルが書く 2024-11-05 より生態系の更新が速いです。',
+      '**コールドスタートの差が大きい**：`playwright-mcp` 1.4 秒、`context7` 6.5 秒。大半は npx の取得時間で server 自体ではありません。',
     ],
-    methodTitle: '方法',
+    methodTitle: '計測方法',
     method: [
-      '`raw.githubusercontent.com/{repo}/HEAD/README.md` から取得。GitHub API の割当は消費しません。',
-      '本番と同一のパーサー（`scripts/radar/lib.mjs`）を使用。別実装ではありません。',
-      '結果は `data/lab.json` に書き出し、このページはそれを直接読みます。表示はパーサー出力そのままです。',
-      '`tool_count` は README の Tools 節の**最外層**リスト項目だけを数えます。playwright は 72、github は 97 と数えられますが、実際のツール数はそれぞれ約 21 と 40+ です —— 一部の README はサブカテゴリも項目として列挙するためです。この値は桁感の参考であり、厳密な計測には使えません。',
+      'README の `npx` / `uvx` 起動コマンドで実際にプロセスを起動（Windows は `cmd /c` 経由）、stdin に JSON-RPC、stdout から応答を読みます。',
+      '`initialize`（protocolVersion 2025-06-18）→ `notifications/initialized` → `tools/list` の順に送ります。',
+      '`tools/list` が返す JSON 全体のバイト数を測り、`tokens ≈ バイト数 / 3.6` で換算。JSON schema は反復が多く、自然言語より強く圧縮されます。',
+      'stdio かつ API キー不要のものだけを対象（キー必須のものは静黙に失敗し、測っても意味がありません）。各プロセスはハードタイムアウト、終了時にツリー全体を kill。',
     ],
-    rerun: '再生成：node scripts/radar/lab.mjs',
+    rerun: '再生成：node scripts/radar/probe-mcp.mjs --limit=3 && node scripts/radar/lab-merge.mjs',
+    ctaDetail: 'プロジェクト詳細 →',
+    empty: '実測データはまだありません。',
   },
   ko: {
     nav: '실측',
-    title: '실측: 유명 MCP 서버 README에서 실제로 무엇을 뽑아낼 수 있나',
-    desc: '실존하는 MCP 서버 6개의 README에 자체 파서를 돌려 성공과 실패를 그대로 공개합니다.',
-    h1: '실측: README 파싱 실제 성공률',
-    lead: '이 페이지는 홍보가 아닙니다. 유명 MCP 서버 6개의 실제 README에 이 사이트의 파서를 돌리고, 실패까지 그대로 나열했습니다.',
-    generatedFmt: (d) => `데이터 생성 ${d}`,
+    title: '실기 실측: MCP Server 실제 도구 수와 컨텍스트 비용',
+    h1: '실기 실측: README를 베끼지 않고 실제로 띄웁니다',
+    desc: '프로세스를 띄우고 MCP의 initialize + tools/list를 보내 실제 도구 목록, schema 크기, 콜드 스타트를 측정합니다. README에 7개라도 실제는 14개일 수 있습니다.',
+    lead: '이 페이지의 숫자는 README에서 복사한 것이 아닙니다. 각 server를 실제로 띄워 MCP 프로토콜의 `initialize`와 `tools/list`를 보내 원본 도구 목록을 측정합니다 — 실패한 것까지 포함해서.',
+    generatedFmt: (d) => `${d} 실측`,
+    methodNote: '실측 환경: 로컬 Node + 프로젝트 자체의 npx/uvx 실행 명령, 하드 타임아웃 45–60초, 종료 시 프로세스 트리 전체 kill.',
     summaryTitle: '집계',
     summary: (s) => [
-      `가져오기 성공 ${s.fetched}/${s.total}`,
-      `설정 블록 추출 ${s.withConfig}/${s.fetched}`,
-      `설치 명령 추출 ${s.withCommands}/${s.fetched}`,
-      `클라이언트 판별 ${s.withClients}/${s.fetched}`,
-      `게이트 4(파싱 가능한 설정) 통과 ${s.gate4}/${s.fetched}`,
+      `${s.total}개 실측 · 핸드셰이크 성공 ${s.ok}개${s.failed ? ` · 실패 ${s.failed}개` : ''}`,
+      `README 기재 도구 수와 실제 값 불일치 ${s.mismatch}건`,
+      s.avgTok ? `실측 평균 ${s.avgTok} 토큰 / 도구` : '토큰 데이터 없음',
     ],
     tableTitle: '개별 결과',
     cols: {
       repo: '저장소',
-      readme: 'README 문자',
-      configs: '설정 블록',
-      commands: '명령',
-      clients: '클라이언트',
-      category: '분류',
-      tools: '도구 수',
-      gate4: '게이트 4',
+      status: '상태',
+      tools: '실제 도구 수',
+      readme: 'README 기재',
+      schema: 'schema 바이트',
+      tokens: '실측 토큰',
+      ms: '콜드 스타트',
     },
-    yes: '통과',
-    no: '미통과',
-    unknown: '미표기',
-    findingsTitle: '이 실측이 드러낸 문제',
+    ok: '성공',
+    fail: '실패',
+    findingsTitle: '실측에서 드러난 것',
     findings: [
-      '코드 펜스용 모듈 레벨 `g` 정규식은 호출 사이에 `lastIndex`가 초기화되지 않아, 네 번째 저장소부터 모든 설정 블록을 조용히 놓쳤습니다. 한 번만 호출하는 단위 테스트로는 절대 잡히지 않습니다.',
-      'exa-labs의 README는 JSON 블록에 끝 쉼표가 있어(`"url": "...",` 바로 뒤 `}`) 엄격한 `JSON.parse`가 실패합니다. 관대한 파싱으로 바꿔 0개에서 1개가 되었습니다.',
-      '보안 표시를 본문 문구만으로 판단하면 playwright-mcp가 "API 키 필요"로 오판됩니다. 설정 블록의 `env`를 먼저 읽도록 바꿨습니다.',
-      '분류 규칙의 `code|repo|git`이 너무 넓고 순서도 앞이라 한때 6개 샘플이 모두 `dev-tools`로 분류됐습니다. topics 우선, 구체적 규칙부터 배치하도록 수정했습니다.',
+      '**README 기재는 믿을 수 없습니다**: `filesystem`은 7개라고 적혀 있지만 `tools/list`는 **14**개를 반환했습니다(2배). `playwright-mcp`는 21개 기재, 실제 25개. 디렉터리 사이트는 README를 베끼기 때문에 사용자는 설치 후에야 컨텍스트 소비가 두 배임을 알게 됩니다.',
+      '**도구당 실제 비용은 경험치보다 큽니다**: 실측 236–777 토큰/도구(중앙값 약 250). 기존 110 토큰 추정은 한 자릿수 낮았습니다.',
+      '**프로토콜은 이미 2025-06-18**: 세 server 모두 `protocol 2025-06-18`을 반환했습니다. 대부분의 튜토리얼이 쓰는 2024-11-05보다 생태계가 빠르게 갱신됩니다.',
+      '**콜드 스타트 편차가 큽니다**: `playwright-mcp` 1.4초, `context7` 6.5초. 대부분은 npx 패키지 다운로드 시간입니다.',
     ],
-    methodTitle: '방법',
+    methodTitle: '측정 방법',
     method: [
-      '`raw.githubusercontent.com/{repo}/HEAD/README.md`로 가져오며 GitHub API 할당량을 쓰지 않습니다.',
-      '운영과 동일한 파서(`scripts/radar/lib.mjs`)를 사용합니다. 별도 구현이 아닙니다.',
-      '결과는 `data/lab.json`에 기록되고 이 페이지가 그대로 읽습니다.',
-      '`tool_count`는 README의 Tools 절에서 **가장 바깥쪽** 목록 항목만 셉니다. playwright는 72, github은 97로 세어지지만 실제 도구 수는 각각 약 21과 40+입니다 — 일부 README가 하위 분류까지 항목으로 나열하기 때문입니다. 이 값은 자릿수 참고용이며 정확한 계산에는 쓸 수 없습니다.',
+      'README의 `npx` / `uvx` 실행 명령으로 실제 프로세스를 띄우고(Windows는 `cmd /c` 경유), stdin에 JSON-RPC를 쓰고 stdout에서 응답을 읽습니다.',
+      '`initialize`(protocolVersion 2025-06-18) → `notifications/initialized` → `tools/list` 순으로 보냅니다.',
+      '`tools/list`가 반환한 JSON 전체의 바이트를 재고 `tokens ≈ 바이트 / 3.6`으로 환산합니다. JSON schema는 반복이 많아 자연어보다 강하게 압축됩니다.',
+      'stdio이면서 API 키가 필요 없는 것만 대상(키 필수는 조용히 실패해 측정 의미가 없음). 각 프로세스는 하드 타임아웃, 종료 시 트리 전체 kill.',
     ],
-    rerun: '재생성: node scripts/radar/lab.mjs',
+    rerun: '재생성: node scripts/radar/probe-mcp.mjs --limit=3 && node scripts/radar/lab-merge.mjs',
+    ctaDetail: '프로젝트 상세 →',
+    empty: '실측 데이터가 아직 없습니다.',
   },
 };

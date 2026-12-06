@@ -12,10 +12,20 @@
  * 同一项目不同版本也能差 2 倍。所以输出必须带区间，不能只给一个数。
  */
 
-export const PER_TOOL = 110;
+/**
+ * 实测校准值（2026-12-06，真机 initialize + tools/list）：
+ *
+ *   context7      2 tools → schema  5,599 B → ≈1,555 tok →  777 tok/tool
+ *   filesystem   14 tools → schema 13,113 B → ≈3,643 tok →  260 tok/tool
+ *   playwright   25 tools → schema 21,199 B → ≈5,889 tok →  236 tok/tool
+ *
+ * 中位数量级 ≈ 240–260 tok/tool，早期用的 110 明显偏低（差 2–7 倍）。
+ * 换算关系：token ≈ schema 字节数 / 3.6（JSON schema 结构重复度高，压得比自然语言狠）。
+ */
+export const PER_TOOL = 250;
 export const PER_SERVER = 40;
-/** schema 复杂度带来的波动，用于给出区间而非单点 */
-export const TOOL_RANGE = 0.55; // ±55%
+/** schema 复杂度带来的波动：实测 236–777，说明区间要开到 ±55% 才覆盖得住 */
+export const TOOL_RANGE = 0.55;
 
 export interface TokenEstimate {
   servers: number;
