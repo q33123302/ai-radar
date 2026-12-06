@@ -468,15 +468,7 @@
         "commands": [
           {
             "label": "npx",
-            "cmd": "npx skills add pascalorg/editor \\"
-          },
-          {
-            "label": "npx",
             "cmd": "npx @pascal-app/cli editor"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -d -p 3000:3000 -v pascal-data:/data \\"
           },
           {
             "label": "claude",
@@ -563,16 +555,7 @@
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http …"
-          }
-        ],
+        "commands": [],
         "configs": [
           {
             "client": "generic",
@@ -1246,10 +1229,6 @@
             "cmd": "docker run -i --rm -e FIRECRAWL_API_KEY=fc-YOUR_API_KEY ghcr.io/firecrawl/firecrawl-mcp-server:latest"
           },
           {
-            "label": "docker",
-            "cmd": "docker run --rm -p 127.0.0.1:3000:3000 \\"
-          },
-          {
             "label": "npx",
             "cmd": "npx -y firecrawl-mcp"
           }
@@ -1893,10 +1872,6 @@
           {
             "label": "docker",
             "cmd": "docker pull archestra/platform:latest"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run \\"
           }
         ],
         "configs": []
@@ -2141,10 +2116,6 @@
           {
             "label": "claude",
             "cmd": "claude mcp add --scope user pinky -- \"$PWD/build/pinky/darwin-arm64/Pinky.app/Contents/MacOS/Pinky\" mcp"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add"
           },
           {
             "label": "claude",
@@ -2551,14 +2522,6 @@
       "install": {
         "commands": [
           {
-            "label": "docker",
-            "cmd": "docker run --env-file .env \\"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run \\"
-          },
-          {
             "label": "docker-compose",
             "cmd": "docker-compose up -d postgres"
           }
@@ -2710,12 +2673,7 @@
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker.io/mxsm/rocketmq-rust-<component>:<version>",
-            "cmd": "docker.io/mxsm/rocketmq-rust-<component>:<version>"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -3028,10 +2986,6 @@
           {
             "label": "claude",
             "cmd": "claude mcp add --scope user bowel -- /Applications/bowel.app/Contents/MacOS/bowel mcp"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -d --name bowel --restart unless-stopped -p 7899:7899 -v bowel:/data \\"
           }
         ],
         "configs": []
@@ -3198,10 +3152,6 @@
       },
       "install": {
         "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run --pull always \\"
-          },
           {
             "label": "claude",
             "cmd": "claude mcp add buggregator -- buggregator mcp"
@@ -3501,16 +3451,7 @@
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run -d -p 8080:8080 \\"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -d -p 8081:8080 \\"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -3829,14 +3770,6 @@
           {
             "label": "claude",
             "cmd": "claude mcp add auto-ontology -- uvx --from git+https://github.com/gogoymh/auto-ontology-mcp auto-ontology-mcp"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx --from git+https://github.com/gogoymh/auto-ontology-mcp auto-ontology-mcp \\"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx --from git+https://github.com/gogoymh/auto-ontology-mcp --with \"psycopg[binary]\" auto-ontology-mcp \\"
           }
         ],
         "configs": [
@@ -4247,10 +4180,6 @@
           {
             "label": "claude",
             "cmd": "claude mcp add --transport http nexus http://127.0.0.1:8787/mcp --header \"Authorization: Bearer <YOUR_NEXUS_TOKEN>\""
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add"
           }
         ],
         "configs": [
@@ -4487,10 +4416,6 @@
       },
       "install": {
         "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run -d --name zeus --restart unless-stopped \\"
-          },
           {
             "label": "pip",
             "cmd": "pip install zeus-options-terminal"
@@ -4824,10 +4749,6 @@
       },
       "install": {
         "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run -d --name homebutler -p 8080:8080 -v ~/.config/homebutler:/config -v ~/.ssh:/root/.ssh:ro \\"
-          },
           {
             "label": "docker",
             "cmd": "docker exec homebutler printenv HOMEBUTLER_TOKEN   # the token, to sign in to the dashboard"
@@ -5212,12 +5133,7 @@
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run -d \\"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -7702,14 +7618,6 @@
           {
             "label": "docker",
             "cmd": "docker run -i --rm --env-file .env ghcr.io/ry-ops/proxmox-mcp-server:latest"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add proxmox \\"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -p 8811:8811 --env-file .env -e MCP_HTTP_HOST=0.0.0.0 -e MCP_AUTH_TOKEN \\"
           }
         ],
         "configs": [
@@ -11132,10 +11040,6 @@
             "cmd": "npx @openfactura/cli alta \"Mi Empresa, S.A. de C.V.\"   # imprime el id de la organización"
           },
           {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http openfactura https://openfactura.co/mcp \\"
-          },
-          {
             "label": "npx",
             "cmd": "npx @openfactura/cli login && npx @openfactura/cli mcp install --todos"
           }
@@ -11796,10 +11700,6 @@
           {
             "label": "npx",
             "cmd": "npx -y playwright-core install chromium-headless-shell"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add"
           }
         ],
         "configs": []
@@ -11963,10 +11863,6 @@
       },
       "install": {
         "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http opengmb https://your-mcp-host/mcp \\"
-          },
           {
             "label": "docker",
             "cmd": "docker compose up -d --build"
@@ -12983,14 +12879,6 @@
         "commands": [
           {
             "label": "docker",
-            "cmd": "docker run -d --name concilium-db -p 5432:5432 \\"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -d --name concilium -p 8000:8000 \\"
-          },
-          {
-            "label": "docker",
             "cmd": "docker exec -it concilium mcp-rag-api create-user --username you --role admin"
           },
           {
@@ -13720,14 +13608,6 @@
           {
             "label": "docker",
             "cmd": "docker build -t hf-studio ."
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -p 3000:3000 -v hf-studio-data:/data \\"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add"
           }
         ],
         "configs": []
@@ -13944,12 +13824,7 @@
         "needs_root": true
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http serialbot http://127.0.0.1:9633/mcp \\"
-          }
-        ],
+        "commands": [],
         "configs": [
           {
             "client": "generic",
@@ -14118,10 +13993,6 @@
           {
             "label": "docker",
             "cmd": "docker pull olostep/mcp-server"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -i --rm \\"
           },
           {
             "label": "docker",
