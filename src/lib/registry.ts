@@ -102,12 +102,25 @@ export function registry(): Registry {
 }
 
 /** 只返回会生成页面的项目（tier C 直接排除） */
+/** 对外展示的项目（列表 / 首页 / 分类 / 客户端用它）—— 排除 tier C */
 export function projects(): Project[] {
   return registry().projects.filter((p) => p.gate.passed && p.gate.tier !== 'C');
 }
 
+/**
+ * 全部项目，**含 tier C**。
+ *
+ * 只给详情页路由用。tier C 是「真实项目但不该占索引额度」，
+ * 如果连页面都不生成，那些 URL 会 404 —— 比 noindex 更糟（404 累积会拉低整站质量）。
+ * 正确做法：页面照常生成，靠 `indexable()` 返回 false 输出 noindex，
+ * 同时不进 sitemap、不出现在任何列表里。
+ */
+export function allProjects(): Project[] {
+  return registry().projects;
+}
+
 export function projectBySlug(slug: string): Project | undefined {
-  return projects().find((p) => p.slug === slug);
+  return allProjects().find((p) => p.slug === slug);
 }
 
 const i18nCache = new Map<string, LocalizedText | null>();
@@ -135,6 +148,14 @@ export function localized(slug: string, lang: Lang): LocalizedText | null {
  */
 export function indexable(p: Project, lang: Lang): boolean {
   if (p.gate.tier === 'A') return true;
+  /**
+   * tier C：明确不索引。
+   *
+   * 之前这里只判 A 和 B —— C 档会落进下面的「B 档」分支，中英文返回 true，
+   * 于是被降到 C 的非 AI 项目（音乐播放器、旅游规划器、文件启动器）仍留在 sitemap 里，
+   * 等于清库白做。C 档的含义就是「真实项目，但不该占索引额度」。
+   */
+  if (p.gate.tier === 'C') return false;
   // tier B：日/韩默认 noindex，等 GSC 有展现再改 gate.tier 转正
   if (lang === 'ja' || lang === 'ko') return false;
   return true;
@@ -234,12 +255,26 @@ export function clientProjects(client: string): Project[] {
     return all.filter((p) => (p.clients ?? []).includes('claude-desktop') || (p.clients ?? []).includes('cli'));
   }
 
-  if (client === 'codex' || client === 'gemini-cli') {
-    return all.filter((p) => {
-      if ((p.clients ?? []).includes('cli')) return true;
-      const t = p.transport ?? [];
-      return t.includes('stdio') || t.includes('http');
-    });
+  /**
+   * codex / gemini-cli：只列真 MCP + 有可复制配置的，且两者**列表必须不同**。
+   *
+   * 都用「真 MCP + 有配置」会得到两份一模一样的 119 条列表，容易被 Google
+   * 判重复内容只收一个。按传输方式切开：
+   *   codex       全部（config.toml 同时支持 stdio 的 command 和 http 的 url）
+   *   gemini-cli  只要 http/sse 远程的（它的远程字段 `httpUrl` 正是差异点）
+   * 这样 gemini-cli 剩 41 条，与 codex 的 119 条明确区分。
+   */
+  if (client === 'codex') {
+    return all.filter((p) => isTrueMcp(p) && p.install.configs.length > 0);
+  }
+
+  if (client === 'gemini-cli') {
+    return all.filter(
+      (p) =>
+        isTrueMcp(p) &&
+        p.install.configs.length > 0 &&
+        (p.transport ?? []).some((t) => t === 'http' || t === 'sse')
+    );
   }
 
   return all.filter((p) => (p.clients ?? []).includes(client));

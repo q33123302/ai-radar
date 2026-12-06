@@ -115,8 +115,15 @@ test('门 3 拦住：description 太短', () => {
 });
 
 test('门 3 拦住：description 够长但 topics 不匹配', () => {
+  // 新规则下「有真实 mcpServers 配置块」可作为放行依据，所以这个用例要去掉 configs，
+  // 模拟一个真·webpack 插件（无 MCP 配置、名字与 topics 都不含 AI 词）
   const g = evaluate(
-    goodProject({ topics: ['webpack', 'bundler'], description: 'A bundler plugin for frontend build pipelines.' }),
+    goodProject({
+      full_name: 'acme/webpack-bundler',
+      topics: ['webpack', 'bundler'],
+      description: 'A bundler plugin for frontend build pipelines.',
+      configs: [],
+    }),
     NOW
   );
   assert.equal(g.checks.substance, false);

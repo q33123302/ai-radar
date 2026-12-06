@@ -2,11 +2,11 @@
 import Base from '../../../layouts/Base.astro';
 import ProjectView from '../../../components/ProjectView.astro';
 import { ui, langPrefix, LANGS, type Lang } from '../../../i18n/site';
-import { projects, projectBySlug, localized, indexable, thinContent, dailyDates } from '../../../lib/registry';
+import { projects, projectBySlug, localized, indexable, thinContent, dailyDates , allProjects } from '../../../lib/registry';
 
 export function getStaticPaths() {
   const langs: Lang[] = ['en', 'ja', 'ko'];
-  return langs.flatMap((lang) => projects().map((p) => ({ params: { lang, slug: p.slug } })));
+  return langs.flatMap((lang) => allProjects().map((p) => ({ params: { lang, slug: p.slug } })));
 }
 
 const { lang, slug } = Astro.params as { lang: Lang; slug: string };

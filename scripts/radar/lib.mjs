@@ -426,14 +426,19 @@ export function extractToolCount(readme) {
  * 6 个真实样本全被判成 dev-tools）。
  */
 const CATEGORY_RULES = [
-  ['browser', /\b(browser|playwright|puppeteer|selenium|web\s*automation|scrap\w*)\b/i],
-  ['data', /\b(database|postgres|postgresql|mysql|sqlite|mongodb?|redis|supabase|vector\s*(db|store)|qdrant|neo4j)\b/i],
-  ['cloud', /\b(aws|azure|gcp|google\s*cloud|kubernetes|k8s|docker|terraform|cloudflare|vercel)\b/i],
-  ['productivity', /\b(notion|slack|jira|linear|calendar|gmail|outlook|obsidian|todoist)\b/i],
-  ['search', /\b(web[-_\s]?search|search[-_\s]?engine|serp|rag|retrieval|embedding|knowledge[-_\s]?base|search)\b/i],
-  ['media', /\b(image|video|audio|pdf|ocr|figma|design|screenshot)\b/i],
-  ['dev-tools', /\b(github|gitlab|pull\s*request|issue\s*tracker|code\s*review|linter|debugger|repository)\b/i],
-  ['agent', /\b(agent|orchestrat|multi-agent|autonomous|workflow)\b/i],
+  ['browser', /\b(browser|playwright|puppeteer|selenium|web\s*automation|scrap\w*|crawl\w*)\b/i],
+  ['data', /\b(database|postgres|postgresql|mysql|sqlite|mongodb?|redis|supabase|vector\s*(db|store)|qdrant|neo4j|knowledge\s*graph|memory|mem0|rag|finance|stock|trading|portfolio)\b/i],
+  ['cloud', /\b(aws|azure|gcp|google\s*cloud|kubernetes|k8s|docker|terraform|cloudflare|vercel|nas|synology|self[-_\s]?host)\b/i],
+  ['productivity', /\b(notion|slack|jira|linear|calendar|gmail|outlook|obsidian|todoist|markdown|office|docx|xlsx|note[s]?|wiki|kanban|scrumboy|meeting|email)\b/i],
+  ['search', /\b(web[-_\s]?search|search[-_\s]?engine|serp|retrieval|embedding|knowledge[-_\s]?base|search|docs?\s*search)\b/i],
+  ['media', /\b(image|video|audio|pdf|ocr|figma|design|screenshot|3d|blender|render|speech|asr|tts)\b/i],
+  /**
+   * dev-tools 提到 media/data 之后判，但覆盖范围要大 —— 全站是 GitHub 开源雷达，
+   * 结果这个分类只有 11 个项目明显不合理。把 MCP 网关/注册表、代码索引、
+   * 编辑器插件都收进来。
+   */
+  ['dev-tools', /\b(github|gitlab|pull\s*request|issue\s*tracker|code\s*review|linter|debugger|repository|codebase|code\s*index|code\s*search|mcp\s*(hub|gateway|registry)|awesome[-_\s]?mcp|editor|ide|vscode|plugin)\b/i],
+  ['agent', /\b(agent|orchestrat|multi-agent|autonomous|workflow|harness|skill)\b/i],
 ];
 
 export function detectCategory(topics, description) {

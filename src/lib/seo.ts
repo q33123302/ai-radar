@@ -129,30 +129,48 @@ export const CLIENT_CONFIG: Record<string, { path: string; syntax: string; note:
 export function clientSeo(client: string, total: number, withConfig: number, lang: Lang) {
   const name = clientLabel(client);
 
+  /**
+   * 配置文件名的正确说法：Codex 用 `config.toml`、Gemini CLI 用 `settings.json`、
+   * Claude Code 用 `.mcp.json`，其余是 `mcp.json`。
+   * 统一写 `mcp.json` 会让 Codex 用户以为找错页面。
+   */
+  const fileName =
+    client === 'codex'
+      ? 'config.toml'
+      : client === 'gemini-cli'
+        ? 'settings.json'
+        : client === 'claude-code'
+          ? '.mcp.json'
+          : client === 'claude-desktop'
+            ? 'claude_desktop_config.json'
+            : client === 'windsurf'
+              ? 'mcp_config.json'
+              : 'mcp.json';
+
   const T = {
     zh: {
-      title: `${name} 必装 MCP Server（${total} 个，${withConfig} 个可复制 mcp.json）`,
+      title: `${name} 必装 MCP Server（${total} 个，${withConfig} 个可复制 ${fileName}）`,
       desc: `${name} 能用的 MCP Server 清单：${total} 个已过质量门槛，其中 ${withConfig} 个带可直接粘贴的配置。含工具数、上下文占用与安全标记，复制即用，不用翻英文 README。`,
       h1: `${name} MCP Server 推荐清单`,
-      intro: `共 ${total} 个通过质量门槛，其中 ${withConfig} 个带可复制的 \`mcp.json\`。点卡片看配置，或用下方筛选只挑「带配置」的。`,
+      intro: `共 ${total} 个通过质量门槛，其中 ${withConfig} 个带可复制配置。点卡片看配置，或用下方筛选只挑「带配置」的。`,
     },
     en: {
       title: `Best MCP Servers for ${name} (${total} listed, ${withConfig} copy-ready)`,
-      desc: `${total} MCP servers that work with ${name}, ${withConfig} of them with a paste-ready config. Tool counts, context cost and security flags included — no need to dig through English READMEs.`,
+      desc: `${total} MCP servers that work with ${name}, ${withConfig} with a paste-ready config. Tool counts, context cost and security flags included — no need to dig through English READMEs.`,
       h1: `Best MCP Servers for ${name}`,
-      intro: `${total} servers passed the quality gates, ${withConfig} with a copy-ready \`mcp.json\`. Open a card for the config, or use the filters to show only config-ready ones.`,
+      intro: `${total} servers passed the quality gates, ${withConfig} with a copy-ready config (${fileName}). Open a card for the config, or use the filters.`,
     },
     ja: {
-      title: `${name} 向け MCP Server おすすめ（${total} 件・${withConfig} 件は設定コピー可）`,
-      desc: `${name} で使える MCP Server ${total} 件。うち ${withConfig} 件はそのまま貼れる設定付き。ツール数・コンテキスト消費・セキュリティ表示も掲載。英語 README を読み解く必要はありません。`,
+      title: `${name} 向け MCP Server おすすめ（${total} 件・${withConfig} 件は ${fileName} にコピー可）`,
+      desc: `${name} で使える MCP Server ${total} 件。うち ${withConfig} 件はそのまま貼れる設定付き。ツール数・コンテキスト消費・セキュリティ表示も掲載。`,
       h1: `${name} 向け MCP Server 一覧`,
-      intro: `品質基準を通過した ${total} 件のうち、${withConfig} 件にコピー可能な \`mcp.json\` があります。カードから設定を確認できます。`,
+      intro: `品質基準を通過した ${total} 件のうち、${withConfig} 件にコピー可能な設定（${fileName}）があります。`,
     },
     ko: {
-      title: `${name}용 MCP Server 추천 (${total}개, ${withConfig}개 설정 복사 가능)`,
-      desc: `${name}에서 쓸 수 있는 MCP Server ${total}개. 그중 ${withConfig}개는 바로 붙여넣을 수 있는 설정이 있습니다. 도구 수, 컨텍스트 소비, 보안 표시 포함 — 영어 README를 읽지 않아도 됩니다.`,
+      title: `${name}용 MCP Server 추천 (${total}개, ${withConfig}개 ${fileName} 복사 가능)`,
+      desc: `${name}에서 쓸 수 있는 MCP Server ${total}개. 그중 ${withConfig}개는 바로 붙여넣을 수 있는 설정이 있습니다.`,
       h1: `${name}용 MCP Server 목록`,
-      intro: `품질 기준을 통과한 ${total}개 중 ${withConfig}개에 복사 가능한 \`mcp.json\`이 있습니다. 카드에서 설정을 확인하세요.`,
+      intro: `품질 기준을 통과한 ${total}개 중 ${withConfig}개에 복사 가능한 설정(${fileName})이 있습니다.`,
     },
   }[lang];
 

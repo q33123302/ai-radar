@@ -33,9 +33,35 @@ export function gateActive(x, now = Date.now()) {
 }
 
 /** 门 3：非空壳 */
+/**
+ * 门 3：实质内容 + **项目本身**是 AI/MCP。
+ *
+ * 旧版只要求 `topics 命中 mcp|agent|skill|llm 之一`，太宽 —— 实测抓进来
+ * 音乐播放器、旅行规划器、无头电商、Windows 文件启动器、复古游戏机模拟器，
+ * 它们都能在 topics 里塞一个泛 AI 词。
+ *
+ * 新手准（任一成立）：
+ *   1. 仓库名里含 AI/MCP 词（按词边界，`nuclear` 不会因为叫 nuclear 就算）
+ *   2. topics **前 3 位**命中核心词（说明是作者的主打标签，不是顺带写的）
+ *   3. 能解析出真实的 mcpServers 配置块（最硬的证据）
+ */
+const NAME_AI_RE = /(^|[-_/.\s])(mcp|mcps|agent|agents|skill|skills|llm|ai|rag|claude|cursor|openai|anthropic|asr|tts|ocr|gpt|genai)([-_/.\s]|$)/i;
+const CORE_TOPIC_RE = /(^|[-_])(mcp|mcps|agent|agents|agentic|llm|ai|rag|asr|tts|ocr|skill|skills|claude|openai|anthropic|gpt|genai|prompt|embedding|a2a)([-_]|$)/;
+
 export function gateSubstance(x) {
   if ((x.description ?? '').trim().length < DESC_MIN) return false;
-  return (x.topics ?? []).some((t) => TOPIC_RE.test(t));
+
+  // 1) 仓库名
+  if (NAME_AI_RE.test(x.full_name ?? '')) return true;
+
+  // 2) topics 前 3
+  const top3 = (x.topics ?? []).slice(0, 3).map((t) => String(t).toLowerCase());
+  if (top3.some((t) => CORE_TOPIC_RE.test(t))) return true;
+
+  // 3) 真实配置块比标签硬
+  if ((x.configs ?? []).length > 0) return true;
+
+  return false;
 }
 
 /** 门 4：可解析配置 */
