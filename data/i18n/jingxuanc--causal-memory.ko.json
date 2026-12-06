@@ -1,0 +1,19 @@
+{
+  "slug": "jingxuanc--causal-memory",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:21:09.020Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "65be585a643f38ab4bf6cd7f94454cd02299896d",
+  "one_liner": "decision→outcome 인과 관계를 기록하는 MCP 메모리 계층",
+  "problem": "이것이 없으면 에이전트는 몇 번의 컨텍스트 압축 후 과거 결정의 이유를 잊고, 같은 버그를 같은 잘못된 방식으로 다시 고치고, 같은 교훈을 다시 배운다.",
+  "features": [
+    "decision→outcome 인과 엣지",
+    "압축 후에도 인과 기억 유지",
+    "억제성 활성화와 반사실"
+  ],
+  "source_quote": "An agent memory system with a causal core — and the only one that models inhibition.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

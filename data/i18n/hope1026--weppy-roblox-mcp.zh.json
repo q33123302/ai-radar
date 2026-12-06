@@ -1,0 +1,19 @@
+{
+  "slug": "hope1026--weppy-roblox-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:21:16.719Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9f4e6554fc704893f7dcd2ac60d4900ac0e1c162",
+  "one_liner": "让 AI 代理直接读写 Roblox Studio 的 MCP 服务器与插件",
+  "problem": "AI 编码代理看不到也改不了 Roblox Studio 里的 DataModel、脚本、地形和光照，只能生成需要你手动粘贴的代码片段。",
+  "features": [
+    "AI 直接创建修改实例与脚本",
+    "最多五个 Studio 窗口跨 Place 同步",
+    "资产生成上传并应用到 Place"
+  ],
+  "source_quote": "AI directly creates and modifies instances, scripts, properties, terrain, and more inside Studio, and the changes are reflected immediately in Studio and the dashboard so you can see exactly what changed.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

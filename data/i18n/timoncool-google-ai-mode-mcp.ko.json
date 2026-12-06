@@ -1,0 +1,19 @@
+{
+  "slug": "timoncool-google-ai-mode-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:24:01.122Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4d4f53d206d0f322fbacebf051347f8366ca638c",
+  "one_liner": "Google AI Mode 인용 답변을 MCP 클라이언트에 제공",
+  "problem": "이것이 없으면 에이전트가 여러 페이지를 직접 읽고 출처가 있는 답변을 얻기 위해 더 많은 토큰을 사용해야 합니다.",
+  "features": [
+    "약 3초 만에 인용 답변",
+    "API 키 불필요",
+    "탭 없이 백그라운드 실행"
+  ],
+  "source_quote": "This MCP server hands that answer to your agent: Claude asks a question, a small browser extension asks Google in your own Chrome, signed in as you, and the answer comes back as clean Markdown with citations.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

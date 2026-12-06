@@ -1,0 +1,19 @@
+{
+  "slug": "ptweezy--cronstable",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:20:32.254Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "30f735034c7aae710d6087e76511663ae18b83b5",
+  "one_liner": "为单机到集群提供带重试、告警、运行历史与工作流的任务调度器",
+  "problem": "没有它，定时任务只能靠裸 crontab 运行，失败后没有重试、没有告警，也查不到运行历史。",
+  "features": [
+    "YAML 或 crontab 定义任务",
+    "失败重试、退避与告警",
+    "Web、终端与 iOS 仪表盘"
+  ],
+  "source_quote": "cronstable is a feature-rich job scheduler and simple workflow orchestrator for anything from a single machine to a cluster,",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

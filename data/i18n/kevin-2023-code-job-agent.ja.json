@@ -1,0 +1,19 @@
+{
+  "slug": "kevin-2023-code-job-agent",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:21:31.622Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4f125395749707d9b91890c3bdd78c981d2bbfcf",
+  "one_liner": "AIエージェントに求職スキルを追加：求人採点、履歴書調整、応募入力、進捗管理と面接対策",
+  "problem": "これがないと、求人探し・応募ごとの履歴書修正・応募フォームの再入力・進捗管理・面接準備をすべて自分で行うことになる。",
+  "features": [
+    "目標に照らし求人を採点",
+    "事実を盛らず履歴書調整",
+    "応募を代行し送信前で停止"
+  ],
+  "source_quote": "Tell it what you want and it finds the roles worth your time, scores each against your goals, tailors your résumé without inventing anything, applies on company sites the way you set it (it submits, or stops at the Submit button for you), keeps your tracker current, finds someone to refer you, preps you for the loop that follows, and drills you every day on what you're weakest at.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

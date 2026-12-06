@@ -1,0 +1,19 @@
+{
+  "slug": "aileron-tech-wingbox",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:23:56.804Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6436d5deb86720de958e71cc7bb82719a5f51097",
+  "one_liner": "A local code graph that shows AI agents a change's blast radius",
+  "problem": "Without it, agents search file by file, miss files a change touches, and spend more tokens per answer.",
+  "features": [
+    "Local code graph, no model",
+    "Blast radius before edits",
+    "Agent skill and MCP server"
+  ],
+  "source_quote": "Understand a large codebase before you change it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

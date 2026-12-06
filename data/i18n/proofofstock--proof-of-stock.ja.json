@@ -1,0 +1,19 @@
+{
+  "slug": "proofofstock--proof-of-stock",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:25:54.334Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "641b50c0b4f5f56329a8cc45d95321aa76efdc89",
+  "one_liner": "AIエージェントがトークン化株式を買う前に発行体の正規コントラクトか確認する",
+  "problem": "誰でも1分で「NVIDIA」というトークンを配備でき、名前で買うエージェントは最初に見つけた類似トークンを買ってしまう。発行体自身のリストと照合する手段がない。",
+  "features": [
+    "発行体の正規コントラクトを照合",
+    "送金ルールを確認",
+    "試し買いで受取内容を確認"
+  ],
+  "source_quote": "Proof of Stock: proof before your agent buys a tokenized stock.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

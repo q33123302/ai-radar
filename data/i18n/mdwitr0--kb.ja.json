@@ -1,0 +1,19 @@
+{
+  "slug": "mdwitr0--kb",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:25:46.592Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bbf6b959e42824de232c01bc941a8227679143f6",
+  "one_liner": "AIエージェント向けGit文書管理",
+  "problem": "なければMarkdown仕様がコードから静かに乖離し、エージェントが古い障害報告を有効な規約と誤認します。",
+  "features": [
+    "単一の静的Goバイナリ",
+    "複数リポジトリの地図",
+    "仕様とコードの乖離検出"
+  ],
+  "source_quote": "It is a single static Go binary (no databases, daemons, or API keys) that teaches coding agents how to navigate, verify, and maintain plain Markdown documentation inside your workspace.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

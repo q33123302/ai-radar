@@ -1,0 +1,19 @@
+{
+  "slug": "mxsm-rocketmq-rust",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:18:19.993Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1283255cba385cd06c209eb969f236ee753a6112",
+  "one_liner": "Apache RocketMQ reimplemented in Rust for the Rust ecosystem",
+  "problem": "Without it, Rust teams must operate the JVM-based RocketMQ or hand-roll messaging and protocol work.",
+  "features": [
+    "Memory safety, no GC pauses",
+    "Tokio async services and SDK",
+    "RocketMQ protocol compatible"
+  ],
+  "source_quote": "reimplements Apache RocketMQ in Rust: the NameServer, Broker, Controller and Proxy services, an async client SDK, and the tooling to operate them.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

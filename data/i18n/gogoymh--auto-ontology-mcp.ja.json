@@ -1,17 +1,17 @@
 {
   "slug": "gogoymh--auto-ontology-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:00:59.847Z",
+  "generated_at": "2026-12-06T06:18:49.535Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fec4e7f5b55f62955eaf224c65bb9a1ce699789c",
-  "one_liner": "セマンティックレイヤーと個人知識ベースをMCPクライアントに提供",
-  "problem": "なければ、モデルはテーブル関係を推測してSQLの誤りに気づけず、個人資料の事実と出典も追跡しにくい。",
+  "readme_sha": "443540c4322e15b454f21fe641f4eefaacdd44b9",
+  "one_liner": "Auto Ontology のセマンティックレイヤーを任意の MCP クライアントに提供する",
+  "problem": "これがなければ、モデルは生のスキーマから結合や値の表記を推測し、Text-to-SQL が静かに誤る。ノートも型付きの事実や出典を持たない断片のまま残る。",
   "features": [
-    "オントロジーでSQL検証",
-    "出典付き知識ベース",
-    "LLM APIキー不要"
+    "オントロジーで SQL を検証",
+    "出典付きの個人知識ベース",
+    "LLM API キー不要"
   ],
-  "source_quote": "**Auto Ontology MCP** (`auto-ontology-mcp`) brings [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology)'s semantic layer to any MCP client, for two jobs:",
+  "source_quote": "Point it at a database, and the model you already use (Claude Code, Codex, OpenClaw, Hermes Agent, Cursor, VS Code, or the Claude and ChatGPT apps) builds business Terms, reviews joins and answers questions with SQL that the server checks against the ontology and the data.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

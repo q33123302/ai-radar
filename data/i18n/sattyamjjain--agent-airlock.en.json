@@ -1,0 +1,19 @@
+{
+  "slug": "sattyamjjain--agent-airlock",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:25:20.465Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "dddc7afa2976e7107250dd1ae17854e1295c8d72",
+  "one_liner": "In-process contract layer that strictly validates AI agent tool-call arguments with Pydantic",
+  "problem": "The LLM decides which tool to call and what to pass, and nothing checks the arguments before they reach your code. Coercion and invented parameters silently change behaviour.",
+  "features": [
+    "Pydantic V2 strict validation",
+    "Ghost-argument stripping",
+    "Self-healing fix_hints retries"
+  ],
+  "source_quote": "Strict argument validation, ghost-argument stripping, and self-healing retries — one decorator, any agent or MCP server. Pydantic-only core.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

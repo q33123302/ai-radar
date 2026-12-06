@@ -1,0 +1,19 @@
+{
+  "slug": "ashvvvvv--agent-fingerprint-browser",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:25:19.731Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1aa512c5efcfc309bc034fbc88e881183fabcea9",
+  "one_liner": "환경별로 계정을 격리하는 자체 호스팅 핑거프린트 브라우저",
+  "problem": "없으면 여러 계정이 같은 쿠키와 핑거프린트를 공유하고 환경별 프록시 출구도 분리할 수 없다.",
+  "features": [
+    "프로필별 핑거프린트 격리",
+    "환경별 sing-box 프록시",
+    "noVNC / RDP 원격 접속"
+  ],
+  "source_quote": "一个自托管在 Linux 服务器上的多环境指纹浏览器，主要用来长期维护各种需要环境隔离的账号。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

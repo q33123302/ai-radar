@@ -1,0 +1,19 @@
+{
+  "slug": "klcd--archigram",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:27:45.022Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f2c0ba065407d450c53a45955ca209868bf707d8",
+  "one_liner": "아키텍처 다이어그램을 손으로 그리지 않고 컴파일·형식 검증한다",
+  "problem": "손으로 그린 다이어그램은 코드베이스와 조용히 어긋나고, 순진한 AST·의존성·트레이스 시각화는 읽기 힘든 털뭉치를 쏟아내며, LLM에 직접 그리게 하면 토폴로지와 문법을 지어낸다.",
+  "features": [
+    "결정적 그래프 투영",
+    "런타임 동시성 트레이스 압축",
+    "5게이트 의미 검증 CLI"
+  ],
+  "source_quote": "ArchiGram's thesis is that architecture diagrams should be compiled and formally verified, not hand-drawn or freehand-prompted.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

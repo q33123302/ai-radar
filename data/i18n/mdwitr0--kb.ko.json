@@ -1,0 +1,19 @@
+{
+  "slug": "mdwitr0--kb",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:25:46.594Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bbf6b959e42824de232c01bc941a8227679143f6",
+  "one_liner": "AI 에이전트를 위한 Git 기반 문서 관리",
+  "problem": "없으면 Markdown 명세가 코드와 조용히 어긋나고, 에이전트가 오래된 장애 보고서를 유효한 규칙으로 착각합니다.",
+  "features": [
+    "단일 정적 Go 바이너리",
+    "다중 저장소 구조 매핑",
+    "명세-코드 드리프트 감지"
+  ],
+  "source_quote": "It is a single static Go binary (no databases, daemons, or API keys) that teaches coding agents how to navigate, verify, and maintain plain Markdown documentation inside your workspace.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

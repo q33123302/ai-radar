@@ -1,0 +1,19 @@
+{
+  "slug": "wimo-dev--turno",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:27:16.423Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "56ad0a47f5f4f5011d5eee12652f5e86e8f07f9f",
+  "one_liner": "切换编码助手账号时保留会话、MCP 登录与浏览器会话",
+  "problem": "没有它，换账号就得中断当前会话，每个 MCP 服务器要重新登录，浏览器登录状态也要从头再来。",
+  "features": [
+    "会话跨账号继续或分叉",
+    "MCP 登录经本地网关共享",
+    "按项目文件夹自动选账号"
+  ],
+  "source_quote": "Switch accounts. Keep everything else.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

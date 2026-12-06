@@ -1,0 +1,19 @@
+{
+  "slug": "perrylink--jevcore",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:21:21.233Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "49cc167595c6737c8e2fe6599a55c0a93d76ecd4",
+  "one_liner": "DSH と MCP ホストに型付き判断を提供し、散文ではなく校正確率を返す。",
+  "problem": "これがないと、エージェントは散文しか得られず、noul・choice・score の型付き判断や校正確率を受け取れない。",
+  "features": [
+    "型付き判断で散文を代替",
+    "校正確率を返す",
+    "既定オフライン、DSH/MCP 対応"
+  ],
+  "source_quote": "Jev is not a chat model. It answers typed questions — `noul` (yes/no), `choice`, `score` — and returns\ncalibrated probabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

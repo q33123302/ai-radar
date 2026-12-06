@@ -1,0 +1,19 @@
+{
+  "slug": "jingxuanc--causal-memory",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:21:09.020Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "65be585a643f38ab4bf6cd7f94454cd02299896d",
+  "one_liner": "decision→outcome の因果関係を記録する MCP メモリ層",
+  "problem": "これがないと、エージェントは何度かのコンテキスト圧縮の後に過去の判断理由を忘れ、同じバグを同じ間違った方法で直し、同じ教訓を学び直す。",
+  "features": [
+    "decision→outcome の因果エッジ",
+    "圧縮後も因果記憶が残る",
+    "抑制性活性化と反事実"
+  ],
+  "source_quote": "An agent memory system with a causal core — and the only one that models inhibition.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

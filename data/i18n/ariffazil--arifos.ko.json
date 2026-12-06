@@ -1,0 +1,19 @@
+{
+  "slug": "ariffazil--arifos",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:22:06.821Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2df4b32bd1c46b2613bb85f224a46ab46cc3b59f",
+  "one_liner": "AI 에이전트 실행 전에 판정하는 정책 커널",
+  "problem": "없으면 AI 에이전트가 통제된 판정, 인간 거부권, 감사 가능한 영수증 없이 중대한 행동을 실행할 수 있다.",
+  "features": [
+    "실행 전 13개 헌법 플로어 판정",
+    "인간 거부권 유지",
+    "변조 방지 영수증 기록"
+  ],
+  "source_quote": "It evaluates consequential proposals against thirteen constitutional floors *before* execution, returns a governed verdict, preserves the human veto, and records what happened as an auditable receipt.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

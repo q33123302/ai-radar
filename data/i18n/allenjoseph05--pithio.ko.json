@@ -1,0 +1,19 @@
+{
+  "slug": "allenjoseph05--pithio",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:26:29.634Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8ab3cfda05226825ae02c9dacdb6881ba091fff4",
+  "one_liner": "AI 에이전트가 읽기 전에 도구 출력을 로컬에서 압축해 토큰 절감",
+  "problem": "에이전트는 긴 터미널, API, 웹 출력을 읽으며 입력 토큰을 소모합니다. 없으면 같은 답에 더 많은 토큰이 들고 로그에서는 정답률이 떨어집니다.",
+  "features": [
+    "터미널·저장소 출력 단축",
+    "생략 내용 표시 및 조회",
+    "같은 입력은 같은 출력"
+  ],
+  "source_quote": "pithio shortens the text and data your agents read from terminals, APIs, web pages and connected tools, before the model reads it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

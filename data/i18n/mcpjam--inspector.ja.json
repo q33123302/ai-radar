@@ -1,0 +1,19 @@
+{
+  "slug": "mcpjam--inspector",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:18:04.054Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "dbef7d428cc1847e4ce5efdd2dd7fd93b5d0aa20",
+  "one_liner": "MCPサーバー向けのオープンソーステスト・評価基盤",
+  "problem": "クライアントごとにMCPサーバーの読み込み方が異なり、比較する手段がなければどこで壊れるか分からない。リグレッションが本番に漏れてしまう。",
+  "features": [
+    "クライアント横断の評価",
+    "OAuthのデバッグ",
+    "JSON-RPCの全履歴表示"
+  ],
+  "source_quote": "Interactively test tools, prompts, resources, and authorization across 18 client configurations and 170+ models.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

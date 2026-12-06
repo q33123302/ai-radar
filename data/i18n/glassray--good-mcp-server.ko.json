@@ -1,0 +1,19 @@
+{
+  "slug": "glassray--good-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:23:06.259Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b06f87de810de030348b560e235f073f52f97457",
+  "one_liner": "MCP 서버를 감사·수정·테스트해 에이전트가 올바른 도구를 쓰게 한다",
+  "problem": "MCP 서버는 사람이 시험할 때는 동작해도, 에이전트에게는 규칙이 잘리거나 도구마다 표현이 달라지고, 코드로 강제되지 않는 규칙이 남는다.",
+  "features": [
+    "22개 항목 감사, 파일·행 표시",
+    "파괴적 변경 먼저 알리고 수정",
+    "새 에이전트로 결과 테스트"
+  ],
+  "source_quote": "An agent skill that audits, fixes and tests an MCP server, so an AI agent that connects to it picks the right tool, keeps the rules that matter, and cannot do damage or read what it should not.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

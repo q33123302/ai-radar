@@ -1,0 +1,19 @@
+{
+  "slug": "claynicholson-copper-kicad-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:20:37.573Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f01a1098a6f6dcacc32fb209d5d2a0d53cc56696",
+  "one_liner": "AI 앱을 KiCad에 연결해 주문 가능한 실제 보드를 설계하는 MCP 서버",
+  "problem": "이것이 없으면 AI가 KiCad를 직접 다룰 수 없어 회로도 작성, 부품 가져오기, 배치·배선, ERC/DRC를 모두 EDA에서 수작업해야 한다.",
+  "features": [
+    "좌표 대신 네트 이름으로 핀 연결",
+    "LCSC/JLCPCB 실제 부품 검색",
+    "변경마다 ERC/DRC 재실행"
+  ],
+  "source_quote": "Copper connects your AI app to KiCad, so it can design real boards you can order: schematic, LCSC parts, PCB layout and routing, KiCad's own ERC and DRC, renders and JLCPCB fab files.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

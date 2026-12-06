@@ -1,0 +1,19 @@
+{
+  "slug": "inite-ai--inite-brain-service",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:22:36.456Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e3e13b84bc96f001abe209b0e697aae4a1cc29bd",
+  "one_liner": "AIエージェントに双時間軸の知識グラフ記憶を提供",
+  "problem": "これがなければ、有効時間と知識時間の両方を保つ記憶が持てず、競合する書き込みは以前の事実を置き換えたり COMPETING として保留したりせず、黙って上書きしてしまう。",
+  "features": [
+    "双時間軸の知識グラフ",
+    "MCP と REST の両対応",
+    "競合を意識した取り込み"
+  ],
+  "source_quote": "Open-source memory for AI agents: a bitemporal knowledge graph with provenance, over MCP and REST.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

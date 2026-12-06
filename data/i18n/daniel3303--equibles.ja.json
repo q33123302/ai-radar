@@ -1,0 +1,19 @@
+{
+  "slug": "daniel3303--equibles",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:20:16.296Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ac41c317d0a646c7912ce6ac21c9ba8096731ca4",
+  "one_liner": "AIエージェントが金融データを直接照会できる自ホスト型MCPサーバー",
+  "problem": "これがないと、SEC開示書類や保有・取引データを手作業で収集・整理してからでないと、エージェントは金融に関する質問に答えられない。",
+  "features": [
+    "SEC開示書類とXBRL財務",
+    "13F保有・インサイダー取引",
+    "Dockerで自ホスト、無料"
+  ],
+  "source_quote": "It scrapes, stores, and serves SEC filings and XBRL financials, 13F institutional holdings, insider and congressional trades, FINRA/SEC short data, FRED economic indicators, CFTC and CBOE positioning, fund filings, government contracts, and daily stock prices, and exposes them over the Model Context Protocol, so Claude, ChatGPT, Cursor, or any agent can query them directly.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

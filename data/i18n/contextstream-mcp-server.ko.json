@@ -1,0 +1,19 @@
+{
+  "slug": "contextstream-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:22:21.714Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a722e626ac8b73549278aad99b409958062145e6",
+  "one_liner": "AI 에이전트에 코드 검색·의존성 그래프·팀 결정을 제공하는 컨텍스트 플랫폼",
+  "problem": "이것이 없으면 에이전트는 코드만 알 뿐, 저장된 팀 결정과 의존성 맥락, 원격 빌드 정보를 얻지 못해 매 세션을 처음부터 시작합니다.",
+  "features": [
+    "100ms 미만 시맨틱 코드 검색",
+    "실시간 의존성 그래프",
+    "팀 결정 저장"
+  ],
+  "source_quote": "Your agent knows code. Give it the decisions, graph, and warm builds behind yours.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

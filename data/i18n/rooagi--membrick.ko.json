@@ -1,0 +1,19 @@
+{
+  "slug": "rooagi--membrick",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:19:38.286Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "35a9b903d7ed994b5d46883b52d8cae9c5c9f0ff",
+  "one_liner": "AI 코딩 에이전트를 위한 현재 유효 상태를 유지하는 로컬 영구 메모리.",
+  "problem": "없으면 에이전트가 오래된 설명과 새 설명을 섞어 어느 것이 아직 유효한지 추측해야 하며, 프로젝트 변경 후 오래된 답을 받기 쉽습니다.",
+  "features": [
+    "세션 간 결정 사항 기억",
+    "현재 근거를 오래된 정보보다 우선",
+    "에이전트 간 공유되는 로컬 메모리"
+  ],
+  "source_quote": "That is the whole point: memory that knows what is still true.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

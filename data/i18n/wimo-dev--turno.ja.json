@@ -1,0 +1,19 @@
+{
+  "slug": "wimo-dev--turno",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:27:16.425Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "56ad0a47f5f4f5011d5eee12652f5e86e8f07f9f",
+  "one_liner": "コーディングエージェントのアカウントを切り替えても会話と MCP ログインを保つ",
+  "problem": "これがないと、アカウントを変えるたびに会話の文脈が途切れ、MCP サーバーへの再ログインやブラウザのサインインし直しが必要になる。",
+  "features": [
+    "会話を別アカウントで継続・分岐",
+    "MCP ログインをゲートウェイで共有",
+    "フォルダごとにアカウント割当"
+  ],
+  "source_quote": "Switch accounts. Keep everything else.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

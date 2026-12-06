@@ -1,0 +1,19 @@
+{
+  "slug": "danielhe4rt--overthinking-canvas-rs",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:25:14.185Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f081185ad45984fd37d4092be41e56b42508f53b",
+  "one_liner": "本地存储、版本化并浏览 agent 发布的无限画布",
+  "problem": "没有它，agent 生成的画布无处保存和浏览，问题也无法定位到具体条目。",
+  "features": [
+    "MCP 校验并保存新版本",
+    "浏览器浏览并原地提问",
+    "单个 Rust 二进制与 SQLite"
+  ],
+  "source_quote": "A local daemon that stores the infinite canvases the agent generates.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

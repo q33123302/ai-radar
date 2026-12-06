@@ -1,0 +1,19 @@
+{
+  "slug": "jgravelle--jcodemunch-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:17:58.331Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "092aa84569b908e726ca9d477034e08379c881bb",
+  "one_liner": "파일 전체가 아닌 심볼 단위로 코드를 가져오는 MCP 서버",
+  "problem": "AI 에이전트가 파일 전체를 열어 저장소를 탐색하면서 불필요한 코드에 컨텍스트 창을 낭비한다.",
+  "features": [
+    "tree-sitter AST 인덱싱",
+    "함수·클래스만 정확히 조회",
+    "모든 MCP 클라이언트 지원"
+  ],
+  "source_quote": "It parses source with tree-sitter, stores structured symbol metadata (signature, kind, qualified name, summary, byte offsets) alongside raw file content in a local index, and fetches exact implementations on demand instead of re-reading files over and over.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

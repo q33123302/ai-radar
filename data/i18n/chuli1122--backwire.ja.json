@@ -1,0 +1,19 @@
+{
+  "slug": "chuli1122--backwire",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:25:25.379Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "52549e9b9830ccc10aac5344e6c52009ca13df83",
+  "one_liner": "リバースWebSocketで端末・デスクトップを遠隔操作",
+  "problem": "これがないと、LAN・NAT・コンテナ内の端末をハブ経由で安全に遠隔操作できない。",
+  "features": [
+    "FastAPI 組込み / MCP 対応",
+    "端末は外向き接続のみ",
+    "端末別トークンと権限確認"
+  ],
+  "source_quote": "**Reverse WebSocket bridge for remote terminal and desktop operations.**",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

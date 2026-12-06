@@ -1,0 +1,19 @@
+{
+  "slug": "neilberkman--ccrider",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:20:38.829Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f4db24058ba1530b6847ae293cab4d0a59fb98f6",
+  "one_liner": "把多个编码代理的会话索引进一个可搜索的数据库",
+  "problem": "会话散落在各工具的嵌套 JSON 目录里，只能手动 grep，很难找回想要的那次对话。",
+  "features": [
+    "TUI 浏览、搜索、恢复会话",
+    "全文搜索支持项目与时间过滤",
+    "MCP 服务器让代理查历史"
+  ],
+  "source_quote": "ccrider indexes Claude Code, Codex CLI, GitHub Copilot CLI, OpenCode, Pi, Antigravity (CLI, IDE, and desktop app), and Amp sessions into a single searchable database, with a TUI browser, CLI search, and an MCP server so your agent can search past sessions too.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

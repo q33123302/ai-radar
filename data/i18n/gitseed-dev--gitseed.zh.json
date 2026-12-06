@@ -1,0 +1,19 @@
+{
+  "slug": "gitseed-dev--gitseed",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:23:09.768Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3a1d5ac053beed74e62ef8e1a3b18113e31aa9b4",
+  "one_liner": "自托管控制平面，让 AI 编码代理在无 Git 凭据的沙箱中运行",
+  "problem": "没有它，AI 代理需直接持有 Git 凭据；diff 在开 PR 前也缺少密钥与受限路径的扫描，PR 没有可验证的签名回执。",
+  "features": [
+    "沙箱不持有 Git 凭据",
+    "只读代理扫描每份 diff",
+    "每个 PR 附签名回执"
+  ],
+  "source_quote": "GitSeed is a self-hosted, open-source control plane for AI coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

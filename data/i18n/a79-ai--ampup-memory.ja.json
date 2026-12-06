@@ -1,0 +1,19 @@
+{
+  "slug": "a79-ai--ampup-memory",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:27:35.545Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "40490903995903069b6317858df6e18d3d25502f",
+  "one_liner": "成功した実行から助言を学ぶ AI エージェント向けの記憶",
+  "problem": "これがないと、各タスクは毎回ゼロから始まり、以前の報酬を得た実行の知見を次のタスクの助言にできない。",
+  "features": [
+    "タスクごとにスキルを1つ返す",
+    "セッションを評価・報酬化",
+    "事実は出典付きで権限別に表示"
+  ],
+  "source_quote": "The memory for agents that gets better with use: it learns advice from the runs that went well and serves it before the next one.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

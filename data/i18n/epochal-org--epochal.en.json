@@ -1,0 +1,19 @@
+{
+  "slug": "epochal-org--epochal",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:26:13.117Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e75f5a9a27697cb20d30e3d146e109c4da9df7b3",
+  "one_liner": "Rust/Python SDKs, an MCP server and a CLI for the Epochal API, live or at a past instant.",
+  "problem": "Without it you would wrap the API yourself and have no way to pin web search, fetch and Linux sandboxes to a past instant, so later information could leak into agent tests.",
+  "features": [
+    "Live web search and fetch",
+    "Search and fetch as of a past instant",
+    "MCP server and CLI for both modes"
+  ],
+  "source_quote": "One method per API call: live web search and fetch; for the Time Portal, the same, and the raw sandbox calls",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

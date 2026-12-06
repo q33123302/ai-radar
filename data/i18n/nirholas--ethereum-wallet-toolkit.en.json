@@ -1,0 +1,19 @@
+{
+  "slug": "nirholas--ethereum-wallet-toolkit",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:23:42.521Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "34c8b9dcd0314f0e44a22efc5dbd283b6c59efa8",
+  "one_liner": "Offline Ethereum wallet toolkit: key generation, vanity addresses, message and EIP-712 signing, plus MCP servers",
+  "problem": "Without it, key generation and signing depend on networked tools and cannot be done on an air-gapped machine.",
+  "features": [
+    "Offline key and HD wallet generation",
+    "EIP-191/EIP-712 signing and verification",
+    "Five MCP servers for AI assistants"
+  ],
+  "source_quote": "A collection of Ethereum wallet tools: Python CLI utilities (`eth_toolkit.py`, `wallet.py`, `keystore.py`, `sign.py`, `transaction.py`, `typed_data.py`, `validate.py`, `vanity.py`), five Model Context Protocol (MCP) servers exposing wallet functionality to AI assistants, a fully offline single-file HTML wallet (`offline.html`), and an x402 payment facilitator.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

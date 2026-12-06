@@ -1,0 +1,19 @@
+{
+  "slug": "w1ne-labwired-core",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:20:17.905Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9e6e74bb96f7b1a280af15858c745fca10e02692",
+  "one_liner": "수정 없는 펌웨어를 모델링된 칩과 회로에서 실행",
+  "problem": "이것이 없으면 펌웨어를 실제 보드에서만 검증해야 하고, 혼합 신호 동작을 CI에서 결정적으로 재현하기 어렵다.",
+  "features": [
+    "브라우저에서 로그인 없이 실행",
+    "혼합 신호 회로와 오실로스코프",
+    "결정적 CI와 MCP 워크플로"
+  ],
+  "source_quote": "Run unmodified ARM, RISC-V, and Xtensa firmware against modeled silicon, circuits, and boards — in your browser, terminal, CI, or AI coding agent.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

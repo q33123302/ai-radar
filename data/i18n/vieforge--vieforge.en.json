@@ -1,0 +1,19 @@
+{
+  "slug": "vieforge--vieforge",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:26:29.359Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8f5573df8eeb6a6a870f14bb3a309a51f7463385",
+  "one_liner": "A 3-tier AI agent harness that cuts cloud token burn by executing code first, local LLM second, cloud last.",
+  "problem": "Without it, agents resend noisy logs, re-pay for interrupted batch jobs, and risk OOM on 8 GB GPUs.",
+  "features": [
+    "Code first, local second, cloud last",
+    "SQLite WAL checkpoints resume jobs",
+    "8 GB GPU OOM guard and log trimming"
+  ],
+  "source_quote": "Turn any consumer workstation into a **checkpointed, budget-guarded, multi-project AI execution harness**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

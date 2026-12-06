@@ -1,0 +1,19 @@
+{
+  "slug": "jackson-cmd-risk-aware-trading-agents",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:19:04.791Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2919a9d3dbfc783fb91eec54b76d3281906309bd",
+  "one_liner": "미래를 볼 수 없는 시장에서 LLM 트레이딩 에이전트를 백테스트·평가",
+  "problem": "대부분의 뉴스 백테스트는 헤드라인을 달력 날짜로 가격에 연결해, 장 마감 후 나온 헤드라인이 그 종가에 거래된다. 이 프로젝트는 헤드라인을 발행된 분에 재생하고 다음 시가에 체결한다.",
+  "features": [
+    "뉴스를 분 단위로 재생",
+    "2020/2022/2026 고정 시장",
+    "실행마다 선행 편향 점검"
+  ],
+  "source_quote": "Here every headline arrives at the minute it was published and orders fill at the next open, through three frozen markets: the 2020 crash, the 2022 bear market and 2026.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

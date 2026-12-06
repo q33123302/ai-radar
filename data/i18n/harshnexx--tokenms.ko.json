@@ -1,0 +1,19 @@
+{
+  "slug": "harshnexx--tokenms",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:26:53.432Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f05889bb02150266f66c76e8bfad931b0c389524",
+  "one_liner": "로컬에서 동작하는 MCP 서비스로, AST 색인을 통해 필요한 코드 문맥만 AI 에이전트에 제공한다.",
+  "problem": "없으면 AI 코딩 에이전트가 실제 작업 대신 파일 탐색과 반복 읽기에 토큰 예산의 상당 부분을 낭비한다.",
+  "features": [
+    "다국어 AST 파싱",
+    "하이브리드 검색",
+    "토큰 예산 기반 문맥 압축"
+  ],
+  "source_quote": "Local-First Code Intelligence and Context Management for AI Coding Agents",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

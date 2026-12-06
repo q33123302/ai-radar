@@ -1,0 +1,19 @@
+{
+  "slug": "epochal-org--epochal",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:26:13.118Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e75f5a9a27697cb20d30e3d146e109c4da9df7b3",
+  "one_liner": "Epochal API용 Rust/Python SDK, MCP 서버, CLI로 현재 또는 과거 시점 검색",
+  "problem": "없으면 API 호출을 직접 구현해야 하고, 웹 검색과 Linux 샌드박스를 과거의 한 시점에 고정해 그 이후 정보를 차단할 수 없다.",
+  "features": [
+    "실시간 웹 검색과 fetch",
+    "과거 시점 검색과 fetch",
+    "MCP 서버와 CLI 제공"
+  ],
+  "source_quote": "One method per API call: live web search and fetch; for the Time Portal, the same, and the raw sandbox calls",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

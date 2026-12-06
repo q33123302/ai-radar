@@ -1,15 +1,15 @@
 {
   "slug": "tokensafe-dev--tokensafe",
   "lang": "en",
-  "generated_at": "2026-12-05T17:05:55.692Z",
+  "generated_at": "2026-12-06T06:22:39.745Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "bc607639ca96c3266fb7e6b205f6e588f4e72177",
-  "one_liner": "Local install that cuts agent context, keeps keys on your machine, checks the running app, and gates merges.",
-  "problem": "Without it, agents re-read redundant context, waste tokens, and can push unverified changes into the main branch.",
+  "readme_sha": "0c243b890604cc807d21ede018cd89c954ea38be",
+  "one_liner": "Cuts agent reads, keeps keys local; Sextant checks the running app.",
+  "problem": "Without it, your agent reads more, keys may not stay on your machine, and the running app is not checked before done.",
   "features": [
-    "BM25 code search",
-    "Vision image downscaling",
-    "Redundant context pruning"
+    "Cuts agent reads",
+    "Keeps keys local",
+    "Sextant checks running app"
   ],
   "source_quote": "TokenSafe cuts what your agent reads and keeps your keys on your machine.",
   "quality": {

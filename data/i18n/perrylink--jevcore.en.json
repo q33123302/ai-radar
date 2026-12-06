@@ -1,0 +1,19 @@
+{
+  "slug": "perrylink--jevcore",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:21:21.232Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "49cc167595c6737c8e2fe6599a55c0a93d76ecd4",
+  "one_liner": "Typed judgments with calibrated probabilities for DSH and MCP, not prose.",
+  "problem": "Without it, an agent gets prose instead of typed noul, choice, and score answers with calibrated probabilities.",
+  "features": [
+    "Typed judgments, not prose",
+    "Calibrated probabilities",
+    "Offline by default; DSH + MCP"
+  ],
+  "source_quote": "Jev is not a chat model. It answers typed questions — `noul` (yes/no), `choice`, `score` — and returns\ncalibrated probabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

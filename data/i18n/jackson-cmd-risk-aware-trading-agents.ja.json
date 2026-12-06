@@ -1,0 +1,19 @@
+{
+  "slug": "jackson-cmd-risk-aware-trading-agents",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:19:04.789Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2919a9d3dbfc783fb91eec54b76d3281906309bd",
+  "one_liner": "未来を見られない市場でLLM取引エージェントを検証・順位付け",
+  "problem": "多くのニュース回測は見出しをカレンダー日付で価格に紐づけるため、引け後に出た見出しがその引け値で取引されてしまう。本プロジェクトは公開された分単位で見出しを再生し、翌寄りで約定させる。",
+  "features": [
+    "ニュースを分単位で再生",
+    "2020/2022/2026の固定市場",
+    "実行ごとに先読み検査"
+  ],
+  "source_quote": "Here every headline arrives at the minute it was published and orders fill at the next open, through three frozen markets: the 2020 crash, the 2022 bear market and 2026.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

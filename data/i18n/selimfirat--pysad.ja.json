@@ -1,17 +1,17 @@
 {
   "slug": "selimfirat--pysad",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:01:49.548Z",
+  "generated_at": "2026-12-06T06:19:48.757Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4922daa7da513186228bd95ab6c0e12cd1a07523",
-  "one_liner": "到着する各点を逐次採点・学習するストリーム異常検知",
-  "problem": "バッチ検出器は固定データセットでの学習が必要で、1点ずつ到着するデータをリアルタイムに採点できず、概念ドリフトにも追従できない。",
+  "readme_sha": "3535aae5053b192cf73324168811d203425447bd",
+  "one_liner": "ストリーミング異常検知。到着する各点を採点・学習し、メモリを抑えて動作。",
+  "problem": "これがないと、リアルタイムのテレメトリやログ、取引データはバッチでしか検査できず、アラートの較正やドリフト対応が難しい。",
   "features": [
-    "1点ずつ採点・学習",
-    "校正済みアラートとドリフト対応",
-    "多変量・単変量の統一API"
+    "到着ごとに採点と学習",
+    "メモリ上限付きでドリフト対応",
+    "較正アラートと逐次評価"
   ],
-  "source_quote": "PySAD scores and learns from each point as it arrives, with calibrated alerts, drift handling, and prequential evaluation—in pure Python, NumPy, SciPy, and scikit-learn.",
+  "source_quote": "PySAD scores and learns from each point as it arrives with bounded memory, calibrated alerts, drift handling, and prequential evaluation—in pure Python, NumPy, SciPy, and scikit-learn.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "mcpjam--inspector",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:18:04.054Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "dbef7d428cc1847e4ce5efdd2dd7fd93b5d0aa20",
+  "one_liner": "MCP 서버를 위한 오픈소스 테스트·평가 플랫폼",
+  "problem": "ChatGPT, Claude, Cursor 등 클라이언트마다 MCP 서버를 읽는 방식이 달라, 비교할 수단이 없으면 어디서 깨지는지 알 수 없다. 회귀가 그대로 프로덕션에 나가게 된다.",
+  "features": [
+    "클라이언트별 교차 평가",
+    "OAuth 디버깅",
+    "JSON-RPC 전체 추적"
+  ],
+  "source_quote": "Interactively test tools, prompts, resources, and authorization across 18 client configurations and 170+ models.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

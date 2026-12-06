@@ -1,0 +1,19 @@
+{
+  "slug": "needim--motioon",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:25:44.514Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fef8c7d97daec70707ee6099876b63cc8dc89fe1",
+  "one_liner": "AI 에이전트가 MCP로 편집하는 macOS 영상 편집기",
+  "problem": "이것이 없으면 에이전트가 스토리보드를 쓰고 자기 프레임을 보며 편집을 고칠 수 없어, 모든 작업을 사람이 직접 해야 한다.",
+  "features": [
+    "캔버스·인스펙터·타임라인 키프레임",
+    "에이전트가 렌더 후 자체 점검",
+    "여러 포맷 동시 내보내기"
+  ],
+  "source_quote": "You describe a video; an agent (Claude Code, Codex, or any MCP client) writes the storyboard, builds the edit, looks at its own frames and fixes what it sees",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

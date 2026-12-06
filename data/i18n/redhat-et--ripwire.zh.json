@@ -1,0 +1,19 @@
+{
+  "slug": "redhat-et--ripwire",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:18:08.988Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e5ae6b2bdb557f51b65482a50501442278b3d41a",
+  "one_liner": "为编码代理先画代码地图，少读仓库、省 token",
+  "problem": "没有它，代理必须先读仓库才能找到代码，上下文被大量消耗，改动也容易出错。",
+  "features": [
+    "确定性排序调用图",
+    "改动影响面与应跑测试",
+    "质量增量只报变差项"
+  ],
+  "source_quote": "The ripgrep of AI context. A map before your agent reads the repo — and a check on what it writes.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

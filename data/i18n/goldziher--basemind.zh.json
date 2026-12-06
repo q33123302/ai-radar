@@ -1,17 +1,17 @@
 {
   "slug": "goldziher--basemind",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:03:51.741Z",
+  "generated_at": "2026-12-06T06:20:47.419Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "05fb45debc742c4f538c62fb29c3486a5ca909b2",
-  "one_liner": "为编码 agent 提供代码、git 历史、文档与记忆的本地索引",
-  "problem": "没有它，agent 只能整文件打开和 grep，既浪费 token，也拿不到结构化的结果。",
+  "readme_sha": "4c4f2d8fb5393577051ee4526dd4a224a478bb5d",
+  "one_liner": "为编码代理提供代码、Git、文档与记忆的本地索引层",
+  "problem": "没有它，代理只能整文件打开并 grep，浪费大量 token，也缺少跨代理共享的上下文。",
   "features": [
-    "按大纲与符号读取，省 token",
-    "结果均带路径与行号",
-    "代码、git、文档、记忆同索引"
+    "符号级定位，返回文件与行号",
+    "代码、Git、文档、记忆检索",
+    "多代理共享线程与收件箱"
   ],
-  "source_quote": "An agent reads a file's outline, one symbol's body or a list of call sites instead of opening and grepping whole files.",
+  "source_quote": "The context and communication layer for coding agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

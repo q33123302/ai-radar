@@ -1,0 +1,19 @@
+{
+  "slug": "corvo-technology--corvo-nfse",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:19:13.715Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "125fc93df22308e16ed7842b28874e67225fa69b",
+  "one_liner": "自托管巴西电子发票 REST API 与 MCP 服务，覆盖 NFS-e、NF-e、NFC-e",
+  "problem": "没有它，团队需自行对接 Sefaz、保管 A1 证书并追踪开票状态；有了它，开票、计税与通知可统一走一套 API。",
+  "features": [
+    "异步开票，支持幂等重试",
+    "开票前计算 ISS 等税费",
+    "PDF/XML 存档与 webhook 通知"
+  ],
+  "source_quote": "O Corvo é uma API REST e um servidor MCP para emitir notas fiscais eletrônicas brasileiras, com foco em empresas **MEI e Simples Nacional**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "ariffazil--arifos",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:22:06.820Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2df4b32bd1c46b2613bb85f224a46ab46cc3b59f",
+  "one_liner": "AIエージェントの実行前に判断する政策カーネル",
+  "problem": "なければ、AIエージェントは統制された判定、人間の拒否権、監査可能な記録なしに重要な動作を実行し得る。",
+  "features": [
+    "実行前に13の憲法フロアで判定",
+    "人間の拒否権を保持",
+    "改ざん検知の受領記録を保存"
+  ],
+  "source_quote": "It evaluates consequential proposals against thirteen constitutional floors *before* execution, returns a governed verdict, preserves the human veto, and records what happened as an auditable receipt.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

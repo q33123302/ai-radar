@@ -1,0 +1,19 @@
+{
+  "slug": "2090-labs--forkbase",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:27:44.874Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b14f59995b20fb09d316edbd5d6fb9e499c30833",
+  "one_liner": "为自主 AI agent 提供数据分叉、策略合并与回滚的后端",
+  "problem": "agent 直接操作真实数据容易出错且难以审核。Forkbase 让每次运行在独立数据分叉上进行，并按策略或人工审核后合并。",
+  "features": [
+    "每次运行独立数据分叉",
+    "TOML 合并策略与人审",
+    "逐行撤销已合并改动"
+  ],
+  "source_quote": "An agent never writes to your data directly.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

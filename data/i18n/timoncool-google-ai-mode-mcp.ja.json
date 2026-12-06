@@ -1,0 +1,19 @@
+{
+  "slug": "timoncool-google-ai-mode-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:24:01.121Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4d4f53d206d0f322fbacebf051347f8366ca638c",
+  "one_liner": "Google AI Modeの引用付き回答をMCPクライアントへ",
+  "problem": "これがないと、エージェントは複数ページを自分で読み、引用付き回答を得るためにより多くのトークンを使います。",
+  "features": [
+    "約3秒で引用付き回答",
+    "APIキー不要",
+    "非表示フレームで実行"
+  ],
+  "source_quote": "This MCP server hands that answer to your agent: Claude asks a question, a small browser extension asks Google in your own Chrome, signed in as you, and the answer comes back as clean Markdown with citations.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "aa0101181514-tw-legal-rag",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:19:47.852Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "94b9d7433e198e49e1a649001a363d94fe85ce01",
+  "one_liner": "台湾の裁判例・法令・行政解釈を検索し引用確認するMCP/CLI",
+  "problem": "これがないと、AIツールから台湾の裁判例・法令・行政解釈を直接セマンティック検索できず、引用確認も別作業になります。",
+  "features": [
+    "裁判例検索",
+    "法令・解釈検索",
+    "引用確認"
+  ],
+  "source_quote": "Taiwan Legal RAG CLI retrieves Taiwan court judgments from Legal Detective's\npublic TLR endpoint and packages them for use with **your own AI tools**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

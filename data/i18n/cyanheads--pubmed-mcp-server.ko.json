@@ -1,0 +1,19 @@
+{
+  "slug": "cyanheads--pubmed-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:20:25.212Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b9e693a618cff52237b70f92923ba7539c091e1e",
+  "one_liner": "MCP로 PubMed/Europe PMC 검색·전문·인용·MeSH 제공",
+  "problem": "없으면 AI 클라이언트가 생의학 문헌 검색, 전문 확보, 인용 형식을 직접 처리할 수 없다.",
+  "features": [
+    "도구 12개·리소스 1개·프롬프트 1개",
+    "전문은 PMC→EPMC→Unpaywall 순 폴백",
+    "APA·BibTeX 등 인용 형식 지원"
+  ],
+  "source_quote": "Search PubMed/Europe PMC, fetch articles and full text (PMC/EPMC/Unpaywall), citations, MeSH terms via MCP. STDIO or Streamable HTTP.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

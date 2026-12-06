@@ -1,0 +1,19 @@
+{
+  "slug": "0xtaoz--brain-recall",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:24:58.276Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a4a5739dd61fad16aefdf91fbed5dc49e88cfaac",
+  "one_liner": "One shared memory for every coding agent, retrieving raw history in under a millisecond.",
+  "problem": "Without it, each agent keeps its own notes and every new session starts blank, so the same questions about past work get asked again and again.",
+  "features": [
+    "Git-versioned rules every agent loads",
+    "Raw sessions indexed, found in <1 ms",
+    "Local, zero LLM calls, no servers"
+  ],
+  "source_quote": "It works like the brain's hippocampus: it does not rewrite memories, it keeps an index of where each one lives and brings back the original when needed.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

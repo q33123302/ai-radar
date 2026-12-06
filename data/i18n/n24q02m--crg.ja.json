@@ -1,0 +1,19 @@
+{
+  "slug": "n24q02m--crg",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:21:34.033Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "15eee4d5b0f79c5cd102bd4ed53be358cb82b407",
+  "one_liner": "コードレビューを省トークン化する知識グラフ",
+  "problem": "これがないと、コードベース全体のセマンティック検索とコールグラフ解決を自前で行う必要があり、コードレビューのトークン消費が増えます。",
+  "features": [
+    "コードベースの意味検索",
+    "コールグラフ解決",
+    "レビューのトークン削減"
+  ],
+  "source_quote": "Knowledge graph for token-efficient code reviews -- semantic search and call-graph resolution across your codebase.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

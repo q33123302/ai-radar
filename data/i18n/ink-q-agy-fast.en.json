@@ -1,0 +1,19 @@
+{
+  "slug": "ink-q-agy-fast",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:18:09.901Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "c1d538111aa67b623f6a5de6a92f4690ff15f6b0",
+  "one_liner": "MCP accelerator plugin for Google Antigravity that cuts latency, token quota, and upload traffic.",
+  "problem": "Without it, Antigravity agents need more LLM turns and consume more billable token quota and upload traffic.",
+  "features": [
+    "Batched high-frequency searches",
+    "Multi-language symbol outlines",
+    "Atomic multi-file edits"
+  ],
+  "source_quote": "It cuts agent wall-clock latency, billable token quota, and upload traffic by consolidating high-frequency searches, multi-language symbol outlines, atomic multi-file edits, and build/test checks into batched local calls—and injecting a sub-50 ms workspace snapshot once per session—without patching client binaries or bypassing Antigravity's built-in safety evaluations.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

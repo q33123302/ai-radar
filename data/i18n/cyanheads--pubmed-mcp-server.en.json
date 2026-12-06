@@ -1,0 +1,19 @@
+{
+  "slug": "cyanheads--pubmed-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:20:25.208Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b9e693a618cff52237b70f92923ba7539c091e1e",
+  "one_liner": "Search PubMed/Europe PMC and fetch full text, citations, MeSH via MCP",
+  "problem": "Without it, MCP clients cannot search biomedical literature, resolve full text across sources, or format references on their own.",
+  "features": [
+    "12 tools, 1 resource, 1 prompt",
+    "Full-text fallback PMC → EPMC → Unpaywall",
+    "Citation styles APA, MLA, BibTeX, RIS, Vancouver"
+  ],
+  "source_quote": "Search PubMed/Europe PMC, fetch articles and full text (PMC/EPMC/Unpaywall), citations, MeSH terms via MCP. STDIO or Streamable HTTP.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

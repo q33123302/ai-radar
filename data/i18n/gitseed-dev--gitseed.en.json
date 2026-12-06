@@ -1,0 +1,19 @@
+{
+  "slug": "gitseed-dev--gitseed",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:23:09.769Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3a1d5ac053beed74e62ef8e1a3b18113e31aa9b4",
+  "one_liner": "Self-hosted control plane for AI coding agents in sandboxes that hold no Git credentials",
+  "problem": "Without it, agents must hold Git credentials directly, and diffs are not scanned for secrets or blocked paths before a PR is opened.",
+  "features": [
+    "Sandboxes hold no Git credentials",
+    "Read-only broker scans each diff",
+    "Ed25519-signed receipt per PR"
+  ],
+  "source_quote": "GitSeed is a self-hosted, open-source control plane for AI coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "louvain-ai-louvain-engine",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:23:22.570Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e2812ac357251e29a0f2a65803d1b64184360f92",
+  "one_liner": "为企业 AI 代理与 RAG 提供带权限围栏的混合检索",
+  "problem": "若先检索后过滤，top-k 会被无权文档挤占，计数、片段与拼写建议也会泄露读者无权打开的内容。",
+  "features": [
+    "关键词与语义混合检索",
+    "每条查询先过权限检查",
+    "自托管，Postgres 为底座"
+  ],
+  "source_quote": "Hybrid search over your company’s documents for agents and RAG, with a permission check in every query, from one command.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

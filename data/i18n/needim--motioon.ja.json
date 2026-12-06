@@ -1,0 +1,19 @@
+{
+  "slug": "needim--motioon",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:25:44.514Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fef8c7d97daec70707ee6099876b63cc8dc89fe1",
+  "one_liner": "AIエージェントがMCPで動画を編集するmacOSエディタ",
+  "problem": "これがないと、エージェントは絵コンテを書き、自分のフレームを見て編集を直せず、すべて手作業になる。",
+  "features": [
+    "キャンバス・インスペクタ・タイムライン",
+    "エージェントが描画して自己検証",
+    "複数フォーマットを一括書き出し"
+  ],
+  "source_quote": "You describe a video; an agent (Claude Code, Codex, or any MCP client) writes the storyboard, builds the edit, looks at its own frames and fixes what it sees",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

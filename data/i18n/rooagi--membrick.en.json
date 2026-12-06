@@ -1,0 +1,19 @@
+{
+  "slug": "rooagi--membrick",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:19:38.285Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "35a9b903d7ed994b5d46883b52d8cae9c5c9f0ff",
+  "one_liner": "Local persistent memory for AI coding agents, keeping current truth.",
+  "problem": "Without it, agents mix old and new claims and must guess which one is still true, so project changes can lead to stale answers.",
+  "features": [
+    "Remembers decisions across sessions",
+    "Ranks current evidence over stale",
+    "Local memory shared by agents"
+  ],
+  "source_quote": "That is the whole point: memory that knows what is still true.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

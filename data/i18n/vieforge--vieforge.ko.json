@@ -1,0 +1,19 @@
+{
+  "slug": "vieforge--vieforge",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:26:29.360Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8f5573df8eeb6a6a870f14bb3a309a51f7463385",
+  "one_liner": "코드 우선, 로컬 LLM 다음, 클라우드 마지막으로 클라우드 토큰 소모를 줄이는 3계층 AI 에이전트 하네스.",
+  "problem": "없으면 에이전트가 노이즈 로그를 다시 보내고, 중단된 배치를 재실행해 클라우드 API 비용을 다시 내며, 8GB GPU에서 OOM 위험이 생긴다.",
+  "features": [
+    "코드 우선, 로컬 다음, 클라우드 마지막",
+    "SQLite로 중단 작업 재개",
+    "8GB GPU OOM 방지"
+  ],
+  "source_quote": "Turn any consumer workstation into a **checkpointed, budget-guarded, multi-project AI execution harness**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

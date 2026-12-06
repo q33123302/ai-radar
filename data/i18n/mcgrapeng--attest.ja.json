@@ -1,0 +1,19 @@
+{
+  "slug": "mcgrapeng--attest",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:28:17.448Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b0ee5742f27dd07ae230d12a6c09bc261885bd2e",
+  "one_liner": "モジュールの出荷準備をカバレッジ率から監査可能な証拠リストへ変える",
+  "problem": "これがなければ、モジュールの準備状況をカバレッジ率だけで判断し、監査可能な証拠リストを得られない。",
+  "features": [
+    "1コマンドで4種の証拠",
+    "決定点を逆算して照合",
+    "判定を出さず証拠を列挙"
+  ],
+  "source_quote": "Turns \"is this module ready to ship?\" from a coverage percentage into an auditable evidence list.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

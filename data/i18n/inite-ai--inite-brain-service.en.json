@@ -1,0 +1,19 @@
+{
+  "slug": "inite-ai--inite-brain-service",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:22:36.456Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e3e13b84bc96f001abe209b0e697aae4a1cc29bd",
+  "one_liner": "Bitemporal knowledge graph service for AI agent long-term memory",
+  "problem": "Without it, agent memory cannot keep both valid time and knowledge time, and a conflicting write silently overwrites the earlier fact instead of superseding it or parking it as COMPETING.",
+  "features": [
+    "Bitemporal knowledge graph",
+    "MCP and REST endpoints",
+    "Conflict-aware ingest"
+  ],
+  "source_quote": "Open-source memory for AI agents: a bitemporal knowledge graph with provenance, over MCP and REST.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

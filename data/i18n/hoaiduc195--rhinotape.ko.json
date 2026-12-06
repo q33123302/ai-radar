@@ -1,0 +1,19 @@
+{
+  "slug": "hoaiduc195--rhinotape",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:28:22.692Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a308170029fa46a92c8f143a27d9cd92ba28a6e3",
+  "one_liner": "LLM HTTP/SSE 호출 녹화·재생·검증",
+  "problem": "없으면 LLM 앱 테스트가 실제 API에 의존해 느리고 불안정하며 비용이 들고, SSE와 민감 정보 처리도 어렵다.",
+  "features": [
+    "오프라인 재생 $0",
+    "동기/비동기 SSE",
+    "비밀·PII 자동 마스킹"
+  ],
+  "source_quote": "Deterministic record, replay, and assertion toolkit for LLM HTTP & SSE calls — in Python, `pytest`, and any language or framework.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

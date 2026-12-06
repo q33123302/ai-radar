@@ -1,0 +1,19 @@
+{
+  "slug": "ssamuels8-vigil-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:22:53.764Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0bd0f5602e41211b9158237db92c785589f5b3ea",
+  "one_liner": "按你的历史为每个项目自动算出最省的 Claude Code 压缩设置",
+  "problem": "Claude Code 要等到约 400k token 才压缩，且所有项目用同一个数值；长会话的开销大多花在反复重读上，等到压缩时昂贵部分已经发生。",
+  "features": [
+    "回放真实会话挑最省设置",
+    "每个项目单独调优",
+    "每天自动重算"
+  ],
+  "source_quote": "Vigil studies how you actually work, calculates the cheapest way to run each of your projects, and sets it for you.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

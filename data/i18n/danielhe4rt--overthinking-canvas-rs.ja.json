@@ -1,0 +1,19 @@
+{
+  "slug": "danielhe4rt--overthinking-canvas-rs",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:25:14.187Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f081185ad45984fd37d4092be41e56b42508f53b",
+  "one_liner": "エージェントの無限キャンバスをローカル保存",
+  "problem": "ないと、生成されたキャンバスを検証・版管理・閲覧できず、項目単位の質問も難しい。",
+  "features": [
+    "MCP で検証し版を保存",
+    "ブラウザで閲覧・質問",
+    "Rust 単一バイナリと SQLite"
+  ],
+  "source_quote": "A local daemon that stores the infinite canvases the agent generates.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

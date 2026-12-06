@@ -1,0 +1,19 @@
+{
+  "slug": "ptweezy--cronstable",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:20:32.255Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "30f735034c7aae710d6087e76511663ae18b83b5",
+  "one_liner": "A job scheduler with retries, alerts, run history, workflows, and dashboards.",
+  "problem": "Without it, scheduled commands run from bare crontab with no retries, no alerts, and no saved run history.",
+  "features": [
+    "YAML or crontab job definitions",
+    "Retries with backoff and alerts",
+    "Web, terminal, and iOS dashboards"
+  ],
+  "source_quote": "cronstable is a feature-rich job scheduler and simple workflow orchestrator for anything from a single machine to a cluster,",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

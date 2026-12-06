@@ -1,17 +1,17 @@
 {
   "slug": "svetlovtech--capsa",
   "lang": "en",
-  "generated_at": "2026-12-05T17:06:07.219Z",
+  "generated_at": "2026-12-06T06:22:29.926Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "585b6113c93ca4be93b0bddbee4337ac81b5be05",
-  "one_liner": "Self-hosted memory and knowledge base for AI agents, searched by meaning and words.",
-  "problem": "Without it, an agent's memory needs a separate vector store and word index to operate, and each search costs a model call.",
+  "readme_sha": "07e21cea3d076ec6ae2a2bdcd45d189b540c5661",
+  "one_liner": "Self-hosted memory and knowledge base for AI agents, searched by meaning and by words",
+  "problem": "Without it, an agent's notes and knowledge stay scattered—not searchable by meaning or by words, and not exportable unchanged.",
   "features": [
-    "Search by meaning and words",
-    "One HelixDB server, no extras",
-    "Plaintext OKF markdown bundles"
+    "OKF markdown bundles",
+    "Meaning + word search",
+    "MCP server, no model"
   ],
-  "source_quote": "**capsa** is a memory and knowledge base for AI agents over your own HelixDB.",
+  "source_quote": "**capsa** is a memory and knowledge base for AI agents over a HelixDB server you run yourself.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "balanov--mcp-attest",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:25:58.664Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "23beaa2ce09fd51d101f3331efc5ae0a84eff315",
+  "one_liner": "정책의 모든 ID로 MCP 서버 인가를 실제 호출해 검증",
+  "problem": "코드만 읽어서는 서버가 거부해야 할 호출을 거부하는지 알 수 없다. 없으면 정책 위반은 감사 때에야 드러난다.",
+  "features": [
+    "모든 ID로 실제 호출을 보낸다",
+    "토큰 서명·발급자·audience·만료 검증",
+    "서명된 증거와 SARIF 보고서 출력"
+  ],
+  "source_quote": "It connects as each identity in your policy, sends real calls, and reports every place where the server's decision differs from the decision your policy requires.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

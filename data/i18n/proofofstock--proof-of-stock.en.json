@@ -1,0 +1,19 @@
+{
+  "slug": "proofofstock--proof-of-stock",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:25:54.333Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "641b50c0b4f5f56329a8cc45d95321aa76efdc89",
+  "one_liner": "Checks a tokenized stock is the issuer's own contract before an AI agent buys it.",
+  "problem": "Anyone can deploy a token called \"NVIDIA\" in a minute, so an agent that buys by name buys whichever look-alike it finds first. Without this, it cannot check the issuer's own list.",
+  "features": [
+    "Issuer's own contract check",
+    "Transfer rules shown",
+    "Trial buy shows what arrives"
+  ],
+  "source_quote": "Proof of Stock: proof before your agent buys a tokenized stock.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

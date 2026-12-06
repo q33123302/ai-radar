@@ -1,0 +1,19 @@
+{
+  "slug": "jackson-cmd-risk-aware-trading-agents",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:19:04.788Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2919a9d3dbfc783fb91eec54b76d3281906309bd",
+  "one_liner": "Backtest and rank LLM trading agents in markets they cannot see ahead of",
+  "problem": "Most news backtests join headlines to prices by calendar date, so a headline published after the close gets traded at that close. This replays each headline at the minute it was published and fills orders at the next open, removing look-ahead bias.",
+  "features": [
+    "Minute-level news replay",
+    "Frozen 2020/2022/2026 markets",
+    "Look-ahead check every run"
+  ],
+  "source_quote": "Here every headline arrives at the minute it was published and orders fill at the next open, through three frozen markets: the 2020 crash, the 2022 bear market and 2026.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

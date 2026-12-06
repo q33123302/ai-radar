@@ -1,0 +1,19 @@
+{
+  "slug": "neilberkman--ccrider",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:20:38.830Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f4db24058ba1530b6847ae293cab4d0a59fb98f6",
+  "one_liner": "各コーディングエージェントのセッションを一つの検索可能なDBに索引化",
+  "problem": "セッションは各ツールの入れ子JSONディレクトリに散在し、手作業のgrepでは目的の会話を探し出せない。",
+  "features": [
+    "TUIで閲覧・検索・再開",
+    "全文検索とプロジェクト絞込",
+    "MCPサーバーで履歴検索"
+  ],
+  "source_quote": "ccrider indexes Claude Code, Codex CLI, GitHub Copilot CLI, OpenCode, Pi, Antigravity (CLI, IDE, and desktop app), and Amp sessions into a single searchable database, with a TUI browser, CLI search, and an MCP server so your agent can search past sessions too.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

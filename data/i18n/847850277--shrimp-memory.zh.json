@@ -1,0 +1,19 @@
+{
+  "slug": "847850277--shrimp-memory",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:25:41.338Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "28428de4293304c88185e6cd31f1418e9b04657d",
+  "one_liner": "本地优先的 Rust MCP 时态记忆服务，把 AI 编码会话蒸馏成可追溯知识树",
+  "problem": "与 AI 结对编程的对话往往一次性消耗，关掉窗口后排障结论与架构权衡就散失了；换模型或新开会话，一切又得从零解释。",
+  "features": [
+    "Stop Hook 无感采集",
+    "话题与卡片两层记忆",
+    "内置 Web 记忆控制台"
+  ],
+  "source_quote": "Own Your Memory. Distill Your Daily Work into a Compounding Engineering Asset.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "nirholas--solana-wallet-toolkit",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:23:31.004Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a608750bd202c55a7eef2e9db090aa84d6f6cb18",
+  "one_liner": "Offline Solana keypair and vanity address generation using only official Solana Labs libraries.",
+  "problem": "Without it, you would have to assemble keypair generation and vanity pattern search yourself, with no built-in guarantee of offline operation or safe keypair file permissions.",
+  "features": [
+    "Custom prefix/suffix vanity addresses",
+    "Multi-threaded parallel search",
+    "Rust CLI and TypeScript library"
+  ],
+  "source_quote": "Secure, auditable toolkit for Solana wallet generation and vanity addresses — using only official Solana Labs libraries.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

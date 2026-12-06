@@ -1,0 +1,19 @@
+{
+  "slug": "vieforge--vieforge",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:26:29.358Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8f5573df8eeb6a6a870f14bb3a309a51f7463385",
+  "one_liner": "把工作站变成带检查点与预算保护的多项目 AI 执行框架",
+  "problem": "没有它，云端代理会重复发送噪声日志、在批处理中断后重跑并重复支付云 API 费用，还可能在 8GB GPU 上 OOM。",
+  "features": [
+    "代码优先，本地次之，云端最后",
+    "SQLite 断点续跑省云费",
+    "8GB 显存防 OOM"
+  ],
+  "source_quote": "Turn any consumer workstation into a **checkpointed, budget-guarded, multi-project AI execution harness**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

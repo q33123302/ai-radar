@@ -1,0 +1,19 @@
+{
+  "slug": "glassray--good-mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:23:06.258Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b06f87de810de030348b560e235f073f52f97457",
+  "one_liner": "MCPサーバーを監査・修正・テストし、エージェントの誤用を防ぐ",
+  "problem": "MCPサーバーは人が試すと動いても、エージェント相手ではルールが途中で切れたり、ツールごとに言い方が違ったり、コードで強制されないルールが残ったりする。",
+  "features": [
+    "22項目を監査し行番号を提示",
+    "破壊的変更を先に明示して修正",
+    "新しいエージェントで検証"
+  ],
+  "source_quote": "An agent skill that audits, fixes and tests an MCP server, so an AI agent that connects to it picks the right tool, keeps the rules that matter, and cannot do damage or read what it should not.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

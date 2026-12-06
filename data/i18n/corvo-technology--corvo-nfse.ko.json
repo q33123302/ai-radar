@@ -1,0 +1,19 @@
+{
+  "slug": "corvo-technology--corvo-nfse",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:19:13.717Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "125fc93df22308e16ed7842b28874e67225fa69b",
+  "one_liner": "브라질 NFS-e·NF-e·NFC-e 발행을 위한 REST API 및 MCP 서버",
+  "problem": "없으면 Sefaz 연동, A1 인증서 보관, 상태 추적을 직접 구현해야 한다. 도입하면 발행·세금 계산·알림을 하나의 API로 처리한다.",
+  "features": [
+    "비동기 발행과 멱등 재시도",
+    "발행 전 세금 계산",
+    "PDF/XML 보관과 webhook 알림"
+  ],
+  "source_quote": "O Corvo é uma API REST e um servidor MCP para emitir notas fiscais eletrônicas brasileiras, com foco em empresas **MEI e Simples Nacional**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

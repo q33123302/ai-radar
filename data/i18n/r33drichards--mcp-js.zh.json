@@ -1,0 +1,19 @@
+{
+  "slug": "r33drichards--mcp-js",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:22:11.092Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "83ae11301287116fb177b9ecdf0f74a34cc54013",
+  "one_liner": "让 AI 代理在沙箱 V8 中运行 JS/TS 的 MCP 服务器",
+  "problem": "否则代理只能串联大量窄工具，难以执行循环、分支和数据处理。",
+  "features": [
+    "单一 run_js 工具",
+    "V8 堆快照持久化",
+    "宿主能力默认拒绝"
+  ],
+  "source_quote": "**mcp-v8** is a [Model Context Protocol](https://modelcontextprotocol.io) server,\nwritten in Rust, that lets an AI agent **run JavaScript and TypeScript in a\nsandboxed V8 isolate**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

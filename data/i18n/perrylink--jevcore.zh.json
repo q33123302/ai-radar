@@ -1,0 +1,19 @@
+{
+  "slug": "perrylink--jevcore",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:21:21.231Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "49cc167595c6737c8e2fe6599a55c0a93d76ecd4",
+  "one_liner": "为 DSH 与 MCP 主机提供类型化判断，返回校准概率而非散文。",
+  "problem": "没有它，代理只能得到散文式回答，无法获得 noul、choice、score 这类类型化判断和校准概率。",
+  "features": [
+    "类型化判断替代散文",
+    "返回校准概率",
+    "默认离线，适配 DSH/MCP"
+  ],
+  "source_quote": "Jev is not a chat model. It answers typed questions — `noul` (yes/no), `choice`, `score` — and returns\ncalibrated probabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

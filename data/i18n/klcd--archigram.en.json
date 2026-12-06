@@ -1,0 +1,19 @@
+{
+  "slug": "klcd--archigram",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:27:45.021Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f2c0ba065407d450c53a45955ca209868bf707d8",
+  "one_liner": "Compiles and formally verifies architecture diagrams instead of hand-drawing them",
+  "problem": "Hand-drawn diagrams silently rot away from the codebase, naive AST/dependency/trace visualizers dump unreadable hairballs, and freehand LLM diagramming hallucinates topology and syntax.",
+  "features": [
+    "Deterministic graph projection",
+    "Runtime concurrency trace compaction",
+    "5-gate semantic linting CLI"
+  ],
+  "source_quote": "ArchiGram's thesis is that architecture diagrams should be compiled and formally verified, not hand-drawn or freehand-prompted.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

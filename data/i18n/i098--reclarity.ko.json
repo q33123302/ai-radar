@@ -1,0 +1,19 @@
+{
+  "slug": "i098--reclarity",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:25:20.727Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a6f31ec1e672265e138b0dca824f7f50f3ad4142",
+  "one_liner": "BLA 미끼를 정리하고 복사본을 검증해 REA 분석을 가능하게",
+  "problem": "이것이 없으면 BLA의 미끼 코드, 고정 한도 플러드, 깨끗해 보이는 그림자 로직 때문에 REA 분석이 실패합니다.",
+  "features": [
+    "BLA 미끼 정리",
+    "복사본 실행 검증",
+    "REA 실행 시 판정"
+  ],
+  "source_quote": "BLA must keep program behavior the same, so ReClarity cleans the BLA decoys from a copy and checks the copy by running it before REA reads it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

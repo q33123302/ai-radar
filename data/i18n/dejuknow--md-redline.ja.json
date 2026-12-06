@@ -1,0 +1,19 @@
+{
+  "slug": "dejuknow--md-redline",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:22:01.304Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8848d753b8bc2997bb57bc9062e6b90d8df6c89f",
+  "one_liner": "Markdown 文書にインラインコメント、AI エージェントが直接読む",
+  "problem": "これがないと、レビュー指摘がチャットや別ファイルに散らばり、エージェントが各コメントを特定して対応しにくい。",
+  "features": [
+    "コメントは .md 内に保存",
+    "サイドカーファイル不要",
+    "内蔵 MCP で双方向レビュー"
+  ],
+  "source_quote": "Inline review comments for markdown specs, prompts, and design docs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

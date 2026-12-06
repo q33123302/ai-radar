@@ -1,0 +1,19 @@
+{
+  "slug": "cyanheads--pubmed-mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:20:25.209Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b9e693a618cff52237b70f92923ba7539c091e1e",
+  "one_liner": "MCP 経由で PubMed/Europe PMC の検索・全文・引用・MeSH を提供",
+  "problem": "これがないと、AI クライアントは生物医学文献の検索、全文取得、引用整形を直接行えない。",
+  "features": [
+    "12 ツール・1 リソース・1 プロンプト",
+    "全文は PMC→EPMC→Unpaywall へフォールバック",
+    "APA・BibTeX などの引用整形に対応"
+  ],
+  "source_quote": "Search PubMed/Europe PMC, fetch articles and full text (PMC/EPMC/Unpaywall), citations, MeSH terms via MCP. STDIO or Streamable HTTP.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

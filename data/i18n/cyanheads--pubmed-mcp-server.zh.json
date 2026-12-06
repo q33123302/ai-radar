@@ -1,0 +1,19 @@
+{
+  "slug": "cyanheads--pubmed-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:20:25.208Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b9e693a618cff52237b70f92923ba7539c091e1e",
+  "one_liner": "通过 MCP 检索 PubMed/Europe PMC 文献、全文、引用与 MeSH 词",
+  "problem": "没有它，AI 客户端无法直接检索生物医学文献、获取全文或格式化引用，只能自行拼接多个外部接口。",
+  "features": [
+    "12 个工具、1 个资源、1 个提示",
+    "全文按 PMC→EPMC→Unpaywall 回退",
+    "支持 APA、BibTeX 等引用格式化"
+  ],
+  "source_quote": "Search PubMed/Europe PMC, fetch articles and full text (PMC/EPMC/Unpaywall), citations, MeSH terms via MCP. STDIO or Streamable HTTP.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

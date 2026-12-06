@@ -1,0 +1,19 @@
+{
+  "slug": "gitseed-dev--gitseed",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:23:09.770Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3a1d5ac053beed74e62ef8e1a3b18113e31aa9b4",
+  "one_liner": "Git 자격 증명이 없는 샌드박스에서 AI 코딩 에이전트를 실행하는 셀프호스팅 컨트롤 플레인",
+  "problem": "이것이 없으면 에이전트가 Git 자격 증명을 직접 보유해야 하고, PR 생성 전 diff의 시크릿과 차단 경로 검사도 이뤄지지 않는다.",
+  "features": [
+    "샌드박스에 Git 자격 증명 없음",
+    "읽기 전용 브로커가 diff 검사",
+    "PR마다 Ed25519 서명 영수증"
+  ],
+  "source_quote": "GitSeed is a self-hosted, open-source control plane for AI coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

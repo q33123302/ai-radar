@@ -1,0 +1,19 @@
+{
+  "slug": "timoncool-google-ai-mode-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:24:01.120Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4d4f53d206d0f322fbacebf051347f8366ca638c",
+  "one_liner": "将 Google AI Mode 的带引用答案接入 Claude 等 MCP 客户端",
+  "problem": "没有它，智能体只能自行读取多个网页，并消耗更多 token 才能得到带来源的答案。",
+  "features": [
+    "约3秒返回带引用答案",
+    "无需API密钥",
+    "隐藏框架运行无标签页"
+  ],
+  "source_quote": "This MCP server hands that answer to your agent: Claude asks a question, a small browser extension asks Google in your own Chrome, signed in as you, and the answer comes back as clean Markdown with citations.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

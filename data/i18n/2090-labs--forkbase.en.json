@@ -1,0 +1,19 @@
+{
+  "slug": "2090-labs--forkbase",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:27:44.875Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b14f59995b20fb09d316edbd5d6fb9e499c30833",
+  "one_liner": "Backend for autonomous agents with per-run data forks, policy merges and undo.",
+  "problem": "Agents acting directly on real data can break things and are hard to review. Forkbase gives each run its own data fork, then merges by policy or human review.",
+  "features": [
+    "Per-run copy-on-write forks",
+    "TOML merge policy and review",
+    "Row-by-row undo"
+  ],
+  "source_quote": "An agent never writes to your data directly.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

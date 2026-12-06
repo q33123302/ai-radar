@@ -1,0 +1,19 @@
+{
+  "slug": "jmmana--sqlguardllm",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:25:02.017Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2caaeb7a8e3458a0da3910c07dd2f85f1efd38de",
+  "one_liner": "Policy-based SQL firewall for LLM SQL",
+  "problem": "Without it, LLM-written SQL can be manipulated by prompt injection to read unauthorized tables, columns, or rows.",
+  "features": [
+    "Syntax-tree validation and rewrite",
+    "Read-only, allowlists, row filters",
+    "Supports 30+ SQL dialects"
+  ],
+  "source_quote": "The SQL firewall for LLM apps and agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

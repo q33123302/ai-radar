@@ -1,0 +1,19 @@
+{
+  "slug": "everyinfra--everyinfra-agent-plugins",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:18:25.173Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "460f48c59ee464a1a76898f3282dbc65cd4950e4",
+  "one_liner": "1つのMCPエンドポイントで106プラットフォームの公開データAPIを利用",
+  "problem": "これがないと、エージェントはTikTokやInstagram、小紅書を読めず、プラットフォームごとにスクレイパーを書き直すうえ、空の実行でも課金される。",
+  "features": [
+    "612のデータAPI",
+    "統一されたJSON形式",
+    "失敗・空呼び出しは無課金"
+  ],
+  "source_quote": "One API key and one MCP endpoint for public web data: **612 data APIs across 106 platforms**, 17 web search tools and CAPTCHA solving for 52 types.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

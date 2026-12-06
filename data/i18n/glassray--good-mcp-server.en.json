@@ -1,0 +1,19 @@
+{
+  "slug": "glassray--good-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:23:06.258Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b06f87de810de030348b560e235f073f52f97457",
+  "one_liner": "Audits, fixes and tests an MCP server so agents pick the right tool safely.",
+  "problem": "An MCP server can work when a person tries it and still fail when an agent does: rules get cut off, tools use different words for one thing, or a rule is written down but not enforced in code.",
+  "features": [
+    "Audits 22 items with file and line",
+    "Fixes findings one item at a time",
+    "Tests with fresh agents"
+  ],
+  "source_quote": "An agent skill that audits, fixes and tests an MCP server, so an AI agent that connects to it picks the right tool, keeps the rules that matter, and cannot do damage or read what it should not.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

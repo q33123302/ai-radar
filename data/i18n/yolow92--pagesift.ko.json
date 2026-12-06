@@ -1,0 +1,19 @@
+{
+  "slug": "yolow92--pagesift",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:19:59.481Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b0e00113420daa429bc5eefaa8240a115e78c626",
+  "one_liner": "웹·문서 수집을 통합하는 로컬 우선 Rust 엔진",
+  "problem": "없으면 웹과 문서 수집이 여러 도구로 나뉘어 Markdown/JSON과 증거 통합이 어렵다.",
+  "features": [
+    "단일 Rust 바이너리",
+    "Markdown/JSON 출력",
+    "영구 동기화·DataGraph"
+  ],
+  "source_quote": "`pagesift` turns live web pages, uploaded binary documents, archives, and long-lived monitored sources into clean Markdown, schema-validated JSON, provenance-tracked `DataGraph` relations, budget-compiled `ContextPack` evidence, and persistent incrementally verified `Resolve` conclusions inside one memory-bounded Rust binary.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

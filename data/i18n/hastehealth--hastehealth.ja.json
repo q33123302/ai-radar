@@ -1,0 +1,19 @@
+{
+  "slug": "hastehealth--hastehealth",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:21:28.207Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "77d3c8def5d679f579b6583b4e7ca60faf39ef54",
+  "one_liner": "AIネイティブなヘルスアプリ向けのオープンソースFHIR R4サーバー",
+  "problem": "これがないと、臨床データをFHIR R4で一元保存して一つのAPIで提供できず、アプリ・分析・AIエージェントごとにOAuth2やSMART on FHIRを個別に実装する必要がある。",
+  "features": [
+    "臨床データをFHIR R4で保存",
+    "単一APIでアプリとAIに提供",
+    "OAuth2・SMART・MCPを内蔵"
+  ],
+  "source_quote": "Haste Health is the open-source FHIR server for AI-native health apps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

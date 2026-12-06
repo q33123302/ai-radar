@@ -1,0 +1,19 @@
+{
+  "slug": "btsouth--toolport",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:20:20.166Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f8b09f2195f0c1dd4daf51b15a9b52b923a4d81c",
+  "one_liner": "모든 코딩 에이전트의 평문 시크릿·MCP 불일치·스킬을 한 번에 점검",
+  "problem": "에이전트마다 MCP 서버, 스킬, 규칙 파일, 자격 증명을 따로 관리해 설정이 어긋나고 API 키가 평문 설정 파일에 남습니다.",
+  "features": [
+    "평문 시크릿 스캔",
+    "MCP 설정 불일치 탐지",
+    "첫 프롬프트 전 토큰 추정"
+  ],
+  "source_quote": "**One setup for every coding agent.**",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "jingxuanc--causal-memory",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:21:09.019Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "65be585a643f38ab4bf6cd7f94454cd02299896d",
+  "one_liner": "MCP memory layer recording decision→outcome causal edges for AI agents",
+  "problem": "Without it, agents forget why they made past decisions after a few context compactions, re-fix the same bug the same wrong way and relearn the same lesson.",
+  "features": [
+    "Decision→outcome causal edges",
+    "Survives context compaction",
+    "Inhibitory activation, counterfactuals"
+  ],
+  "source_quote": "An agent memory system with a causal core — and the only one that models inhibition.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

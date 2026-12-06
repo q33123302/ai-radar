@@ -1,0 +1,19 @@
+{
+  "slug": "aileron-tech-wingbox",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:23:56.805Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6436d5deb86720de958e71cc7bb82719a5f51097",
+  "one_liner": "AI 코딩 에이전트에 코드베이스 지도를 주는 로컬 코드 그래프",
+  "problem": "없으면 에이전트가 파일을 하나씩 검색하며 변경이 미치는 파일을 놓치고 답변마다 토큰을 더 쓴다.",
+  "features": [
+    "로컬 코드 그래프",
+    "변경 영향 범위 분석",
+    "MCP 서버로 사용 가능"
+  ],
+  "source_quote": "Understand a large codebase before you change it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

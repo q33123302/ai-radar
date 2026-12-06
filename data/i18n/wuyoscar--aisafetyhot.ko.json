@@ -1,15 +1,19 @@
 {
   "slug": "wuyoscar--aisafetyhot",
   "lang": "ko",
-  "generated_at": "2026-12-05T20:46:14.880Z",
-  "model": "deepseek-v4.1-flash (translated from zh)",
-  "readme_sha": "dba250fc43e2e9e676c120fb970535b67d51dca3",
-  "one_liner": "AI Safety HOT: 매일의 AI 안전 뉴스, 논문 및 사건 사고",
-  "problem": "AI Safety HOT: 매일의 AI 안전 뉴스, 논문, 사건 사고를 한곳에서 — 탈옥(jailbreaks), 프롬프트 인젝션, 정렬(alignment), 평가(evals), 거버넌스. 웹사이트, 일일 다이제스트, RSS 및 MCP.",
-  "features": [],
-  "source_quote": "",
+  "generated_at": "2026-12-06T06:18:15.831Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "21af0b509d511a438ac0ad0c296413f783eac704",
+  "one_liner": "AI 안전 뉴스·논문·사건을 한곳에서 읽고 Agent에도 연결",
+  "problem": "이것이 없으면 여러 출처를 따로 둘러봐야 하고, 사건의 경과와 관련 연구를 링크로 따라가기 어렵다.",
+  "features": [
+    "뉴스·논문·사건 한곳에서 열람",
+    "핫 이슈와 일일 다이제스트",
+    "MCP로 Agent 무료 연결"
+  ],
+  "source_quote": "追踪 AI 安全新闻、论文与事件。一站阅读，也能接入你的 Agent。",
   "quality": {
-    "grounded": false,
-    "review": "translated"
+    "grounded": true,
+    "review": "auto_pass"
   }
 }

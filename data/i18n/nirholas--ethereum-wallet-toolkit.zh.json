@@ -1,0 +1,19 @@
+{
+  "slug": "nirholas--ethereum-wallet-toolkit",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:23:42.520Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "34c8b9dcd0314f0e44a22efc5dbd283b6c59efa8",
+  "one_liner": "离线生成以太坊钱包、签名交易与 EIP-712 数据的工具集，含 MCP 服务器",
+  "problem": "没有它，密钥生成与签名只能依赖联网工具，无法在气隙机器上完成。",
+  "features": [
+    "离线生成钱包与助记词",
+    "EIP-191/EIP-712 签名验证",
+    "五个 MCP 服务器供 AI 调用"
+  ],
+  "source_quote": "A collection of Ethereum wallet tools: Python CLI utilities (`eth_toolkit.py`, `wallet.py`, `keystore.py`, `sign.py`, `transaction.py`, `typed_data.py`, `validate.py`, `vanity.py`), five Model Context Protocol (MCP) servers exposing wallet functionality to AI assistants, a fully offline single-file HTML wallet (`offline.html`), and an x402 payment facilitator.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

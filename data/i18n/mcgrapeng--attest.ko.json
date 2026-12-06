@@ -1,0 +1,19 @@
+{
+  "slug": "mcgrapeng--attest",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:28:17.449Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b0ee5742f27dd07ae230d12a6c09bc261885bd2e",
+  "one_liner": "모듈 배포 준비 여부를 커버리지 비율에서 감사 가능한 증거 목록으로 바꾼다",
+  "problem": "이것이 없으면 모듈 준비 상태를 커버리지 비율로만 판단하게 되고, 감사 가능한 증거 목록이 없다.",
+  "features": [
+    "명령 하나로 네 가지 증거",
+    "결정 지점을 역추적해 대조",
+    "판정 없이 증거만 출력"
+  ],
+  "source_quote": "Turns \"is this module ready to ship?\" from a coverage percentage into an auditable evidence list.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

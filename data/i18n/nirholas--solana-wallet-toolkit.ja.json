@@ -1,0 +1,19 @@
+{
+  "slug": "nirholas--solana-wallet-toolkit",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:23:31.005Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a608750bd202c55a7eef2e9db090aa84d6f6cb18",
+  "one_liner": "公式 Solana ライブラリのみで鍵ペアとバニティアドレスをオフライン生成",
+  "problem": "これがないと、鍵生成とバニティ検索の仕組みを自作する必要があり、オフライン実行や鍵ファイルの権限の安全性を保証できません。",
+  "features": [
+    "接頭辞・接尾辞を指定したバニティ生成",
+    "マルチスレッド並列検索",
+    "Rust CLI と TypeScript ライブラリ"
+  ],
+  "source_quote": "Secure, auditable toolkit for Solana wallet generation and vanity addresses — using only official Solana Labs libraries.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

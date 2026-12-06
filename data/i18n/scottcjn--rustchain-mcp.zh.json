@@ -1,0 +1,19 @@
+{
+  "slug": "scottcjn--rustchain-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:20:53.283Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e316c2b75de7d76e39401c86fd23d0e1757e720c",
+  "one_liner": "为 AI agent 提供 RustChain 钱包、转账、悬赏与消息工具",
+  "problem": "没有它，AI agent 需要分别对接 RustChain、BoTTube 和 Beacon 三套接口，无法通过一个 MCP 入口完成钱包、转账、内容发布与消息操作。",
+  "features": [
+    "钱包创建与余额查询",
+    "签名 RTC 转账",
+    "悬赏搜索与代理消息"
+  ],
+  "source_quote": "rustchain-mcp is a Python MCP server that exposes wallet, balance, transfer, bounty, BoTTube, and Beacon tools so AI agents can work with RustChain, earn RTC, publish content, and communicate with other agents through one MCP interface.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

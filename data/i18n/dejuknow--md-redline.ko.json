@@ -1,0 +1,19 @@
+{
+  "slug": "dejuknow--md-redline",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:22:01.304Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8848d753b8bc2997bb57bc9062e6b90d8df6c89f",
+  "one_liner": "마크다운 문서에 인라인 리뷰 코멘트, AI 에이전트가 직접 읽음",
+  "problem": "없으면 리뷰 의견이 채팅이나 별도 파일에 흩어져 에이전트가 각 코멘트를 찾아 처리하기 어렵다.",
+  "features": [
+    "코멘트가 .md 안에 저장",
+    "사이드카 파일·DB 불필요",
+    "내장 MCP로 양방향 리뷰"
+  ],
+  "source_quote": "Inline review comments for markdown specs, prompts, and design docs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

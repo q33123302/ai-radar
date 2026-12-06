@@ -1,0 +1,19 @@
+{
+  "slug": "danielhe4rt--overthinking-canvas-rs",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:25:14.186Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f081185ad45984fd37d4092be41e56b42508f53b",
+  "one_liner": "Local daemon stores agent-published infinite canvases",
+  "problem": "Without it, agent-generated canvases have nowhere to be validated, versioned, or opened for item-level questions.",
+  "features": [
+    "Validates canvases and saves versions over MCP",
+    "Serves canvases in the browser",
+    "Questions on the exact item"
+  ],
+  "source_quote": "A local daemon that stores the infinite canvases the agent generates.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

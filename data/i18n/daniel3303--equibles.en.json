@@ -1,0 +1,19 @@
+{
+  "slug": "daniel3303--equibles",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:20:16.295Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ac41c317d0a646c7912ce6ac21c9ba8096731ca4",
+  "one_liner": "Self-hosted, open-source MCP server that lets AI agents query financial data directly.",
+  "problem": "Without it, agents must manually scrape and stitch together SEC filings, holdings and trading data before they can answer financial questions.",
+  "features": [
+    "SEC filings & XBRL financials",
+    "13F, insider & congressional trades",
+    "Docker self-hosted, free"
+  ],
+  "source_quote": "It scrapes, stores, and serves SEC filings and XBRL financials, 13F institutional holdings, insider and congressional trades, FINRA/SEC short data, FRED economic indicators, CFTC and CBOE positioning, fund filings, government contracts, and daily stock prices, and exposes them over the Model Context Protocol, so Claude, ChatGPT, Cursor, or any agent can query them directly.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

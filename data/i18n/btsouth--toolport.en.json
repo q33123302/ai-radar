@@ -1,0 +1,19 @@
+{
+  "slug": "btsouth--toolport",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:20:20.164Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f8b09f2195f0c1dd4daf51b15a9b52b923a4d81c",
+  "one_liner": "One command checks every coding agent for secrets, MCP drift, skills and token usage",
+  "problem": "Each agent keeps its own MCP servers, skills, rules files and credentials, so they drift apart and API keys end up in plaintext config files you never look at.",
+  "features": [
+    "Scans for plaintext secrets",
+    "Detects MCP config drift",
+    "Estimates turn-0 context tokens"
+  ],
+  "source_quote": "**One setup for every coding agent.**",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

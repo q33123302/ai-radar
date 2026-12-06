@@ -1,0 +1,19 @@
+{
+  "slug": "rxolve--zpup",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:24:12.988Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "cb17c89757d5d06a7c2c02e1c8ae148662abdbd6",
+  "one_liner": "小さな3DシーンをJSONで書き、任意の角度のフラットSVGを得る",
+  "problem": "なければ同じ絵を角度ごとに描き直すか、重なり順と陰影を手で直すことになる。",
+  "features": [
+    "1シーンから多角度を出力",
+    "JavaScript不要のSVG",
+    "JSONなのでAIも書ける"
+  ],
+  "source_quote": "Describe a small 3D scene as JSON and get a flat SVG picture of it from any angle.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

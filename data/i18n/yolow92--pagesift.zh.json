@@ -1,0 +1,19 @@
+{
+  "slug": "yolow92--pagesift",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:19:59.479Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b0e00113420daa429bc5eefaa8240a115e78c626",
+  "one_liner": "本地优先Rust引擎统一网页与文档摄取",
+  "problem": "没有它，网页与文档采集需拼接多个工具，Markdown/JSON 与证据链难以统一。",
+  "features": [
+    "单一Rust二进制",
+    "输出Markdown/JSON",
+    "持久同步与数据图谱"
+  ],
+  "source_quote": "`pagesift` turns live web pages, uploaded binary documents, archives, and long-lived monitored sources into clean Markdown, schema-validated JSON, provenance-tracked `DataGraph` relations, budget-compiled `ContextPack` evidence, and persistent incrementally verified `Resolve` conclusions inside one memory-bounded Rust binary.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

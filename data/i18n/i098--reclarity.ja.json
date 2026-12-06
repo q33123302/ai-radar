@@ -1,0 +1,19 @@
+{
+  "slug": "i098--reclarity",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:25:20.726Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a6f31ec1e672265e138b0dca824f7f50f3ad4142",
+  "one_liner": "BLAのデコイを除去し副本を検証してREAの解析を可能に",
+  "problem": "これがないと、BLAのデコイコード、固定上限の洪水、偽装された影のロジックによりREAの解析が失敗します。",
+  "features": [
+    "BLAデコイを除去",
+    "副本を実行検証",
+    "REA実行時に判定"
+  ],
+  "source_quote": "BLA must keep program behavior the same, so ReClarity cleans the BLA decoys from a copy and checks the copy by running it before REA reads it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "harm0ny-ai--video2agent",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:27:19.540Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ca7359036925a0b2b45b37446e2e80d4df754de7",
+  "one_liner": "为 AI 代理提供本地视频搜索与逐帧核验，节省 token。",
+  "problem": "没有它时，AI 代理难以检索长视频内容，也无法用精确源帧核验视觉结论，处理视频会消耗更多 token。",
+  "features": [
+    "本地优先视频搜索",
+    "逐帧核验视觉结论",
+    "MCP/DSH/CLI 接入"
+  ],
+  "source_quote": "Give any AI agent video eyes — without burning tokens.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

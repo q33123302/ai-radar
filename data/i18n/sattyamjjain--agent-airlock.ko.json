@@ -1,0 +1,19 @@
+{
+  "slug": "sattyamjjain--agent-airlock",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:25:20.467Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "dddc7afa2976e7107250dd1ae17854e1295c8d72",
+  "one_liner": "AI 에이전트 도구 호출 인자를 Pydantic으로 엄격히 검증하는 인프로세스 계약 계층",
+  "problem": "어떤 도구를 어떤 인자로 호출할지는 LLM이 정하고, 인자가 코드에 도달하기 전에 검사하는 것이 없다. 타입 강제 변환과 서명에 없는 인자가 동작을 조용히 바꾼다.",
+  "features": [
+    "Pydantic 엄격 모드 검증",
+    "서명 밖 인자 제거",
+    "fix_hints 자가 치유 재시도"
+  ],
+  "source_quote": "Strict argument validation, ghost-argument stripping, and self-healing retries — one decorator, any agent or MCP server. Pydantic-only core.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

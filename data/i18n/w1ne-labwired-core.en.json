@@ -1,0 +1,19 @@
+{
+  "slug": "w1ne-labwired-core",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:20:17.904Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9e6e74bb96f7b1a280af15858c745fca10e02692",
+  "one_liner": "Run unmodified firmware against modeled silicon and circuits",
+  "problem": "Without it, firmware must be validated on physical boards, and mixed-signal behavior is hard to reproduce deterministically in CI.",
+  "features": [
+    "Real firmware in browser, no login",
+    "Mixed-signal circuits + scope",
+    "Deterministic CI and MCP flows"
+  ],
+  "source_quote": "Run unmodified ARM, RISC-V, and Xtensa firmware against modeled silicon, circuits, and boards — in your browser, terminal, CI, or AI coding agent.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "jackson-cmd-risk-aware-trading-agents",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:19:04.786Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2919a9d3dbfc783fb91eec54b76d3281906309bd",
+  "one_liner": "让 LLM 交易智能体在看不到未来的市场里回测与排名",
+  "problem": "多数新闻回测按日历日期把标题对到价格上，收盘后发布的新闻会被当成收盘价成交，结果虚高。它按新闻发布的那一分钟回放并以下一次开盘成交，避免前视偏差。",
+  "features": [
+    "新闻按发布分钟回放",
+    "2020/2022/2026 冻结市场",
+    "每次运行做前视检查"
+  ],
+  "source_quote": "Here every headline arrives at the minute it was published and orders fill at the next open, through three frozen markets: the 2020 crash, the 2022 bear market and 2026.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

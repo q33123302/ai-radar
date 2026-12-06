@@ -1,0 +1,19 @@
+{
+  "slug": "melihbirim--csvql",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:23:21.473Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "baeb2c6f14366f21d4d7ff274247c8084eb4b201",
+  "one_liner": "CSV 파일을 그 자리에서 읽기 전용 SQL로 조회하고 MCP 서버로 AI 에이전트에 제공",
+  "problem": "없으면 에이전트가 데이터를 DB에 가져오거나 모델에 업로드해야 해 데이터가 이동하고 컨텍스트가 넘칠 수 있다.",
+  "features": [
+    "읽기 전용 SQL만 지원",
+    "네트워크 코드 없음",
+    "MCP 출력 약 100행 제한"
+  ],
+  "source_quote": "runs `SELECT` on CSV files where they sit: no import, no ingest, no server.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

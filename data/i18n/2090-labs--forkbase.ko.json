@@ -1,0 +1,19 @@
+{
+  "slug": "2090-labs--forkbase",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:27:44.876Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b14f59995b20fb09d316edbd5d6fb9e499c30833",
+  "one_liner": "자율 AI 에이전트를 위한 데이터 포크·정책 병합·롤백 백엔드",
+  "problem": "에이전트가 실제 데이터를 직접 다루면 문제가 생기고 검토하기 어렵다. Forkbase는 실행마다 데이터를 포크하고 정책이나 사람 검토를 거쳐 병합한다.",
+  "features": [
+    "실행마다 데이터 포크",
+    "TOML 병합 정책과 검토",
+    "행 단위 실행 취소"
+  ],
+  "source_quote": "An agent never writes to your data directly.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

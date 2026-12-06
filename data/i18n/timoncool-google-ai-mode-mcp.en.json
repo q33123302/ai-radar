@@ -1,0 +1,19 @@
+{
+  "slug": "timoncool-google-ai-mode-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:24:01.121Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4d4f53d206d0f322fbacebf051347f8366ca638c",
+  "one_liner": "Cited Google AI Mode for MCP clients.",
+  "problem": "Without it, the agent reads five to ten pages itself and spends more tokens to get a sourced answer.",
+  "features": [
+    "Cited answers in ~3 s",
+    "No API keys needed",
+    "Hidden search, no tabs"
+  ],
+  "source_quote": "This MCP server hands that answer to your agent: Claude asks a question, a small browser extension asks Google in your own Chrome, signed in as you, and the answer comes back as clean Markdown with citations.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

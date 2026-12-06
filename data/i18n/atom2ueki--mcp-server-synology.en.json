@@ -1,17 +1,17 @@
 {
   "slug": "atom2ueki--mcp-server-synology",
   "lang": "en",
-  "generated_at": "2026-12-05T17:02:20.015Z",
+  "generated_at": "2026-12-06T06:20:10.850Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b350126be5807e16267405917e87c1e09a662d7f",
-  "one_liner": "Synology MCP file/download server",
-  "problem": "Without it, AI assistants cannot securely connect to a Synology NAS to manage files and downloads.",
+  "readme_sha": "de180be34e8b993ea32c134ca4650083c4efcbf3",
+  "one_liner": "MCP server for Synology NAS that lets AI assistants manage files and downloads",
+  "problem": "Without it, AI assistants cannot reach the files and downloads on a Synology NAS, so those tasks stay manual. It exposes NAS capabilities to MCP clients via secure authentication and session management.",
   "features": [
-    "PyPI install",
-    "Docker deploy",
-    "Stdio/WebSocket"
+    "File & download management",
+    "Secure auth & sessions",
+    "Docker one-command deploy"
   ],
-  "source_quote": "A Model Context Protocol (MCP) server for Synology NAS devices.",
+  "source_quote": "A Model Context Protocol (MCP) server for Synology NAS devices. Enables AI assistants to manage files and downloads through secure authentication and session management.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

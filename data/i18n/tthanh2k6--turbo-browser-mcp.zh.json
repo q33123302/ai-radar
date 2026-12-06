@@ -1,0 +1,19 @@
+{
+  "slug": "tthanh2k6--turbo-browser-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:20:35.608Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "222baf017802da47912ebefb110dd52a80243510",
+  "one_liner": "降低浏览器自动化代理轮次与令牌的 Playwright MCP 服务器",
+  "problem": "逐步执行快照与表单填写会消耗大量轮次和令牌，最终 Submit 点击也会直接生效。它通过单次调用与增量快照降低消耗，并默认阻止 Submit。",
+  "features": [
+    "单次调用填写整个表单",
+    "仅返回变化的 DOM 节点",
+    "默认阻止最终提交点击"
+  ],
+  "source_quote": "One call fills a whole form, runs an action list, extracts structured JSON-LD / `__NEXT_DATA__` payloads, or returns only the DOM nodes that changed since the last snapshot, and final Submit clicks are blocked by default.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

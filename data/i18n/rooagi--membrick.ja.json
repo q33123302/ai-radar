@@ -1,0 +1,19 @@
+{
+  "slug": "rooagi--membrick",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:19:38.285Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "35a9b903d7ed994b5d46883b52d8cae9c5c9f0ff",
+  "one_liner": "AIコーディングエージェント向け、現在有効な状態を保つローカル永続メモリ。",
+  "problem": "これがないと、エージェントは古い記述と新しい記述を混同し、どれがまだ有効か推測するしかありません。プロジェクトの変更後に古い回答を得やすくなります。",
+  "features": [
+    "セッションを跨いで決定を記憶",
+    "現行証拠を旧情報より優先",
+    "ローカル記憶をエージェント共有"
+  ],
+  "source_quote": "That is the whole point: memory that knows what is still true.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

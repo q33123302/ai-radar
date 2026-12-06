@@ -1,17 +1,17 @@
 {
   "slug": "goldziher--basemind",
   "lang": "ko",
-  "generated_at": "2026-12-05T17:03:51.745Z",
+  "generated_at": "2026-12-06T06:20:47.421Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "05fb45debc742c4f538c62fb29c3486a5ca909b2",
-  "one_liner": "코딩 agent를 위한 코드·git·문서·메모리 로컬 인덱스, MCP와 CLI로 제공",
-  "problem": "이것이 없으면 agent가 파일 전체를 열고 grep해야 해 토큰을 낭비하고 구조를 얻지 못한다.",
+  "readme_sha": "4c4f2d8fb5393577051ee4526dd4a224a478bb5d",
+  "one_liner": "코딩 에이전트를 위한 코드·Git·문서·메모리 로컬 인덱스를 MCP와 CLI로 제공한다.",
+  "problem": "없으면 에이전트가 파일 전체를 열고 grep하느라 토큰을 낭비하고, 하네스와 저장소를 넘나드는 공유 스레드도 쓸 수 없다.",
   "features": [
-    "개요와 심볼 단위로 읽기",
-    "결과에 경로와 행 번호 표기",
-    "코드·git·문서·메모리 통합 검색"
+    "심볼 단위로 파일과 행 반환",
+    "코드·Git·문서·메모리 검색",
+    "공유 스레드와 받은편지함"
   ],
-  "source_quote": "An agent reads a file's outline, one symbol's body or a list of call sites instead of opening and grepping whole files.",
+  "source_quote": "The context and communication layer for coding agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

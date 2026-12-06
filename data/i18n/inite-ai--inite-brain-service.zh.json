@@ -1,0 +1,19 @@
+{
+  "slug": "inite-ai--inite-brain-service",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:22:36.455Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e3e13b84bc96f001abe209b0e697aae4a1cc29bd",
+  "one_liner": "为 AI 智能体提供双时态知识图谱长期记忆",
+  "problem": "没有它，智能体的记忆无法同时保留有效时间与知识时间；冲突写入会静默覆盖旧事实，而不是被取代或标记为竞争。",
+  "features": [
+    "双时态知识图谱记忆",
+    "MCP 与 REST 双接口",
+    "冲突写入不静默覆盖"
+  ],
+  "source_quote": "Open-source memory for AI agents: a bitemporal knowledge graph with provenance, over MCP and REST.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

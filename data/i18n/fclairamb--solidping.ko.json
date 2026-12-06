@@ -1,17 +1,17 @@
 {
   "slug": "fclairamb--solidping",
   "lang": "ko",
-  "generated_at": "2026-12-05T17:04:42.106Z",
+  "generated_at": "2026-12-06T06:21:38.268Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b86f6c7fb3579456d986d649a6b2cce2f646a9e0",
-  "one_liner": "분산형 자체 호스팅 가동 시간 모니터링, 단일 Go 바이너리",
-  "problem": "없으면 여러 지역 검사, 상태 페이지, 온콜 에스컬레이션을 한곳에서 운영하기 어렵다.",
+  "readme_sha": "a7da55011714966ab445ded20efe38e33eb54940",
+  "one_liner": "셀프 호스팅 분산 uptime 모니터링, Go 바이너리 하나",
+  "problem": "없으면 단일 위치 스크립트와 외부 서비스를 조합해 점검, 상태 페이지, 알림 에스컬레이션을 직접 구성해야 한다.",
   "features": [
-    "47가지 검사 유형",
-    "다중 리전·프라이빗 에이전트",
+    "47가지 점검 유형",
+    "멀티 리전 워커·프라이빗 에이전트",
     "상태 페이지·온콜 에스컬레이션"
   ],
-  "source_quote": "47 check types, multi-region workers, private agents, status pages, incidents and on-call escalation, in a single Go binary.",
+  "source_quote": "Distributed, self-hostable uptime monitoring.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

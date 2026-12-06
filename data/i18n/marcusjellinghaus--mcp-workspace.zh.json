@@ -1,0 +1,19 @@
+{
+  "slug": "marcusjellinghaus--mcp-workspace",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:22:23.306Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d0b4887e74ebb1457a63bf96bf5b6d6599690988",
+  "one_liner": "为 AI 助手提供限定在项目目录内的文件系统操作",
+  "problem": "没有它，AI 助手无法直接读写本地项目文件，只能靠人工复制粘贴，也难以限制访问范围。",
+  "features": [
+    "读写并精确编辑文件",
+    "路径限定在项目目录内",
+    "拒绝 .git 与 gitignore 路径"
+  ],
+  "source_quote": "A simple Model Context Protocol (MCP) server providing file system operations.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "kemalg-u--turkiye-secim-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:26:46.736Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0f436abf5165a8a223be370e0878bec4173eea3c",
+  "one_liner": "把YSK公开的土耳其选举结果接入AI助手的MCP服务器",
+  "problem": "没有它，只能自己上YSK开放数据门户逐项翻查并手动对比历年表格，无法让AI助手直接回答选举数字问题。",
+  "features": [
+    "16场选举数据可查",
+    "国家/省/区三级",
+    "只转述YSK数字与差异"
+  ],
+  "source_quote": "Türkiye seçim sonuçlarını, YSK Açık Veri Portalı'ndan, bir yapay zekâ asistanına (Claude, Cursor vb.) doğrudan sorulabilir hale getiren MCP sunucusu.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

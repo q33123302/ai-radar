@@ -1,0 +1,19 @@
+{
+  "slug": "malloydata--publisher",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:20:44.883Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7ebbaba69a3fbfde93b90004a5a53993197db2da",
+  "one_liner": "Malloyモデルを一度定義し、MCPとRESTで提供",
+  "problem": "これがなければ、モデリング、クエリエンジン、実体化、アクセス制御、APIを別々のプロジェクトから組み立てる必要があり、エージェントは生のテーブルにSQLを書くことになる。",
+  "features": [
+    "Malloyモデルを一度定義",
+    "MCPとRESTで配信",
+    "モデル・クエリ・権限一体"
+  ],
+  "source_quote": "One data model, served over MCP and REST to AI agents, applications, and BI tools.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

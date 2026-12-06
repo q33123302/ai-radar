@@ -1,0 +1,19 @@
+{
+  "slug": "rxolve--zpup",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:24:12.988Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "cb17c89757d5d06a7c2c02e1c8ae148662abdbd6",
+  "one_liner": "작은 3D 장면을 JSON으로 쓰고 어떤 각도에서든 평면 SVG로 얻는다",
+  "problem": "없으면 같은 그림을 각도마다 다시 그리거나 가림 순서와 명암을 손으로 고쳐야 한다.",
+  "features": [
+    "한 장면으로 여러 각도 출력",
+    "JavaScript 없는 순수 SVG",
+    "JSON 장면은 AI도 작성"
+  ],
+  "source_quote": "Describe a small 3D scene as JSON and get a flat SVG picture of it from any angle.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

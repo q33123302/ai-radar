@@ -1,17 +1,17 @@
 {
   "slug": "fclairamb--solidping",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:04:42.105Z",
+  "generated_at": "2026-12-06T06:21:38.267Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b86f6c7fb3579456d986d649a6b2cce2f646a9e0",
-  "one_liner": "分散型セルフホスト監視を単一Goバイナリで提供",
-  "problem": "なければ、複数地域からのチェック、ステータスページ、オンコールエスカレーションを一つにまとめられない。",
+  "readme_sha": "a7da55011714966ab445ded20efe38e33eb54940",
+  "one_liner": "セルフホスト可能な分散稼働監視、Goバイナリ1つ",
+  "problem": "これがないと、単一拠点のスクリプトや外部サービスを組み合わせてチェック・ステータスページ・エスカレーションを自前で用意することになる。",
   "features": [
     "47種類のチェック",
-    "マルチリージョンと私有エージェント",
+    "マルチリージョンworkerと私有agent",
     "ステータスページとオンコール"
   ],
-  "source_quote": "47 check types, multi-region workers, private agents, status pages, incidents and on-call escalation, in a single Go binary.",
+  "source_quote": "Distributed, self-hostable uptime monitoring.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "n24q02m--email",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:22:44.180Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "585cec5d9f3964413e343b5c6d8ad8d96da28583",
+  "one_liner": "AIエージェントがIMAP/SMTPでメールを読み書き・整理できるようにする",
+  "problem": "これがなければAIエージェントはメールボックスに直接触れず、アカウントごとにIMAP/SMTPの接続コードを自作する必要がある。",
+  "features": [
+    "メールの読み書き",
+    "フォルダの整理",
+    "添付ファイル管理"
+  ],
+  "source_quote": "IMAP/SMTP email for AI agents -- read, send, organize, and manage attachments across accounts.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

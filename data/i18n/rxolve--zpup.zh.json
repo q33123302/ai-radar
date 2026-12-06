@@ -1,0 +1,19 @@
+{
+  "slug": "rxolve--zpup",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:24:12.986Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "cb17c89757d5d06a7c2c02e1c8ae148662abdbd6",
+  "one_liner": "用 JSON 描述小型 3D 场景，输出任意角度的平面 SVG 图",
+  "problem": "没有它，同一张插图要按每个角度重画，或手工处理形状的前后遮挡与明暗。",
+  "features": [
+    "一个场景输出多个角度",
+    "纯 SVG，不含 JavaScript",
+    "场景是 JSON，可由 AI 编写"
+  ],
+  "source_quote": "Describe a small 3D scene as JSON and get a flat SVG picture of it from any angle.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

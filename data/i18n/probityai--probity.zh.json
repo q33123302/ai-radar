@@ -1,0 +1,19 @@
+{
+  "slug": "probityai--probity",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:22:59.236Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "dd2e375a97ba680192cef36ff7010bdf0b7b984c",
+  "one_liner": "用已固定的证据离线核验 AI agent 声明",
+  "problem": "没有它，审计者与事故复核者拿不到可重放的判定，只能依赖无法核查的说法来判断 agent 行为。",
+  "features": [
+    "离线验证器，判定可重放",
+    "观察器记录 agent 运行",
+    "只读 MCP 服务器核验证据"
+  ],
+  "source_quote": "Open tools that check claims about AI agents against evidence you pinned: an offline verifier, an observer that records agent runs, and the tools around them.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

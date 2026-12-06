@@ -1,0 +1,19 @@
+{
+  "slug": "perrylink--jevcore",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:21:21.234Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "49cc167595c6737c8e2fe6599a55c0a93d76ecd4",
+  "one_liner": "DSH와 MCP 호스트에 타입 지정 판단을 제공하고 산문 대신 보정 확률을 반환한다.",
+  "problem": "이것이 없으면 에이전트는 산문만 받고 noul, choice, score 같은 타입 지정 판단과 보정 확률을 얻지 못한다.",
+  "features": [
+    "산문 대신 타입 지정 판단",
+    "보정 확률 반환",
+    "기본 오프라인, DSH/MCP"
+  ],
+  "source_quote": "Jev is not a chat model. It answers typed questions — `noul` (yes/no), `choice`, `score` — and returns\ncalibrated probabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

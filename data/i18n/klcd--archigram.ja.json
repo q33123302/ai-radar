@@ -1,0 +1,19 @@
+{
+  "slug": "klcd--archigram",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:27:45.021Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f2c0ba065407d450c53a45955ca209868bf707d8",
+  "one_liner": "アーキテクチャ図を手描きではなくコンパイルし形式的に検証する",
+  "problem": "手描きの図はコードベースから静かに乖離し、素朴な AST・依存・トレース可視化は読めない毛玉を吐き出し、LLM に直接書かせるとトポロジーと構文を捏造する。",
+  "features": [
+    "決定的グラフ投影",
+    "実行時並行トレース圧縮",
+    "5ゲート意味・位相検査 CLI"
+  ],
+  "source_quote": "ArchiGram's thesis is that architecture diagrams should be compiled and formally verified, not hand-drawn or freehand-prompted.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

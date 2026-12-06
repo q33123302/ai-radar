@@ -1,0 +1,19 @@
+{
+  "slug": "balanov--mcp-attest",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:25:58.663Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "23beaa2ce09fd51d101f3331efc5ae0a84eff315",
+  "one_liner": "Tests a live MCP server's authorization as every identity in your policy",
+  "problem": "Reading the code does not show whether a server denies what it must deny; without it, policy drift surfaces only at audit time.",
+  "features": [
+    "Probes a live server as every identity",
+    "Checks token signature, issuer, audience, expiry",
+    "Emits signed evidence and a SARIF report"
+  ],
+  "source_quote": "It connects as each identity in your policy, sends real calls, and reports every place where the server's decision differs from the decision your policy requires.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "mxsm-rocketmq-rust",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:18:19.995Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1283255cba385cd06c209eb969f236ee753a6112",
+  "one_liner": "Apache RocketMQ를 Rust로 재구현한 메시징 미들웨어",
+  "problem": "없으면 Rust 팀은 JVM 기반 RocketMQ를 운영하거나 메시징과 프로토콜을 직접 구현해야 한다.",
+  "features": [
+    "메모리 안전, GC 정지 없음",
+    "Tokio 기반 비동기 서비스",
+    "RocketMQ 프로토콜 호환"
+  ],
+  "source_quote": "reimplements Apache RocketMQ in Rust: the NameServer, Broker, Controller and Proxy services, an async client SDK, and the tooling to operate them.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

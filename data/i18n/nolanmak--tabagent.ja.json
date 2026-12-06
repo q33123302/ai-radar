@@ -1,0 +1,19 @@
+{
+  "slug": "nolanmak--tabagent",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:26:34.629Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f3dda16c9639282473455351a6379730336c9c40",
+  "one_liner": "任意の AI エージェントに実際の Chrome を操作させる",
+  "problem": "これがないと、エージェントはログインしていない隔離環境でしか動けません。すでにサインイン済みの日常的なブラウザで作業できます。",
+  "features": [
+    "MCP・REST・CLI で接続",
+    "パスワードはエージェントに渡らない",
+    "サイト別権限と監査ログ"
+  ],
+  "source_quote": "Agents can navigate, read pages, pull structured data, fill forms, upload and download files, inspect network and console activity, and get through sign-in and 2FA.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "a79-ai--ampup-memory",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:27:35.545Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "40490903995903069b6317858df6e18d3d25502f",
+  "one_liner": "Memory for AI agents that learns advice from rewarded runs",
+  "problem": "Without it, every task starts from scratch and lessons from earlier rewarded runs never become advice for the next one.",
+  "features": [
+    "One skill per task via get_advice",
+    "Sessions judged or rewarded to teach",
+    "Cited facts visible by source access"
+  ],
+  "source_quote": "The memory for agents that gets better with use: it learns advice from the runs that went well and serves it before the next one.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,17 +1,17 @@
 {
   "slug": "fclairamb--solidping",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:04:42.103Z",
+  "generated_at": "2026-12-06T06:21:38.265Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b86f6c7fb3579456d986d649a6b2cce2f646a9e0",
-  "one_liner": "分布式自托管正常运行时间监控，单 Go 二进制",
-  "problem": "没有它，就难以从多个区域持续检查服务可用性，也缺少状态页与告警升级的一体化方案。",
+  "readme_sha": "a7da55011714966ab445ded20efe38e33eb54940",
+  "one_liner": "自托管分布式可用性监控，单个 Go 二进制",
+  "problem": "没有它，就得把单点脚本和外部服务拼起来做可用性检查、状态页与告警升级，并自行维护。",
   "features": [
     "47 种检查类型",
-    "多区域与私有代理",
-    "状态页与告警升级"
+    "多区域 worker 与私有 agent",
+    "状态页、事件与值班升级"
   ],
-  "source_quote": "47 check types, multi-region workers, private agents, status pages, incidents and on-call escalation, in a single Go binary.",
+  "source_quote": "Distributed, self-hostable uptime monitoring.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

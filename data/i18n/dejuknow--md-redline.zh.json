@@ -1,0 +1,19 @@
+{
+  "slug": "dejuknow--md-redline",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:22:01.302Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8848d753b8bc2997bb57bc9062e6b90d8df6c89f",
+  "one_liner": "在 Markdown 文档中做内联批注，AI 代理直接读取并处理",
+  "problem": "没有它，评审意见只能散落在聊天记录或旁支文件里，AI 代理难以定位每条批注并逐条处理。",
+  "features": [
+    "批注以隐藏标记存于 .md",
+    "无需旁支文件或数据库",
+    "内置 MCP 服务器双向评审"
+  ],
+  "source_quote": "Inline review comments for markdown specs, prompts, and design docs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "0xtaoz--brain-recall",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:24:58.276Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a4a5739dd61fad16aefdf91fbed5dc49e88cfaac",
+  "one_liner": "全コーディングエージェント共有の記憶。生の履歴を1ms未満で検索",
+  "problem": "これがないと、各エージェントは自分のメモだけを持ち、新しいセッションは空白から始まるため、過去の作業について同じ質問が繰り返される。",
+  "features": [
+    "全エージェントが規則を共有",
+    "生セッションを1ms未満で検索",
+    "ローカル動作、LLM呼び出しゼロ"
+  ],
+  "source_quote": "It works like the brain's hippocampus: it does not rewrite memories, it keeps an index of where each one lives and brings back the original when needed.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

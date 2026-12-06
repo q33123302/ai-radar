@@ -1,15 +1,15 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:05:13.714Z",
+  "generated_at": "2026-12-06T06:21:56.100Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "079b0193d8d0f4041293da2f397b6475dbc67ab5",
-  "one_liner": "LLMコーディングエージェント向け決定論的な実行前ポリシーゲート",
-  "problem": "これがないと、構文エラーや破壊的コマンド、秘密情報の漏洩は高コストな再試行ループの後にしか判明しない。",
+  "readme_sha": "8a5ff6b5f0e9b9f8f3920d42db01537faecbbc66",
+  "one_liner": "ツール実行前に危険な操作を遮断する2ms未満のローカル判定ゲート",
+  "problem": "これが無いと、破壊的コマンドや秘密情報の漏洩は事後にしか分からず、何度もやり直す無駄なトークンを消費します。",
   "features": [
-    "実行前に破壊的コマンドを遮断",
-    "鍵漏洩と構文エラーを検出",
-    "strict / dev のポリシー選択"
+    "ローカルCPUで2ms未満の事前判定",
+    "多言語ASTでdiffを走査",
+    "シェル実行前のコマンド検査"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {

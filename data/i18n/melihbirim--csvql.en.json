@@ -1,0 +1,19 @@
+{
+  "slug": "melihbirim--csvql",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:23:21.472Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "baeb2c6f14366f21d4d7ff274247c8084eb4b201",
+  "one_liner": "Run read-only SQL on CSV files in place and expose it to AI agents via MCP.",
+  "problem": "Without it, agents must import data into a database or upload files to the model, moving the data and flooding the context.",
+  "features": [
+    "Read-only SQL by construction",
+    "No network code, sandboxed roots",
+    "Bounded MCP output (~100 rows)"
+  ],
+  "source_quote": "runs `SELECT` on CSV files where they sit: no import, no ingest, no server.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

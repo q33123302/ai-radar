@@ -1,0 +1,19 @@
+{
+  "slug": "ssamuels8-vigil-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:22:53.765Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0bd0f5602e41211b9158237db92c785589f5b3ea",
+  "one_liner": "Calculates the cheapest Claude Code setting for each project from your own history",
+  "problem": "Claude Code waits until about 400k tokens to compact and uses that same number for every project, so by then most of the spend has already gone to re-reading.",
+  "features": [
+    "Replays real sessions to pick the cheapest setting",
+    "Tunes every project separately",
+    "Recalculates every day"
+  ],
+  "source_quote": "Vigil studies how you actually work, calculates the cheapest way to run each of your projects, and sets it for you.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

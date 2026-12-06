@@ -1,0 +1,19 @@
+{
+  "slug": "a79-ai--ampup-memory",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:27:35.546Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "40490903995903069b6317858df6e18d3d25502f",
+  "one_liner": "성공한 실행에서 조언을 학습하는 AI 에이전트용 메모리",
+  "problem": "이것이 없으면 매 태스크를 처음부터 시작하고, 이전 보상된 실행의 교훈을 다음 태스크의 조언으로 만들 수 없다.",
+  "features": [
+    "태스크마다 스킬 하나 제공",
+    "세션 결과를 평가·보상",
+    "사실은 출처 인용·권한별 공개"
+  ],
+  "source_quote": "The memory for agents that gets better with use: it learns advice from the runs that went well and serves it before the next one.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

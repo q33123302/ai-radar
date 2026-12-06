@@ -1,0 +1,19 @@
+{
+  "slug": "2090-labs--forkbase",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:27:44.875Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b14f59995b20fb09d316edbd5d6fb9e499c30833",
+  "one_liner": "自律型 AI エージェント向け、データ分岐とポリシー統合を備えたバックエンド",
+  "problem": "エージェントが実データを直接操作すると壊れる恐れがあり、レビューも難しい。Forkbase は実行ごとにデータを分岐し、ポリシーや人によるレビューを経て統合する。",
+  "features": [
+    "実行ごとにデータを分岐",
+    "TOML ポリシーと人による承認",
+    "行単位で取り消し可能"
+  ],
+  "source_quote": "An agent never writes to your data directly.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

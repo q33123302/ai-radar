@@ -1,0 +1,19 @@
+{
+  "slug": "i098--reclarity",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:25:20.725Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a6f31ec1e672265e138b0dca824f7f50f3ad4142",
+  "one_liner": "清理 BLA 诱饵并运行校验副本，让 REA 能分析构建",
+  "problem": "没有它，BLA 的诱饵代码、固定上限洪泛和伪装影子逻辑会让 REA 分析失败。",
+  "features": [
+    "清理 BLA 诱饵",
+    "运行校验干净副本",
+    "REA 调用时给出判定"
+  ],
+  "source_quote": "BLA must keep program behavior the same, so ReClarity cleans the BLA decoys from a copy and checks the copy by running it before REA reads it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

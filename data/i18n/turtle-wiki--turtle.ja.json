@@ -1,0 +1,19 @@
+{
+  "slug": "turtle-wiki--turtle",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:26:20.218Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1d5c9ad94fd6716dabbbe21918afb6efb7f5fe94",
+  "one_liner": "人とAIエージェントが共に書くセルフホスト型wiki",
+  "problem": "これがないと、人とエージェントが同じ場所で文書を共同執筆できず、エージェントの権限範囲も曖昧になる。",
+  "features": [
+    "単一バイナリ、SQLite内蔵",
+    "エージェント権限は成員以下",
+    "複数人とエージェントが同時編集"
+  ],
+  "source_quote": "Turtle is a self-hosted wiki where people and AI agents write documentation together.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

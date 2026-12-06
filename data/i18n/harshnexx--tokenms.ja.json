@@ -1,0 +1,19 @@
+{
+  "slug": "harshnexx--tokenms",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:26:53.432Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f05889bb02150266f66c76e8bfad931b0c389524",
+  "one_liner": "ローカル動作のMCPサービス。ASTでコードを索引し、必要な文脈だけをAIエージェントに渡す。",
+  "problem": "これがないと、AIコーディングエージェントは実際の作業ではなくファイル探索と再読み込みにトークンの大半を費やす。",
+  "features": [
+    "多言語AST解析",
+    "ハイブリッド検索",
+    "トークン予算で文脈を圧縮"
+  ],
+  "source_quote": "Local-First Code Intelligence and Context Management for AI Coding Agents",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

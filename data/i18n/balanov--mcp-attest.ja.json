@@ -1,0 +1,19 @@
+{
+  "slug": "balanov--mcp-attest",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:25:58.664Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "23beaa2ce09fd51d101f3331efc5ae0a84eff315",
+  "one_liner": "ポリシー上の各 ID で MCP サーバーの認可を実測する",
+  "problem": "コードを読むだけでは、拒否すべき呼び出しをサーバーが拒否するか分からない。なければポリシー逸脱は監査まで見つからない。",
+  "features": [
+    "全 ID で実サーバーに呼び出しを行う",
+    "署名・発行者・audience・期限を検証",
+    "署名付き証跡と SARIF を出力"
+  ],
+  "source_quote": "It connects as each identity in your policy, sends real calls, and reports every place where the server's decision differs from the decision your policy requires.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

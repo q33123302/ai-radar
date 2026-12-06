@@ -1,0 +1,19 @@
+{
+  "slug": "harshnexx--tokenms",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:26:53.431Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f05889bb02150266f66c76e8bfad931b0c389524",
+  "one_liner": "Local MCP service that indexes code via AST and serves token-budgeted context to AI agents.",
+  "problem": "Without it, agents spend a large part of their token budget on file discovery and repeated exploratory reads instead of actual work.",
+  "features": [
+    "Multi-language AST parsing",
+    "Hybrid multi-modal retrieval",
+    "Token-budgeted context assembly"
+  ],
+  "source_quote": "Local-First Code Intelligence and Context Management for AI Coding Agents",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

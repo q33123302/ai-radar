@@ -1,0 +1,19 @@
+{
+  "slug": "redhat-et--ripwire",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:18:08.991Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e5ae6b2bdb557f51b65482a50501442278b3d41a",
+  "one_liner": "에이전트가 저장소를 읽기 전에 코드 지도를 줘 토큰을 절감",
+  "problem": "이것이 없으면 에이전트가 코드를 찾기 전에 저장소를 읽어야 해 컨텍스트를 낭비하고 변경 실수가 늘어난다.",
+  "features": [
+    "결정적 호출 그래프",
+    "변경 영향 범위와 실행할 테스트",
+    "품질 변화는 악화만 보고"
+  ],
+  "source_quote": "The ripgrep of AI context. A map before your agent reads the repo — and a check on what it writes.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,17 +1,17 @@
 {
   "slug": "krittof--synapsevault",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:07:28.110Z",
+  "generated_at": "2026-12-06T06:23:23.649Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "f1fc5511f08e3da3a75d17ca7e0f273c4aa1e35f",
-  "one_liner": "为多 Agent AI 工作流提供本地优先、零依赖的结构化长期记忆库",
-  "problem": "没有它，你在不同 AI 助手之间切换时，需要反复重述偏好、架构决策和调试经验。",
+  "readme_sha": "f41510464f7314879c2d999fb54182378030117d",
+  "one_liner": "为多 Agent 工作流提供本地优先的长期记忆库",
+  "problem": "切换不同 AI 助手时要反复重述偏好、架构决策与调试经验。",
   "features": [
-    "本地优先长期记忆",
-    "零依赖 Python 标准库",
-    "多 Agent 自动召回"
+    "纯 Python 标准库、零依赖",
+    "多个 Agent 客户端自动注入记忆",
+    "本地 SQLite 离线直接兜底"
   ],
-  "source_quote": "Stop repeating your preferences, architecture decisions, and debugging lessons every time you switch between **Cursor**, **Claude Code**, **OpenAI Codex**, **Antigravity**, **DeepSeek Harness (`dsh`)**, or any MCP-compatible AI assistant.",
+  "source_quote": "**SynapseVault** (`llm-memory-local`) is a **beyond-naive-vector-DB**, local-first, **zero-dependency Python 3.11+ standard-library** structured long-term memory hub for multi-Agent AI workflows.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

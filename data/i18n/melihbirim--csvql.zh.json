@@ -1,0 +1,19 @@
+{
+  "slug": "melihbirim--csvql",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:23:21.471Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "baeb2c6f14366f21d4d7ff274247c8084eb4b201",
+  "one_liner": "在 CSV 文件原地运行只读 SQL，并作为 MCP 服务器供 AI 代理查询",
+  "problem": "没有它，AI 代理只能把数据导入数据库或上传给模型，数据被搬移，上下文也容易被整张表淹没。",
+  "features": [
+    "只读 SQL，无写入语句",
+    "无网络代码，代理沙箱限目录",
+    "MCP 输出限约 100 行"
+  ],
+  "source_quote": "runs `SELECT` on CSV files where they sit: no import, no ingest, no server.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "rooagi--membrick",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:19:38.284Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "35a9b903d7ed994b5d46883b52d8cae9c5c9f0ff",
+  "one_liner": "为 AI 编程代理提供本地持久记忆，保留当前有效状态",
+  "problem": "没有它，代理会把新旧说法混在一起，只能猜测哪个仍然有效；项目变更后容易拿到过期答案。",
+  "features": [
+    "跨会话记住项目决策",
+    "当前证据优先于旧指引",
+    "本地存储供多代理共享"
+  ],
+  "source_quote": "That is the whole point: memory that knows what is still true.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

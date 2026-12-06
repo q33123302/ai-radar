@@ -1,0 +1,19 @@
+{
+  "slug": "marcusjellinghaus--mcp-workspace",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:22:23.307Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d0b4887e74ebb1457a63bf96bf5b6d6599690988",
+  "one_liner": "AI アシスタントにプロジェクト内限定のファイル操作を提供する MCP サーバー",
+  "problem": "これがないと、AI はローカルのプロジェクトファイルを直接読み書きできず、手作業のコピー＆ペーストに頼るしかない。",
+  "features": [
+    "ファイルの読み書きと編集",
+    "プロジェクト外パスを拒否",
+    ".git と gitignore を除外"
+  ],
+  "source_quote": "A simple Model Context Protocol (MCP) server providing file system operations.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

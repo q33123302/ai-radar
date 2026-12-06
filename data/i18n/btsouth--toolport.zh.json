@@ -1,0 +1,19 @@
+{
+  "slug": "btsouth--toolport",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:20:20.164Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f8b09f2195f0c1dd4daf51b15a9b52b923a4d81c",
+  "one_liner": "一条命令检查所有编码 Agent 的明文密钥、MCP 漂移、技能链接与 token 占用",
+  "problem": "各 Agent 各自维护 MCP 服务器、技能、规则文件和凭据，时间一长彼此漂移，API key 以明文留在平时不会看的配置文件里。",
+  "features": [
+    "扫描明文密钥，不打印值",
+    "发现 MCP 配置漂移",
+    "估算首次输入前的 token"
+  ],
+  "source_quote": "**One setup for every coding agent.**",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

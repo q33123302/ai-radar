@@ -1,17 +1,17 @@
 {
   "slug": "atom2ueki--mcp-server-synology",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:02:20.016Z",
+  "generated_at": "2026-12-06T06:20:10.850Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b350126be5807e16267405917e87c1e09a662d7f",
-  "one_liner": "AIがSynology NASのファイルとダウンロードを管理",
-  "problem": "導入しないと、AI は NAS に安全に接続してファイルやダウンロードを操作できない。",
+  "readme_sha": "de180be34e8b993ea32c134ca4650083c4efcbf3",
+  "one_liner": "Synology NAS 向け MCP サーバー。AI がファイルとダウンロードを管理",
+  "problem": "これがないと、AI アシスタントは Synology NAS 上のファイルやダウンロードを直接扱えず、手作業になる。安全な認証とセッション管理で NAS の機能を MCP クライアントに提供する。",
   "features": [
-    "PyPI から導入",
-    "Docker で起動",
-    "Claude/Cursor対応"
+    "ファイルとDL管理",
+    "安全な認証・セッション",
+    "Docker で簡単デプロイ"
   ],
-  "source_quote": "A Model Context Protocol (MCP) server for Synology NAS devices.",
+  "source_quote": "A Model Context Protocol (MCP) server for Synology NAS devices. Enables AI assistants to manage files and downloads through secure authentication and session management.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

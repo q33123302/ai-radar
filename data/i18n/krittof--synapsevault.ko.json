@@ -1,17 +1,17 @@
 {
   "slug": "krittof--synapsevault",
   "lang": "ko",
-  "generated_at": "2026-12-05T17:07:28.131Z",
+  "generated_at": "2026-12-06T06:23:23.651Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "f1fc5511f08e3da3a75d17ca7e0f273c4aa1e35f",
-  "one_liner": "멀티 Agent AI 워크플로를 위한 로컬 우선·제로 의존성 구조화 장기 기억 라이브러리",
-  "problem": "이것이 없으면 AI 어시스턴트를 전환할 때마다 선호도, 아키텍처 결정, 디버깅 교훈을 반복해서 설명해야 합니다.",
+  "readme_sha": "f41510464f7314879c2d999fb54182378030117d",
+  "one_liner": "멀티 에이전트 AI 워크플로용 로컬 우선 장기 기억 허브",
+  "problem": "AI 어시스턴트를 바꿀 때마다 선호도, 아키텍처 결정, 디버깅 교훈을 다시 설명해야 합니다.",
   "features": [
-    "로컬 우선 기억",
-    "제로 의존성 Python",
-    "멀티 Agent 자동 회상"
+    "파이썬 표준 라이브러리만 사용, 의존성 없음",
+    "에이전트별 기억 자동 주입",
+    "로컬 SQLite 직접 오프라인 폴백"
   ],
-  "source_quote": "Stop repeating your preferences, architecture decisions, and debugging lessons every time you switch between **Cursor**, **Claude Code**, **OpenAI Codex**, **Antigravity**, **DeepSeek Harness (`dsh`)**, or any MCP-compatible AI assistant.",
+  "source_quote": "**SynapseVault** (`llm-memory-local`) is a **beyond-naive-vector-DB**, local-first, **zero-dependency Python 3.11+ standard-library** structured long-term memory hub for multi-Agent AI workflows.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

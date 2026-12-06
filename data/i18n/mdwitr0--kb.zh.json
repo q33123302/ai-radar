@@ -1,0 +1,19 @@
+{
+  "slug": "mdwitr0--kb",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:25:46.586Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bbf6b959e42824de232c01bc941a8227679143f6",
+  "one_liner": "让 AI 编码代理在 Git 中维护纯 Markdown 文档",
+  "problem": "没有它，代码变更后 Markdown 规范会静默过时，代理还会把旧事故报告误当成有效约定。",
+  "features": [
+    "单一静态 Go 二进制",
+    "映射多仓库前后端",
+    "检出规范与代码漂移"
+  ],
+  "source_quote": "It is a single static Go binary (no databases, daemons, or API keys) that teaches coding agents how to navigate, verify, and maintain plain Markdown documentation inside your workspace.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

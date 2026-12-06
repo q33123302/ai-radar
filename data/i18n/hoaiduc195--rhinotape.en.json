@@ -1,0 +1,19 @@
+{
+  "slug": "hoaiduc195--rhinotape",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:28:22.691Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a308170029fa46a92c8f143a27d9cd92ba28a6e3",
+  "one_liner": "Deterministic LLM HTTP/SSE record/replay",
+  "problem": "Without it, testing LLM apps against live APIs is slow, flaky, expensive, and ill-suited to SSE or PII handling.",
+  "features": [
+    "Zero-cost CI",
+    "SSE sync/async",
+    "PII scrubbing"
+  ],
+  "source_quote": "Deterministic record, replay, and assertion toolkit for LLM HTTP & SSE calls — in Python, `pytest`, and any language or framework.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

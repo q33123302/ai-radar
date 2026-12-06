@@ -1,0 +1,19 @@
+{
+  "slug": "nirholas--solana-wallet-toolkit",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:23:31.003Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a608750bd202c55a7eef2e9db090aa84d6f6cb18",
+  "one_liner": "用官方 Solana 库离线生成密钥对与自定义靓号地址",
+  "problem": "没有它，就得自己拼装密钥生成与靓号搜索流程，难以保证离线运行和密钥文件权限的安全。",
+  "features": [
+    "自定义前后缀靓号地址",
+    "多线程并行搜索",
+    "密钥文件 0600 权限"
+  ],
+  "source_quote": "Secure, auditable toolkit for Solana wallet generation and vanity addresses — using only official Solana Labs libraries.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

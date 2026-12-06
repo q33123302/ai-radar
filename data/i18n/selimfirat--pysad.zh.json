@@ -1,17 +1,17 @@
 {
   "slug": "selimfirat--pysad",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:01:49.545Z",
+  "generated_at": "2026-12-06T06:19:48.755Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4922daa7da513186228bd95ab6c0e12cd1a07523",
-  "one_liner": "在逐点到达的数据流上做在线异常检测，边打分边学习",
-  "problem": "批量检测器需等完整数据集才能训练，无法对逐个到达的数据点实时打分，也难以应对数据流中的概念漂移。",
+  "readme_sha": "3535aae5053b192cf73324168811d203425447bd",
+  "one_liner": "流式异常检测：逐点打分与学习，低内存、可校准告警",
+  "problem": "没有它，实时遥测、日志和交易数据只能批量离线检查，告警阈值难以校准，概念漂移也难应对。",
   "features": [
-    "逐点打分并在线学习",
-    "校准告警与漂移处理",
-    "多变量与单变量统一接口"
+    "逐点到达即打分并学习",
+    "有界内存，处理概念漂移",
+    "校准告警与序贯评估"
   ],
-  "source_quote": "PySAD scores and learns from each point as it arrives, with calibrated alerts, drift handling, and prequential evaluation—in pure Python, NumPy, SciPy, and scikit-learn.",
+  "source_quote": "PySAD scores and learns from each point as it arrives with bounded memory, calibrated alerts, drift handling, and prequential evaluation—in pure Python, NumPy, SciPy, and scikit-learn.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

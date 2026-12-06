@@ -1,0 +1,19 @@
+{
+  "slug": "sattyamjjain--agent-airlock",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:25:20.461Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "dddc7afa2976e7107250dd1ae17854e1295c8d72",
+  "one_liner": "在工具调用边界用 Pydantic 严格校验 AI 智能体传入的参数",
+  "problem": "LLM 自己决定调用哪个工具、传什么参数，而在参数进入你的代码之前没有任何检查。类型强转和凭空多出的参数会静默改变函数行为。",
+  "features": [
+    "严格模式校验参数类型",
+    "剥离签名外的幽灵参数",
+    "返回可重试的 fix_hints"
+  ],
+  "source_quote": "Strict argument validation, ghost-argument stripping, and self-healing retries — one decorator, any agent or MCP server. Pydantic-only core.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

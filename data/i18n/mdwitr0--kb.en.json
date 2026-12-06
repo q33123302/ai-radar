@@ -1,0 +1,19 @@
+{
+  "slug": "mdwitr0--kb",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:25:46.591Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bbf6b959e42824de232c01bc941a8227679143f6",
+  "one_liner": "Git-native docs discipline for AI agents",
+  "problem": "Without it, Markdown specs silently drift from code, and agents mistake old incident notes for active contracts.",
+  "features": [
+    "Static Go binary, no DB",
+    "Maps repos' frontends/backends",
+    "Catches spec-to-code drift"
+  ],
+  "source_quote": "It is a single static Go binary (no databases, daemons, or API keys) that teaches coding agents how to navigate, verify, and maintain plain Markdown documentation inside your workspace.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

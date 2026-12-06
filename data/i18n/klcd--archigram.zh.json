@@ -1,0 +1,19 @@
+{
+  "slug": "klcd--archigram",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:27:45.019Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f2c0ba065407d450c53a45955ca209868bf707d8",
+  "one_liner": "把架构图编译并形式化校验，替代手绘与随性提示生成",
+  "problem": "手绘架构图很快与代码脱节，而原始 AST、依赖或追踪的可视化会倒出难以阅读的「毛球」，直接让 LLM 写图又会臆造拓扑与语法。",
+  "features": [
+    "确定性图形投影",
+    "运行时并发轨迹压缩",
+    "五门语义/拓扑校验 CLI"
+  ],
+  "source_quote": "ArchiGram's thesis is that architecture diagrams should be compiled and formally verified, not hand-drawn or freehand-prompted.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

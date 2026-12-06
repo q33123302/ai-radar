@@ -1,0 +1,19 @@
+{
+  "slug": "nolanmak--tabagent",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:26:34.627Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f3dda16c9639282473455351a6379730336c9c40",
+  "one_liner": "让任意 AI 智能体驱动你真实的 Chrome 浏览器",
+  "problem": "没有它，智能体只能待在未登录的隔离环境里。它能在你已登录的日常浏览器配置中完成导航、读页面、填表、登录与 2FA 等操作。",
+  "features": [
+    "MCP、REST 与 CLI 接入",
+    "密码验证码不经过智能体",
+    "按站点授权与审计日志"
+  ],
+  "source_quote": "Agents can navigate, read pages, pull structured data, fill forms, upload and download files, inspect network and console activity, and get through sign-in and 2FA.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

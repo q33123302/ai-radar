@@ -1,0 +1,19 @@
+{
+  "slug": "btsouth--toolport",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:20:20.165Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f8b09f2195f0c1dd4daf51b15a9b52b923a4d81c",
+  "one_liner": "全コーディングエージェントの平文シークレット・MCP のずれ・スキルを一括チェック",
+  "problem": "エージェントごとに MCP サーバー・スキル・ルール・認証情報を別々に管理するため設定が食い違い、API キーが平文のまま設定ファイルに残ります。",
+  "features": [
+    "平文シークレットを検出",
+    "MCP 設定のずれを検出",
+    "初回入力前のトークンを推定"
+  ],
+  "source_quote": "**One setup for every coding agent.**",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

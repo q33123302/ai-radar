@@ -1,0 +1,19 @@
+{
+  "slug": "i098--reclarity",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:25:20.725Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a6f31ec1e672265e138b0dca824f7f50f3ad4142",
+  "one_liner": "Cleans BLA decoys and verifies a copy so REA can analyze builds",
+  "problem": "Without it, BLA decoy code, fixed-limit floods and clean-looking shadow logic make REA fail.",
+  "features": [
+    "Cleans BLA decoys",
+    "Runs and verifies copy",
+    "Reports verdict on REA run"
+  ],
+  "source_quote": "BLA must keep program behavior the same, so ReClarity cleans the BLA decoys from a copy and checks the copy by running it before REA reads it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

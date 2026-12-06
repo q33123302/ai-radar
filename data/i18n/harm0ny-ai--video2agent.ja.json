@@ -1,0 +1,19 @@
+{
+  "slug": "harm0ny-ai--video2agent",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:27:19.541Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ca7359036925a0b2b45b37446e2e80d4df754de7",
+  "one_liner": "AIエージェントにローカル動画検索とフレーム検証を提供し、トークンを節約。",
+  "problem": "これがないと、AIエージェントは長い動画を検索し、正確な元フレームで視覚的結論を検証するのが難しくなり、より多くのトークンを消費します。",
+  "features": [
+    "ローカル動画検索",
+    "フレームで視覚検証",
+    "MCP/DSH/CLI 連携"
+  ],
+  "source_quote": "Give any AI agent video eyes — without burning tokens.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

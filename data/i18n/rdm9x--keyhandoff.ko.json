@@ -1,0 +1,19 @@
+{
+  "slug": "rdm9x--keyhandoff",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:26:01.420Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "df646d70925123be41642959772a057b7144f42c",
+  "one_liner": "값을 보지 않고 AI 에이전트가 쓰는 로컬 암호화 키링",
+  "problem": "없으면 키를 찾아 채팅에 붙여넣고, 나중에 에이전트가 새 비밀번호를 어디에 저장했는지 기억하지 못합니다.",
+  "features": [
+    "값이 채팅에 노출되지 않음",
+    "로컬 암호화 파일 하나",
+    "열람 시 생체 인증 필요"
+  ],
+  "source_quote": "A local, encrypted keyring for Claude Code, Codex, Cursor and other agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

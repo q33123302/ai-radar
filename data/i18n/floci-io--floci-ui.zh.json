@@ -1,0 +1,19 @@
+{
+  "slug": "floci-io--floci-ui",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:18:57.757Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "76b65b76b99b0f7ae39bbb30fe2363579dab66fb",
+  "one_liner": "本地管理AWS/Azure/GCP/OCI模拟器的Web控制台与MCP服务",
+  "problem": "没有它，只能逐个手动查看各云模拟器中的资源，AI 代理也无法直接访问这些资源。",
+  "features": [
+    "Web 控制台浏览云资源",
+    "MCP 服务供 AI 代理调用",
+    "真实 SDK 调用无模拟数据"
+  ],
+  "source_quote": "Web console and MCP server for the Floci emulators: browse and manage AWS, Azure, GCP and OCI resources on your machine, by hand or from an AI agent.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

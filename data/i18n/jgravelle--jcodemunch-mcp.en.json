@@ -1,0 +1,19 @@
+{
+  "slug": "jgravelle--jcodemunch-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-06T06:17:58.329Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "092aa84569b908e726ca9d477034e08379c881bb",
+  "one_liner": "MCP server that fetches code by symbol, not whole files",
+  "problem": "Agents explore repos by opening entire files and skimming irrelevant lines, burning their context window on code they don't need.",
+  "features": [
+    "tree-sitter AST indexing",
+    "Fetch exact functions/classes",
+    "Works with any MCP client"
+  ],
+  "source_quote": "It parses source with tree-sitter, stores structured symbol metadata (signature, kind, qualified name, summary, byte offsets) alongside raw file content in a local index, and fetches exact implementations on demand instead of re-reading files over and over.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

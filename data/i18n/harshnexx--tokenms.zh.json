@@ -1,0 +1,19 @@
+{
+  "slug": "harshnexx--tokenms",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:26:53.430Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f05889bb02150266f66c76e8bfad931b0c389524",
+  "one_liner": "本地运行的 MCP 服务，用 AST 符号图按需检索代码，压缩 AI 编码上下文。",
+  "problem": "没有它，AI 编码代理会把大量 token 花在反复读取整文件和 grep 探索上，而不是真正的任务。",
+  "features": [
+    "多语言 AST 符号解析",
+    "混合多模态检索",
+    "受 token 预算约束的上下文装配"
+  ],
+  "source_quote": "Local-First Code Intelligence and Context Management for AI Coding Agents",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

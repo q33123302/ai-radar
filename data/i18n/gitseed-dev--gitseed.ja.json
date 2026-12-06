@@ -1,0 +1,19 @@
+{
+  "slug": "gitseed-dev--gitseed",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:23:09.769Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3a1d5ac053beed74e62ef8e1a3b18113e31aa9b4",
+  "one_liner": "Git認証情報を持たないサンドボックスでAIコーディングエージェントを動かす自己ホスト型コントロールプレーン",
+  "problem": "これがないと、エージェントにGit認証情報を直接持たせる必要があり、PR作成前にdiffの秘密情報やブロック対象パスを検査できない。",
+  "features": [
+    "サンドボックスにGit鍵を置かない",
+    "読み取り専用ブローカーがdiff検査",
+    "PRごとに署名済みレシート"
+  ],
+  "source_quote": "GitSeed is a self-hosted, open-source control plane for AI coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

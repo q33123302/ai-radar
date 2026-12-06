@@ -1,0 +1,19 @@
+{
+  "slug": "aileron-tech-wingbox",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:23:56.804Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6436d5deb86720de958e71cc7bb82719a5f51097",
+  "one_liner": "AIエージェントにコードベースの地図を渡し、変更の影響範囲を示す",
+  "problem": "これがないと、エージェントはファイルを一つずつ検索して変更が及ぶファイルを見落とし、回答あたりのトークンも増える。",
+  "features": [
+    "ローカルなコードグラフ",
+    "変更の影響範囲を把握",
+    "MCPサーバーとして動作"
+  ],
+  "source_quote": "Understand a large codebase before you change it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

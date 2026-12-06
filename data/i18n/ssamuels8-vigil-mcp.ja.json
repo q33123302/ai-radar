@@ -1,0 +1,19 @@
+{
+  "slug": "ssamuels8-vigil-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:22:53.765Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0bd0f5602e41211b9158237db92c785589f5b3ea",
+  "one_liner": "自分の履歴からプロジェクトごとに最も安い Claude Code 設定を自動計算",
+  "problem": "Claude Code は約400kトークンまで圧縮せず、しかも全プロジェクトで同じ数値を使うため、高コストな再読み込みが先に起きてしまう。",
+  "features": [
+    "実セッションを再生して最安設定を選定",
+    "プロジェクトごとに個別調整",
+    "毎日自動で再計算"
+  ],
+  "source_quote": "Vigil studies how you actually work, calculates the cheapest way to run each of your projects, and sets it for you.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

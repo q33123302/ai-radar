@@ -1,0 +1,19 @@
+{
+  "slug": "melihbirim--csvql",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:23:21.473Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "baeb2c6f14366f21d4d7ff274247c8084eb4b201",
+  "one_liner": "CSV をその場で読み取り専用 SQL で照会し、MCP サーバーとして AI エージェントに提供",
+  "problem": "ない場合、エージェントはデータを DB に取り込むかモデルへアップロードする必要があり、データが移動しコンテキストも圧迫される。",
+  "features": [
+    "読み取り専用 SQL",
+    "ネットワークコードなし",
+    "MCP 出力は約100行"
+  ],
+  "source_quote": "runs `SELECT` on CSV files where they sit: no import, no ingest, no server.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

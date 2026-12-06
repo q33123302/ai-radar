@@ -1,15 +1,19 @@
 {
   "slug": "wuyoscar--aisafetyhot",
   "lang": "ja",
-  "generated_at": "2026-12-05T20:46:11.039Z",
-  "model": "deepseek-v4.1-flash (translated from zh)",
-  "readme_sha": "dba250fc43e2e9e676c120fb970535b67d51dca3",
-  "one_liner": "AI Safety HOT：AI安全に関するニュース、論文、インシデントを毎日お届け",
-  "problem": "AI Safety HOT：AI安全に関するニュース、論文、インシデントを毎日一か所に集約 — ジェイルブレイク、プロンプトインジェクション、アラインメント、評価、ガバナンス。ウェブサイト、日次ダイジェスト、RSS、MCP。",
-  "features": [],
-  "source_quote": "",
+  "generated_at": "2026-12-06T06:18:15.830Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "21af0b509d511a438ac0ad0c296413f783eac704",
+  "one_liner": "AI安全のニュース・論文・事件を集約し、一箇所で読めてAgentにも接続",
+  "problem": "これがないと複数の情報源を個別に巡回する必要があり、出来事の経過や関連研究をリンクで追いにくい。",
+  "features": [
+    "ニュース・論文・事件を一括閲覧",
+    "ホット記事と日報を整理",
+    "MCPでAgentに無料接続"
+  ],
+  "source_quote": "追踪 AI 安全新闻、论文与事件。一站阅读，也能接入你的 Agent。",
   "quality": {
-    "grounded": false,
-    "review": "translated"
+    "grounded": true,
+    "review": "auto_pass"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "slug": "glassray--good-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:23:06.257Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b06f87de810de030348b560e235f073f52f97457",
+  "one_liner": "审计、修复并测试 MCP server，让 agent 选对工具、守规则、不越权",
+  "problem": "MCP server 人工试用正常，接入 agent 后却可能规则被截断、工具各说各话，或规则只写在文档里没在代码中强制执行，甚至误删数据、读到不该读的内容。",
+  "features": [
+    "审计 22 项并标注文件行号",
+    "逐项修复并先列出破坏性变更",
+    "用全新 agent 实测结果"
+  ],
+  "source_quote": "An agent skill that audits, fixes and tests an MCP server, so an AI agent that connects to it picks the right tool, keeps the rules that matter, and cannot do damage or read what it should not.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

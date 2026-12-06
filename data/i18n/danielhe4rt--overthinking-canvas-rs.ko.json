@@ -1,0 +1,19 @@
+{
+  "slug": "danielhe4rt--overthinking-canvas-rs",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:25:14.188Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f081185ad45984fd37d4092be41e56b42508f53b",
+  "one_liner": "에이전트의 무한 캔버스를 로컬에 저장",
+  "problem": "없으면 생성된 캔버스를 검증·버전 관리·열람할 곳이 없고, 항목별 질문도 어렵다.",
+  "features": [
+    "MCP로 검증·버전 저장",
+    "브라우저에서 열람·질문",
+    "Rust 단일 바이너리와 SQLite"
+  ],
+  "source_quote": "A local daemon that stores the infinite canvases the agent generates.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

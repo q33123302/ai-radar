@@ -1,0 +1,19 @@
+{
+  "slug": "r33drichards--mcp-js",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:22:11.093Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "83ae11301287116fb177b9ecdf0f74a34cc54013",
+  "one_liner": "AIエージェントがサンドボックスV8でJS/TSを実行できるMCPサーバー",
+  "problem": "これがなければ、多数の狭いツールを連携する必要があり、ループや分岐、データ変換が難しい。",
+  "features": [
+    "単一のrun_jsツール",
+    "ヒープスナップショット永続化",
+    "ホスト機能は既定で拒否"
+  ],
+  "source_quote": "**mcp-v8** is a [Model Context Protocol](https://modelcontextprotocol.io) server,\nwritten in Rust, that lets an AI agent **run JavaScript and TypeScript in a\nsandboxed V8 isolate**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

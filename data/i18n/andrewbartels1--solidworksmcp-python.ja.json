@@ -1,0 +1,19 @@
+{
+  "slug": "andrewbartels1--solidworksmcp-python",
+  "lang": "ja",
+  "generated_at": "2026-12-06T06:20:46.655Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "394cef0e8c7d7dfd5761e5e166721eade2821dd1",
+  "one_liner": "AIエージェントがCOM API経由でSolidWorksの部品・アセンブリ・図面を構築",
+  "problem": "これがないとAIはSolidWorksを直接操作できず、モデリングは手作業か別スクリプト頼みになる。",
+  "features": [
+    "COM APIをasyncでラップ",
+    "MCPツールサーバーを提供",
+    "ツールごとに支持等級"
+  ],
+  "source_quote": "Python MCP server for SolidWorks automation with 196 tools, plus an optional agent/prompt-testing layer for AI-assisted workflows.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

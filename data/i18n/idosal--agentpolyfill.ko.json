@@ -1,0 +1,19 @@
+{
+  "slug": "idosal--agentpolyfill",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:25:31.733Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ca9a86e46bfaa4604324787b544810bd1bd2211a",
+  "one_liner": "코딩 에이전트에 MCP 확장을 추가해 앱·이벤트·스킬을 지원",
+  "problem": "이것이 없으면 에이전트는 도구 호출 안에서 대화형 앱을 열거나, 배포 실패 시 유휴 세션을 깨우거나, MCP 서버에서 직접 스킬을 불러올 수 없다.",
+  "features": [
+    "도구 호출 내 대화형 앱",
+    "이벤트로 유휴 세션 깨우기",
+    "MCP 서버에서 스킬 로드"
+  ],
+  "source_quote": "Open an interactive app inside a tool call, wake an idle session when a deployment fails, or load a skill directly from an MCP server.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

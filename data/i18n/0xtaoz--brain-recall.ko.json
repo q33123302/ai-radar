@@ -1,0 +1,19 @@
+{
+  "slug": "0xtaoz--brain-recall",
+  "lang": "ko",
+  "generated_at": "2026-12-06T06:24:58.277Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a4a5739dd61fad16aefdf91fbed5dc49e88cfaac",
+  "one_liner": "모든 코딩 에이전트를 위한 공유 메모리, 원본 기록을 1ms 이내 검색",
+  "problem": "이것이 없으면 각 에이전트는 자기 메모만 남기고 새 세션은 빈 상태로 시작해, 과거 작업에 대한 같은 질문이 반복된다.",
+  "features": [
+    "모든 에이전트가 규칙을 공유",
+    "원본 세션 1ms 이내 검색",
+    "로컬 실행, LLM 호출 없음"
+  ],
+  "source_quote": "It works like the brain's hippocampus: it does not rewrite memories, it keeps an index of where each one lives and brings back the original when needed.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

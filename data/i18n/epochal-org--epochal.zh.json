@@ -1,0 +1,19 @@
+{
+  "slug": "epochal-org--epochal",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:26:13.116Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e75f5a9a27697cb20d30e3d146e109c4da9df7b3",
+  "one_liner": "Rust/Python SDK、MCP 服务器与 CLI，按实时或指定过去时刻检索网页",
+  "problem": "没有它，开发者得自己封装对 API 的调用，也没法把网页检索与 Linux 沙箱固定在某个过去时刻，从而无法排除该时刻之后的信息来测试 agent。",
+  "features": [
+    "实时网页搜索与抓取",
+    "按过去时刻搜索与抓取",
+    "提供 MCP 服务器与 CLI"
+  ],
+  "source_quote": "One method per API call: live web search and fetch; for the Time Portal, the same, and the raw sandbox calls",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

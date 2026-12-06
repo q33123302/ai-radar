@@ -1,17 +1,17 @@
 {
   "slug": "gogoymh--auto-ontology-mcp",
   "lang": "en",
-  "generated_at": "2026-12-05T17:00:59.846Z",
+  "generated_at": "2026-12-06T06:18:49.534Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fec4e7f5b55f62955eaf224c65bb9a1ce699789c",
-  "one_liner": "Brings a semantic layer and personal knowledge base to MCP clients.",
-  "problem": "Without it, models guess table relationships and return unchecked SQL, while personal sources lack traceable facts and originals.",
+  "readme_sha": "443540c4322e15b454f21fe641f4eefaacdd44b9",
+  "one_liner": "Bring Auto Ontology's semantic layer to any MCP client for SQL Q&A and a personal knowledge base.",
+  "problem": "Without it, a model reads a raw schema, guesses which join and which value casing are right, and text-to-SQL fails quietly. Notes stay as loose files with no typed facts or provenance.",
   "features": [
-    "Ontology-checked SQL answers",
-    "Traceable personal knowledge base",
+    "Ontology-checked SQL validation",
+    "Knowledge base with sources",
     "No LLM API key needed"
   ],
-  "source_quote": "**Auto Ontology MCP** (`auto-ontology-mcp`) brings [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology)'s semantic layer to any MCP client, for two jobs:",
+  "source_quote": "Point it at a database, and the model you already use (Claude Code, Codex, OpenClaw, Hermes Agent, Cursor, VS Code, or the Claude and ChatGPT apps) builds business Terms, reviews joins and answers questions with SQL that the server checks against the ontology and the data.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

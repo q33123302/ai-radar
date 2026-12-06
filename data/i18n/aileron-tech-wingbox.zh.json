@@ -1,0 +1,19 @@
+{
+  "slug": "aileron-tech-wingbox",
+  "lang": "zh",
+  "generated_at": "2026-12-06T06:23:56.803Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6436d5deb86720de958e71cc7bb82719a5f51097",
+  "one_liner": "为 AI 编码代理构建本地代码图谱，改代码前看清影响范围",
+  "problem": "没有它，代理只能逐个文件搜索，容易漏掉被改动波及的文件，每次回答也更费 token。",
+  "features": [
+    "本地代码图谱，无需模型",
+    "改动影响范围分析",
+    "可作为 MCP 服务器使用"
+  ],
+  "source_quote": "Understand a large codebase before you change it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
