@@ -117,7 +117,40 @@ filesystem 260、playwright 236），直接产出这组页面：
 
 ---
 
-## 五、执行优先级
+## 五、Reddit 实测：只有 r/mcp 有效
+
+用真实浏览器抓了 7 个社区 top/week（Reddit 已封 JSON 端点，返回 403，必须走浏览器）：
+
+| 社区 | 结果 | 判定 |
+|---|---|---|
+| **r/mcp** | 28 帖，**8–10 条 MCP 实质讨论** | ✅ **唯一有效来源** |
+| r/ClaudeAI | 27 帖，MCP 相关 **1 条**（且是误匹配） | ❌ 泛讨论（婚姻/修车/模型发布） |
+| r/cursor | **3 帖**，全是品牌改版吐槽 | ❌ 无 MCP 内容 |
+| **r/gemini** | 「Gemini Exchange」—— **加密货币交易所**，非 AI | ⚠️ **号错了**，AI 在 r/GeminiAI |
+| r/GeminiAI | 3 帖，零 MCP | ❌ 泛讨论 |
+| r/codex / r/Antigravity / r/grok | 数据量过小 | ⚠️ 暂不产出 |
+
+**关键纠错**：`r/gemini` 是 Winklevoss 兄弟的交易所，不是 Google Gemini。
+
+### r/mcp 真实热帖（本周 top）
+
+| score | 帖子 | 对我们的意义 |
+|---|---|---|
+| **128↑ / 69💬** | What are the most useful MCPs you're using? | 选型需求，`/all/?onlyMcp` 可直接承接 |
+| **123↑ / 67💬** | I built an MCP server so my agents can hand each other work | 需求信号（agent 协作） |
+| **59↑ / 32💬** | MCP going stateless was one of the best things… | 协议演进，可写成技术说明 |
+| **41↑ / 16💬** | I benchmarked **Playwright MCP / Chrome DevTools MCP / BrowserSkill MCP / Agent-Browser** across 15 browsers | **直接证明浏览器 MCP 横评有需求** |
+| **24↑ / 28💬** | Top three MCP servers? | 同上，选型需求 |
+
+### 由此得到的两个确定选题
+
+1. **`/vs/playwright-mcp-vs-chrome-devtools-mcp`** —— 41↑ 的 benchmark 帖说明有人愿意看，而我们**真机实测**（playwright 25 tools / 5,889 token）正是别人没有的一手数据。
+2. **`/lab/` 浏览器 MCP 横评** —— 对 Playwright / Chrome DevTools / Firecrawl 各跑一次 `tools/list`，给出真实工具数 + token + 冷启动，这是 r/mcp 那帖想做但没给出的维度。
+
+---
+
+## 六、执行优先级
+
 
 | 优先级 | 做什么 | 为什么 |
 |---|---|---|
@@ -130,7 +163,7 @@ filesystem 260、playwright 236），直接产出这组页面：
 
 ---
 
-## 六、不要做的
+## 七、不要做的
 
 - ❌ 不要为了日更编「实测体验」，一旦被看穿整站信任归零
 - ❌ 不要碰泛大词（AI 工具导航、GitHub 热门项目），转化极低
