@@ -50,6 +50,25 @@ body {
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent); }
 
+/* 基础按钮：pill + 白底 + 细边，与主站一致。
+   之前整个站点缺这条规则，所有 <button> 落在浏览器默认样式上（直角灰底），
+   只有 .copy 等少数类有自定义 —— 这就是各工具页按钮「不协调」的根源。 */
+button {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--card);
+  color: var(--fg);
+  padding: 8px 18px;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+button:hover { border-color: var(--pink-line); background: var(--pink2); color: var(--accent); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
 
 .skip {
@@ -151,8 +170,9 @@ h2.sec { font-size: 18px; margin: 40px 0 16px; letter-spacing: -0.01em; }
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: start; margin: 22px 0 8px;
 }
-@media (max-width: 860px) {
-  .tool-grid { grid-template-columns: 1fr; gap: 20px; }
+@media (max-width: 980px) {
+  /* 两列在这个宽度以下会把右列压到放不下结果卡片，直接叠成单列 */
+  .tool-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
 .tool-grid textarea {
   width: 100%; box-sizing: border-box;
@@ -171,18 +191,31 @@ h2.sec { font-size: 18px; margin: 40px 0 16px; letter-spacing: -0.01em; }
   margin-top: 14px;
 }
 .tool-actions > button { flex: none; }
-/* 在工具行里复用的排序/选择控件：给固定高度，避免和按钮基线错位 */
-.tool-actions .filter-sort { height: 38px; margin: 0; }
-.tool-actions .filter-sort select { height: 38px; }
-/* 主按钮：填入示例这类"填充"动作用浅粉底，与提交类按钮区分 */
+/* 同一行内的按钮与下拉统一到 44px 高，避免基线错位 */
+.tool-actions .filter-sort { height: 44px; margin: 0; }
+.tool-actions .filter-sort select { height: 44px; padding: 0 14px; }
+/* 主按钮：实心粉底白字，与主站 dengwolai.com 的「选择文件识别」同一套 */
 .tool-actions button.fill {
-  background: var(--accent-soft); border-color: var(--pink-line);
-  color: var(--accent); font-weight: 800;
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: #fff;
+  font-weight: 800;
+  padding: 9px 22px;
+  box-shadow: 0 10px 22px -12px rgba(217, 45, 102, 0.7);
 }
-.tool-actions button.fill:hover { background: var(--pink2); border-color: var(--accent-ui); }
+.tool-actions button.fill:hover {
+  background: #B8245A;
+  border-color: #B8245A;
+  color: #fff;
+}
 .tool-error { color: var(--bad); font-size: 0.85rem; margin: 10px 0 0; }
 
 .kv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1180px) {
+  /* 右列被挤窄时卡片会溢出到屏幕外：退回单列，卡片自己撑满 */
+  .kv-cards { grid-template-columns: minmax(0, 1fr); }
+  .kv-card--wide { grid-column: auto; }
+}
 .kv-card {
   background: var(--card); border: 1.5px solid var(--line);
   border-radius: var(--radius-sm); padding: 14px 16px;
@@ -192,7 +225,11 @@ h2.sec { font-size: 18px; margin: 40px 0 16px; letter-spacing: -0.01em; }
   font-size: 0.72rem; color: var(--faint);
   text-transform: uppercase; letter-spacing: 0.06em; font-weight: 750;
 }
-.kv-card b { font-size: 1.5rem; font-weight: 850; font-variant-numeric: tabular-nums; color: var(--fg); }
+.kv-card b {
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-weight: 850; font-variant-numeric: tabular-nums; color: var(--fg);
+  line-height: 1.25; overflow-wrap: anywhere;
+}
 .kv-card em { font-style: normal; font-size: 0.78rem; color: var(--muted); }
 .kv-card--wide { grid-column: 1 / -1; }
 
