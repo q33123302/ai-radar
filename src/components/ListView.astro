@@ -1,6 +1,11 @@
 ---
-/** 列表视图：全部项目 / 分类 / 客户端 / 标签 共用，带前端筛选与排序。 */
-import { ui, type Lang } from '../i18n/site';
+/**
+ * 列表视图：全部项目 / 分类 / 客户端 / 标签 共用。
+ *
+ * 2026-12 起按分类分组（345 个项目平铺太长），同时保留搜索 + 排序 + 只看带配置。
+ * 筛选时同步隐藏空分组，避免留下光秃秃的标题。
+ */
+import { ui, catHref, categoryLabel, type Lang } from '../i18n/site';
 import type { Project } from '../lib/registry';
 import { localized } from '../lib/registry';
 import ProjectCard from './ProjectCard.astro';
@@ -10,10 +15,27 @@ interface Props {
   heading: string;
   sub?: string;
   list: Project[];
+  /** 分组展示（/all/ 用）；分类页本身已按类筛选，就传 false */
+  grouped?: boolean;
 }
 
-const { lang, heading, sub, list } = Astro.props;
+const { lang, heading, sub, list, grouped = false } = Astro.props;
 const t = ui(lang);
+
+// 分组：组内保持传入顺序，组间按组内最高分排
+const groups = new Map<string, Project[]>();
+for (const p of list) {
+  const arr = groups.get(p.category) ?? [];
+  arr.push(p);
+  groups.set(p.category, arr);
+}
+const orderedGroups = [...groups.entries()].sort((a, b) => {
+  const maxA = Math.max(...a[1].map((x) => x.gate.score));
+  const maxB = Math.max(...b[1].map((x) => x.gate.score));
+  return maxB - maxA;
+});
+
+const withConfigCount = list.filter((p) => p.install.configs.length > 0).length;
 ---
 <section class="hero" style="padding-bottom:8px">
   <h1 style="font-size:clamp(24px,3vw,32px)">{heading}</h1>
@@ -39,28 +61,59 @@ const t = ui(lang);
   <button id="flt-clear" type="button">{t.list.clear}</button>
 </div>
 
-{list.length === 0 ? (
-  <p class="muted">{t.list.empty}</p>
-) : (
-  <>
-    <div class="grid" id="flt-list">
-      {list.map((p) => <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} />)}
-    </div>
-    <p class="muted" id="flt-empty" hidden>{t.list.noMatch}</p>
-  </>
+{list.length === 0 && <p class="muted">{t.list.empty}</p>}
+
+{list.length > 0 && grouped && orderedGroups.length > 1 && (
+  <nav class="daily-cats" aria-label={t.daily.byCategory}>
+    {orderedGroups.map(([cat, items]) => (
+      <a href={`#cat-${cat}`}>
+        {categoryLabel(cat, lang)}
+        <span class="n">{items.length}</span>
+      </a>
+    ))}
+  </nav>
 )}
 
-<script>
-  const q = document.getElementById('flt-q') as HTMLInputElement | null;
-  const sort = document.getElementById('flt-sort') as HTMLSelectElement | null;
-  const onlyConfig = document.getElementById('flt-config') as HTMLInputElement | null;
-  const list = document.getElementById('flt-list');
+{list.length > 0 && grouped &&
+  orderedGroups.map(([cat, items]) => (
+    <section class="list-group" id={`cat-${cat}`} data-group={cat}>
+      <h2 class="sec">
+        <a href={catHref(cat, lang)}>{categoryLabel(cat, lang)}</a>
+        <span class="n">{items.length}</span>
+      </h2>
+      <div class="grid">
+        {items.map((p) => <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} />)}
+      </div>
+    </section>
+  ))}
+
+{list.length > 0 && !grouped && (
+  <div class="grid" id="flt-list">
+    {list.map((p) => <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} />)}
+  </div>
+)}
+
+<p class="muted" id="flt-empty" hidden>{t.list.noMatch}</p>
+
+<script define:vars={{ grouped, withConfigCount }}>
+  const q = document.getElementById('flt-q');
+  const sort = document.getElementById('flt-sort');
+  const onlyConfig = document.getElementById('flt-config');
   const empty = document.getElementById('flt-empty');
   const count = document.getElementById('flt-count');
   const clear = document.getElementById('flt-clear');
+  const grid = document.getElementById('flt-list');
+  const sections = [...document.querySelectorAll('.list-group')];
+  const container = grid ?? document;
 
-  if (q && sort && list && empty && count && clear && onlyConfig) {
-    const cards = Array.from(list.querySelectorAll<HTMLElement>('.card'));
+  if (q && sort && onlyConfig && empty && count && clear) {
+    const cards = [...container.querySelectorAll('.card')];
+    const onlyLabel = onlyConfig.parentElement.querySelector('span');
+
+    // 把项目数写进「只看带配置」标签，避免写死的数字过期
+    if (onlyLabel && withConfigCount) {
+      onlyLabel.textContent = onlyLabel.textContent.replace(/（\d+）|\(\d+\)/, '') + `（${withConfigCount}）`;
+    }
 
     const apply = () => {
       const term = q.value.trim().toLowerCase();
@@ -69,12 +122,17 @@ const t = ui(lang);
 
       for (const card of cards) {
         const hay = `${card.dataset.name ?? ''} ${card.dataset.cat ?? ''} ${card.dataset.clients ?? ''}`.toLowerCase();
-        const matchTerm = !term || hay.includes(term);
-        // 92/177 是纯 CLI 工具（仓库里没有 JSON 配置），找现成 MCP 的人只需要那 85 个
-        const matchConfig = !needConfig || card.dataset.config === '1';
-        const ok = matchTerm && matchConfig;
+        const ok = (!term || hay.includes(term)) && (!needConfig || card.dataset.config === '1');
         card.style.display = ok ? '' : 'none';
         if (ok) shown++;
+      }
+
+      // 分组模式下隐藏空组，否则留下只有标题没有卡片的区块
+      if (grouped) {
+        for (const sec of sections) {
+          const visible = [...sec.querySelectorAll('.card')].some((c) => c.style.display !== 'none');
+          sec.style.display = visible ? '' : 'none';
+        }
       }
 
       const key = sort.value;

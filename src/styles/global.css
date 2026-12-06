@@ -66,13 +66,19 @@ a:hover { color: var(--accent); }
   border: 0;
 }
 
-/* 基础按钮：pill + 白底 + 细边，与主站一致。
-   之前整个站点缺这条规则，所有 <button> 落在浏览器默认样式上（直角灰底），
-   只有 .copy 等少数类有自定义 —— 这就是各工具页按钮「不协调」的根源。 */
+/* ── 按钮体系 ──
+   之前有三套并存：基础 button（pill/1.5px 边）、.copy（6px 圆角/1px 边）、
+   .chip（1px 边），视觉上明显不协调。现在统一为「一个基础 + 三个变体」：
+     默认      白底细边 pill
+     --primary 实心粉底白字（主操作）
+     --ghost   透明无边框（次要操作）
+     --sm      紧凑尺寸（代码块复制、行内小按钮）
+   圆角、边框宽度、字号全部由基础层决定，变体只改颜色和尺寸。 */
 button {
   font: inherit;
   font-size: 0.88rem;
   font-weight: 800;
+  line-height: 1.4;
   cursor: pointer;
   border-radius: 999px;
   border: 1.5px solid var(--line-strong);
@@ -84,6 +90,32 @@ button {
 button:hover { border-color: var(--pink-line); background: var(--pink2); color: var(--accent); }
 button:active { transform: translateY(1px); }
 button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* 主操作：实心粉底白字，与主站「选择文件识别」同一套 */
+button.fill,
+button.btn--primary {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: #fff;
+}
+button.fill:hover,
+button.btn--primary:hover { background: #B8245A; border-color: #B8245A; color: #fff; }
+
+/* 次要操作：透明无边框 */
+button.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+button.btn--ghost:hover { background: var(--pink2); color: var(--accent); }
+
+/* 紧凑尺寸 */
+button.btn--sm,
+button.copy {
+  font-size: 0.74rem;
+  padding: 4px 12px;
+  border-width: 1.5px;
+}
 
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
 
@@ -343,12 +375,12 @@ pre {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 .code-wrap { position: relative; }
+/* 代码块复制按钮：走 btn--sm 的尺寸，但需要绝对定位贴在右上角 */
 .copy {
-  position: absolute; top: 8px; right: 8px; font-size: 12px; cursor: pointer;
-  background: var(--bg); color: var(--muted); border: 1px solid var(--line);
-  border-radius: 6px; padding: 3px 9px;
+  position: absolute; top: 8px; right: 8px;
+  cursor: pointer;
 }
-.copy:hover { color: var(--accent); border-color: var(--accent); }
+.copy:hover { color: var(--accent); border-color: var(--pink-line); background: var(--pink2); }
 
 .flags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .flags li { font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; color: var(--muted); }
@@ -375,10 +407,10 @@ blockquote {
 .field-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
-  font: inherit; font-size: 13px; cursor: pointer;
+  font: inherit; font-size: 0.82rem; font-weight: 750; cursor: pointer;
   background: var(--card); color: var(--muted);
-  border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
-  transition: color .12s, border-color .12s, background .12s;
+  border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 5px 14px;
+  transition: color .14s, border-color .14s, background .14s;
 }
 .chip:hover { color: var(--fg); border-color: var(--muted); }
 .chip[aria-pressed="true"] {
