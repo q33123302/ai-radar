@@ -44,6 +44,14 @@ const DRY = Boolean(argv.dry);
 const ONLY_SLUG = typeof argv.slug === 'string' ? argv.slug : null;
 const VISIBLE = Boolean(argv.visible);
 
+/**
+ * `--cmd="npx chrome-devtools-mcp@latest"` 直接测任意命令，
+ * 不依赖它是否已在 registry 里（Chrome DevTools MCP 这类新项目常抓不到）。
+ * `--name=owner/repo` 用来给结果命名。
+ */
+const RAW_CMD = typeof argv.cmd === 'string' ? argv.cmd : null;
+const RAW_NAME = typeof argv.name === 'string' ? argv.name : null;
+
 const IS_WIN = process.platform === 'win32';
 /** 探测专用临时目录：被 filesystem 这类 server 当作可访问根目录 */
 const PROBE_DIR = path.join(DATA, '.probe-work');
@@ -247,6 +255,30 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 
 let pool = reg.projects.filter(candidate);
 if (ONLY_SLUG) pool = reg.projects.filter((p) => p.slug === ONLY_SLUG);
+
+// --cmd：直接测任意命令（registry 里没有的项目也能测）
+if (RAW_CMD) {
+  const m = RAW_CMD.trim().match(/^(npx|uvx)\s+(.+)$/);
+  const bin = m ? m[1] : RAW_CMD.split(/\s+/)[0];
+  const args = m ? m[2].split(/\s+/).filter(Boolean) : RAW_CMD.split(/\s+/).slice(1);
+  const name = RAW_NAME ?? RAW_CMD.replace(/[^a-z0-9]+/gi, '-').slice(0, 40);
+  const slug = name.includes('/') ? name.replace('/', '--') : name;
+  pool = [
+    {
+      slug,
+      repo: { full_name: name, html_url: `https://github.com/${name}` },
+      install: { commands: [{ cmd: RAW_CMD }], configs: [] },
+      transport: ['stdio'],
+      tool_count: null,
+      metrics: { stars: 0 },
+      gate: { tier: 'A', score: 0, reasons: [] },
+      tags: [],
+      clients: [],
+      category: 'browser',
+      kind: 'mcp-server',
+    },
+  ];
+}
 
 // 优先高星 + 有 known tool_count（便于对照 README 自述 vs 真实值）
 pool.sort((a, b) => b.metrics.stars - a.metrics.stars);

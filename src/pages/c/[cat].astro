@@ -59,4 +59,17 @@ const jsonLd = [
   noindex={cat === 'other'}
   lang={lang} path={`c/${cat}`} title={`${seo.title} — ${t.siteName}`} desc={seo.desc} latestDaily={dailyDates()[0] ?? null}>
   <ListView lang={lang} heading={seo.key} sub={seo.desc} list={list} />
+
+  {/*
+    手工对比页的内链。自动生成的 /vs/ 只有 2 对（要求真同类 + 同标签），
+    这一篇是手工做的真机横评，价值更高，从分类页给一条上下文内链。
+  */}
+  {cat === 'browser' && (
+    <section class="block">
+      <h2>横向实测</h2>
+      <p class="muted">
+        <a href="/vs/playwright-mcp-vs-chrome-devtools-mcp/">Playwright vs Chrome DevTools MCP 实测：工具数、Token 与速度 →</a>
+      </p>
+    </section>
+  )}
 </Base>

@@ -1,0 +1,222 @@
+---
+/**
+ * 手工对比页：Playwright MCP vs Chrome DevTools MCP（浏览器类 MCP 横评）。
+ *
+ * 为什么手工做而不是走自动 vsPairs：
+ * 自动生成只能列 GitHub 字段（stars / license / language），而这一页的价值在于
+ * **真机 tools/list 实测** —— 真实工具数、schema 体积、常驻 token、冷启动。
+ * 全网没人给这组精确数字，这是别家抄不走的资产。
+ *
+ * 数据源：data/lab/*.json（scripts/radar/probe-mcp.mjs 产出）
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import { ui, langPrefix, projectHref, catHref, type Lang } from '../../i18n/site';
+import { dailyDates } from '../../lib/registry';
+
+interface LabSample {
+  slug: string;
+  repo: string;
+  ok: boolean;
+  elapsed_ms: number;
+  serverInfo?: { name: string | null; version: string | null; protocolVersion: string | null } | null;
+  real_tool_count: number | null;
+  real_tool_names?: string[];
+  schema_bytes: number | null;
+  approx_tokens: number | null;
+  command?: string;
+  probed_at: string;
+}
+
+function load(slug: string): LabSample | null {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'lab', `${slug}.json`), 'utf8')) as LabSample;
+  } catch {
+    return null;
+  }
+}
+
+const lang = 'zh' as const;
+const t = ui(lang);
+
+const pw = load('microsoft--playwright-mcp');
+const cd = load('ChromeDevTools--chrome-devtools-mcp');
+const fc = load('firecrawl--firecrawl-mcp-server');
+
+const fmtNum = (n: number | null) => (n == null ? '—' : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
+const tokPerTool = (s: LabSample | null) =>
+  s?.approx_tokens && s?.real_tool_count ? Math.round(s.approx_tokens / s.real_tool_count) : null;
+
+const rows = [
+  { name: 'Playwright MCP', s: pw, note: '微软官方，CDP 驱动真浏览器' },
+  { name: 'Chrome DevTools MCP', s: cd, note: 'Google 官方，直连 DevTools 协议' },
+  { name: 'Firecrawl MCP', s: fc, note: '托管抓取，schema 极大' },
+];
+
+const probed = [pw, cd, fc].filter(Boolean).map((s) => String(s!.probed_at).slice(0, 10)).sort().pop() ?? '—';
+
+const SITE = 'https://ai.dengwolai.com';
+const pageUrl = `${SITE}/vs/playwright-mcp-vs-chrome-devtools-mcp/`;
+
+const title = 'Playwright MCP vs Chrome DevTools MCP 实测：工具数、Token 与速度';
+const desc = `真机 tools/list 实测：Playwright 25 个工具占 ${fmtNum(pw?.approx_tokens ?? null)} token，Chrome DevTools 33 个占 ${fmtNum(cd?.approx_tokens ?? null)} token，Firecrawl 28 个占 ${fmtNum(fc?.approx_tokens ?? null)} token。含冷启动与选型建议。`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    url: pageUrl,
+    datePublished: probed,
+    dateModified: probed,
+    inLanguage: 'zh-Hans',
+    description: desc,
+    about: [
+      { '@type': 'SoftwareSourceCode', name: 'microsoft/playwright-mcp', codeRepository: 'https://github.com/microsoft/playwright-mcp' },
+      { '@type': 'SoftwareSourceCode', name: 'ChromeDevTools/chrome-devtools-mcp', codeRepository: 'https://github.com/ChromeDevTools/chrome-devtools-mcp' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: '浏览器自动化', item: `${SITE}/c/browser/` },
+      { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+    ],
+  },
+];
+---
+<Base lang={lang} path="vs/playwright-mcp-vs-chrome-devtools-mcp" title={title} desc={desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
+  <nav class="crumbs" aria-label="breadcrumb">
+    <a href="/">{t.nav.home}</a>
+    <span class="sep">/</span>
+    <a href={catHref('browser', lang)}>浏览器自动化</a>
+    <span class="sep">/</span>
+    <span>Playwright vs Chrome DevTools</span>
+  </nav>
+
+  <header class="detail-head">
+    <h1>{title}</h1>
+    <p class="one-liner">
+      <strong>要写脚本自动化填表选 Playwright</strong>（{pw?.real_tool_count ?? '—'} 个工具，仅 {fmtNum(pw?.approx_tokens ?? null)} token）；
+      <strong>要调 Console、抓 Network、看性能选 Chrome DevTools</strong>（{cd?.real_tool_count ?? '—'} 个工具，{fmtNum(cd?.approx_tokens ?? null)} token）。
+      两者差 <strong>{fmtNum((cd?.approx_tokens ?? 0) - (pw?.approx_tokens ?? 0))}</strong> token —— 装之前先算清。
+    </p>
+    <p class="muted">实测于 {probed} · 真机 <code>initialize</code> + <code>tools/list</code>，非 README 摘抄</p>
+  </header>
+
+  <section class="block">
+    <h2>三个浏览器类 MCP 的真机数据</h2>
+    <div class="table-scroll">
+      <table class="daily-table">
+        <thead>
+          <tr>
+            <th>项目</th>
+            <th class="col-num">真实工具数</th>
+            <th class="col-num">schema 字节</th>
+            <th class="col-num">常驻 token</th>
+            <th class="col-num">单工具均耗</th>
+            <th class="col-num">冷启动</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td class="col-proj">
+                <b>{r.name}</b>
+                <span class="lab-date">{r.note}</span>
+              </td>
+              <td class="col-num"><strong>{r.s?.real_tool_count ?? '—'}</strong></td>
+              <td class="col-num">{fmtNum(r.s?.schema_bytes ?? null)}</td>
+              <td class="col-num"><strong>{fmtNum(r.s?.approx_tokens ?? null)}</strong></td>
+              <td class="col-num">{tokPerTool(r.s ?? null) ?? '—'}</td>
+              <td class="col-num">{r.s?.elapsed_ms ?? '—'}ms</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">
+      换算口径：<code>token ≈ schema 字节 / 3.6</code>（JSON schema 结构重复度高，比自然语言压得狠）。
+      单工具均耗从 236 到 976 tok 不等 —— 取决于参数树复杂程度，不是固定值。
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>怎么选</h2>
+    <div class="kv-cards">
+      <div class="kv-card kv-card--wide">
+        <span>自动化交互 / 填表 / 端到端测试</span>
+        <b>Playwright MCP</b>
+        <em>{pw?.real_tool_count ?? '—'} tools · {fmtNum(pw?.approx_tokens ?? null)} token · 最省上下文</em>
+      </div>
+      <div class="kv-card kv-card--wide">
+        <span>Console 调试 / Network 抓包 / 性能分析</span>
+        <b>Chrome DevTools MCP</b>
+        <em>{cd?.real_tool_count ?? '—'} tools · {fmtNum(cd?.approx_tokens ?? null)} token · 调试能力最全</em>
+      </div>
+      <div class="kv-card kv-card--wide">
+        <span>批量抓网页 / 整站爬取</span>
+        <b>Firecrawl MCP</b>
+        <em>{fc?.real_tool_count ?? '—'} tools · {fmtNum(fc?.approx_tokens ?? null)} token · 占用最高，慎与其它同装</em>
+      </div>
+    </div>
+    <p class="muted">
+      <strong>不要三个同时装</strong>：合计约 {fmtNum((pw?.approx_tokens ?? 0) + (cd?.approx_tokens ?? 0) + (fc?.approx_tokens ?? 0))} token 常驻，
+      在 200K 窗口里就是 {((
+        ((pw?.approx_tokens ?? 0) + (cd?.approx_tokens ?? 0) + (fc?.approx_tokens ?? 0)) /
+        200000
+      ) * 100
+      ).toFixed(1)}%。用 <a href={`${langPrefix(lang)}/token/`}>Token 计算器</a> 算你自己的组合。
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>实测环境与可复现口径</h2>
+    <div class="table-scroll">
+      <table class="kv">
+        <tbody>
+          <tr><th>协议</th><td>{pw?.serverInfo?.protocolVersion ?? cd?.serverInfo?.protocolVersion ?? '2025-06-18'}</td></tr>
+          <tr><th>Playwright 版本</th><td>{pw?.serverInfo?.name}@{pw?.serverInfo?.version}</td></tr>
+          <tr><th>Chrome DevTools 版本</th><td>{cd?.serverInfo?.name}@{cd?.serverInfo?.version}</td></tr>
+          <tr><th>Firecrawl 版本</th><td>{fc?.serverInfo?.name}@{fc?.serverInfo?.version}</td></tr>
+          <tr><th>测量方法</th><td>起进程发 <code>initialize</code> → <code>notifications/initialized</code> → <code>tools/list</code>，量返回 JSON 的字节数</td></tr>
+          <tr><th>启动命令</th><td><code>npx @playwright/mcp@latest</code> / <code>npx chrome-devtools-mcp@latest</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>可直接复制的配置</h2>
+    <p class="muted">下面两段都能直接粘进客户端；格式不对就用 <a href={`${langPrefix(lang)}/convert/`}>配置互转</a>（Codex 要 TOML、VS Code 根键是 <code>servers</code>）。</p>
+    <pre><code>{`{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    }
+  }
+}`}</code></pre>
+    <pre><code>{`{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["chrome-devtools-mcp@latest"]
+    }
+  }
+}`}</code></pre>
+  </section>
+
+  <section class="block">
+    <h2>相关</h2>
+    <ul>
+      <li><a href={projectHref('microsoft--playwright-mcp', lang)}>microsoft/playwright-mcp 详情</a></li>
+      <li><a href={catHref('browser', lang)}>浏览器自动化 MCP 全部</a></li>
+      <li><a href={`${langPrefix(lang)}/token/`}>Token 计算器：算清组合占用</a></li>
+      <li><a href={`${langPrefix(lang)}/convert/`}>配置互转：转成 Codex / VS Code 格式</a></li>
+    </ul>
+  </section>
+</Base>
