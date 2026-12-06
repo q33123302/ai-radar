@@ -167,6 +167,21 @@ h2.sec { font-size: 18px; margin: 40px 0 16px; letter-spacing: -0.01em; }
 .cats a:hover { border-color: var(--accent); color: var(--accent); }
 .cats .n { color: var(--muted); font-size: 11px; margin-left: 4px; }
 
+/* ── 每日汇总：按分类分组 ── */
+.daily-cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 26px; }
+.daily-cats a {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 13px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--card);
+  font-size: 13px; color: var(--fg); font-weight: 700;
+  transition: border-color .14s, background-color .14s, color .14s;
+}
+.daily-cats a:hover { border-color: var(--pink-line); background: var(--pink2); color: var(--accent); }
+.daily-cats .n { font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.daily-group { margin: 32px 0; scroll-margin-top: 88px; }
+.daily-group .sec { display: flex; align-items: baseline; gap: 8px; }
+.sec .n { font-size: 0.78rem; color: var(--faint); font-weight: 700; font-variant-numeric: tabular-nums; }
+
 /* ── 对比页 ── */
 .vs-table {
   width: 100%; border-collapse: collapse;

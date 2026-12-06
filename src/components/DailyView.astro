@@ -1,14 +1,39 @@
 ---
-/** 每日汇总视图。 */
-import { ui, dailyHref, projectHref, type Lang } from '../i18n/site';
-import { daily, projectsOfDaily, localized } from '../lib/registry';
+/**
+ * 每日汇总视图。
+ *
+ * 2026-12 起按分类分组展示：平铺 73 个项目时完全看不出结构，
+ * 用户要的是「今天有哪些新的搜索类 / 浏览器类工具」，而不是一个长列表。
+ */
+import { ui, dailyHref, projectHref, categoryLabel, type Lang } from '../i18n/site';
+import { daily, projectsOfDaily, localized, type Project } from '../lib/registry';
 import ProjectCard from './ProjectCard.astro';
 
-interface Props { lang: Lang; date: string }
+interface Props {
+  lang: Lang;
+  date: string;
+}
+
 const { lang, date } = Astro.props;
 const t = ui(lang);
 const d = daily(date);
 const list = projectsOfDaily(date);
+
+/**
+ * 分组：保持进入时的顺序（已经是 score 降序），
+ * 组本身按「组内最高分」排，避免小类被挤到末尾。
+ */
+const groups = new Map<string, Project[]>();
+for (const p of list) {
+  const arr = groups.get(p.category) ?? [];
+  arr.push(p);
+  groups.set(p.category, arr);
+}
+const ordered = [...groups.entries()].sort((a, b) => {
+  const maxA = Math.max(...a[1].map((x) => x.gate.score));
+  const maxB = Math.max(...b[1].map((x) => x.gate.score));
+  return maxB - maxA;
+});
 
 const prev = d ? new Date(new Date(date).getTime() - 86400000).toISOString().slice(0, 10) : null;
 const next = new Date(new Date(date).getTime() + 86400000).toISOString().slice(0, 10);
@@ -24,9 +49,28 @@ const hasNext = next <= today;
 {list.length === 0 ? (
   <p class="muted">{t.list.empty}</p>
 ) : (
-  <div class="grid">
-    {list.map((p) => <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} />)}
-  </div>
+  <>
+    <nav class="daily-cats" aria-label={t.daily.byCategory}>
+      {ordered.map(([cat, items]) => (
+        <a href={`#cat-${cat}`}>
+          {categoryLabel(cat, lang)}
+          <span class="n">{items.length}</span>
+        </a>
+      ))}
+    </nav>
+
+    {ordered.map(([cat, items]) => (
+      <section class="daily-group" id={`cat-${cat}`}>
+        <h2 class="sec">
+          {categoryLabel(cat, lang)}
+          <span class="n">{items.length}</span>
+        </h2>
+        <div class="grid">
+          {items.map((p) => <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} />)}
+        </div>
+      </section>
+    ))}
+  </>
 )}
 
 {d && d.highlights.length > 0 && (

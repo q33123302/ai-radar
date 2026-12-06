@@ -139,7 +139,7 @@ export const UI: Record<
       repo: string;
       transport: string;
     };
-    daily: { title: string; desc: string; addedFmt: (n: number) => string; prev: string; next: string; highlights: string };
+    daily: { title: string; desc: string; addedFmt: (n: number) => string; byCategory: string; prev: string; next: string; highlights: string };
     footer: { langLabel: string; dataNote: string; feedback: string; backHome: string };
     notFound: { title: string; h1: string; desc: string; back: string };
   }
@@ -206,7 +206,7 @@ export const UI: Record<
     daily: {
       title: '每日汇总',
       desc: '当日新增并通过质量门槛的开源 AI 项目',
-      addedFmt: (n) => `当日新增 ${n} 个项目`,
+      addedFmt: (n) => `当日新增 ${n} 个项目`, byCategory: '按分类浏览',
       prev: '前一天',
       next: '后一天',
       highlights: '当日看点',
@@ -276,7 +276,7 @@ export const UI: Record<
     daily: {
       title: 'Daily digest',
       desc: 'Open-source AI projects that passed the quality gate that day',
-      addedFmt: (n) => `${n} projects added that day`,
+      addedFmt: (n) => `${n} projects added that day`, byCategory: 'By category',
       prev: 'Previous day',
       next: 'Next day',
       highlights: 'Highlights',
@@ -346,7 +346,7 @@ export const UI: Record<
     daily: {
       title: '日次まとめ',
       desc: 'その日に品質基準を通過した新着オープンソース AI プロジェクト',
-      addedFmt: (n) => `当日 ${n} 件を追加`,
+      addedFmt: (n) => `当日 ${n} 件を追加`, byCategory: 'カテゴリ別',
       prev: '前日',
       next: '翌日',
       highlights: '当日の注目点',
@@ -416,7 +416,7 @@ export const UI: Record<
     daily: {
       title: '일일 요약',
       desc: '해당 일자에 품질 기준을 통과한 신규 오픈소스 AI 프로젝트',
-      addedFmt: (n) => `당일 ${n}개 추가`,
+      addedFmt: (n) => `당일 ${n}개 추가`, byCategory: '카테고리별',
       prev: '이전 날',
       next: '다음 날',
       highlights: '당일 주요 항목',
