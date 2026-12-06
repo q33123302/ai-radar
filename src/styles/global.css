@@ -132,6 +132,61 @@ h2.sec { font-size: 18px; margin: 40px 0 16px; letter-spacing: -0.01em; }
 .cats a:hover { border-color: var(--accent); color: var(--accent); }
 .cats .n { color: var(--muted); font-size: 11px; margin-left: 4px; }
 
+/* ── 对比页 ── */
+.vs-table {
+  width: 100%; border-collapse: collapse;
+  border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  overflow: hidden; font-size: 0.94rem;
+}
+.vs-table th, .vs-table td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.vs-table thead th { background: var(--inset); font-weight: 850; color: var(--fg); }
+.vs-table tbody th { color: var(--ink2); font-weight: 700; width: 32%; }
+.vs-table tr.differs td { background: var(--pink2); font-weight: 750; color: var(--fg); }
+.vs-table tr:last-child th, .vs-table tr:last-child td { border-bottom: none; }
+.vs-configs { display: grid; gap: 16px; }
+
+/* ── 小工具通用布局 ── */
+.tool-grid {
+  display: grid; gap: 28px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start; margin: 22px 0 8px;
+}
+@media (max-width: 860px) {
+  .tool-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+.tool-grid textarea {
+  width: 100%; box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem; line-height: 1.6;
+  background: var(--inset); color: var(--fg);
+  border: 1.5px solid var(--line-strong); border-radius: var(--radius-sm);
+  padding: 12px 14px; resize: vertical;
+}
+.tool-grid textarea:focus {
+  outline: none; border-color: var(--accent-ui);
+  box-shadow: 0 0 0 4px rgba(255, 92, 138, 0.12);
+}
+.tool-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.tool-error { color: var(--bad); font-size: 0.85rem; margin: 8px 0 0; }
+
+.kv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kv-card {
+  background: var(--card); border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm); padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.kv-card span {
+  font-size: 0.72rem; color: var(--faint);
+  text-transform: uppercase; letter-spacing: 0.06em; font-weight: 750;
+}
+.kv-card b { font-size: 1.5rem; font-weight: 850; font-variant-numeric: tabular-nums; color: var(--fg); }
+.kv-card em { font-style: normal; font-size: 0.78rem; color: var(--muted); }
+.kv-card--wide { grid-column: 1 / -1; }
+
+.budget { margin: 12px 0 0; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.88rem; line-height: 1.6; }
+.budget.is-ok { background: var(--mint2); color: var(--mint-deep); }
+.budget.is-warn { background: #FDEDEB; color: var(--bad); }
+
 /* ── 列表筛选器 ── */
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 22px; }
 .filters input[type="search"] {

@@ -1,0 +1,57 @@
+---
+import Base from '../../../layouts/Base.astro';
+import VsView from '../../../components/VsView.astro';
+import { ui, langPrefix, LANGS, type Lang } from '../../../i18n/site';
+import { VS_UI } from '../../../i18n/vs';
+import { vsPairs } from '../../../lib/vs';
+import { localized, indexable, thinContent, dailyDates } from '../../../lib/registry';
+
+export function getStaticPaths() {
+  const langs: Lang[] = ['en', 'ja', 'ko'];
+  return langs.flatMap((lang) =>
+    vsPairs().map((pair) => ({ params: { lang, pair: pair.slug } }))
+  );
+}
+
+const { lang, pair: slug } = Astro.params as { lang: Lang; pair: string };
+const pair = vsPairs().find((p) => p.slug === slug)!;
+const t = ui(lang);
+const v = VS_UI[lang];
+const site = 'https://ai.dengwolai.com';
+
+const nameA = pair.a.repo.full_name.split('/')[1] ?? pair.a.slug;
+const nameB = pair.b.repo.full_name.split('/')[1] ?? pair.b.slug;
+const title = `${v.titleTpl.replace('{a}', nameA).replace('{b}', nameB)} — ${t.siteName}`;
+const desc = v.lead.replace(/\*\*/g, '').replace(/`/g, '').slice(0, 150);
+
+// 两个项目在该语言都得可索引，否则对比页是空壳
+const noindex =
+  !indexable(pair.a, lang) ||
+  !indexable(pair.b, lang) ||
+  thinContent(localized(pair.a.slug, lang)) ||
+  thinContent(localized(pair.b.slug, lang));
+
+const altLangs: Lang[] = LANGS.map((l) => l.code).filter((code) => {
+  if (!indexable(pair.a, code) || !indexable(pair.b, code)) return false;
+  return !thinContent(localized(pair.a.slug, code)) && !thinContent(localized(pair.b.slug, code));
+});
+
+const pageUrl = `${site}${langPrefix(lang)}/vs/${slug}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: v.h1Tpl.replace('{a}', nameA).replace('{b}', nameB),
+    url: pageUrl,
+    description: desc,
+    inLanguage: LANGS.find((l) => l.code === lang)?.htmlLang ?? 'en',
+    about: [
+      { '@type': 'SoftwareSourceCode', name: pair.a.repo.full_name, codeRepository: pair.a.repo.html_url },
+      { '@type': 'SoftwareSourceCode', name: pair.b.repo.full_name, codeRepository: pair.b.repo.html_url },
+    ],
+  },
+];
+---
+<Base lang={lang} path={`vs/${slug}`} title={title} desc={desc} noindex={noindex} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd} altLangs={altLangs}>
+  <VsView lang={lang} pair={pair} />
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import VsView from '../../components/VsView.astro';
+import { ui, langPrefix } from '../../i18n/site';
+import { VS_UI } from '../../i18n/vs';
+import { vsPairs } from '../../lib/vs';
+import { localized, dailyDates } from '../../lib/registry';
+
+export function getStaticPaths() {
+  return vsPairs().map((pair) => ({ params: { pair: pair.slug } }));
+}
+
+const lang = 'zh' as const;
+const { pair: slug } = Astro.params as { pair: string };
+const pair = vsPairs().find((p) => p.slug === slug)!;
+const t = ui(lang);
+const v = VS_UI[lang];
+const site = 'https://ai.dengwolai.com';
+
+const nameA = pair.a.repo.full_name.split('/')[1] ?? pair.a.slug;
+const nameB = pair.b.repo.full_name.split('/')[1] ?? pair.b.slug;
+const title = `${v.titleTpl.replace('{a}', nameA).replace('{b}', nameB)} — ${t.siteName}`;
+const desc = v.lead.replace(/\*\*/g, '').replace(/`/g, '').slice(0, 150);
+
+const pageUrl = `${site}${langPrefix(lang)}/vs/${slug}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: v.h1Tpl.replace('{a}', nameA).replace('{b}', nameB),
+    url: pageUrl,
+    description: desc,
+    inLanguage: 'zh-Hans',
+    about: [
+      { '@type': 'SoftwareSourceCode', name: pair.a.repo.full_name, codeRepository: pair.a.repo.html_url },
+      { '@type': 'SoftwareSourceCode', name: pair.b.repo.full_name, codeRepository: pair.b.repo.html_url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: v.nav, item: `${site}/vs/` },
+      { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+    ],
+  },
+];
+---
+<Base lang={lang} path={`vs/${slug}`} title={title} desc={desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
+  <VsView lang={lang} pair={pair} />
+</Base>

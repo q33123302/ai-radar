@@ -1,0 +1,200 @@
+---
+/**
+ * Token 成本计算器视图。
+ *
+ * 纯前端：粘贴配置 → 解析 → 估算。已知工具数从 registry 注入（构建期算好），
+ * 未知的按 5 个/server 兜底并在结果里明说是假设值。
+ */
+import { ui, langPrefix, type Lang } from '../i18n/site';
+import { TOKEN_UI } from '../i18n/token';
+import { projects } from '../lib/registry';
+import { CONTEXTS, PER_TOOL, PER_SERVER, TOOL_RANGE } from '../lib/token';
+import { mdInline } from '../lib/md';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui(lang);
+const k = TOKEN_UI[lang];
+
+// server 名 → 工具数。用仓库名（去 owner）和 slug 两种键都登记，提高命中率。
+const known: Record<string, number> = {};
+for (const p of projects()) {
+  if (typeof p.tool_count !== 'number') continue;
+  const repo = p.repo.full_name.split('/')[1] ?? '';
+  for (const key of [repo, repo.toLowerCase(), p.slug]) {
+    if (key && !(key in known)) known[key] = p.tool_count;
+  }
+}
+
+const SAMPLE = JSON.stringify(
+  {
+    mcpServers: {
+      filesystem: {
+        command: 'npx',
+        args: ['-y', '@modelcontextprotocol/server-filesystem', '/path/to/allowed'],
+      },
+      'github-mcp-server': {
+        command: 'docker',
+        args: ['run', '-i', '--rm', '-e', 'GITHUB_PERSONAL_ACCESS_TOKEN', 'ghcr.io/github/github-mcp-server'],
+        env: { GITHUB_PERSONAL_ACCESS_TOKEN: 'ghp_xxx' },
+      },
+    },
+  },
+  null,
+  2
+);
+---
+<section class="hero">
+  <h1>{k.h1}</h1>
+  <p class="lead" set:html={mdInline(k.lead)}></p>
+</section>
+
+<div class="tool-grid">
+  <div>
+    <h2 class="sec">{k.inputTitle}</h2>
+    <p class="muted" set:html={mdInline(k.inputHint)}></p>
+    <textarea id="tk-input" rows="14" spellcheck="false" placeholder={k.pastePlaceholder}></textarea>
+    <div class="tool-actions">
+      <button id="tk-sample" type="button">{k.sample}</button>
+      <label class="filter-sort">
+        <span>{k.contextLabel}</span>
+        <select id="tk-context">
+          {CONTEXTS.map((c) => <option value={c.id}>{c.label}</option>)}
+        </select>
+      </label>
+    </div>
+    <p class="tool-error" id="tk-error" hidden></p>
+  </div>
+
+  <div>
+    <h2 class="sec">{k.results.tokens}</h2>
+    <div class="kv-cards">
+      <div class="kv-card"><span>{k.results.servers}</span><b id="tk-servers">—</b></div>
+      <div class="kv-card"><span>{k.results.tools}</span><b id="tk-tools">—</b></div>
+      <div class="kv-card kv-card--wide">
+        <span>{k.results.tokens}</span><b id="tk-tokens">—</b>
+        <em id="tk-range">{k.results.range}</em>
+      </div>
+      <div class="kv-card"><span>{k.results.ratio}</span><b id="tk-ratio">—</b></div>
+    </div>
+    <p class="budget" id="tk-budget" hidden></p>
+    <p class="muted" id="tk-assume" hidden></p>
+  </div>
+</div>
+
+<h2 class="sec">{k.howTitle}</h2>
+<div class="why">
+  {k.how.map((h) => <p set:html={mdInline(h)} />)}
+</div>
+<p class="muted" set:html={mdInline(k.note)}></p>
+<p class="muted">
+  <a href={`${langPrefix(lang)}/builder/`}>{k.ctaBuilder}</a> ·
+  <a href={`${langPrefix(lang)}/convert/`}>{k.ctaConvert}</a>
+</p>
+
+<script type="application/json" id="tk-known" set:html={JSON.stringify(known)}></script>
+<script type="application/json" id="tk-config" set:html={JSON.stringify({ perTool: PER_TOOL, perServer: PER_SERVER, range: TOOL_RANGE, budget: k.budget, assumeTpl: k.assumption, sample: SAMPLE })}></script>
+<script>
+  const q = (id: string) => document.getElementById(id);
+  const input = q('tk-input') as HTMLTextAreaElement | null;
+  const ctxSel = q('tk-context') as HTMLSelectElement | null;
+  const errEl = q('tk-error');
+  const budgetEl = q('tk-budget');
+  const assumeEl = q('tk-assume');
+
+  const known = JSON.parse(q('tk-known')?.textContent || '{}') as Record<string, number>;
+  const cfg = JSON.parse(q('tk-config')?.textContent || '{}');
+
+  const set = (id: string, v: string) => {
+    const el = q(id);
+    if (el) el.textContent = v;
+  };
+
+  const parse = (text: string): Record<string, unknown> | null => {
+    const s = text.trim();
+    if (!s) return null;
+    let obj: unknown;
+    try {
+      obj = JSON.parse(s);
+    } catch {
+      try {
+        obj = JSON.parse(s.replace(/,(\s*[}\]])/g, '$1'));
+      } catch {
+        return null;
+      }
+    }
+    if (!obj || typeof obj !== 'object') return null;
+    const o = obj as Record<string, unknown>;
+    const wrapped = (o.mcpServers ?? o.servers) as Record<string, unknown> | undefined;
+    return wrapped && typeof wrapped === 'object' ? wrapped : o;
+  };
+
+  const run = () => {
+    if (!input || !ctxSel) return;
+    const servers = parse(input.value);
+    if (!servers) {
+      if (errEl) {
+        errEl.textContent = 'JSON 解析失败：检查括号、引号与尾逗号';
+        errEl.hidden = false;
+      }
+      ['tk-servers', 'tk-tools', 'tk-tokens', 'tk-ratio'].forEach((id) => set(id, '—'));
+      if (budgetEl) budgetEl.hidden = true;
+      if (assumeEl) assumeEl.hidden = true;
+      return;
+    }
+    if (errEl) errEl.hidden = true;
+
+    const names = Object.keys(servers);
+    let tools = 0;
+    let assumed = 0;
+    for (const n of names) {
+      const hit = known[n] ?? known[n.toLowerCase()];
+      if (typeof hit === 'number' && hit > 0) tools += hit;
+      else {
+        tools += 5;
+        assumed++;
+      }
+    }
+
+    const base = tools * cfg.perTool + names.length * cfg.perServer;
+    const low = Math.round(base * (1 - cfg.range));
+    const high = Math.round(base * (1 + cfg.range));
+    const context = Number(ctxSel.value) || 200000;
+    const ratio = context > 0 ? base / context : 0;
+
+    set('tk-servers', String(names.length));
+    set('tk-tools', String(tools));
+    set('tk-tokens', base.toLocaleString());
+    const rangeEl = q('tk-range');
+    if (rangeEl) rangeEl.textContent = `${low.toLocaleString()} – ${high.toLocaleString()}`;
+    set('tk-ratio', `${(ratio * 100).toFixed(1)}%`);
+
+    if (budgetEl) {
+      budgetEl.textContent = ratio > 0.1 ? cfg.budget.warn : cfg.budget.ok;
+      budgetEl.className = `budget ${ratio > 0.1 ? 'is-warn' : 'is-ok'}`;
+      budgetEl.hidden = false;
+    }
+    if (assumeEl) {
+      if (assumed > 0) {
+        assumeEl.textContent = String(cfg.assumeTpl).replace('{n}', String(assumed));
+        assumeEl.hidden = false;
+      } else {
+        assumeEl.hidden = true;
+      }
+    }
+  };
+
+  input?.addEventListener('input', run);
+  ctxSel?.addEventListener('change', run);
+  q('tk-sample')?.addEventListener('click', () => {
+    if (input) {
+      input.value = cfg.sample;
+      run();
+    }
+  });
+
+  run();
+</script>

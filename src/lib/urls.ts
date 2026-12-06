@@ -6,6 +6,7 @@
  */
 import type { Lang } from '../i18n/site';
 import { projects, byCategory, byClient, byTag, localized, indexable, thinContent, dailyDates, projectsOfDaily } from './registry';
+import { vsPairs } from './vs';
 
 export interface SiteUrl {
   /** 无语言前缀，如 'p/foo--bar'；首页为 '' */
@@ -18,11 +19,11 @@ export interface SiteUrl {
 /**
  * 项目数少于阈值的标签页不生成、不进 sitemap。
  *
- * 3 太松：177 个项目能长出 68 个标签页（4 语言 272 个 URL），其中大量是
- * esp32 / docx / 3d 这种只有三四条项目的泛词，白白稀释抓取预算。
- * 提到 5，并合并同义标签。
+ * 演进：3 → 5 → 8。3 时 177 个项目长出 68 个标签页（4 语言 272 个 URL），
+ * 大量 esp32 / docx / 3d 这种只有三四条项目的泛词；提到 8 后只剩真正成规模的标签，
+ * 腾出的抓取预算给 /vs/ 对比页和 /token/ 工具页这些有明确搜索意图的页面。
  */
-const MIN_TAG_PROJECTS = 5;
+const MIN_TAG_PROJECTS = 8;
 
 /** 同义标签归一：agents/ai-agent/agentic-ai 全部并到 agent */
 const TAG_ALIASES: Record<string, string> = {
@@ -63,6 +64,7 @@ export function siteUrls(lang: Lang): SiteUrl[] {
     { path: 'all', indexable: true },
     { path: 'builder', indexable: true },
     { path: 'convert', indexable: true },
+    { path: 'token', indexable: true },
     { path: 'lab', indexable: true },
     { path: 'about', indexable: true },
   ];
@@ -70,6 +72,16 @@ export function siteUrls(lang: Lang): SiteUrl[] {
   for (const cat of byCategory().keys()) urls.push({ path: `c/${cat}`, indexable: true });
   for (const client of byClient().keys()) urls.push({ path: `for/${client}`, indexable: true });
   for (const tag of tagPages()) urls.push({ path: `t/${tag}`, indexable: true });
+
+  // 对比页：只有双方在该语言都可索引时才进 sitemap，否则是空壳
+  for (const vs of vsPairs()) {
+    const ok =
+      indexable(vs.a, lang) &&
+      indexable(vs.b, lang) &&
+      !thinContent(localized(vs.a.slug, lang)) &&
+      !thinContent(localized(vs.b.slug, lang));
+    urls.push({ path: `vs/${vs.slug}`, lastmod: vs.a.last_seen, indexable: ok });
+  }
 
   for (const p of projects()) {
     const text = localized(p.slug, lang);

@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import TokenView from '../../components/TokenView.astro';
+import { ui, langPrefix } from '../../i18n/site';
+import { TOKEN_UI } from '../../i18n/token';
+import { dailyDates } from '../../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+const k = TOKEN_UI[lang];
+const site = 'https://ai.dengwolai.com';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: k.h1,
+  url: `${site}${langPrefix(lang) || ''}/token/`,
+  description: k.lead.replace(/\*\*/g, '').replace(/`/g, ''),
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  inLanguage: ['zh-Hans', 'en', 'ja', 'ko'],
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  isAccessibleForFree: true,
+  publisher: { '@type': 'Organization', name: 'DengWoLai', url: 'https://dengwolai.com' },
+};
+---
+<Base lang={lang} path="token" title={`${k.title} — ${t.siteName}`} desc={k.lead.replace(/\*\*/g, '').replace(/`/g, '')} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
+  <TokenView lang={lang} />
+</Base>

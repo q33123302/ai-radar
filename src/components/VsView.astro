@@ -1,0 +1,122 @@
+---
+/**
+ * 对比页视图：两个同分类 tier A 项目的逐项数据对比。
+ * 不写主观评测，只呈现 registry 里的一手字段 + 各自可复制的配置。
+ */
+import { ui, projectHref, catHref, categoryLabel, langPrefix, type Lang } from '../i18n/site';
+import { VS_UI } from '../i18n/vs';
+import { localized, siblings } from '../lib/registry';
+import { compareRows, type VsPair } from '../lib/vs';
+import { mdInline } from '../lib/md';
+
+interface Props {
+  lang: Lang;
+  pair: VsPair;
+}
+
+const { lang, pair } = Astro.props;
+const { a, b } = pair;
+const t = ui(lang);
+const v = VS_UI[lang];
+
+const textA = localized(a.slug, lang);
+const textB = localized(b.slug, lang);
+const rows = compareRows(a, b, { yes: v.yes, no: v.no });
+
+const nameA = a.repo.full_name;
+const nameB = b.repo.full_name;
+const cfgA = a.install.configs[0];
+const cfgB = b.install.configs[0];
+
+// 同类里的其它对比，避免孤岛
+const related = siblings(a, 6).filter((s) => s.gate.tier === 'A' && s.slug !== b.slug).slice(0, 3);
+---
+<nav class="crumbs" aria-label="breadcrumb">
+  <a href={`${langPrefix(lang) || ''}/`}>{t.nav.home}</a>
+  <span class="sep">/</span>
+  <a href={catHref(pair.category, lang)}>{categoryLabel(pair.category, lang)}</a>
+  <span class="sep">/</span>
+  <span>{v.nav}</span>
+</nav>
+
+<header class="detail-head">
+  <h1>{v.h1Tpl.replace('{a}', a.repo.full_name.split('/')[1] ?? a.slug).replace('{b}', b.repo.full_name.split('/')[1] ?? b.slug)}</h1>
+  <p class="one-liner" set:html={mdInline(v.lead)}></p>
+  <div class="meta-row">
+    <a href={projectHref(a.slug, lang)}>{nameA} →</a>
+    <a href={projectHref(b.slug, lang)}>{nameB} →</a>
+  </div>
+</header>
+
+<section class="block">
+  <h2>{v.tableTitle}</h2>
+  <div class="table-scroll">
+    <table class="vs-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>{a.repo.full_name.split('/')[1]}</th>
+          <th>{b.repo.full_name.split('/')[1]}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr class={r.differs ? 'differs' : ''}>
+            <th scope="row">{v.cols[r.key] ?? r.key}</th>
+            <td>{r.a}</td>
+            <td>{r.b}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" set:html={mdInline(v.note)}></p>
+</section>
+
+<section class="block">
+  <h2>{v.verdictTitle}</h2>
+  {textA?.one_liner && <p><strong>{a.repo.full_name.split('/')[1]}</strong> — {textA.one_liner}</p>}
+  {textB?.one_liner && <p><strong>{b.repo.full_name.split('/')[1]}</strong> — {textB.one_liner}</p>}
+  <ul>
+    <li>{v.pickA.replace('{a}', nameA)}</li>
+    <li>{v.pickB.replace('{b}', nameB)}</li>
+    <li>{v.pickBoth}</li>
+  </ul>
+  <p class="muted">
+    <a href={`${langPrefix(lang)}/builder/`}>{v.ctaBuilder}</a> ·
+    <a href={`${langPrefix(lang)}/token/`}>{v.ctaToken}</a>
+  </p>
+</section>
+
+{(cfgA || cfgB) && (
+  <section class="block">
+    <h2>{v.configTitle}</h2>
+    <div class="vs-configs">
+      {cfgA && (
+        <div class="code-wrap">
+          <p class="muted">{a.repo.full_name}</p>
+          <pre><code>{cfgA.snippet}</code></pre>
+          <button class="copy" data-copy={cfgA.snippet}>{v.copy}</button>
+        </div>
+      )}
+      {cfgB && (
+        <div class="code-wrap">
+          <p class="muted">{b.repo.full_name}</p>
+          <pre><code>{cfgB.snippet}</code></pre>
+          <button class="copy" data-copy={cfgB.snippet}>{v.copy}</button>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+{related.length > 0 && (
+  <section class="block">
+    <h2>{v.moreVs}</h2>
+    <ul>
+      {related.map((s) => (
+        <li><a href={projectHref(s.slug, lang)}>{s.repo.full_name}</a></li>
+      ))}
+    </ul>
+  </section>
+)}
