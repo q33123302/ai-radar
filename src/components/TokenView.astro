@@ -134,6 +134,8 @@ const SAMPLE = JSON.stringify(
 <script type="application/json" id="tk-known" set:html={JSON.stringify(known)}></script>
 <script type="application/json" id="tk-config" set:html={JSON.stringify({ perTool: PER_TOOL, perServer: PER_SERVER, range: TOOL_RANGE, budget: k.budget, assumeTpl: k.assumption, sample: SAMPLE, emptyHint: k.emptyHint, resultRange: k.resultRange, parseError: k.parseError, hitLabel: k.hitLabel, missLabel: k.missLabel })}></script>
 <script>
+  import { parseTomlServers } from '../lib/toml';
+
   const q = (id: string) => document.getElementById(id);
   const input = q('tk-input') as HTMLTextAreaElement | null;
   const ctxSel = q('tk-context') as HTMLSelectElement | null;
@@ -153,6 +155,16 @@ const SAMPLE = JSON.stringify(
   const parse = (text: string): Record<string, unknown> | null => {
     const s = text.trim();
     if (!s) return null;
+
+    /**
+     * Codex 的 config.toml 以 `[mcp_servers.x]` 开头 —— 必须比 JSON 先判，
+     * 否则 `[` 会被当成 JSON 数组的开头。这里复用 /convert/ 同一份 TOML 解析器。
+     */
+    if (/\[mcp_servers\./.test(s)) {
+      const toml = parseTomlServers(s) as Record<string, unknown>;
+      return Object.keys(toml).length ? toml : null;
+    }
+
     let obj: unknown;
     try {
       obj = JSON.parse(s);
