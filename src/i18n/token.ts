@@ -30,6 +30,9 @@ export interface TokenUI {
   emptyHint: string;
   resultRange: string;
   parseError: string;
+  detailTitle: string;
+  hitLabel: string;
+  missLabel: string;
 }
 
 export const TOKEN_UI: Record<Lang, TokenUI> = {
@@ -66,7 +69,10 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
     ctaConvert: '配置格式不对？去配置互转 →',
     emptyHint: '粘贴配置，或点「填入示例」开始计算。',
     resultRange: '—',
-    parseError: 'JSON 解析失败：检查括号、引号与尾逗号',
+    parseError: '解析失败：JSON 请检查括号/引号/尾逗号；Codex TOML 需含 [mcp_servers.x]',
+    detailTitle: '逐项占用（按 token 降序）',
+    hitLabel: '命中库',
+    missLabel: '未命中，按 5 个估',
   },
   en: {
     nav: 'Token calculator',
@@ -101,7 +107,10 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
     ctaConvert: 'Wrong format? Convert your config →',
     emptyHint: 'Paste a config, or click “Load sample” to start.',
     resultRange: '—',
-    parseError: 'JSON parse failed — check brackets, quotes and trailing commas',
+    parseError: 'Parse failed — JSON: check brackets/quotes/trailing commas; Codex TOML must contain [mcp_servers.x]',
+    detailTitle: 'Per-server cost (highest first)',
+    hitLabel: 'matched',
+    missLabel: 'not in DB, assumed 5',
   },
   ja: {
     nav: 'トークン計算',
@@ -136,7 +145,10 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
     ctaConvert: '形式が違う？設定変換へ →',
     emptyHint: '設定を貼るか「サンプルを入れる」を押してください。',
     resultRange: '—',
-    parseError: 'JSON の解析に失敗しました。括弧・引用符・末尾のカンマを確認してください',
+    parseError: '解析に失敗しました。JSON は括弧・引用符・末尾カンマ、Codex TOML は [mcp_servers.x] を確認してください',
+    detailTitle: 'サーバー別コスト（トークン降順）',
+    hitLabel: 'DB 一致',
+    missLabel: '未登録・5 個と仮定',
   },
   ko: {
     nav: '토큰 계산기',
@@ -171,6 +183,9 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
     ctaConvert: '형식이 다르다면? 설정 변환 →',
     emptyHint: '설정을 붙여넣거나 “예시 채우기”를 누르세요.',
     resultRange: '—',
-    parseError: 'JSON 파싱 실패 — 괄호, 따옴표, 끝 쉼표를 확인하세요',
+    parseError: '파싱 실패 — JSON은 괄호/따옴표/끝 쉼표, Codex TOML은 [mcp_servers.x] 포함 여부를 확인하세요',
+    detailTitle: '서버별 비용 (토큰 내림차순)',
+    hitLabel: 'DB 일치',
+    missLabel: '미등록, 5개로 추정',
   },
 };

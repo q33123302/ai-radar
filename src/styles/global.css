@@ -284,6 +284,16 @@ h2.sec { font-size: 18px; margin: 40px 0 16px; letter-spacing: -0.01em; }
   font-size: 0.86rem; background: var(--card); color: var(--fg);
   border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 7px 12px;
 }
+.filter-only {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 0.84rem; color: var(--fg); font-weight: 700;
+  padding: 7px 14px; border-radius: 999px;
+  border: 1.5px solid var(--line-strong); background: var(--card);
+  cursor: pointer; user-select: none;
+}
+.filter-only:hover { border-color: var(--pink-line); }
+.filter-only input { accent-color: var(--btn-bg); cursor: pointer; margin: 0; }
+
 #flt-count { font-variant-numeric: tabular-nums; font-size: 0.82rem; }
 #flt-clear { font-size: 0.82rem; padding: 7px 15px; }
 
@@ -422,6 +432,22 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   .langs { margin-left: auto; font-size: 0.76rem; flex: none; }
   .langs a { padding: 3px 8px; }
 }
+
+/* 逐 server 明细 */
+.tk-detail-wrap { margin-top: 16px; }
+.tk-detail-title { font-size: 0.82rem; color: var(--faint); font-weight: 800; letter-spacing: 0.04em; margin: 0 0 8px; }
+.tk-detail { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tk-detail li {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--radius-sm);
+  background: var(--card); border: 1.5px solid var(--line);
+  font-size: 0.84rem;
+}
+.tk-detail b { font-weight: 800; color: var(--fg); }
+.tk-detail em { font-style: normal; font-size: 0.74rem; color: var(--faint); }
+.tk-detail .tk-cost { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ink2); font-weight: 700; }
+.tk-hit { font-size: 0.7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--mint2); color: var(--mint-deep); }
+.tk-miss { font-size: 0.7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--pink2); color: var(--accent); }
 
 /* 宽表格横向滚动容器（/lab/ 在 390px 上会撑出 512px） */
 .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }

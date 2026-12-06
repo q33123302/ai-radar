@@ -19,13 +19,44 @@ const { lang } = Astro.props;
 const t = ui(lang);
 const k = TOKEN_UI[lang];
 
-// server 名 → 工具数。用仓库名（去 owner）和 slug 两种键都登记，提高命中率。
+/**
+ * 别名索引：server 名 → 工具数。
+ *
+ * 只按 JSON 的 key 匹配会严重漏算：真实配置里 key 常是短名（`"filesystem"`、
+ * `"github"`），而包名在 args 里（`@modelcontextprotocol/server-filesystem`、
+ * `ghcr.io/github/github-mcp-server`）。实测「github + ghcr 镜像」「playwright +
+ * npm 包」两个最常见的配置都没命中，估出 10 个工具，实际约 61 个 —— 偏差 6 倍。
+ *
+ * 所以为每个项目生成多组别名：仓库名、slug、以及从安装命令里抠出来的包名/镜像名。
+ */
 const known: Record<string, number> = {};
+const addAlias = (alias: string, count: number) => {
+  const a = alias.trim().toLowerCase();
+  if (a.length >= 3 && !(a in known)) known[a] = count;
+};
+
 for (const p of projects()) {
-  if (typeof p.tool_count !== 'number') continue;
+  if (typeof p.tool_count !== 'number' || p.tool_count <= 0) continue;
   const repo = p.repo.full_name.split('/')[1] ?? '';
-  for (const key of [repo, repo.toLowerCase(), p.slug]) {
-    if (key && !(key in known)) known[key] = p.tool_count;
+  addAlias(repo, p.tool_count);
+  addAlias(repo.replace(/^mcp-server-/, ''), p.tool_count);
+  addAlias(repo.replace(/-mcp-server$/, ''), p.tool_count);
+  addAlias(p.slug, p.tool_count);
+
+  // 从安装命令里抠包名（npx @scope/pkg / docker ... image）
+  for (const c of p.install.commands) {
+    for (const tok of String(c.cmd).split(/\s+/)) {
+      const clean = tok.replace(/^["'`]|["'`]$/g, '');
+      if (!/^[@a-z0-9][\w./@-]*$/i.test(clean)) continue;
+      if (clean.length < 4) continue;
+      if (/^(-y|--|-\w|npx|uvx|docker|run|pip|install)$/i.test(clean)) continue;
+      addAlias(clean, p.tool_count);
+      // @modelcontextprotocol/server-filesystem → server-filesystem → filesystem
+      const tail = clean.split('/').pop() ?? '';
+      addAlias(tail, p.tool_count);
+      addAlias(tail.replace(/^server-/, ''), p.tool_count);
+      addAlias(tail.replace(/-mcp-server$/, ''), p.tool_count);
+    }
   }
 }
 
@@ -79,10 +110,14 @@ const SAMPLE = JSON.stringify(
         <span>{k.results.tokens}</span><b id="tk-tokens">—</b>
         <em id="tk-range">{k.results.range}</em>
       </div>
-      <div class="kv-card"><span>{k.results.ratio}</span><b id="tk-ratio">—</b></div>
+      <div class="kv-card kv-card--wide"><span>{k.results.ratio}</span><b id="tk-ratio">—</b></div>
     </div>
     <p class="budget" id="tk-budget" hidden></p>
     <p class="muted" id="tk-assume" hidden></p>
+    <div class="tk-detail-wrap" id="tk-detail-wrap" hidden>
+      <h3 class="tk-detail-title">{k.detailTitle}</h3>
+      <ul class="tk-detail" id="tk-detail"></ul>
+    </div>
   </div>
 </div>
 
@@ -97,7 +132,7 @@ const SAMPLE = JSON.stringify(
 </p>
 
 <script type="application/json" id="tk-known" set:html={JSON.stringify(known)}></script>
-<script type="application/json" id="tk-config" set:html={JSON.stringify({ perTool: PER_TOOL, perServer: PER_SERVER, range: TOOL_RANGE, budget: k.budget, assumeTpl: k.assumption, sample: SAMPLE, emptyHint: k.emptyHint, resultRange: k.resultRange, parseError: k.parseError })}></script>
+<script type="application/json" id="tk-config" set:html={JSON.stringify({ perTool: PER_TOOL, perServer: PER_SERVER, range: TOOL_RANGE, budget: k.budget, assumeTpl: k.assumption, sample: SAMPLE, emptyHint: k.emptyHint, resultRange: k.resultRange, parseError: k.parseError, hitLabel: k.hitLabel, missLabel: k.missLabel })}></script>
 <script>
   const q = (id: string) => document.getElementById(id);
   const input = q('tk-input') as HTMLTextAreaElement | null;
@@ -168,12 +203,39 @@ const SAMPLE = JSON.stringify(
     const names = Object.keys(servers);
     let tools = 0;
     let assumed = 0;
+    const detail: { name: string; tools: number; hit: boolean; via: string | null }[] = [];
+
     for (const n of names) {
-      const hit = known[n] ?? known[n.toLowerCase()];
-      if (typeof hit === 'number' && hit > 0) tools += hit;
-      else {
+      const def = (servers[n] ?? {}) as Record<string, unknown>;
+      // 匹配依据：key 本身 + command + args + url 整串（真实配置的包名常在 args 里）
+      const hay = [n, def.command, ...(Array.isArray(def.args) ? (def.args as unknown[]) : []), def.url]
+        .filter((x) => typeof x === 'string')
+        .join(' ')
+        .toLowerCase();
+
+      const direct = known[n.toLowerCase()];
+      let hit: number | null = typeof direct === 'number' ? direct : null;
+      let via: string | null = hit !== null ? n : null;
+
+      if (hit === null) {
+        // 取最长命中的别名，避免 "mcp" 这种短串抢走匹配
+        let bestAlias = '';
+        for (const alias of Object.keys(known)) {
+          if (hay.includes(alias) && alias.length > bestAlias.length) {
+            bestAlias = alias;
+            hit = known[alias];
+          }
+        }
+        if (hit !== null) via = bestAlias;
+      }
+
+      if (hit !== null) {
+        tools += hit;
+        detail.push({ name: n, tools: hit, hit: true, via });
+      } else {
         tools += 5;
         assumed++;
+        detail.push({ name: n, tools: 5, hit: false, via: null });
       }
     }
 
@@ -203,6 +265,37 @@ const SAMPLE = JSON.stringify(
         assumeEl.hidden = true;
       }
     }
+
+    renderDetail(detail);
+  };
+
+  /** 逐 server 明细：用户要能一眼看出「哪一个最吃上下文」 */
+  const renderDetail = (rows: { name: string; tools: number; hit: boolean; via: string | null }[]) => {
+    const ul = q('tk-detail');
+    const wrap = q('tk-detail-wrap');
+    if (!ul || !wrap) return;
+
+    if (!rows.length) {
+      wrap.hidden = true;
+      return;
+    }
+
+    // 按占用的 token 降序，最贵的排最前
+    const sorted = rows
+      .map((r) => ({ ...r, cost: r.tools * cfg.perTool }))
+      .sort((a, b) => b.cost - a.cost);
+
+    ul.innerHTML = sorted
+      .map((r) => {
+        const badge = r.hit
+          ? `<span class="tk-hit">${cfg.hitLabel}</span>`
+          : `<span class="tk-miss">${cfg.missLabel}</span>`;
+        const via = r.hit && r.via && r.via !== r.name ? `<em>${r.via}</em>` : '';
+        return `<li><b>${r.name}</b>${badge}<span class="tk-cost">${r.tools} × ${cfg.perTool} ≈ ${r.cost.toLocaleString()}</span>${via}</li>`;
+      })
+      .join('');
+
+    wrap.hidden = false;
   };
 
   input?.addEventListener('input', run);

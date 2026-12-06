@@ -31,6 +31,10 @@ const t = ui(lang);
       <option value="updated">{t.list.sortUpdated}</option>
     </select>
   </label>
+  <label class="filter-only">
+    <input id="flt-config" type="checkbox" />
+    <span>{t.list.onlyConfig}</span>
+  </label>
   <span class="muted" id="flt-count"></span>
   <button id="flt-clear" type="button">{t.list.clear}</button>
 </div>
@@ -49,21 +53,26 @@ const t = ui(lang);
 <script>
   const q = document.getElementById('flt-q') as HTMLInputElement | null;
   const sort = document.getElementById('flt-sort') as HTMLSelectElement | null;
+  const onlyConfig = document.getElementById('flt-config') as HTMLInputElement | null;
   const list = document.getElementById('flt-list');
   const empty = document.getElementById('flt-empty');
   const count = document.getElementById('flt-count');
   const clear = document.getElementById('flt-clear');
 
-  if (q && sort && list && empty && count && clear) {
+  if (q && sort && list && empty && count && clear && onlyConfig) {
     const cards = Array.from(list.querySelectorAll<HTMLElement>('.card'));
 
     const apply = () => {
       const term = q.value.trim().toLowerCase();
+      const needConfig = onlyConfig.checked;
       let shown = 0;
 
       for (const card of cards) {
         const hay = `${card.dataset.name ?? ''} ${card.dataset.cat ?? ''} ${card.dataset.clients ?? ''}`.toLowerCase();
-        const ok = !term || hay.includes(term);
+        const matchTerm = !term || hay.includes(term);
+        // 92/177 是纯 CLI 工具（仓库里没有 JSON 配置），找现成 MCP 的人只需要那 85 个
+        const matchConfig = !needConfig || card.dataset.config === '1';
+        const ok = matchTerm && matchConfig;
         card.style.display = ok ? '' : 'none';
         if (ok) shown++;
       }
@@ -84,8 +93,10 @@ const t = ui(lang);
 
     q.addEventListener('input', apply);
     sort.addEventListener('change', apply);
+    onlyConfig.addEventListener('change', apply);
     clear.addEventListener('click', () => {
       q.value = '';
+      onlyConfig.checked = false;
       apply();
       q.focus();
     });

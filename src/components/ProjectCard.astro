@@ -24,6 +24,7 @@ const [owner, name] = p.repo.full_name.split('/');
   data-stars={p.metrics.stars}
   data-score={p.gate.score}
   data-updated={p.metrics.pushed_at}
+  data-config={p.install.configs.length > 0 ? '1' : '0'}
 >
   <header class="card-head">
     <a class="card-title" href={projectHref(p.slug, lang)}>{name}</a>

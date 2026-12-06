@@ -64,16 +64,18 @@ const SAMPLE = '{\n  "mcpServers": {\n    "filesystem": {\n      "command": "npx
 <section class="block">
   <h2>{c.ruleTitle}</h2>
   <p class="muted">{c.ruleNote}</p>
-  <table class="bench">
-    <thead>
-      <tr><th>{c.ruleColTool}</th><th>{c.ruleColPath}</th><th>{c.ruleColNote}</th></tr>
-    </thead>
-    <tbody>
-      {RULE_FILES.map((r) => (
-        <tr><td>{r.tool}</td><td><code>{r.path}</code></td><td class="muted">{r.note}</td></tr>
-      ))}
-    </tbody>
-  </table>
+  <div class="table-scroll">
+    <table class="bench">
+      <thead>
+        <tr><th>{c.ruleColTool}</th><th>{c.ruleColPath}</th><th>{c.ruleColNote}</th></tr>
+      </thead>
+      <tbody>
+        {RULE_FILES.map((r) => (
+          <tr><td>{r.tool}</td><td><code>{r.path}</code></td><td class="muted">{r.note}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <script type="application/json" id="conv-i18n" set:html={json} />

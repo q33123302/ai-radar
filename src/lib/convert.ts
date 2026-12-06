@@ -133,6 +133,22 @@ export function parseInput(text: string): ParseResult {
   const t = text.trim();
   if (!t) return { ok: false, servers: {}, syntax: 'unknown', error: 'empty' };
 
+  /**
+   * TOML 必须先判。
+   *
+   * Codex 的 `config.toml` 以 `[mcp_servers.filesystem]` 开头，而 `[` 同时也是
+   * JSON 数组的开头 —— 早期把 `startsWith('{') || startsWith('[')` 放在前面，
+   * 于是所有 Codex 配置都被截胡进 JSON 分支，直接报「JSON 解析失败」，
+   * 下面写得很完整的 TOML 解析器根本走不到。
+   */
+  if (/\[mcp_servers\./.test(t)) {
+    const servers = parseTomlServers(t) as Servers;
+    if (!Object.keys(servers).length) {
+      return { ok: false, servers: {}, syntax: 'toml', error: 'no-servers' };
+    }
+    return { ok: true, servers: normalizeIn(servers), syntax: 'toml' };
+  }
+
   if (t.startsWith('{') || t.startsWith('[')) {
     const obj = parseJsonLoose(t) as Record<string, unknown> | null;
     if (!obj || typeof obj !== 'object') {
@@ -142,18 +158,39 @@ export function parseInput(text: string): ParseResult {
     if (!servers || typeof servers !== 'object') {
       return { ok: false, servers: {}, syntax: 'json', error: 'no-servers' };
     }
-    return { ok: true, servers, syntax: 'json' };
-  }
-
-  if (/\[mcp_servers\./.test(t)) {
-    const servers = parseTomlServers(t) as Servers;
-    if (!Object.keys(servers).length) {
-      return { ok: false, servers: {}, syntax: 'toml', error: 'no-servers' };
-    }
-    return { ok: true, servers, syntax: 'toml' };
+    return { ok: true, servers: normalizeIn(servers), syntax: 'json' };
   }
 
   return { ok: false, servers: {}, syntax: 'unknown', error: 'unrecognized' };
+}
+
+/**
+ * 输入归一：把各家的方言字段名统一成内部标准名。
+ *
+ * 不做这一步的话，从 Codex 粘过来的 `http_headers`、从 Windsurf 粘过来的
+ * `serverUrl`、从 Gemini 粘过来的 `httpUrl` 都认不出来，转出去会变成空配置。
+ */
+function normalizeIn(servers: Servers): Servers {
+  const out: Servers = {};
+  for (const [name, raw] of Object.entries(servers)) {
+    const d = { ...(raw ?? {}) } as Record<string, unknown>;
+
+    if (d.http_headers && !d.headers) {
+      d.headers = d.http_headers;
+      delete d.http_headers;
+    }
+    for (const alt of ['serverUrl', 'httpUrl'] as const) {
+      if (typeof d[alt] === 'string' && typeof d.url !== 'string') {
+        d.url = d[alt];
+        delete d[alt];
+      }
+    }
+    // Codex 远程服务不一定带 type，补一个更有用的推断
+    if (typeof d.url === 'string' && typeof d.type !== 'string') d.type = 'http';
+
+    out[name] = d;
+  }
+  return out;
 }
 
 /* ───────────────────── 输出 ───────────────────── */
