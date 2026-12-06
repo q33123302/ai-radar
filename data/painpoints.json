@@ -1,0 +1,1339 @@
+{
+  "generated_at": "2026-12-06T07:55:21.665Z",
+  "method": "GitHub Search API（按 reactions 排序，取真实高频痛点）",
+  "authenticated": true,
+  "queries": [
+    {
+      "id": "too-many-tools",
+      "intent": "工具太多 / 上下文被污染",
+      "q": "mcp tools \"too many\" in:title type:issue",
+      "page": "lab",
+      "pageDesc": "实测「装 N 个 MCP 后上下文剩多少」",
+      "total": 13,
+      "issues": [
+        {
+          "title": "Explore agent always fails with \"Prompt is too long\" when many MCP tools are connected",
+          "url": "https://github.com/anthropics/claude-code/issues/38928",
+          "repo": "anthropics/claude-code",
+          "comments": 8,
+          "reactions": 15,
+          "state": "closed",
+          "created": "2026-03-25"
+        },
+        {
+          "title": "Too many mcp tools .Can we disable some tools?",
+          "url": "https://github.com/0x4m4/hexstrike-ai/issues/119",
+          "repo": "0x4m4/hexstrike-ai",
+          "comments": 6,
+          "reactions": 1,
+          "state": "open",
+          "created": "2025-12-18"
+        },
+        {
+          "title": "[bug]: Too many tools in MCP server",
+          "url": "https://github.com/devantler-tech/ksail/issues/1977",
+          "repo": "devantler-tech/ksail",
+          "comments": 2,
+          "reactions": 1,
+          "state": "closed",
+          "created": "2026-01-29"
+        },
+        {
+          "title": "seo: MCP server with too many tools (315 → 55, measured)",
+          "url": "https://github.com/colliedesk/colliedesk.com/issues/233",
+          "repo": "colliedesk/colliedesk.com",
+          "comments": 0,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-12-03"
+        },
+        {
+          "title": "Too many mcp tools",
+          "url": "https://github.com/AllDmeat/kaiten-mcp/issues/123",
+          "repo": "AllDmeat/kaiten-mcp",
+          "comments": 0,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-03-24"
+        },
+        {
+          "title": "Too many MCP tools",
+          "url": "https://github.com/Gennadiyev/STS2MCP/issues/11",
+          "repo": "Gennadiyev/STS2MCP",
+          "comments": 6,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-03-25"
+        },
+        {
+          "title": "Fewer and shorter tools: 137 MCP tools under Claude Code cost too many tokens",
+          "url": "https://github.com/Feur-Inc/1loop/issues/447",
+          "repo": "Feur-Inc/1loop",
+          "comments": 1,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2026-11-13"
+        },
+        {
+          "title": "fix token bloating which happens when too many mcp tools are sent as part of system prompt: may be find a way to send slective list of tools available based on the prompt",
+          "url": "https://github.com/meharajM/ai-worker.app/issues/18",
+          "repo": "meharajM/ai-worker.app",
+          "comments": 0,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-01-15"
+        },
+        {
+          "title": "Hardcoded 5s wait for jupyter-mcp-tools frontend registration is too short on deployments with many commands, and the failure is cached and never retried",
+          "url": "https://github.com/datalayer/jupyter-mcp-server/issues/470",
+          "repo": "datalayer/jupyter-mcp-server",
+          "comments": 1,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2026-09-24"
+        },
+        {
+          "title": "[FEATURE] Unified panel for MCP tools, skills, and plugins (too many names, too many locations)",
+          "url": "https://github.com/anthropics/claude-code/issues/27629",
+          "repo": "anthropics/claude-code",
+          "comments": 2,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2026-02-22"
+        }
+      ]
+    },
+    {
+      "id": "config-error",
+      "intent": "配置写错 / 不生效",
+      "q": "mcp config \"not working\" in:title type:issue",
+      "page": "faq",
+      "pageDesc": "各客户端配置常见错误排查表",
+      "total": 11,
+      "issues": [
+        {
+          "title": "Enable_mcp config is not working",
+          "url": "https://github.com/kecksdigital/codex-hass/issues/5",
+          "repo": "kecksdigital/codex-hass",
+          "comments": 0,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-08-03"
+        },
+        {
+          "title": "config_set working_trees changes are not reflected in live MCP working-tree resolution",
+          "url": "https://github.com/Chulf58/sterling/issues/222",
+          "repo": "Chulf58/sterling",
+          "comments": 2,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2026-10-28"
+        },
+        {
+          "title": "mcps config is not working",
+          "url": "https://github.com/github/app/issues/2840",
+          "repo": "github/app",
+          "comments": 1,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2026-08-13"
+        },
+        {
+          "title": "MCP config command not working when `env` is involved.",
+          "url": "https://github.com/editor-code-assistant/eca/issues/581",
+          "repo": "editor-code-assistant/eca",
+          "comments": 1,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2026-09-01"
+        },
+        {
+          "title": "The --additional-mcp-config is not working",
+          "url": "https://github.com/github/copilot-cli/issues/760",
+          "repo": "github/copilot-cli",
+          "comments": 4,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2025-12-11"
+        },
+        {
+          "title": "disabled_mcps config option not working — 3 MCPs still loading",
+          "url": "https://github.com/alvinunreal/oh-my-opencode-slim/issues/205",
+          "repo": "alvinunreal/oh-my-opencode-slim",
+          "comments": 4,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2026-03-24"
+        },
+        {
+          "title": "${VAR} env-var interpolation in MCP server config still not working on v0.5.19",
+          "url": "https://github.com/AltimateAI/altimate-code/issues/656",
+          "repo": "AltimateAI/altimate-code",
+          "comments": 1,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2026-04-05"
+        },
+        {
+          "title": "[BUG] MCP config environment variable expansion not working anymore?",
+          "url": "https://github.com/RooCodeInc/Roo-Code/issues/9151",
+          "repo": "RooCodeInc/Roo-Code",
+          "comments": 4,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2025-11-10"
+        },
+        {
+          "title": "[Fixed] The suggested mcp config in docs not working",
+          "url": "https://github.com/BrowserMCP/mcp/issues/134",
+          "repo": "BrowserMCP/mcp",
+          "comments": 0,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2025-10-31"
+        },
+        {
+          "title": "[BUG] Frontend MCP config feature is not working as expected",
+          "url": "https://github.com/eigent-ai/eigent/issues/346",
+          "repo": "eigent-ai/eigent",
+          "comments": 0,
+          "reactions": 0,
+          "state": "closed",
+          "created": "2025-09-15"
+        }
+      ]
+    },
+    {
+      "id": "toml-codex",
+      "intent": "Codex TOML 写法",
+      "q": "codex mcp toml in:title type:issue",
+      "page": "convert",
+      "pageDesc": "Codex TOML ↔ JSON 互转 + 字段差异",
+      "total": 219,
+      "issues": [
+        {
+          "title": "Codex Desktop ignores project .codex/config.toml MCP server (Serena) and only loads ~/.codex/config.toml",
+          "url": "https://github.com/openai/codex/issues/13025",
+          "repo": "openai/codex",
+          "comments": 21,
+          "reactions": 54,
+          "state": "open",
+          "created": "2026-02-27"
+        },
+        {
+          "title": "Codex Desktop: invalid transport in mcp_servers.codex_app although codex_app is not present in config.toml",
+          "url": "https://github.com/openai/codex/issues/40860",
+          "repo": "openai/codex",
+          "comments": 24,
+          "reactions": 32,
+          "state": "closed",
+          "created": "2026-08-26"
+        },
+        {
+          "title": "Per-project MCP server configuration in .codex/config.toml or mcp.json (avoid wrapper scripts)",
+          "url": "https://github.com/openai/codex/issues/13056",
+          "repo": "openai/codex",
+          "comments": 5,
+          "reactions": 8,
+          "state": "closed",
+          "created": "2026-02-27"
+        },
+        {
+          "title": "profiles for \"codex mcp\" mode: enable \"codex mcp --profile=[model profile key defined in config.toml]\"",
+          "url": "https://github.com/openai/codex/issues/2800",
+          "repo": "openai/codex",
+          "comments": 3,
+          "reactions": 6,
+          "state": "closed",
+          "created": "2025-08-27"
+        },
+        {
+          "title": "Codex does not use MCP servers defined in config.toml.",
+          "url": "https://github.com/openai/codex/issues/3441",
+          "repo": "openai/codex",
+          "comments": 5,
+          "reactions": 3,
+          "state": "closed",
+          "created": "2025-09-10"
+        },
+        {
+          "title": "Codex Desktop startup rewrites config.toml and removes user-defined MCP servers on Windows",
+          "url": "https://github.com/openai/codex/issues/24718",
+          "repo": "openai/codex",
+          "comments": 3,
+          "reactions": 2,
+          "state": "open",
+          "created": "2026-05-27"
+        },
+        {
+          "title": "Codex CLI integration: generate .codex/config.toml (MCP servers, hooks) like claude.code and opencode",
+          "url": "https://github.com/cachix/devenv/issues/3201",
+          "repo": "cachix/devenv",
+          "comments": 0,
+          "reactions": 1,
+          "state": "open",
+          "created": "2026-09-21"
+        },
+        {
+          "title": "Codex Desktop overwrites user config.toml and removes registered MCP servers",
+          "url": "https://github.com/openai/codex/issues/36465",
+          "repo": "openai/codex",
+          "comments": 5,
+          "reactions": 1,
+          "state": "open",
+          "created": "2026-08-01"
+        },
+        {
+          "title": "Codex desktop app freezes on startup: MCP Windows path in config.toml triggers TOML parsing failure",
+          "url": "https://github.com/openai/codex/issues/37616",
+          "repo": "openai/codex",
+          "comments": 2,
+          "reactions": 1,
+          "state": "open",
+          "created": "2026-08-08"
+        },
+        {
+          "title": "Codex config.toml becomes corrupted after adding a third-party MCP app, causing configuration parsing failures",
+          "url": "https://github.com/openai/codex/issues/30045",
+          "repo": "openai/codex",
+          "comments": 0,
+          "reactions": 1,
+          "state": "open",
+          "created": "2026-06-25"
+        }
+      ]
+    },
+    {
+      "id": "token-cost",
+      "intent": "Token 占用 / 响应变慢",
+      "q": "mcp token in:title type:issue",
+      "page": "token",
+      "pageDesc": "实测各 MCP 精确 token 占用",
+      "total": 7487,
+      "issues": [
+        {
+          "title": "Codex does not auto-refresh routed MCP OAuth tokens even when a refresh token is stored",
+          "url": "https://github.com/openai/codex/issues/17265",
+          "repo": "openai/codex",
+          "comments": 39,
+          "reactions": 71,
+          "state": "open",
+          "created": "2026-04-09"
+        },
+        {
+          "title": "Missing Token Refresh Mechanism for MCP Server Integrations",
+          "url": "https://github.com/anthropics/claude-code/issues/5706",
+          "repo": "anthropics/claude-code",
+          "comments": 36,
+          "reactions": 69,
+          "state": "closed",
+          "created": "2025-08-13"
+        },
+        {
+          "title": "[BUG] MCP OAuth: Claude doesn't auto-refresh access tokens, daily \"Connection expired\" despite valid refresh token",
+          "url": "https://github.com/anthropics/claude-code/issues/65036",
+          "repo": "anthropics/claude-code",
+          "comments": 17,
+          "reactions": 50,
+          "state": "open",
+          "created": "2026-06-03"
+        },
+        {
+          "title": "[FEATURE REQUEST] Claude Code - Disable specific functions in MCP to save Context Tokens",
+          "url": "https://github.com/anthropics/claude-code/issues/6759",
+          "repo": "anthropics/claude-code",
+          "comments": 10,
+          "reactions": 50,
+          "state": "closed",
+          "created": "2025-08-28"
+        },
+        {
+          "title": "Access Token Expiry Not Triggering Refresh in Atlassian MCP Server",
+          "url": "https://github.com/atlassian/atlassian-mcp-server/issues/12",
+          "repo": "atlassian/atlassian-mcp-server",
+          "comments": 12,
+          "reactions": 43,
+          "state": "closed",
+          "created": "2025-10-23"
+        },
+        {
+          "title": "Claude.ai ignores authorization_endpoint and token_endpoint from OAuth metadata when MCP server uses external authorization server",
+          "url": "https://github.com/anthropics/claude-ai-mcp/issues/82",
+          "repo": "anthropics/claude-ai-mcp",
+          "comments": 16,
+          "reactions": 35,
+          "state": "closed",
+          "created": "2026-03-04"
+        },
+        {
+          "title": "MCP tools using API token to auth",
+          "url": "https://github.com/atlassian/atlassian-mcp-server/issues/22",
+          "repo": "atlassian/atlassian-mcp-server",
+          "comments": 10,
+          "reactions": 34,
+          "state": "closed",
+          "created": "2025-12-04"
+        },
+        {
+          "title": "support GitHub App installation‑token authentication (server‑to‑server) for MCP",
+          "url": "https://github.com/github/github-mcp-server/issues/311",
+          "repo": "github/github-mcp-server",
+          "comments": 6,
+          "reactions": 34,
+          "state": "closed",
+          "created": "2025-04-18"
+        },
+        {
+          "title": "[BUG] MCP OAuth tokens without expires_in and refresh_token silently expires",
+          "url": "https://github.com/anthropics/claude-code/issues/26281",
+          "repo": "anthropics/claude-code",
+          "comments": 17,
+          "reactions": 33,
+          "state": "closed",
+          "created": "2026-02-17"
+        },
+        {
+          "title": "[BUG]  Claude Code MCP client ignores scopes_supported from OAuth protected resource metadata, preventing refresh token issuance",
+          "url": "https://github.com/anthropics/claude-code/issues/7744",
+          "repo": "anthropics/claude-code",
+          "comments": 22,
+          "reactions": 30,
+          "state": "closed",
+          "created": "2025-09-17"
+        }
+      ]
+    },
+    {
+      "id": "windows",
+      "intent": "Windows 下跑不起来",
+      "q": "mcp windows in:title type:issue",
+      "page": "faq",
+      "pageDesc": "Windows 下 npx/cmd 启动 MCP 踩坑",
+      "total": 3811,
+      "issues": [
+        {
+          "title": "[Windows] ChatGPT 26.820.60940 fails with \"invalid transport in mcp_servers.codex_app\"; Beta 26.727.40816 works",
+          "url": "https://github.com/openai/codex/issues/40715",
+          "repo": "openai/codex",
+          "comments": 71,
+          "reactions": 81,
+          "state": "open",
+          "created": "2026-08-25"
+        },
+        {
+          "title": "[BUG] Windows MSIX: \"Edit Config\" opens wrong claude_desktop_config.json — MCP servers silently fail to load",
+          "url": "https://github.com/anthropics/claude-code/issues/26073",
+          "repo": "anthropics/claude-code",
+          "comments": 24,
+          "reactions": 34,
+          "state": "open",
+          "created": "2026-02-16"
+        },
+        {
+          "title": "Windows remote-control daemon spawns visible console windows for tool and MCP child processes",
+          "url": "https://github.com/openai/codex/issues/46949",
+          "repo": "openai/codex",
+          "comments": 21,
+          "reactions": 23,
+          "state": "open",
+          "created": "2026-09-21"
+        },
+        {
+          "title": "[BUG] Claude Desktop MCP: tool call responses dropped by client after first successful round-trip (Windows, regression in CCD v2.1.22)",
+          "url": "https://github.com/anthropics/claude-code/issues/22299",
+          "repo": "anthropics/claude-code",
+          "comments": 10,
+          "reactions": 18,
+          "state": "closed",
+          "created": "2026-02-01"
+        },
+        {
+          "title": "Codex CLI on Windows 11: MCP server (Context7) fails with “request timed out”",
+          "url": "https://github.com/openai/codex/issues/2555",
+          "repo": "openai/codex",
+          "comments": 42,
+          "reactions": 16,
+          "state": "closed",
+          "created": "2025-08-21"
+        },
+        {
+          "title": "[Bug] Claude in Chrome MCP bridge fails on Windows - socket discovery doesn't find named pipes",
+          "url": "https://github.com/anthropics/claude-code/issues/21337",
+          "repo": "anthropics/claude-code",
+          "comments": 31,
+          "reactions": 16,
+          "state": "closed",
+          "created": "2026-01-27"
+        },
+        {
+          "title": "Windows: Zed fails to use MCPs when inside WSL2 env.",
+          "url": "https://github.com/zed-industries/zed/issues/46813",
+          "repo": "zed-industries/zed",
+          "comments": 15,
+          "reactions": 15,
+          "state": "open",
+          "created": "2026-01-14"
+        },
+        {
+          "title": "[BUG] Claude Desktop Local mode rejects folders outside C:\\Users on Windows, even with valid MCP config",
+          "url": "https://github.com/anthropics/claude-code/issues/20382",
+          "repo": "anthropics/claude-code",
+          "comments": 10,
+          "reactions": 13,
+          "state": "closed",
+          "created": "2026-01-23"
+        },
+        {
+          "title": "MCP stdio servers spawn visible CMD windows on Windows",
+          "url": "https://github.com/kirodotdev/Kiro/issues/9713",
+          "repo": "kirodotdev/Kiro",
+          "comments": 31,
+          "reactions": 13,
+          "state": "closed",
+          "created": "2026-06-24"
+        },
+        {
+          "title": "Windows: MCP Entra sign-in fails with \"this server's advertised scopes could not be safely validated for the account broker\"",
+          "url": "https://github.com/github/copilot-cli/issues/5068",
+          "repo": "github/copilot-cli",
+          "comments": 4,
+          "reactions": 12,
+          "state": "closed",
+          "created": "2026-10-06"
+        }
+      ]
+    },
+    {
+      "id": "vs-choice",
+      "intent": "两个工具选哪个",
+      "q": "mcp \"vs\" in:title type:issue",
+      "page": "vs",
+      "pageDesc": "同赛道真实对比页",
+      "total": 2931,
+      "issues": [
+        {
+          "title": "MCP servers not detected in Codex VS Code extension (but working in Codex CLI)",
+          "url": "https://github.com/openai/codex/issues/6465",
+          "repo": "openai/codex",
+          "comments": 59,
+          "reactions": 34,
+          "state": "open",
+          "created": "2025-11-10"
+        },
+        {
+          "title": "[BUG] Claude Code For VS Code does not use mcp servers at all",
+          "url": "https://github.com/anthropics/claude-code/issues/19054",
+          "repo": "anthropics/claude-code",
+          "comments": 25,
+          "reactions": 26,
+          "state": "closed",
+          "created": "2026-01-18"
+        },
+        {
+          "title": "FastMCP 2.0 vs MCP Python SDK Server",
+          "url": "https://github.com/modelcontextprotocol/python-sdk/issues/1068",
+          "repo": "modelcontextprotocol/python-sdk",
+          "comments": 8,
+          "reactions": 20,
+          "state": "closed",
+          "created": "2025-07-01"
+        },
+        {
+          "title": "Integration of MCP settings with VS Code",
+          "url": "https://github.com/github/copilot-cli/issues/39",
+          "repo": "github/copilot-cli",
+          "comments": 7,
+          "reactions": 18,
+          "state": "closed",
+          "created": "2025-09-26"
+        },
+        {
+          "title": "MCP Configuration Inconsistency: CLI-managed vs File-based configs",
+          "url": "https://github.com/anthropics/claude-code/issues/3098",
+          "repo": "anthropics/claude-code",
+          "comments": 10,
+          "reactions": 14,
+          "state": "closed",
+          "created": "2025-07-07"
+        },
+        {
+          "title": "Respect VS Code User Settings for Copilot CLI Configuration (e.g., mcp.json)",
+          "url": "https://github.com/github/copilot-cli/issues/146",
+          "repo": "github/copilot-cli",
+          "comments": 6,
+          "reactions": 12,
+          "state": "open",
+          "created": "2025-09-30"
+        },
+        {
+          "title": "MCP: Figma remote server (mcp.figma.com) fails to load — `-32601` on `server/discover` treated as fatal (works in VS Code)",
+          "url": "https://github.com/github/copilot-cli/issues/4870",
+          "repo": "github/copilot-cli",
+          "comments": 8,
+          "reactions": 12,
+          "state": "closed",
+          "created": "2026-09-16"
+        },
+        {
+          "title": "Load VS Code's MCP servers in a project folder",
+          "url": "https://github.com/anomalyco/opencode/issues/361",
+          "repo": "anomalyco/opencode",
+          "comments": 4,
+          "reactions": 12,
+          "state": "closed",
+          "created": "2025-06-24"
+        },
+        {
+          "title": "[Bug]: FabricIQ MCP: structuredContent contains only artifact_citation, so VS Code clients never receive query/schema results",
+          "url": "https://github.com/microsoft/skills-for-fabric/issues/99",
+          "repo": "microsoft/skills-for-fabric",
+          "comments": 25,
+          "reactions": 11,
+          "state": "open",
+          "created": "2026-09-24"
+        },
+        {
+          "title": "MCP OAuth with Microsoft Entra fails in VS Code with AADSTS9010010 (resource/scope conflict), while manual token flow succeeds",
+          "url": "https://github.com/microsoft/vscode/issues/321249",
+          "repo": "microsoft/vscode",
+          "comments": 12,
+          "reactions": 10,
+          "state": "open",
+          "created": "2026-06-13"
+        }
+      ]
+    },
+    {
+      "id": "auth-env",
+      "intent": "缺 API Key / 环境变量",
+      "q": "mcp \"api key\" in:title type:issue",
+      "page": "faq",
+      "pageDesc": "需要 Key 的 MCP 清单 + 配置模板",
+      "total": 1472,
+      "issues": [
+        {
+          "title": "MCP Server: Support SSO/OIDC authentication as alternative to static API keys",
+          "url": "https://github.com/langfuse/langfuse/issues/12738",
+          "repo": "langfuse/langfuse",
+          "comments": 49,
+          "reactions": 17,
+          "state": "open",
+          "created": "2026-03-23"
+        },
+        {
+          "title": "search_issues and search_events fail on hosted MCP server (mcp.sentry.dev) - Incorrect API key provided",
+          "url": "https://github.com/getsentry/toolkit/issues/779",
+          "repo": "getsentry/toolkit",
+          "comments": 9,
+          "reactions": 9,
+          "state": "closed",
+          "created": "2026-02-06"
+        },
+        {
+          "title": "Have API Key be customizable via headers in MCP configuration",
+          "url": "https://github.com/harsha-iiiv/openapi-mcp-generator/issues/55",
+          "repo": "harsha-iiiv/openapi-mcp-generator",
+          "comments": 1,
+          "reactions": 6,
+          "state": "closed",
+          "created": "2025-11-07"
+        },
+        {
+          "title": "Please add support for API key authentication via query parameter for MCP server",
+          "url": "https://github.com/langgenius/dify/issues/22874",
+          "repo": "langgenius/dify",
+          "comments": 1,
+          "reactions": 5,
+          "state": "closed",
+          "created": "2025-07-24"
+        },
+        {
+          "title": "Composio Connect MCP returns 401 Invalid consumer API key for regenerated ck_ keys",
+          "url": "https://github.com/ComposioHQ/composio/issues/3485",
+          "repo": "ComposioHQ/composio",
+          "comments": 9,
+          "reactions": 4,
+          "state": "closed",
+          "created": "2026-05-26"
+        },
+        {
+          "title": "[Bug] Settings > API Keys does not exist / MCP not working",
+          "url": "https://github.com/Paca-AI/paca/issues/485",
+          "repo": "Paca-AI/paca",
+          "comments": 3,
+          "reactions": 3,
+          "state": "closed",
+          "created": "2026-09-11"
+        },
+        {
+          "title": "feat(dashboard): show MCP/tool/API invocations on the request timeline, filterable per API key",
+          "url": "https://github.com/cheaper-inference/OmniRoute/issues/13898",
+          "repo": "cheaper-inference/OmniRoute",
+          "comments": 5,
+          "reactions": 3,
+          "state": "closed",
+          "created": "2026-09-16"
+        },
+        {
+          "title": "[Bug]: Interactive OAuth2 MCP server returns 500 instead of 401+WWW-Authenticate when x-litellm-api-key is present but no Google OAuth token exists yet",
+          "url": "https://github.com/BerriAI/litellm/issues/29261",
+          "repo": "BerriAI/litellm",
+          "comments": 4,
+          "reactions": 3,
+          "state": "closed",
+          "created": "2026-05-29"
+        },
+        {
+          "title": "Support non-interactive authentication (API keys) for MCP server usage in agent environments",
+          "url": "https://github.com/alphaXiv/feedback/issues/239",
+          "repo": "alphaXiv/feedback",
+          "comments": 2,
+          "reactions": 3,
+          "state": "closed",
+          "created": "2026-03-26"
+        },
+        {
+          "title": "MCP: Support API key authentication and improve OAuth compatibility",
+          "url": "https://github.com/anthropics/claude-code/issues/27765",
+          "repo": "anthropics/claude-code",
+          "comments": 5,
+          "reactions": 3,
+          "state": "closed",
+          "created": "2026-02-22"
+        }
+      ]
+    },
+    {
+      "id": "client-diff",
+      "intent": "不同客户端配置不通用",
+      "q": "mcp cursor config in:title type:issue",
+      "page": "convert",
+      "pageDesc": "四客户端配置格式差异表",
+      "total": 149,
+      "issues": [
+        {
+          "title": "[Feature]: per-agent MCP config support for Cursor (and all non-Claude-Code agents)",
+          "url": "https://github.com/multica-ai/multica/issues/1601",
+          "repo": "multica-ai/multica",
+          "comments": 6,
+          "reactions": 5,
+          "state": "closed",
+          "created": "2026-04-24"
+        },
+        {
+          "title": "MCP Server Shows “0 Tools Enabled” in Cursor v1.1.6 Despite Extension and Config Setup",
+          "url": "https://github.com/BrowserMCP/mcp/issues/82",
+          "repo": "BrowserMCP/mcp",
+          "comments": 11,
+          "reactions": 4,
+          "state": "closed",
+          "created": "2025-06-29"
+        },
+        {
+          "title": "ENXIO error when using --mcp-config or --settings flags in VS Code/Cursor terminal",
+          "url": "https://github.com/anthropics/claude-code/issues/15112",
+          "repo": "anthropics/claude-code",
+          "comments": 7,
+          "reactions": 2,
+          "state": "closed",
+          "created": "2025-12-23"
+        },
+        {
+          "title": "Ship project-level MCP configs (.mcp.json, Cursor, VS Code)",
+          "url": "https://github.com/yecodywang/civic-atlas/issues/10",
+          "repo": "yecodywang/civic-atlas",
+          "comments": 0,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-11-05"
+        },
+        {
+          "title": "MCP host config examples (Claude Desktop / Cursor / generic)",
+          "url": "https://github.com/tangwenhai839-create/qingyu/issues/47",
+          "repo": "tangwenhai839-create/qingyu",
+          "comments": 0,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-11-05"
+        },
+        {
+          "title": "Docs: npx config for Cursor, Windsurf, VS Code and other MCP clients",
+          "url": "https://github.com/stepan4002/plumbcheck/issues/72",
+          "repo": "stepan4002/plumbcheck",
+          "comments": 0,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-12-03"
+        },
+        {
+          "title": "ap mcp import: also read Cursor, Codex and Pi configs",
+          "url": "https://github.com/thlinhit/agent-profiles/issues/13",
+          "repo": "thlinhit/agent-profiles",
+          "comments": 0,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-11-16"
+        },
+        {
+          "title": "Explain how to add starter MCP servers to an existing Cursor config",
+          "url": "https://github.com/seankrux/free-hosted-mcp-guide/issues/5",
+          "repo": "seankrux/free-hosted-mcp-guide",
+          "comments": 0,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-12-02"
+        },
+        {
+          "title": "Example MCP client configs for Cursor, Windsurf and Continue",
+          "url": "https://github.com/zoghlamimostafa/BrowserForge-MCP/issues/16",
+          "repo": "zoghlamimostafa/BrowserForge-MCP",
+          "comments": 0,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-11-04"
+        },
+        {
+          "title": "Good first issue: flag MCP server commands in Cursor and VS Code config",
+          "url": "https://github.com/cryptostrapon/npm-install-audit/issues/44",
+          "repo": "cryptostrapon/npm-install-audit",
+          "comments": 0,
+          "reactions": 0,
+          "state": "open",
+          "created": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "install-fail",
+      "intent": "安装失败 / 启动就退",
+      "q": "mcp \"failed to\" OR \"cannot connect\" in:title type:issue",
+      "page": "faq",
+      "pageDesc": "MCP 启动失败排查清单",
+      "total": 408081,
+      "issues": [
+        {
+          "title": "Allow MCP tools to be available only to subagent",
+          "url": "https://github.com/anthropics/claude-code/issues/6915",
+          "repo": "anthropics/claude-code",
+          "comments": 89,
+          "reactions": 377,
+          "state": "closed",
+          "created": "2025-08-31"
+        },
+        {
+          "title": "Add MCP support.",
+          "url": "https://github.com/openai/codex/issues/5",
+          "repo": "openai/codex",
+          "comments": 44,
+          "reactions": 285,
+          "state": "closed",
+          "created": "2025-04-16"
+        },
+        {
+          "title": "MCP SUPPORT",
+          "url": "https://github.com/Aider-AI/aider/issues/3314",
+          "repo": "Aider-AI/aider",
+          "comments": 25,
+          "reactions": 244,
+          "state": "open",
+          "created": "2025-02-20"
+        },
+        {
+          "title": "[FEATURE] MCP Tool Filtering: Allow Selective Enable/Disable of Individual Tools from Servers",
+          "url": "https://github.com/anthropics/claude-code/issues/7328",
+          "repo": "anthropics/claude-code",
+          "comments": 90,
+          "reactions": 225,
+          "state": "closed",
+          "created": "2025-09-09"
+        },
+        {
+          "title": "Model Context Protocol (MCP) support",
+          "url": "https://github.com/ollama/ollama/issues/7865",
+          "repo": "ollama/ollama",
+          "comments": 60,
+          "reactions": 222,
+          "state": "open",
+          "created": "2024-11-27"
+        },
+        {
+          "title": "Add support to Model Context Protocol (MCP)",
+          "url": "https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/365",
+          "repo": "lmstudio-ai/lmstudio-bug-tracker",
+          "comments": 41,
+          "reactions": 218,
+          "state": "closed",
+          "created": "2025-01-29"
+        },
+        {
+          "title": "[Feature Request] Support for MCP Sampling to leverage Claude Max subscriptions and reduce API costs",
+          "url": "https://github.com/anthropics/claude-code/issues/1785",
+          "repo": "anthropics/claude-code",
+          "comments": 58,
+          "reactions": 195,
+          "state": "open",
+          "created": "2025-06-08"
+        },
+        {
+          "title": "Implement Agent-Scoped MCP Configuration with Strict Isolation",
+          "url": "https://github.com/anthropics/claude-code/issues/4476",
+          "repo": "anthropics/claude-code",
+          "comments": 41,
+          "reactions": 183,
+          "state": "closed",
+          "created": "2025-07-26"
+        },
+        {
+          "title": "MCP Servers Don't Work with NVM",
+          "url": "https://github.com/modelcontextprotocol/servers/issues/64",
+          "repo": "modelcontextprotocol/servers",
+          "comments": 91,
+          "reactions": 182,
+          "state": "closed",
+          "created": "2024-11-26"
+        },
+        {
+          "title": "Support icons field from MCP serverInfo for custom connectors",
+          "url": "https://github.com/anthropics/claude-ai-mcp/issues/152",
+          "repo": "anthropics/claude-ai-mcp",
+          "comments": 112,
+          "reactions": 171,
+          "state": "open",
+          "created": "2026-04-06"
+        }
+      ]
+    },
+    {
+      "id": "context-limit",
+      "intent": "上下文超限报错",
+      "q": "mcp context in:title type:issue",
+      "page": "token",
+      "pageDesc": "上下文预算规划 + 精简组合",
+      "total": 5688,
+      "issues": [
+        {
+          "title": "Model Context Protocol (MCP) support",
+          "url": "https://github.com/ollama/ollama/issues/7865",
+          "repo": "ollama/ollama",
+          "comments": 60,
+          "reactions": 222,
+          "state": "open",
+          "created": "2024-11-27"
+        },
+        {
+          "title": "Add support to Model Context Protocol (MCP)",
+          "url": "https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/365",
+          "repo": "lmstudio-ai/lmstudio-bug-tracker",
+          "comments": 41,
+          "reactions": 218,
+          "state": "closed",
+          "created": "2025-01-29"
+        },
+        {
+          "title": "Feature Request: Lazy Loading for MCP Servers and Tools (95% context reduction possible)",
+          "url": "https://github.com/anthropics/claude-code/issues/7336",
+          "repo": "anthropics/claude-code",
+          "comments": 27,
+          "reactions": 109,
+          "state": "closed",
+          "created": "2025-09-09"
+        },
+        {
+          "title": "[FEATURE]:Add mcp search tool, reduce mcp tool occupying a lot of context",
+          "url": "https://github.com/anomalyco/opencode/issues/8625",
+          "repo": "anomalyco/opencode",
+          "comments": 11,
+          "reactions": 85,
+          "state": "closed",
+          "created": "2026-01-15"
+        },
+        {
+          "title": "Add Support for Model Context Protocol (MCP)",
+          "url": "https://github.com/langgenius/dify/issues/11415",
+          "repo": "langgenius/dify",
+          "comments": 64,
+          "reactions": 76,
+          "state": "closed",
+          "created": "2024-12-06"
+        },
+        {
+          "title": "Support for Model Context Protocol(mcp)",
+          "url": "https://github.com/vercel/chatbot/issues/575",
+          "repo": "vercel/chatbot",
+          "comments": 19,
+          "reactions": 59,
+          "state": "closed",
+          "created": "2024-11-26"
+        },
+        {
+          "title": "[RFC]: Support for MCP (Model Context Protocol) Integration",
+          "url": "https://github.com/lmstudio-ai/lms/issues/190",
+          "repo": "lmstudio-ai/lms",
+          "comments": 7,
+          "reactions": 56,
+          "state": "closed",
+          "created": "2025-03-15"
+        },
+        {
+          "title": "[FEATURE REQUEST] Claude Code - Disable specific functions in MCP to save Context Tokens",
+          "url": "https://github.com/anthropics/claude-code/issues/6759",
+          "repo": "anthropics/claude-code",
+          "comments": 10,
+          "reactions": 50,
+          "state": "closed",
+          "created": "2025-08-28"
+        },
+        {
+          "title": "Proposal: Envoy Support for Model Context Protocol (MCP)",
+          "url": "https://github.com/envoyproxy/envoy/issues/39174",
+          "repo": "envoyproxy/envoy",
+          "comments": 48,
+          "reactions": 42,
+          "state": "open",
+          "created": "2025-04-18"
+        },
+        {
+          "title": "Enhancement: Model Context Protocol (MCP) support",
+          "url": "https://github.com/LibreChat-AI/LibreChat/issues/4876",
+          "repo": "LibreChat-AI/LibreChat",
+          "comments": 49,
+          "reactions": 42,
+          "state": "closed",
+          "created": "2024-12-06"
+        }
+      ]
+    }
+  ],
+  "byPage": {
+    "lab": [
+      {
+        "intent": "工具太多 / 上下文被污染",
+        "total": 13,
+        "topIssues": [
+          {
+            "title": "Explore agent always fails with \"Prompt is too long\" when many MCP tools are connected",
+            "url": "https://github.com/anthropics/claude-code/issues/38928",
+            "reactions": 15
+          },
+          {
+            "title": "Too many mcp tools .Can we disable some tools?",
+            "url": "https://github.com/0x4m4/hexstrike-ai/issues/119",
+            "reactions": 1
+          },
+          {
+            "title": "[bug]: Too many tools in MCP server",
+            "url": "https://github.com/devantler-tech/ksail/issues/1977",
+            "reactions": 1
+          },
+          {
+            "title": "seo: MCP server with too many tools (315 → 55, measured)",
+            "url": "https://github.com/colliedesk/colliedesk.com/issues/233",
+            "reactions": 0
+          },
+          {
+            "title": "Too many mcp tools",
+            "url": "https://github.com/AllDmeat/kaiten-mcp/issues/123",
+            "reactions": 0
+          }
+        ],
+        "pageDesc": "实测「装 N 个 MCP 后上下文剩多少」"
+      }
+    ],
+    "faq": [
+      {
+        "intent": "配置写错 / 不生效",
+        "total": 11,
+        "topIssues": [
+          {
+            "title": "Enable_mcp config is not working",
+            "url": "https://github.com/kecksdigital/codex-hass/issues/5",
+            "reactions": 0
+          },
+          {
+            "title": "config_set working_trees changes are not reflected in live MCP working-tree resolution",
+            "url": "https://github.com/Chulf58/sterling/issues/222",
+            "reactions": 0
+          },
+          {
+            "title": "mcps config is not working",
+            "url": "https://github.com/github/app/issues/2840",
+            "reactions": 0
+          },
+          {
+            "title": "MCP config command not working when `env` is involved.",
+            "url": "https://github.com/editor-code-assistant/eca/issues/581",
+            "reactions": 0
+          },
+          {
+            "title": "The --additional-mcp-config is not working",
+            "url": "https://github.com/github/copilot-cli/issues/760",
+            "reactions": 0
+          }
+        ],
+        "pageDesc": "各客户端配置常见错误排查表"
+      },
+      {
+        "intent": "Windows 下跑不起来",
+        "total": 3811,
+        "topIssues": [
+          {
+            "title": "[Windows] ChatGPT 26.820.60940 fails with \"invalid transport in mcp_servers.codex_app\"; Beta 26.727.40816 works",
+            "url": "https://github.com/openai/codex/issues/40715",
+            "reactions": 81
+          },
+          {
+            "title": "[BUG] Windows MSIX: \"Edit Config\" opens wrong claude_desktop_config.json — MCP servers silently fail to load",
+            "url": "https://github.com/anthropics/claude-code/issues/26073",
+            "reactions": 34
+          },
+          {
+            "title": "Windows remote-control daemon spawns visible console windows for tool and MCP child processes",
+            "url": "https://github.com/openai/codex/issues/46949",
+            "reactions": 23
+          },
+          {
+            "title": "[BUG] Claude Desktop MCP: tool call responses dropped by client after first successful round-trip (Windows, regression in CCD v2.1.22)",
+            "url": "https://github.com/anthropics/claude-code/issues/22299",
+            "reactions": 18
+          },
+          {
+            "title": "Codex CLI on Windows 11: MCP server (Context7) fails with “request timed out”",
+            "url": "https://github.com/openai/codex/issues/2555",
+            "reactions": 16
+          }
+        ],
+        "pageDesc": "Windows 下 npx/cmd 启动 MCP 踩坑"
+      },
+      {
+        "intent": "缺 API Key / 环境变量",
+        "total": 1472,
+        "topIssues": [
+          {
+            "title": "MCP Server: Support SSO/OIDC authentication as alternative to static API keys",
+            "url": "https://github.com/langfuse/langfuse/issues/12738",
+            "reactions": 17
+          },
+          {
+            "title": "search_issues and search_events fail on hosted MCP server (mcp.sentry.dev) - Incorrect API key provided",
+            "url": "https://github.com/getsentry/toolkit/issues/779",
+            "reactions": 9
+          },
+          {
+            "title": "Have API Key be customizable via headers in MCP configuration",
+            "url": "https://github.com/harsha-iiiv/openapi-mcp-generator/issues/55",
+            "reactions": 6
+          },
+          {
+            "title": "Please add support for API key authentication via query parameter for MCP server",
+            "url": "https://github.com/langgenius/dify/issues/22874",
+            "reactions": 5
+          },
+          {
+            "title": "Composio Connect MCP returns 401 Invalid consumer API key for regenerated ck_ keys",
+            "url": "https://github.com/ComposioHQ/composio/issues/3485",
+            "reactions": 4
+          }
+        ],
+        "pageDesc": "需要 Key 的 MCP 清单 + 配置模板"
+      },
+      {
+        "intent": "安装失败 / 启动就退",
+        "total": 408081,
+        "topIssues": [
+          {
+            "title": "Allow MCP tools to be available only to subagent",
+            "url": "https://github.com/anthropics/claude-code/issues/6915",
+            "reactions": 377
+          },
+          {
+            "title": "Add MCP support.",
+            "url": "https://github.com/openai/codex/issues/5",
+            "reactions": 285
+          },
+          {
+            "title": "MCP SUPPORT",
+            "url": "https://github.com/Aider-AI/aider/issues/3314",
+            "reactions": 244
+          },
+          {
+            "title": "[FEATURE] MCP Tool Filtering: Allow Selective Enable/Disable of Individual Tools from Servers",
+            "url": "https://github.com/anthropics/claude-code/issues/7328",
+            "reactions": 225
+          },
+          {
+            "title": "Model Context Protocol (MCP) support",
+            "url": "https://github.com/ollama/ollama/issues/7865",
+            "reactions": 222
+          }
+        ],
+        "pageDesc": "MCP 启动失败排查清单"
+      }
+    ],
+    "convert": [
+      {
+        "intent": "Codex TOML 写法",
+        "total": 219,
+        "topIssues": [
+          {
+            "title": "Codex Desktop ignores project .codex/config.toml MCP server (Serena) and only loads ~/.codex/config.toml",
+            "url": "https://github.com/openai/codex/issues/13025",
+            "reactions": 54
+          },
+          {
+            "title": "Codex Desktop: invalid transport in mcp_servers.codex_app although codex_app is not present in config.toml",
+            "url": "https://github.com/openai/codex/issues/40860",
+            "reactions": 32
+          },
+          {
+            "title": "Per-project MCP server configuration in .codex/config.toml or mcp.json (avoid wrapper scripts)",
+            "url": "https://github.com/openai/codex/issues/13056",
+            "reactions": 8
+          },
+          {
+            "title": "profiles for \"codex mcp\" mode: enable \"codex mcp --profile=[model profile key defined in config.toml]\"",
+            "url": "https://github.com/openai/codex/issues/2800",
+            "reactions": 6
+          },
+          {
+            "title": "Codex does not use MCP servers defined in config.toml.",
+            "url": "https://github.com/openai/codex/issues/3441",
+            "reactions": 3
+          }
+        ],
+        "pageDesc": "Codex TOML ↔ JSON 互转 + 字段差异"
+      },
+      {
+        "intent": "不同客户端配置不通用",
+        "total": 149,
+        "topIssues": [
+          {
+            "title": "[Feature]: per-agent MCP config support for Cursor (and all non-Claude-Code agents)",
+            "url": "https://github.com/multica-ai/multica/issues/1601",
+            "reactions": 5
+          },
+          {
+            "title": "MCP Server Shows “0 Tools Enabled” in Cursor v1.1.6 Despite Extension and Config Setup",
+            "url": "https://github.com/BrowserMCP/mcp/issues/82",
+            "reactions": 4
+          },
+          {
+            "title": "ENXIO error when using --mcp-config or --settings flags in VS Code/Cursor terminal",
+            "url": "https://github.com/anthropics/claude-code/issues/15112",
+            "reactions": 2
+          },
+          {
+            "title": "Ship project-level MCP configs (.mcp.json, Cursor, VS Code)",
+            "url": "https://github.com/yecodywang/civic-atlas/issues/10",
+            "reactions": 0
+          },
+          {
+            "title": "MCP host config examples (Claude Desktop / Cursor / generic)",
+            "url": "https://github.com/tangwenhai839-create/qingyu/issues/47",
+            "reactions": 0
+          }
+        ],
+        "pageDesc": "四客户端配置格式差异表"
+      }
+    ],
+    "token": [
+      {
+        "intent": "Token 占用 / 响应变慢",
+        "total": 7487,
+        "topIssues": [
+          {
+            "title": "Codex does not auto-refresh routed MCP OAuth tokens even when a refresh token is stored",
+            "url": "https://github.com/openai/codex/issues/17265",
+            "reactions": 71
+          },
+          {
+            "title": "Missing Token Refresh Mechanism for MCP Server Integrations",
+            "url": "https://github.com/anthropics/claude-code/issues/5706",
+            "reactions": 69
+          },
+          {
+            "title": "[BUG] MCP OAuth: Claude doesn't auto-refresh access tokens, daily \"Connection expired\" despite valid refresh token",
+            "url": "https://github.com/anthropics/claude-code/issues/65036",
+            "reactions": 50
+          },
+          {
+            "title": "[FEATURE REQUEST] Claude Code - Disable specific functions in MCP to save Context Tokens",
+            "url": "https://github.com/anthropics/claude-code/issues/6759",
+            "reactions": 50
+          },
+          {
+            "title": "Access Token Expiry Not Triggering Refresh in Atlassian MCP Server",
+            "url": "https://github.com/atlassian/atlassian-mcp-server/issues/12",
+            "reactions": 43
+          }
+        ],
+        "pageDesc": "实测各 MCP 精确 token 占用"
+      },
+      {
+        "intent": "上下文超限报错",
+        "total": 5688,
+        "topIssues": [
+          {
+            "title": "Model Context Protocol (MCP) support",
+            "url": "https://github.com/ollama/ollama/issues/7865",
+            "reactions": 222
+          },
+          {
+            "title": "Add support to Model Context Protocol (MCP)",
+            "url": "https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/365",
+            "reactions": 218
+          },
+          {
+            "title": "Feature Request: Lazy Loading for MCP Servers and Tools (95% context reduction possible)",
+            "url": "https://github.com/anthropics/claude-code/issues/7336",
+            "reactions": 109
+          },
+          {
+            "title": "[FEATURE]:Add mcp search tool, reduce mcp tool occupying a lot of context",
+            "url": "https://github.com/anomalyco/opencode/issues/8625",
+            "reactions": 85
+          },
+          {
+            "title": "Add Support for Model Context Protocol (MCP)",
+            "url": "https://github.com/langgenius/dify/issues/11415",
+            "reactions": 76
+          }
+        ],
+        "pageDesc": "上下文预算规划 + 精简组合"
+      }
+    ],
+    "vs": [
+      {
+        "intent": "两个工具选哪个",
+        "total": 2931,
+        "topIssues": [
+          {
+            "title": "MCP servers not detected in Codex VS Code extension (but working in Codex CLI)",
+            "url": "https://github.com/openai/codex/issues/6465",
+            "reactions": 34
+          },
+          {
+            "title": "[BUG] Claude Code For VS Code does not use mcp servers at all",
+            "url": "https://github.com/anthropics/claude-code/issues/19054",
+            "reactions": 26
+          },
+          {
+            "title": "FastMCP 2.0 vs MCP Python SDK Server",
+            "url": "https://github.com/modelcontextprotocol/python-sdk/issues/1068",
+            "reactions": 20
+          },
+          {
+            "title": "Integration of MCP settings with VS Code",
+            "url": "https://github.com/github/copilot-cli/issues/39",
+            "reactions": 18
+          },
+          {
+            "title": "MCP Configuration Inconsistency: CLI-managed vs File-based configs",
+            "url": "https://github.com/anthropics/claude-code/issues/3098",
+            "reactions": 14
+          }
+        ],
+        "pageDesc": "同赛道真实对比页"
+      }
+    ]
+  }
+}
