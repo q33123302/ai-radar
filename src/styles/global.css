@@ -507,6 +507,23 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 .conf-yes { color: var(--mint-deep); font-weight: 800; font-size: 0.8rem; }
 .conf-no { color: var(--faint); font-weight: 700; font-size: 0.8rem; }
 
+/* 卡片徽章组：已实测 / 跑不通 / tier */
+.badge-group { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+
+.badge--probed {
+  background: #E4F7EC; color: #1F8A5B;
+  border: 1.5px solid #B7E7CB; font-weight: 850;
+}
+.badge--probed-fail {
+  background: #FDECEC; color: #C0392B;
+  border: 1.5px solid #F5C6C2; font-weight: 850;
+}
+
+/* 实测数据替代估算值：用等宽数字，视觉上和普通 metric 区分开 */
+.probed-metric {
+  color: #1F8A5B; font-weight: 850; font-variant-numeric: tabular-nums;
+}
+
 /* ── 首页客户端入口 ──
    用户更常按「我用 Cursor」找 MCP，而不是按模糊品类。 */
 .clients-row { display: flex; flex-wrap: wrap; gap: 8px; }

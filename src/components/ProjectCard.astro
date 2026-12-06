@@ -1,7 +1,13 @@
 ---
-/** 项目卡片：列表页与首页共用。只显示摘要层信息，详情进详情页。 */
+/**
+ * 项目卡片：列表页与首页共用。
+ *
+ * 2026-12 起加入「已实测」标记：有真机 tools/list 数据的项目
+ * 在徽章区显示绿标，并在 footer 显示实测 token 而不是估算值。
+ * 「所见即实测」是整站的差异点 —— 没测过的项目绝不装成测过的。
+ */
 import { ui, projectHref, categoryLabel, type Lang } from '../i18n/site';
-import { isTrueMcp } from '../lib/registry';
+import { isTrueMcp, probeOf } from '../lib/registry';
 import type { Project, LocalizedText } from '../lib/registry';
 
 interface Props {
@@ -16,6 +22,12 @@ const days = Math.floor((Date.now() - new Date(p.metrics.pushed_at).getTime()) /
 const freshness = days <= 7 ? 'fresh' : days <= 60 ? 'warm' : 'cold';
 const summary = text?.one_liner ?? p.repo.full_name;
 const [owner, name] = p.repo.full_name.split('/');
+
+const probe = probeOf(p);
+const probedOk = probe?.ok === true;
+const probedFail = probe !== null && probe.ok === false;
+const fmtTok = (n: number | null | undefined) =>
+  n == null ? '—' : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
 ---
 <article
   class="card"
@@ -27,13 +39,26 @@ const [owner, name] = p.repo.full_name.split('/');
   data-updated={p.metrics.pushed_at}
   data-config={p.install.configs.length > 0 ? '1' : '0'}
   data-mcp={isTrueMcp(p) ? '1' : '0'}
+  data-probed={probe ? '1' : '0'}
 >
   <header class="card-head">
     <a class="card-title" href={projectHref(p.slug, lang)}>{name}</a>
-    <span
-      class={`badge tier-${p.gate.tier.toLowerCase()}`}
-      title={`${p.gate.tier === 'A' ? t.card.legendA : t.card.legendB}（score ${p.gate.score}）`}
-    >{p.gate.tier}</span>
+    <span class="badge-group">
+      {probedOk && (
+        <span class="badge badge--probed" title={`真机 tools/list 实测：${probe?.real_tool_count} 个工具`}>
+          {lang === 'zh' ? '已实测' : lang === 'ja' ? '実測済' : lang === 'ko' ? '실측됨' : 'probed'}
+        </span>
+      )}
+      {probedFail && (
+        <span class="badge badge--probed-fail" title={probe?.error ?? 'failed'}>
+          {lang === 'zh' ? '跑不通' : lang === 'ja' ? '起動失敗' : lang === 'ko' ? '실행 실패' : 'failed'}
+        </span>
+      )}
+      <span
+        class={`badge tier-${p.gate.tier.toLowerCase()}`}
+        title={`${p.gate.tier === 'A' ? t.card.legendA : t.card.legendB}（score ${p.gate.score}）`}
+      >{p.gate.tier}</span>
+    </span>
   </header>
   <p class="card-owner">{owner}</p>
   <p class="card-sum">{summary}</p>
@@ -41,9 +66,20 @@ const [owner, name] = p.repo.full_name.split('/');
     {p.clients.slice(0, 4).map((c) => <li>{c}</li>)}
   </ul>
   <footer class="card-foot">
-    <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>
-    {p.repo.license && p.repo.license !== 'NOASSERTION' && <span class="metric">{p.repo.license}</span>}
-    <span class="metric">{t.card.updated} {days}d</span>
+    {probedOk ? (
+      <>
+        <span class="metric probed-metric" title="真机实测常驻 token">
+          {probe?.real_tool_count} tools · ≈{fmtTok(probe?.approx_tokens)} tok
+        </span>
+        <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>
+      </>
+    ) : (
+      <>
+        <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>
+        {p.repo.license && p.repo.license !== 'NOASSERTION' && <span class="metric">{p.repo.license}</span>}
+        <span class="metric">{t.card.updated} {days}d</span>
+      </>
+    )}
     <a class="card-cta" href={projectHref(p.slug, lang)}>{p.install.configs.length ? t.card.view : t.card.noConfig} →</a>
   </footer>
 </article>

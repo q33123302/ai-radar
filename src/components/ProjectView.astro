@@ -2,11 +2,12 @@
 /** 详情页视图：8 块内容齐全，是防薄内容的主战场。 */
 import { ui, projectHref, catHref, homeHref, categoryLabel, langPrefix, type Lang } from '../i18n/site';
 import { CONVERT_UI } from '../i18n/convert';
-import { localized, siblings, type Project } from '../lib/registry';
+import { localized, siblings, type Project , probeOf } from '../lib/registry';
 
 interface Props { p: Project; lang: Lang }
 const { p, lang } = Astro.props;
 const t = ui(lang);
+const probe = probeOf(p);
 const text = localized(p.slug, lang);
 const rel = siblings(p, 3);
 
@@ -35,6 +36,75 @@ const readmeQuote = text?.source_quote ?? '';
     <a href={p.repo.html_url} rel="noopener nofollow" target="_blank">{t.detail.repo} ↗</a>
   </div>
 </header>
+
+{/*
+  真机实测区块：整站差异点。
+  只有真跑过 initialize + tools/list 的项目才显示，绝不装成测过的。
+  数据来自 data/lab/<slug>.json，由 probe-mcp.mjs / run-on-instabox.mjs 产出。
+*/}
+{probe && (
+  <section class="block probe-block">
+    <h2>
+      {lang === 'zh' ? '真机实测' : lang === 'ja' ? '実機実測' : lang === 'ko' ? '실기 실측' : 'Real-machine probe'}
+      <span class={`badge ${probe.ok ? 'badge--probed' : 'badge--probed-fail'}`}>
+        {probe.ok
+          ? lang === 'zh' ? '跑通' : lang === 'ja' ? '成功' : lang === 'ko' ? '성공' : 'ok'
+          : lang === 'zh' ? '跑不通' : lang === 'ja' ? '失敗' : lang === 'ko' ? '실패' : 'failed'}
+      </span>
+    </h2>
+
+    {probe.ok ? (
+      <>
+        <div class="kv-cards">
+          <div class="kv-card">
+            <span>tools</span>
+            <b>{probe.real_tool_count}</b>
+            {p.tool_count != null && probe.real_tool_count !== p.tool_count && (
+              <em>README 说 {p.tool_count}</em>
+            )}
+          </div>
+          <div class="kv-card kv-card--wide">
+            <span>≈ tokens</span>
+            <b>{probe.approx_tokens >= 1000 ? `${(probe.approx_tokens / 1000).toFixed(1)}k` : probe.approx_tokens}</b>
+            <em>schema {Math.round(probe.schema_bytes / 1024)}KB · 单工具 {Math.round(probe.approx_tokens / Math.max(probe.real_tool_count, 1))}</em>
+          </div>
+          <div class="kv-card kv-card--wide">
+            <span>{lang === 'zh' ? '二次启动' : 'warm start'}</span>
+            <b>{probe.history?.length > 1 ? probe.history[probe.history.length - 1].elapsed_ms : probe.elapsed_ms}ms</b>
+            <em>{lang === 'zh' ? '首跑含 npx 下载' : 'first run includes download'}</em>
+          </div>
+        </div>
+
+        {probe.real_tool_names?.length > 0 && (
+          <details class="probe-tools">
+            <summary>
+              {lang === 'zh' ? `真实工具名（${probe.real_tool_names.length} 个）` : `Real tool names (${probe.real_tool_names.length})`}
+            </summary>
+            <ul class="lab-toolnames">
+              {probe.real_tool_names.map((n) => <li><code>{n}</code></li>)}
+            </ul>
+          </details>
+        )}
+
+        <p class="muted">
+          {lang === 'zh'
+            ? `实测于 ${String(probe.probed_at).slice(0, 10)} · 起进程发 initialize + tools/list，量返回 JSON 字节数 ÷ 3.6`
+            : `Probed ${String(probe.probed_at).slice(0, 10)} · spawn → initialize → tools/list → bytes / 3.6`}
+          {probe.used_placeholder_env?.length ? ` · ${lang === 'zh' ? '用了占位 Key' : 'placeholder key used'}` : ''}
+        </p>
+      </>
+    ) : (
+      <>
+        <p class="conf-no"><code>{probe.error ?? probe.phase ?? 'failed'}</code></p>
+        <p class="muted">
+          {lang === 'zh'
+            ? '这条是真跑失败的真实记录 —— 保留它比删掉有用，别人踩同样的坑能搜到。'
+            : 'Kept as a real failure record — more useful than hiding it.'}
+        </p>
+      </>
+    )}
+  </section>
+)}
 
 {text?.problem && (
   <section class="block">

@@ -285,6 +285,44 @@ export function allClients(): string[] {
   return [...byClient().keys(), ...VIRTUAL_CLIENTS];
 }
 
+/**
+ * 已实测索引：repo.full_name → 实测数据。
+ *
+ * 为什么按 full_name 而不是 slug：`data/lab/<slug>.json` 的 slug 来自探测时的
+ * `--name` 参数（如 `modelcontextprotocol/server-github`），而 registry 的 slug
+ * 经过 slugify 和迁移（如 `github--github-mcp-server`），两者对不上。
+ * 实测 12 个文件里只有 4 个 slug 能匹配，换成 full_name 才对得上。
+ *
+ * 兼容：文件里没写 repo 字段时（早期数据），退回用文件名当 full_name。
+ */
+export function probedIndex(): Map<string, any> {
+  const dir = path.join(process.cwd(), 'data', 'lab');
+  const map = new Map<string, any>();
+  if (!fs.existsSync(dir)) return map;
+  for (const file of fs.readdirSync(dir)) {
+    if (!file.endsWith('.json') || file === 'linux-batch.json') continue;
+    try {
+      const j = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+      const key = (j.repo ?? file.replace(/\.json$/, '').replace('--', '/')).toLowerCase();
+      map.set(key, j);
+    } catch {}
+  }
+  return map;
+}
+
+/** 该项目是否有真机实测数据（按 repo.full_name 匹配） */
+export function isProbed(p: Project): boolean {
+  return probedIndex().has(p.repo.full_name.toLowerCase());
+}
+
+/**
+ * 读单个项目的实测数据；null 表示没测过。
+ * 调用方要区别对待「没测」（null）和「测了但失败」（ok=false）。
+ */
+export function probeOf(p: Project): any | null {
+  return probedIndex().get(p.repo.full_name.toLowerCase()) ?? null;
+}
+
 export function byCategory(): Map<string, Project[]> {
   const map = new Map<string, Project[]>();
   for (const p of projects()) {
