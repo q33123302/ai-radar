@@ -18,3 +18,10 @@ data/.cache/
 data/providers.json
 data/admin-token
 .env.local
+
+# 一次性调试/清洗脚本（用完即删，防止误提交）
+scripts/_*.mjs
+scripts/radar/_*.mjs
+
+# 后台服务运行日志
+data/.admin-*.log
