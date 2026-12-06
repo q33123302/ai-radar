@@ -166,8 +166,21 @@ h2.sec { font-size: 18px; margin: 40px 0 16px; letter-spacing: -0.01em; }
   outline: none; border-color: var(--accent-ui);
   box-shadow: 0 0 0 4px rgba(255, 92, 138, 0.12);
 }
-.tool-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
-.tool-error { color: var(--bad); font-size: 0.85rem; margin: 8px 0 0; }
+.tool-actions {
+  display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+  margin-top: 14px;
+}
+.tool-actions > button { flex: none; }
+/* 在工具行里复用的排序/选择控件：给固定高度，避免和按钮基线错位 */
+.tool-actions .filter-sort { height: 38px; margin: 0; }
+.tool-actions .filter-sort select { height: 38px; }
+/* 主按钮：填入示例这类"填充"动作用浅粉底，与提交类按钮区分 */
+.tool-actions button.fill {
+  background: var(--accent-soft); border-color: var(--pink-line);
+  color: var(--accent); font-weight: 800;
+}
+.tool-actions button.fill:hover { background: var(--pink2); border-color: var(--accent-ui); }
+.tool-error { color: var(--bad); font-size: 0.85rem; margin: 10px 0 0; }
 
 .kv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .kv-card {

@@ -27,6 +27,9 @@ export interface TokenUI {
   how: string[];
   ctaBuilder: string;
   ctaConvert: string;
+  emptyHint: string;
+  resultRange: string;
+  parseError: string;
 }
 
 export const TOKEN_UI: Record<Lang, TokenUI> = {
@@ -61,6 +64,9 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
     ],
     ctaBuilder: '不确定装哪几个？用组合生成器 →',
     ctaConvert: '配置格式不对？去配置互转 →',
+    emptyHint: '粘贴配置，或点「填入示例」开始计算。',
+    resultRange: '—',
+    parseError: 'JSON 解析失败：检查括号、引号与尾逗号',
   },
   en: {
     nav: 'Token calculator',
@@ -93,6 +99,9 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
     ],
     ctaBuilder: 'Not sure which to install? Use the builder →',
     ctaConvert: 'Wrong format? Convert your config →',
+    emptyHint: 'Paste a config, or click “Load sample” to start.',
+    resultRange: '—',
+    parseError: 'JSON parse failed — check brackets, quotes and trailing commas',
   },
   ja: {
     nav: 'トークン計算',
@@ -125,6 +134,9 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
     ],
     ctaBuilder: 'どれを入れるか迷う？組み合わせ生成器へ →',
     ctaConvert: '形式が違う？設定変換へ →',
+    emptyHint: '設定を貼るか「サンプルを入れる」を押してください。',
+    resultRange: '—',
+    parseError: 'JSON の解析に失敗しました。括弧・引用符・末尾のカンマを確認してください',
   },
   ko: {
     nav: '토큰 계산기',
@@ -157,5 +169,8 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
     ],
     ctaBuilder: '무엇을 넣을지 모르겠다면? 조합 생성기 →',
     ctaConvert: '형식이 다르다면? 설정 변환 →',
+    emptyHint: '설정을 붙여넣거나 “예시 채우기”를 누르세요.',
+    resultRange: '—',
+    parseError: 'JSON 파싱 실패 — 괄호, 따옴표, 끝 쉼표를 확인하세요',
   },
 };

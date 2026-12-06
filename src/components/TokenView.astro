@@ -58,7 +58,7 @@ const SAMPLE = JSON.stringify(
     <p class="muted" set:html={mdInline(k.inputHint)}></p>
     <textarea id="tk-input" rows="14" spellcheck="false" placeholder={k.pastePlaceholder}></textarea>
     <div class="tool-actions">
-      <button id="tk-sample" type="button">{k.sample}</button>
+      <button id="tk-sample" class="fill" type="button">{k.sample}</button>
       <label class="filter-sort">
         <span>{k.contextLabel}</span>
         <select id="tk-context">
@@ -67,6 +67,7 @@ const SAMPLE = JSON.stringify(
       </label>
     </div>
     <p class="tool-error" id="tk-error" hidden></p>
+    <p class="tool-empty muted" id="tk-empty">{k.emptyHint}</p>
   </div>
 
   <div>
@@ -96,12 +97,13 @@ const SAMPLE = JSON.stringify(
 </p>
 
 <script type="application/json" id="tk-known" set:html={JSON.stringify(known)}></script>
-<script type="application/json" id="tk-config" set:html={JSON.stringify({ perTool: PER_TOOL, perServer: PER_SERVER, range: TOOL_RANGE, budget: k.budget, assumeTpl: k.assumption, sample: SAMPLE })}></script>
+<script type="application/json" id="tk-config" set:html={JSON.stringify({ perTool: PER_TOOL, perServer: PER_SERVER, range: TOOL_RANGE, budget: k.budget, assumeTpl: k.assumption, sample: SAMPLE, emptyHint: k.emptyHint, resultRange: k.resultRange, parseError: k.parseError })}></script>
 <script>
   const q = (id: string) => document.getElementById(id);
   const input = q('tk-input') as HTMLTextAreaElement | null;
   const ctxSel = q('tk-context') as HTMLSelectElement | null;
   const errEl = q('tk-error');
+  const emptyEl = q('tk-empty');
   const budgetEl = q('tk-budget');
   const assumeEl = q('tk-assume');
 
@@ -134,13 +136,29 @@ const SAMPLE = JSON.stringify(
 
   const run = () => {
     if (!input || !ctxSel) return;
+
+    // 空输入是初始状态，不是错误 —— 之前一进页面就红字报「JSON 解析失败」
+    if (!input.value.trim()) {
+      if (errEl) errEl.hidden = true;
+      ['tk-servers', 'tk-tools', 'tk-tokens', 'tk-ratio'].forEach((id) => set(id, '—'));
+      const r0 = q('tk-range');
+      if (r0) r0.textContent = cfg.resultRange;
+      if (budgetEl) budgetEl.hidden = true;
+      if (assumeEl) assumeEl.hidden = true;
+      if (emptyEl) emptyEl.hidden = false;
+      return;
+    }
+    if (emptyEl) emptyEl.hidden = true;
+
     const servers = parse(input.value);
     if (!servers) {
       if (errEl) {
-        errEl.textContent = 'JSON 解析失败：检查括号、引号与尾逗号';
+        errEl.textContent = cfg.parseError;
         errEl.hidden = false;
       }
       ['tk-servers', 'tk-tools', 'tk-tokens', 'tk-ratio'].forEach((id) => set(id, '—'));
+      const r1 = q('tk-range');
+      if (r1) r1.textContent = cfg.resultRange;
       if (budgetEl) budgetEl.hidden = true;
       if (assumeEl) assumeEl.hidden = true;
       return;
