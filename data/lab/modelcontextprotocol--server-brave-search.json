@@ -1,0 +1,32 @@
+{
+  "slug": "modelcontextprotocol--server-brave-search",
+  "repo": "modelcontextprotocol/server-brave-search",
+  "first_probed_at": "2026-12-06T08:22:56.111Z",
+  "probed_at": "2026-12-06T08:22:56.111Z",
+  "probe_count": 1,
+  "ok": false,
+  "phase": "exit",
+  "elapsed_ms": 2510,
+  "serverInfo": null,
+  "real_tool_count": null,
+  "real_tool_names": [],
+  "schema_bytes": null,
+  "approx_tokens": null,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y @modelcontextprotocol/server-brave-search",
+  "error": "Error: BRAVE_API_KEY environment variable is required ",
+  "stderr": "npm warn deprecated @modelcontextprotocol/server-brave-search@0.6.2: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.\nError: BRAVE_API_KEY environment variable is required\n",
+  "history": [
+    {
+      "probed_at": "2026-12-06T08:22:56.111Z",
+      "ok": false,
+      "phase": "exit",
+      "elapsed_ms": 2510,
+      "real_tool_count": null,
+      "schema_bytes": null,
+      "approx_tokens": null,
+      "error": "Error: BRAVE_API_KEY environment variable is required "
+    }
+  ]
+}

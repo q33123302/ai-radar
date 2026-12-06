@@ -81,6 +81,17 @@ const SAMPLE = JSON.stringify(
 <section class="hero">
   <h1>{k.h1}</h1>
   <p class="lead" set:html={mdInline(k.lead)}></p>
+  <p class="muted">
+    <a href={`${langPrefix(lang)}/lab/`}>
+      {lang === 'zh'
+        ? '不知道填什么？先看真机实测的 12 个热门 MCP Token 占用榜 →'
+        : lang === 'ja'
+          ? '何を入れればいい？実測 12 個の MCP Token 消費ランキングを見る →'
+          : lang === 'ko'
+            ? '무엇을 넣어야 할지 모르겠다면? 실측 12개 MCP Token 순위 보기 →'
+            : 'Not sure what to paste? See the measured token benchmark for 12 popular MCP servers →'}
+    </a>
+  </p>
 </section>
 
 <div class="tool-grid">

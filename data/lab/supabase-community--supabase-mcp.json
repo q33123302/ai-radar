@@ -1,0 +1,32 @@
+{
+  "slug": "supabase-community--supabase-mcp",
+  "repo": "supabase-community/supabase-mcp",
+  "first_probed_at": "2026-12-06T08:22:53.521Z",
+  "probed_at": "2026-12-06T08:22:53.521Z",
+  "probe_count": 1,
+  "ok": false,
+  "phase": "exit",
+  "elapsed_ms": 5643,
+  "serverInfo": null,
+  "real_tool_count": null,
+  "real_tool_names": [],
+  "schema_bytes": null,
+  "approx_tokens": null,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y @supabase/mcp-server-supabase@latest --access-token",
+  "error": "TypeError [ERR_PARSE_ARGS_INVALID_OPTION_VALUE]: Option '--access-token <value>' argument missing     at checkOptionUsage (node:internal/util/parse_args/parse_args:116:11)",
+  "stderr": "TypeError [ERR_PARSE_ARGS_INVALID_OPTION_VALUE]: Option '--access-token <value>' argument missing\n    at checkOptionUsage (node:internal/util/parse_args/parse_args:116:11)\n    at node:internal/util/parse_args/parse_args:381:9\n    at Array.forEach (<anonymous>)\n    at parseArgs (node:internal/util/parse_args/parse_args:378:3)\n    at te (file:///C:/Users/tenxu/AppData/Roaming/npm-cache/_npx/53c4795544aaa350/node_modules/@supabase/mcp-server-supabase/dist/cli.js:2:4123)\n    at file:///C:/Users/tenxu/AppData/Roaming/npm-cache/_npx/53c4795544aaa350/node_modules/@supabase/mcp-server-supabase/dist/cli.js:2:5222\n    at ModuleJob.run (node:internal/modules/esm/module_job:345:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\n  code: 'ERR_PARSE_ARGS_INVALID_OPTION_VALUE'\n}\n",
+  "history": [
+    {
+      "probed_at": "2026-12-06T08:22:53.521Z",
+      "ok": false,
+      "phase": "exit",
+      "elapsed_ms": 5643,
+      "real_tool_count": null,
+      "schema_bytes": null,
+      "approx_tokens": null,
+      "error": "TypeError [ERR_PARSE_ARGS_INVALID_OPTION_VALUE]: Option '--access-token <value>' argument missing     at checkOptionUsage (node:internal/util/parse_args/parse_args:116:11)"
+    }
+  ]
+}

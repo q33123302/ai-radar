@@ -1,0 +1,47 @@
+{
+  "slug": "modelcontextprotocol--server-memory",
+  "repo": "modelcontextprotocol/server-memory",
+  "first_probed_at": "2026-12-06T08:22:30.868Z",
+  "probed_at": "2026-12-06T08:22:30.868Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 3830,
+  "serverInfo": {
+    "name": "memory-server",
+    "version": "1.0.0",
+    "protocolVersion": "2025-06-18",
+    "hasTools": true
+  },
+  "real_tool_count": 9,
+  "real_tool_names": [
+    "create_entities",
+    "create_relations",
+    "add_observations",
+    "delete_entities",
+    "delete_observations",
+    "delete_relations",
+    "read_graph",
+    "search_nodes",
+    "open_nodes"
+  ],
+  "schema_bytes": 11065,
+  "approx_tokens": 3074,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y @modelcontextprotocol/server-memory",
+  "error": null,
+  "stderr": "Knowledge Graph MCP Server running on stdio\n",
+  "history": [
+    {
+      "probed_at": "2026-12-06T08:22:30.868Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 3830,
+      "real_tool_count": 9,
+      "schema_bytes": 11065,
+      "approx_tokens": 3074,
+      "error": null
+    }
+  ]
+}

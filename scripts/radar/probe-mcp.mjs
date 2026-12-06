@@ -52,6 +52,23 @@ const VISIBLE = Boolean(argv.visible);
 const RAW_CMD = typeof argv.cmd === 'string' ? argv.cmd : null;
 const RAW_NAME = typeof argv.name === 'string' ? argv.name : null;
 
+/**
+ * `--env="KEY=val,KEY2=val2"` 塞占位环境变量。
+ *
+ * 很多 MCP server 在 initialize + tools/list 阶段**不校验 Key 真伪**，只检查非空。
+ * 塞占位值就能拿到真实 tools/list，比「没 Key 测不了」有用得多。
+ * 但结果里必须如实标注「用了占位 Key」—— 守住一手数据不注水的底线。
+ */
+const RAW_ENV = typeof argv.env === 'string' ? argv.env : null;
+const PROBE_ENV = RAW_ENV
+  ? Object.fromEntries(
+      RAW_ENV.split(',')
+        .map((kv) => kv.split('='))
+        .filter((p) => p.length >= 2)
+        .map(([k, ...v]) => [k.trim(), v.join('=').trim()])
+    )
+  : {};
+
 const IS_WIN = process.platform === 'win32';
 /** 探测专用临时目录：被 filesystem 这类 server 当作可访问根目录 */
 const PROBE_DIR = path.join(DATA, '.probe-work');
@@ -103,7 +120,7 @@ function candidate(p) {
  * 跑一次握手。
  * stdio MCP 用换行分隔的 JSON（不是 Content-Length 分帧）。
  */
-function probe({ bin, args }) {
+function probe({ bin, args, extraEnv = {} }) {
   return new Promise((resolve) => {
     const t0 = Date.now();
     const realBin = IS_WIN ? 'cmd' : bin;
@@ -115,6 +132,7 @@ function probe({ bin, args }) {
         cwd: path.join(ROOT, 'data', '.probe-work'),
         env: {
           ...process.env,
+          ...extraEnv,
           // 避免被测进程等交互输入 / 弹浏览器
           CI: '1',
           NO_COLOR: '1',
@@ -303,7 +321,7 @@ for (const p of picks) {
   console.log(`  命令：${c.bin} ${c.args.join(' ').slice(0, 80)}`);
   console.log(`  README 自述 tool_count：${p.tool_count ?? 'null'}`);
 
-  const r = await probe(c);
+  const r = await probe({ ...c, extraEnv: PROBE_ENV });
   console.log(`  结果：${r.ok ? '✅ 握手成功' : '❌ ' + (r.phase ?? 'fail')}  ${r.ms}ms`);
   if (r.serverInfo) console.log(`  serverInfo：${r.serverInfo.name}@${r.serverInfo.version} (protocol ${r.serverInfo.protocolVersion})`);
   if (r.tools) {
@@ -362,6 +380,7 @@ for (const p of picks) {
     schema_bytes: r.tools?.schemaBytes ?? null,
     approx_tokens: r.tools?.approxTokens ?? null,
     readme_tool_count: p.tool_count ?? null,
+    used_placeholder_env: Object.keys(PROBE_ENV).length > 0 ? Object.keys(PROBE_ENV) : null,
     command: `${c.bin} ${c.args.join(' ')}`,
     error: r.error ?? null,
     stderr: r.stderr ?? '',

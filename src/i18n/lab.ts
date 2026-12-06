@@ -43,7 +43,7 @@ export interface LabUI {
 export const LAB_UI: Record<Lang, LabUI> = {
   zh: {
     nav: '实测',
-    title: '真机实测：MCP Server 真实工具数与上下文成本',
+    title: '热门 MCP Server Token 占用实测榜：工具数与冷启动对比',
     h1: '真机实测：真的跑一遍，不搬 README',
     desc: '起进程、发 MCP 的 initialize + tools/list，拿真实工具清单、真实 schema 体积与冷启动耗时。README 写 7 个工具，实际可能是 14 个。',
     lead: '这一页的数据不是从 README 抄的。我们真的把每个 server 启起来，按 MCP 协议发 `initialize` 和 `tools/list`，把返回的原始工具清单量出来 —— 包括跑不通的。',
@@ -96,7 +96,7 @@ export const LAB_UI: Record<Lang, LabUI> = {
   },
   en: {
     nav: 'Probes',
-    title: 'Real-machine probes: actual tool count and context cost',
+    title: 'MCP Server Token Cost Benchmark: 12 Tools Measured Live',
     h1: 'Real probes: we start the server, not just read the README',
     desc: 'We spawn each server and speak the MCP protocol — initialize + tools/list — to get the real tool list, real schema size and cold-start time. README says 7 tools; the server may return 14.',
     lead: 'These numbers are not copied from READMEs. We actually start each server, send `initialize` and `tools/list` over JSON-RPC, and measure the raw tool manifest — including the ones that fail.',
@@ -149,7 +149,7 @@ export const LAB_UI: Record<Lang, LabUI> = {
   },
   ja: {
     nav: '実測',
-    title: '実機実測：MCP Server の実際のツール数とコンテキストコスト',
+    title: 'MCP Server Token 消費実測ランキング：ツール数と起動時間',
     h1: '実機実測：README を写さず、本当に起動する',
     desc: 'プロセスを起動し MCP の initialize + tools/list を送り、実際のツール一覧・schema サイズ・コールドスタートを測ります。README が 7 個でも実際は 14 個かもしれません。',
     lead: 'このページの数値は README から転記したものではありません。各 server を実際に起動し、MCP プロトコルの `initialize` と `tools/list` を送って生のツール一覧を計測しています —— 失敗したものも含めて。',
@@ -202,7 +202,7 @@ export const LAB_UI: Record<Lang, LabUI> = {
   },
   ko: {
     nav: '실측',
-    title: '실기 실측: MCP Server 실제 도구 수와 컨텍스트 비용',
+    title: 'MCP Server Token 소비 실측 순위: 도구 수와 콜드 스타트',
     h1: '실기 실측: README를 베끼지 않고 실제로 띄웁니다',
     desc: '프로세스를 띄우고 MCP의 initialize + tools/list를 보내 실제 도구 목록, schema 크기, 콜드 스타트를 측정합니다. README에 7개라도 실제는 14개일 수 있습니다.',
     lead: '이 페이지의 숫자는 README에서 복사한 것이 아닙니다. 각 server를 실제로 띄워 MCP 프로토콜의 `initialize`와 `tools/list`를 보내 원본 도구 목록을 측정합니다 — 실패한 것까지 포함해서.',

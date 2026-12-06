@@ -9,7 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { ui, projectHref, labHref, categoryLabel, type Lang } from '../i18n/site';
+import { ui, projectHref, labHref, categoryLabel, langPrefix, type Lang } from '../i18n/site';
 import { LAB_UI } from '../i18n/lab';
 import { localized } from '../lib/registry';
 import { mdInline } from '../lib/md';
@@ -73,6 +73,39 @@ const fmtNum = (n: number | null) => (n == null ? '—' : n >= 1000 ? `${(n / 10
 const day = (iso: string) => String(iso).slice(0, 10);
 
 const todaySamples = samples.filter((s) => todayProbed.has(s.slug));
+
+/**
+ * 典型组合账单：GitHub + Playwright + Firecrawl + Context7。
+ *
+ * 选这四个是因为它们覆盖了「代码操作 / 浏览器 / 抓取 / 文档检索」四类最常见用途，
+ * 也正好是 r/mcp 与高赞 issue 里被反复提到的一组装法。
+ * 只统计真实测到 token 的项目，缺数据的不硬凑。
+ */
+const COMBO_SLUGS = [
+  'modelcontextprotocol--server-github',
+  'microsoft--playwright-mcp',
+  'firecrawl--firecrawl-mcp-server',
+  'upstash--context7',
+];
+const comboItems = COMBO_SLUGS.map((sl) => samples.find((s) => s.slug === sl))
+  .filter((s): s is Sample => Boolean(s) && typeof s!.approx_tokens === 'number')
+  .map((s) => ({
+    // `@modelcontextprotocol/server-github` → `github`；
+    // `firecrawl-mcp-server` → `firecrawl`；`playwright-mcp` → `playwright`
+    name: (s.repo.split('/')[1] ?? s.repo)
+      .replace(/^server-/, '')
+      .replace(/-mcp-server$|-mcp$/, ''),
+    tools: s.real_tool_count ?? 0,
+    tokens: s.approx_tokens ?? 0,
+  }));
+const combo = comboItems.length
+  ? {
+      items: comboItems,
+      tools: comboItems.reduce((a, b) => a + b.tools, 0),
+      tokens: comboItems.reduce((a, b) => a + b.tokens, 0),
+      pct: ((comboItems.reduce((a, b) => a + b.tokens, 0) / 200000) * 100).toFixed(1),
+    }
+  : null;
 ---
 <section class="hero">
   <h1>{l.h1}</h1>
@@ -121,6 +154,32 @@ const todaySamples = samples.filter((s) => todayProbed.has(s.slug));
       ))}
     </div>
 
+    {/*
+      典型组合账单：把「装几个就爆」算成具体数字。
+      这是整页最有传播力的一块 —— 开发者看到「对话还没开始就吃掉 21%」会截图转发。
+    */}
+    {combo && combo.items.length > 0 && (
+      <section class="lab-combo">
+        <h3>{lang === 'zh' ? '典型组合账单' : lang === 'ja' ? '典型的な組み合わせ' : lang === 'ko' ? '전형적인 조합' : 'A typical stack bill'}</h3>
+        <p class="lab-combo-line">
+          {combo.items.map((i) => i.name).join(' + ')}
+          {' = '}
+          <strong>{combo.tools}</strong> {lang === 'zh' ? '个工具' : 'tools'}
+          {' / '}
+          <strong>{combo.tokens.toLocaleString()}</strong> token
+        </p>
+        <p class="lab-combo-note">
+          {lang === 'zh'
+            ? `对话还没开始，就已吃掉 200K 窗口的 ${combo.pct}%。`
+            : lang === 'ja'
+              ? `会話を始める前に 200K ウィンドウの ${combo.pct}% を消費します。`
+              : lang === 'ko'
+                ? `대화를 시작하기 전에 200K 윈도우의 ${combo.pct}%를 소모합니다.`
+                : `That is ${combo.pct}% of a 200K context window before the conversation starts.`}
+        </p>
+      </section>
+    )}
+
     <h2 class="sec">
       {l.allTitle}
       <span class="n">{samples.length}</span>
@@ -135,6 +194,7 @@ const todaySamples = samples.filter((s) => todayProbed.has(s.slug));
             <th class="col-num">{l.cols.readme}</th>
             <th class="col-num">{l.cols.schema}</th>
             <th class="col-num">{l.cols.tokens}</th>
+            <th class="col-num">{lang === 'zh' ? '单工具均耗' : lang === 'ja' ? 'ツール当たり' : lang === 'ko' ? '도구당' : 'Per tool'}</th>
             <th class="col-num">{l.cols.ms}</th>
             <th class="col-num">#</th>
           </tr>
@@ -158,6 +218,9 @@ const todaySamples = samples.filter((s) => todayProbed.has(s.slug));
                 </td>
                 <td class="col-num">{fmtNum(s.schema_bytes)}</td>
                 <td class="col-num">{fmtNum(s.approx_tokens)}</td>
+                <td class="col-num">
+                  {s.real_tool_count && s.approx_tokens ? Math.round(s.approx_tokens / s.real_tool_count) : '—'}
+                </td>
                 <td class="col-num">{s.elapsed_ms}ms</td>
                 <td class="col-num muted">{s.probe_count ?? 1}</td>
               </tr>
@@ -167,6 +230,30 @@ const todaySamples = samples.filter((s) => todayProbed.has(s.slug));
       </table>
     </div>
     <p class="muted">{l.methodNote}</p>
+
+    {/*
+      站内三角内链：
+        浏览器类那几行 → /vs/ 横评页（那边有更细的选型分析，别在两页重复写）
+        页底 → /token/ 算自己的组合、/builder/ 挑不超预算的
+    */}
+    <div class="lab-links">
+      <p class="muted">
+        <a href={`${langPrefix(lang)}/vs/playwright-mcp-vs-chrome-devtools-mcp/`}>
+          {lang === 'zh'
+            ? '浏览器类三选一？看 Playwright vs Chrome DevTools 横评 →'
+            : 'Picking a browser MCP? See Playwright vs Chrome DevTools →'}
+        </a>
+      </p>
+      <p class="muted">
+        <a href={`${langPrefix(lang)}/token/`}>
+          {lang === 'zh' ? '算你自己的 mcp.json 吃多少 →' : 'Measure your own mcp.json →'}
+        </a>
+        {' · '}
+        <a href={`${langPrefix(lang)}/builder/`}>
+          {lang === 'zh' ? '挑不超预算的组合 →' : 'Build a stack that fits →'}
+        </a>
+      </p>
+    </div>
 
     {changes.length > 0 && (
       <>

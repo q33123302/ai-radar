@@ -531,6 +531,19 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 .client-cfg-head code { background: var(--inset); padding: 2px 9px; border-radius: 6px; font-size: 0.82rem; }
 .client-virtual { font-size: 0.78rem; color: var(--faint); margin: 6px 0 0; line-height: 1.55; }
 
+/* 典型组合账单：整页最有传播力的一块 */
+.lab-combo {
+  margin: 18px 0 26px; padding: 18px 22px;
+  background: var(--pink2); border: 1.5px solid var(--pink-line);
+  border-radius: var(--radius-sm);
+}
+.lab-combo h3 { margin: 0 0 8px; font-size: 0.82rem; font-weight: 800; color: var(--accent); letter-spacing: .04em; }
+.lab-combo-line { margin: 0 0 6px; font-size: 0.95rem; color: var(--fg); line-height: 1.6; }
+.lab-combo-line strong { font-size: 1.3rem; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+.lab-combo-note { margin: 0; font-size: 0.84rem; color: var(--ink2); }
+
+.lab-links { margin: 18px 0 8px; display: grid; gap: 6px; }
+
 /* ── 实测档案库 /lab/ ── */
 .lab-today { margin: 10px 0 26px; }
 .lab-today-card {

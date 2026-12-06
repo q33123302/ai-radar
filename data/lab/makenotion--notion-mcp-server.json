@@ -1,0 +1,62 @@
+{
+  "slug": "makenotion--notion-mcp-server",
+  "repo": "makenotion/notion-mcp-server",
+  "first_probed_at": "2026-12-06T08:22:47.775Z",
+  "probed_at": "2026-12-06T08:22:47.775Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 4815,
+  "serverInfo": {
+    "name": "Notion API",
+    "version": "1.0.0",
+    "protocolVersion": "2025-06-18",
+    "hasTools": true
+  },
+  "real_tool_count": 24,
+  "real_tool_names": [
+    "API-get-user",
+    "API-get-users",
+    "API-get-self",
+    "API-post-search",
+    "API-get-block-children",
+    "API-patch-block-children",
+    "API-retrieve-a-block",
+    "API-update-a-block",
+    "API-delete-a-block",
+    "API-retrieve-a-page",
+    "API-patch-page",
+    "API-post-page",
+    "API-retrieve-a-page-property",
+    "API-retrieve-a-comment",
+    "API-create-a-comment",
+    "API-query-data-source",
+    "API-retrieve-a-data-source",
+    "API-update-a-data-source",
+    "API-create-a-data-source",
+    "API-list-data-source-templates",
+    "API-retrieve-a-database",
+    "API-move-page",
+    "API-retrieve-page-markdown",
+    "API-update-page-markdown"
+  ],
+  "schema_bytes": 76215,
+  "approx_tokens": 21171,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y @notionhq/notion-mcp-server",
+  "error": null,
+  "stderr": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\n",
+  "history": [
+    {
+      "probed_at": "2026-12-06T08:22:47.775Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 4815,
+      "real_tool_count": 24,
+      "schema_bytes": 76215,
+      "approx_tokens": 21171,
+      "error": null
+    }
+  ]
+}
