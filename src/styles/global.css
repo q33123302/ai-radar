@@ -819,13 +819,34 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 }
 
 
-/* 状态列：跑通/失败 不许换行，也不许被压成竖排 */
+
+
+/* ── 状态标签全局不可换行 ──
+   踩过两次：一次在表格状态列、一次在「今日新测」卡片标题行，
+   都是被父容器挤压成竖排（一个字宽 + 两行高）。
+   所以规则加在全局 class 上，而不是某个具体表格上。 */
+.conf-yes,
+.conf-no {
+  white-space: nowrap;
+  flex-shrink: 0;
+  word-break: keep-all;
+}
+
+/* 表格里的状态列额外保证最小宽度，避免被 table-layout 压扁 */
 .daily-table th:nth-child(2),
 .daily-table td:nth-child(2) {
   white-space: nowrap;
   min-width: 68px;
 }
-.daily-table td:nth-child(2) > span {
-  white-space: nowrap;
-  display: inline-block;
+
+/* 「今日新测」卡片标题行：repo 名可以折行，但状态标签必须完整 */
+.lab-today-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lab-today-head > b {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
