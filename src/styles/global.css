@@ -817,3 +817,15 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   border-color: #C2185B;
   color: #C2185B;
 }
+
+
+/* 状态列：跑通/失败 不许换行，也不许被压成竖排 */
+.daily-table th:nth-child(2),
+.daily-table td:nth-child(2) {
+  white-space: nowrap;
+  min-width: 68px;
+}
+.daily-table td:nth-child(2) > span {
+  white-space: nowrap;
+  display: inline-block;
+}

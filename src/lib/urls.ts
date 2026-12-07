@@ -7,6 +7,7 @@
 import type { Lang } from '../i18n/site';
 import { projects, byCategory, byClient, byTag, localized, indexable, thinContent, dailyDates, projectsOfDaily, allClients } from './registry';
 import { vsPairs } from './vs';
+import { loadLab } from './lab';
 
 export interface SiteUrl {
   /** 无语言前缀，如 'p/foo--bar'；首页为 '' */
@@ -119,6 +120,27 @@ export function siteUrls(lang: Lang): SiteUrl[] {
       path: `p/${p.slug}`,
       lastmod: p.last_seen,
       indexable: indexable(p, lang) && !thinContent(text),
+    });
+  }
+
+  /**
+   * 实测详情页 /lab/<slug>/。
+   *
+   * 之前完全没登记 —— `/lab/` 主页在 sitemap 里，但 24 个详情页一条都没有，
+   * 等于这些页只能靠内链被爬到，收录慢且不可控。
+   *
+   * 全部登记，包括失败项：失败记录本身就是差异内容
+   * （「这个包试了两个名字都跑不通」是别人搜得到、目录站不写的）。
+   *
+   * lastmod 用实际探测日期，不是构建日期。
+   */
+  for (const [labSlug, sample] of loadLab()) {
+    if (!sample) continue;
+    const probedDay = String(sample.probed_at ?? '').slice(0, 10);
+    urls.push({
+      path: `lab/${labSlug}`,
+      lastmod: probedDay || undefined,
+      indexable: true,
     });
   }
 

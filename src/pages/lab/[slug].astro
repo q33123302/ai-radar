@@ -19,6 +19,7 @@ import { ui, projectHref, labHref, catHref, categoryLabel, langPrefix, type Lang
 import { LAB_UI } from '../../i18n/lab';
 import { projectBySlug, localized, siblings, dailyDates } from '../../lib/registry';
 import { mdInline } from '../../lib/md';
+import { repoUrl } from '../../lib/repo-url';
 import { loadLab, type LabSample } from '../../lib/lab';
 
 
@@ -43,6 +44,8 @@ const l = LAB_UI[lang];
 const short = s.repo.split('/')[1] ?? s.repo;
 const tools = s.real_tool_count ?? null;
 const differ = tools != null && s.readme_tool_count != null && tools !== s.readme_tool_count;
+/** 英文单复数：1 tool / 14 tools（中文日韩不区分，但英文标题里 1 tools 一眼穿帮） */
+const toolWord = (n: number | null) => (n === 1 ? 'tool' : 'tools');
 const fmtNum = (n: number | null) => (n == null ? '—' : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 const day = (iso: string) => String(iso).slice(0, 10);
 
@@ -53,7 +56,7 @@ const verdict = s.ok
       ? `一発で接続成功：実測 ${tools ?? '—'} ツール · 常駐 ${fmtNum(s.approx_tokens)} トークン（o200k_base） · 起動 ${s.elapsed_ms}ms`
       : lang === 'ko'
         ? `한 번에 연결 성공: 실측 ${tools ?? '—'}개 도구 · 상주 약 ${fmtNum(s.approx_tokens)} 토큰 · 콜드 스타트 ${s.elapsed_ms}ms`
-        : `Works out of the box: ${tools ?? '—'} tools · ${fmtNum(s.approx_tokens)} resident tokens · cold start ${s.elapsed_ms}ms`
+        : `Works out of the box: ${tools ?? '—'} ${toolWord(tools)} · ${fmtNum(s.approx_tokens)} resident tokens · cold start ${s.elapsed_ms}ms`
   : lang === 'zh'
     ? `未能跑通(${s.phase ?? 'unknown'})：${(s.error ?? '').slice(0, 80)}`
     : `Handshake failed (${s.phase ?? 'unknown'}): ${(s.error ?? '').slice(0, 80)}`;
@@ -74,11 +77,24 @@ const allOk = [...all.values()]
   .filter((x) => x.ok && (x.approx_tokens ?? 0) > 0)
   .sort((a, b) => (b.approx_tokens ?? 0) - (a.approx_tokens ?? 0));
 
+/**
+ * 排名有两个方向，别混：
+ *   allOk 是按 **token 从重到轻** 排序的
+ *   myIdx = 0        → 最重
+ *   myIdx = total-1  → 最轻
+ *
+ * 之前把 myIdx+1 直接当「第几轻」用，结果 fetch（全站第 2 轻）
+ * 被写成「第 23 轻」—— 方向反了。
+ */
 const myIdx = allOk.findIndex((x) => x.slug === slug);
-const rank = myIdx >= 0 ? myIdx + 1 : null;
 const totalMeasured = allOk.length;
 
-/** 最轻的那个，用来算「比它轻多少倍」 */
+/** 「第几重」：1 = 最重 */
+const rankHeaviest = myIdx >= 0 ? myIdx + 1 : null;
+/** 「第几轻」：1 = 最轻 */
+const rankLightest = myIdx >= 0 ? totalMeasured - myIdx : null;
+
+/** 最轻 / 最重两个极端，用来算倍数对比 */
 const lightest = allOk.length ? allOk[allOk.length - 1] : null;
 const heaviest = allOk.length ? allOk[0] : null;
 
@@ -88,42 +104,44 @@ const pctStr = pct == null ? '—' : pct < 0.1 ? pct.toFixed(2) : pct.toFixed(1)
 
 /**
  * 排名结论句。
- * 这是首屏最有信息量的一句话 —— 把冷数字翻译成「轻还是重、适合什么场景」。
+ * 首屏最有信息量的一句话 —— 把冷数字翻译成「轻还是重、适合什么场景」。
  */
 const rankLine = (() => {
-  if (!s.ok || rank == null) return null;
+  if (!s.ok || rankLightest == null) return null;
   const tok = s.approx_tokens ?? 0;
 
-  // 找对比对象：比自己重的挑最重那个，比自己轻的挑最轻那个
+  // 对比对象：比自己重的挑最重那个，比自己轻的挑最轻那个
   const cmp = heaviest && heaviest.slug !== slug && (heaviest.approx_tokens ?? 0) > tok ? heaviest : null;
   const cmpLight = lightest && lightest.slug !== slug && (lightest.approx_tokens ?? 0) < tok ? lightest : null;
   const ratio = cmp ? ((cmp.approx_tokens ?? 0) / Math.max(tok, 1)).toFixed(0) : null;
+  const ratioLight = cmpLight ? (tok / Math.max(cmpLight.approx_tokens ?? 1, 1)).toFixed(0) : null;
 
   if (lang === 'zh') {
+    /** 用 rankLightest 判断位置，方向才对 */
     const pos =
-      rank === 1
+      rankHeaviest === 1
         ? `常驻 ${fmtNum(tok)} token（占 200K 的 ${pctStr}%），是已测 ${totalMeasured} 个 MCP 里**最重**的一个`
-        : rank === totalMeasured
+        : rankLightest === 1
           ? `常驻 ${fmtNum(tok)} token（仅占 200K 的 ${pctStr}%），是已测 ${totalMeasured} 个 MCP 里**最轻**的一个`
-          : `常驻 ${fmtNum(tok)} token（占 200K 的 ${pctStr}%），在已测 ${totalMeasured} 个 MCP 中排名第 ${rank} 轻`;
+          : `常驻 ${fmtNum(tok)} token（占 200K 的 ${pctStr}%），在已测 ${totalMeasured} 个 MCP 中第 ${rankLightest} 轻（第 ${rankHeaviest} 重）`;
     const tail = cmp
       ? `，比 ${cmp.repo}（${fmtNum(cmp.approx_tokens)} token）轻 ${ratio} 倍`
       : cmpLight
-        ? `，比 ${cmpLight.repo}（${fmtNum(cmpLight.approx_tokens)} token）重 ${((tok / Math.max(cmpLight.approx_tokens ?? 1, 1))).toFixed(0)} 倍`
+        ? `，比 ${cmpLight.repo}（${fmtNum(cmpLight.approx_tokens)} token）重 ${ratioLight} 倍`
         : '';
     return `**定位解读**：${pos}${tail}。`;
   }
 
   const pos =
-    rank === 1
+    rankHeaviest === 1
       ? `at ${fmtNum(tok)} resident tokens (${pctStr}% of 200K) it is the **heaviest** of the ${totalMeasured} MCP servers measured`
-      : rank === totalMeasured
+      : rankLightest === 1
         ? `at ${fmtNum(tok)} resident tokens (only ${pctStr}% of 200K) it is the **lightest** of the ${totalMeasured} MCP servers measured`
-        : `at ${fmtNum(tok)} resident tokens (${pctStr}% of 200K) it ranks #${rank} lightest of ${totalMeasured} measured servers`;
+        : `at ${fmtNum(tok)} resident tokens (${pctStr}% of 200K) it ranks #${rankLightest} lightest (#${rankHeaviest} heaviest) of ${totalMeasured} measured servers`;
   const tail = cmp
     ? `, ${ratio}x lighter than ${cmp.repo} (${fmtNum(cmp.approx_tokens)} tokens)`
     : cmpLight
-      ? `, ${((tok / Math.max(cmpLight.approx_tokens ?? 1, 1))).toFixed(0)}x heavier than ${cmpLight.repo} (${fmtNum(cmpLight.approx_tokens)} tokens)`
+      ? `, ${ratioLight}x heavier than ${cmpLight.repo} (${fmtNum(cmpLight.approx_tokens)} tokens)`
       : '';
   return `**Where it sits**: ${pos}${tail}.`;
 })();
@@ -195,12 +213,12 @@ const jsonLd = [
           ? `${s.repo} 実測：${tools ?? '—'} ツール、${fmtNum(s.approx_tokens)} token（o200k_base）`
           : lang === 'ko'
             ? `${s.repo} 실측: ${tools ?? '—'}개 도구, 약 ${fmtNum(s.approx_tokens)} token`
-            : `${s.repo} probed: ${tools ?? '—'} tools, ${fmtNum(s.approx_tokens)} tokens`,
+            : `${s.repo} probed: ${tools ?? '—'} ${toolWord(tools)}, ${fmtNum(s.approx_tokens)} tokens`,
     url: pageUrl,
     datePublished: day(s.first_probed_at ?? s.probed_at),
     dateModified: day(s.probed_at),
     inLanguage: lang === 'zh' ? 'zh-Hans' : lang,
-    about: { '@type': 'SoftwareSourceCode', name: s.repo, codeRepository: `https://github.com/${s.repo}` },
+    about: { '@type': 'SoftwareSourceCode', name: s.repo, codeRepository: repoUrl(s.repo) },
     description: verdict,
   },
   {
@@ -224,7 +242,7 @@ const jsonLd = [
         ? `${s.repo} 実測：${tools ?? '—'} ツール · ${fmtNum(s.approx_tokens)} token`
         : lang === 'ko'
           ? `${s.repo} 실측: ${tools ?? '—'}개 도구 · ${fmtNum(s.approx_tokens)} token`
-          : `${s.repo} probed: ${tools ?? '—'} tools · ${fmtNum(s.approx_tokens)} tokens`
+          : `${s.repo} probed: ${tools ?? '—'} ${toolWord(tools)} · ${fmtNum(s.approx_tokens)} tokens`
   }
   desc={verdict.slice(0, 150)}
   latestDaily={dailyDates()[0] ?? null}
@@ -419,7 +437,12 @@ const jsonLd = [
     注意事项：来自探针实测时踩到的坑（notes 字段）。
     这是本站最值钱的部分 —— 目录站不会告诉你「npx 包废弃了要用 uvx」。
   */}
-  {s.notes && (
+  {/*
+    notes 是探针实测时写的中文踩坑记录（「npx 包废弃要用 uvx」这类）。
+    英文页显示中文会破坏语言纯度，也会让门禁失败 —— 所以只在中文页渲染。
+    英文页的等价信息由 verdict 和 command 字段承担。
+  */}
+  {s.notes && lang === 'zh' && (
     <section class="block lab-notes">
       <h2>
         {lang === 'zh'
@@ -451,7 +474,7 @@ const jsonLd = [
             {(s.history ?? []).slice().reverse().map((h) => (
               <tr>
                 <th>{day(h.probed_at)}</th>
-                <td>{h.ok ? l.ok : l.fail} · {h.real_tool_count ?? '—'} tools · {fmtNum(h.approx_tokens)} tok</td>
+                <td>{h.ok ? l.ok : l.fail} · {h.real_tool_count ?? '—'} {toolWord(h.real_tool_count)} · {fmtNum(h.approx_tokens)} tok</td>
               </tr>
             ))}
           </tbody>
@@ -484,7 +507,7 @@ const jsonLd = [
               <li>
                 <a href={labHref(x.slug, lang)}>{x.repo}</a>
                 <span class="muted">
-                  {' '}· {x.real_tool_count} tools · {fmtNum(x.approx_tokens)} tok
+                  {' '}· {x.real_tool_count} {toolWord(x.real_tool_count)} · {fmtNum(x.approx_tokens)} tok
                 </span>
               </li>
             ))}
@@ -523,7 +546,7 @@ const jsonLd = [
                 : `See all ${totalMeasured} probes →`}
         </a>
         {' · '}
-        <a href={`https://github.com/${s.repo}`} rel="noopener nofollow" target="_blank">
+        <a href={repoUrl(s.repo)} rel="noopener nofollow" target="_blank">
           {lang === 'zh' ? '原仓库' : 'Repository'} ↗
         </a>
       </p>
