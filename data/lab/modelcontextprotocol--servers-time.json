@@ -1,0 +1,40 @@
+{
+  "slug": "modelcontextprotocol--servers-time",
+  "repo": "modelcontextprotocol/servers-time",
+  "first_probed_at": "2026-12-07T06:14:53.267Z",
+  "probed_at": "2026-12-07T06:14:53.267Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 957,
+  "real_tool_count": 3,
+  "real_tool_names": [
+    "get_current_time",
+    "convert_time",
+    "get_time_ago"
+  ],
+  "schema_bytes": 4291,
+  "exact_tokens": 1052,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1052,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uvx mcp-server-time",
+  "error": null,
+  "stderr": "",
+  "notes": null,
+  "history": [
+    {
+      "probed_at": "2026-12-07T06:14:53.267Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 957,
+      "real_tool_count": 3,
+      "schema_bytes": 4291,
+      "exact_tokens": 1052,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1052,
+      "error": null
+    }
+  ]
+}

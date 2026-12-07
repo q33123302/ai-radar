@@ -1,0 +1,51 @@
+{
+  "slug": "modelcontextprotocol--server-git",
+  "repo": "modelcontextprotocol/server-git",
+  "first_probed_at": "2026-12-07T06:14:53.267Z",
+  "probed_at": "2026-12-07T06:14:53.267Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 924,
+  "real_tool_count": 14,
+  "real_tool_names": [
+    "git_status",
+    "git_diff_unstaged",
+    "git_diff_staged",
+    "git_diff",
+    "git_commit",
+    "git_add",
+    "git_reset",
+    "git_log",
+    "git_create_branch",
+    "git_checkout",
+    "git_merge",
+    "git_show",
+    "git_branch",
+    "git_remote"
+  ],
+  "schema_bytes": 9568,
+  "exact_tokens": 2217,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 2217,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uvx mcp-server-git",
+  "error": null,
+  "stderr": "",
+  "notes": null,
+  "history": [
+    {
+      "probed_at": "2026-12-07T06:14:53.267Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 924,
+      "real_tool_count": 14,
+      "schema_bytes": 9568,
+      "exact_tokens": 2217,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 2217,
+      "error": null
+    }
+  ]
+}

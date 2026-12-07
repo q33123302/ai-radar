@@ -1,39 +1,15 @@
 {
-  "generated_at": "2026-12-06T18:16:45.155Z",
+  "generated_at": "2026-12-07T06:14:53.782Z",
   "summary": {
-    "total": 27,
-    "ok": 20,
+    "total": 30,
+    "ok": 23,
     "failed": 7,
-    "exact": 20
+    "exact": 23
   },
   "todayProbed": [
-    "getsentry--sentry-mcp",
-    "firecrawl--firecrawl-mcp-server",
-    "mongodb-js--mongodb-mcp-server",
-    "makenotion--notion-mcp-server",
-    "apify--apify-mcp-server",
-    "ChromeDevTools--chrome-devtools-mcp",
-    "microsoft--playwright-mcp",
-    "zhouxiaoka--autoclip",
-    "modelcontextprotocol--server-github",
-    "modelcontextprotocol--servers",
-    "modelcontextprotocol--server-memory",
-    "markuspfundstein--mcp-obsidian",
-    "modelcontextprotocol--server-everything",
-    "tavily-ai--tavily-mcp",
-    "exa-labs--exa-mcp-server",
-    "upstash--context7",
-    "modelcontextprotocol--server-sequential-thinking",
-    "slack--mcp-server",
-    "modelcontextprotocol--server-puppeteer",
-    "modelcontextprotocol--server-brave-search",
-    "koala73--worldmonitor",
-    "mksglu--context-mode",
-    "modelcontextprotocol--server-sqlite",
-    "qybaihe--bla",
-    "spree--spree",
-    "supabase-community--supabase-mcp",
-    "wrong-nebula--forma"
+    "modelcontextprotocol--server-git",
+    "modelcontextprotocol--servers-time",
+    "modelcontextprotocol--server-fetch"
   ],
   "changes": [],
   "samples": [
@@ -858,6 +834,57 @@
       ]
     },
     {
+      "slug": "modelcontextprotocol--server-git",
+      "repo": "modelcontextprotocol/server-git",
+      "first_probed_at": "2026-12-07T06:14:53.267Z",
+      "probed_at": "2026-12-07T06:14:53.267Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 924,
+      "real_tool_count": 14,
+      "real_tool_names": [
+        "git_status",
+        "git_diff_unstaged",
+        "git_diff_staged",
+        "git_diff",
+        "git_commit",
+        "git_add",
+        "git_reset",
+        "git_log",
+        "git_create_branch",
+        "git_checkout",
+        "git_merge",
+        "git_show",
+        "git_branch",
+        "git_remote"
+      ],
+      "schema_bytes": 9568,
+      "exact_tokens": 2217,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 2217,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "uvx mcp-server-git",
+      "error": null,
+      "stderr": "",
+      "notes": null,
+      "history": [
+        {
+          "probed_at": "2026-12-07T06:14:53.267Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 924,
+          "real_tool_count": 14,
+          "schema_bytes": 9568,
+          "exact_tokens": 2217,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 2217,
+          "error": null
+        }
+      ]
+    },
+    {
       "slug": "markuspfundstein--mcp-obsidian",
       "repo": "MarkusPfundstein/mcp-obsidian",
       "first_probed_at": "2026-12-06T18:14:18.593Z",
@@ -1082,6 +1109,46 @@
       ]
     },
     {
+      "slug": "modelcontextprotocol--servers-time",
+      "repo": "modelcontextprotocol/servers-time",
+      "first_probed_at": "2026-12-07T06:14:53.267Z",
+      "probed_at": "2026-12-07T06:14:53.267Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 957,
+      "real_tool_count": 3,
+      "real_tool_names": [
+        "get_current_time",
+        "convert_time",
+        "get_time_ago"
+      ],
+      "schema_bytes": 4291,
+      "exact_tokens": 1052,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1052,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "uvx mcp-server-time",
+      "error": null,
+      "stderr": "",
+      "notes": null,
+      "history": [
+        {
+          "probed_at": "2026-12-07T06:14:53.267Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 957,
+          "real_tool_count": 3,
+          "schema_bytes": 4291,
+          "exact_tokens": 1052,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 1052,
+          "error": null
+        }
+      ]
+    },
+    {
       "slug": "modelcontextprotocol--server-sequential-thinking",
       "repo": "modelcontextprotocol/server-sequential-thinking",
       "first_probed_at": "2026-12-06T08:22:15.975Z",
@@ -1191,12 +1258,12 @@
     {
       "slug": "modelcontextprotocol--server-puppeteer",
       "repo": "modelcontextprotocol/server-puppeteer",
-      "first_probed_at": "2026-12-06T18:14:18.590Z",
-      "probed_at": "2026-12-06T18:14:18.590Z",
+      "first_probed_at": "2026-12-06T18:19:03.635Z",
+      "probed_at": "2026-12-06T18:19:03.635Z",
       "probe_count": 1,
       "ok": true,
       "phase": "done",
-      "elapsed_ms": 373,
+      "elapsed_ms": 568,
       "real_tool_count": 7,
       "real_tool_names": [
         "puppeteer_navigate",
@@ -1213,20 +1280,58 @@
       "approx_tokens": 540,
       "readme_tool_count": null,
       "used_placeholder_env": null,
-      "command": "(cloud batch)",
+      "command": "npx -y @modelcontextprotocol/server-puppeteer",
       "error": null,
       "stderr": "",
       "history": [
         {
-          "probed_at": "2026-12-06T18:14:18.590Z",
+          "probed_at": "2026-12-06T18:19:03.635Z",
           "ok": true,
           "phase": "done",
-          "elapsed_ms": 373,
+          "elapsed_ms": 568,
           "real_tool_count": 7,
           "schema_bytes": 2448,
           "exact_tokens": 540,
           "tokenizer": "o200k_base",
           "approx_tokens": 540,
+          "error": null
+        }
+      ]
+    },
+    {
+      "slug": "modelcontextprotocol--server-fetch",
+      "repo": "modelcontextprotocol/server-fetch",
+      "first_probed_at": "2026-12-07T06:14:53.267Z",
+      "probed_at": "2026-12-07T06:14:53.267Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1146,
+      "real_tool_count": 1,
+      "real_tool_names": [
+        "fetch"
+      ],
+      "schema_bytes": 1449,
+      "exact_tokens": 326,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 326,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "uvx mcp-server-fetch",
+      "error": null,
+      "stderr": "",
+      "notes": "npx @modelcontextprotocol/server-fetch 已废弃（官方 2025 年移除），但 uvx mcp-server-fetch 仍在维护。用 npx 测会误判成「项目已死」。",
+      "history": [
+        {
+          "probed_at": "2026-12-07T06:14:53.267Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 1146,
+          "real_tool_count": 1,
+          "schema_bytes": 1449,
+          "exact_tokens": 326,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 326,
           "error": null
         }
       ]

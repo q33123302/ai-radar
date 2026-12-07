@@ -1,0 +1,38 @@
+{
+  "slug": "modelcontextprotocol--server-fetch",
+  "repo": "modelcontextprotocol/server-fetch",
+  "first_probed_at": "2026-12-07T06:14:53.267Z",
+  "probed_at": "2026-12-07T06:14:53.267Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 1146,
+  "real_tool_count": 1,
+  "real_tool_names": [
+    "fetch"
+  ],
+  "schema_bytes": 1449,
+  "exact_tokens": 326,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 326,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uvx mcp-server-fetch",
+  "error": null,
+  "stderr": "",
+  "notes": "npx @modelcontextprotocol/server-fetch 已废弃（官方 2025 年移除），但 uvx mcp-server-fetch 仍在维护。用 npx 测会误判成「项目已死」。",
+  "history": [
+    {
+      "probed_at": "2026-12-07T06:14:53.267Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1146,
+      "real_tool_count": 1,
+      "schema_bytes": 1449,
+      "exact_tokens": 326,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 326,
+      "error": null
+    }
+  ]
+}
