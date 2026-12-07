@@ -2,17 +2,11 @@
   "slug": "modelcontextprotocol--server-memory",
   "repo": "modelcontextprotocol/server-memory",
   "first_probed_at": "2026-12-06T08:22:30.868Z",
-  "probed_at": "2026-12-06T17:36:55.912Z",
-  "probe_count": 2,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 4,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 1718,
-  "serverInfo": {
-    "name": "memory-server",
-    "version": "1.0.0",
-    "protocolVersion": "2025-06-18",
-    "hasTools": true
-  },
+  "elapsed_ms": 326,
   "real_tool_count": 9,
   "real_tool_names": [
     "create_entities",
@@ -25,15 +19,147 @@
     "search_nodes",
     "open_nodes"
   ],
+  "real_tool_details": [
+    {
+      "name": "create_entities",
+      "description": "Create multiple new entities in the knowledge graph. An entity whose name already exists, or repeats an earlier entity in the same call, is skipped and its observations are not added; the result lists the skipped names in `skipped`. Use add_observations to add observations to an existing entity.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "entities",
+          "type": "array",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 358
+    },
+    {
+      "name": "create_relations",
+      "description": "Create multiple new relations between entities in the knowledge graph. Relations should be in active voice",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "relations",
+          "type": "array",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 294
+    },
+    {
+      "name": "add_observations",
+      "description": "Add new observations to existing entities in the knowledge graph",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "observations",
+          "type": "array",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 249
+    },
+    {
+      "name": "delete_entities",
+      "description": "Delete multiple entities and their associated relations from the knowledge graph",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "entityNames",
+          "type": "array",
+          "required": true,
+          "desc": "An array of entity names to delete"
+        }
+      ],
+      "tokens": 166
+    },
+    {
+      "name": "delete_observations",
+      "description": "Delete specific observations from entities in the knowledge graph",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "deletions",
+          "type": "array",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 212
+    },
+    {
+      "name": "delete_relations",
+      "description": "Delete multiple relations from the knowledge graph",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "relations",
+          "type": "array",
+          "required": true,
+          "desc": "An array of relations to delete"
+        }
+      ],
+      "tokens": 225
+    },
+    {
+      "name": "read_graph",
+      "description": "Read the entire knowledge graph",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 291
+    },
+    {
+      "name": "search_nodes",
+      "description": "Search for nodes in the knowledge graph based on a query",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "The search query to match against entity names, types, and observation content"
+        }
+      ],
+      "tokens": 329
+    },
+    {
+      "name": "open_nodes",
+      "description": "Open specific nodes in the knowledge graph by their names",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "names",
+          "type": "array",
+          "required": true,
+          "desc": "An array of entity names to retrieve"
+        }
+      ],
+      "tokens": 322
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 11065,
   "exact_tokens": 2448,
   "tokenizer": "o200k_base",
   "approx_tokens": 2448,
   "readme_tool_count": null,
   "used_placeholder_env": null,
-  "command": "npx -y @modelcontextprotocol/server-memory",
+  "command": "npx -y @modelcontextprotocol/server-memory  [cloud]",
   "error": null,
-  "stderr": "Knowledge Graph MCP Server running on stdio\n",
+  "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T08:22:30.868Z",
@@ -50,6 +176,30 @@
       "ok": true,
       "phase": "done",
       "elapsed_ms": 1718,
+      "real_tool_count": 9,
+      "schema_bytes": 11065,
+      "exact_tokens": 2448,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 2448,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:23:42.627Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 316,
+      "real_tool_count": 9,
+      "schema_bytes": 11065,
+      "exact_tokens": 2448,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 2448,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 326,
       "real_tool_count": 9,
       "schema_bytes": 11065,
       "exact_tokens": 2448,

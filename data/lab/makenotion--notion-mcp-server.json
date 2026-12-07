@@ -2,17 +2,11 @@
   "slug": "makenotion--notion-mcp-server",
   "repo": "makenotion/notion-mcp-server",
   "first_probed_at": "2026-12-06T08:22:47.775Z",
-  "probed_at": "2026-12-06T17:36:51.552Z",
-  "probe_count": 2,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 4,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 1614,
-  "serverInfo": {
-    "name": "Notion API",
-    "version": "1.0.0",
-    "protocolVersion": "2025-06-18",
-    "hasTools": true
-  },
+  "elapsed_ms": 423,
   "real_tool_count": 24,
   "real_tool_names": [
     "API-get-user",
@@ -40,15 +34,662 @@
     "API-retrieve-page-markdown",
     "API-update-page-markdown"
   ],
+  "real_tool_details": [
+    {
+      "name": "API-get-user",
+      "description": "Notion | Retrieve a user Error Responses: 400: 400",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "user_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 604
+    },
+    {
+      "name": "API-get-users",
+      "description": "Notion | List all users Error Responses: 400: 400",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "start_cursor",
+          "type": "string",
+          "required": false,
+          "desc": "If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpo"
+        },
+        {
+          "name": "page_size",
+          "type": "integer",
+          "required": false,
+          "desc": "The number of items from the full list desired in the response. Maximum: 100"
+        }
+      ],
+      "tokens": 663
+    },
+    {
+      "name": "API-get-self",
+      "description": "Notion | Retrieve your token's bot user Error Responses: 400: Bad request",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 595
+    },
+    {
+      "name": "API-post-search",
+      "description": "Notion | Search by title Error Responses: 400: Bad request",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "The text that the API compares page and database titles against."
+        },
+        {
+          "name": "sort",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "filter",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "start_cursor",
+          "type": "string",
+          "required": false,
+          "desc": "A `cursor` value returned in a previous response that If supplied, limits the response to results starting after the `cu"
+        },
+        {
+          "name": "page_size",
+          "type": "integer",
+          "required": false,
+          "desc": "The number of items from the full list to include in the response. Maximum: `100`."
+        }
+      ],
+      "tokens": 1097
+    },
+    {
+      "name": "API-get-block-children",
+      "description": "Notion | Retrieve block children Error Responses: 400: Bad request",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "block_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a [block](ref:block)"
+        },
+        {
+          "name": "start_cursor",
+          "type": "string",
+          "required": false,
+          "desc": "If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpo"
+        },
+        {
+          "name": "page_size",
+          "type": "integer",
+          "required": false,
+          "desc": "The number of items from the full list desired in the response. Maximum: 100"
+        }
+      ],
+      "tokens": 693
+    },
+    {
+      "name": "API-patch-block-children",
+      "description": "Notion | Append block children Error Responses: 400: Bad request",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "block_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a [block](ref:block). Also accepts a [page](ref:page) ID."
+        },
+        {
+          "name": "children",
+          "type": "array",
+          "required": true,
+          "desc": "Child content to append to a container block as an array of [block objects](ref:block)"
+        },
+        {
+          "name": "after",
+          "type": "string",
+          "required": false,
+          "desc": "The ID of the existing block that the new block should be appended after."
+        }
+      ],
+      "tokens": 713
+    },
+    {
+      "name": "API-retrieve-a-block",
+      "description": "Notion | Retrieve a block Error Responses: 400: Bad request",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "block_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion block"
+        }
+      ],
+      "tokens": 612
+    },
+    {
+      "name": "API-update-a-block",
+      "description": "Notion | Update a block Error Responses: 400: Bad request",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "block_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion block"
+        },
+        {
+          "name": "type",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "required": false,
+          "desc": "Set to true to archive (delete) a block. Set to false to un-archive (restore) a block."
+        }
+      ],
+      "tokens": 727
+    },
+    {
+      "name": "API-delete-a-block",
+      "description": "Notion | Delete a block Error Responses: 400: Bad request",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "block_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion block"
+        }
+      ],
+      "tokens": 611
+    },
+    {
+      "name": "API-retrieve-a-page",
+      "description": "Notion | Retrieve a page Error Responses: 400: Bad request",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "page_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion page"
+        },
+        {
+          "name": "filter_properties",
+          "type": "string",
+          "required": false,
+          "desc": "A list of page property value IDs associated with the page. Use this param to limit the response to a specific page prop"
+        }
+      ],
+      "tokens": 680
+    },
+    {
+      "name": "API-patch-page",
+      "description": "Notion | Update page properties Error Responses: 400: Bad request",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "page_id",
+          "type": "string",
+          "required": true,
+          "desc": "The identifier for the Notion page to be updated."
+        },
+        {
+          "name": "properties",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "in_trash",
+          "type": "boolean",
+          "required": false,
+          "desc": "Set to true to delete a block. Set to false to restore a block."
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "icon",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cover",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 889
+    },
+    {
+      "name": "API-post-page",
+      "description": "Notion | Create a page Error Responses: 400: Bad request",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "parent",
+          "type": "anyOf",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "properties",
+          "type": "anyOf",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "children",
+          "type": "array",
+          "required": false,
+          "desc": "The content to be rendered on the new page, represented as an array of [block objects](https://developers.notion.com/ref"
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "required": false,
+          "desc": "The icon of the new page. Either an [emoji object](https://developers.notion.com/reference/emoji-object) or an [external"
+        },
+        {
+          "name": "cover",
+          "type": "string",
+          "required": false,
+          "desc": "The cover image of the new page, represented as a [file object](https://developers.notion.com/reference/file-object)."
+        }
+      ],
+      "tokens": 819
+    },
+    {
+      "name": "API-retrieve-a-page-property",
+      "description": "Notion | Retrieve a page property item Error Responses: 400: Bad request",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "page_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion page"
+        },
+        {
+          "name": "property_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a page [property](https://developers.notion.com/reference/page#all-property-values)"
+        },
+        {
+          "name": "page_size",
+          "type": "integer",
+          "required": false,
+          "desc": "For paginated properties. The max number of property item objects on a page. The default size is 100"
+        },
+        {
+          "name": "start_cursor",
+          "type": "string",
+          "required": false,
+          "desc": "For paginated properties."
+        }
+      ],
+      "tokens": 704
+    },
+    {
+      "name": "API-retrieve-a-comment",
+      "description": "Notion | Retrieve comments Error Responses: 400: Bad request",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "block_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion block or page"
+        },
+        {
+          "name": "start_cursor",
+          "type": "string",
+          "required": false,
+          "desc": "If supplied, this endpoint will return a page of results starting after the cursor provided. If not supplied, this endpo"
+        },
+        {
+          "name": "page_size",
+          "type": "integer",
+          "required": false,
+          "desc": "The number of items from the full list desired in the response. Maximum: 100"
+        }
+      ],
+      "tokens": 687
+    },
+    {
+      "name": "API-create-a-comment",
+      "description": "Notion | Create comment Error Responses: 400: Bad request",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "parent",
+          "type": "anyOf",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "rich_text",
+          "type": "array",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 725
+    },
+    {
+      "name": "API-query-data-source",
+      "description": "Notion | Query a data source Error Responses: 400: Bad request",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "data_source_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion data source (database)"
+        },
+        {
+          "name": "filter_properties",
+          "type": "array",
+          "required": false,
+          "desc": "A list of page property value IDs to limit the response"
+        },
+        {
+          "name": "filter",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sorts",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "start_cursor",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "page_size",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "in_trash",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 770
+    },
+    {
+      "name": "API-retrieve-a-data-source",
+      "description": "Notion | Retrieve a data source Error Responses: 400: Bad request",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "data_source_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion data source"
+        }
+      ],
+      "tokens": 618
+    },
+    {
+      "name": "API-update-a-data-source",
+      "description": "Notion | Update a data source Error Responses: 400: Bad request",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "data_source_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion data source"
+        },
+        {
+          "name": "title",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "description",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "properties",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 721
+    },
+    {
+      "name": "API-create-a-data-source",
+      "description": "Notion | Create a data source Error Responses: 400: Bad request",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "parent",
+          "type": "anyOf",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "properties",
+          "type": "anyOf",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "title",
+          "type": "array",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 688
+    },
+    {
+      "name": "API-list-data-source-templates",
+      "description": "Notion | List templates in a data source Error Responses: 400: Bad request",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "data_source_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion data source"
+        },
+        {
+          "name": "start_cursor",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "page_size",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 640
+    },
+    {
+      "name": "API-retrieve-a-database",
+      "description": "Notion | Retrieve a database Error Responses: 400: Bad request",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "database_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion database"
+        }
+      ],
+      "tokens": 613
+    },
+    {
+      "name": "API-move-page",
+      "description": "Notion | Move a page Error Responses: 400: Bad request",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "page_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion page"
+        },
+        {
+          "name": "parent",
+          "type": "anyOf",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 641
+    },
+    {
+      "name": "API-retrieve-page-markdown",
+      "description": "Notion | Retrieve a page as Markdown Error Responses: 400: Bad request 403: The integration lacks the read/update content capability required for this page. 404: Page not found or not shared with the integration. 429: Rate limited.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "page_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion page (or block) to read or update as markdown."
+        },
+        {
+          "name": "include_transcript",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to include meeting note transcripts. When false (default), a placeholder with the meeting note URL is shown inst"
+        }
+      ],
+      "tokens": 706
+    },
+    {
+      "name": "API-update-page-markdown",
+      "description": "Notion | Update a page's content as Markdown Error Responses: 400: Bad request 403: The integration lacks the read/update content capability required for this page. 404: Page not found or not shared with the integration. 409: Conflict (e.g. row limit exceeded). 429: Rate limited.",
+      "propCount": 6,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "page_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier for a Notion page (or block) to read or update as markdown."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "desc": "The kind of edit to apply. Prefer `replace_content` (overwrite the whole page) or `update_content` (targeted find-and-re"
+        },
+        {
+          "name": "replace_content",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "update_content",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "insert_content",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "replace_content_range",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 1282
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 76215,
   "exact_tokens": 17500,
   "tokenizer": "o200k_base",
   "approx_tokens": 17500,
   "readme_tool_count": null,
-  "used_placeholder_env": null,
-  "command": "npx -y @notionhq/notion-mcp-server",
+  "used_placeholder_env": [
+    "NOTION_TOKEN"
+  ],
+  "command": "npx -y @notionhq/notion-mcp-server  [cloud]",
   "error": null,
   "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T08:22:47.775Z",
@@ -65,6 +706,30 @@
       "ok": true,
       "phase": "done",
       "elapsed_ms": 1614,
+      "real_tool_count": 24,
+      "schema_bytes": 76215,
+      "exact_tokens": 17500,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 17500,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:23:42.627Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 517,
+      "real_tool_count": 24,
+      "schema_bytes": 76215,
+      "exact_tokens": 17500,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 17500,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 423,
       "real_tool_count": 24,
       "schema_bytes": 76215,
       "exact_tokens": 17500,

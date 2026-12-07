@@ -702,3 +702,118 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   opacity: .7;
   font-variant-numeric: tabular-nums;
 }
+
+
+/* ── /lab/<slug>/ 工具速查表 ── */
+.lab-tooltable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.lab-tooltable th {
+  text-align: left;
+  font-weight: 800;
+  color: #3A3055;
+  padding: 8px 10px;
+  border-bottom: 2px solid #EFEAF6;
+  white-space: nowrap;
+}
+.lab-tooltable td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #F5F2FA;
+  vertical-align: top;
+}
+.lab-tooltable tr:last-child td {
+  border-bottom: none;
+}
+.lab-tooltable code {
+  font-size: 13px;
+  color: #C2185B;
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* 描述列：限制宽度防止长描述把表格撑爆 */
+.lab-tool-desc {
+  color: #5A4F72;
+  line-height: 1.5;
+  max-width: 520px;
+}
+.lab-req {
+  font-style: normal;
+  font-size: 12px;
+  color: #C2185B;
+  opacity: .85;
+}
+
+/* ── 排名解读句 ── */
+.lab-rank {
+  margin: 10px 0 0;
+  padding: 12px 16px;
+  background: #F7F4FC;
+  border-left: 3px solid #C2185B;
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3A3055;
+}
+.lab-rank strong {
+  color: #C2185B;
+}
+
+/* ── 注意事项 ── */
+.lab-notes {
+  background: #FFFBF0;
+  border: 1.5px solid #F5E6C2;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.lab-notes h2 {
+  margin-top: 0;
+  color: #8A6A15;
+}
+
+/* ── 同类互链 ── */
+.lab-rel {
+  margin: 8px 0 14px;
+  padding-left: 20px;
+}
+.lab-rel li {
+  margin: 5px 0;
+  line-height: 1.6;
+}
+
+/* ── 带复制按钮的代码块 ── */
+.code-with-copy {
+  position: relative;
+}
+.code-with-copy pre {
+  margin: 0;
+  padding: 16px 18px;
+  background: #F7F4FC;
+  border: 1.5px solid #EDE7F6;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+.code-with-copy code {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #3A3055;
+}
+.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #E0D8EE;
+  background: #fff;
+  color: #5A4F72;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.copy-btn:hover {
+  border-color: #C2185B;
+  color: #C2185B;
+}

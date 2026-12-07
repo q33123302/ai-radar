@@ -1,12 +1,12 @@
 {
   "slug": "getsentry--sentry-mcp",
   "repo": "getsentry/sentry-mcp",
-  "first_probed_at": "2026-12-06T18:14:18.592Z",
-  "probed_at": "2026-12-06T18:14:18.592Z",
-  "probe_count": 1,
+  "first_probed_at": "2026-12-07T06:28:39.606Z",
+  "probed_at": "2026-12-07T06:28:39.606Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 672,
+  "elapsed_ms": 756,
   "real_tool_count": 79,
   "real_tool_names": [
     "whoami",
@@ -89,21 +89,4352 @@
     "onboarding_status_update",
     "submit_feedback_to_sentry_team"
   ],
+  "real_tool_details": [
+    {
+      "name": "whoami",
+      "description": "Identify the authenticated Sentry user: name and email.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 250
+    },
+    {
+      "name": "find_organizations",
+      "description": "List or search the Sentry organizations the user can access. Returns each organization's slug and region URL, which other Sentry tools take, plus its web URL; 25 per page.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "query",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cursor",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 311
+    },
+    {
+      "name": "find_teams",
+      "description": "List or search teams in a Sentry organization. Returns each team's slug and numeric ID, 25 per page.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cursor",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 344
+    },
+    {
+      "name": "find_project_members",
+      "description": "List the users and teams that can be assigned issues in a Sentry project, such as to look up a person's user ID by email. Returns each member's user ID, name, email, and assignee actor, and each team with access to the project.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "query",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Case-insensitive text to match against a member's name or email, or a team's slug or name."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 443
+    },
+    {
+      "name": "find_projects",
+      "description": "List or search projects in a Sentry organization. Returns project slugs, 25 per page.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cursor",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 338
+    },
+    {
+      "name": "find_releases",
+      "description": "List or search releases (deployed versions) in a Sentry organization or project. Returns each release's dates, new issue count, last commit, and last deploy. Returns at most 25 releases with no next page; narrow by project or version to see others.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1828
+    },
+    {
+      "name": "get_release_details",
+      "description": "Get one Sentry release by exact version: its projects, deploys, environments, recent commits, and optionally release health (adoption stages and session bounds). To find issues introduced in a release, use search_issues with `release:<version>`.",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "releaseVersion",
+          "type": "string",
+          "required": true,
+          "desc": "Exact release version."
+        },
+        {
+          "name": "projectSlugOrId",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "includeHealth",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include release health for one project. Requires projectSlugOrId unless the session is limited to a project."
+        },
+        {
+          "name": "includeDeploys",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include recent deploys."
+        },
+        {
+          "name": "includeCommits",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include recent commits."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum deploys and commits to return, each."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1043
+    },
+    {
+      "name": "find_dashboards",
+      "description": "List or search Sentry dashboards in an organization by title, returning dashboard IDs and titles. Open one with get_dashboard_details.",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "titleQuery",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": "Sort order for dashboard results."
+        },
+        {
+          "name": "cursor",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum number of dashboards to return."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 547
+    },
+    {
+      "name": "get_dashboard_details",
+      "description": "Get one Sentry dashboard by numeric ID or exact title: its widgets with saved query definitions and transformations, projects, environments, filters, and layout. Returns saved queries, not live widget data. To find a dashboard, use find_dashboards.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "dashboardIdOrTitle",
+          "type": "string",
+          "required": true,
+          "desc": "The dashboard's numeric ID or exact title; a title must match exactly one dashboard, ignoring case."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1030
+    },
+    {
+      "name": "find_monitors",
+      "description": "Find Sentry cron monitors, which track scheduled jobs through check-ins. Returns each monitor's status, schedule, owner, project, and recent environment state. Uptime URL checks: find_uptime_monitors. Metric thresholds: find_metric_monitors. When more results exist, narrow by project, environment, owner, or name.",
+      "propCount": 8,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "environment",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "owner",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum monitors to return."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1267
+    },
+    {
+      "name": "get_monitor_details",
+      "description": "Get a Sentry cron monitor (scheduled job): schedule, status, owner, environments, recent check-ins (missed, failed, timeout, OK), and check-in stats. Uptime URL checks: find_uptime_monitors. Metric thresholds: find_metric_monitors. Issues for a monitor: search_issues with monitor.slug:<slug>.",
+      "propCount": 12,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlugOrId",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Project slug or numeric ID, to pick between monitors that share a slug."
+        },
+        {
+          "name": "monitorSlug",
+          "type": "string",
+          "required": true,
+          "desc": "Monitor slug or GUID."
+        },
+        {
+          "name": "environment",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "period",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "start",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "end",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "checkInLimit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum recent check-ins to include."
+        },
+        {
+          "name": "includeStats",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include aggregate check-in stats for the selected time range."
+        },
+        {
+          "name": "rollupSeconds",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1503
+    },
+    {
+      "name": "create_monitor",
+      "description": "Create a Sentry cron monitor that alerts on missed, failed, or slow runs of a scheduled job. Uptime URL checks: find_uptime_monitors. Metric thresholds: find_metric_monitors. The job must send check-ins with the returned slug (SDK monitor config or sentry monitor run). A disabled status you did not request means no cron seat was free: tell the user; it ignores check-ins until enabled. After an err",
+      "propCount": 14,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Monitor display name."
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "required": false,
+          "desc": "Slug that check-ins use. Derived from the name when omitted."
+        },
+        {
+          "name": "schedule",
+          "type": "unknown",
+          "required": true,
+          "desc": "Job schedule: a crontab, or an interval such as every 15 minutes."
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "required": false,
+          "desc": "tz database timezone for the schedule, e.g. `UTC`."
+        },
+        {
+          "name": "checkInMargin",
+          "type": "integer",
+          "required": false,
+          "desc": "Minutes after the expected time before a check-in counts as missed. Sentry treats 0 as 1."
+        },
+        {
+          "name": "maxRuntime",
+          "type": "integer",
+          "required": false,
+          "desc": "Minutes a check-in may stay in progress before it fails."
+        },
+        {
+          "name": "failureIssueThreshold",
+          "type": "integer",
+          "required": false,
+          "desc": "Consecutive failed or missed check-ins before an issue opens."
+        },
+        {
+          "name": "recoveryThreshold",
+          "type": "integer",
+          "required": false,
+          "desc": "Consecutive successful check-ins before the issue resolves."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "desc": "Monitor status. Disabled monitors ignore check-ins."
+        },
+        {
+          "name": "owner",
+          "type": "string",
+          "required": false,
+          "desc": "Owner as `user:ID` or `team:ID`."
+        },
+        {
+          "name": "workflowIds",
+          "type": "array",
+          "required": false,
+          "desc": "Alert workflow IDs to connect, from find_alert_rules with `issue`."
+        }
+      ],
+      "tokens": 1139
+    },
+    {
+      "name": "delete_monitor_environment",
+      "description": "Delete one environment from a Sentry cron monitor, irreversibly. The monitor and its other environments are kept; an absent environment counts as success. To find the monitor and exact environment name, use find_monitors or get_monitor_details.",
+      "propCount": 5,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "monitorSlug",
+          "type": "string",
+          "required": true,
+          "desc": "Monitor slug or GUID."
+        },
+        {
+          "name": "environment",
+          "type": "string",
+          "required": true,
+          "desc": "Exact environment name to delete. Preserve whitespace and casing."
+        }
+      ],
+      "tokens": 361
+    },
+    {
+      "name": "find_uptime_monitors",
+      "description": "Find Sentry uptime monitors, which check a URL over HTTP. Returns each monitor's URL, status, interval, owner, and project. Scheduled jobs (cron): find_monitors. Metric thresholds: find_metric_monitors. When more results exist, narrow by project, environment, owner, or name.",
+      "propCount": 8,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The project slug, or lowercase `all` for every project."
+        },
+        {
+          "name": "environment",
+          "type": "string",
+          "required": false,
+          "desc": "Environment to filter monitors by."
+        },
+        {
+          "name": "owner",
+          "type": "string",
+          "required": false,
+          "desc": "Owner filter: `user:123`, `team:456`, `myteams`, or `unassigned`."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Text to match in the monitor name or URL."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum monitors to return."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 537
+    },
+    {
+      "name": "get_uptime_monitor_details",
+      "description": "Get a Sentry uptime monitor: its URL, interval, thresholds, status, and recent HTTP check results (status code, duration, failures). Request bodies are never returned; sensitive headers are redacted. Scheduled jobs (cron): find_monitors. Metric thresholds: find_metric_monitors. Related issues: search_issues with uptime_rule:<id>.",
+      "propCount": 9,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "uptimeMonitorId",
+          "type": "string",
+          "required": true,
+          "desc": "Uptime monitor ID from find_uptime_monitors."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Relative time range for recent checks, such as 24h or 7d. Defaults to 24h without start and end."
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "required": false,
+          "desc": "Absolute start time. Requires end; not with period."
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "required": false,
+          "desc": "Absolute end time. Requires start; not with period."
+        },
+        {
+          "name": "checkLimit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum recent checks to include."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1181
+    },
+    {
+      "name": "find_metric_monitors",
+      "description": "Find Sentry Metric Monitors that alert when an error count, latency, log, metric, or crash rate crosses a threshold. Returns monitor IDs, queries, and connected Alerts. Cron jobs: find_monitors. URL checks: find_uptime_monitors. Notifications: alert rules.",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The project slug, or lowercase `all` for every project."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Monitor search, such as a name or name:\"latency\". Matches monitor metadata, not the monitored event query."
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "desc": "Next cursor from the previous page, with the same filters."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 465
+    },
+    {
+      "name": "get_metric_monitor_details",
+      "description": "Get a Sentry Metric Monitor: its query, dataset, detection mode, thresholds, resolution conditions, and connected Alerts. Condition results: 75 critical, 50 warning, 0 resolved. Percent thresholds are absolute: 110 means 10% higher. Windows are in seconds. Connected Alerts: get_alert_rule. Cron jobs: find_monitors. URL checks: find_uptime_monitors.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "monitorId",
+          "type": "string",
+          "required": true,
+          "desc": "Metric Monitor ID from find_metric_monitors, not a legacy metric alert ID."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 783
+    },
+    {
+      "name": "create_metric_monitor",
+      "description": "Create a Sentry Metric Monitor that detects when a metric, such as an error count or latency, crosses a static, percent-change, or dynamic threshold. New monitors start active. Copy a monitor's setup from get_metric_monitor_details. Notifications come from Alerts: create_alert_rule. Cron jobs: find_monitors. URL checks: find_uptime_monitors. Creation can persist before an error or timeout; check f",
+      "propCount": 10,
+      "requiredCount": 5,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "description",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "owner",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Owner as user:<id> or team:<id>. Null clears it."
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "required": true,
+          "desc": "Complete metric query. Omit environment for all environments."
+        },
+        {
+          "name": "config",
+          "type": "object",
+          "required": true,
+          "desc": "Detection mode: Static thresholds, Percent change against an earlier window (needs comparisonDeltaSeconds), or Dynamic a"
+        },
+        {
+          "name": "conditionGroup",
+          "type": "object",
+          "required": true,
+          "desc": "Complete detection conditions; copied IDs are dropped. Static and Percent use threshold conditions, including a resolved"
+        },
+        {
+          "name": "workflowIds",
+          "type": "array",
+          "required": false,
+          "desc": "Alert workflow IDs to connect, from find_alert_rules with `issue`. Omit to create with no Alerts."
+        }
+      ],
+      "tokens": 1457
+    },
+    {
+      "name": "update_metric_monitor",
+      "description": "Update a Sentry Metric Monitor: its query, detection mode and conditions, name, owner, status, or connected Alerts. Omitted fields stay unchanged. Read it with get_metric_monitor_details first. Alert notification actions change with update_alert_rule. Cron jobs: find_monitors. URL checks: find_uptime_monitors.",
+      "propCount": 12,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "monitorId",
+          "type": "string",
+          "required": true,
+          "desc": "Metric Monitor ID from find_metric_monitors, not a legacy metric alert ID."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "description",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "owner",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Owner as user:<id> or team:<id>. Null clears it."
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "required": false,
+          "desc": "Query fields to change; omitted fields are kept and a null environment clears the filter. A new dataset needs a matching"
+        },
+        {
+          "name": "config",
+          "type": "object",
+          "required": false,
+          "desc": "Detection config fields to change. Static and Dynamic clear the comparison delta; a new detection type needs a matching "
+        },
+        {
+          "name": "conditionGroup",
+          "type": "object",
+          "required": false,
+          "desc": "Replaces all detection conditions; keep existing IDs. Static and Percent use threshold conditions, including a resolved "
+        },
+        {
+          "name": "workflowIds",
+          "type": "array",
+          "required": false,
+          "desc": "Alert workflow IDs to connect; replaces the current list. Copy IDs to keep from get_metric_monitor_details; [] disconnec"
+        }
+      ],
+      "tokens": 1474
+    },
+    {
+      "name": "delete_metric_monitor",
+      "description": "Permanently delete a Sentry Metric Monitor, and its legacy metric alert and incident history if present. Connected Alerts are kept. To pause detection instead, use update_metric_monitor. Cron jobs: find_monitors. URL checks: find_uptime_monitors.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "monitorId",
+          "type": "string",
+          "required": true,
+          "desc": "Metric Monitor ID from find_metric_monitors, not a legacy metric alert ID."
+        }
+      ],
+      "tokens": 327
+    },
+    {
+      "name": "create_uptime_monitor",
+      "description": "Create a Sentry uptime monitor that checks a URL over HTTP on an interval. Response assertions are not supported; set them in the Sentry UI. Scheduled jobs (cron): find_monitors. Metric thresholds: find_metric_monitors.",
+      "propCount": 17,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Monitor display name."
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": "URL to check (max 255 characters)."
+        },
+        {
+          "name": "intervalSeconds",
+          "type": "integer",
+          "required": true,
+          "desc": "Seconds between checks: 60, 300, 600, 1200, 1800, or 3600."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": "Request timeout in milliseconds."
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "required": false,
+          "desc": "HTTP method used for the uptime check request."
+        },
+        {
+          "name": "headers",
+          "type": "array",
+          "required": false,
+          "desc": "HTTP headers as [name, value] pairs, e.g. [[\"Accept\",\"application/json\"]]."
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "desc": "Request body, for methods that take one."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "desc": "Monitor status. `disabled` stops checks and does not count against quota."
+        },
+        {
+          "name": "owner",
+          "type": "string",
+          "required": false,
+          "desc": "Owner as `user:ID` or `team:ID`."
+        },
+        {
+          "name": "environment",
+          "type": "string",
+          "required": false,
+          "desc": "Environment for uptime issues this monitor creates."
+        },
+        {
+          "name": "traceSampling",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether check requests may be considered for tracing."
+        },
+        {
+          "name": "responseCaptureEnabled",
+          "type": "boolean",
+          "required": false,
+          "desc": "Capture response body and headers on failed checks."
+        },
+        {
+          "name": "recoveryThreshold",
+          "type": "integer",
+          "required": false,
+          "desc": "Consecutive successful checks required to recover."
+        },
+        {
+          "name": "downtimeThreshold",
+          "type": "integer",
+          "required": false,
+          "desc": "Consecutive failed checks required to mark down."
+        }
+      ],
+      "tokens": 898
+    },
+    {
+      "name": "update_uptime_monitor",
+      "description": "Update a Sentry uptime monitor: URL, interval, timeout, HTTP method, headers, body, status, owner, environment, or failure thresholds. Omitted fields other than status stay unchanged. Scheduled jobs (cron): find_monitors. Metric thresholds: find_metric_monitors.",
+      "propCount": 18,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "uptimeMonitorId",
+          "type": "string",
+          "required": true,
+          "desc": "Uptime monitor ID from find_uptime_monitors."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "intervalSeconds",
+          "type": "integer",
+          "required": false,
+          "desc": "Seconds between checks: 60, 300, 600, 1200, 1800, or 3600."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": "Request timeout in milliseconds."
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "required": false,
+          "desc": "HTTP method used for the uptime check request."
+        },
+        {
+          "name": "headers",
+          "type": "array",
+          "required": false,
+          "desc": "HTTP headers as [name, value] pairs, e.g. [[\"Accept\",\"application/json\"]]."
+        },
+        {
+          "name": "body",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Request body. Null clears it."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "desc": "`disabled` stops checks and frees its seat. Omitting it enables a disabled monitor; pass `disabled` to keep one off."
+        },
+        {
+          "name": "owner",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Owner as `user:ID` or `team:ID`. Null clears it."
+        },
+        {
+          "name": "environment",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Environment name. Null clears it."
+        },
+        {
+          "name": "traceSampling",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "responseCaptureEnabled",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "recoveryThreshold",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "downtimeThreshold",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 907
+    },
+    {
+      "name": "delete_uptime_monitor",
+      "description": "Permanently delete a Sentry uptime (HTTP URL check) monitor. To pause it, use update_uptime_monitor. Scheduled jobs (cron): find_monitors. Metric thresholds: find_metric_monitors.",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "uptimeMonitorId",
+          "type": "string",
+          "required": true,
+          "desc": "Uptime monitor ID from find_uptime_monitors."
+        }
+      ],
+      "tokens": 334
+    },
+    {
+      "name": "find_alert_rules",
+      "description": "Find Sentry alert rules: Issue Alerts (notification workflows) and Metric Monitor alerts, with their conditions, actions, owner, and environment. Metric entries carry legacy IDs; find_metric_monitors returns canonical monitor IDs. Cron and uptime monitors: find_monitors, find_uptime_monitors.",
+      "propCount": 8,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "desc": "Alert family: `issue` for Alerts (workflows), `metric` for Metric Monitors."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cursor",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum rules per alert family."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 892
+    },
+    {
+      "name": "get_alert_rule",
+      "description": "Get one Sentry alert rule by ID or exact name: its triggers, conditions, notification actions, connected monitors, and project scope. Prefer get_metric_monitor_details for Metric Monitors; cron and uptime monitors have their own get tools.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "desc": "Alert family: `issue` for Alerts (workflows), `metric` for Metric Monitors. `all` matches by exact name only."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ruleIdOrName",
+          "type": "string",
+          "required": true,
+          "desc": "Alert ID or exact name. With `metric`, a number is a legacy alert-rule ID; use detector:<id> for a Metric Monitor ID. Wi"
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 2184
+    },
+    {
+      "name": "get_alert_options",
+      "description": "List what a Sentry Alert (notification workflow) can use: notification actions and integrations (Slack, Teams, email, PagerDuty) with their config schemas, trigger and filter conditions, or monitor and issue-stream sources. Use the results in create_alert_rule or update_alert_rule. Slack and Teams take channel names; Discord needs a channel ID or URL. Choices for dynamic Sentry App fields are not ",
+      "propCount": 11,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "section",
+          "type": "string",
+          "required": true,
+          "desc": "`actions`: integrations and action config schemas. `conditions`: condition types and comparison schemas. `sources`: moni"
+        },
+        {
+          "name": "actionTypes",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Action types to include, such as slack, msteams, email, or pagerduty. Only with `actions`."
+        },
+        {
+          "name": "conditionGroup",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Required with `conditions`: workflow_trigger for Alert triggers, action_filter for action group filters."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sourceTypes",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Monitor types to include, such as issue_stream (all issues in a project) or metric_issue. A source with no project cover"
+        },
+        {
+          "name": "query",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Sources only: Sentry monitor search, such as name:latency or workflow:123."
+        },
+        {
+          "name": "cursor",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Next cursor from the same section and filters."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum options to return in this page."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1231
+    },
+    {
+      "name": "update_alert_rule",
+      "description": "Update a Sentry Alert (notification workflow): name, status, owner, environment, notification frequency, triggers, notification actions, and connected projects or monitors. Read it with get_alert_rule first; get_alert_options lists valid actions, conditions, and sources. Omitted fields stay unchanged. Metric Monitor queries and thresholds change with update_metric_monitor; cron and uptime monitors",
+      "propCount": 15,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ruleIdOrName",
+          "type": "string",
+          "required": true,
+          "desc": "Alert workflow ID from get_alert_rule, or exact Alert name. Digits are treated as an ID."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "frequencyMinutes",
+          "type": "integer",
+          "required": false,
+          "desc": "Minimum interval between notifications, in minutes."
+        },
+        {
+          "name": "environment",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Environment the Alert applies to. Null means all environments."
+        },
+        {
+          "name": "owner",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Owner as user:<id> or team:<id>. Null clears it."
+        },
+        {
+          "name": "triggers",
+          "type": "object",
+          "required": false,
+          "desc": "Complete trigger group, copied from get_alert_rule. Keep existing condition IDs; omitted conditions are removed."
+        },
+        {
+          "name": "actionFilters",
+          "type": "array",
+          "required": false,
+          "desc": "Complete list of action groups with their conditions and notification actions, copied from get_alert_rule. Keep IDs and "
+        },
+        {
+          "name": "addProjectSlugs",
+          "type": "array",
+          "required": false,
+          "desc": "Projects whose issue streams to connect."
+        },
+        {
+          "name": "removeProjectSlugs",
+          "type": "array",
+          "required": false,
+          "desc": "Projects whose issue streams to disconnect. Other monitors in those projects stay connected."
+        },
+        {
+          "name": "addDetectorIds",
+          "type": "array",
+          "required": false,
+          "desc": "Monitor source IDs to connect, from get_alert_options sources. An all-project source also needs org:write."
+        },
+        {
+          "name": "removeDetectorIds",
+          "type": "array",
+          "required": false,
+          "desc": "Monitor source IDs to disconnect."
+        }
+      ],
+      "tokens": 1642
+    },
+    {
+      "name": "create_alert_rule",
+      "description": "Create a Sentry Alert (notification workflow) that sends Slack, email, PagerDuty, or other notifications when its connected issue streams or monitors trigger. get_alert_options lists valid actions, conditions, and sources; update_alert_rule adds sources to an existing Alert. Monitors are separate tools: find_metric_monitors (metric thresholds), find_monitors (cron jobs), find_uptime_monitors (URL ",
+      "propCount": 11,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "frequencyMinutes",
+          "type": "integer",
+          "required": false,
+          "desc": "Minimum interval between notifications, in minutes."
+        },
+        {
+          "name": "environment",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Environment the Alert applies to. Null means all environments."
+        },
+        {
+          "name": "owner",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Owner as user:<id> or team:<id>. Null clears it."
+        },
+        {
+          "name": "triggers",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "actionFilters",
+          "type": "array",
+          "required": true,
+          "desc": "Action groups with conditions and notification actions, from get_alert_options or copied from get_alert_rule. Component "
+        },
+        {
+          "name": "projectSlugs",
+          "type": "array",
+          "required": false,
+          "desc": "Projects whose issue streams to connect. Set this, detector IDs, or both."
+        },
+        {
+          "name": "detectorIds",
+          "type": "array",
+          "required": false,
+          "desc": "Monitor source IDs from get_alert_options. Pass [] for an Alert with no sources; it sends nothing until connected. An al"
+        }
+      ],
+      "tokens": 1495
+    },
+    {
+      "name": "delete_alert_rule",
+      "description": "Permanently delete a Sentry Alert (notification workflow) and its notifications for every connected project and monitor. Connected monitors are kept. To stop one source or pause it, use update_alert_rule. Metric Monitors are deleted with delete_metric_monitor.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ruleId",
+          "type": "string",
+          "required": true,
+          "desc": "Alert workflow ID from get_alert_rule with `issue`. Metric Monitor and legacy metric alert IDs are not workflow IDs."
+        }
+      ],
+      "tokens": 342
+    },
+    {
+      "name": "get_issue_details",
+      "description": "Get the details of one Sentry issue, by issue ID, URL, or event ID: title, status, counts, the latest or a chosen event with its stacktrace, Seer root cause, suspect commit, linked tickets, and replays. Can also return installed package versions for one event. Use search_issues to list issues.",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "eventId",
+          "type": "string",
+          "required": false,
+          "desc": "The 32-character hex event ID."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "packageNames",
+          "type": "array",
+          "required": false,
+          "desc": "Exact, case-sensitive package names recorded on the event. Returns their versions. Requires eventId."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 3992
+    },
+    {
+      "name": "get_event_stacktrace",
+      "description": "Get the full stack trace (stacktrace) of one thread in a Sentry event, such as a non-crashed thread listed in the issue details. Lists the threads when the selector matches none or several. For an event with no threads, returns its event-level stacktrace.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": true,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "eventId",
+          "type": "anyOf",
+          "required": false,
+          "desc": "An event ID in the issue, or `latest`."
+        },
+        {
+          "name": "thread",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Numeric thread ID or exact thread name from the issue details. Omit for Sentry's default: the crashed thread, else the f"
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1389
+    },
+    {
+      "name": "get_issue_activity",
+      "description": "Get the activity feed and comments of a Sentry issue: who resolved, ignored, assigned, or commented on it, and when.",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "includeComments",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1716
+    },
+    {
+      "name": "get_issue_breadcrumbs",
+      "description": "Get the breadcrumb trail of a Sentry issue event: the navigation, console, HTTP, and user actions leading up to the error.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "eventId",
+          "type": "anyOf",
+          "required": false,
+          "desc": "An event ID in the issue, or `latest`."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 496
+    },
+    {
+      "name": "get_issue_user_reports",
+      "description": "Get the legacy User Reports and crash-report feedback attached to a Sentry issue: what users said happened. For User Feedback widget submissions, use search_issues.",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "cursor",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum user reports to return."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 633
+    },
+    {
+      "name": "get_issue_tag_values",
+      "description": "Get the tag value distribution of a Sentry issue: counts of each browser, environment, release, URL, or other tag value affected. Tag keys vary by platform, SDK, and custom tags.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "tagKey",
+          "type": "string",
+          "required": true,
+          "desc": "Case-sensitive tag key from the issue's tags, e.g. `environment` or `release`."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 467
+    },
+    {
+      "name": "get_trace_details",
+      "description": "Get an overview of one Sentry trace by trace ID: trace statistics, a span breakdown, and a link to the trace in Sentry. Shows a condensed subset of spans, not every span; to list all spans in a trace, use search_traces.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "traceId",
+          "type": "string",
+          "required": true,
+          "desc": "The 32-character hex trace ID."
+        },
+        {
+          "name": "spanId",
+          "type": "string",
+          "required": false,
+          "desc": "A span ID in the trace to focus on; omit for the trace overview."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 283
+    },
+    {
+      "name": "get_span_details",
+      "description": "Get one span in a Sentry trace by trace ID and span ID: its attributes, timing, errors, and child spans. For a whole-trace overview, use get_trace_details.",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "traceId",
+          "type": "string",
+          "required": true,
+          "desc": "The 32-character hex trace ID."
+        },
+        {
+          "name": "spanId",
+          "type": "string",
+          "required": true,
+          "desc": "A span ID in the trace."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 263
+    },
+    {
+      "name": "get_replay_details",
+      "description": "Get a Sentry session replay's summary and a timeline of what the user did: page loads and navigations, clicks (including dead and rage clicks), inputs and key presses, console warnings and errors, failed requests, and feedback.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "replayUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The replay URL."
+        },
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "replayId",
+          "type": "string",
+          "required": false,
+          "desc": "The replay ID, e.g. `7e07485f-12f9-416b-8b14-26260799b51f`."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "categories",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Timeline categories to show. Omit for notable events only; naming a category shows all its events, such as every request"
+        },
+        {
+          "name": "startOffsetSeconds",
+          "type": [
+            "number",
+            "null"
+          ],
+          "required": false,
+          "desc": "Window start, in seconds from the replay start; negative counts back from the end, so -10 is the last 10 seconds."
+        },
+        {
+          "name": "endOffsetSeconds",
+          "type": [
+            "number",
+            "null"
+          ],
+          "required": false,
+          "desc": "Window end, in seconds from the replay start; negative counts back from the end."
+        },
+        {
+          "name": "limit",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Maximum timeline events to return; defaults to 50."
+        },
+        {
+          "name": "skip",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Matching timeline events to skip; pass timeline.nextSkip from the previous response to see more."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1588
+    },
+    {
+      "name": "get_event_attachment",
+      "description": "List or download the attachments of a Sentry event, such as screenshots, log files, and minidumps uploaded with an error report.",
+      "propCount": 6,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "eventId",
+          "type": "string",
+          "required": true,
+          "desc": "The 32-character hex event ID."
+        },
+        {
+          "name": "attachmentId",
+          "type": "anyOf",
+          "required": false,
+          "desc": "The attachment to download. Omit to list the event's attachments."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 302
+    },
+    {
+      "name": "update_issue",
+      "description": "Update a Sentry issue: resolve, ignore (archive), or reopen it, assign it to a user or team, or change its priority.",
+      "propCount": 17,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "desc": "The new issue status."
+        },
+        {
+          "name": "assignedTo",
+          "type": "anyOf",
+          "required": false,
+          "desc": "`user:<id>`, `team:<id>`, or `team:<slug>`. `null` unassigns. `whoami` returns your user ID; `find_project_members` retu"
+        },
+        {
+          "name": "priority",
+          "type": "string",
+          "required": false,
+          "desc": "The new issue priority. Setting it stops Sentry from changing it automatically."
+        },
+        {
+          "name": "ignoreMode",
+          "type": "string",
+          "required": false,
+          "desc": "When an ignored issue comes back. `untilEscalating` is the Sentry UI default. The `forDuration`, `untilOccurrenceCount`,"
+        },
+        {
+          "name": "ignoreDurationMinutes",
+          "type": "integer",
+          "required": false,
+          "desc": "Minutes to ignore the issue. Only with ignoreMode `forDuration`."
+        },
+        {
+          "name": "ignoreCount",
+          "type": "integer",
+          "required": false,
+          "desc": "Occurrences before the issue stops being ignored. Only with ignoreMode `untilOccurrenceCount`."
+        },
+        {
+          "name": "ignoreWindowMinutes",
+          "type": "integer",
+          "required": false,
+          "desc": "Window in minutes for ignoreCount. Omit to count all occurrences."
+        },
+        {
+          "name": "ignoreUserCount",
+          "type": "integer",
+          "required": false,
+          "desc": "Affected users before the issue stops being ignored. Only with ignoreMode `untilUserCount`."
+        },
+        {
+          "name": "ignoreUserWindowMinutes",
+          "type": "integer",
+          "required": false,
+          "desc": "Window in minutes for ignoreUserCount. Omit to count all users."
+        },
+        {
+          "name": "inRelease",
+          "type": "string",
+          "required": false,
+          "desc": "Full version of the release that fixes the issue, exactly as find_releases returns it (e.g. `my-app@1.2.3+45`). Requires"
+        },
+        {
+          "name": "inCommit",
+          "type": "string",
+          "required": false,
+          "desc": "SHA of a commit Sentry knows that fixes the issue. Requires status `resolved` and inCommitRepository."
+        },
+        {
+          "name": "inCommitRepository",
+          "type": "string",
+          "required": false,
+          "desc": "Repository of inCommit as Sentry names it, e.g. `getsentry/sentry`."
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "desc": "Posted as a comment on the issue's activity."
+        }
+      ],
+      "tokens": 1383
+    },
+    {
+      "name": "link_issue",
+      "description": "Link an existing external ticket or GitHub pull request to a Sentry issue by URL: Jira, GitHub, GitLab, Bitbucket, Azure DevOps, or an installed Sentry App such as Linear. Adds a reference only; it does not create the ticket or change the issue status (use update_issue).",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "externalIssueUrl",
+          "type": "string",
+          "required": true,
+          "desc": "URL of the existing external ticket or GitHub pull request. For Sentry Apps, the canonical issue URL from the provider."
+        },
+        {
+          "name": "integrationId",
+          "type": "string",
+          "required": false,
+          "desc": "Native integration ID, only needed when multiple installations match the URL."
+        },
+        {
+          "name": "appSlug",
+          "type": "string",
+          "required": false,
+          "desc": "Installed Sentry App slug. Inferred for Linear and Shortcut URLs; specify it for other Apps."
+        },
+        {
+          "name": "fields",
+          "type": "object",
+          "required": false,
+          "desc": "Extra form values by field name, for a Sentry App that requires them."
+        }
+      ],
+      "tokens": 557
+    },
+    {
+      "name": "unlink_issue",
+      "description": "Remove a linked external ticket or GitHub pull request from a Sentry issue by URL. Deletes only the association, not the ticket or the issue; safe to repeat.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "externalIssueUrl",
+          "type": "string",
+          "required": true,
+          "desc": "URL of the existing external ticket or GitHub pull request. For Sentry Apps, the canonical issue URL from the provider."
+        },
+        {
+          "name": "integrationId",
+          "type": "string",
+          "required": false,
+          "desc": "Native integration ID, only needed when multiple installations match the URL."
+        },
+        {
+          "name": "appSlug",
+          "type": "string",
+          "required": false,
+          "desc": "Installed Sentry App slug. Inferred for Linear and Shortcut URLs; specify it for other Apps."
+        }
+      ],
+      "tokens": 485
+    },
+    {
+      "name": "search_attributes",
+      "description": "Find span, log, or metric attribute keys in Sentry by meaning or partial name, with their types, descriptions, examples, and deprecation status. Alternatively, list the spans, logs, or metric attributes available. Use it to get information about attributes or find the exact key before searching traces, logs, or metrics. For attribute values, use search_traces, search_logs, or search_metrics; for i",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "What attribute to find, in plain English or as part of a key. Omit to list the dataset's attributes."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum attributes to return. Defaults to 10 with a query and 50 when listing."
+        },
+        {
+          "name": "dataset",
+          "type": "string",
+          "required": true,
+          "desc": "Dataset to search: spans for requests, latency, DB, or AI calls; logs for log lines; metrics for counters, gauges, and d"
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1009
+    },
+    {
+      "name": "search_errors",
+      "description": "Search Sentry error events: exceptions, crashes, and stack traces, including top errors. Returns individual events, counts, aggregates, or a time series; for grouped issue lists, use search_issues. For log lines, including error-level logs, use search_logs. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as written; a rejected or empty search suggests a fix.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Sentry search syntax, run as written. Put environment, release, and other filters here."
+        },
+        {
+          "name": "fields",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Columns to return; omit unless you need exact columns. Include aggregates such as count() or avg() for statistics."
+        },
+        {
+          "name": "sort",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Sort field, - prefix for descending, such as -count() for aggregates. Omit unless you need a specific order."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum number of results to return."
+        },
+        {
+          "name": "timeSeries",
+          "type": "object",
+          "required": false,
+          "desc": "Return an ungrouped time series of these aggregates over the time range instead of rows, run as written with the query. "
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1369
+    },
+    {
+      "name": "search_logs",
+      "description": "Search Sentry logs: application log lines at any severity. Returns individual events, counts, aggregates, or a time series; for grouped issue lists, use search_issues. For exceptions and crashes, use search_errors. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as written; a rejected or empty search suggests a fix. Use severity, not level: `severity:[error,f",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Sentry search syntax, run as written. Put environment, release, and other filters here."
+        },
+        {
+          "name": "fields",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Columns to return; omit unless you need exact columns. Include aggregates such as count() or avg() for statistics."
+        },
+        {
+          "name": "sort",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Sort field, - prefix for descending, such as -count() for aggregates. Omit unless you need a specific order."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum number of results to return."
+        },
+        {
+          "name": "timeSeries",
+          "type": "object",
+          "required": false,
+          "desc": "Return an ungrouped time series of these aggregates over the time range instead of rows, run as written with the query. "
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1476
+    },
+    {
+      "name": "search_traces",
+      "description": "Search Sentry traces and spans: requests, endpoints, HTTP and DB calls, and AI/LLM calls, for latency and throughput. Returns events, counts, aggregates, or a time series, optionally only for traces with a matching log, metric, or span. For exceptions, use search_errors; for log lines, use search_logs. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as writte",
+      "propCount": 11,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Sentry search syntax, run as written. Put environment, release, and other filters here."
+        },
+        {
+          "name": "fields",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Columns to return; omit unless you need exact columns. Include aggregates such as count() or avg() for statistics."
+        },
+        {
+          "name": "sort",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Sort field, - prefix for descending, such as -count() for aggregates. Omit unless you need a specific order."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum number of results to return."
+        },
+        {
+          "name": "timeSeries",
+          "type": "object",
+          "required": false,
+          "desc": "Return an ungrouped time series of these aggregates over the time range instead of rows, run as written with the query. "
+        },
+        {
+          "name": "crossEventQueries",
+          "type": "object",
+          "required": false,
+          "desc": "Only return spans whose trace also has a matching span, log, or metric, such as logQuery `severity:error`. Applies to ro"
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1590
+    },
+    {
+      "name": "search_metrics",
+      "description": "Search Sentry metrics: counters, gauges, and distributions, for values, percentiles, totals, and trends over time. Returns individual events, counts, and aggregates; for grouped issue lists, use search_issues. For latency recorded on spans, use search_traces. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as written; a rejected or empty search suggests a fix",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Sentry search syntax, run as written. Put environment, release, and other filters here."
+        },
+        {
+          "name": "fields",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Columns to return; omit unless you need exact columns. Include aggregates such as count() or avg() for statistics."
+        },
+        {
+          "name": "sort",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Sort field, - prefix for descending, such as -count() for aggregates. Omit unless you need a specific order."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum number of results to return."
+        },
+        {
+          "name": "timeSeries",
+          "type": "object",
+          "required": false,
+          "desc": "Return an ungrouped time series of these aggregates over the time range instead of rows, run as written with the query. "
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1492
+    },
+    {
+      "name": "search_profiles",
+      "description": "Search Sentry profiles: transaction and continuous profiles, to find profile IDs and profiled transactions. Returns individual events, counts, and aggregates; for grouped issue lists, use search_issues. Open a result with get_profile or get_profile_details for flamegraphs and hotspots. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as written; a rejected or ",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Sentry search syntax, run as written. Put environment, release, and other filters here."
+        },
+        {
+          "name": "fields",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Columns to return; omit unless you need exact columns. Include aggregates such as count() or avg() for statistics."
+        },
+        {
+          "name": "sort",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Sort field, - prefix for descending, such as -count() for aggregates. Omit unless you need a specific order."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum number of results to return."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 862
+    },
+    {
+      "name": "search_replays",
+      "description": "Search Sentry session replays by rage clicks, dead clicks, visited pages, errors seen, and users. Returns replay lists, not counts or aggregates.",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Replay search syntax, run as written, such as count_errors:>0 or url:*checkout*. An empty search returns a suggested que"
+        },
+        {
+          "name": "sort",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Replay sort, - prefix for descending: -started_at (default), -count_errors, -count_rage_clicks, or -duration."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "environment",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Environment name or list of names."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum number of results to return."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1052
+    },
+    {
+      "name": "render_sentry_chart",
+      "description": "Chart a count, rate, duration, or other aggregate of Sentry errors, logs, spans, metrics, or profiles over time, optionally split by one attribute into the 5 values with the most events. Returns every bucket of each series, with each group's event count when split, and MCP Apps hosts show it as an interactive chart. To find individual events, use the dataset search tools.",
+      "propCount": 13,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "dataset",
+          "type": "string",
+          "required": true,
+          "desc": "Data to chart."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Sentry search syntax filter, such as `level:error environment:production`. Empty matches everything."
+        },
+        {
+          "name": "yAxis",
+          "type": "string",
+          "required": true,
+          "desc": "Aggregate to plot, such as `count()`, `p95(span.duration)`, or `count_unique(user)`."
+        },
+        {
+          "name": "groupBy",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Attribute to split by, such as `release` or `transaction`; plots its 5 values with the most events. Not supported for pr"
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "period",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Relative time window, e.g. `1h`, `24h`, `7d`; defaults to 24h. Do not combine with start and end."
+        },
+        {
+          "name": "start",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Absolute start, ISO 8601; requires end."
+        },
+        {
+          "name": "end",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Absolute end, ISO 8601; requires start."
+        },
+        {
+          "name": "interval",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Bucket size such as 5m or 1h. Omit to let Sentry pick."
+        },
+        {
+          "name": "title",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Chart heading, such as `Checkout errors`; defaults to the aggregate. Leave out the time range: the chart shows it, and t"
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1399
+    },
+    {
+      "name": "render_issue_chart",
+      "description": "Chart a Sentry issue's events and affected users over time, like the graph on the issue page, or its events split by one attribute such as release into the 5 values with the most events. Returns every bucket of each series, and MCP Apps hosts show it as an interactive chart.",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "period",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Relative time window, e.g. `24h`, `7d`; defaults to 14d."
+        },
+        {
+          "name": "start",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Absolute start, ISO 8601; requires end."
+        },
+        {
+          "name": "end",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Absolute end, ISO 8601; requires start."
+        },
+        {
+          "name": "groupBy",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Attribute to split events by, such as `release` or `environment`; plots its 5 values with the most events, without the U"
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1175
+    },
+    {
+      "name": "create_team",
+      "description": "Create a new team in a Sentry organization. Returns the team's ID, slug, and name.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "The name of the team to create."
+        }
+      ],
+      "tokens": 259
+    },
+    {
+      "name": "create_project",
+      "description": "Create a new Sentry project for an app or service and provision its DSN (client key) for SDK setup. Optionally links a connected repository with a root code mapping. Returns the project, its DSN, whether the repository linked, and the Sentry signals its platform supports, each with a docs link.",
+      "propCount": 7,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "teamSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The team slug."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Display name, usually the app or service name."
+        },
+        {
+          "name": "slug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "platform",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "repository",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "Repository to link, as `owner/repo`. Must already be connected to the organization through a VCS integration."
+        }
+      ],
+      "tokens": 783
+    },
+    {
+      "name": "update_project",
+      "description": "Rename a Sentry project, change its slug, or change its platform. Returns the updated project. To change which teams can access a project, use add_team_to_project or remove_team_from_project.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "name",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "slug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "platform",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 439
+    },
+    {
+      "name": "add_team_to_project",
+      "description": "Grant a team access to a Sentry project. Returns the project's teams; makes no change if the team already has access.",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "teamSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The team slug."
+        }
+      ],
+      "tokens": 318
+    },
+    {
+      "name": "remove_team_from_project",
+      "description": "Revoke a team's access to a Sentry project. Returns the project's remaining teams. Refuses to remove the project's last team.",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "teamSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The team slug."
+        }
+      ],
+      "tokens": 312
+    },
+    {
+      "name": "create_dsn",
+      "description": "Create an additional DSN (client key) for an existing Sentry project, such as a separate production key. Returns the new key's ID, name, and DSN. create_project already provisions a DSN for a new project.",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Key name, such as `Production`."
+        }
+      ],
+      "tokens": 320
+    },
+    {
+      "name": "find_dsns",
+      "description": "List the DSNs (client keys) for a Sentry project: the SENTRY_DSN an SDK uses to send events. Returns each key's ID, name, and DSN.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 311
+    },
+    {
+      "name": "update_dsn",
+      "description": "Update a DSN (client key) on a Sentry project: rename it, activate or deactivate it, set or remove its rate limit, or change JavaScript Loader Script options. Returns the settings Sentry saved; tell the user if any requested setting did not change.",
+      "propCount": 15,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlug",
+          "type": "string",
+          "required": true,
+          "desc": "The project slug. In `org/project` notation, the part after the slash."
+        },
+        {
+          "name": "keyId",
+          "type": "string",
+          "required": true,
+          "desc": "Client key ID from find_dsns."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "New key name."
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "required": false,
+          "desc": "False stops the key from accepting events."
+        },
+        {
+          "name": "rateLimitWindow",
+          "type": "integer",
+          "required": false,
+          "desc": "Rate limit window in seconds. Requires rateLimitCount."
+        },
+        {
+          "name": "rateLimitCount",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum events accepted per window. Requires rateLimitWindow."
+        },
+        {
+          "name": "disableRateLimit",
+          "type": "boolean",
+          "required": false,
+          "desc": "True removes the rate limit. Do not combine with rateLimitWindow or rateLimitCount."
+        },
+        {
+          "name": "browserSdkVersion",
+          "type": "string",
+          "required": false,
+          "desc": "JavaScript SDK version the Loader Script serves, such as `latest` or `8.x`."
+        },
+        {
+          "name": "loaderHasReplay",
+          "type": "boolean",
+          "required": false,
+          "desc": "Loader Script: enable Session Replay."
+        },
+        {
+          "name": "loaderHasPerformance",
+          "type": "boolean",
+          "required": false,
+          "desc": "Loader Script: enable tracing (performance monitoring)."
+        },
+        {
+          "name": "loaderHasDebug",
+          "type": "boolean",
+          "required": false,
+          "desc": "Loader Script: use the debug bundle with SDK logging."
+        },
+        {
+          "name": "loaderHasFeedback",
+          "type": "boolean",
+          "required": false,
+          "desc": "Loader Script: enable User Feedback."
+        },
+        {
+          "name": "loaderHasLogsAndMetrics",
+          "type": "boolean",
+          "required": false,
+          "desc": "Loader Script: enable logs and metrics. Requires SDK 10.0.0 or later."
+        }
+      ],
+      "tokens": 765
+    },
+    {
+      "name": "analyze_issue_with_seer",
+      "description": "Run Seer AI root cause analysis on a Sentry issue and return the root cause, affected code locations, and a suggested code fix. Returns an existing analysis at once; a new one takes minutes, so call it only when the user asks for Seer or a fix, or the issue details do not show the cause. Does not support metric alert issues.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "instruction",
+          "type": "string",
+          "required": false,
+          "desc": "Extra guidance for the analysis."
+        }
+      ],
+      "tokens": 304
+    },
+    {
+      "name": "search_docs",
+      "description": "Search Sentry documentation for SDK setup, framework integrations, instrumentation, and configuration such as sampling, data scrubbing, and source maps. Returns matching page paths and snippets only. Use the Sentry tool `get_doc` to read a full page.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Natural-language query. Name the SDK option or feature when you know it, such as `beforeSend` or `tracesSampleRate`."
+        },
+        {
+          "name": "maxResults",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum results to return."
+        },
+        {
+          "name": "guide",
+          "type": "string",
+          "required": false,
+          "desc": "Limit results to a platform (`python`) or platform/guide (`javascript/nextjs`)."
+        }
+      ],
+      "tokens": 983
+    },
+    {
+      "name": "get_doc",
+      "description": "Fetch the full markdown content of a Sentry documentation page.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": "Docs page path from search_docs, or a full docs.sentry.io page URL."
+        }
+      ],
+      "tokens": 105
+    },
+    {
+      "name": "search_issues",
+      "description": "Search Sentry issues (grouped errors, crashes, and user feedback) and list them with status, occurrences, users impacted, assignee, and first and last seen. The query uses Sentry issue search syntax (https://docs.sentry.io/concepts/search/), with no OR or parentheses, and runs as written; a rejected or empty search suggests a fix. For individual events, counts, or aggregates, use search_errors, se",
+      "propCount": 8,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Sentry issue search syntax, run as written, e.g. `is:unresolved level:error firstSeen:-24h assigned:me`."
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": "date: last seen; freq: event count; new: first seen; user: user count; recommended: Sentry's priority ranking."
+        },
+        {
+          "name": "projectSlugOrId",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": false,
+          "desc": "The project slug or numeric ID."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum issues to return."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Only issues with activity in this window."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 950
+    },
+    {
+      "name": "find_related_issues",
+      "description": "Find Sentry issues related to an issue: likely duplicates with a similar stack trace or the same title in the same project, other errors in the same trace, issues Seer found to share a root cause, and the error issues behind a metric alert. Returns each related issue with its status and why it's related. Use it before resolving or ignoring an issue.",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "types",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Relation types; all when omitted. similar_stacktrace: likely duplicates. same_trace: errors in the same trace. contribut"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum related issues per relation type."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1156
+    },
+    {
+      "name": "search_issue_events",
+      "description": "Search and filter the individual events (occurrences) of one Sentry issue, newest first, by environment, release, user, trace, or time. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as written; a rejected or empty search suggests a fix. Use search_issues to search across issues.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. Not needed with an issue URL."
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-123`. Give this or issueUrl."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The Sentry issue URL."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Sentry event search syntax, run as written, e.g. `environment:production release:1.0.0 user.email:alice@example.com`."
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": "Sort for the Sentry link only, e.g. `-timestamp`; returned events are always newest first."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": "The project slug. Helps suggest fixes that use project-specific tags."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum events to return."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1089
+    },
+    {
+      "name": "find_dropped_events",
+      "description": "Find events Sentry dropped before storing them (SDK sampling, filters, rate limits, quota, spike protection), as dropped and accepted volume over time by outcome and reason. Each drop is tagged intentional (sampling, filters) or unintentional (quota, abuse). Use it to explain flat, low, or missing data that searches, charts, and dashboards cannot show; no drops means the data is complete.",
+      "propCount": 11,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "dataset",
+          "type": "string",
+          "required": false,
+          "desc": "Data type to report drops for."
+        },
+        {
+          "name": "projectSlug",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "statsPeriod",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "start",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "end",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "interval",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "outcome",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "reason",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 834
+    },
+    {
+      "name": "get_profile",
+      "description": "Analyze aggregated CPU profiles (flamegraph) for one Sentry transaction: hot paths, per-function p75/p95/p99, user versus library code, and regressions against a baseline period. For one profile by ID or URL, use get_profile_details.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "profileUrl",
+          "type": "string",
+          "required": false,
+          "desc": "Sentry profile URL; the organization and project come from it. transactionName is still required."
+        },
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlugOrId",
+          "type": [
+            "string",
+            "number"
+          ],
+          "required": false,
+          "desc": "Project slug or numeric ID; required unless profileUrl has it."
+        },
+        {
+          "name": "transactionName",
+          "type": "string",
+          "required": false,
+          "desc": "Exact, case-sensitive transaction name, such as /api/users or POST /graphql. Required; find names with search_traces."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`."
+        },
+        {
+          "name": "compareAgainstPeriod",
+          "type": "string",
+          "required": false,
+          "desc": "Baseline time window to compare against, for regression detection."
+        },
+        {
+          "name": "focusOnUserCode",
+          "type": "boolean",
+          "required": false,
+          "desc": "Show only application code; false includes library code."
+        },
+        {
+          "name": "maxHotPaths",
+          "type": "integer",
+          "required": false,
+          "desc": "Number of hot paths to show."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1310
+    },
+    {
+      "name": "get_profile_details",
+      "description": "Inspect one Sentry profile by profile ID, profiler ID, or URL: transaction, trace, release, and runtime details, sample and thread structure, and top frames. Handles transaction and continuous profiles. For aggregated hot paths across a transaction, use get_profile.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "profileUrl",
+          "type": "string",
+          "required": false,
+          "desc": "Sentry transaction or continuous profile URL; the organization, project, and profile IDs come from it."
+        },
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectSlugOrId",
+          "type": [
+            "string",
+            "number"
+          ],
+          "required": false,
+          "desc": "Project slug or numeric ID; required without profileUrl."
+        },
+        {
+          "name": "profileId",
+          "type": "string",
+          "required": false,
+          "desc": "Transaction profile ID. Do not combine with profilerId."
+        },
+        {
+          "name": "profilerId",
+          "type": "string",
+          "required": false,
+          "desc": "Continuous profiler session ID; requires start and end."
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "required": false,
+          "desc": "Continuous profile window start, ISO 8601 such as 2024-01-01T00:00:00Z; only with profilerId."
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "required": false,
+          "desc": "Continuous profile window end, ISO 8601; only with profilerId."
+        },
+        {
+          "name": "focusOnUserCode",
+          "type": "boolean",
+          "required": false,
+          "desc": "Show only application frames in the hotspot table; false includes library frames."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1212
+    },
+    {
+      "name": "get_sentry_mcp_info",
+      "description": "Get the version and details of the running Sentry MCP server, e.g. to check compatibility with a skill or integration.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 142
+    },
+    {
+      "name": "get_sentry_resource",
+      "description": "Fetch a Sentry resource by URL or ID: issues, events, traces, spans, agent conversations, replays, monitors, metric alerts, dashboards, preprod snapshots, and snapshot images. Start here for any Sentry URL or issue, event, trace, or replay ID; the type is detected from the URL. To list agent conversations, use search_agent_conversations.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": "A Sentry URL. The resource type is detected from it."
+        },
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": false,
+          "desc": "Required without a URL. With a URL, `trace` widens a span URL to its whole trace. `ai_conversation` is a gen_ai.conversa"
+        },
+        {
+          "name": "resourceId",
+          "type": "string",
+          "required": false,
+          "desc": "The ID for the resource type: issue short ID (e.g. `PROJECT-123`), event, trace, replay, or conversation ID, monitor slu"
+        },
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "packageNames",
+          "type": "array",
+          "required": false,
+          "desc": "Exact, case-sensitive package names recorded on the event. Returns their versions. Only for an event URL or the `event` "
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "resourceUrl",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 440
+    },
+    {
+      "name": "get_snapshot",
+      "description": "Get a preprod snapshot comparison by ID, such as a failed visual regression or screenshot test from CI: its metadata, image counts, and changed images with the percent of pixels that differ. For an app's latest baseline screenshots, use get_latest_base_snapshot. For a snapshot URL, use get_sentry_resource.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "snapshotId",
+          "type": "string",
+          "required": true,
+          "desc": "Numeric snapshot artifact ID."
+        },
+        {
+          "name": "showUnmodified",
+          "type": "boolean",
+          "required": false,
+          "desc": "Also list unchanged and skipped images. Can make large snapshots much bigger."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1331
+    },
+    {
+      "name": "approve_snapshot",
+      "description": "Approve a preprod snapshot's visual changes so its status check passes. Only call this when the user asks to approve a snapshot. Use get_snapshot first to check that approval.status is requires_approval.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "snapshotId",
+          "type": "string",
+          "required": true,
+          "desc": "Numeric snapshot artifact ID."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 298
+    },
+    {
+      "name": "get_snapshot_image",
+      "description": "Get one image from a preprod snapshot: the current, previous, or diff screenshot, with its metadata. Returns a preview image unless full resolution is requested. Get image file names from get_snapshot or get_latest_base_snapshot.",
+      "propCount": 6,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "snapshotId",
+          "type": "string",
+          "required": true,
+          "desc": "Numeric snapshot artifact ID."
+        },
+        {
+          "name": "imageIdentifier",
+          "type": "string",
+          "required": true,
+          "desc": "Image file name exactly as get_snapshot lists it, including any slashes."
+        },
+        {
+          "name": "imageResolution",
+          "type": "string",
+          "required": false,
+          "desc": "`full` returns the original bytes, which can make the response much larger."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 303
+    },
+    {
+      "name": "get_latest_base_snapshot",
+      "description": "Get an app's latest UI screenshots (baseline or golden images) from preprod snapshots, such as the current screens, dark mode variants, or the baseline behind a visual regression. Returns each image's file name, display name, and description, grouped. For a snapshot comparison by ID, use get_snapshot.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "appId",
+          "type": "string",
+          "required": true,
+          "desc": "App identifier, such as `sentry-frontend` or `com.emergetools.hackernews`."
+        },
+        {
+          "name": "branch",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "project",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 620
+    },
+    {
+      "name": "get_agent_conversation_details",
+      "description": "Get the transcript of one Sentry agent conversation (formerly AI conversation): user and assistant messages and tool calls in order, with trace and span IDs for debugging. To find conversations, use search_agent_conversations.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "conversationId",
+          "type": "string",
+          "required": true,
+          "desc": "The agent conversation ID from gen_ai.conversation.id."
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": false,
+          "desc": "Numeric project ID to scope the lookup; omit to search all projects."
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "required": false,
+          "desc": "Start of the lookup window; requires end."
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "required": false,
+          "desc": "End of the lookup window; requires start."
+        },
+        {
+          "name": "regionUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The organization's region URL from `find_organizations`, e.g. `https://us.sentry.io`. Omit for self-hosted Sentry."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 1330
+    },
+    {
+      "name": "search_agent_conversations",
+      "description": "Search Sentry agent conversations (formerly AI conversations): one summary row per LLM agent conversation with title, cost, tokens, call counts, and previews. For one conversation's transcript, use get_agent_conversation_details.",
+      "propCount": 11,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Search filter for conversations."
+        },
+        {
+          "name": "project",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Project slug or numeric project ID, or an array of projects."
+        },
+        {
+          "name": "environment",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Environment name, or an array of environments."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`."
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "required": false,
+          "desc": "Start of the search window; requires end and overrides period."
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "required": false,
+          "desc": "End of the search window; requires start."
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "desc": "Pagination cursor from a previous response."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "regionUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The organization's region URL from `find_organizations`, e.g. `https://us.sentry.io`. Omit for self-hosted Sentry."
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": "Bypass cached reads."
+        }
+      ],
+      "tokens": 836
+    },
+    {
+      "name": "add_issue_note",
+      "description": "Add a comment (note) to a Sentry issue's activity feed, visible to the whole team. Use it to record findings or decisions; never post secrets or credentials.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "issueId",
+          "type": "string",
+          "required": false,
+          "desc": "The issue short ID, e.g. `PROJECT-1Z43`."
+        },
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "required": false,
+          "desc": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": "The comment text, posted as is."
+        }
+      ],
+      "tokens": 407
+    },
+    {
+      "name": "onboarding_status_update",
+      "description": "Report progress to Sentry's agentic onboarding (getting started) UI for one stage of an SDK setup run. Use only with a run token from the Sentry getting started skill, at the stage boundaries it describes. Returns whether Sentry wants further updates; stop when it does not.",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "organizationSlug",
+          "type": "string",
+          "required": false,
+          "desc": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash."
+        },
+        {
+          "name": "regionUrl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "runToken",
+          "type": "string",
+          "required": true,
+          "desc": "10-character run token from the Sentry getting started skill."
+        },
+        {
+          "name": "update",
+          "type": "unknown",
+          "required": true,
+          "desc": "Progress update for one onboarding stage."
+        }
+      ],
+      "tokens": 1127
+    },
+    {
+      "name": "submit_feedback_to_sentry_team",
+      "description": "Report friction with the Sentry MCP server to its maintainers (not the user's Sentry organization): a missing tool, a tool that failed or returned wrong data, a confusing tool, or an idea. Call it at most once per task, only when a Sentry MCP tool was missing, failed, or got in the way. Skip it if the task went fine or did not need Sentry; never use it to log progress or to test it. Do not include",
+      "propCount": 5,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "task",
+          "type": "string",
+          "required": true,
+          "desc": "A short phrase naming what the user asked you to do."
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": true,
+          "desc": "missing: no tool could do it; broken: a tool failed or returned something wrong; confusing: a tool or its docs were uncl"
+        },
+        {
+          "name": "impact",
+          "type": "string",
+          "required": true,
+          "desc": "blocked: you could not finish; worked_around: you finished another way; friction: you finished, but it was harder than i"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "desc": "What you tried, including tool calls and any error, and what went wrong."
+        },
+        {
+          "name": "toolName",
+          "type": "string",
+          "required": false,
+          "desc": "The Sentry MCP tool the feedback is about, if any."
+        }
+      ],
+      "tokens": 434
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 288628,
   "exact_tokens": 70251,
   "tokenizer": "o200k_base",
   "approx_tokens": 70251,
   "readme_tool_count": null,
-  "used_placeholder_env": null,
-  "command": "(cloud batch)",
+  "used_placeholder_env": [
+    "SENTRY_ACCESS_TOKEN"
+  ],
+  "command": "npx -y @sentry/mcp-server  [cloud]",
   "error": null,
-  "stderr": "Deprecation warning: SENTRY_ACCESS_TOKEN is deprecated; set SENTRY_AUTH_TOKEN instead.\n[warn] No LLM API key found (OPENAI_API_KEY, ANTHROPIC_API_KEY, or OPENROUTER_API_KEY).\nAI-powered search tools will be unavailable.\nSearch tools still work with direct Sentry query syntax via the 'query' paramete",
+  "stderr": "",
+  "notes": null,
   "history": [
     {
-      "probed_at": "2026-12-06T18:14:18.592Z",
+      "probed_at": "2026-12-07T06:28:39.606Z",
       "ok": true,
       "phase": "done",
-      "elapsed_ms": 672,
+      "elapsed_ms": 756,
       "real_tool_count": 79,
       "schema_bytes": 288628,
       "exact_tokens": 70251,

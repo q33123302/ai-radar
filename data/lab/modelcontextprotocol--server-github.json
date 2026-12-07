@@ -2,17 +2,11 @@
   "slug": "modelcontextprotocol--server-github",
   "repo": "modelcontextprotocol/server-github",
   "first_probed_at": "2026-12-06T08:22:42.846Z",
-  "probed_at": "2026-12-06T17:36:53.689Z",
-  "probe_count": 2,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 4,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 1578,
-  "serverInfo": {
-    "name": "github-mcp-server",
-    "version": "0.6.2",
-    "protocolVersion": "2024-11-05",
-    "hasTools": true
-  },
+  "elapsed_ms": 290,
   "real_tool_count": 26,
   "real_tool_names": [
     "create_or_update_file",
@@ -42,15 +36,1035 @@
     "get_pull_request_comments",
     "get_pull_request_reviews"
   ],
+  "real_tool_details": [
+    {
+      "name": "create_or_update_file",
+      "description": "Create or update a single file in a GitHub repository",
+      "propCount": 7,
+      "requiredCount": 6,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": "Path where to create/update the file"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "desc": "Content of the file"
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "desc": "Commit message"
+        },
+        {
+          "name": "branch",
+          "type": "string",
+          "required": true,
+          "desc": "Branch to create/update the file in"
+        },
+        {
+          "name": "sha",
+          "type": "string",
+          "required": false,
+          "desc": "SHA of the file being replaced (required when updating existing files)"
+        }
+      ],
+      "tokens": 178
+    },
+    {
+      "name": "search_repositories",
+      "description": "Search for GitHub repositories",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Search query (see GitHub search syntax)"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "desc": "Page number for pagination (default: 1)"
+        },
+        {
+          "name": "perPage",
+          "type": "number",
+          "required": false,
+          "desc": "Number of results per page (default: 30, max: 100)"
+        }
+      ],
+      "tokens": 115
+    },
+    {
+      "name": "create_repository",
+      "description": "Create a new GitHub repository in your account",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "desc": "Repository description"
+        },
+        {
+          "name": "private",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether the repository should be private"
+        },
+        {
+          "name": "autoInit",
+          "type": "boolean",
+          "required": false,
+          "desc": "Initialize with README.md"
+        }
+      ],
+      "tokens": 107
+    },
+    {
+      "name": "get_file_contents",
+      "description": "Get the contents of a file or directory from a GitHub repository",
+      "propCount": 4,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to the file or directory"
+        },
+        {
+          "name": "branch",
+          "type": "string",
+          "required": false,
+          "desc": "Branch to get contents from"
+        }
+      ],
+      "tokens": 121
+    },
+    {
+      "name": "push_files",
+      "description": "Push multiple files to a GitHub repository in a single commit",
+      "propCount": 5,
+      "requiredCount": 5,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "branch",
+          "type": "string",
+          "required": true,
+          "desc": "Branch to push to (e.g., 'main' or 'master')"
+        },
+        {
+          "name": "files",
+          "type": "array",
+          "required": true,
+          "desc": "Array of files to push"
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "desc": "Commit message"
+        }
+      ],
+      "tokens": 178
+    },
+    {
+      "name": "create_issue",
+      "description": "Create a new issue in a GitHub repository",
+      "propCount": 7,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "assignees",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "milestone",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "labels",
+          "type": "array",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 120
+    },
+    {
+      "name": "create_pull_request",
+      "description": "Create a new pull request in a GitHub repository",
+      "propCount": 8,
+      "requiredCount": 5,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "desc": "Pull request title"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "desc": "Pull request body/description"
+        },
+        {
+          "name": "head",
+          "type": "string",
+          "required": true,
+          "desc": "The name of the branch where your changes are implemented"
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "required": true,
+          "desc": "The name of the branch you want the changes pulled into"
+        },
+        {
+          "name": "draft",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to create the pull request as a draft"
+        },
+        {
+          "name": "maintainer_can_modify",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether maintainers can modify the pull request"
+        }
+      ],
+      "tokens": 200
+    },
+    {
+      "name": "fork_repository",
+      "description": "Fork a GitHub repository to your account or specified organization",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "organization",
+          "type": "string",
+          "required": false,
+          "desc": "Optional: organization to fork to (defaults to your personal account)"
+        }
+      ],
+      "tokens": 108
+    },
+    {
+      "name": "create_branch",
+      "description": "Create a new branch in a GitHub repository",
+      "propCount": 4,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "branch",
+          "type": "string",
+          "required": true,
+          "desc": "Name for the new branch"
+        },
+        {
+          "name": "from_branch",
+          "type": "string",
+          "required": false,
+          "desc": "Optional: source branch to create from (defaults to the repository's default branch)"
+        }
+      ],
+      "tokens": 127
+    },
+    {
+      "name": "list_commits",
+      "description": "Get list of commits of a branch in a GitHub repository",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "sha",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "perPage",
+          "type": "number",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 94
+    },
+    {
+      "name": "list_issues",
+      "description": "List issues in a GitHub repository with filtering options",
+      "propCount": 9,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "labels",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "per_page",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 149
+    },
+    {
+      "name": "update_issue",
+      "description": "Update an existing issue in a GitHub repository",
+      "propCount": 9,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "issue_number",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "assignees",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "milestone",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "labels",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 143
+    },
+    {
+      "name": "add_issue_comment",
+      "description": "Add a comment to an existing issue",
+      "propCount": 4,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "issue_number",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 87
+    },
+    {
+      "name": "search_code",
+      "description": "Search for code across GitHub repositories",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "order",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "per_page",
+          "type": "number",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 96
+    },
+    {
+      "name": "search_issues",
+      "description": "Search for issues and pull requests across GitHub repositories",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "order",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "per_page",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 151
+    },
+    {
+      "name": "search_users",
+      "description": "Search for users on GitHub",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "order",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "per_page",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 110
+    },
+    {
+      "name": "get_issue",
+      "description": "Get details of a specific issue in a GitHub repository.",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "issue_number",
+          "type": "number",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 81
+    },
+    {
+      "name": "get_pull_request",
+      "description": "Get details of a specific pull request",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "pull_number",
+          "type": "number",
+          "required": true,
+          "desc": "Pull request number"
+        }
+      ],
+      "tokens": 99
+    },
+    {
+      "name": "list_pull_requests",
+      "description": "List and filter repository pull requests",
+      "propCount": 9,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": false,
+          "desc": "State of the pull requests to return"
+        },
+        {
+          "name": "head",
+          "type": "string",
+          "required": false,
+          "desc": "Filter by head user or head organization and branch name"
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "required": false,
+          "desc": "Filter by base branch name"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": "What to sort results by"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "desc": "The direction of the sort"
+        },
+        {
+          "name": "per_page",
+          "type": "number",
+          "required": false,
+          "desc": "Results per page (max 100)"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "desc": "Page number of the results"
+        }
+      ],
+      "tokens": 226
+    },
+    {
+      "name": "create_pull_request_review",
+      "description": "Create a review on a pull request",
+      "propCount": 7,
+      "requiredCount": 5,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "pull_number",
+          "type": "number",
+          "required": true,
+          "desc": "Pull request number"
+        },
+        {
+          "name": "commit_id",
+          "type": "string",
+          "required": false,
+          "desc": "The SHA of the commit that needs a review"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "desc": "The body text of the review"
+        },
+        {
+          "name": "event",
+          "type": "string",
+          "required": true,
+          "desc": "The review action to perform"
+        },
+        {
+          "name": "comments",
+          "type": "array",
+          "required": false,
+          "desc": "Comments to post as part of the review (specify either position or line, not both)"
+        }
+      ],
+      "tokens": 360
+    },
+    {
+      "name": "merge_pull_request",
+      "description": "Merge a pull request",
+      "propCount": 6,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "pull_number",
+          "type": "number",
+          "required": true,
+          "desc": "Pull request number"
+        },
+        {
+          "name": "commit_title",
+          "type": "string",
+          "required": false,
+          "desc": "Title for the automatic commit message"
+        },
+        {
+          "name": "commit_message",
+          "type": "string",
+          "required": false,
+          "desc": "Extra detail to append to automatic commit message"
+        },
+        {
+          "name": "merge_method",
+          "type": "string",
+          "required": false,
+          "desc": "Merge method to use"
+        }
+      ],
+      "tokens": 159
+    },
+    {
+      "name": "get_pull_request_files",
+      "description": "Get the list of files changed in a pull request",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "pull_number",
+          "type": "number",
+          "required": true,
+          "desc": "Pull request number"
+        }
+      ],
+      "tokens": 103
+    },
+    {
+      "name": "get_pull_request_status",
+      "description": "Get the combined status of all status checks for a pull request",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "pull_number",
+          "type": "number",
+          "required": true,
+          "desc": "Pull request number"
+        }
+      ],
+      "tokens": 105
+    },
+    {
+      "name": "update_pull_request_branch",
+      "description": "Update a pull request branch with the latest changes from the base branch",
+      "propCount": 4,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "pull_number",
+          "type": "number",
+          "required": true,
+          "desc": "Pull request number"
+        },
+        {
+          "name": "expected_head_sha",
+          "type": "string",
+          "required": false,
+          "desc": "The expected SHA of the pull request's HEAD ref"
+        }
+      ],
+      "tokens": 128
+    },
+    {
+      "name": "get_pull_request_comments",
+      "description": "Get the review comments on a pull request",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "pull_number",
+          "type": "number",
+          "required": true,
+          "desc": "Pull request number"
+        }
+      ],
+      "tokens": 101
+    },
+    {
+      "name": "get_pull_request_reviews",
+      "description": "Get the reviews on a pull request",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": true,
+          "desc": "Repository owner (username or organization)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository name"
+        },
+        {
+          "name": "pull_number",
+          "type": "number",
+          "required": true,
+          "desc": "Pull request number"
+        }
+      ],
+      "tokens": 100
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 15854,
   "exact_tokens": 3548,
   "tokenizer": "o200k_base",
   "approx_tokens": 3548,
   "readme_tool_count": null,
-  "used_placeholder_env": null,
-  "command": "npx -y @modelcontextprotocol/server-github",
+  "used_placeholder_env": [
+    "GITHUB_PERSONAL_ACCESS_TOKEN"
+  ],
+  "command": "npx -y @modelcontextprotocol/server-github  [cloud]",
   "error": null,
-  "stderr": "GitHub MCP Server running on stdio\n",
+  "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T08:22:42.846Z",
@@ -67,6 +1081,30 @@
       "ok": true,
       "phase": "done",
       "elapsed_ms": 1578,
+      "real_tool_count": 26,
+      "schema_bytes": 15854,
+      "exact_tokens": 3548,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 3548,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:23:42.627Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 301,
+      "real_tool_count": 26,
+      "schema_bytes": 15854,
+      "exact_tokens": 3548,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 3548,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 290,
       "real_tool_count": 26,
       "schema_bytes": 15854,
       "exact_tokens": 3548,

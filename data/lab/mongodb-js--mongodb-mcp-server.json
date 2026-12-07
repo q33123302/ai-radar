@@ -2,11 +2,11 @@
   "slug": "mongodb-js--mongodb-mcp-server",
   "repo": "mongodb-js/mongodb-mcp-server",
   "first_probed_at": "2026-12-06T18:14:18.592Z",
-  "probed_at": "2026-12-06T18:14:18.592Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 15408,
+  "elapsed_ms": 1029,
   "real_tool_count": 31,
   "real_tool_names": [
     "aggregate-db",
@@ -41,21 +41,915 @@
     "search-knowledge",
     "list-knowledge-sources"
   ],
+  "real_tool_details": [
+    {
+      "name": "aggregate-db",
+      "description": "Run an aggregation against a MongoDB database",
+      "propCount": 4,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "pipeline",
+          "type": "array",
+          "required": true,
+          "desc": "An array of aggregation stages to execute. The first stage must be a database-level aggregation stage (one of `$changeSt"
+        },
+        {
+          "name": "responseBytesLimit",
+          "type": "number",
+          "required": false,
+          "desc": "The maximum number of bytes to return in the response. This value is capped by the server's configured maximum and canno"
+        }
+      ],
+      "tokens": 419
+    },
+    {
+      "name": "aggregate",
+      "description": "Run an aggregation against a MongoDB collection",
+      "propCount": 5,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "pipeline",
+          "type": "array",
+          "required": true,
+          "desc": "An array of aggregation stages to execute.\n\nIf the user has asked for a vector search, `$vectorSearch` **MUST** be the f"
+        },
+        {
+          "name": "responseBytesLimit",
+          "type": "number",
+          "required": false,
+          "desc": "The maximum number of bytes to return in the response. This value is capped by the server's configured maximum and canno"
+        }
+      ],
+      "tokens": 2656
+    },
+    {
+      "name": "collection-indexes",
+      "description": "Describe the indexes for a collection",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        }
+      ],
+      "tokens": 380
+    },
+    {
+      "name": "collection-schema",
+      "description": "Describe the schema for a collection",
+      "propCount": 6,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "schemaSource",
+          "type": "string",
+          "required": false,
+          "desc": "Where to derive the schema from. 'auto' uses the collection's $jsonSchema validator when it rejects invalid writes (vali"
+        },
+        {
+          "name": "sampleSize",
+          "type": "number",
+          "required": false,
+          "desc": "Number of documents to sample for schema inference. Ignored when the schema comes from the validator."
+        },
+        {
+          "name": "responseBytesLimit",
+          "type": "number",
+          "required": false,
+          "desc": "The maximum number of bytes to return in the response. This value is capped by the server's configured maximum and canno"
+        }
+      ],
+      "tokens": 455
+    },
+    {
+      "name": "collection-storage-size",
+      "description": "Gets the size of the collection",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        }
+      ],
+      "tokens": 225
+    },
+    {
+      "name": "connect",
+      "description": "Connect to a MongoDB instance and get back a connectionId to pass to the other MongoDB tools. Each call establishes a new, independent connection — multiple connections can be active at the same time. A connection with the id \"preconfigured\" already exists for the connection string the server was configured with — there is no need to call this tool to use it.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "connectionString",
+          "type": "string",
+          "required": true,
+          "desc": "MongoDB connection string (in the mongodb:// or mongodb+srv:// format)"
+        },
+        {
+          "name": "connectionName",
+          "type": "string",
+          "required": false,
+          "desc": "Optional short label for the connection (stored slugified with a short suffix, e.g. \"staging\" becomes staging-<suffix>)."
+        }
+      ],
+      "tokens": 285
+    },
+    {
+      "name": "count",
+      "description": "Gets the number of documents in a MongoDB collection using db.collection.count() and query as an optional filter parameter",
+      "propCount": 4,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "required": false,
+          "desc": "A filter/query parameter. Allows users to filter the documents to count. Matches the syntax of the filter argument of db"
+        }
+      ],
+      "tokens": 283
+    },
+    {
+      "name": "create-collection",
+      "description": "Creates a new collection in a database. If the database doesn't exist, it will be created automatically.",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        }
+      ],
+      "tokens": 247
+    },
+    {
+      "name": "create-index",
+      "description": "Create an index for a collection",
+      "propCount": 5,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "The name of the index"
+        },
+        {
+          "name": "definition",
+          "type": "array",
+          "required": true,
+          "desc": "The index definition. Use 'classic' for standard indexes, 'vectorSearch' for vector search indexes, and 'search' for Atl"
+        }
+      ],
+      "tokens": 2777
+    },
+    {
+      "name": "db-stats",
+      "description": "Returns statistics that reflect the use state of a single database",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        }
+      ],
+      "tokens": 220
+    },
+    {
+      "name": "delete-many",
+      "description": "Removes all documents that match the filter from a MongoDB collection",
+      "propCount": 4,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "filter",
+          "type": "object",
+          "required": false,
+          "desc": "The query filter, specifying the deletion criteria. Matches the syntax of the filter argument of db.collection.deleteMan"
+        }
+      ],
+      "tokens": 282
+    },
+    {
+      "name": "disconnect",
+      "description": "Close a MongoDB connection and revoke its connectionId. Disconnecting a connection the server configuration declares (\"preconfigured\" or a named connection) only closes it — it reconnects automatically on next use.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connectionId to disconnect."
+        }
+      ],
+      "tokens": 200
+    },
+    {
+      "name": "drop-collection",
+      "description": "Removes a collection or view from the database. The method also removes any indexes associated with the dropped collection.",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        }
+      ],
+      "tokens": 251
+    },
+    {
+      "name": "drop-database",
+      "description": "Removes the specified database, deleting the associated data files",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        }
+      ],
+      "tokens": 218
+    },
+    {
+      "name": "drop-index",
+      "description": "Drop an index for the provided database and collection.",
+      "propCount": 5,
+      "requiredCount": 5,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "indexName",
+          "type": "string",
+          "required": true,
+          "desc": "The name of the index to be dropped."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "desc": "The type of index to be deleted. Use 'classic' for standard indexes and 'search' for atlas search and vector search inde"
+        }
+      ],
+      "tokens": 321
+    },
+    {
+      "name": "explain",
+      "description": "Returns statistics describing the execution of the winning plan chosen by the query optimizer for the evaluated method. Pipelines with $out or $merge stages are not accepted, because explain never writes.",
+      "propCount": 5,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "method",
+          "type": "array",
+          "required": true,
+          "desc": "The method and its arguments to run"
+        },
+        {
+          "name": "verbosity",
+          "type": "string",
+          "required": false,
+          "desc": "The verbosity of the explain plan, defaults to queryPlanner. If the user wants to know how fast is a query in execution "
+        }
+      ],
+      "tokens": 3097
+    },
+    {
+      "name": "export",
+      "description": "Export a query or aggregation results in the specified EJSON format.",
+      "propCount": 6,
+      "requiredCount": 5,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "exportTitle",
+          "type": "string",
+          "required": true,
+          "desc": "A short description to uniquely identify the export."
+        },
+        {
+          "name": "exportTarget",
+          "type": "array",
+          "required": true,
+          "desc": "The export target along with its arguments."
+        },
+        {
+          "name": "jsonExportFormat",
+          "type": "string",
+          "required": false,
+          "desc": "The format to be used when exporting collection data as EJSON with default being relaxed.\nrelaxed: A string format that "
+        }
+      ],
+      "tokens": 2990
+    },
+    {
+      "name": "find",
+      "description": "Run a find query against a MongoDB collection",
+      "propCount": 8,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "filter",
+          "type": "object",
+          "required": false,
+          "desc": "The query filter, matching the syntax of the query argument of db.collection.find()"
+        },
+        {
+          "name": "projection",
+          "type": "object",
+          "required": false,
+          "desc": "The projection, matching the syntax of the projection argument of db.collection.find()"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "The maximum number of documents to return"
+        },
+        {
+          "name": "sort",
+          "type": "object",
+          "required": false,
+          "desc": "A document, describing the sort order, matching the syntax of the sort argument of cursor.sort(). The keys of the object"
+        },
+        {
+          "name": "responseBytesLimit",
+          "type": "number",
+          "required": false,
+          "desc": "The maximum number of bytes to return in the response. This value is capped by the server's configured maximum and canno"
+        }
+      ],
+      "tokens": 579
+    },
+    {
+      "name": "insert-many",
+      "description": "Insert an array of documents into a MongoDB collection. If the list of documents is above com.mongodb/maxRequestPayloadBytes, consider inserting them in batches.",
+      "propCount": 4,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "documents",
+          "type": "array",
+          "required": true,
+          "desc": "The array of documents to insert, matching the syntax of the document argument of db.collection.insertMany()."
+        }
+      ],
+      "tokens": 328
+    },
+    {
+      "name": "list-collections",
+      "description": "List all collections for a given database",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        }
+      ],
+      "tokens": 239
+    },
+    {
+      "name": "list-connections",
+      "description": "List the active MongoDB connections and their connectionIds. Use this to discover the connections the server was configured with (\"preconfigured\" or named ones) or to find a connectionId established earlier.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 284
+    },
+    {
+      "name": "list-databases",
+      "description": "List all databases for a MongoDB connection",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        }
+      ],
+      "tokens": 240
+    },
+    {
+      "name": "mongodb-logs",
+      "description": "Returns the most recent logged mongod events",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "desc": "The type of logs to return. Global returns all recent log entries, while startupWarnings returns only warnings and error"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "The maximum number of log entries to return."
+        }
+      ],
+      "tokens": 299
+    },
+    {
+      "name": "rename-collection",
+      "description": "Renames a collection in a MongoDB database",
+      "propCount": 5,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "newName",
+          "type": "string",
+          "required": true,
+          "desc": "The new name for the collection"
+        },
+        {
+          "name": "dropTarget",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, drops the target collection if it exists"
+        }
+      ],
+      "tokens": 297
+    },
+    {
+      "name": "update-many",
+      "description": "Updates all documents that match the specified filter for a collection. If the list of documents is above com.mongodb/maxRequestPayloadBytes, consider updating them in batches.",
+      "propCount": 6,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "connectionId",
+          "type": "string",
+          "required": true,
+          "desc": "The connection to run the operation against. Use the id returned by one of the connect tools, or \"preconfigured\" to use "
+        },
+        {
+          "name": "database",
+          "type": "string",
+          "required": true,
+          "desc": "Database name"
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": true,
+          "desc": "Collection name"
+        },
+        {
+          "name": "filter",
+          "type": "object",
+          "required": false,
+          "desc": "The selection criteria for the update, matching the syntax of the filter argument of db.collection.updateOne()"
+        },
+        {
+          "name": "update",
+          "type": "object",
+          "required": true,
+          "desc": "An update document describing the modifications to apply using update operator expressions"
+        },
+        {
+          "name": "upsert",
+          "type": "boolean",
+          "required": false,
+          "desc": "Controls whether to insert a new document if no documents match the filter"
+        }
+      ],
+      "tokens": 389
+    },
+    {
+      "name": "atlas-local-create-deployment",
+      "description": "Create a MongoDB Atlas local deployment. Default image is latest. When the user does not specify an image tag, inform them that latest is used by default and provide this link for more information: https://hub.docker.com/r/mongodb/mongodb-atlas-local",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "deploymentName",
+          "type": "string",
+          "required": false,
+          "desc": "Name of the deployment to create"
+        },
+        {
+          "name": "loadSampleData",
+          "type": "boolean",
+          "required": false,
+          "desc": "Load sample data into the deployment"
+        },
+        {
+          "name": "imageTag",
+          "type": "string",
+          "required": false,
+          "desc": "Atlas Local image tag: 'latest', 'preview', or a semver (e.g. '8.0.0'). Default: 'latest'."
+        }
+      ],
+      "tokens": 325
+    },
+    {
+      "name": "atlas-local-list-deployments",
+      "description": "List MongoDB Atlas local deployments",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 199
+    },
+    {
+      "name": "atlas-local-delete-deployment",
+      "description": "Delete a MongoDB Atlas local deployment",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "deploymentName",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the deployment to delete"
+        }
+      ],
+      "tokens": 190
+    },
+    {
+      "name": "atlas-local-connect-deployment",
+      "description": "Connect to a MongoDB Atlas Local deployment and get back a connectionId to pass to the other MongoDB tools",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "deploymentName",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the deployment to connect to"
+        }
+      ],
+      "tokens": 214
+    },
+    {
+      "name": "search-knowledge",
+      "description": "Search for information in the MongoDB Assistant knowledge base. This includes official documentation, curated expert guidance, and other resources provided by MongoDB. Supports filtering by data source and version.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "A natural language query to search for in the MongoDB Assistant knowledge base. This should be a single question or a to"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "The maximum number of results to return"
+        },
+        {
+          "name": "dataSources",
+          "type": "array",
+          "required": false,
+          "desc": "A list of one or more data sources to limit the search to. You can specify a specific version of a data source by provid"
+        }
+      ],
+      "tokens": 321
+    },
+    {
+      "name": "list-knowledge-sources",
+      "description": "List available data sources in the MongoDB Assistant knowledge base. Use this to explore available data sources or to find search filter parameters to use in search-knowledge.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 125
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 85030,
   "exact_tokens": 19337,
   "tokenizer": "o200k_base",
   "approx_tokens": 19337,
   "readme_tool_count": null,
-  "used_placeholder_env": null,
-  "command": "(cloud batch)",
+  "used_placeholder_env": [
+    "MDB_MCP_CONNECTION_STRING"
+  ],
+  "command": "npx -y mongodb-mcp-server  [cloud]",
   "error": null,
-  "stderr": "npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated prom-client@15.1.3: prom-client has b",
+  "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T18:14:18.592Z",
       "ok": true,
       "phase": "done",
       "elapsed_ms": 15408,
+      "real_tool_count": 31,
+      "schema_bytes": 85030,
+      "exact_tokens": 19337,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 19337,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1029,
       "real_tool_count": 31,
       "schema_bytes": 85030,
       "exact_tokens": 19337,

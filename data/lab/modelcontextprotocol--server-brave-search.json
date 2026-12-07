@@ -2,31 +2,97 @@
   "slug": "modelcontextprotocol--server-brave-search",
   "repo": "modelcontextprotocol/server-brave-search",
   "first_probed_at": "2026-12-06T18:14:18.589Z",
-  "probed_at": "2026-12-06T18:14:18.589Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 271,
+  "elapsed_ms": 407,
   "real_tool_count": 2,
   "real_tool_names": [
     "brave_web_search",
     "brave_local_search"
   ],
+  "real_tool_details": [
+    {
+      "name": "brave_web_search",
+      "description": "Performs a web search using the Brave Search API, ideal for general queries, news, articles, and online content. Use this for broad information gathering, recent events, or when you need diverse web sources. Supports pagination, content filtering, and freshness controls. Maximum 20 results per request, with offset for pagination.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Search query (max 400 chars, 50 words)"
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "desc": "Number of results (1-20, default 10)"
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": "Pagination offset (max 9, default 0)"
+        }
+      ],
+      "tokens": 161
+    },
+    {
+      "name": "brave_local_search",
+      "description": "Searches for local businesses and places using Brave's Local Search API. Best for queries related to physical locations, businesses, restaurants, services, etc. Returns detailed information including: - Business names and addresses - Ratings and review counts - Phone numbers and opening hours Use this when the query implies 'near me' or mentions specific locations. Automatically falls back to web ",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Local search query (e.g. 'pizza near Central Park')"
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "desc": "Number of results (1-20, default 5)"
+        }
+      ],
+      "tokens": 156
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 1451,
   "exact_tokens": 319,
   "tokenizer": "o200k_base",
   "approx_tokens": 319,
   "readme_tool_count": null,
-  "used_placeholder_env": null,
-  "command": "(cloud batch)",
+  "used_placeholder_env": [
+    "BRAVE_API_KEY"
+  ],
+  "command": "npx -y @modelcontextprotocol/server-brave-search  [cloud]",
   "error": null,
-  "stderr": "Brave Search MCP Server running on stdio\n",
+  "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T18:14:18.589Z",
       "ok": true,
       "phase": "done",
       "elapsed_ms": 271,
+      "real_tool_count": 2,
+      "schema_bytes": 1451,
+      "exact_tokens": 319,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 319,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 407,
       "real_tool_count": 2,
       "schema_bytes": 1451,
       "exact_tokens": 319,

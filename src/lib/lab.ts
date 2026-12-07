@@ -19,6 +19,19 @@ export interface LabSnapshot {
   error?: string | null;
 }
 
+/** 单个工具的详情，来自 tools/list 的原始 JSON */
+export interface LabToolDetail {
+  name: string;
+  /** 原始 description（截断到 400 字） */
+  description: string;
+  propCount: number;
+  requiredCount: number;
+  /** 参数明细，用于渲染「必填哪些」 */
+  params?: { name: string; type: string; required: boolean; desc: string | null }[];
+  /** 这一个工具单独的 o200k_base token 数 */
+  tokens: number | null;
+}
+
 export interface LabSample {
   slug: string;
   repo: string;
@@ -31,12 +44,15 @@ export interface LabSample {
   serverInfo?: { name: string | null; version: string | null; protocolVersion: string | null } | null;
   real_tool_count: number | null;
   real_tool_names?: string[];
+  /** v2 探针新增：每工具的描述、参数与单工具 token */
+  real_tool_details?: LabToolDetail[];
   readme_tool_count: number | null;
   schema_bytes: number | null;
   approx_tokens: number | null;
   command?: string;
   error?: string | null;
   stderr?: string;
+  notes?: string | null;
   history?: LabSnapshot[];
 }
 

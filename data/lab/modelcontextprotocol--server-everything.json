@@ -2,11 +2,11 @@
   "slug": "modelcontextprotocol--server-everything",
   "repo": "modelcontextprotocol/server-everything",
   "first_probed_at": "2026-12-06T18:14:18.589Z",
-  "probed_at": "2026-12-06T18:14:18.589Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 423,
+  "elapsed_ms": 537,
   "real_tool_count": 13,
   "real_tool_names": [
     "echo",
@@ -23,21 +23,246 @@
     "trigger-long-running-operation",
     "simulate-research-query"
   ],
+  "real_tool_details": [
+    {
+      "name": "echo",
+      "description": "Echoes back the input string",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "desc": "Message to echo"
+        }
+      ],
+      "tokens": 96
+    },
+    {
+      "name": "get-annotated-message",
+      "description": "Demonstrates how annotations can be used to provide metadata about content.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "messageType",
+          "type": "string",
+          "required": true,
+          "desc": "Type of message to demonstrate different annotation patterns"
+        },
+        {
+          "name": "includeImage",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to include an example image"
+        }
+      ],
+      "tokens": 147
+    },
+    {
+      "name": "get-env",
+      "description": "Returns all environment variables, helpful for debugging MCP server configuration",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 88
+    },
+    {
+      "name": "get-resource-links",
+      "description": "Returns up to ten resource links that reference different types of resources",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "desc": "Number of resource links to return (1-10)"
+        }
+      ],
+      "tokens": 121
+    },
+    {
+      "name": "get-resource-reference",
+      "description": "Returns a resource reference that can be used by MCP clients",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "resourceId",
+          "type": "number",
+          "required": false,
+          "desc": "ID of the text resource to fetch"
+        }
+      ],
+      "tokens": 127
+    },
+    {
+      "name": "get-structured-content",
+      "description": "Returns structured content along with an output schema for client data validation",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "location",
+          "type": "string",
+          "required": true,
+          "desc": "Choose city"
+        }
+      ],
+      "tokens": 195
+    },
+    {
+      "name": "get-sum",
+      "description": "Returns the sum of two numbers",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "a",
+          "type": "number",
+          "required": true,
+          "desc": "First number"
+        },
+        {
+          "name": "b",
+          "type": "number",
+          "required": true,
+          "desc": "Second number"
+        }
+      ],
+      "tokens": 112
+    },
+    {
+      "name": "get-tiny-image",
+      "description": "Returns a tiny MCP logo image.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 86
+    },
+    {
+      "name": "gzip-file-as-resource",
+      "description": "Compresses a single file using gzip compression. Depending upon the selected output type, returns either the compressed data as a gzipped resource or a resource link, allowing it to be downloaded in a subsequent request during the current session.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Name of the output file"
+        },
+        {
+          "name": "data",
+          "type": "string",
+          "required": false,
+          "desc": "URL or data URI of the file content to compress"
+        },
+        {
+          "name": "outputType",
+          "type": "string",
+          "required": false,
+          "desc": "How the resulting gzipped file should be returned. 'resourceLink' returns a link to a resource that can be read later, '"
+        }
+      ],
+      "tokens": 247
+    },
+    {
+      "name": "toggle-simulated-logging",
+      "description": "Toggles simulated, random-leveled logging on or off.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 95
+    },
+    {
+      "name": "toggle-subscriber-updates",
+      "description": "Toggles simulated resource subscription updates on or off.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 90
+    },
+    {
+      "name": "trigger-long-running-operation",
+      "description": "Demonstrates a long running operation with progress updates.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "desc": "Duration of the operation in seconds"
+        },
+        {
+          "name": "steps",
+          "type": "number",
+          "required": false,
+          "desc": "Number of steps in the operation"
+        }
+      ],
+      "tokens": 128
+    },
+    {
+      "name": "simulate-research-query",
+      "description": "Simulates a deep research operation that gathers, analyzes, and synthesizes information. Demonstrates MCP task-based operations with progress through multiple stages. If 'ambiguous' is true and client supports elicitation, sends an elicitation request for clarification.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "topic",
+          "type": "string",
+          "required": true,
+          "desc": "The research topic to investigate"
+        },
+        {
+          "name": "ambiguous",
+          "type": "boolean",
+          "required": false,
+          "desc": "Simulate an ambiguous query that requires clarification (triggers input_required status)"
+        }
+      ],
+      "tokens": 174
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 7653,
   "exact_tokens": 1708,
   "tokenizer": "o200k_base",
   "approx_tokens": 1708,
   "readme_tool_count": null,
   "used_placeholder_env": null,
-  "command": "(cloud batch)",
+  "command": "npx -y @modelcontextprotocol/server-everything  [cloud]",
   "error": null,
-  "stderr": "Starting default (STDIO) server...\n",
+  "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T18:14:18.589Z",
       "ok": true,
       "phase": "done",
       "elapsed_ms": 423,
+      "real_tool_count": 13,
+      "schema_bytes": 7653,
+      "exact_tokens": 1708,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1708,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 537,
       "real_tool_count": 13,
       "schema_bytes": 7653,
       "exact_tokens": 1708,

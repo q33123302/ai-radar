@@ -2,11 +2,11 @@
   "slug": "slack--mcp-server",
   "repo": "slack/mcp-server",
   "first_probed_at": "2026-12-06T18:14:18.593Z",
-  "probed_at": "2026-12-06T18:14:18.593Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 619,
+  "elapsed_ms": 360,
   "real_tool_count": 8,
   "real_tool_names": [
     "slack_list_channels",
@@ -18,21 +18,214 @@
     "slack_get_users",
     "slack_get_user_profile"
   ],
+  "real_tool_details": [
+    {
+      "name": "slack_list_channels",
+      "description": "List public or pre-defined channels in the workspace with pagination",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum number of channels to return (default 100, max 200)"
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "desc": "Pagination cursor for next page of results"
+        }
+      ],
+      "tokens": 76
+    },
+    {
+      "name": "slack_post_message",
+      "description": "Post a new message to a Slack channel",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "required": true,
+          "desc": "The ID of the channel to post to"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": "The message text to post"
+        }
+      ],
+      "tokens": 70
+    },
+    {
+      "name": "slack_reply_to_thread",
+      "description": "Reply to a specific message thread in Slack",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "required": true,
+          "desc": "The ID of the channel containing the thread"
+        },
+        {
+          "name": "thread_ts",
+          "type": "string",
+          "required": true,
+          "desc": "The timestamp of the parent message in the format '1234567890.123456'. Timestamps in the format without the period can b"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": "The reply text"
+        }
+      ],
+      "tokens": 124
+    },
+    {
+      "name": "slack_add_reaction",
+      "description": "Add a reaction emoji to a message",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "required": true,
+          "desc": "The ID of the channel containing the message"
+        },
+        {
+          "name": "timestamp",
+          "type": "string",
+          "required": true,
+          "desc": "The timestamp of the message to react to"
+        },
+        {
+          "name": "reaction",
+          "type": "string",
+          "required": true,
+          "desc": "The name of the emoji reaction (without ::)"
+        }
+      ],
+      "tokens": 95
+    },
+    {
+      "name": "slack_get_channel_history",
+      "description": "Get recent messages from a channel",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "required": true,
+          "desc": "The ID of the channel"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Number of messages to retrieve (default 10)"
+        }
+      ],
+      "tokens": 73
+    },
+    {
+      "name": "slack_get_thread_replies",
+      "description": "Get all replies in a message thread",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "required": true,
+          "desc": "The ID of the channel containing the thread"
+        },
+        {
+          "name": "thread_ts",
+          "type": "string",
+          "required": true,
+          "desc": "The timestamp of the parent message in the format '1234567890.123456'. Timestamps in the format without the period can b"
+        }
+      ],
+      "tokens": 110
+    },
+    {
+      "name": "slack_get_users",
+      "description": "Get a list of all users in the workspace with their basic profile information",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "desc": "Pagination cursor for next page of results"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum number of users to return (default 100, max 200)"
+        }
+      ],
+      "tokens": 80
+    },
+    {
+      "name": "slack_get_user_profile",
+      "description": "Get detailed profile information for a specific user",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "user_id",
+          "type": "string",
+          "required": true,
+          "desc": "The ID of the user"
+        }
+      ],
+      "tokens": 51
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 3116,
   "exact_tokens": 681,
   "tokenizer": "o200k_base",
   "approx_tokens": 681,
   "readme_tool_count": null,
-  "used_placeholder_env": null,
-  "command": "(cloud batch)",
+  "used_placeholder_env": [
+    "SLACK_BOT_TOKEN",
+    "SLACK_TEAM_ID"
+  ],
+  "command": "npx -y @modelcontextprotocol/server-slack  [cloud]",
   "error": null,
-  "stderr": "npm warn deprecated @modelcontextprotocol/server-slack@2025.4.25: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.\nStarting Slack MCP Server...\nConnecting server to transport...\nSlack MCP Server running on stdio\nReceived ListToolsRequest\n",
+  "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T18:14:18.593Z",
       "ok": true,
       "phase": "done",
       "elapsed_ms": 619,
+      "real_tool_count": 8,
+      "schema_bytes": 3116,
+      "exact_tokens": 681,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 681,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 360,
       "real_tool_count": 8,
       "schema_bytes": 3116,
       "exact_tokens": 681,

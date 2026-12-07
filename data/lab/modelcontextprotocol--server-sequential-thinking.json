@@ -2,30 +2,100 @@
   "slug": "modelcontextprotocol--server-sequential-thinking",
   "repo": "modelcontextprotocol/server-sequential-thinking",
   "first_probed_at": "2026-12-06T08:22:15.975Z",
-  "probed_at": "2026-12-06T17:36:58.087Z",
-  "probe_count": 3,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 5,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 1690,
-  "serverInfo": {
-    "name": "sequential-thinking-server",
-    "version": "1.0.0",
-    "protocolVersion": "2025-06-18",
-    "hasTools": true
-  },
+  "elapsed_ms": 317,
   "real_tool_count": 1,
   "real_tool_names": [
     "sequentialthinking"
   ],
+  "real_tool_details": [
+    {
+      "name": "sequentialthinking",
+      "description": "A detailed tool for dynamic and reflective problem-solving through thoughts. This tool helps analyze problems through a flexible thinking process that can adapt and evolve. Each thought can build on, question, or revise previous insights as understanding deepens. When to use this tool: - Breaking down complex problems into steps - Planning and design with room for revision - Analysis that might ne",
+      "propCount": 9,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "thought",
+          "type": "string",
+          "required": true,
+          "desc": "Your current thinking step"
+        },
+        {
+          "name": "nextThoughtNeeded",
+          "type": [
+            "boolean",
+            "string"
+          ],
+          "required": true,
+          "desc": "Whether another thought step is needed"
+        },
+        {
+          "name": "thoughtNumber",
+          "type": "integer",
+          "required": true,
+          "desc": "Current thought number (numeric value, e.g., 1, 2, 3)"
+        },
+        {
+          "name": "totalThoughts",
+          "type": "integer",
+          "required": true,
+          "desc": "Estimated total thoughts needed (numeric value, e.g., 5, 10)"
+        },
+        {
+          "name": "isRevision",
+          "type": [
+            "boolean",
+            "string"
+          ],
+          "required": false,
+          "desc": "Whether this revises previous thinking"
+        },
+        {
+          "name": "revisesThought",
+          "type": "integer",
+          "required": false,
+          "desc": "Which thought is being reconsidered"
+        },
+        {
+          "name": "branchFromThought",
+          "type": "integer",
+          "required": false,
+          "desc": "Branching point thought number"
+        },
+        {
+          "name": "branchId",
+          "type": "string",
+          "required": false,
+          "desc": "Branch identifier"
+        },
+        {
+          "name": "needsMoreThoughts",
+          "type": [
+            "boolean",
+            "string"
+          ],
+          "required": false,
+          "desc": "If more thoughts are needed"
+        }
+      ],
+      "tokens": 1001
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 4642,
   "exact_tokens": 1003,
   "tokenizer": "o200k_base",
   "approx_tokens": 1003,
   "readme_tool_count": null,
   "used_placeholder_env": null,
-  "command": "npx -y @modelcontextprotocol/server-sequential-thinking",
+  "command": "npx -y @modelcontextprotocol/server-sequential-thinking  [cloud]",
   "error": null,
-  "stderr": "Sequential Thinking MCP Server running on stdio\n",
+  "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T08:22:15.975Z",
@@ -52,6 +122,30 @@
       "ok": true,
       "phase": "done",
       "elapsed_ms": 1690,
+      "real_tool_count": 1,
+      "schema_bytes": 4642,
+      "exact_tokens": 1003,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1003,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:23:42.627Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 294,
+      "real_tool_count": 1,
+      "schema_bytes": 4642,
+      "exact_tokens": 1003,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1003,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 317,
       "real_tool_count": 1,
       "schema_bytes": 4642,
       "exact_tokens": 1003,

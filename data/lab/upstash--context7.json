@@ -2,37 +2,113 @@
   "slug": "upstash--context7",
   "repo": "upstash/context7",
   "first_probed_at": "2026-12-06T17:34:21.354Z",
-  "probed_at": "2026-12-06T17:34:21.354Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 3,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 2267,
-  "serverInfo": {
-    "name": "Context7",
-    "version": "4.9.6",
-    "protocolVersion": "2025-06-18",
-    "hasTools": true
-  },
+  "elapsed_ms": 452,
   "real_tool_count": 2,
   "real_tool_names": [
     "resolve-library-id",
     "query-docs"
   ],
+  "real_tool_details": [
+    {
+      "name": "resolve-library-id",
+      "description": "Resolves a package/product name to a Context7-compatible library ID and returns matching libraries. You MUST call this function before 'Query Documentation' tool to obtain a valid Context7-compatible library ID UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query. Each result includes: - Library ID: Context7-compatible identifier (f",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "What to look up in the library's documentation. This is used to rank library results by relevance to what the user is tr"
+        },
+        {
+          "name": "libraryName",
+          "type": "string",
+          "required": true,
+          "desc": "Library name to search for and retrieve a Context7-compatible library ID. Use the official library name with proper punc"
+        }
+      ],
+      "tokens": 618
+    },
+    {
+      "name": "query-docs",
+      "description": "Retrieves and queries up-to-date documentation and code examples from Context7 for any programming library or framework. You must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query. Do not call this tool more",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "libraryId",
+          "type": "string",
+          "required": true,
+          "desc": "Exact Context7-compatible library ID (e.g., '/mongodb/docs', '/vercel/next.js', '/supabase/supabase') retrieved from 're"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "What to look up in the library's documentation, scoped to a single concept. Be specific and include relevant details, bu"
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "desc": "Programming language the user is writing code in, such as 'Python', 'TypeScript', 'Go', or 'C#'. Ranks code examples in "
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": false,
+          "desc": "Version of the library the user's project uses or the question names, as written there, such as '15.4.3', '^15.4.3' or '"
+        }
+      ],
+      "tokens": 607
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 5599,
   "exact_tokens": 1227,
   "tokenizer": "o200k_base",
   "approx_tokens": 1227,
   "readme_tool_count": 2,
   "used_placeholder_env": null,
-  "command": "npx -y @upstash/context7-mcp",
+  "command": "npx -y @upstash/context7-mcp  [cloud]",
   "error": null,
-  "stderr": "Context7 Documentation MCP Server v4.9.6 running on stdio\n",
+  "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T17:34:21.354Z",
       "ok": true,
       "phase": "done",
       "elapsed_ms": 2267,
+      "real_tool_count": 2,
+      "schema_bytes": 5599,
+      "exact_tokens": 1227,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1227,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:23:42.627Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 421,
+      "real_tool_count": 2,
+      "schema_bytes": 5599,
+      "exact_tokens": 1227,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1227,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 452,
       "real_tool_count": 2,
       "schema_bytes": 5599,
       "exact_tokens": 1227,

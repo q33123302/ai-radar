@@ -2,24 +2,108 @@
   "slug": "modelcontextprotocol--servers-time",
   "repo": "modelcontextprotocol/servers-time",
   "first_probed_at": "2026-12-07T06:14:53.267Z",
-  "probed_at": "2026-12-07T06:14:53.267Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 957,
+  "elapsed_ms": 438,
   "real_tool_count": 3,
   "real_tool_names": [
     "get_current_time",
     "convert_time",
     "get_time_ago"
   ],
+  "real_tool_details": [
+    {
+      "name": "get_current_time",
+      "description": "Get current time in a specific timezone",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "timezone",
+          "type": "string",
+          "required": false,
+          "desc": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Etc/"
+        }
+      ],
+      "tokens": 198
+    },
+    {
+      "name": "convert_time",
+      "description": "Convert time between timezones",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "source_timezone",
+          "type": "string",
+          "required": false,
+          "desc": "Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone"
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "required": true,
+          "desc": "Time to convert in 24-hour format (HH:MM)"
+        },
+        {
+          "name": "target_timezone",
+          "type": "string",
+          "required": false,
+          "desc": "Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezo"
+        }
+      ],
+      "tokens": 524
+    },
+    {
+      "name": "get_time_ago",
+      "description": "Get the time a given number of days, hours, minutes and seconds ago in a specific timezone",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "timezone",
+          "type": "string",
+          "required": false,
+          "desc": "IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Etc/"
+        },
+        {
+          "name": "days_ago",
+          "type": "integer",
+          "required": false,
+          "desc": "Whole days before now"
+        },
+        {
+          "name": "hours_ago",
+          "type": "integer",
+          "required": false,
+          "desc": "Whole hours before now"
+        },
+        {
+          "name": "minutes_ago",
+          "type": "integer",
+          "required": false,
+          "desc": "Whole minutes before now"
+        },
+        {
+          "name": "seconds_ago",
+          "type": "integer",
+          "required": false,
+          "desc": "Whole seconds before now"
+        }
+      ],
+      "tokens": 328
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 4291,
   "exact_tokens": 1052,
   "tokenizer": "o200k_base",
   "approx_tokens": 1052,
   "readme_tool_count": null,
   "used_placeholder_env": null,
-  "command": "uvx mcp-server-time",
+  "command": "uvx mcp-server-time  [cloud]",
   "error": null,
   "stderr": "",
   "notes": null,
@@ -29,6 +113,18 @@
       "ok": true,
       "phase": "done",
       "elapsed_ms": 957,
+      "real_tool_count": 3,
+      "schema_bytes": 4291,
+      "exact_tokens": 1052,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1052,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 438,
       "real_tool_count": 3,
       "schema_bytes": 4291,
       "exact_tokens": 1052,

@@ -2,11 +2,11 @@
   "slug": "tavily-ai--tavily-mcp",
   "repo": "tavily-ai/tavily-mcp",
   "first_probed_at": "2026-12-06T18:14:18.591Z",
-  "probed_at": "2026-12-06T18:14:18.591Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 379,
+  "elapsed_ms": 424,
   "real_tool_count": 5,
   "real_tool_names": [
     "tavily_search",
@@ -15,21 +15,336 @@
     "tavily_map",
     "tavily_research"
   ],
+  "real_tool_details": [
+    {
+      "name": "tavily_search",
+      "description": "Search the web for current information on any topic. Use for news, facts, or data beyond your knowledge cutoff. Returns snippets and source URLs.",
+      "propCount": 15,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Search query"
+        },
+        {
+          "name": "search_depth",
+          "type": "string",
+          "required": false,
+          "desc": "The depth of the search. 'basic' for generic results, 'advanced' for more thorough search, 'fast' for optimized low late"
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "required": false,
+          "desc": "The category of the search. This will determine which of our agents will be used for the search"
+        },
+        {
+          "name": "time_range",
+          "type": "string",
+          "required": false,
+          "desc": "The time range back from the current date to include in the search results"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "required": false,
+          "desc": "Will return all results after the specified start date. Required to be written in the format YYYY-MM-DD."
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "required": false,
+          "desc": "Will return all results before the specified end date. Required to be written in the format YYYY-MM-DD"
+        },
+        {
+          "name": "max_results",
+          "type": "number",
+          "required": false,
+          "desc": "The maximum number of search results to return"
+        },
+        {
+          "name": "include_images",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include a list of query-related images in the response"
+        },
+        {
+          "name": "include_image_descriptions",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include a list of query-related images and their descriptions in the response"
+        },
+        {
+          "name": "include_raw_content",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include the cleaned and parsed HTML content of each search result"
+        },
+        {
+          "name": "include_domains",
+          "type": "array",
+          "required": false,
+          "desc": "A list of domains to specifically include in the search results, if the user asks to search on specific sites set this t"
+        },
+        {
+          "name": "exclude_domains",
+          "type": "array",
+          "required": false,
+          "desc": "List of domains to specifically exclude, if the user asks to exclude a domain set this to the domain of the site"
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "required": false,
+          "desc": "Boost search results from a specific country. Must be a full country name (e.g., 'United States', 'Japan', 'Germany'). I"
+        },
+        {
+          "name": "include_favicon",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to include the favicon URL for each result"
+        },
+        {
+          "name": "exact_match",
+          "type": "boolean",
+          "required": false,
+          "desc": "Only return results containing the exact phrase(s) in quotes in your query"
+        }
+      ],
+      "tokens": 615
+    },
+    {
+      "name": "tavily_extract",
+      "description": "Extract content from URLs. Returns raw page content in markdown or text format.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "urls",
+          "type": "array",
+          "required": true,
+          "desc": "List of URLs to extract content from"
+        },
+        {
+          "name": "extract_depth",
+          "type": "string",
+          "required": false,
+          "desc": "Use 'advanced' for LinkedIn, protected sites, or tables/embedded content"
+        },
+        {
+          "name": "include_images",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include images from pages"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "Output format"
+        },
+        {
+          "name": "include_favicon",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include favicon URLs"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Query to rerank content chunks by relevance"
+        }
+      ],
+      "tokens": 178
+    },
+    {
+      "name": "tavily_crawl",
+      "description": "Crawl a website starting from a URL. Extracts content from pages with configurable depth and breadth.",
+      "propCount": 11,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": "The root URL to begin the crawl"
+        },
+        {
+          "name": "max_depth",
+          "type": "integer",
+          "required": false,
+          "desc": "Max depth of the crawl. Defines how far from the base URL the crawler can explore."
+        },
+        {
+          "name": "max_breadth",
+          "type": "integer",
+          "required": false,
+          "desc": "Max number of links to follow per level of the tree (i.e., per page)"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Total number of links the crawler will process before stopping"
+        },
+        {
+          "name": "instructions",
+          "type": "string",
+          "required": false,
+          "desc": "Natural language instructions for the crawler. Instructions specify which types of pages the crawler should return."
+        },
+        {
+          "name": "select_paths",
+          "type": "array",
+          "required": false,
+          "desc": "Regex patterns to select only URLs with specific path patterns (e.g., /docs/.*, /api/v1.*)"
+        },
+        {
+          "name": "select_domains",
+          "type": "array",
+          "required": false,
+          "desc": "Regex patterns to restrict crawling to specific domains or subdomains (e.g., ^docs\\.example\\.com$)"
+        },
+        {
+          "name": "allow_external",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to return external links in the final response"
+        },
+        {
+          "name": "extract_depth",
+          "type": "string",
+          "required": false,
+          "desc": "Advanced extraction retrieves more data, including tables and embedded content, with higher success but may increase lat"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "The format of the extracted web page content. markdown returns content in markdown format. text returns plain text and m"
+        },
+        {
+          "name": "include_favicon",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to include the favicon URL for each result"
+        }
+      ],
+      "tokens": 412
+    },
+    {
+      "name": "tavily_map",
+      "description": "Map a website's structure. Returns a list of URLs found starting from the base URL.",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": "The root URL to begin the mapping"
+        },
+        {
+          "name": "max_depth",
+          "type": "integer",
+          "required": false,
+          "desc": "Max depth of the mapping. Defines how far from the base URL the crawler can explore"
+        },
+        {
+          "name": "max_breadth",
+          "type": "integer",
+          "required": false,
+          "desc": "Max number of links to follow per level of the tree (i.e., per page)"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Total number of links the crawler will process before stopping"
+        },
+        {
+          "name": "instructions",
+          "type": "string",
+          "required": false,
+          "desc": "Natural language instructions for the crawler"
+        },
+        {
+          "name": "select_paths",
+          "type": "array",
+          "required": false,
+          "desc": "Regex patterns to select only URLs with specific path patterns (e.g., /docs/.*, /api/v1.*)"
+        },
+        {
+          "name": "select_domains",
+          "type": "array",
+          "required": false,
+          "desc": "Regex patterns to restrict crawling to specific domains or subdomains (e.g., ^docs\\.example\\.com$)"
+        },
+        {
+          "name": "allow_external",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to return external links in the final response"
+        }
+      ],
+      "tokens": 288
+    },
+    {
+      "name": "tavily_research",
+      "description": "Perform comprehensive research on a given topic or question. Use this tool when you need to gather information from multiple sources to answer a question or complete a task. Returns a detailed response based on the research findings. Rate limit: 20 requests per minute.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "input",
+          "type": "string",
+          "required": true,
+          "desc": "A comprehensive description of the research task"
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "desc": "Defines the degree of depth of the research. 'mini' is good for narrow tasks with few subtopics. 'pro' is good for broad"
+        }
+      ],
+      "tokens": 158
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 7694,
   "exact_tokens": 1653,
   "tokenizer": "o200k_base",
   "approx_tokens": 1653,
   "readme_tool_count": null,
-  "used_placeholder_env": null,
-  "command": "(cloud batch)",
+  "used_placeholder_env": [
+    "TAVILY_API_KEY"
+  ],
+  "command": "npx -y tavily-mcp  [cloud]",
   "error": null,
-  "stderr": "Tavily MCP server running on stdio\n",
+  "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T18:14:18.591Z",
       "ok": true,
       "phase": "done",
       "elapsed_ms": 379,
+      "real_tool_count": 5,
+      "schema_bytes": 7694,
+      "exact_tokens": 1653,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1653,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 424,
       "real_tool_count": 5,
       "schema_bytes": 7694,
       "exact_tokens": 1653,

@@ -2,32 +2,155 @@
   "slug": "exa-labs--exa-mcp-server",
   "repo": "exa-labs/exa-mcp-server",
   "first_probed_at": "2026-12-06T18:14:18.591Z",
-  "probed_at": "2026-12-06T18:14:18.591Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 362,
+  "elapsed_ms": 382,
   "real_tool_count": 3,
   "real_tool_names": [
     "web_search_exa",
     "web_fetch_exa",
     "agent_run"
   ],
+  "real_tool_details": [
+    {
+      "name": "web_search_exa",
+      "description": "Search the web for any topic and get clean, ready-to-use content. Best for: Finding current information, news, facts, people, companies, or answering questions about any topic. Returns: Clean text content from top search results. Query tips: describe the ideal page, not keywords. \"blog post comparing React and Vue performance\" not \"React vs Vue\". Use category:people / category:company to search th",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Natural language search query. Should be a semantically rich description of the ideal page, not just keywords. Optionall"
+        },
+        {
+          "name": "numResults",
+          "type": "number",
+          "required": false,
+          "desc": "Number of search results to return (default: 10)."
+        }
+      ],
+      "tokens": 294
+    },
+    {
+      "name": "web_fetch_exa",
+      "description": "Read a webpage's full content as clean markdown. Use after web_search_exa when highlights are insufficient or to read any URL. Best for: Extracting full content from known URLs. Batch multiple URLs in one call. Returns: Clean text content and metadata from the page(s).",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "urls",
+          "type": "array",
+          "required": true,
+          "desc": "URLs to read. Batch multiple URLs in one call."
+        },
+        {
+          "name": "maxCharacters",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum characters to extract per page (default: 3000)"
+        }
+      ],
+      "tokens": 201
+    },
+    {
+      "name": "agent_run",
+      "description": "Start or resume an Exa Agent run for multi-step research, list-building, or enrichment. Use it instead of running many searches yourself when a task needs multiple searches, cross-source verification, or a structured table of results. Long-running: returns a run ID; resume with runId when the tool reports the run is still running. Not for a single question or lookup or reading a known URL. An inte",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Natural-language research or enrichment objective. Provide query or runId, not both."
+        },
+        {
+          "name": "runId",
+          "type": "string",
+          "required": false,
+          "desc": "ID returned by an earlier call. Use it to check or continue waiting for the same run. Do not start a duplicate run."
+        },
+        {
+          "name": "systemPrompt",
+          "type": "string",
+          "required": false,
+          "desc": "System-level guidance for the Agent."
+        },
+        {
+          "name": "outputSchema",
+          "type": "object",
+          "required": false,
+          "desc": "JSON Schema describing the desired research output. Prefer a top-level object with bounded arrays and source/evidence fi"
+        },
+        {
+          "name": "input",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "dataSources",
+          "type": "array",
+          "required": false,
+          "desc": "Exa Connect providers to enable for this run."
+        },
+        {
+          "name": "previousRunId",
+          "type": "string",
+          "required": false,
+          "desc": "ID of a completed prior run to use as context for a new run."
+        },
+        {
+          "name": "effort",
+          "type": "string",
+          "required": false,
+          "desc": "Agent effort level. Defaults to low."
+        },
+        {
+          "name": "budget",
+          "type": "object",
+          "required": false,
+          "desc": "Per-run spend and duration limits for the metered auto and ultra efforts. Set it when the user names a cost or time limi"
+        }
+      ],
+      "tokens": 1003
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 6633,
   "exact_tokens": 1500,
   "tokenizer": "o200k_base",
   "approx_tokens": 1500,
   "readme_tool_count": null,
-  "used_placeholder_env": null,
-  "command": "(cloud batch)",
+  "used_placeholder_env": [
+    "EXA_API_KEY"
+  ],
+  "command": "npx -y exa-mcp-server  [cloud]",
   "error": null,
   "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T18:14:18.591Z",
       "ok": true,
       "phase": "done",
       "elapsed_ms": 362,
+      "real_tool_count": 3,
+      "schema_bytes": 6633,
+      "exact_tokens": 1500,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1500,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 382,
       "real_tool_count": 3,
       "schema_bytes": 6633,
       "exact_tokens": 1500,

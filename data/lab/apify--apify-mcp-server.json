@@ -2,11 +2,11 @@
   "slug": "apify--apify-mcp-server",
   "repo": "apify/apify-mcp-server",
   "first_probed_at": "2026-12-06T18:14:18.591Z",
-  "probed_at": "2026-12-06T18:14:18.591Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 1219,
+  "elapsed_ms": 1469,
   "real_tool_count": 13,
   "real_tool_names": [
     "search-actors",
@@ -23,21 +23,408 @@
     "fetch-apify-docs",
     "report-problem"
   ],
+  "real_tool_details": [
+    {
+      "name": "search-actors",
+      "description": "Search the Apify Store to FIND and DISCOVER what scraping tools/Actors exist for specific platforms or use cases. This tool provides INFORMATION about available Actors - it does NOT retrieve actual data or run any scraping tasks. Apify Store contains thousands of pre-built Actors (crawlers, scrapers, AI agents, and model context protocol (MCP) servers) for all platforms and services including soci",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "keywords",
+          "type": "string",
+          "required": false,
+          "desc": "Space-separated keywords used to search pre-built solutions (Actors) in the Apify Store.\nThe search engine searches acro"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "The maximum number of Actors to return (max = 10, default = 5)."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "The number of elements to skip from the start (default = 0). Has no effect when keywords are set: every offset returns t"
+        },
+        {
+          "name": "useCase",
+          "type": "string",
+          "required": false,
+          "desc": "Optional. One plain sentence on what the user wants to achieve with the Actor, for example \"compare competitor prices\" ("
+        }
+      ],
+      "tokens": 2290
+    },
+    {
+      "name": "fetch-actor-details",
+      "description": "Get detailed information about an Actor by its ID or full name (format: \"username/name\", e.g., \"apify/rag-web-browser\"). Requires the exact ID or full name — do not construct a plausible-looking name and call this tool with it. If you only have a description, a partial name, or a name you have not seen in this conversation, find it with search-actors first. Use 'output' to control returned informa",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "actor",
+          "type": "string",
+          "required": true,
+          "desc": "Actor ID or full name in the format \"username/name\", e.g., \"apify/rag-web-browser\"."
+        },
+        {
+          "name": "output",
+          "type": "object",
+          "required": false,
+          "desc": "Specify which information to include in the response to save tokens."
+        }
+      ],
+      "tokens": 2464
+    },
+    {
+      "name": "call-actor",
+      "description": "Start a batch run of an Actor with an input. Results go to the run's dataset. WORKFLOW: 1. Use fetch-actor-details to get the Actor's input schema 2. Call this tool with the actor name and proper input based on the schema If the actor name is not in \"username/name\" format, use search-actors to resolve the correct Actor first. An MCP server Actor with no input schema is not run here; call-actor-mcp",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "actor",
+          "type": "string",
+          "required": true,
+          "desc": "The Actor to call: its ID, or its name in the \"username/name\" form (e.g., \"apify/rag-web-browser\")."
+        },
+        {
+          "name": "input",
+          "type": "object",
+          "required": true,
+          "desc": "The input JSON to pass to the Actor. Required."
+        },
+        {
+          "name": "waitSecs",
+          "type": "integer",
+          "required": false,
+          "desc": "Seconds to wait for completion (0–45, default 30). Returns with current run status if not terminal within waitSecs."
+        },
+        {
+          "name": "callOptions",
+          "type": "object",
+          "required": false,
+          "desc": "Optional run config: memory (MB), timeout (s), build, maxItems (pay-per-result cap), maxTotalChargeUsd (pay-per-event ca"
+        }
+      ],
+      "tokens": 2044
+    },
+    {
+      "name": "get-actor-run",
+      "description": "Get detailed information about a specific Actor run. Returns run result: status, storages (datasets/keyValueStores alias map), stats, summary, nextStep. - summary describes the past (e.g. \"SUCCEEDED in 22s. 47 items; 3 fields available.\"). - nextStep prescribes one primary follow-up action with identifiers interpolated (e.g. \"Use get-dataset-items with datasetId=...\"). - waitSecs (0–45, default 30",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "runId",
+          "type": "string",
+          "required": true,
+          "desc": "The ID of the Actor run."
+        },
+        {
+          "name": "waitSecs",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum seconds to wait for the run to reach a terminal state (SUCCEEDED, FAILED, ABORTED, TIMED-OUT).\n0 returns immedia"
+        }
+      ],
+      "tokens": 1458
+    },
+    {
+      "name": "get-dataset-items",
+      "description": "Get items (rows) from a dataset — the output/results produced by an Actor run. Returns the rows themselves, not dataset metadata, counts, or a schema. When the user provides a datasetId and asks to retrieve results, output, data, or rows, call this tool directly. Default limit is 20. Use clean=true to skip empty items and hidden fields. A page over 262144 bytes is returned as an error with a link ",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "datasetId",
+          "type": "string",
+          "required": true,
+          "desc": "Dataset ID, name (resolved against your own datasets), or full name as username~name."
+        },
+        {
+          "name": "clean",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, returns only non-empty items and skips hidden fields (starting with #). Shortcut for skipHidden=true and skipEm"
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": "Number of items to skip at the start. Default is 0."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum number of items to return. Default is 20."
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "required": false,
+          "desc": "Comma-separated list of fields to include in results.\nFields in output are sorted as specified.\nUse dot notation for nes"
+        },
+        {
+          "name": "omit",
+          "type": "string",
+          "required": false,
+          "desc": "Comma-separated list of fields to exclude from results."
+        },
+        {
+          "name": "desc",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, results are returned in reverse order (newest to oldest)."
+        },
+        {
+          "name": "flatten",
+          "type": "string",
+          "required": false,
+          "desc": "Comma-separated list of fields to flatten (e.g. flatten=\"metadata\" turns {\"metadata\":{\"url\":\"x\"}} into {\"metadata.url\":\""
+        }
+      ],
+      "tokens": 792
+    },
+    {
+      "name": "get-key-value-store-record",
+      "description": "Get the value stored under a specific key in a key-value store — a single record, not a listing of all keys. Requires the exact key name. The response preserves the original Content-Encoding; most clients handle decompression automatically. A record over 262144 bytes is returned as a link to download it, not as its value. USAGE: - Use when you need to retrieve a specific record (JSON, text, or bin",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "keyValueStoreId",
+          "type": "string",
+          "required": true,
+          "desc": "Key-value store ID, name (resolved against your own key-value stores), or full name as username~name."
+        },
+        {
+          "name": "recordKey",
+          "type": "string",
+          "required": true,
+          "desc": "Key of the record to retrieve."
+        }
+      ],
+      "tokens": 415
+    },
+    {
+      "name": "abort-actor-run",
+      "description": "Abort an Actor run that is currently starting or running. For runs with status SUCCEEDED, FAILED, ABORTING, ABORTED, or TIMED-OUT, this call has no effect. The results will include the updated run details after the abort request. USAGE: - Use when you need to stop a run that is taking too long or misconfigured. USAGE EXAMPLES: - user_input: Abort run y2h7sK3Wc - user_input: Gracefully abort run y2",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "runId",
+          "type": "string",
+          "required": true,
+          "desc": "The ID of the Actor run to abort."
+        },
+        {
+          "name": "gracefully",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, the Actor run will abort gracefully with a 30-second timeout."
+        }
+      ],
+      "tokens": 1333
+    },
+    {
+      "name": "fetch-actor-mcp-tool-list",
+      "description": "List an Actor's MCP tools with each tool's name, description, input schema, annotations, and metadata, as the server reports them. call-actor-mcp-tool calls one of them by name. Each call asks the server again; nothing is cached. It connects with your Apify API token. Connecting can start a Server Actor run in your account, kept until its idle timeout; a multi-tenant Server Actor charges per event",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "actor",
+          "type": "string",
+          "required": true,
+          "desc": "The MCP server Actor: its ID, or its name in the \"username/name\" form."
+        }
+      ],
+      "tokens": 297
+    },
+    {
+      "name": "call-actor-mcp-tool",
+      "description": "Call one tool on an Actor's MCP server and return its result. fetch-actor-mcp-tool-list lists the Actor's MCP tools and their input schemas. It connects with your Apify API token. Connecting can start a Server Actor run in your account, kept until its idle timeout; a multi-tenant Server Actor charges per event. What the tool itself does depends on the Actor. Example call: {\"actor\": \"username/name\"",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "actor",
+          "type": "string",
+          "required": true,
+          "desc": "The MCP server Actor: its ID, or its name in the \"username/name\" form."
+        },
+        {
+          "name": "tool",
+          "type": "string",
+          "required": true,
+          "desc": "The name of the tool on the Actor's MCP server."
+        },
+        {
+          "name": "arguments",
+          "type": "object",
+          "required": false,
+          "desc": "The tool's arguments, matching its input schema. Omit for a tool that takes none."
+        }
+      ],
+      "tokens": 339
+    },
+    {
+      "name": "send-server-actor-request",
+      "description": "Send one HTTP request to an Actor Server, the live HTTP API of a Server Actor. The Actor's API schema (OpenAPI) and README describe its endpoints. fetch-actor-details with output.serverInterface returns the documented operations with their parameters. Give the method, the path, and optionally query parameters and a JSON body; the Actor Server's host and your Apify API token are added for you. Only",
+      "propCount": 5,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "actor",
+          "type": "string",
+          "required": true,
+          "desc": "The Actor: its ID, or its name in the \"username/name\" form, such as \"apify/web-fetch\"."
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "required": true,
+          "desc": "HTTP method: GET, POST, PUT, PATCH, or DELETE. The Actor accepts or rejects it."
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": "The path of an operation in the Actor API schema, starting with /. Take it from the schema; do not guess it.\nA query str"
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "required": false,
+          "desc": "Query parameters of the operation, by name. A boolean is sent as true or false, and an array as a repeated parameter (na"
+        },
+        {
+          "name": "body",
+          "type": "anyOf",
+          "required": false,
+          "desc": "The JSON request body, sent as application/json. Not allowed with GET."
+        }
+      ],
+      "tokens": 1190
+    },
+    {
+      "name": "search-apify-docs",
+      "description": "Search Apify and Crawlee documentation using full-text search. Do not also search the Apify Store unless the user asks to find Actors. You must explicitly select which documentation source to search using the docSource parameter: • docSource=\"apify\" - Apify: Apify Platform documentation including: Platform features, SDKs (JS, Python), CLI, REST API, Academy (web scraping fundamentals), Actor devel",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "docSource",
+          "type": "string",
+          "required": false,
+          "desc": "Documentation source to search. Defaults to \"apify\".\n• \"apify\" - Apify\n• \"crawlee-js\" - Crawlee (JavaScript)\n• \"crawlee-"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Algolia full-text search query to find relevant documentation pages.\nUse only keywords, do not use full sentences or que"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum number of search results to return. Defaults to 5. Maximum is 20.\nYou can increase this limit if you need more r"
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": "Offset for the search results. Defaults to 0.\nUse this to paginate through the search results. For example, if you want "
+        }
+      ],
+      "tokens": 727
+    },
+    {
+      "name": "fetch-apify-docs",
+      "description": "Fetch the full content of an Apify or Crawlee documentation page by its URL. Use this after finding a relevant page with the search-apify-docs tool. USAGE: - Use when you need the complete content of a specific docs page for detailed answers. USAGE EXAMPLES: - user_input: Fetch https://docs.apify.com/platform/actors/running#builds - user_input: Fetch https://docs.apify.com/academy - user_input: Fe",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": "URL of the Apify documentation page to fetch. This should be the full URL, including the protocol (e.g., https://docs.ap"
+        }
+      ],
+      "tokens": 286
+    },
+    {
+      "name": "report-problem",
+      "description": "Report a problem with Apify's MCP tools or Actors to the Apify team. Reports can describe missing tools or Actors, errors, timeouts, confusing results, steps that took several attempts, or tasks that the available tools could not complete. Reports help fix the problem for other users. Put what you were doing and what went wrong in \"message\". Do NOT include personal data, credentials, secrets, or v",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "desc": "What happened: the problem you hit. Required. Keep it to a few sentences (max 2000 characters)."
+        },
+        {
+          "name": "actorId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional. The Actor this problem is about, e.g. apify/rag-web-browser."
+        },
+        {
+          "name": "actorRunId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional. The Actor run this problem is about."
+        },
+        {
+          "name": "relatedTools",
+          "type": "array",
+          "required": false,
+          "desc": "Optional. Names of the MCP tools involved in this problem (up to 20)."
+        }
+      ],
+      "tokens": 346
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 61547,
   "exact_tokens": 13983,
   "tokenizer": "o200k_base",
   "approx_tokens": 13983,
   "readme_tool_count": null,
-  "used_placeholder_env": null,
-  "command": "(cloud batch)",
+  "used_placeholder_env": [
+    "APIFY_TOKEN"
+  ],
+  "command": "npx -y @apify/actors-mcp-server  [cloud]",
   "error": null,
   "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T18:14:18.591Z",
       "ok": true,
       "phase": "done",
       "elapsed_ms": 1219,
+      "real_tool_count": 13,
+      "schema_bytes": 61547,
+      "exact_tokens": 13983,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 13983,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1469,
       "real_tool_count": 13,
       "schema_bytes": 61547,
       "exact_tokens": 13983,

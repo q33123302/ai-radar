@@ -2,24 +2,21 @@
   "slug": "firecrawl--firecrawl-mcp-server",
   "repo": "firecrawl/firecrawl-mcp-server",
   "first_probed_at": "2026-12-06T08:08:50.440Z",
-  "probed_at": "2026-12-06T17:36:49.451Z",
-  "probe_count": 2,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 4,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 1874,
-  "serverInfo": {
-    "name": "firecrawl-fastmcp",
-    "version": "3.42.0",
-    "protocolVersion": "2025-06-18",
-    "hasTools": true
-  },
-  "real_tool_count": 28,
+  "elapsed_ms": 476,
+  "real_tool_count": 34,
   "real_tool_names": [
     "firecrawl_scrape",
     "firecrawl_map",
     "firecrawl_search",
     "alexandria_library_search",
     "alexandria_library_read",
+    "firecrawl_save_skill",
+    "firecrawl_search_feedback",
+    "firecrawl_feedback",
     "firecrawl_crawl",
     "firecrawl_check_crawl_status",
     "firecrawl_agent",
@@ -42,17 +39,1730 @@
     "firecrawl_research_lookup_protein",
     "firecrawl_developer_search",
     "firecrawl_gov_search",
+    "people_company_search",
+    "people_company_enrich",
+    "jobs_search",
     "firecrawl_credit_usage"
   ],
-  "schema_bytes": 98311,
-  "exact_tokens": 22055,
+  "real_tool_details": [
+    {
+      "name": "firecrawl_scrape",
+      "description": "Scrape one URL and return its content: markdown by default, or HTML, links, screenshots, branding data, or a targeted answer. Use it when the request identifies a page and needs its content or defined fields: the user gives a URL or names a page or PDF and wants it read or summarized, or wants prices, specs, contact details or a table from it. Use `firecrawl_search` when additional web sources are",
+      "propCount": 25,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "formats",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "queryOptions",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "screenshotOptions",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "parsers",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "pdfOptions",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "onlyMainContent",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "redactPII",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "includeTags",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "excludeTags",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "waitFor",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "actions",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "mobile",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "skipTlsVerification",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "removeBase64Images",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "location",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "storeInCache",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "zeroDataRetention",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxAge",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "lockdown",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "proxy",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "profile",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "desc": "Execution timeout in milliseconds."
+        },
+        {
+          "name": "toolDetail",
+          "type": "string",
+          "required": false,
+          "desc": "Domain discovery detail, summary by default; compact returns provider/capability/description, full includes contracts."
+        },
+        {
+          "name": "domainTools",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include domain-matched Alexandria tools for the page in tools on the returned document."
+        }
+      ],
+      "tokens": 1805
+    },
+    {
+      "name": "firecrawl_map",
+      "description": "Enumerate URLs indexed under one website through Firecrawl without fetching each page's content. Use this when the request asks for a site's URL inventory, when several relevant pages must be located, or when the desired page URL is unknown. An optional `search` term narrows the URL list, while sitemap, subdomain, query-parameter, and result-limit options control coverage. `url` may omit the schem",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sitemap",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "includeSubdomains",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ignoreQueryParameters",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 396
+    },
+    {
+      "name": "firecrawl_search",
+      "description": "Use this when you need current or specific information from the web: recent events, latest releases and versions, prices, people and companies, statistics, or any fact that may have changed since your training data or that you are not sure of. Returns ranked results with query-relevant highlights; each web result is a title, URL, and description. Operators include quoted phrases, `-term`, `site:ho",
+      "propCount": 14,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "toolDetail",
+          "type": "string",
+          "required": false,
+          "desc": "Compact by default. Compact returns only provider, capability and description; full includes contracts. Read a selected "
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Query for web and semantic tool discovery. Operators include quoted phrases, `-term`, `site:host`, `inurl:term`, `intitl"
+        },
+        {
+          "name": "domainTools",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include domain-matched tools for result URLs. Defaults to true when Alexandria is combined with web, news or images; sem"
+        },
+        {
+          "name": "highlights",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return query-relevant page excerpts for web and news results when available (default). Highlights appear in web `descrip"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "tbs",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "filter",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "includeDomains",
+          "type": "array",
+          "required": false,
+          "desc": "Hostnames to restrict results to. Mutually exclusive with excludeDomains."
+        },
+        {
+          "name": "excludeDomains",
+          "type": "array",
+          "required": false,
+          "desc": "Hostnames to leave out of results. Mutually exclusive with includeDomains."
+        },
+        {
+          "name": "sources",
+          "type": "array",
+          "required": false,
+          "desc": "Search sources; authenticated sessions default to web + alexandria, keyless sessions to web only. Authenticated searches"
+        },
+        {
+          "name": "categories",
+          "type": "array",
+          "required": false,
+          "desc": "Limit results to specific source types. `research` restricts ordinary web results to research-affiliated websites and re"
+        },
+        {
+          "name": "enterprise",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scrapeOptions",
+          "type": "object",
+          "required": false,
+          "desc": "Fetches the full page of every web result in the same call, and each fetched result is billed as a scrape. Leave it unse"
+        }
+      ],
+      "tokens": 2356
+    },
+    {
+      "name": "alexandria_library_search",
+      "description": "Find the data source for the task first: `grep -ril \"<word>\" /library` lists the capabilities that cover it. For a specific workflow a skill may cover (prospect lists, pre-call briefs), `cat /library/skills/search/<words>` with two or three distinctive words, e.g. investor-list, not generic ones like research. Keyword matching lists any skill sharing a word: cat one only if it fits, else none cove",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "command",
+          "type": "string",
+          "required": true,
+          "desc": "Shell command to run inside the read-only library, e.g. `grep -ril \"rental\" /library | head -20`."
+        }
+      ],
+      "tokens": 846
+    },
+    {
+      "name": "alexandria_library_read",
+      "description": "Run capabilities of Alexandria data providers and return their typed, sourced records: one, or up to ten in one call when a task needs several lookups. Alexandria is Firecrawl's library of data providers across companies, people, jobs, finance and filings, public records and government spending, real estate, places and restaurants, retail and prices, package registries and developer data, news, re",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "calls",
+          "type": "array",
+          "required": true,
+          "desc": "The capabilities to run, 1-10, each {provider, capability, options}. Results come back in the same order."
+        },
+        {
+          "name": "requestId",
+          "type": "string",
+          "required": false,
+          "desc": "Idempotency key bound to one execution payload. Generated when omitted and returned with the result."
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "desc": "Execution timeout in milliseconds."
+        }
+      ],
+      "tokens": 1155
+    },
+    {
+      "name": "firecrawl_save_skill",
+      "description": "Create or change one of the user's team skills: instructions an agent follows, naming capabilities as @provider/capability. Without id, creates one: write name, description and body, or copy a skill under /library/skills with from (its id: <id> for /library/skills/firecrawl/<id>, team:<slug> for /library/skills/team/<slug>); fields you also give override the copy, and a library skill copies its SK",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "desc": "Update: the team:<slug> skill to change. Omit to create a skill."
+        },
+        {
+          "name": "baseVersion",
+          "type": "integer",
+          "required": false,
+          "desc": "Update, required: the version: in the skill's SKILL.md. A skill changed since is refused with conflict: read it again an"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": false,
+          "desc": "Create: the skill to copy, by id: <id> for /library/skills/firecrawl/<id>, team:<slug> for /library/skills/team/<slug>. "
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Skill name; required to create without from."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "desc": "When to use the skill; required to create without from."
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "desc": "The instructions in full, in Markdown; required to create without from. Reference capabilities as @provider/capability."
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "required": false,
+          "desc": "Create: lowercase words joined by hyphens; defaults to one made from the name."
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "required": false,
+          "desc": "Update: turn the skill on or off."
+        },
+        {
+          "name": "discoverable",
+          "type": "boolean",
+          "required": false,
+          "desc": "Update: whether /library/skills/INDEX lists it."
+        }
+      ],
+      "tokens": 1202
+    },
+    {
+      "name": "firecrawl_search_feedback",
+      "description": "Records schema-validated quality feedback for a prior `firecrawl_search` UUID `searchId`. A `good` rating requires a valuable result or a valuable source, `partial` either of those or at least one `missingContent` entry, and `bad` at least one `missingContent` entry or a query suggestion; caps are 50 `valuableResults`, 50 `valuableSources`, and 20 `missingContent` entries. Eligibility is limited t",
+      "propCount": 6,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "searchId",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "rating",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "valuableSources",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "valuableResults",
+          "type": "array",
+          "required": false,
+          "desc": "Every result that was actually useful, copied from the `source` and `position` stamped on each result. Each group is num"
+        },
+        {
+          "name": "missingContent",
+          "type": "array",
+          "required": false,
+          "desc": "Array of specific pieces of content the agent expected to find but did not. One entry per distinct topic. Each entry has"
+        },
+        {
+          "name": "querySuggestions",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 1199
+    },
+    {
+      "name": "firecrawl_feedback",
+      "description": "Submit concise quality feedback for a completed search, scrape, parse, or map job. Provide the endpoint, job ID, rating, and relevant issue codes or small contextual fields; omit large page contents and raw outputs. For an Alexandria session, set endpoint to `alexandria`, omit jobId, and provide requestedWebsite (url and requestedFunctionality), objective, rationale, and rating. objective is the u",
+      "propCount": 18,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "endpoint",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "jobId",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "requestedWebsite",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "rationale",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "objective",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "providerFeedback",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "capabilityFeedback",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "callRatings",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "rating",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "issues",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "tags",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "valuableSources",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "missingContent",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "querySuggestions",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "pageNumbers",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "metadata",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 1582
+    },
+    {
+      "name": "firecrawl_crawl",
+      "description": "Start a multi-page crawl at a website URL, poll it to a terminal state, and return the final status and collected data. Scope can be bounded with include/exclude paths, depth, page limit, subdomain/external-link controls, sitemap handling, delay, and scrape options. Crawl results can be large; use conservative limits when full-site coverage is unnecessary. Webhooks and interactive scrape actions a",
+      "propCount": 18,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "excludePaths",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "includePaths",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxDiscoveryDepth",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sitemap",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "allowExternalLinks",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "allowSubdomains",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "crawlEntireDomain",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxConcurrency",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "webhook",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "webhookHeaders",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "deduplicateSimilarURLs",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ignoreQueryParameters",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "zeroDataRetention",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scrapeOptions",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 1222
+    },
+    {
+      "name": "firecrawl_check_crawl_status",
+      "description": "Retrieve the current status, progress, and available results for an existing crawl ID. This only reads Firecrawl job state and does not start or modify the crawl.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 396
+    },
+    {
+      "name": "firecrawl_agent",
+      "description": "Run web research that returns structured data when the URLs are not known or the answer spans several sites. Describe the fields you need in `prompt`, optionally pass a JSON `schema` and seed `urls`, and the research agent searches, navigates, reads pages, and returns JSON assembled across sources. Use it to research an entity plus its fields (founders, pricing, contact details), to build lists an",
+      "propCount": 10,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "urls",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "schema",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "effort",
+          "type": "string",
+          "required": false,
+          "desc": "Reasoning budget for the agent task."
+        },
+        {
+          "name": "maxCredits",
+          "type": "integer",
+          "required": false,
+          "desc": "Spending limit in credits for this run. Defaults to 2500 on the API."
+        },
+        {
+          "name": "strictConstrainToURLs",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, agent will only visit URLs provided in the urls array."
+        },
+        {
+          "name": "threadId",
+          "type": "string",
+          "required": false,
+          "desc": "Continue this thread: the threadId from an earlier firecrawl_agent or firecrawl_agent_status result. Omit to start a new"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "\"extract\" (default) returns the complete structured result every turn. \"chat\" lets a follow-up that asks no new data get"
+        },
+        {
+          "name": "exchange",
+          "type": "object",
+          "required": false,
+          "desc": "Alexandria provider settings for this turn, forwarded as the request's exchange object."
+        },
+        {
+          "name": "zeroDataRetention",
+          "type": "boolean",
+          "required": false,
+          "desc": "Run with zero data retention. Requires an eligible authenticated account with Zero Data Retention enabled for both scrap"
+        }
+      ],
+      "tokens": 1755
+    },
+    {
+      "name": "firecrawl_agent_status",
+      "description": "Retrieve progress or final results for a `firecrawl_agent` job ID. A `processing` response is non-terminal and does not contain the final research result. Check again after 15–30 seconds until the status is `completed` or `failed`; a typical research run takes one to three minutes and complex jobs can take longer. If the job cannot finish within the task's available time, use `firecrawl_search` an",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 804
+    },
+    {
+      "name": "firecrawl_interact",
+      "description": "Open or reuse a live browser session to navigate a page, click controls, fill and submit forms, or run browser code. Provide either `url` (the scheme may be omitted) or `scrapeId`, and either a natural-language `prompt` or executable `code`; code can run as Bash, Python, or Node with a bounded timeout. The session runs in an isolated Firecrawl-hosted browser that never receives the end user's own ",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "scrapeId",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scrapeOptions",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 1208
+    },
+    {
+      "name": "firecrawl_interact_stop",
+      "description": "Stop the live interact session associated with a `scrapeId` and release its resources. Returns a success confirmation.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "scrapeId",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 232
+    },
+    {
+      "name": "firecrawl_parse",
+      "description": "Parse one supported document into markdown, HTML, links, summary, targeted answers, or JSON matching a schema. Supported inputs include common HTML, PDF, Word, RTF, OpenDocument, and spreadsheet files; PDF parsing can be bounded with `pdfOptions.maxPages`. Local MCP reads `filePath` from the server filesystem. Hosted MCP uses two calls: first provide `filePath` to receive upload instructions, uplo",
+      "propCount": 17,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "formats",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "jsonOptions",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "queryOptions",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "parsers",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "pdfOptions",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "onlyMainContent",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "redactPII",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "includeTags",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "excludeTags",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "removeBase64Images",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "skipTlsVerification",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "storeInCache",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "zeroDataRetention",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxAge",
+          "type": "number",
+          "required": false,
+          "desc": "Ignored: parse never reuses or stores indexed content."
+        },
+        {
+          "name": "proxy",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute or relative path to a local file to parse. Supported: .html, .htm, .pdf, .docx, .doc, .odt, .rtf, .xlsx, .xls"
+        },
+        {
+          "name": "contentType",
+          "type": "string",
+          "required": false,
+          "desc": "Optional MIME type override. If omitted, the server infers the file kind from the extension."
+        }
+      ],
+      "tokens": 1080
+    },
+    {
+      "name": "firecrawl_monitor_create",
+      "description": "Create a recurring scrape, crawl, or search monitor that compares each check with its retained predecessor. The simple form accepts `page`/`pages` or `queries` plus a plain-language `goal`; the advanced `body` form controls targets, schedule, change-tracking formats, judging, retention, webhook, and notifications. In the simple form, a `goal` is required. If `queries` contains one or more non-empt",
+      "propCount": 15,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "body",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "page",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "pages",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "queries",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "searchWindow",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxResults",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "includeDomains",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "excludeDomains",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "goal",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scheduleText",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "includeDiffs",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "webhookUrl",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 481
+    },
+    {
+      "name": "firecrawl_monitor_list",
+      "description": "List monitors for the authenticated account with optional pagination controls. Returns one page of monitor records and pagination metadata.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 231
+    },
+    {
+      "name": "firecrawl_monitor_get",
+      "description": "Retrieve one monitor by ID, including its configuration and current state. This does not run or modify the monitor.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 196
+    },
+    {
+      "name": "firecrawl_monitor_update",
+      "description": "Patch an existing monitor by ID; changes affect future scheduled checks. Pause or resume it with `status` (\"paused\" or \"active\"). Reschedule it with `scheduleText` (plain language, e.g. \"every 6 hours\") or `cron`, plus `timezone`; a new schedule without `timezone` runs in UTC. For other fields pass `body`, a partial monitor in the create shape (name, targets, goal, judgeEnabled, webhook, notificat",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "body",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scheduleText",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cron",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 402
+    },
+    {
+      "name": "firecrawl_monitor_delete",
+      "description": "Permanently delete a monitor by ID and stop its future schedule. This operation cannot be undone and returns deletion status.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 202
+    },
+    {
+      "name": "firecrawl_monitor_run",
+      "description": "Queue an immediate check for a monitor outside its normal schedule. This starts network work for the monitor's configured targets and returns the queued check.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 205
+    },
+    {
+      "name": "firecrawl_monitor_checks",
+      "description": "List historical checks for a monitor, optionally filtered by status and bounded by a result limit. Returns one page of check summaries and pagination metadata.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 275
+    },
+    {
+      "name": "firecrawl_monitor_check",
+      "description": "Retrieve one monitor check and its page-level results, optionally filtered by page status. Pages report `same`, `new`, `changed`, `removed`, or `error`; configured goal judging can add a meaningful-change decision. Markdown tracking returns a unified text diff, JSON tracking returns field paths with previous/current values and a current snapshot, and mixed tracking returns both. Returns one page o",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "checkId",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "pageStatus",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 399
+    },
+    {
+      "name": "firecrawl_research_search_papers",
+      "description": "Search paper metadata and abstracts with a natural-language query across the indexed corpus, which spans biomedical, life-science, and clinical literature (PubMed, bioRxiv, medRxiv) alongside arXiv and other scientific sources. Optional author, category, date, and sort options constrain or reorder results. Several distinct framings of the same question surface different papers than a single query ",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Natural-language research topic or question, including methods, systems, conditions, populations, interventions, or outc"
+        },
+        {
+          "name": "k",
+          "type": "integer",
+          "required": false,
+          "desc": "Number of ranked papers to return (default 40)."
+        },
+        {
+          "name": "authors",
+          "type": "array",
+          "required": false,
+          "desc": "Author substring filter(s); ALL must match (case-insensitive)."
+        },
+        {
+          "name": "categories",
+          "type": "array",
+          "required": false,
+          "desc": "Paper category filter(s) (e.g. `cs.LG`); ALL provided values must match."
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": false,
+          "desc": "Inclusive lower bound on created/updated date (`YYYY-MM-DD`)."
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "desc": "Inclusive upper bound on created/updated date (`YYYY-MM-DD`)."
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": "`relevance` (default) or `date_desc`, which returns the newest of the most relevant matches, newest first by created dat"
+        }
+      ],
+      "tokens": 754
+    },
+    {
+      "name": "firecrawl_research_inspect_paper",
+      "description": "Retrieve canonical metadata for one paper ID, such as an arXiv, PMC, PMID, or DOI identifier. Returns the title, abstract, authors, categories, source IDs, and dates as markdown.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "paperId",
+          "type": "string",
+          "required": true,
+          "desc": "Canonical paperId or primaryId such as `arxiv:1706.03762`, `pmcid:PMC12530322`, `pmid:40953549`, or `doi:10.1016/j.neune"
+        }
+      ],
+      "tokens": 490
+    },
+    {
+      "name": "firecrawl_research_related_papers",
+      "description": "Find citation-graph candidates from one to ten `seed_ids`; the first ID is the primary seed and later IDs are anchors. `mode` defaults to `similar` (co-citation/bibliographic coupling); `citers` returns papers citing a seed and `references` papers cited by a seed. `intent` ranks candidates. Returns ranked candidates and the evaluated pool size.",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "seed_ids",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "intent",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "k",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "rerank",
+          "type": "boolean",
+          "required": false,
+          "desc": "Apply an additional rerank over the fused candidates."
+        }
+      ],
+      "tokens": 596
+    },
+    {
+      "name": "firecrawl_research_read_paper",
+      "description": "Retrieve in-body passages from one paper that are relevant to a specific question. Full text is available only for indexed papers; `k` controls the number of passages. Returns matching passages or a notice when full text is unavailable.",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "paperId",
+          "type": "string",
+          "required": true,
+          "desc": "Canonical paperId or primaryId such as `arxiv:1706.03762`, `pmcid:PMC12530322`, `pmid:40953549`, or `doi:10.1016/j.neune"
+        },
+        {
+          "name": "question",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "k",
+          "type": "integer",
+          "required": false,
+          "desc": "Number of passages to return (default 4)."
+        }
+      ],
+      "tokens": 343
+    },
+    {
+      "name": "firecrawl_research_lookup_protein",
+      "description": "Look up one protein in UniProtKB/Swiss-Prot, the reviewed section of UniProt, and return what its curators state: subcellular location, function, and GO cellular-component terms. Use this when the question is where a named protein is located in the cell, what it does, or which compartment terms it has, and you have a UniProt accession (P05771), an entry name (KPCB_HUMAN), a gene symbol (PRKCB), or",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "protein",
+          "type": "string",
+          "required": true,
+          "desc": "One protein identifier: a UniProt accession (`P05771`; an isoform ID such as `P05771-2` resolves to its entry), an entry"
+        },
+        {
+          "name": "organism",
+          "type": "string",
+          "required": false,
+          "desc": "Organism that scopes a gene symbol or protein name: an NCBI taxon ID (`10090`), a scientific name (`Mus musculus`), or a"
+        }
+      ],
+      "tokens": 2127
+    },
+    {
+      "name": "firecrawl_developer_search",
+      "description": "Search an index of public repositories, GitHub issues, merged pull requests, repository READMEs, and code documentation for programming questions that need external documentation or upstream evidence. Returns ranked results with an ID, source type, URL, title, and the matched passages in markdown.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Natural-language developer question or search phrase, including the library, error message, or API involved when relevan"
+        },
+        {
+          "name": "k",
+          "type": "integer",
+          "required": false,
+          "desc": "Number of ranked results to return (default 10)."
+        },
+        {
+          "name": "skills",
+          "type": "string",
+          "required": false,
+          "desc": "Set to \"only\" to search only agent-skill files."
+        }
+      ],
+      "tokens": 422
+    },
+    {
+      "name": "firecrawl_gov_search",
+      "description": "Search US federal, state, and local statutes, regulations, codes, court opinions, and other government publications for legal or regulatory questions that need primary text. Clarify a missing jurisdiction or ambiguous as-of date before identifying the governing rule. Optional filters narrow results by jurisdiction, court, court type, cited law or case, and site. Filters keep only pages the index h",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Natural-language legal or regulatory question or search phrase, including the jurisdiction, agency, or citation when rel"
+        },
+        {
+          "name": "k",
+          "type": "integer",
+          "required": false,
+          "desc": "Number of ranked results to return (default 10)."
+        },
+        {
+          "name": "jurisdiction",
+          "type": "string",
+          "required": false,
+          "desc": "Keep only pages of one jurisdiction: \"us\" for federal, or \"us-\" plus a two-letter state or territory code, such as \"us-c"
+        },
+        {
+          "name": "court",
+          "type": "string",
+          "required": false,
+          "desc": "Keep only pages labeled for one court, by CourtListener court id, such as \"scotus\", \"ca9\" or \"nysd\"."
+        },
+        {
+          "name": "courtType",
+          "type": "string",
+          "required": false,
+          "desc": "Keep only pages from one type of court: federal-supreme, federal-appellate, federal-district, federal-bankruptcy, federa"
+        },
+        {
+          "name": "cites",
+          "type": "string",
+          "required": false,
+          "desc": "Keep only pages that cite one law or case, as a printed citation such as \"42 U.S.C. § 1983\" or \"5 U.S. 137\", or a citati"
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "desc": "Keep only pages from one site, such as \"irs.gov\"."
+        }
+      ],
+      "tokens": 810
+    },
+    {
+      "name": "people_company_search",
+      "description": "Find people or companies you don't know yet, by filters. Not for someone you can already name: for a named person (with their company or domain, a LinkedIn URL or an email) or a named company, call people_company_enrich instead; a request naming one person is refused and pointed there. Set entity to \"person\" or \"company\" and give filters: people by title, seniority, function, employer and location",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "entity",
+          "type": "string",
+          "required": true,
+          "desc": "Required. Exactly \"person\" (find people) or \"company\" (find companies)."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Free text, applied only by providers that take it. Prefer filters."
+        },
+        {
+          "name": "filters",
+          "type": "object",
+          "required": false,
+          "desc": "For people, company filters describe the employer. Every filter given is applied: a provider that cannot apply one never"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Rows wanted, 1 to 100, default 10."
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "desc": "next_cursor from an earlier call with the same entity, filters and query, for more rows."
+        },
+        {
+          "name": "count_only",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return only how many records match, without rows."
+        },
+        {
+          "name": "max_credits",
+          "type": "integer",
+          "required": false,
+          "desc": "Most credits the call may spend. Set it only to a budget the user gave; left out, it is 1000. A provider that could pass"
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "required": false,
+          "desc": "Ask only this provider, e.g. \"prospeo\". Leave it out to let the waterfall choose."
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "required": false,
+          "desc": "With provider: that provider's own search options, sent as given instead of filters."
+        }
+      ],
+      "tokens": 1719
+    },
+    {
+      "name": "people_company_enrich",
+      "description": "Use this first when the user names a person (a name with a company or domain, a LinkedIn URL or an email) or a company and wants contact details, a profile or firmographics, such as the email of a founder at a given company. Use it, not people_company_search, whenever you have one of those identifiers. Give people (name with company or domain, LinkedIn URL, email or phone) or companies (domain, na",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "people",
+          "type": "array",
+          "required": false,
+          "desc": "People to enrich. People and companies together are at most 10 per call."
+        },
+        {
+          "name": "companies",
+          "type": "array",
+          "required": false,
+          "desc": "Companies to enrich, for firmographics."
+        },
+        {
+          "name": "contact_fields",
+          "type": "array",
+          "required": false,
+          "desc": "People only. Find these contact values for each person; companies in the same call still get firmographics. Include mobi"
+        },
+        {
+          "name": "profile",
+          "type": "boolean",
+          "required": false,
+          "desc": "With contact_fields, also return each person's profile in the same call, looked up first so the contact lookups can use "
+        },
+        {
+          "name": "verified_only",
+          "type": "boolean",
+          "required": false,
+          "desc": "Email fields: return only an address the provider verified as deliverable. Default false returns the best address found,"
+        },
+        {
+          "name": "max_credits",
+          "type": "integer",
+          "required": false,
+          "desc": "Most credits the whole call may spend. Set it only to a budget the user gave; left out, the call has no cap. A provider "
+        }
+      ],
+      "tokens": 1849
+    },
+    {
+      "name": "jobs_search",
+      "description": "Find job postings and check whether a posting is still open. Use it to: find jobs by role and place (query, with location, remote or posted_within_days); read one posting by url and tell whether it is still open; check up to 10 posting urls in one call; list a company's open roles from its own job board (company, a name or domain; add query for one role there); and see who is hiring for a role (qu",
+      "propCount": 14,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Job title or keywords, e.g. \"data engineer\". With company, the role to look for there."
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "required": false,
+          "desc": "City, region or country, e.g. \"Berlin\" or \"Canada\"."
+        },
+        {
+          "name": "remote",
+          "type": "boolean",
+          "required": false,
+          "desc": "true returns remote roles only."
+        },
+        {
+          "name": "posted_within_days",
+          "type": "integer",
+          "required": false,
+          "desc": "Only postings the board dates within this many days, 1 to 365."
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "required": false,
+          "desc": "Company name or domain, e.g. \"example.com\". Lists that company's open roles from its own job board."
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": "One posting URL to read in full and check: whether it is still open, with its description."
+        },
+        {
+          "name": "urls",
+          "type": "array",
+          "required": false,
+          "desc": "Up to 10 posting URLs to check in one call; each comes back with its status."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Rows wanted from a search by query or company, 1 to 100, default 10. Leave it out with url or urls."
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "desc": "next_cursor from an earlier call with the same input, for more rows."
+        },
+        {
+          "name": "max_credits",
+          "type": "integer",
+          "required": false,
+          "desc": "Most credits the call may spend. Set it only to a budget the user gave; left out, it is 200. A provider that could pass "
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "required": false,
+          "desc": "Ask only this provider, e.g. \"indeed\". Leave it out to let Firecrawl choose."
+        },
+        {
+          "name": "group_by",
+          "type": "string",
+          "required": false,
+          "desc": "\"employer\" groups the postings found by employer, to see who is hiring for a role."
+        },
+        {
+          "name": "boards_only",
+          "type": "boolean",
+          "required": false,
+          "desc": "true searches employers' own job boards only; every row is confirmed open on its board."
+        },
+        {
+          "name": "include_description",
+          "type": "boolean",
+          "required": false,
+          "desc": "true adds the description to each list row. A single url always returns it."
+        }
+      ],
+      "tokens": 2309
+    },
+    {
+      "name": "firecrawl_credit_usage",
+      "description": "Get the authenticated Firecrawl team's current credit balance or its credit usage over the last 90 days. Use the current view to answer how many credits remain or to check billing-period boundaries. Use the historical view to answer what credits were spent on and when. The current view returns `remainingCredits`, `planCredits`, `billingPeriodStart`, and `billingPeriodEnd`. Extra purchased or grant",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "view",
+          "type": "string",
+          "required": false,
+          "desc": "Select current balance or historical usage. Defaults to current."
+        },
+        {
+          "name": "byApiKey",
+          "type": "boolean",
+          "required": false,
+          "desc": "Break historical usage down by API key. When view is omitted, true selects the historical view; it cannot be combined wi"
+        },
+        {
+          "name": "byEndpoint",
+          "type": "boolean",
+          "required": false,
+          "desc": "Break historical usage down by endpoint (scrape, search, crawl, map, agent, ...). When view is omitted, true selects the"
+        },
+        {
+          "name": "bin",
+          "type": "string",
+          "required": false,
+          "desc": "Length of each historical period: calendar month (default) or UTC day. When view is omitted, it selects the historical v"
+        }
+      ],
+      "tokens": 865
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 141665,
+  "exact_tokens": 31915,
   "tokenizer": "o200k_base",
-  "approx_tokens": 22055,
+  "approx_tokens": 31915,
   "readme_tool_count": null,
-  "used_placeholder_env": null,
-  "command": "npx -y firecrawl-mcp",
+  "used_placeholder_env": [
+    "FIRECRAWL_API_KEY"
+  ],
+  "command": "npx -y firecrawl-mcp  [cloud]",
   "error": null,
-  "stderr": "No FIRECRAWL_API_KEY or FIRECRAWL_API_URL set — running in keyless mode. firecrawl_scrape and firecrawl_search are free (rate-limited per IP) against the Firecrawl cloud; other tools require an API key (get one free at https://firecrawl.dev).\n",
+  "stderr": "",
+  "notes": null,
   "history": [
     {
       "probed_at": "2026-12-06T08:08:50.440Z",
@@ -74,6 +1784,30 @@
       "exact_tokens": 22055,
       "tokenizer": "o200k_base",
       "approx_tokens": 22055,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:23:42.627Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 431,
+      "real_tool_count": 34,
+      "schema_bytes": 141665,
+      "exact_tokens": 31915,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 31915,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 476,
+      "real_tool_count": 34,
+      "schema_bytes": 141665,
+      "exact_tokens": 31915,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 31915,
       "error": null
     }
   ]

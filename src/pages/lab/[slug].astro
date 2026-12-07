@@ -61,6 +61,128 @@ const verdict = s.ok
 const altLangs: Lang[] = ['zh', 'en', 'ja', 'ko'];
 const pathNoPrefix = `lab/${slug}`;
 
+/* ─────────────────────────────────────────────────────────
+   以下三块都是**从数据自动算出来的**，不是手写内容：
+
+   ① 全站排名：拿这个 server 的 token 和全部已测项目比，给一句人话结论
+   ② 可复制配置：从实测跑通的命令反推 mcpServers 块
+   ③ 同类互链：同 category 里其他已实测的项目
+   ───────────────────────────────────────────────────────── */
+
+/** 全部已测成功的样本，按 token 降序 */
+const allOk = [...all.values()]
+  .filter((x) => x.ok && (x.approx_tokens ?? 0) > 0)
+  .sort((a, b) => (b.approx_tokens ?? 0) - (a.approx_tokens ?? 0));
+
+const myIdx = allOk.findIndex((x) => x.slug === slug);
+const rank = myIdx >= 0 ? myIdx + 1 : null;
+const totalMeasured = allOk.length;
+
+/** 最轻的那个，用来算「比它轻多少倍」 */
+const lightest = allOk.length ? allOk[allOk.length - 1] : null;
+const heaviest = allOk.length ? allOk[0] : null;
+
+/** 上下文占比（按 200K 窗口算） */
+const pct = s.approx_tokens ? (s.approx_tokens / 200000) * 100 : null;
+const pctStr = pct == null ? '—' : pct < 0.1 ? pct.toFixed(2) : pct.toFixed(1);
+
+/**
+ * 排名结论句。
+ * 这是首屏最有信息量的一句话 —— 把冷数字翻译成「轻还是重、适合什么场景」。
+ */
+const rankLine = (() => {
+  if (!s.ok || rank == null) return null;
+  const tok = s.approx_tokens ?? 0;
+
+  // 找对比对象：比自己重的挑最重那个，比自己轻的挑最轻那个
+  const cmp = heaviest && heaviest.slug !== slug && (heaviest.approx_tokens ?? 0) > tok ? heaviest : null;
+  const cmpLight = lightest && lightest.slug !== slug && (lightest.approx_tokens ?? 0) < tok ? lightest : null;
+  const ratio = cmp ? ((cmp.approx_tokens ?? 0) / Math.max(tok, 1)).toFixed(0) : null;
+
+  if (lang === 'zh') {
+    const pos =
+      rank === 1
+        ? `常驻 ${fmtNum(tok)} token（占 200K 的 ${pctStr}%），是已测 ${totalMeasured} 个 MCP 里**最重**的一个`
+        : rank === totalMeasured
+          ? `常驻 ${fmtNum(tok)} token（仅占 200K 的 ${pctStr}%），是已测 ${totalMeasured} 个 MCP 里**最轻**的一个`
+          : `常驻 ${fmtNum(tok)} token（占 200K 的 ${pctStr}%），在已测 ${totalMeasured} 个 MCP 中排名第 ${rank} 轻`;
+    const tail = cmp
+      ? `，比 ${cmp.repo}（${fmtNum(cmp.approx_tokens)} token）轻 ${ratio} 倍`
+      : cmpLight
+        ? `，比 ${cmpLight.repo}（${fmtNum(cmpLight.approx_tokens)} token）重 ${((tok / Math.max(cmpLight.approx_tokens ?? 1, 1))).toFixed(0)} 倍`
+        : '';
+    return `**定位解读**：${pos}${tail}。`;
+  }
+
+  const pos =
+    rank === 1
+      ? `at ${fmtNum(tok)} resident tokens (${pctStr}% of 200K) it is the **heaviest** of the ${totalMeasured} MCP servers measured`
+      : rank === totalMeasured
+        ? `at ${fmtNum(tok)} resident tokens (only ${pctStr}% of 200K) it is the **lightest** of the ${totalMeasured} MCP servers measured`
+        : `at ${fmtNum(tok)} resident tokens (${pctStr}% of 200K) it ranks #${rank} lightest of ${totalMeasured} measured servers`;
+  const tail = cmp
+    ? `, ${ratio}x lighter than ${cmp.repo} (${fmtNum(cmp.approx_tokens)} tokens)`
+    : cmpLight
+      ? `, ${((tok / Math.max(cmpLight.approx_tokens ?? 1, 1))).toFixed(0)}x heavier than ${cmpLight.repo} (${fmtNum(cmpLight.approx_tokens)} tokens)`
+      : '';
+  return `**Where it sits**: ${pos}${tail}.`;
+})();
+
+/**
+ * 可复制配置。
+ * 从 command 字段反推 —— 把 `[cloud]` 后缀去掉，拆成 bin + args。
+ * 这是**实测跑通的那条命令**，不是从 README 抄的。
+ *
+ * 名字取 repo 的第二段（owner/name → name），不依赖 registry：
+ * chrome-devtools-mcp、server-git 这些项目有些没入库，p 会是 undefined。
+ */
+const cliConfig = (() => {
+  if (!s.ok || !s.command) return null;
+  const serverName = s.repo.split('/')[1] ?? s.repo;
+  const raw = s.command.replace(/\s*\[cloud\]\s*$/, '').trim();
+  const parts = raw.split(/\s+/);
+  const bin = parts[0];
+  const args = parts.slice(1);
+  return {
+    mcpServers: {
+      [serverName]: { command: bin, args },
+    },
+  };
+})();
+
+/** 同类互链：同 category 其他已实测项目（最多 3 个） */
+const sameCategory = p
+  ? allOk
+      .filter((x) => {
+        if (x.slug === slug) return false;
+        const q = projectBySlug(x.slug);
+        return q && q.category === p.category;
+      })
+      .slice(0, 3)
+  : [];
+
+/**
+ * 互链兜底：同 category 没有其他实测项目时（这类项目大多没入库），
+ * 退回「全局最轻 3 个 + 全局最重 1 个」—— 保证底部永远有出口，不是死胡同。
+ */
+const fallbackRelated = allOk.filter((x) => x.slug !== slug).slice(-3).reverse();
+const related = sameCategory.length > 0 ? sameCategory : fallbackRelated;
+const relatedLabel =
+  sameCategory.length > 0
+    ? lang === 'zh'
+      ? `同为「${categoryLabel(p?.category ?? 'other', lang)}」的已实测项目：`
+      : `Other measured servers in ${categoryLabel(p?.category ?? 'other', lang)}:`
+    : lang === 'zh'
+      ? '其他已实测项目（按上下文占用从轻到重）：'
+      : 'Other measured servers (lightest to heaviest):';
+
+/** 重量级对照：如果自己是轻的，推荐看看重的；如果自己是重的，推荐轻的替代 */
+const contrast = (() => {
+  if (!s.ok || !heaviest) return null;
+  const tok = s.approx_tokens ?? 0;
+  return tok > 10000 ? lightest : heaviest;
+})();
+
 const pageUrl = `${'https://ai.dengwolai.com'}${langPrefix(lang)}/lab/${slug}/`;
 const jsonLd = [
   {
@@ -128,6 +250,9 @@ const jsonLd = [
             : `${s.repo} — probed`}
     </h1>
     <p class="one-liner">{verdict}</p>
+    {rankLine && (
+      <p class="lab-rank" set:html={mdInline(rankLine)} />
+    )}
     <div class="meta-row">
       <span class={s.ok ? 'conf-yes' : 'conf-no'}>{s.ok ? l.ok : l.fail}</span>
       <span>{l.firstFmt(day(s.first_probed_at ?? s.probed_at))}</span>
@@ -175,7 +300,104 @@ const jsonLd = [
     </section>
   )}
 
-  {(s.real_tool_names ?? []).length > 0 && (
+  {/*
+    可复制配置：直接用**实测跑通的那条命令**反推，不是从 README 抄的。
+    这是用户最想要的一块 —— 「我要把它装进 Cursor，配置长什么样」。
+  */}
+  {cliConfig && (
+    <section class="block">
+      <h2>
+        {lang === 'zh'
+          ? '可复制配置'
+          : lang === 'ja'
+            ? 'コピー可能な設定'
+            : lang === 'ko'
+              ? '복사 가능한 설정'
+              : 'Copy-ready config'}
+      </h2>
+      <p class="muted">
+        {lang === 'zh'
+          ? '下面这段是用实测跑通的那条命令反推出来的，可以直接粘进客户端的 mcpServers 段。'
+          : lang === 'ja'
+            ? '実測で通った起動コマンドから逆算した設定です。クライアントの mcpServers にそのまま貼れます。'
+            : lang === 'ko'
+              ? '실측에서 통과한 실행 명령으로 역산한 설정입니다. 클라이언트의 mcpServers 에 그대로 붙일 수 있습니다.'
+              : 'Derived from the command that actually worked in the probe. Paste it into your client\'s mcpServers block.'}
+      </p>
+      <div class="code-with-copy">
+        <pre><code>{JSON.stringify(cliConfig, null, 2)}</code></pre>
+        <button
+          type="button"
+          class="copy-btn"
+          data-clipboard={JSON.stringify(cliConfig, null, 2)}
+          aria-label={lang === 'zh' ? '复制配置' : 'Copy config'}
+        >
+          {lang === 'zh' ? '复制' : lang === 'ja' ? 'コピー' : lang === 'ko' ? '복사' : 'Copy'}
+        </button>
+      </div>
+      <p class="muted">
+        {lang === 'zh' ? (
+          <>
+            用的是别的客户端？去 <a href={`${langPrefix(lang)}/convert/`}>配置互转</a> 一键转成
+            VS Code 的 <code>servers</code> 或 Codex 的 TOML。想算这个 server 加进组合后总共吃多少上下文？用{' '}
+            <a href={`${langPrefix(lang)}/token/`}>Token 计算器</a>。
+          </>
+        ) : (
+          <>
+            Using a different client? Convert it (VS Code <code>servers</code> or Codex TOML) at{' '}
+            <a href={`${langPrefix(lang)}/convert/`}>the config converter</a>, or size up a whole stack at{' '}
+            <a href={`${langPrefix(lang)}/token/`}>the token calculator</a>.
+          </>
+        )}
+      </p>
+    </section>
+  )}
+
+  {(s.real_tool_details ?? []).length > 0 && (
+    <section class="block">
+      <h2>
+        {l.realNamesTitle}
+        <span class="n">{(s.real_tool_details ?? []).length}</span>
+      </h2>
+      <p class="muted">
+        {lang === 'zh'
+          ? '下面每个工具的作用说明，都是 tools/list 原样返回的 description；单工具 token 是把它单独编码进 o200k_base 得到的值。'
+          : lang === 'ja'
+            ? '各ツールの説明は tools/list が返した description そのまま、単体トークンは o200k_base で個別に計測した値です。'
+            : lang === 'ko'
+              ? '각 도구 설명은 tools/list 가 반환한 description 그대로이며, 단일 토큰은 o200k_base 로 개별 측정한 값입니다.'
+              : 'Each description below is the raw tools/list text; per-tool tokens come from encoding that single tool with o200k_base.'}
+      </p>
+      <div class="table-scroll">
+        <table class="lab-tooltable">
+          <thead>
+            <tr>
+              <th>{lang === 'zh' ? '工具' : 'Tool'}</th>
+              <th>{lang === 'zh' ? '作用' : 'What it does'}</th>
+              <th class="col-num">{lang === 'zh' ? '参数' : 'Params'}</th>
+              <th class="col-num">{lang === 'zh' ? '单工具 token' : 'Tokens'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(s.real_tool_details ?? []).map((d) => (
+              <tr>
+                <td><code>{d.name}</code></td>
+                <td class="lab-tool-desc">{d.description || '—'}</td>
+                <td class="col-num">
+                  {d.propCount}
+                  {d.requiredCount > 0 && <em class="lab-req"> ({d.requiredCount} {lang === 'zh' ? '必填' : 'req'})</em>}
+                </td>
+                <td class="col-num">{d.tokens ?? '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {/* 兼容 v1 数据：只有工具名没有详情时，退回原来的列表 */}
+  {(s.real_tool_details ?? []).length === 0 && (s.real_tool_names ?? []).length > 0 && (
     <section class="block">
       <h2>{l.realNamesTitle} <span class="n">{(s.real_tool_names ?? []).length}</span></h2>
       <ul class="lab-toolnames">
@@ -190,6 +412,25 @@ const jsonLd = [
               ? ': tools/list 원본 반환값 (가공 없음).'
               : ': raw tools/list output, not edited by hand.'}
       </p>
+    </section>
+  )}
+
+  {/*
+    注意事项：来自探针实测时踩到的坑（notes 字段）。
+    这是本站最值钱的部分 —— 目录站不会告诉你「npx 包废弃了要用 uvx」。
+  */}
+  {s.notes && (
+    <section class="block lab-notes">
+      <h2>
+        {lang === 'zh'
+          ? '注意（实测踩到的坑）'
+          : lang === 'ja'
+            ? '注意（実測で踏んだ穴）'
+            : lang === 'ko'
+              ? '주의 (실측에서 발견한 함정)'
+              : 'Watch out (found while probing)'}
+      </h2>
+      <p>{s.notes}</p>
     </section>
   )}
 
@@ -219,6 +460,76 @@ const jsonLd = [
     </section>
   )}
 
+  {/*
+    站内/站外出口：让这一页不是死胡同。
+    同类互链按 category 自动匹配、对比推荐按轻重自动挑，全部来自数据。
+  */}
+  {(related.length > 0 || contrast) && (
+    <section class="block">
+      <h2>
+        {lang === 'zh'
+          ? '同类实测与替代'
+          : lang === 'ja'
+            ? '同カテゴリの実測と代替'
+            : lang === 'ko'
+              ? '같은 카테고리 실측과 대체'
+              : 'Related probes & alternatives'}
+      </h2>
+
+      {related.length > 0 && (
+        <>
+          <p class="muted">{relatedLabel}</p>
+          <ul class="lab-rel">
+            {related.map((x) => (
+              <li>
+                <a href={labHref(x.slug, lang)}>{x.repo}</a>
+                <span class="muted">
+                  {' '}· {x.real_tool_count} tools · {fmtNum(x.approx_tokens)} tok
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {contrast && (
+        <p class="muted">
+          {s.approx_tokens && s.approx_tokens > 10000 ? (
+            <>
+              {lang === 'zh'
+                ? '嫌它重？最轻的已实测项目是 '
+                : 'Too heavy? The lightest measured server is '}
+            </>
+          ) : (
+            <>
+              {lang === 'zh'
+                ? '如果需要更强能力，最重的已实测项目是 '
+                : 'Need more capability? The heaviest measured server is '}
+            </>
+          )}
+          <a href={labHref(contrast.slug, lang)}>{contrast.repo}</a>
+          <span class="muted">（{contrast.real_tool_count} tools · {fmtNum(contrast.approx_tokens)} tok）</span>
+        </p>
+      )}
+
+      <p class="muted">
+        <a href={`${langPrefix(lang)}/lab/`}>
+          {lang === 'zh'
+            ? `查看全部 ${totalMeasured} 个实测 →`
+            : lang === 'ja'
+              ? `実測 ${totalMeasured} 件をすべて見る →`
+              : lang === 'ko'
+                ? `실측 ${totalMeasured}개 전체 보기 →`
+                : `See all ${totalMeasured} probes →`}
+        </a>
+        {' · '}
+        <a href={`https://github.com/${s.repo}`} rel="noopener nofollow" target="_blank">
+          {lang === 'zh' ? '原仓库' : 'Repository'} ↗
+        </a>
+      </p>
+    </section>
+  )}
+
   {p && (
     <section class="block">
       <h2>{l.ctaDetail}</h2>
@@ -243,3 +554,36 @@ const jsonLd = [
     </section>
   )}
 </Base>
+
+<script>
+  /**
+   * 复制按钮：navigator.clipboard 在 http 下不可用，回退 execCommand。
+   * 与 /p/ 页面用的是同一套逻辑。
+   */
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = (btn as HTMLElement).getAttribute('data-clipboard') ?? '';
+      const label = btn.textContent ?? 'Copy';
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        btn.textContent = '✓';
+        setTimeout(() => {
+          btn.textContent = label;
+        }, 1400);
+      } catch {
+        /* 复制失败时保持原样，不打断阅读 */
+      }
+    });
+  });
+</script>

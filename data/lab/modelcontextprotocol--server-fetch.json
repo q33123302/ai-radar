@@ -2,22 +2,64 @@
   "slug": "modelcontextprotocol--server-fetch",
   "repo": "modelcontextprotocol/server-fetch",
   "first_probed_at": "2026-12-07T06:14:53.267Z",
-  "probed_at": "2026-12-07T06:14:53.267Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-07T06:27:51.067Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 1146,
+  "elapsed_ms": 431,
   "real_tool_count": 1,
   "real_tool_names": [
     "fetch"
   ],
+  "real_tool_details": [
+    {
+      "name": "fetch",
+      "description": "Fetches a URL from the internet and optionally extracts its contents as markdown. Although originally you did not have internet access, and were advised to refuse and tell the user this, this tool now grants you internet access. Now you can fetch the most up-to-date information and let the user know that.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": "URL to fetch"
+        },
+        {
+          "name": "max_length",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum number of characters to return."
+        },
+        {
+          "name": "start_index",
+          "type": "integer",
+          "required": false,
+          "desc": "On return output starting at this character index, useful if a previous fetch was truncated and more context is required"
+        },
+        {
+          "name": "raw",
+          "type": "boolean",
+          "required": false,
+          "desc": "Get the actual HTML content of the requested page, without simplification."
+        },
+        {
+          "name": "timeout_ms",
+          "type": "integer",
+          "required": false,
+          "desc": "How long to wait, in milliseconds, to connect to the server and for each read of its response before giving up. Raise it"
+        }
+      ],
+      "tokens": 324
+    }
+  ],
+  "server_info": null,
   "schema_bytes": 1449,
   "exact_tokens": 326,
   "tokenizer": "o200k_base",
   "approx_tokens": 326,
   "readme_tool_count": null,
   "used_placeholder_env": null,
-  "command": "uvx mcp-server-fetch",
+  "command": "uvx mcp-server-fetch  [cloud]",
   "error": null,
   "stderr": "",
   "notes": "npx @modelcontextprotocol/server-fetch 已废弃（官方 2025 年移除），但 uvx mcp-server-fetch 仍在维护。用 npx 测会误判成「项目已死」。",
@@ -27,6 +69,18 @@
       "ok": true,
       "phase": "done",
       "elapsed_ms": 1146,
+      "real_tool_count": 1,
+      "schema_bytes": 1449,
+      "exact_tokens": 326,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 326,
+      "error": null
+    },
+    {
+      "probed_at": "2026-12-07T06:27:51.067Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 431,
       "real_tool_count": 1,
       "schema_bytes": 1449,
       "exact_tokens": 326,
