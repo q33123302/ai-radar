@@ -103,20 +103,59 @@ export function evaluate(x, now = Date.now()) {
  *
  * Top N 不看 score —— 今日最值得看的项目就是它，哪怕分数因为仓库年轻而偏低。
  * 剩下的按 score + star 双条件判 A，避免「分高但没人用」的空项目占 A 档。
+ *
+ * ## 索引防抖（hysteresis）
+ *
+ * 问题：单阈值会让边界项目反复进出 sitemap。一个 score 在 39/41 之间波动的仓库，
+ * 每天在「B（索引）」和「C（不索引）」之间来回跳 —— Google 会认为站点不稳定，
+ * 也会浪费抓取配额。
+ *
+ * 解法：进和出用两个阈值，中间留缓冲区。
+ *
+ *   ┌──────── 索引（A/B）────────┐
+ *   0      55            70      100
+ *           ↑ 出局线      ↑ 进线
+ *
+ * - 上次**未索引**的：要 score ≥ 70 才进来
+ * - 上次**已索引**的：score 掉到 < 55 才出去
+ * - 中间 [55, 70) 保持原状态不动
+ *
+ * `prevTier` 是上一次构建的 tier 映射（id → tier）。缺省为空时退化为单阈值行为，
+ * 所以首次跑或没有历史记录时不会把项目误降级。
  */
-export function assignTiers(items, { topN = 20, aMinScore = 70, aMinStars = 100, bMinScore = 40 } = {}) {
+export function assignTiers(
+  items,
+  { topN = 20, aMinScore = 70, aMinStars = 100, bMinScore = 40, exitScore = 55, prevTier = new Map() } = {}
+) {
   const passed = items.filter((x) => x.gate.passed).sort((a, b) => b.gate.score - a.gate.score);
   const top = new Set(passed.slice(0, topN).map((x) => x.id));
 
   return items.map((x) => {
     if (!x.gate.passed) return { ...x, gate: { ...x.gate, tier: 'C' } };
-    const tier = top.has(x.id)
-      ? 'A'
-      : x.gate.score >= aMinScore && x.stars >= aMinStars
-        ? 'A'
-        : x.gate.score >= bMinScore
-          ? 'B'
-          : 'C';
+
+    const score = x.gate.score;
+    const prev = prevTier.get(x.id);
+    const wasIndexed = prev === 'A' || prev === 'B';
+    const wasTop = top.has(x.id);
+    const isA = score >= aMinScore && x.stars >= aMinStars;
+
+    // Top N 永远进 A，不受滞回影响（今日最值得看的项目）
+    if (wasTop) return { ...x, gate: { ...x.gate, tier: 'A' } };
+
+    // 立刻够 A 的直接升，不排队
+    if (isA) return { ...x, gate: { ...x.gate, tier: 'A' } };
+
+    /**
+     * 缓冲区：上次已索引 → 除非跌破 exitScore，否则维持原档。
+     * 这样 55–70 分区间的项目不会被单次波动踢出去。
+     */
+    if (wasIndexed && score >= exitScore) {
+      const keep = prev === 'A' && score >= aMinScore ? 'A' : 'B';
+      return { ...x, gate: { ...x.gate, tier: keep } };
+    }
+
+    // 其余按单阈值判定（新项目进来需要过 bMinScore）
+    const tier = score >= bMinScore ? 'B' : 'C';
     return { ...x, gate: { ...x.gate, tier } };
   });
 }

@@ -181,12 +181,30 @@ const combo = comboItems.length
       </section>
     )}
 
-    <h2 class="sec">
-      {l.allTitle}
-      <span class="n">{samples.length}</span>
-    </h2>
+    <div class="sec-head">
+      <h2 class="sec">
+        {l.allTitle}
+        <span class="n">{samples.length}</span>
+      </h2>
+      {/*
+        状态筛选：按「能跑 / 跑不通」直接筛。
+        失败项不隐藏 —— 目录站只列成功的，把坑留下来才是本站的差异点。
+      */}
+      <div class="lab-filter" role="group" aria-label={lang === 'zh' ? '按状态筛选' : 'Filter by status'}>
+        <button type="button" class="lf-btn is-active" data-lf="all">
+          {lang === 'zh' ? '全部' : lang === 'ja' ? 'すべて' : lang === 'ko' ? '전체' : 'All'}
+          <span class="lf-n">{samples.length}</span>
+        </button>
+        <button type="button" class="lf-btn" data-lf="pass">
+          {l.ok}<span class="lf-n">{okCount}</span>
+        </button>
+        <button type="button" class="lf-btn" data-lf="fail">
+          {l.fail}<span class="lf-n">{samples.length - okCount}</span>
+        </button>
+      </div>
+    </div>
     <div class="table-scroll">
-      <table class="daily-table">
+      <table class="daily-table" data-lab-root>
         <thead>
           <tr>
             <th>{l.cols.repo}</th>
@@ -206,7 +224,7 @@ const combo = comboItems.length
               typeof s.real_tool_count === 'number' && s.readme_tool_count != null && s.real_tool_count !== s.readme_tool_count;
             const isToday = todayProbed.has(s.slug);
             return (
-              <tr>
+              <tr data-status={s.ok ? 'pass' : 'fail'}>
                 <td class="col-proj">
                   <a href={labHref(s.slug, lang)}>{s.repo}</a>
                   {isToday && <span class="tier tier-a">NEW</span>}
@@ -287,3 +305,27 @@ const combo = comboItems.length
     <p class="muted"><code>{l.rerun}</code></p>
   </>
 )}
+
+<script>
+  /**
+   * /lab/ 状态筛选：纯前端切换行可见性。
+   *
+   * 整表已经在 DOM 里，只切 hidden —— 不发请求、不重新渲染。
+   * 四语的 /lab/ 共用这段逻辑（Astro 会把 <script> 打包一次）。
+   */
+  const root = document.querySelector('[data-lab-root]');
+  const btns = document.querySelectorAll('.lf-btn');
+
+  if (root && btns.length) {
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const want = btn.getAttribute('data-lf');
+        btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        root.querySelectorAll('tbody tr').forEach((tr) => {
+          const st = tr.getAttribute('data-status');
+          tr.hidden = want !== 'all' && st !== want;
+        });
+      });
+    });
+  }
+</script>

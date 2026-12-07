@@ -4,6 +4,8 @@ import TokenView from '../../../components/TokenView.astro';
 import { ui, langPrefix, type Lang } from '../../../i18n/site';
 import { TOKEN_UI } from '../../../i18n/token';
 import { dailyDates } from '../../../lib/registry';
+import FaqSection from '../../../components/FaqSection.astro';
+import { FAQ, faqJsonLd } from '../../../i18n/faq';
 
 export function getStaticPaths() {
   return (['en', 'ja', 'ko'] as Lang[]).map((lang) => ({ params: { lang } }));
@@ -29,7 +31,12 @@ const jsonLd = {
   isAccessibleForFree: true,
   publisher: { '@type': 'Organization', name: 'DengWoLai', url: 'https://dengwolai.com' },
 };
+
+/** FAQ：4 条真实搜索问句，答案开头 40 字直接给结论 */
+const faqItems = FAQ.token[lang];
+const jsonLdAll = [jsonLd, faqJsonLd(faqItems)];
 ---
-<Base lang={lang} path="token" title={`${k.title} — ${t.siteName}`} desc={desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
+<Base lang={lang} path="token" title={`${k.title} — ${t.siteName}`} desc={desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLdAll}>
   <TokenView lang={lang} />
+  <FaqSection lang={lang} items={faqItems} />
 </Base>

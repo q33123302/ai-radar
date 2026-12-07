@@ -210,11 +210,20 @@ export function hasConfig(p: Project): boolean {
 }
 
 /**
- * 列表/首屏排序权重：MCP 强度权重远大于「有配置」，因为一个带 mcpServers 的
- * 音乐播放器不该压过 firecrawl-mcp-server。同分再按 star。
+ * 列表/首屏排序权重。
+ *
+ * 优先级（2026-12 调整）：**已实测 > MCP 强度 > 有配置**
+ *
+ * 为什么实测要排最前：站的点位是「真机实测的 MCP 工作台」，
+ * 一个跑通过 79 个工具、有精确 token 数据的项目，比一个只带 README 配置块的
+ * 项目更值得被第一眼看到 —— 前者是本站独有的信息，后者全网都有。
+ *
+ * 权重设计：实测 +10（一票否决式领先），MCP 强度 ×2（0–6），配置 +1。
+ * 同分再按 star，所以实测项目内部仍按热度排。
  */
 export function rankScore(p: Project): number {
-  return mcpStrength(p) * 2 + (hasConfig(p) ? 1 : 0);
+  const probed = isProbed(p) ? 10 : 0;
+  return probed + mcpStrength(p) * 2 + (hasConfig(p) ? 1 : 0);
 }
 
 /**
@@ -291,14 +300,22 @@ export function allClients(): string[] {
  * 为什么按 full_name 而不是 slug：`data/lab/<slug>.json` 的 slug 来自探测时的
  * `--name` 参数（如 `modelcontextprotocol/server-github`），而 registry 的 slug
  * 经过 slugify 和迁移（如 `github--github-mcp-server`），两者对不上。
- * 实测 12 个文件里只有 4 个 slug 能匹配，换成 full_name 才对得上。
  *
- * 兼容：文件里没写 repo 字段时（早期数据），退回用文件名当 full_name。
+ * **结果缓存**：这个函数在排序（rankScore）和卡片渲染里会被调用几百次，
+ * 每次都 readdirSync 会让构建从 25 秒变成几分钟。构建期数据不会变，
+ * 缓存到模块作用域是安全的（Astro 每个构建进程独立）。
  */
+let _probedCache: Map<string, any> | null = null;
+
 export function probedIndex(): Map<string, any> {
+  if (_probedCache) return _probedCache;
+
   const dir = path.join(process.cwd(), 'data', 'lab');
   const map = new Map<string, any>();
-  if (!fs.existsSync(dir)) return map;
+  if (!fs.existsSync(dir)) {
+    _probedCache = map;
+    return map;
+  }
   for (const file of fs.readdirSync(dir)) {
     if (!file.endsWith('.json') || file === 'linux-batch.json') continue;
     try {
@@ -307,6 +324,7 @@ export function probedIndex(): Map<string, any> {
       map.set(key, j);
     } catch {}
   }
+  _probedCache = map;
   return map;
 }
 

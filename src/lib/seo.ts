@@ -161,7 +161,7 @@ export function clientSeo(client: string, total: number, withConfig: number, lan
       intro: `共 ${total} 个通过质量门槛，其中 ${withConfig} 个带可复制配置。点卡片看配置，或用下方筛选只挑「带配置」的。`,
     },
     en: {
-      title: `Best MCP Servers for ${name} (${total} listed, ${withConfig} copy-ready)`,
+      title: `Best MCP Servers for ${name} (${total}, ${withConfig} copy-ready)`,
       desc: `${total} MCP servers that work with ${name}, ${withConfig} with a paste-ready config. Tool counts, context cost and security flags included — no need to dig through English READMEs.`,
       h1: `Best MCP Servers for ${name}`,
       intro: `${total} servers passed the quality gates, ${withConfig} with a copy-ready config (${fileName}). Open a card for the config, or use the filters.`,

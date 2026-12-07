@@ -1,0 +1,39 @@
+---
+/**
+ * FAQ 区块：问答式 H2 + 答案。
+ *
+ * 为什么这么写：
+ *   1. 每条问题的**答案开头 40 字必须是完整结论** —— AI Mode 和精选摘要
+ *      抓的就是这第一句，铺垫型开头会被整段丢弃。
+ *   2. 用 <details> 而不是折叠 JS —— 无脚本环境下内容依然在 DOM 里可抓。
+ *   3. 同时输出 FAQPage JSON-LD，让 Google 识别为结构化问答。
+ */
+import { type Lang } from '../i18n/site';
+import { type FaqItem } from '../i18n/faq';
+
+interface Props {
+  lang: Lang;
+  items: FaqItem[];
+  title?: string;
+}
+
+const { lang, items, title } = Astro.props;
+const heading =
+  title ?? (lang === 'zh' ? '常见问题' : lang === 'ja' ? 'よくある質問' : lang === 'ko' ? '자주 묻는 질문' : 'Frequently asked');
+---
+
+{items.length > 0 && (
+  <section class="block faq-block">
+    <h2>{heading}</h2>
+    <div class="faq-list">
+      {items.map((it, i) => (
+        <details class="faq-item" open={i === 0}>
+          <summary>
+            <h3>{it.q}</h3>
+          </summary>
+          <p>{it.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}

@@ -7,7 +7,45 @@ import { projects, dailyDates } from '../lib/registry';
 const lang = 'zh' as const;
 const t = ui(lang);
 const list = projects().sort((a, b) => b.metrics.stars - a.metrics.stars);
+
+/**
+ * CollectionPage + ItemList + BreadcrumbList。
+ * ItemList 取前 30 个项目 —— 全量会让 JSON-LD 膨胀到几十 KB，
+ * 而 Google 对超长 ItemList 本来就只采信前几十条。
+ */
+const topN = list.slice(0, 30);
+const site = 'https://ai.dengwolai.com';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: t.list.title,
+    description: t.list.desc,
+    inLanguage: 'zh-Hans',
+    url: `${site}/all/`,
+    isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${site}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    numberOfItems: list.length,
+    itemListElement: topN.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.repo.full_name,
+      url: `${site}/p/${p.slug}/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: t.list.title, item: `${site}/all/` },
+    ],
+  },
+];
 ---
-<Base lang={lang} path="all" title={`${t.list.title} — ${t.siteName}`} desc={t.list.desc} latestDaily={dailyDates()[0] ?? null}>
+<Base lang={lang} path="all" jsonLd={jsonLd} title={`${t.list.title} — ${t.siteName}`} desc={t.list.desc} latestDaily={dailyDates()[0] ?? null}>
   <ListView lang={lang} heading={t.list.title} sub={t.list.desc} list={list} grouped={true} />
 </Base>

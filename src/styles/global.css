@@ -661,3 +661,44 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 /* 徽章图例 */
 .legend { display: inline-flex; align-items: center; gap: 10px; font-size: 0.76rem; color: var(--faint); }
 .legend .badge { cursor: help; }
+
+
+/* ── /lab/ 状态筛选（全部 / 跑通 / 失败） ── */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.lab-filter {
+  display: inline-flex;
+  gap: 6px;
+}
+.lf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #E7E2F0;
+  background: #fff;
+  color: #5A4F72;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.lf-btn:hover {
+  border-color: #FBD3E0;
+  color: #C2185B;
+}
+.lf-btn.is-active {
+  background: #C2185B;
+  border-color: #C2185B;
+  color: #fff;
+}
+.lf-n {
+  opacity: .7;
+  font-variant-numeric: tabular-nums;
+}

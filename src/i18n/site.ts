@@ -168,7 +168,7 @@ export const UI: Record<
       ],
       latestDaily: '查看最近一期每日汇总 →',
     },
-    list: { title: '开源 MCP Server 与 AI 工具大全', desc: '按分类、客户端与更新时间筛选', empty: '暂无符合条件的项目', countFmt: (n) => `共 ${n} 个项目`, searchPlaceholder: '搜索项目名、分类或客户端…', sortLabel: '排序', sortStars: '按 Star', sortScore: '按质量分', sortUpdated: '按最近更新', noMatch: '没有匹配的项目', clear: '清除筛选', onlyConfig: '只看带配置', onlyMcp: '只看真 MCP' },
+    list: { title: '开源 MCP Server 与 AI 工具大全：按客户端与可复制配置筛选', desc: '按分类、客户端与更新时间筛选', empty: '暂无符合条件的项目', countFmt: (n) => `共 ${n} 个项目`, searchPlaceholder: '搜索项目名、分类或客户端…', sortLabel: '排序', sortStars: '按 Star', sortScore: '按质量分', sortUpdated: '按最近更新', noMatch: '没有匹配的项目', clear: '清除筛选', onlyConfig: '只看带配置', onlyMcp: '只看真 MCP' },
     card: {
       stars: 'Star',
       updated: '更新',
@@ -238,7 +238,7 @@ export const UI: Record<
       ],
       latestDaily: 'See the latest daily digest →',
     },
-    list: { title: 'Open-Source MCP Servers & AI Tools', desc: 'Filter by category, client and last update', empty: 'No projects match these filters', countFmt: (n) => `${n} projects`, searchPlaceholder: 'Search name, category or client…', sortLabel: 'Sort', sortStars: 'By stars', sortScore: 'By quality score', sortUpdated: 'By last update', noMatch: 'No matching projects', clear: 'Clear filters', onlyConfig: 'With config only', onlyMcp: 'MCP servers only' },
+    list: { title: 'All Open-Source MCP Servers & AI Coding Tools', desc: 'Filter by category, client and last update', empty: 'No projects match these filters', countFmt: (n) => `${n} projects`, searchPlaceholder: 'Search name, category or client…', sortLabel: 'Sort', sortStars: 'By stars', sortScore: 'By quality score', sortUpdated: 'By last update', noMatch: 'No matching projects', clear: 'Clear filters', onlyConfig: 'With config only', onlyMcp: 'MCP servers only' },
     card: {
       stars: 'Stars',
       updated: 'Updated',

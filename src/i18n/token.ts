@@ -76,7 +76,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
   },
   en: {
     nav: 'Token calculator',
-    title: 'MCP context cost calculator',
+    title: 'MCP Token Cost Calculator: How Much Context Do Servers Eat?',
     h1: 'MCP token cost calculator',
     lead: 'Paste your `mcpServers` config and see how much context these servers **permanently occupy** — too many will crowd out file reading and reasoning.',
     inputTitle: 'Paste config',

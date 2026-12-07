@@ -5,6 +5,8 @@ import { ui, langPrefix, type Lang } from '../../../i18n/site';
 import { dailyDates } from '../../../lib/registry';
 import { allClients, clientProjects, VIRTUAL_CLIENTS } from '../../../lib/registry';
 import { clientSeo, clientLabel, CLIENT_CONFIG } from '../../../lib/seo';
+import FaqSection from '../../../components/FaqSection.astro';
+import { FAQ, faqJsonLd } from '../../../i18n/faq';
 
 export function getStaticPaths() {
   const langs: Lang[] = ['en', 'ja', 'ko'];
@@ -63,6 +65,10 @@ const jsonLd = [
     ],
   },
 ];
+
+/** FAQ：4 条真实搜索问句，答案开头 40 字直接给结论 */
+const faqItems = FAQ.forClient[lang];
+jsonLd.push(faqJsonLd(faqItems));
 ---
 <Base
   jsonLd={jsonLd}
@@ -100,4 +106,5 @@ const jsonLd = [
   )}
 
   <ListView lang={lang} heading="" sub="" list={list} />
+  <FaqSection lang={lang} items={faqItems} />
 </Base>

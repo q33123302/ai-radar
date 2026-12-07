@@ -22,6 +22,21 @@ const GATED = path.join(DATA, 'gated.json');
     process.exit(1);
   }
 
+  /**
+   * 读上一次的分档结果，用于索引防抖。
+   *
+   * 没有历史（首次跑）时 prevTier 为空 Map，assignTiers 会退化成单阈值行为，
+   * 不会误降级任何项目。
+   */
+  const prevGated = readJson(GATED, null);
+  const prevTier = new Map();
+  if (prevGated?.items) {
+    for (const it of prevGated.items) {
+      if (it?.id && it?.gate?.tier) prevTier.set(it.id, it.gate.tier);
+    }
+  }
+  console.log(`历史分档记录: ${prevTier.size} 条（用于索引防抖）`);
+
   const today = new Date().toISOString().slice(0, 10);
 
   const scored = src.items.map((x) => {
@@ -29,7 +44,7 @@ const GATED = path.join(DATA, 'gated.json');
     return { ...x, gate: { ...g, tier: 'C' } };
   });
 
-  const tiered = assignTiers(scored);
+  const tiered = assignTiers(scored, { prevTier });
 
   const counts = {
     total: tiered.length,
@@ -39,9 +54,19 @@ const GATED = path.join(DATA, 'gated.json');
     pending: tiered.filter((x) => x.gate.tier === 'C').length,
   };
 
+  /**
+   * 记录防抖实际救回来的项目：上次已索引、这次分数在 [55,70)、本来会被降级。
+   * 这个数字能验证滞回是否真的在起作用。
+   */
+  const saved = tiered.filter((x) => {
+    const prev = prevTier.get(x.id);
+    return (prev === 'A' || prev === 'B') && x.gate.tier !== 'C' && x.gate.score < 70 && x.gate.score >= 55;
+  }).length;
+
   writeJson(GATED, { generated_at: new Date().toISOString(), date: today, counts, items: tiered });
 
   console.log(`候选 ${counts.total} · 过门 ${counts.passed} · A ${counts.tier_a} · B ${counts.tier_b} · C ${counts.pending}`);
+  console.log(`防抖保住 ${saved} 个边界项目（分数 55–70 且上次已索引）`);
 
   // 落选原因分布，用于调阈值
   const fail = new Map();

@@ -1,4 +1,6 @@
 ---
+import FaqSection from '../../components/FaqSection.astro';
+import { FAQ_BUILDER, faqJsonLd } from '../../i18n/faq';
 import Base from '../../layouts/Base.astro';
 import BuilderView from '../../components/BuilderView.astro';
 import { ui, langPrefix } from '../../i18n/site';
@@ -24,7 +26,12 @@ const jsonLd = {
   isAccessibleForFree: true,
   publisher: { '@type': 'Organization', name: 'DengWoLai', url: 'https://dengwolai.com' },
 };
+
+/** FAQ：4 条真实搜索问句 */
+const faqItems = FAQ_BUILDER['zh'];
+const jsonLdAll = [jsonLd, faqJsonLd(faqItems)];
 ---
-<Base lang={lang} path="builder" title={`${b.title} — ${t.siteName}`} desc={b.desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
+<Base lang={lang} path="builder" title={`${b.title} — ${t.siteName}`} desc={b.desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLdAll}>
   <BuilderView lang={lang} />
+  <FaqSection lang={'zh'} items={faqItems} />
 </Base>
