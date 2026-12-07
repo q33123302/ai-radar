@@ -135,9 +135,10 @@ const combo = comboItems.length
                 <p class="lab-today-line">
                   <strong>{s.real_tool_count ?? '—'}</strong> tools
                   {s.readme_tool_count != null && s.real_tool_count !== s.readme_tool_count && (
-                    <em>（README {s.readme_tool_count}）</em>
+                    <em>(README {s.readme_tool_count})</em>
                   )}
-                  · ≈{fmtNum(s.approx_tokens)} tok · {s.elapsed_ms}ms
+                  {/* 已升级为 o200k_base 精确计数，不再用 ≈ 波浪号 */}
+                  · {fmtNum(s.approx_tokens)} tok · {s.elapsed_ms}ms
                 </p>
                 {text?.one_liner && <p class="muted lab-today-desc">{text.one_liner}</p>}
               </a>

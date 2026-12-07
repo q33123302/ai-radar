@@ -49,14 +49,14 @@ const day = (iso: string) => String(iso).slice(0, 10);
 
 const verdict = s.ok
   ? lang === 'zh'
-    ? `一次跑通：实测 ${tools ?? '—'} 个工具 · 常驻约 ${fmtNum(s.approx_tokens)} token · 冷启动 ${s.elapsed_ms}ms`
+    ? `一次跑通：实测 ${tools ?? '—'} 个工具 · 常驻 ${fmtNum(s.approx_tokens)} token（o200k_base） · 冷启动 ${s.elapsed_ms}ms`
     : lang === 'ja'
-      ? `一発で接続成功：実測 ${tools ?? '—'} ツール · 常駐約 ${fmtNum(s.approx_tokens)} トークン · 起動 ${s.elapsed_ms}ms`
+      ? `一発で接続成功：実測 ${tools ?? '—'} ツール · 常駐 ${fmtNum(s.approx_tokens)} トークン（o200k_base） · 起動 ${s.elapsed_ms}ms`
       : lang === 'ko'
         ? `한 번에 연결 성공: 실측 ${tools ?? '—'}개 도구 · 상주 약 ${fmtNum(s.approx_tokens)} 토큰 · 콜드 스타트 ${s.elapsed_ms}ms`
-        : `Works out of the box: ${tools ?? '—'} tools · ≈${fmtNum(s.approx_tokens)} resident tokens · cold start ${s.elapsed_ms}ms`
+        : `Works out of the box: ${tools ?? '—'} tools · ${fmtNum(s.approx_tokens)} resident tokens · cold start ${s.elapsed_ms}ms`
   : lang === 'zh'
-    ? `未能跑通（${s.phase ?? 'unknown'}）：${(s.error ?? '').slice(0, 80)}`
+    ? `未能跑通(${s.phase ?? 'unknown'})：${(s.error ?? '').slice(0, 80)}`
     : `Handshake failed (${s.phase ?? 'unknown'}): ${(s.error ?? '').slice(0, 80)}`;
 
 const altLangs: Lang[] = ['zh', 'en', 'ja', 'ko'];
@@ -69,12 +69,12 @@ const jsonLd = [
     '@type': 'TechArticle',
     headline:
       lang === 'zh'
-        ? `${s.repo} 实测：${tools ?? '—'} 个工具，约 ${fmtNum(s.approx_tokens)} token`
+        ? `${s.repo} 实测：${tools ?? '—'} 个工具，${fmtNum(s.approx_tokens)} token（o200k_base）`
         : lang === 'ja'
-          ? `${s.repo} 実測：${tools ?? '—'} ツール、約 ${fmtNum(s.approx_tokens)} token`
+          ? `${s.repo} 実測：${tools ?? '—'} ツール、${fmtNum(s.approx_tokens)} token（o200k_base）`
           : lang === 'ko'
             ? `${s.repo} 실측: ${tools ?? '—'}개 도구, 약 ${fmtNum(s.approx_tokens)} token`
-            : `${s.repo} probed: ${tools ?? '—'} tools, ≈${fmtNum(s.approx_tokens)} tokens`,
+            : `${s.repo} probed: ${tools ?? '—'} tools, ${fmtNum(s.approx_tokens)} tokens`,
     url: pageUrl,
     datePublished: day(s.first_probed_at ?? s.probed_at),
     dateModified: day(s.probed_at),
@@ -144,7 +144,7 @@ const jsonLd = [
         <div class="kv-card"><span>tools</span><b>{tools}</b></div>
         <div class="kv-card"><span>{l.cols.readme}</span><b>{s.readme_tool_count ?? '—'}</b></div>
         <div class="kv-card kv-card--wide">
-          <span>≈ tokens</span><b>{fmtNum(s.approx_tokens)}</b>
+          <span>o200k_base tokens</span><b>{fmtNum(s.approx_tokens)}</b>
           <em>schema {fmtNum(s.schema_bytes)} B</em>
         </div>
         <div class="kv-card kv-card--wide"><span>{l.cols.ms}</span><b>{s.elapsed_ms}ms</b></div>
@@ -211,7 +211,7 @@ const jsonLd = [
             {(s.history ?? []).slice().reverse().map((h) => (
               <tr>
                 <th>{day(h.probed_at)}</th>
-                <td>{h.ok ? l.ok : l.fail} · {h.real_tool_count ?? '—'} tools · ≈{fmtNum(h.approx_tokens)} tok</td>
+                <td>{h.ok ? l.ok : l.fail} · {h.real_tool_count ?? '—'} tools · {fmtNum(h.approx_tokens)} tok</td>
               </tr>
             ))}
           </tbody>

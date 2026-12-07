@@ -4,6 +4,7 @@ import LabView from '../../components/LabView.astro';
 import { ui } from '../../i18n/site';
 import { LAB_UI } from '../../i18n/lab';
 import { dailyDates } from '../../lib/registry';
+import { loadLab } from '../../lib/lab';
 
 
 /** /lab/ 的四语标题与描述（JSON-LD 用） */
@@ -29,6 +30,9 @@ const LAB_TITLE = {
 const lang = 'zh' as const;
 const t = ui(lang);
 const l = LAB_UI[lang];
+/** 实测总数：用于把 title 里的 {n} 换成真实数字，避免和页面数据穿帮 */
+const labCount = [...loadLab().values()].filter((s) => s.ok && (s as any).exact_tokens).length;
+const pageTitle = l.title.replace('{n}', String(labCount));
 /** TechArticle + BreadcrumbList：让搜索引擎识别这是实测数据页而非营销页 */
 const jsonLd = [
   {
@@ -52,6 +56,6 @@ const jsonLd = [
   },
 ];
 ---
-<Base lang={lang} path="lab" title={`${l.title} — ${t.siteName}`} desc={l.desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
+<Base lang={lang} path="lab" title={`${pageTitle} — ${t.siteName}`} desc={l.desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
   <LabView lang={lang} />
 </Base>
