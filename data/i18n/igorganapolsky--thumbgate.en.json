@@ -1,15 +1,15 @@
 {
   "slug": "igorganapolsky--thumbgate",
   "lang": "en",
-  "generated_at": "2026-12-08T06:39:00.911Z",
+  "generated_at": "2026-12-08T07:35:49.911Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "99a4d5b865190566a21449fadfa0b1f1f26f1870",
-  "one_liner": "Checks an AI coding agent's tool calls before they run and denies dangerous ones",
-  "problem": "One wrong tool call can wipe a directory, leak a key, or push broken code; without it, nothing stops the call before execution.",
+  "readme_sha": "3c0d311cbd4211cb36052efe8f22ed8b68df6438",
+  "one_liner": "Checks AI agent tool calls before they run: allow, warn or deny.",
+  "problem": "Without it, one wrong tool call can wipe a directory, leak a key, or push broken code.",
   "features": [
-    "Blocks worst commands upfront",
-    "Thumbs-down becomes checks",
-    "Runs locally, no account"
+    "Blocks secret leaks and worst commands",
+    "Thumbs-down becomes a future check",
+    "Local-first, no account or cloud"
   ],
   "source_quote": "ThumbGate checks an AI coding agent's actions before they run.",
   "quality": {

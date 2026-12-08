@@ -1,0 +1,19 @@
+{
+  "slug": "gal-a--qikly",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:35:56.767Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7fd1a194f6745aa67cecb1d1de5d7c4454f6e4aa",
+  "one_liner": "결함을 심어 테스트 공백을 찾고, 에이전트가 보지 못한 인수 기준으로 테스트를 생성",
+  "problem": "코드와 같은 맥락에서 쓴 테스트는 코드에 동의할 뿐이라, 모두 통과해도 아무것도 검증하지 못할 수 있다.",
+  "features": [
+    "코드 사본에 결함을 하나씩 주입",
+    "놓친 결함을 공백으로 전환",
+    "미열람 기준으로 테스트 생성"
+  ],
+  "source_quote": "acceptance criteria the coding agent never sees, and they run on your code.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

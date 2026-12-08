@@ -1,0 +1,19 @@
+{
+  "slug": "gal-a--qikly",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:35:56.767Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7fd1a194f6745aa67cecb1d1de5d7c4454f6e4aa",
+  "one_liner": "Plants faults to find what your tests miss, then writes tests from criteria the coding agent never sees.",
+  "problem": "Tests written from the same context as the code can only agree with it, so a green suite may verify nothing.",
+  "features": [
+    "Plants faults one at a time",
+    "Turns missed faults into gaps",
+    "Tests from unseen criteria"
+  ],
+  "source_quote": "acceptance criteria the coding agent never sees, and they run on your code.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

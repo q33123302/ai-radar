@@ -1,15 +1,15 @@
 {
   "slug": "openbnb-org--mcp-server-airbnb",
   "lang": "zh",
-  "generated_at": "2026-12-08T07:20:24.077Z",
+  "generated_at": "2026-12-08T07:35:38.472Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ba8a553e2f4fd549c4c8b80553ceed03f4a49077",
-  "one_liner": "让 MCP 客户端搜索 Airbnb 房源并获取房源详情的本地服务器",
-  "problem": "没有它，Claude Desktop、Cursor 等 MCP 客户端无法搜索 Airbnb 房源或查看房源详情，只能手动浏览网页。",
+  "readme_sha": "8bcb49acc838aeb97eaecf13eed6dd5f073b39ba",
+  "one_liner": "在 MCP 客户端中搜索 Airbnb 房源并获取房源详情的本地服务器",
+  "problem": "没有它，Claude Desktop、Cursor 等 MCP 客户端无法直接搜索 Airbnb 房源或读取房源详情，只能手动浏览网页。",
   "features": [
-    "按地点与日期筛选房源",
-    "支持房型、住客与价格过滤",
-    "返回设施、规则与房源链接"
+    "按地点、日期、价格筛选",
+    "支持国际城市地点搜索",
+    "返回设施、房规与房源链接"
   ],
   "source_quote": "An MCP server for searching Airbnb listings and getting listing details from Claude Desktop, Claude Code, Cursor and other MCP clients.",
   "quality": {

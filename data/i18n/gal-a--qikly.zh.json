@@ -1,0 +1,19 @@
+{
+  "slug": "gal-a--qikly",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:35:56.766Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7fd1a194f6745aa67cecb1d1de5d7c4454f6e4aa",
+  "one_liner": "向代码副本植入故障找出测试缺口，再用代理看不到的验收标准补齐测试",
+  "problem": "测试若与代码出自同一上下文，就只能与代码保持一致；全绿也可能什么都没验证。",
+  "features": [
+    "对代码副本逐一植入故障",
+    "把漏检故障变成行为缺口",
+    "用代理未见的验收标准写测试"
+  ],
+  "source_quote": "acceptance criteria the coding agent never sees, and they run on your code.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

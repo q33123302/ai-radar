@@ -1,15 +1,15 @@
 {
   "slug": "openbnb-org--mcp-server-airbnb",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:20:24.077Z",
+  "generated_at": "2026-12-08T07:35:38.472Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ba8a553e2f4fd549c4c8b80553ceed03f4a49077",
-  "one_liner": "Airbnb 物件を検索し詳細を取得するローカル MCP サーバー",
-  "problem": "これがないと、Claude Desktop などの MCP クライアントから Airbnb の物件検索や詳細取得ができず、手作業でサイトを見るしかありません。",
+  "readme_sha": "8bcb49acc838aeb97eaecf13eed6dd5f073b39ba",
+  "one_liner": "MCPクライアントからAirbnb物件を検索し詳細を取得するローカルサーバー",
+  "problem": "これがないと、Claude DesktopやCursorなどのMCPクライアントからAirbnb物件を検索したり詳細を取得したりできず、手作業で閲覧する必要があります。",
   "features": [
-    "地域・日付で検索",
-    "価格・人数・物件種別で絞り込み",
-    "設備・ハウスルール・リンクを取得"
+    "場所・日付・価格で絞り込み",
+    "海外の都市も検索可能",
+    "設備・ハウスルール・リンク"
   ],
   "source_quote": "An MCP server for searching Airbnb listings and getting listing details from Claude Desktop, Claude Code, Cursor and other MCP clients.",
   "quality": {

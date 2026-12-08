@@ -1,0 +1,19 @@
+{
+  "slug": "gal-a--qikly",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:35:56.767Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7fd1a194f6745aa67cecb1d1de5d7c4454f6e4aa",
+  "one_liner": "故障注入でテストの穴を見つけ、エージェントが見ない受け入れ基準でテストを生成",
+  "problem": "コードと同じ文脈で書いたテストはコードに同意するだけで、緑でも何も検証していないことがある。",
+  "features": [
+    "コードの複製に故障を一つずつ注入",
+    "見逃した故障を穴として提示",
+    "未見の基準からテストを生成"
+  ],
+  "source_quote": "acceptance criteria the coding agent never sees, and they run on your code.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

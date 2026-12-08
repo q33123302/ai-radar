@@ -1,15 +1,15 @@
 {
   "slug": "dhruvil-codes--airgap",
   "lang": "ko",
-  "generated_at": "2026-12-08T07:22:39.537Z",
+  "generated_at": "2026-12-08T07:36:02.758Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d73abe12a3f919a663af539c0505477d0830654c",
+  "readme_sha": "143de487645632b021d7a2de79123e8e3a3d44ba",
   "one_liner": "코딩 에이전트의 설치·빌드·테스트를 일회용 클라우드 microVM에서 실행",
-  "problem": "없으면 에이전트가 실행하는 코드가 SSH 키와 클라우드 토큰, 개인 파일 옆인 내 컴퓨터에서 그대로 돌아간다.",
+  "problem": "이것이 없으면 에이전트가 실행하는 코드가 SSH 키, 클라우드 토큰, 개인 파일과 같은 내 컴퓨터에서 그대로 돌아갑니다.",
   "features": [
     "일회용 microVM 격리 실행",
     "프롬프트 인젝션 검사",
-    "로그에서 비밀값 삭제"
+    "로그에서 비밀값 제거"
   ],
   "source_quote": "airgap runs your coding agent's installs, builds and tests in disposable microVMs, scans untrusted text for prompt injection, and scrubs secrets from logs.",
   "quality": {

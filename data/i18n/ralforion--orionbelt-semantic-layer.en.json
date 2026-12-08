@@ -1,0 +1,19 @@
+{
+  "slug": "ralforion--orionbelt-semantic-layer",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:35:45.388Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "be1ac295c4d96eeee4f1863259a000616499d31a",
+  "one_liner": "Compile YAML metrics into SQL and block fan-trap joins",
+  "problem": "Ask an LLM to write SQL against a raw star schema and it will eventually join two fact tables, returning an inflated revenue number that looks right and goes unnoticed.",
+  "features": [
+    "Declare metrics in YAML",
+    "Compile to dialect-specific SQL",
+    "Block fan-trap join paths"
+  ],
+  "source_quote": "You or an agent declare dimensions, measures, metrics, and joins in YAML, scoped to one task or maintained as a shared model.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

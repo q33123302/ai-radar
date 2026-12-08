@@ -1,15 +1,15 @@
 {
   "slug": "igorganapolsky--thumbgate",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:39:00.910Z",
+  "generated_at": "2026-12-08T07:35:49.911Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "99a4d5b865190566a21449fadfa0b1f1f26f1870",
-  "one_liner": "在 AI 编码代理执行工具调用前检查并拦截危险操作",
-  "problem": "一次错误的工具调用就可能清空目录、泄露密钥或推送坏代码；没有它，这些操作在运行前不会被拦下。",
+  "readme_sha": "3c0d311cbd4211cb36052efe8f22ed8b68df6438",
+  "one_liner": "在 AI 代理执行工具调用前检查，拦截危险命令与密钥泄露",
+  "problem": "没有它，一次错误的工具调用就可能删掉目录、泄露密钥或推送坏代码。",
   "features": [
-    "执行前拦截危险命令",
-    "👎 反馈沉淀为检查",
-    "本地运行，无需账号云"
+    "开箱拦截危险命令与密钥泄露",
+    "👎 反馈变成后续匹配检查",
+    "本地运行，无需账号与云端"
   ],
   "source_quote": "ThumbGate checks an AI coding agent's actions before they run.",
   "quality": {

@@ -1,15 +1,15 @@
 {
   "slug": "flymuxdotdev--suno2api-go",
   "lang": "zh",
-  "generated_at": "2026-12-08T07:21:14.369Z",
+  "generated_at": "2026-12-08T07:35:45.670Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "887f56d08e631f9cc5b1fb915a0b03f9fcc06b70",
-  "one_liner": "自托管多账号 Suno 统一 API 网关",
-  "problem": "没有它，客户端需自行对接多个 Suno 账号并处理会话刷新与故障切换。",
+  "readme_sha": "7e30d66a4c4be7276ee07b4614126bc5869959af",
+  "one_liner": "自托管多账号 Suno API 网关，统一接口并集中管理账号池",
+  "problem": "没有它，客户端需各自对接 Suno 上游，并自行维护多个账号的会话刷新、额度与代理，调用难以稳定。",
   "features": [
-    "集中管理多账号池",
-    "智能调度与故障转移",
-    "统一 /v0/ 异步接口"
+    "多账号池自动刷新会话",
+    "智能调度与故障切换",
+    "媒体异步转存 S3 存储"
   ],
   "source_quote": "Suno2API is a self-hosted, multi-replica API gateway for Suno.",
   "quality": {

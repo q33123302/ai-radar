@@ -1,15 +1,15 @@
 {
   "slug": "openbnb-org--mcp-server-airbnb",
   "lang": "en",
-  "generated_at": "2026-12-08T07:20:24.077Z",
+  "generated_at": "2026-12-08T07:35:38.472Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ba8a553e2f4fd549c4c8b80553ceed03f4a49077",
-  "one_liner": "Local MCP server for searching Airbnb listings and fetching listing details.",
-  "problem": "Without it, MCP clients such as Claude Desktop or Cursor can't search Airbnb listings or pull listing details, so you're left browsing the site by hand.",
+  "readme_sha": "8bcb49acc838aeb97eaecf13eed6dd5f073b39ba",
+  "one_liner": "Local MCP server to search Airbnb listings and get listing details",
+  "problem": "Without it, MCP clients like Claude Desktop or Cursor can't search Airbnb listings or read listing details, so you have to browse manually.",
   "features": [
-    "Location and date search",
-    "Guest, price and property filters",
-    "Amenities, rules and listing links"
+    "Location, date, price filters",
+    "International location search",
+    "Amenities, rules, links"
   ],
   "source_quote": "An MCP server for searching Airbnb listings and getting listing details from Claude Desktop, Claude Code, Cursor and other MCP clients.",
   "quality": {

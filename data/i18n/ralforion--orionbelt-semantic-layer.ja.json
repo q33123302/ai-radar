@@ -1,0 +1,19 @@
+{
+  "slug": "ralforion--orionbelt-semantic-layer",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:35:45.388Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "be1ac295c4d96eeee4f1863259a000616499d31a",
+  "one_liner": "YAML の指標を SQL にコンパイルし fan trap を防ぐ",
+  "problem": "LLM に生のスタースキーマへ SQL を書かせると、やがて 2 つのファクト表を結合し、誤りに見えない水増しされた売上数を返してしまう。",
+  "features": [
+    "YAML で次元と指標を宣言",
+    "方言別 SQL へコンパイル",
+    "fan trap の結合経路を遮断"
+  ],
+  "source_quote": "You or an agent declare dimensions, measures, metrics, and joins in YAML, scoped to one task or maintained as a shared model.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

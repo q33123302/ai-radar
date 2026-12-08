@@ -1,0 +1,19 @@
+{
+  "slug": "ralforion--orionbelt-semantic-layer",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:35:45.388Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "be1ac295c4d96eeee4f1863259a000616499d31a",
+  "one_liner": "YAML 지표를 SQL로 컴파일하고 fan trap을 차단",
+  "problem": "LLM에게 원시 스타 스키마에 대한 SQL을 작성하게 하면 결국 두 팩트 테이블을 조인해 부풀려진 매출 숫자를 맞는 것처럼 반환한다.",
+  "features": [
+    "YAML로 차원·지표 선언",
+    "방언별 SQL로 컴파일",
+    "fan trap 조인 경로 차단"
+  ],
+  "source_quote": "You or an agent declare dimensions, measures, metrics, and joins in YAML, scoped to one task or maintained as a shared model.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

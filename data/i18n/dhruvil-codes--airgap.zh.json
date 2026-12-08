@@ -1,15 +1,15 @@
 {
   "slug": "dhruvil-codes--airgap",
   "lang": "zh",
-  "generated_at": "2026-12-08T07:22:39.536Z",
+  "generated_at": "2026-12-08T07:36:02.757Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d73abe12a3f919a663af539c0505477d0830654c",
-  "one_liner": "在一次性云 microVM 中隔离运行编码代理的安装、构建与测试",
-  "problem": "否则代理执行的代码会直接跑在你自己的机器上，紧挨着 SSH 密钥、云令牌和私有文件，恶意代码将直接危害本机。",
+  "readme_sha": "143de487645632b021d7a2de79123e8e3a3d44ba",
+  "one_liner": "在一次性云微VM中运行编码代理的安装、构建与测试",
+  "problem": "没有它，代理要跑的安装、构建和测试会直接在你自己的电脑上执行，与 SSH 密钥、云令牌和私有文件同处一处。",
   "features": [
-    "一次性 microVM 隔离执行",
+    "一次性微VM隔离执行",
     "扫描文本中的提示注入",
-    "日志中的密钥自动清除"
+    "日志中的密钥令牌清除"
   ],
   "source_quote": "airgap runs your coding agent's installs, builds and tests in disposable microVMs, scans untrusted text for prompt injection, and scrubs secrets from logs.",
   "quality": {

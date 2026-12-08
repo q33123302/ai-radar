@@ -1,17 +1,17 @@
 {
   "slug": "monaa-research--monaa-guard",
   "lang": "zh",
-  "generated_at": "2026-12-08T07:23:50.489Z",
+  "generated_at": "2026-12-08T07:36:03.955Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "facaf61f10d28fc1b54850be2b96bc619cd1b0b2",
-  "one_liner": "压缩 MCP 上下文并防止 .env 泄露，减少 AI 代理 token 浪费",
-  "problem": "没有它，Claude Code、Cursor 等代理可能花大量 token 读取 node_modules、泄露 .env，并在构建中途偏离。",
+  "readme_sha": "29447a4bb5421c13531d896fde178699280b6ade",
+  "one_liner": "为 AI 编程代理压缩 MCP token，防止浪费与泄密",
+  "problem": "没有它，Claude Code、Cursor、Antigravity 等代理会花大量 token 读 node_modules、泄露 .env，并在构建中途偏离目标。",
   "features": [
-    "代码/差异/锁文件最高降82.9%",
-    "6–9 µs 本地延迟",
-    "包装 MCP 服务器并诊断"
+    "本地 MCP token 削减 40%–65%",
+    "纯 Rust 二进制，零 Python 依赖",
+    "自动接入 .mcp.json 与钩子"
   ],
-  "source_quote": "**Stop Claude Code, Cursor & Antigravity from burning $20 reading `node_modules`, leaking `.env`, or drifting mid-build.**",
+  "source_quote": "Stop Claude Code, Cursor & Antigravity from burning $20 reading `node_modules`, leaking `.env`, or drifting mid-build.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
