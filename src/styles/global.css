@@ -901,3 +901,56 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 .lab-badge .badge-preview img {
   display: block;
 }
+
+
+/* ── 移动端：单行横滑 + 整齐网格 ──
+   问题：.nav(7) + .clients-row(9) + .cats(8) 三个都 flex-wrap: wrap，
+   375px 屏上 .clients-row 折 4-5 行、.cats 折 3-4 行，整屏全是参差不齐的胶囊。
+   解法：前两个改单行横滑（不折行、加右缘渐隐提示可滑），
+        .cats 改 2 列等宽网格（8 个正好 4 行×2 列，左右对齐）。
+   纯 CSS，不改 DOM 结构，所有 <a> 仍在 HTML 里 → 内链抓取不受影响。 */
+@media (max-width: 640px) {
+  .nav,
+  .clients-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    padding-right: 24px;
+    /* 右缘渐隐：暗示还能往右滑 */
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+  }
+  .nav::-webkit-scrollbar,
+  .clients-row::-webkit-scrollbar {
+    display: none;
+  }
+  .nav a,
+  .client-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .client-pill {
+    padding: 6px 12px;
+    font-size: 0.84rem;
+  }
+
+  /* 分类：2 列等宽网格，8 个正好 4 行 */
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cats a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 10px;
+    padding: 9px 12px;
+    min-height: 40px; /* 手指点按舒适区 */
+  }
+  .cats .n {
+    margin-left: 8px;
+  }
+}

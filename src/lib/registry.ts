@@ -290,8 +290,35 @@ export function clientProjects(client: string): Project[] {
 }
 
 /** 全部客户端（6 个真实 + 3 个虚拟），供路由与导航使用 */
+/**
+ * 首页客户端药丸的展示顺序。
+ *
+ * 原来的 allClients() 是「真实客户端按项目数降序，再追加三个虚拟客户端」，
+ * 结果 Claude Code（309 个，全场最多）被排到第 7，Codex（119）排第 8 ——
+ * 手机单行横滑时最该露出的两个全在屏幕外。
+ *
+ * 这里按真实搜索意图排：具体产品名优先（用户会搜 "cursor mcp"），
+ * 泛标签 CLI 垫底（没人搜 "cli mcp server"）。
+ */
+const CLIENT_PRIORITY = [
+  'cursor',
+  'claude-code',
+  'claude-desktop',
+  'codex',
+  'vscode',
+  'windsurf',
+  'cline',
+  'gemini-cli',
+  'cli',
+];
+
 export function allClients(): string[] {
-  return [...byClient().keys(), ...VIRTUAL_CLIENTS];
+  const all = [...byClient().keys(), ...VIRTUAL_CLIENTS];
+  const rank = (c: string) => {
+    const i = CLIENT_PRIORITY.indexOf(c);
+    return i < 0 ? CLIENT_PRIORITY.length : i;
+  };
+  return all.sort((a, b) => rank(a) - rank(b));
 }
 
 /**
