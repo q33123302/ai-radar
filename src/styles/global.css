@@ -476,6 +476,8 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 
 .daily-table .col-rank { width: 52px; text-align: center; }
 .daily-table .col-num { width: 72px; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink2); font-weight: 700; }
+/* 数字列不换行：72px 太窄时「14.0k」会被拆成「14.0」/「k」 */
+.daily-table .col-num { white-space: nowrap; min-width: 72px; }
 .daily-table .col-clients { width: 150px; }
 .daily-table .col-conf { width: 78px; }
 .daily-table .col-proj { min-width: 200px; font-weight: 750; }
@@ -1024,4 +1026,20 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   }
   .switch-row::-webkit-scrollbar { display: none; }
   .switch-pill { flex: 0 0 auto; }
+}
+
+
+/*
+  参数列：数字和「(N 必填)」必须同行。
+  原来只有 th 有 nowrap，td 没有 —— 「4 (2 必填)」被挤成
+  「4 (2 必」/「填)」三行，一列数字竖着堆很乱。
+*/
+.lab-tooltable .col-num {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  min-width: 76px;
+}
+.lab-tooltable .col-num .lab-req {
+  white-space: nowrap;
 }
