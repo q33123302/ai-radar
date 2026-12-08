@@ -38,6 +38,44 @@ const readmeQuote = text?.source_quote ?? '';
 </header>
 
 {/*
+  未实测提示：明确告诉读者「这个配置是解析 README 得来的，没真跑过」。
+  两个作用：
+    1. 诚实 —— 不让估算值冒充实测值（站点立身之本）
+    2. 导流 —— 300+ 个 /p/ 页的权重往 /lab/ 实测榜引
+*/}
+{!probe && (
+  <p class="unprobed-note">
+    <span class="badge badge--unprobed">
+      {lang === 'zh'
+        ? '尚未真机实测'
+        : lang === 'ja'
+          ? '実機未実測'
+          : lang === 'ko'
+            ? '실기 미실측'
+            : 'Not yet probed'}
+    </span>
+    <span class="unprobed-desc">
+      {lang === 'zh'
+        ? '配置解析自 README，未验证能否真跑起来。'
+        : lang === 'ja'
+          ? 'README から解析した設定で、起動は未検証です。'
+          : lang === 'ko'
+            ? 'README 에서 파싱한 설정이며, 실제 실행은 미검증입니다.'
+            : 'Config parsed from the README; runtime not verified.'}
+    </span>
+    <a href={`${langPrefix(lang)}/lab/`}>
+      {lang === 'zh'
+        ? '看已实测的 →'
+        : lang === 'ja'
+          ? '実測済みを見る →'
+          : lang === 'ko'
+            ? '실측 완료 보기 →'
+            : 'See probed servers →'}
+    </a>
+  </p>
+)}
+
+{/*
   真机实测区块：整站差异点。
   只有真跑过 initialize + tools/list 的项目才显示，绝不装成测过的。
   数据来自 data/lab/<slug>.json，由 probe-mcp.mjs / run-on-instabox.mjs 产出。

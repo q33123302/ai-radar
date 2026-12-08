@@ -583,6 +583,50 @@ const jsonLd = [
       )}
     </section>
   )}
+
+  {/*
+    嵌入徽章：让作者把这个实测挂到自己的 README。
+    轻量项目的作者很乐意炫耀「我只吃 540 token」—— 这是免费外链的来源。
+    默认复制英文实测页链接，全球通用。
+  */}
+  {s.ok && s.exact_tokens && (
+    <section class="block lab-badge">
+      <h2>
+        {lang === 'zh'
+          ? '把这个实测挂到你的 README'
+          : lang === 'ja'
+            ? 'この実測を README に貼る'
+            : lang === 'ko'
+              ? '이 실측을 README 에 붙이기'
+              : 'Embed this benchmark in your README'}
+      </h2>
+      <p class="muted">
+        {lang === 'zh'
+          ? '复制下面这行 Markdown 粘到 README 顶部。徽章颜色按 token 消耗自动分级（<3k 绿 / 3–10k 蓝 / 10–20k 橙 / >20k 红），点击回到完整实测报告。'
+          : 'Copy the Markdown below into your README. The badge is colour-graded by token cost (<3k green, 3–10k blue, 10–20k orange, >20k red) and links to the full probe.'}
+      </p>
+      <div class="badge-preview">
+        <img
+          src={`https://ai.dengwolai.com/badge/${slug}.svg`}
+          alt={`MCP context: ${fmtNum(s.approx_tokens)} tokens, ${tools ?? '?'} tools`}
+          width="213"
+          height="20"
+          loading="lazy"
+        />
+      </div>
+      <div class="code-with-copy">
+        <pre><code>{`[![MCP Context Cost](https://ai.dengwolai.com/badge/${slug}.svg)](https://ai.dengwolai.com/en/lab/${slug}/)`}</code></pre>
+        <button
+          type="button"
+          class="copy-btn"
+          data-clipboard={`[![MCP Context Cost](https://ai.dengwolai.com/badge/${slug}.svg)](https://ai.dengwolai.com/en/lab/${slug}/)`}
+          aria-label={lang === 'zh' ? '复制 Markdown' : 'Copy Markdown'}
+        >
+          {lang === 'zh' ? '复制' : 'Copy'}
+        </button>
+      </div>
+    </section>
+  )}
 </Base>
 
 <script>

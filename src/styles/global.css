@@ -850,3 +850,54 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+
+/* ── /p/ 未实测提示 ──
+   克制的小徽章 + 一句说明 + 一条导流链接。
+   不写进 title（用户明确要求），只在正文首屏。 */
+.unprobed-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  background: #FBF9FD;
+  border: 1.5px dashed #E4DCF0;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.badge--unprobed {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #F0EBF7;
+  color: #6B5B8A;
+  font-size: 12.5px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.unprobed-desc {
+  color: #6B5B8A;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.unprobed-note a {
+  white-space: nowrap;
+  font-weight: 750;
+}
+
+/* ── /lab/<slug>/ 徽章嵌入框 ── */
+.lab-badge .badge-preview {
+  margin: 12px 0;
+  padding: 14px;
+  background: #FBF9FD;
+  border: 1.5px solid #EDE7F6;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lab-badge .badge-preview img {
+  display: block;
+}
