@@ -30,6 +30,17 @@ for (const p of list) {
   groups.set(p.category, arr);
 }
 const orderedGroups = [...groups.entries()].sort((a, b) => {
+  /**
+   * other 永远沉底。
+   *
+   * 它是「无法归类」的兜底桶，不是真实品类 —— /c/other/ 本身还标着 noindex。
+   * 但原来纯按各分类最高分排，other 里有几个高分项目就把这个兜底桶
+   * 顶到了 /all/ 第一屏，等于让「其他」抢了正式品类的入口位。
+   */
+  const aOther = a[0] === 'other';
+  const bOther = b[0] === 'other';
+  if (aOther !== bOther) return aOther ? 1 : -1;
+
   const maxA = Math.max(...a[1].map((x) => x.gate.score));
   const maxB = Math.max(...b[1].map((x) => x.gate.score));
   return maxB - maxA;

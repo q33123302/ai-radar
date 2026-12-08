@@ -53,7 +53,7 @@ const fmtTok = (n: number | null | undefined) =>
               ? `実機 tools/list 実測：${probe?.real_tool_count} ツール`
               : lang === 'ko'
                 ? `실기 tools/list 실측: ${probe?.real_tool_count}개 도구`
-                : `Measured via tools/list: ${probe?.real_tool_count} tools`}
+                : `Measured via tools/list: ${probe?.real_tool_count} ${probe?.real_tool_count === 1 ? 'tool' : 'tools'}`}
         >
           {lang === 'zh' ? '已实测' : lang === 'ja' ? '実測済' : lang === 'ko' ? '실측됨' : 'probed'}
         </span>
@@ -87,7 +87,7 @@ const fmtTok = (n: number | null | undefined) =>
                 ? '실기 실측 상주 토큰'
                 : 'measured resident tokens'}
         >
-          {probe?.real_tool_count} tools · {fmtTok(probe?.approx_tokens)} tok
+          {probe?.real_tool_count} {probe?.real_tool_count === 1 ? 'tool' : 'tools'} · {fmtTok(probe?.approx_tokens)} tok
         </span>
         <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>
       </>

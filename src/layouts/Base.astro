@@ -102,7 +102,13 @@ const canonical = cleanPath
           <a href={`${langPrefix(lang)}/convert/`} aria-current={cleanPath === 'convert' ? 'page' : undefined}>{CONVERT_UI[lang].nav}</a>
           <a href={`${langPrefix(lang)}/token/`} aria-current={cleanPath === 'token' ? 'page' : undefined}>{TOKEN_UI[lang].nav}</a>
           <a href={`${langPrefix(lang)}/lab/`} aria-current={cleanPath === 'lab' ? 'page' : undefined}>{LAB_UI[lang].nav}</a>
-          {latestDaily && <a href={dailyHref(latestDaily, lang)} aria-current={cleanPath.startsWith('daily/') ? 'page' : undefined}>{t.nav.daily}</a>}
+          {/*
+            「每日汇总」在 2026-12-08 撤掉。
+            原因：它依赖每日爬虫，而爬虫停过两天，导航栏却一直硬指着
+            /daily/2026-12-06/ —— 一级导航挂着停更入口是最伤观感的。
+            而且 /lab/ 就在左边一格，实测报告比按日期归档的混合列表有用得多。
+            /daily/* 页面本身保留（noindex + follow，站内仍可达）。
+          */}
         </nav>
         <nav class="langs" aria-label={t.footer.langLabel}>
           {LANGS.map((l) => (
@@ -130,7 +136,13 @@ const canonical = cleanPath
           <span aria-hidden="true"> · </span>
           <a href={`mailto:q77683209@gmail.com`}>{t.footer.feedback}</a>
           <span aria-hidden="true"> · </span>
-          <a href="https://dengwolai.com">{lang === 'zh' ? '主站' : 'Main site'}</a>
+          <a href="https://dengwolai.com">{lang === 'zh'
+              ? '主站'
+              : lang === 'ja'
+                ? 'メインサイト'
+                : lang === 'ko'
+                  ? '메인 사이트'
+                  : 'Main site'}</a>
         </p>
       </div>
     </footer>

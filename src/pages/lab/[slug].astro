@@ -536,7 +536,7 @@ const jsonLd = [
           {/* 中文用全角括号，英韩用半角、日文用全角 —— 各自语言的正字法 */}
           <span class="muted">
             {lang === 'ja' || lang === 'zh' ? '（' : '('}
-            {contrast.real_tool_count} tools · {fmtNum(contrast.approx_tokens)} tok
+            {contrast.real_tool_count} {contrast.real_tool_count === 1 ? 'tool' : 'tools'} · {fmtNum(contrast.approx_tokens)} tok
             {lang === 'ja' || lang === 'zh' ? '）' : ')'}
           </span>
         </p>
@@ -608,7 +608,7 @@ const jsonLd = [
       <div class="badge-preview">
         <img
           src={`https://ai.dengwolai.com/badge/${slug}.svg`}
-          alt={`MCP context: ${fmtNum(s.approx_tokens)} tokens, ${tools ?? '?'} tools`}
+          alt={`MCP context: ${fmtNum(s.approx_tokens)} tokens, ${tools ?? '?'} ${tools === 1 ? 'tool' : 'tools'}`}
           width="213"
           height="20"
           loading="lazy"

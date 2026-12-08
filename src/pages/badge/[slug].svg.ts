@@ -52,7 +52,7 @@ export const GET: APIRoute = async ({ params }) => {
   }
 
   const left = 'MCP context';
-  const right = `${fmt(s.exact_tokens)} tok · ${s.real_tool_count ?? '?'} tools`;
+  const right = `${fmt(s.exact_tokens)} tok · ${s.real_tool_count ?? '?'} ${s.real_tool_count === 1 ? 'tool' : 'tools'}`;
   return svgResponse(left, right, colorFor(s.exact_tokens));
 };
 

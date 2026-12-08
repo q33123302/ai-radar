@@ -954,3 +954,29 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
     margin-left: 8px;
   }
 }
+
+
+/* ── 首页「最新真机实测」 ──
+   全站最独有的内容（真实 initialize + tools/list），必须能在首页直接看到。 */
+.sec-more { font-size: 0.82rem; font-weight: 750; margin-left: 10px; color: var(--accent); white-space: nowrap; }
+.probe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.probe-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.probe-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.probe-card b { font-size: 0.94rem; color: var(--ink); font-weight: 850; word-break: break-all; }
+.probe-cat { font-size: 0.72rem; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; }
+.probe-metrics { font-size: 0.8rem; color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  .probe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .probe-card { padding: 10px 12px; }
+}

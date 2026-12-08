@@ -1,8 +1,9 @@
 ---
 /** 首页视图：四语共用，靠 lang 决定文案与链接。 */
-import { ui, catHref, dailyHref, clientHref, categoryLabel, type Lang } from '../i18n/site';
+import { ui, langPrefix, catHref, dailyHref, clientHref, categoryLabel, type Lang } from '../i18n/site';
 import { clientLabel } from '../lib/seo';
 import { projects, byCategory, dailyDates, daily, localized, rankScore, isTrueMcp, hasConfig, allClients, clientProjects } from '../lib/registry';
+import { loadLab } from '../lib/lab';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props { lang: Lang }
@@ -35,6 +36,26 @@ const todayAdded = latestDailyFile?.added.length ?? today.length;
 const withConfigCount = all.filter((p) => p.install.configs.length > 0).length;
 
 /**
+ * 最新真机实测：按 probed_at 倒序取最新 6 条。
+ *
+ * 为什么首页必须有这一块：之前首页「今日值得看」永远是那几个高分老面孔
+ * （servers / context7 / apify / playwright / firecrawl / exa），
+ * 今天刚测的 excel-mcp-server、server-postgres 一个都露不出来 ——
+ * 全站最独有的内容（真机实测）反而在首页看不见。
+ */
+const labAll = loadLab();
+const latestProbes = [...labAll.entries()]
+  .filter(([, s]) => s?.ok && s?.exact_tokens)
+  .sort((a, b) => String(b[1].probed_at).localeCompare(String(a[1].probed_at)))
+  .slice(0, 6);
+
+/** 实测条目的短名（去掉 owner） */
+const probeName = (repo: string) => {
+  const [, name] = repo.split('/');
+  return name ?? repo;
+};
+
+/**
  * 首屏排序：真 MCP + 有配置优先。
  *
  * 之前只按「有配置」排，于是 21 万星的通用工作流平台 n8n、16 万星的旅游规划器
@@ -55,6 +76,40 @@ const top = (today.length ? today : all)
   <p class="lead">{t.home.lead}</p>
   <p class="counter">{t.home.todayFmt(todayAdded, all.length, withConfigCount)}</p>
 </section>
+
+{/*
+  最新真机实测：全站最独有的内容，必须紧跟 hero 出现。
+  之前首页第一屏是「今日值得看」那 6 张老面孔，今天刚测的 excel/postgres
+  一个都露不出来 —— 独有内容自己藏起来，等于白做。
+*/}
+{latestProbes.length > 0 && (
+  <section>
+    <h2 class="sec">
+      {lang === 'zh'
+        ? '最新真机实测'
+        : lang === 'ja'
+          ? '最新の実機実測'
+          : lang === 'ko'
+            ? '최신 실측'
+            : 'Latest real-machine probes'}
+      <a class="sec-more" href={`${langPrefix(lang)}/lab/`}>
+        {lang === 'zh' ? '全部 28 个 →' : lang === 'ja' ? '全 28 件 →' : lang === 'ko' ? '전체 28개 →' : 'all 28 →'}
+      </a>
+    </h2>
+    <div class="probe-grid">
+      {latestProbes.map(([slug, s]) => (
+        <a class="probe-card" href={`${langPrefix(lang)}/lab/${slug}/`}>
+          <b>{probeName(s.repo)}</b>
+          <span class="probe-cat">{s.repo.split('/')[0]}</span>
+          <span class="probe-metrics">
+            {s.real_tool_count} {s.real_tool_count === 1 ? 'tool' : 'tools'} ·{' '}
+            {s.exact_tokens >= 1000 ? `${(s.exact_tokens / 1000).toFixed(1)}k` : s.exact_tokens} tok
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
 
 <section>
   <h2 class="sec">{t.home.topTitle}</h2>
@@ -100,11 +155,24 @@ const top = (today.length ? today : all)
   </div>
 </section>
 
-{latestDaily && (
-  <section>
-    <p><a href={dailyHref(latestDaily, lang)}>{t.home.latestDaily}</a></p>
-  </section>
-)}
+{/*
+  底部这条原来指向「最近一期每日汇总」（按日期归档的混合列表）。
+  改成指向 /lab/ 全部实测报告 —— 实测是本站唯一别人没有的东西，
+  按日期归档的列表既无搜索需求，也停更过两天。
+*/}
+<section>
+  <p>
+    <a href={`${langPrefix(lang)}/lab/`}>
+      {lang === 'zh'
+        ? '查看全部真机实测报告 →'
+        : lang === 'ja'
+          ? '実機実測レポートをすべて見る →'
+          : lang === 'ko'
+            ? '모든 실측 리포트 보기 →'
+            : 'See all real-machine probe reports →'}
+    </a>
+  </p>
+</section>
 
 <section>
   <h2 class="sec">{t.home.whyTitle}</h2>
