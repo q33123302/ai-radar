@@ -71,11 +71,18 @@ function toRegistryEntry(x) {
   const prev = readJson(REGISTRY, { schema: 1, generated_at: null, counts: {}, projects: [] });
   const byId = new Map((prev.projects ?? []).map((p) => [p.id, p]));
 
+  /**
+   * slug 索引：手工导入的项目用的是临时 id（如 902100003），
+   * 爬虫抓到同一个仓库时用真实 GitHub id —— 按 id 更新会当成两个项目，
+   * 产生重复 slug。这里先用 slug 兜一层，命中就沿用已有条目。
+   */
+  const bySlug = new Map((prev.projects ?? []).map((p) => [p.slug, p]));
+
   const added = [];
   let updated = 0;
 
   for (const x of gated.items) {
-    const existing = byId.get(x.id);
+    const existing = byId.get(x.id) ?? bySlug.get(x.slug);
 
     // 从未入过库 + 这次是 C 档 → 不写
     if (!existing && (!x.gate.passed || x.gate.tier === 'C')) continue;
@@ -84,10 +91,14 @@ function toRegistryEntry(x) {
     if (existing) {
       entry.first_seen = existing.first_seen ?? today;
       entry.i18n_status = existing.i18n_status ?? {};
-      byId.set(x.id, entry);
+      // 保留已有条目的 id，避免手工导入的临时 id 和真实 id 打架
+      entry.id = existing.id;
+      byId.set(existing.id, entry);
+      bySlug.set(entry.slug, entry);
       updated++;
     } else {
       byId.set(x.id, entry);
+      bySlug.set(entry.slug, entry);
       added.push(x.slug);
     }
   }
