@@ -52,7 +52,14 @@ const MAX_TOKENS = Number(process.env.LLM_MAX_TOKENS ?? 5000);
 /** 串行 171 个要 20 分钟，并发 3 压到 6 分钟左右 */
 const CONCURRENCY = Number(process.env.I18N_CONCURRENCY ?? 3);
 
-if (provider) console.log(`提供商：${provider.id} · ${BASE_URL} · ${MODEL}`);
+// 只打印域名，不打完整 URL —— 万一 providers.json 被误提交，日志也不会带出端点路径
+  if (provider) {
+    let host = '(invalid)';
+    try {
+      host = new URL(BASE_URL).host;
+    } catch {}
+    console.log(`提供商：${provider.id} · ${host} · ${MODEL}`);
+  }
 
 const LANGS = ['zh', 'en', 'ja', 'ko'];
 
