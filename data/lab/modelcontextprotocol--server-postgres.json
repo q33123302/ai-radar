@@ -1,0 +1,57 @@
+{
+  "slug": "modelcontextprotocol--server-postgres",
+  "repo": "modelcontextprotocol/server-postgres",
+  "first_probed_at": "2026-12-08T06:16:36.343Z",
+  "probed_at": "2026-12-08T06:16:36.343Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 659,
+  "real_tool_count": 1,
+  "real_tool_names": [
+    "query"
+  ],
+  "real_tool_details": [
+    {
+      "name": "query",
+      "description": "Run a read-only SQL query",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "sql",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 30
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 131,
+  "exact_tokens": 32,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 32,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y @modelcontextprotocol/server-postgres postgresql://postgres:***@127.0.0.1:5433/postgres  [cloud, Docker PG16]",
+  "error": null,
+  "stderr": "",
+  "notes": "当前实测集里最轻的一个：32 token，比 server-brave-search 的 319 还轻 10 倍。只有一个只读 query 工具，schema 只有 131 字节。适合「偶尔查一下库」，不适合当主力——因为它没有表结构感知，写复杂查询全靠模型自己想。数据库连接串里的密码是测试容器的临时值。",
+  "notes_en": "The lightest server in the benchmark: 32 tokens, ten times lighter than server-brave-search at 319. A single read-only `query` tool with a 131-byte schema. Good for \"occasionally check the database\", less so as a daily driver — it has no schema awareness, so the model has to infer table structure itself.",
+  "history": [
+    {
+      "probed_at": "2026-12-08T06:16:36.343Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 659,
+      "real_tool_count": 1,
+      "schema_bytes": 131,
+      "exact_tokens": 32,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 32,
+      "error": null
+    }
+  ]
+}
