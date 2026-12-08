@@ -68,6 +68,28 @@ const GATED = path.join(DATA, 'gated.json');
 
   const tiered = assignTiers(scored, { prevTier });
 
+  /**
+   * 每日新增上限：只允许每天最多 MAX_NEW_PER_DAY 个新项目进 A/B 档。
+   *
+   * 为什么必须有这一步：assignTiers 只管「质量分够不够」，不管「一天能进来几个」。
+   * 没有上限时一次跑出 100+ 新增 —— 那就是 Google 判「规模化低质内容」的定义：
+   * 结构雷同、一天批量生成。质量分过线不等于该一次全上台。
+   *
+   * 超出的不删，只是这轮标 tier C（不生成页面、不进 sitemap），
+   * 下次爬虫还会抓到，分数够了自己会升上来。
+   */
+  const MAX_NEW_PER_DAY = Number(process.env.MAX_NEW_PER_DAY ?? 8);
+  const freshOnes = tiered
+    .filter((x) => !prevTier.has(x.id) && x.gate.tier !== 'C')
+    .sort((a, b) => b.gate.score - a.gate.score);
+
+  if (freshOnes.length > MAX_NEW_PER_DAY) {
+    const defer = new Set(freshOnes.slice(MAX_NEW_PER_DAY).map((x) => x.id));
+    for (const x of tiered) if (defer.has(x.id)) x.gate.tier = 'C';
+    console.log(`新增上限 ${MAX_NEW_PER_DAY}：今天 ${freshOnes.length} 个过门新增，${defer.size} 个推迟到下次`);
+    console.log(`  留下的：${freshOnes.slice(0, MAX_NEW_PER_DAY).map((x) => `${x.repo.full_name}(${x.gate.score})`).join(', ')}`);
+  }
+
   const counts = {
     total: tiered.length,
     passed: tiered.filter((x) => x.gate.passed).length,
