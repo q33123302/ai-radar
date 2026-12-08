@@ -1,11 +1,11 @@
 {
   "slug": "popcornnnnnnnn--wechat-mcp",
   "lang": "en",
-  "generated_at": "2026-12-08T07:22:14.802Z",
+  "generated_at": "2026-12-08T08:08:52.129Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "23384e633a324ef9ac2e6ef542528ceebcb5fc71",
-  "one_liner": "Decrypt macOS WeChat 4.x DBs and query chats via MCP/REST",
-  "problem": "Without it, WeChat 4.x shards stay locked behind SQLCipher 4, so AI agents cannot read or search chat history.",
+  "readme_sha": "5e0f87ad2aa285df8688bd12e16ee9ccd8cc500d",
+  "one_liner": "MCP server that decrypts macOS WeChat shards for AI agents",
+  "problem": "Without it, agents cannot read macOS WeChat's encrypted shards, so history, media and recalled messages must be dug out by hand.",
   "features": [
     "Pure-Python SQLCipher 4 decrypt",
     "48 FastMCP tools + REST API",

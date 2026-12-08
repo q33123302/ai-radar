@@ -1,15 +1,15 @@
 {
   "slug": "langmail--langmail-mcp",
   "lang": "en",
-  "generated_at": "2026-12-08T06:40:47.377Z",
+  "generated_at": "2026-12-08T08:09:01.174Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "667211eace74eaa70697f59cf113b430ede584a6",
-  "one_liner": "JMAP MCP server for AI agents to access their own mailbox mail, calendar and contacts.",
-  "problem": "Without it, an AI agent cannot sign in to a mailbox over JMAP and CalDAV to access mail, calendar and contacts.",
+  "readme_sha": "403e40832fcb95b40a04b19c55a3e98a503ba5a0",
+  "one_liner": "JMAP MCP server giving AI agents the mail, calendar and contacts of your own mailbox.",
+  "problem": "Without it, an AI agent has no direct access to the mail, calendar and contacts in your own mailbox. It signs in to one mailbox with a username and an app password and needs no other service.",
   "features": [
-    "JMAP/CalDAV mailbox access",
-    "Username and app password login",
-    "No other service required"
+    "JMAP mailbox access",
+    "Mail, calendar, contacts",
+    "Username and app password"
   ],
   "source_quote": "JMAP MCP server: gives your AI agent the mail, calendar and contacts of your own mailbox.",
   "quality": {
