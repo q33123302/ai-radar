@@ -31,7 +31,7 @@ export const CONVERT_UI: Record<
 > = {
   zh: {
     nav: '配置互转',
-    title: 'MCP 配置互转：Claude / Cursor / Codex TOML 本地转换',
+    title: 'MCP 配置互转：JSON ↔ Codex TOML 本地转换',
     desc: '把 Claude / Cursor / VS Code / Codex / Gemini 的 MCP 配置互相转换，纯浏览器本地完成，绝不上传你的 API Key。',
     h1: 'AI 编程工具配置互转',
     lead: '粘贴任意一家的 MCP 配置，转成另一家的格式。全部在浏览器里完成 —— 配置里常带 API Key，所以这个工具不会发出任何网络请求。',
@@ -61,7 +61,7 @@ export const CONVERT_UI: Record<
   },
   en: {
     nav: 'Converter',
-    title: 'MCP config converter: Claude / Cursor / Codex TOML, locally',
+    title: 'MCP Config Converter: JSON ↔ Codex TOML',
     desc: 'Convert MCP config between Claude / Cursor / VS Code / Codex / Gemini. Runs entirely in your browser; your API keys are never uploaded.',
     h1: 'AI coding tool config converter',
     lead: 'Paste one tool’s MCP config, get another’s format. Everything runs in your browser — configs often carry API keys, so this page makes no network requests.',
@@ -91,7 +91,7 @@ export const CONVERT_UI: Record<
   },
   ja: {
     nav: '設定変換',
-    title: 'AI コーディングツール設定変換 — MCP 設定とルールファイルの形式変換',
+    title: 'MCP 設定変換：JSON ↔ Codex TOML',
     desc: 'Claude / Cursor / VS Code / Codex / Gemini の MCP 設定を相互変換。すべてブラウザ内で完結し、API キーは一切送信しません。',
     h1: 'AI コーディングツール設定変換',
     lead: 'あるツールの MCP 設定を貼り付けると、別のツールの形式に変換します。処理はすべてブラウザ内で完結 —— 設定には API キーが含まれることが多いため、このページは一切の通信を行いません。',
@@ -121,7 +121,7 @@ export const CONVERT_UI: Record<
   },
   ko: {
     nav: '설정 변환',
-    title: 'AI 코딩 도구 설정 변환 — MCP 설정과 규칙 파일 형식',
+    title: 'MCP 설정 변환: JSON ↔ Codex TOML',
     desc: 'Claude / Cursor / VS Code / Codex / Gemini의 MCP 설정을 상호 변환합니다. 전부 브라우저에서 처리하며 API 키를 전송하지 않습니다.',
     h1: 'AI 코딩 도구 설정 변환',
     lead: '한 도구의 MCP 설정을 붙여넣으면 다른 도구의 형식으로 바꿔 줍니다. 모든 계산은 브라우저 안에서 끝납니다 — 설정에는 API 키가 들어 있는 경우가 많아 이 페이지는 어떤 네트워크 요청도 보내지 않습니다.',

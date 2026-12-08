@@ -15,6 +15,7 @@ export interface TokenUI {
     tools: string;
     tokens: string;
     ratio: string;
+    turns: string;
     range: string;
   };
   budget: {
@@ -22,6 +23,7 @@ export interface TokenUI {
     warn: string;
   };
   note: string;
+  turnsNote: string;
   assumption: string;
   howTitle: string;
   how: string[];
@@ -38,7 +40,7 @@ export interface TokenUI {
 export const TOKEN_UI: Record<Lang, TokenUI> = {
   zh: {
     nav: 'Token 计算器',
-    title: 'MCP Token 计算器：算清 mcpServers 吃掉多少上下文',
+    title: 'MCP Token 计算器：粘贴配置算上下文开销',
     h1: 'MCP Token 成本计算器',
     lead: '粘贴你的 `mcpServers` 配置，算清这些 server 会**常驻占用多少上下文**——装太多会挤掉模型读文件和推理的空间。',
     inputTitle: '粘贴配置',
@@ -51,6 +53,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
       tools: '工具数',
       tokens: '常驻 token',
       ratio: '占上下文',
+      turns: '15 轮会话累计',
       range: '区间',
     },
     budget: {
@@ -58,6 +61,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
       warn: '已超过建议上限（10%）。常驻开销过大会挤占读文件与推理的空间，建议减到 3–5 个 server。',
     },
     note: '这是**量级参考**，不是精确值：单个 tool 的 JSON Schema 从 80 到 150 token 不等，参数越复杂越占地方。',
+    turnsNote: 'MCP schema 每轮对话都重新注入，15 轮下来累计消耗 = 基础 token × 15',
     assumption: '有 {n} 个 server 不在我们的数据库里，按每个 5 个工具估算。',
     howTitle: '怎么估的',
     how: [
@@ -76,7 +80,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
   },
   en: {
     nav: 'Token calculator',
-    title: 'MCP Token Cost Calculator: How Much Context Do Servers Eat?',
+    title: 'MCP Token Calculator: Paste Config, See Cost',
     h1: 'MCP token cost calculator',
     lead: 'Paste your `mcpServers` config and see how much context these servers **permanently occupy** — too many will crowd out file reading and reasoning.',
     inputTitle: 'Paste config',
@@ -89,6 +93,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
       tools: 'Tools',
       tokens: 'Resident tokens',
       ratio: 'Of context',
+      turns: '15-turn session total',
       range: 'Range',
     },
     budget: {
@@ -96,6 +101,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
       warn: 'Above the 10% guideline. Heavy resident cost crowds out file reading and reasoning — trim to 3–5 servers.',
     },
     note: 'This is an **order of magnitude**, not an exact figure: a single tool’s JSON Schema ranges from 80 to 150 tokens depending on parameter complexity.',
+    turnsNote: 'MCP schemas are re-injected every turn — 15 turns = base tokens × 15',
     assumption: '{n} server(s) are not in our database; assumed 5 tools each.',
     howTitle: 'How it is estimated',
     how: [
@@ -114,7 +120,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
   },
   ja: {
     nav: 'トークン計算',
-    title: 'MCP 常駐コンテキスト計算',
+    title: 'MCP トークン計算：設定を貼って計測',
     h1: 'MCP トークンコスト計算機',
     lead: '`mcpServers` 設定を貼ると、これらの server が**常駐でどれだけコンテキストを占有するか**が分かります。入れすぎるとファイル読み込みや推論の余地が削られます。',
     inputTitle: '設定を貼り付け',
@@ -127,6 +133,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
       tools: 'ツール数',
       tokens: '常駐トークン',
       ratio: '占有率',
+      turns: '15 ターン累計',
       range: '範囲',
     },
     budget: {
@@ -134,6 +141,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
       warn: '推奨上限（10%）を超えています。常駐コストが大きいとファイル読み込みと推論の余地が削られます。3〜5 個に絞ってください。',
     },
     note: '**桁感の参考値**であり正確値ではありません。1 ツールの JSON Schema は 80〜150 トークンで、引数が複雑なほど増えます。',
+    turnsNote: 'MCP schema は毎ターン再注入されるため、15 ターンで基礎トークン × 15',
     assumption: '{n} 個のサーバーはデータベースに無いため、各 5 ツールとして概算しています。',
     howTitle: '算出方法',
     how: [
@@ -152,7 +160,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
   },
   ko: {
     nav: '토큰 계산기',
-    title: 'MCP 상주 컨텍스트 계산',
+    title: 'MCP 토큰 계산기: 설정 붙여넣기 측정',
     h1: 'MCP 토큰 비용 계산기',
     lead: '`mcpServers` 설정을 붙여넣으면 이 server들이 **상주로 얼마나 컨텍스트를 차지하는지** 계산합니다. 너무 많이 넣으면 파일 읽기와 추론 공간이 줄어듭니다.',
     inputTitle: '설정 붙여넣기',
@@ -165,6 +173,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
       tools: '도구 수',
       tokens: '상주 토큰',
       ratio: '점유율',
+      turns: '15턴 누적',
       range: '범위',
     },
     budget: {
@@ -172,6 +181,7 @@ export const TOKEN_UI: Record<Lang, TokenUI> = {
       warn: '권장 상한(10%)을 넘었습니다. 상주 비용이 크면 파일 읽기와 추론 공간이 줄어듭니다. 3–5개로 줄이세요.',
     },
     note: '**규모 참고치**이며 정확한 값이 아닙니다. 도구 하나의 JSON Schema는 80–150 토큰이고, 인자가 복잡할수록 커집니다.',
+    turnsNote: 'MCP schema 는 매 턴 재주입되므로 15턴 = 기본 토큰 × 15',
     assumption: '{n}개 서버는 데이터베이스에 없어 각 5개 도구로 추정했습니다.',
     howTitle: '계산 방식',
     how: [

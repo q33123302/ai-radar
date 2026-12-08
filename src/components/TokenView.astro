@@ -122,6 +122,7 @@ const SAMPLE = JSON.stringify(
         <em id="tk-range">{k.results.range}</em>
       </div>
       <div class="kv-card kv-card--wide"><span>{k.results.ratio}</span><b id="tk-ratio">—</b></div>
+      <div class="kv-card kv-card--wide"><span>{k.results.turns}</span><b id="tk-turns">—</b></div>
     </div>
     <p class="budget" id="tk-budget" hidden></p>
     <p class="muted" id="tk-assume" hidden></p>
@@ -198,7 +199,7 @@ const SAMPLE = JSON.stringify(
     // 空输入是初始状态，不是错误 —— 之前一进页面就红字报「JSON 解析失败」
     if (!input.value.trim()) {
       if (errEl) errEl.hidden = true;
-      ['tk-servers', 'tk-tools', 'tk-tokens', 'tk-ratio'].forEach((id) => set(id, '—'));
+      ['tk-servers', 'tk-tools', 'tk-tokens', 'tk-ratio', 'tk-turns'].forEach((id) => set(id, '—'));
       const r0 = q('tk-range');
       if (r0) r0.textContent = cfg.resultRange;
       if (budgetEl) budgetEl.hidden = true;
@@ -214,7 +215,7 @@ const SAMPLE = JSON.stringify(
         errEl.textContent = cfg.parseError;
         errEl.hidden = false;
       }
-      ['tk-servers', 'tk-tools', 'tk-tokens', 'tk-ratio'].forEach((id) => set(id, '—'));
+      ['tk-servers', 'tk-tools', 'tk-tokens', 'tk-ratio', 'tk-turns'].forEach((id) => set(id, '—'));
       const r1 = q('tk-range');
       if (r1) r1.textContent = cfg.resultRange;
       if (budgetEl) budgetEl.hidden = true;
@@ -274,6 +275,15 @@ const SAMPLE = JSON.stringify(
     const rangeEl = q('tk-range');
     if (rangeEl) rangeEl.textContent = `${low.toLocaleString()} – ${high.toLocaleString()}`;
     set('tk-ratio', `${(ratio * 100).toFixed(1)}%`);
+
+    /**
+     * 15 轮累计：MCP schema 不是只算一次，每轮对话都重新注入。
+     * 这是博客里那句话（15 轮 × 30K = 450K 输入 token）的可算版本。
+     */
+    const TURNS = 15;
+    const total = base * TURNS;
+    const totalStr = total >= 1_000_000 ? `${(total / 1_000_000).toFixed(2)}M` : total.toLocaleString();
+    set('tk-turns', `${totalStr} · 占 ${context / 1000}K 的 ${Math.round((total / context) * 100)}%`);
 
     if (budgetEl) {
       budgetEl.textContent = ratio > 0.1 ? cfg.budget.warn : cfg.budget.ok;
