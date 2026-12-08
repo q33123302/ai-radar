@@ -42,6 +42,8 @@ const t = ui(lang);
 const l = LAB_UI[lang];
 
 const short = s.repo.split('/')[1] ?? s.repo;
+/** 标题里用短名：完整仓库名太占预算（ChromeDevTools/chrome-devtools-mcp 有 33 字符） */
+const shortRepo = s.repo.length > 20 && s.repo.includes('/') ? short : s.repo;
 const tools = s.real_tool_count ?? null;
 const differ = tools != null && s.readme_tool_count != null && tools !== s.readme_tool_count;
 /** 英文单复数：1 tool / 14 tools（中文日韩不区分，但英文标题里 1 tools 一眼穿帮） */
@@ -208,12 +210,12 @@ const jsonLd = [
     '@type': 'TechArticle',
     headline:
       lang === 'zh'
-        ? `${s.repo} 实测：${tools ?? '—'} 个工具，${fmtNum(s.approx_tokens)} token（o200k_base）`
+        ? `${shortRepo} 实测：${tools ?? '—'} 个工具，${fmtNum(s.approx_tokens)} token（o200k_base）`
         : lang === 'ja'
-          ? `${s.repo} 実測：${tools ?? '—'} ツール、${fmtNum(s.approx_tokens)} token（o200k_base）`
+          ? `${shortRepo} 実測：${tools ?? '—'} ツール、${fmtNum(s.approx_tokens)} token（o200k_base）`
           : lang === 'ko'
-            ? `${s.repo} 실측: ${tools ?? '—'}개 도구, 약 ${fmtNum(s.approx_tokens)} token`
-            : `${s.repo} probed: ${tools ?? '—'} ${toolWord(tools)}, ${fmtNum(s.approx_tokens)} tokens`,
+            ? `${shortRepo} 실측: ${tools ?? '—'}개 도구, ${fmtNum(s.approx_tokens)} token`
+            : `${shortRepo} MCP: ${tools ?? '—'} ${toolWord(tools)}, ${fmtNum(s.approx_tokens)} Tokens`,
     url: pageUrl,
     datePublished: day(s.first_probed_at ?? s.probed_at),
     dateModified: day(s.probed_at),
@@ -237,12 +239,12 @@ const jsonLd = [
   path={pathNoPrefix}
   title={
     lang === 'zh'
-      ? `${s.repo} 实测：${tools ?? '—'} 个工具 · ${fmtNum(s.approx_tokens)} token`
+      ? `${shortRepo} 实测 ${tools ?? '—'}工具 ${fmtNum(s.approx_tokens)} Tok`
       : lang === 'ja'
-        ? `${s.repo} 実測：${tools ?? '—'} ツール · ${fmtNum(s.approx_tokens)} token`
+        ? `${shortRepo} 実測 ${tools ?? '—'}ツール ${fmtNum(s.approx_tokens)} Tok`
         : lang === 'ko'
-          ? `${s.repo} 실측: ${tools ?? '—'}개 도구 · ${fmtNum(s.approx_tokens)} token`
-          : `${s.repo} probed: ${tools ?? '—'} ${toolWord(tools)} · ${fmtNum(s.approx_tokens)} tokens`
+          ? `${shortRepo} 실측 ${tools ?? '—'}도구 ${fmtNum(s.approx_tokens)} Tok`
+          : `${shortRepo} MCP: ${tools ?? '—'} ${toolWord(tools)}, ${fmtNum(s.approx_tokens)} Tokens`
   }
   desc={verdict.slice(0, 150)}
   latestDaily={dailyDates()[0] ?? null}

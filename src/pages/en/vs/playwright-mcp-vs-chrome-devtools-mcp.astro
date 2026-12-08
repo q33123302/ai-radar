@@ -55,7 +55,7 @@ const SITE = 'https://ai.dengwolai.com';
 const altLangs: Lang[] = ['zh', 'en'];
 const pageUrl = `${SITE}/en/vs/playwright-mcp-vs-chrome-devtools-mcp/`;
 
-const title = 'Playwright vs Chrome DevTools MCP: Token & Speed Benchmark';
+const title = 'Playwright vs Chrome DevTools MCP: Comparison';
 const desc = `Real tools/list probe: Playwright exposes ${pw?.real_tool_count ?? '—'} tools for ${fmtNum(pw?.approx_tokens ?? null)} tokens, Chrome DevTools ${cd?.real_tool_count ?? '—'} tools for ${fmtNum(cd?.approx_tokens ?? null)}, Firecrawl ${fc?.real_tool_count ?? '—'} for ${fmtNum(fc?.approx_tokens ?? null)}. Cold start included.`;
 
 const jsonLd = [

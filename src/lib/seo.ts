@@ -155,13 +155,13 @@ export function clientSeo(client: string, total: number, withConfig: number, lan
 
   const T = {
     zh: {
-      title: `${name} 必装 MCP Server（${total} 个，${withConfig} 个可复制 ${fileName}）`,
+      title: `${name} MCP 清单：${total} 个`,
       desc: `${name} 能用的 MCP Server 清单：${total} 个已过质量门槛，其中 ${withConfig} 个带可直接粘贴的配置。含工具数、上下文占用与安全标记，复制即用，不用翻英文 README。`,
       h1: `${name} MCP Server 推荐清单`,
       intro: `共 ${total} 个通过质量门槛，其中 ${withConfig} 个带可复制配置。点卡片看配置，或用下方筛选只挑「带配置」的。`,
     },
     en: {
-      title: `Best MCP Servers for ${name} (${total}, ${withConfig} copy-ready)`,
+      title: `${name} MCP Servers: ${total} (${withConfig} Ready)`,
       desc: `${total} MCP servers that work with ${name}, ${withConfig} with a paste-ready config. Tool counts, context cost and security flags included — no need to dig through English READMEs.`,
       h1: `Best MCP Servers for ${name}`,
       intro: `${total} servers passed the quality gates, ${withConfig} with a copy-ready config (${fileName}). Open a card for the config, or use the filters.`,
@@ -245,10 +245,10 @@ export function categorySeo(cat: string, total: number, withConfig: number, lang
 
   const key = KEY[cat]?.[lang] ?? cat;
   const suffix = {
-    zh: `（${total} 个，${withConfig} 个可复制配置）`,
-    en: ` (${total} listed, ${withConfig} copy-ready)`,
-    ja: `（${total} 件・${withConfig} 件は設定コピー可）`,
-    ko: ` (${total}개, ${withConfig}개 설정 복사 가능)`,
+    zh: `· ${total} 个，${withConfig} 可复制`,
+    en: ` (${total} · ${withConfig} ready)`,
+    ja: `・${total} 件、${withConfig} 設定可`,
+    ko: ` (${total}개 · ${withConfig} 복사 가능)`,
   }[lang];
 
   const desc = {
@@ -264,11 +264,12 @@ export function categorySeo(cat: string, total: number, withConfig: number, lang
 /**
  * /p/<slug>/ 的标题与描述。
  *
- * 原来的 title 是裸仓库名（`github/github-mcp-server`），中英文完全一样，
- * 且不含任何搜索意图词 —— 300+ 个页面白拿流量机会。
+ * 历史问题：title 曾是裸仓库名（`github/github-mcp-server`），中英一样、无搜索词。
+ * 改过一版带 MCP 意图词，但完整仓库名太长（`ChromeDevTools/chrome-devtools-mcp`
+ * 有 33 字符），中文 title 直接冲到 51 字 —— 全站 338 页没一个进 30 字以内。
  *
- * 公式：仓库名 + MCP 意图词 + 实测数据（有的话）+ 差异化钩子。
- * 已实测的页面带具体工具数与 token，未实测的强调「配置 / 安装命令」。
+ * 现在：超过 20 字符的仓库名一律只留 repo name，
+ * 中文 ≤30 字、英文 ≤60 字符都有余量放「实测规格」这个真差异点。
  */
 export function projectSeo(
   repoFullName: string,
@@ -280,58 +281,54 @@ export function projectSeo(
   const tok = probe?.exact_tokens ?? null;
   const tokStr = tok == null ? '' : tok >= 1000 ? `${(tok / 1000).toFixed(1)}k` : String(tok);
 
-  /**
-   * 英文标题压长度：完整仓库名 > 32 字符时只留 repo name。
-   * 例：modelcontextprotocol/server-sequential-thinking (47) → server-sequential-thinking
-   *     github/github-mcp-server (23) 保留全名，因为 owner 本身有辨识度。
-   */
-  const [owner, name] = repoFullName.split('/');
-  const short = repoFullName.length > 32 && name ? name : repoFullName;
+  // 超过 20 字符的仓库名只留 repo name —— 光名字就吃掉整个标题预算不值
+  const [, name] = repoFullName.split('/');
+  const short = name && repoFullName.length > 20 ? name : repoFullName;
 
   if (lang === 'zh') {
     return probed
       ? {
-          title: `${repoFullName} MCP 实测与配置：${tools} 工具 · ${tokStr} Token`,
-          desc: `真机实测：${repoFullName} 返回 ${tools} 个工具，常驻 ${tokStr} token（o200k_base）。附可复制 mcpServers 配置、完整工具清单与踩坑记录。`,
+          title: `${short} 实测：${tools} 工具 / ${tokStr} Token`,
+          desc: `${short} 真机实测返回 ${tools} 个工具、常驻 ${tokStr} token（o200k_base）。附可复制 mcpServers JSON、Cursor / Claude Desktop / Codex 配置写法、完整工具清单与踩坑记录。`,
         }
       : {
-          title: `${repoFullName}：MCP 配置与安装命令（Cursor / Claude）`,
-          desc: `${repoFullName} 的 MCP 配置：mcpServers JSON、安装命令、支持的客户端与替代方案。`,
+          title: `${short} MCP 配置与安装`,
+          desc: `${short} 的 MCP 配置：mcpServers JSON、安装命令，支持 Cursor / Claude Desktop / VS Code / Codex，附替代方案。`,
         };
   }
 
   if (lang === 'ja') {
     return probed
       ? {
-          title: `${short} MCP 実測：${tools} ツール · ${tokStr} トークン`,
-          desc: `実測で ${tools} ツール、常駐 ${tokStr} トークン（o200k_base）。コピー可能な mcpServers 設定、ツール一覧、注意点付き。`,
+          title: `${short} 実測：${tools} ツール / ${tokStr} トークン`,
+          desc: `実測で ${tools} ツール、常駐 ${tokStr} トークン（o200k_base）。コピー可能な mcpServers 設定、Cursor / Claude Desktop / Codex の書き方、ツール一覧付き。`,
         }
       : {
-          title: `${short} — MCP サーバー設定と導入手順`,
-          desc: `${short} の MCP 設定 JSON、インストールコマンド、対応クライアント、代替案。`,
+          title: `${short} — MCP 設定と導入手順`,
+          desc: `${short} の MCP 設定 JSON、インストールコマンド、対応クライアント（Cursor / Claude Desktop / VS Code / Codex）。`,
         };
   }
 
   if (lang === 'ko') {
     return probed
       ? {
-          title: `${short} MCP 실측: ${tools}개 도구 · ${tokStr} 토큰`,
-          desc: `실측 ${tools}개 도구, 상주 ${tokStr} 토큰(o200k_base). 복사 가능한 mcpServers 설정, 도구 목록, 주의사항 포함.`,
+          title: `${short} 실측: ${tools}개 도구 / ${tokStr} 토큰`,
+          desc: `실측 ${tools}개 도구, 상주 ${tokStr} 토큰(o200k_base). 복사 가능한 mcpServers 설정, Cursor / Claude Desktop / Codex 작성법, 도구 목록 포함.`,
         }
       : {
           title: `${short} — MCP 서버 설정 및 설치`,
-          desc: `${short} 의 MCP 설정 JSON, 설치 명령, 지원 클라이언트, 대안.`,
+          desc: `${short} 의 MCP 설정 JSON, 설치 명령, 지원 클라이언트(Cursor / Claude Desktop / VS Code / Codex).`,
         };
   }
 
   return probed
     ? {
-        title: `${short} MCP Config (${tools} tools, ${tokStr} tok)`,
-        desc: `Measured live: ${repoFullName} returns ${tools} tools and ${tokStr} resident tokens (o200k_base). Copy-ready mcpServers config, full tool list, and gotchas.`,
+        title: `${short} MCP: ${tools} Tools, ${tokStr} Tokens`,
+        desc: `Measured live: ${short} exposes ${tools} tools and ${tokStr} resident tokens (o200k_base). Copy-ready mcpServers JSON with Cursor / Claude Desktop / Codex variants, full tool list, and gotchas.`,
       }
     : {
-        title: `${short} — MCP Server Setup & Config`,
-        desc: `${repoFullName} MCP configuration: mcpServers JSON, install command, supported clients, and alternatives.`,
+        title: `${short} MCP Setup & Config`,
+        desc: `${short} MCP configuration: mcpServers JSON, install command, Cursor / Claude Desktop / VS Code / Codex support, and alternatives.`,
       };
 }
 
@@ -344,13 +341,13 @@ export function projectSeo(
 export function vsSeo(nameA: string, nameB: string, lang: Lang): { title: string; desc: string } {
   if (lang === 'zh') {
     return {
-      title: `${nameA} vs ${nameB} 对比：工具数、配置与怎么选`,
+      title: `${nameA} vs ${nameB}：工具数与配置对比`,
       desc: `${nameA} 和 ${nameB} 的实测对比：工具数、常驻 token、配置方式与适用场景，帮你决定装哪个。`,
     };
   }
   if (lang === 'ja') {
     return {
-      title: `${nameA} vs ${nameB}：MCP サーバー比較`,
+      title: `${nameA} vs ${nameB}：MCP 比較`,
       desc: `${nameA} と ${nameB} の実測比較：ツール数、常駐トークン、設定方法、使い分け。`,
     };
   }
@@ -361,7 +358,7 @@ export function vsSeo(nameA: string, nameB: string, lang: Lang): { title: string
     };
   }
   return {
-    title: `${nameA} vs ${nameB}: MCP Server Comparison`,
+    title: `${nameA} vs ${nameB}: MCP Comparison`,
     desc: `Measured comparison of ${nameA} and ${nameB}: tool counts, resident tokens, config, and which to install.`,
   };
 }

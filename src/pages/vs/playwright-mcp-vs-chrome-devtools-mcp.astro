@@ -60,7 +60,7 @@ const SITE = 'https://ai.dengwolai.com';
 const altLangs: Lang[] = ['zh', 'en'];
 const pageUrl = `${SITE}/vs/playwright-mcp-vs-chrome-devtools-mcp/`;
 
-const title = 'Playwright MCP vs Chrome DevTools MCP 实测：工具数、Token 与速度';
+const title = 'Playwright vs Chrome DevTools：MCP 实测对比';
 const desc = `真机 tools/list 实测：Playwright 25 个工具占 ${fmtNum(pw?.approx_tokens ?? null)} token，Chrome DevTools 33 个占 ${fmtNum(cd?.approx_tokens ?? null)} token，Firecrawl 28 个占 ${fmtNum(fc?.approx_tokens ?? null)} token。含冷启动与选型建议。`;
 
 const jsonLd = [
