@@ -2,11 +2,11 @@
   "slug": "zhouxiaoka--autoclip",
   "repo": "zhouxiaoka/autoclip",
   "first_probed_at": "2026-12-06T17:35:02.116Z",
-  "probed_at": "2026-12-06T17:35:02.116Z",
-  "probe_count": 1,
+  "probed_at": "2026-12-08T08:01:48.252Z",
+  "probe_count": 2,
   "ok": true,
   "phase": "done",
-  "elapsed_ms": 10637,
+  "elapsed_ms": 2589,
   "serverInfo": {
     "name": "autoclip",
     "version": "1.6.9",
@@ -57,6 +57,706 @@
       "tokenizer": "o200k_base",
       "approx_tokens": 4411,
       "error": null
+    }
+  ],
+  "real_tool_details": [
+    {
+      "name": "get_version",
+      "description": "读取 AutoClip CLI / MCP 的版本号，核对同事的测试环境。",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 81
+    },
+    {
+      "name": "prepare_media",
+      "description": "零 API Key 预处理（不调用任何 LLM）：导入本地视频或 HTTPS YouTube/B 站链接，执行本地转写并返回 project_id、视频时长、srt_path 与字幕分段，供当前 Agent 用自身订阅额度分析高光后再调用 render_from_plan 出片。",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "srt_path",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "browser",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "transcribe",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "extract_keyframes",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 260
+    },
+    {
+      "name": "render_from_plan",
+      "description": "零 API Key 出片（不调用任何 LLM）：接收当前 Agent 生成的 clips 切片方案（每条含 title、start、end 或 scenes，以及可选 hook/cover_title/caption/tags），按 platforms 与 template 本地渲染成片、默认排版封面与 ZIP 发布包。",
+      "propCount": 7,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "clips",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "platforms",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "template",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "subtitles",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "brand_outro",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "export_kits",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 289
+    },
+    {
+      "name": "list_recordings",
+      "description": "只读扫描本机 OBS 录屏或指定目录下的视频文件，按修改时间倒序返回绝对路径、大小与时长线索。适合「扫描昨晚的 OBS 录屏」等一句话场景。",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "directory",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "since_hours",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 180
+    },
+    {
+      "name": "start_quick_output",
+      "description": "一键出片：本地视频或 HTTPS 的 YouTube / B 站链接，按 platforms 自动制作视频、封面和发布文案。支持 goal（auto/content/highlight/promo）、replay_source（obs/twitch_file 等游戏直播录屏源）、max_clips（1-20 数量上限）、start_sec/end_sec（超长录屏时间窗口）、portrait_layout（auto/crop/blur）以及 template（editorial/street/news/cinema/classic 及云端已安装模板，需 mcp_v2_tools 打开）。立即返回 project_id，之后用 get_quick_output_status 查询。",
+      "propCount": 14,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "platforms",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "srt_path",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "instruction",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "browser",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "portrait_style",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "template",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "goal",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "replay_source",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_clips",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "start_sec",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "end_sec",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "portrait_layout",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 516
+    },
+    {
+      "name": "get_quick_output_status",
+      "description": "查询一键出片状态。返回 progress、stage、eta、poll_after_sec，以及各平台的视频、封面和文案。完成后用 export_kits=true 获取发布包 ZIP 路径。查不到的任务是 unknown，进程不在是 interrupted。此工具不调用模型或启动制作。",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "export_kits",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 173
+    },
+    {
+      "name": "clip_video",
+      "description": "deprecated: 把一条本地视频切成高光片段（同步，耗时数分钟到数十分钟，期间会发进度）。返回切片列表（标题 / 起止时间 / 评分 / mp4 路径）与合集。provider 可选 dashscope / openai / gemini / deepseek / seed / kimi / glm / grok / infistar / api88 / apimart / ollama / lmstudio；不填用桌面应用里已配置的模型。",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "video_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "srt_path",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "min_score",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "provider",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "model",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "base_url",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 362
+    },
+    {
+      "name": "start_clip_job",
+      "description": "deprecated: 后台开始出片，立刻返回 project_id；之后用 get_job_status 轮询进度和结果。适合客户端对单次工具调用有超时限制的情况。",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "video_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "srt_path",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "min_score",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "provider",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "model",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "base_url",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 299
+    },
+    {
+      "name": "get_job_status",
+      "description": "deprecated: 查询 start_clip_job 开始的任务。返回 progress、stage、eta、poll_after_sec。没有记录是 unknown，工作进程不在是 interrupted，不会把查不到的项目报成 completed。",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 135
+    },
+    {
+      "name": "get_project",
+      "description": "读取一个已处理项目的切片（标题 / 时间 / 评分 / 文件）、合集与输出目录。",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 103
+    },
+    {
+      "name": "list_projects",
+      "description": "列出最近的 AutoClip 项目（与桌面应用共用数据目录）。",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 101
+    },
+    {
+      "name": "list_providers",
+      "description": "可用的模型提供商与本地预设（ollama / lmstudio 的默认地址与模型），以及当前正在用的配置。",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 96
+    },
+    {
+      "name": "export_clip",
+      "description": "deprecated: 把一条已切好的片段渲成可直接发布的成片：9:16（抖音/小红书/Shorts）、烧字幕、标题卡。preset: douyin / xiaohongshu / shorts / bilibili / original。返回成片路径；同参数再导会走缓存。",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "clip_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "preset",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "subtitles",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "title_card",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 226
+    },
+    {
+      "name": "publish_clip",
+      "description": "deprecated: 把一条切片发到 B 站（bilibili，本机 Cookie 直投）或海外平台（经 Upload-Post：tiktok / instagram / youtube / facebook / linkedin / x / threads / pinterest / bluesky …），一次可发多个平台。内部先按预设渲成片，再提交；海外平台返回 request_id（用 get_publish_status 查结果），B 站直投返回 bvid / url。extra 可透传海外平台字段；tid / visibility 控制 B 站分区与可见范围；scheduled_date（ISO-8601）定时发布。",
+      "propCount": 14,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "clip_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "platforms",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "user",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "preset",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "title",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "description",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "subtitles",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "title_card",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scheduled_date",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timezone",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "extra",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "tid",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "visibility",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 495
+    },
+    {
+      "name": "publish_bilibili",
+      "description": "把一条切片直接投稿到 B 站（无需第三方网关，使用本机已登录的 B 站账号）。支持 Studio 成品（clip_id='studio-...' 或传 output_variant_id）与普通切片；UPOS 自动多线路容灾（bda2 / tx / qn）；默认 visibility='private'（仅自己可见），tid 默认 21（生活·日常；如 188 科技、201 知识科普、17 游戏）；scheduled_date（ISO-8601）定时发布需晚于当前时间至少 2 小时。未配置账号时可在桌面端「设置 → 发布」扫码登录，或运行 `autoclip publish --bilibili-login`。",
+      "propCount": 11,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "clip_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "title",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "description",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "tid",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "visibility",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "subtitles",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "title_card",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scheduled_date",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timezone",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "output_variant_id",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 450
+    },
+    {
+      "name": "get_publish_status",
+      "description": "deprecated: 查询 publish_clip 的结果：status（pending / processing / completed / failed）与每个平台的 success / url / error。processing 时每 10 秒查一次即可。",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "project_id",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 154
+    },
+    {
+      "name": "list_publish_profiles",
+      "description": "deprecated: 查看 Upload-Post profile / 已连接海外平台，以及本机 B 站账号配置状态与可用分区。",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 100
+    },
+    {
+      "name": "check_environment",
+      "description": "体检：ffmpeg、Whisper 运行时、模型连接是否就绪。出片前先调一次能少踩坑。",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "provider",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "model",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "base_url",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 164
+    },
+    {
+      "name": "cancel_job",
+      "description": "取消一条仍在进行的出片或切片任务，停掉它的 ffmpeg。不删除已写出的成片。查不到返回 unknown。",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 113
+    },
+    {
+      "name": "list_styles",
+      "description": "列出剪辑风格 id：editorial（杂志风）、street（街头快剪）、news（新闻）、cinema（电影）、classic（经典）。传给 start_quick_output 的 template 或 CLI 的 --template。",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 112
     }
   ]
 }

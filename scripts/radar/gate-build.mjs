@@ -102,6 +102,12 @@ function walk(dir) {
         .replace(/<code[\s\S]*?<\/code>/gi, '')
         .replace(/<header[\s\S]*?<\/header>/gi, '')
         .replace(/<nav[\s\S]*?<\/nav>/gi, '')
+        /**
+         * /lab/<slug>/ 的工具描述是 tools/list 原样返回的文本，不翻译。
+         * 中文项目的 description 本来就是中文（如 zhouxiaoka/autoclip），
+         * 强行「翻译」等于篡改实测数据 —— 这里排除，不是放过漏翻。
+         */
+        .replace(/<td[^>]*class="[^"]*lab-tool-desc[^"]*"[\s\S]*?<\/td>/gi, '')
         .replace(/<[^>]+>/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
