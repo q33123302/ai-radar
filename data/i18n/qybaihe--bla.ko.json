@@ -1,17 +1,17 @@
 {
   "slug": "qybaihe--bla",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:17:44.348Z",
+  "generated_at": "2026-12-08T09:35:49.165Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "793b863692108a80c6c84fc910d97b7dc01ecc03",
-  "one_liner": "AI 역공학 에이전트에 맞서는 오픈소스 MCP/CLI",
-  "problem": "없으면 AI 역공학 에이전트가 기본 분석기 설정으로 ASAR 압축을 풀고 SourceMap을 복구하며 WASM/SQLite/Safetensors를 검사할 수 있습니다.",
+  "readme_sha": "b6e69bb23816383e659a3d2231aaa2de3191e2ae",
+  "one_liner": "AI 역공학 에이전트로부터 자사 소프트웨어를 보호하는 MCP 서버·CLI",
+  "problem": "없으면 AI 역공학 에이전트가 .asar 압축을 풀고 SourceMap을 복원하며 IPC를 추적하고 .wasm/.sqlite/.safetensors를 검사할 수 있다.",
   "features": [
-    "MCP와 CLI 제공",
-    "AI REA에 대항",
-    "ASAR/WASM 보호"
+    "MCP 서버와 CLI",
+    "AI 역공학 에이전트 대응",
+    "다양한 배포 산출물 보호"
   ],
-  "source_quote": "**The open-source Counter-REA Blue Defense MCP & CLI that protects your own software releases against AI reverse-engineering agents (`morluto/rea`, autonomous decompilers, and LLM recon pipelines) — benchmarked across 16 showcase benchmark targets.**",
+  "source_quote": "The open-source Counter-REA Blue Defense MCP & CLI that protects your own software releases against AI reverse-engineering agents (`morluto/rea`, autonomous decompilers, and LLM recon pipelines) — benchmarked across 16 showcase benchmark targets.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

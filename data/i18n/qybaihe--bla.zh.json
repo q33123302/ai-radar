@@ -1,17 +1,17 @@
 {
   "slug": "qybaihe--bla",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:17:44.346Z",
+  "generated_at": "2026-12-08T09:35:49.164Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "793b863692108a80c6c84fc910d97b7dc01ecc03",
-  "one_liner": "开源 MCP 与 CLI，抵御 AI 逆向代理保护软件发布",
-  "problem": "没有它，AI 逆向工程代理可用默认分析器设置解包 ASAR、恢复 SourceMap，并检查 WASM/SQLite/Safetensors 等产物。",
+  "readme_sha": "b6e69bb23816383e659a3d2231aaa2de3191e2ae",
+  "one_liner": "开源 MCP 与 CLI，保护软件发布免受 AI 逆向工程代理分析",
+  "problem": "如果没有它，AI 逆向工程代理就能解包 .asar 归档、恢复 SourceMap、追踪 IPC 桥接，并检查 .wasm/.sqlite/.safetensors 制品。",
   "features": [
-    "MCP 与 CLI 双形态",
-    "抵御 AI 逆向代理",
-    "覆盖 ASAR/WASM 等"
+    "MCP 服务器与 CLI",
+    "对抗 AI 逆向工程代理",
+    "保护多种发布制品"
   ],
-  "source_quote": "**The open-source Counter-REA Blue Defense MCP & CLI that protects your own software releases against AI reverse-engineering agents (`morluto/rea`, autonomous decompilers, and LLM recon pipelines) — benchmarked across 16 showcase benchmark targets.**",
+  "source_quote": "The open-source Counter-REA Blue Defense MCP & CLI that protects your own software releases against AI reverse-engineering agents (`morluto/rea`, autonomous decompilers, and LLM recon pipelines) — benchmarked across 16 showcase benchmark targets.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

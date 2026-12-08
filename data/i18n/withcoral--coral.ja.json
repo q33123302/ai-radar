@@ -1,0 +1,19 @@
+{
+  "slug": "withcoral--coral",
+  "lang": "ja",
+  "generated_at": "2026-12-08T09:36:54.210Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "77009e63ae3621010aa578c5c2ead2278cb3a2a5",
+  "one_liner": "エージェント向けにポリシー確認付きの実行レールを提供",
+  "problem": "なければ、エージェントはツールへの全か無かのアクセスしかできず、機密システムを安全に操作できない。",
+  "features": [
+    "全呼び出しをポリシー確認",
+    "カスタムツールを再利用",
+    "セルフホスト型ゲートウェイ"
+  ],
+  "source_quote": "Coral is an open-source, self-hosted gateway that sits between your agents and\nthe systems they work on.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

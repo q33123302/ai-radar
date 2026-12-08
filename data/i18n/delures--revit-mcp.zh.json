@@ -1,15 +1,15 @@
 {
   "slug": "delures--revit-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-08T09:19:39.986Z",
+  "generated_at": "2026-12-08T09:36:56.794Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "aa1343ff17a1442f7bbb77198137bb4adc6f0019",
-  "one_liner": "让 AI 代理在运行中的 Revit 里读写模型、查碰撞、执行 C#",
-  "problem": "没有它，AI 客户端无法接入正在运行的 Revit 会话，读模型、建构件和碰撞检查都得靠人工完成。",
+  "readme_sha": "0f5340e9b94887f6cb9663f6adb70d14901895c5",
+  "one_liner": "让 AI 代理在运行中的 Revit 中读写模型、创建构件、查碰撞",
+  "problem": "没有它，MCP 客户端无法操作运行中的 Revit 会话，读取模型、创建构件和碰撞检查都只能靠人工完成。",
   "features": [
-    "读取模型、创建元素",
-    "检查碰撞、跑 C# 代码",
-    "支持 Revit 2019–2027"
+    "读取 Revit 模型",
+    "创建构件并查碰撞",
+    "运行任意 C# 代码"
   ],
   "source_quote": "It lets an AI agent (Claude Desktop, Claude Code, Cursor, Antigravity, VS Code, OpenCode and other MCP clients) read the model, create elements, check clashes and run arbitrary C# code inside a running Revit session.",
   "quality": {
