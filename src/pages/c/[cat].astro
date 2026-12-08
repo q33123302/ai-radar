@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ListView from '../../components/ListView.astro';
-import { ui, langPrefix } from '../../i18n/site';
+import { ui, langPrefix, catHref, categoryLabel } from '../../i18n/site';
 import { byCategory, dailyDates, isTrueMcp } from '../../lib/registry';
 import { categorySeo } from '../../lib/seo';
 
@@ -21,6 +21,23 @@ const list = (byCategory().get(cat) ?? [])
   .sort((a, b) => rank(b) - rank(a) || b.metrics.stars - a.metrics.stars);
 
 const seo = categorySeo(cat, list.length, list.filter((p) => p.install.configs.length > 0).length, lang);
+
+/**
+ * 分类横向切换条。
+ * 之前 9 个 /c/* 里 8 个正文除项目卡片外零跨页链接，
+ * 用户看完「浏览器自动化」只能回首页再点「数据库」。
+ * other 不放进切换条（它是兜底桶，且页面 noindex）。
+ */
+const switcher = {
+  label: lang === 'zh' ? '切换分类' : lang === 'ja' ? 'カテゴリ切替' : lang === 'ko' ? '카테고리 전환' : 'Switch category',
+  items: [...byCategory().entries()]
+    .filter(([c]) => c !== 'other')
+    .map(([c, l]) => ({
+      label: `${categoryLabel(c, lang)} ${l.filter((p) => p.gate.tier !== 'C').length}`,
+      href: catHref(c, lang),
+      active: c === cat,
+    })),
+};
 
 const SITE = 'https://ai.dengwolai.com';
 const pageUrl = `${SITE}${langPrefix(lang)}/c/${cat}/`;
@@ -58,7 +75,7 @@ const jsonLd = [
   jsonLd={jsonLd}
   noindex={cat === 'other'}
   lang={lang} path={`c/${cat}`} title={`${seo.title} — ${t.siteName}`} desc={seo.desc} latestDaily={dailyDates()[0] ?? null}>
-  <ListView lang={lang} heading={seo.key} sub={seo.desc} list={list} />
+  <ListView lang={lang} heading={seo.key} sub={seo.desc} list={list} switcher={switcher} />
 
   {/*
     手工对比页的内链。自动生成的 /vs/ 只有 2 对（要求真同类 + 同标签），

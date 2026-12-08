@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import ListView from '../../../components/ListView.astro';
-import { ui, langPrefix, type Lang } from '../../../i18n/site';
+import { ui, langPrefix, clientHref, type Lang } from '../../../i18n/site';
 import { dailyDates } from '../../../lib/registry';
 import { allClients, clientProjects, VIRTUAL_CLIENTS } from '../../../lib/registry';
 import { clientSeo, clientLabel, CLIENT_CONFIG } from '../../../lib/seo';
@@ -33,6 +33,19 @@ const isVirtual = (VIRTUAL_CLIENTS as readonly string[]).includes(client);
 const cfg = CLIENT_CONFIG[client];
 const withConfig = list.filter((p) => p.install.configs.length > 0).length;
 const seo = clientSeo(client, list.length, withConfig, lang);
+
+/**
+ * 客户端横向切换条：从 Cursor 一键切到 Claude Code / Codex。
+ */
+const switcher = {
+  label: lang === 'zh' ? '切换客户端' : lang === 'ja' ? 'クライアント切替' : lang === 'ko' ? '클라이언트 전환' : 'Switch client',
+  items: allClients().map((c) => ({
+    label: `${clientLabel(c)} ${clientProjects(c).length}`,
+    href: clientHref(c, lang),
+    active: c === client,
+  })),
+};
+
 
 const SITE = 'https://ai.dengwolai.com';
 const pageUrl = `${SITE}${langPrefix(lang)}/for/${client}/`;
@@ -105,6 +118,6 @@ jsonLd.push(faqJsonLd(faqItems));
     </section>
   )}
 
-  <ListView lang={lang} heading="" sub="" list={list} />
+  <ListView lang={lang} heading="" sub="" list={list} switcher={switcher} />
   <FaqSection lang={lang} items={faqItems} />
 </Base>

@@ -980,3 +980,48 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   .probe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .probe-card { padding: 10px 12px; }
 }
+
+
+/* ── 分类 / 客户端横向切换条 ──
+   9 个 /c/* 里 8 个原来是「断头孤岛」，正文除项目卡片外零跨页链接。 */
+.switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding-bottom: 2px;
+}
+.switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.switch-pill:hover { border-color: var(--accent); color: var(--accent); }
+.switch-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* 移动端：单行横滑，避免又折成 3-4 行胶囊堆 */
+@media (max-width: 640px) {
+  .switch-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-right: 20px;
+    -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
+    mask-image: linear-gradient(to right, #000 90%, transparent);
+  }
+  .switch-row::-webkit-scrollbar { display: none; }
+  .switch-pill { flex: 0 0 auto; }
+}

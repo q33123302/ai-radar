@@ -17,9 +17,17 @@ interface Props {
   list: Project[];
   /** 分组展示（/all/ 用）；分类页本身已按类筛选，就传 false */
   grouped?: boolean;
+  /**
+   * 顶部切换条：分类页传 9 个分类，客户端页传 9 个客户端。
+   *
+   * 为什么需要：9 个 /c/* 里 8 个是「断头孤岛」——正文除了项目卡片
+   * 没有任何跨页链接，用户看完「浏览器自动化」就没法一键去「数据库」。
+   * 客户端页同理，从 Cursor 切到 Claude Code 只能回首页。
+   */
+  switcher?: { label: string; items: { label: string; href: string; active: boolean }[] };
 }
 
-const { lang, heading, sub, list, grouped = false } = Astro.props;
+const { lang, heading, sub, list, grouped = false, switcher } = Astro.props;
 const t = ui(lang);
 
 // 分组：组内保持传入顺序，组间按组内最高分排
@@ -49,6 +57,21 @@ const orderedGroups = [...groups.entries()].sort((a, b) => {
 const withConfigCount = list.filter((p) => p.install.configs.length > 0).length;
 const docMcpCount = list.filter((p) => isTrueMcp(p)).length;
 ---
+{/* 分类 / 客户端横向切换条：移动端单行横滑，当前项高亮 */}
+{switcher && switcher.items.length > 1 && (
+  <nav class="switch-row" aria-label={switcher.label}>
+    {switcher.items.map((it) => (
+      <a
+        href={it.href}
+        class:list={['switch-pill', { 'is-active': it.active }]}
+        aria-current={it.active ? 'page' : undefined}
+      >
+        {it.label}
+      </a>
+    ))}
+  </nav>
+)}
+
 <section class="hero" style="padding-bottom:8px">
   {heading && <h1 style="font-size:clamp(24px,3vw,32px)">{heading}</h1>}
   {sub && <p class="lead">{sub}</p>}
