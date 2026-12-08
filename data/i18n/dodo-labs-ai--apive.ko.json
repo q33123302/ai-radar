@@ -1,17 +1,17 @@
 {
   "slug": "dodo-labs-ai--apive",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:21:16.319Z",
+  "generated_at": "2026-12-08T07:21:12.016Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d64e5f3fd2e2faeab67c1a8890a60f5560ccf9ce",
-  "one_liner": "AI 에이전트에게 팀 지식을 인용과 함께 제공하는 메모리 레이어",
-  "problem": "이것이 없으면 코딩 에이전트는 로컬 체크아웃만 볼 수 있어 팀의 위키, 티켓, 채팅을 검색하지 못한다.",
+  "readme_sha": "c3cbf62ac057c4e27b4e4d8d8f852b5791bde4fc",
+  "one_liner": "AI 에이전트에게 팀 지식을 인용과 함께 검색하게 하는 계층",
+  "problem": "이것이 없으면 코딩 에이전트는 로컬 체크아웃만 볼 수 있어 각 도구를 따로 조회해야 한다.",
   "features": [
-    "위키·티켓·채팅 동기화",
-    "모든 사실에 출처 인용 표시",
-    "오래된 사실과 충돌 감지"
+    "문서·티켓·채팅을 미리 동기화",
+    "문서 대신 인용된 구절 반환",
+    "변경된 소스만 증분 동기화"
   ],
-  "source_quote": "The memory layer for AI agents.",
+  "source_quote": "Search for AI agents over everything your team writes down.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "kimseungdae--agent-longterm-context",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:24:17.742Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "283eb19a3b2d8b4af5abe857858e3ec47498f552",
+  "one_liner": "Long-term memory for AI agents in one SQLite file.",
+  "problem": "Without it, an agent must put the whole history in its prompt, which costs far more and runs past the context window.",
+  "features": [
+    "Zero deps, no LLM to store",
+    "MCP server and CLI",
+    "Confirmed kept apart from inferred"
+  ],
+  "source_quote": "Long-term memory for AI agents in one SQLite file. No LLM calls to store, no embeddings, no server, zero dependencies.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

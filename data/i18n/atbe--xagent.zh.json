@@ -1,0 +1,19 @@
+{
+  "slug": "atbe--xagent",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:22:44.700Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7bfc0d190a916c28adf33a7ee8e94e1d16cfe23c",
+  "one_liner": "让编码 agent 通过 MCP 调用其他模型家族的子代理",
+  "problem": "同一模型家族审查自己的代码会共享同样的盲点；没有它，就得为每个模型家族分别申请并付费 API key。",
+  "features": [
+    "跨模型家族子代理委派",
+    "复用已登录的 CLI 订阅",
+    "单二进制兼作 CLI 与 MCP"
+  ],
+  "source_quote": "**`xagent`** is a single-binary CLI and MCP server that lets your coding agent call subagents from *different* model families (`claude`, `codex`, and `agy`) using the flat-rate CLI subscriptions already logged in on your machine.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

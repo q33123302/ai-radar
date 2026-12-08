@@ -1,0 +1,19 @@
+{
+  "slug": "skulitom--anode",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:21:52.265Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5941fc78b9b6da471bfdc0517853fab736d093f5",
+  "one_liner": "AI 에이전트에게 별도 Windows 데스크톱 세션을 주어 마우스와 키보드를 빼앗기지 않게 함",
+  "problem": "이것이 없으면 computer-use 에이전트가 마우스, 키보드, 화면을 점유합니다. Anode는 숨겨진 별도 세션에서 실행해 같은 PC에서 계속 작업할 수 있게 합니다.",
+  "features": [
+    "별도 Windows 세션(seat)",
+    "자체 화면·포인터·키보드 포커스",
+    "MCP 서버와 CLI"
+  ],
+  "source_quote": "Anode is a Windows MCP server and CLI for background computer use, isolated GUI testing and UI automation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

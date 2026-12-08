@@ -1,0 +1,19 @@
+{
+  "slug": "zhiyuanvision-lang--claimdiff",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:23:35.087Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d5c69fb77f2be9462a9ccbbafad3f1fb0d7d1e21",
+  "one_liner": "AI 보고와 실제 git diff를 대조해 클릭형 변경 리뷰 가이드 생성",
+  "problem": "AI가 여러 파일을 한 번에 수정하고 요약만 알려주면 어떤 기능이 실제로 반영됐는지, 어떤 로직이 몰래 바뀌었는지 알 수 없고 원본 diff를 눈으로 봐도 기능 단위로 연결하기 어렵다.",
+  "features": [
+    "기능별 변경 묶음",
+    "허위·무단 수정 표시",
+    "전부 로컬에서 실행"
+  ],
+  "source_quote": "Verify what your AI coding agent says it built against the real git diff: clickable feature-to-hunk review guide with mismatch warnings",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

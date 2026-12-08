@@ -1,0 +1,19 @@
+{
+  "slug": "zhiyuanvision-lang--warmpass",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:24:08.443Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bf0473d6fa3a8670c02d0dbe1d1ce97eb24cdbae",
+  "one_liner": "Distills local session logs into <1,500-token capsules so the next coding agent resumes instantly.",
+  "problem": "When you switch agents, the new one starts cold — re-reading the repo and re-asking what you already answered — or you paste a huge chat log that fills the context window and costs a first turn's quota.",
+  "features": [
+    "Capsule from local logs",
+    "Carries failed approaches",
+    "Runs 100% locally, redacted"
+  ],
+  "source_quote": "WarmPass reads the previous agent's session log on your computer (read-only) and hands the new agent a capsule of what matters: the current goal, the decisions already made, the approaches that failed and why, the uncommitted files, and the next step.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

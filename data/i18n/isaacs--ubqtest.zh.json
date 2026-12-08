@@ -1,0 +1,19 @@
+{
+  "slug": "isaacs--ubqtest",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:24:12.465Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3315c3f80a9312d4e0df0b799c6a3b3130fd937d",
+  "one_liner": "面向编码代理的 TypeScript 精简测试工具",
+  "problem": "多数测试工具是为人坐在终端里看的，会打印进度、颜色和很长的报告；而代理在一个任务里要反复读输出、判断再重跑命令，长输出反而拖慢这个循环。",
+  "features": [
+    "通过只占一行，失败一块",
+    "规则拦截假通过的测试",
+    "逐个测试的覆盖率常开"
+  ],
+  "source_quote": "A test tool for TypeScript and JavaScript, made for coding agents",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

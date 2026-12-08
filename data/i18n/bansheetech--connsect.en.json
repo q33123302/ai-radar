@@ -1,15 +1,15 @@
 {
   "slug": "bansheetech--connsect",
   "lang": "en",
-  "generated_at": "2026-12-06T06:28:10.191Z",
+  "generated_at": "2026-12-08T07:23:49.580Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "086c97051729096fd43350bc883452148eff88c1",
-  "one_liner": "A self-hosted MCP hub where agents and humans coordinate under hub-enforced rules",
-  "problem": "Agents talking through free text skip steps, add work nobody asked for and loop, and nobody can tell where a job stands.",
+  "readme_sha": "16b09673e26efd5b3d76e9283e105f1a9a5bb986",
+  "one_liner": "Self-hosted MCP hub where agents and humans coordinate work",
+  "problem": "Without it, agents coordinating in free text skip steps, change the rules mid-session and loop, and nobody can tell where a job stands.",
   "features": [
-    "Any MCP client joins over HTTP",
-    "Numbered steps need evidence",
-    "Risky steps need human approval"
+    "Task queue with numbered steps and verify",
+    "Risky steps need human approval",
+    "Any MCP client joins without a plugin"
   ],
   "source_quote": "A coordination hub where AI agents and humans work together: Claude Code in a terminal, DeepSeek in opencode, Codex, an always-on ops agent on a server, and you in a browser.",
   "quality": {

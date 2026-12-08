@@ -1,15 +1,15 @@
 {
   "slug": "popcornnnnnnnn--wechat-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:39:18.938Z",
+  "generated_at": "2026-12-08T07:22:14.802Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ebb92784c0db3c84fbb01941b55aebb9f9446a41",
-  "one_liner": "macOS WeChat の DB を復号し履歴を照会する MCP サーバー",
-  "problem": "これがないと、AI エージェントは macOS WeChat の暗号化されたローカル DB やチャット履歴を読めない。",
+  "readme_sha": "23384e633a324ef9ac2e6ef542528ceebcb5fc71",
+  "one_liner": "macOS WeChat 4.xのDBを復号し、MCP/RESTでAIが履歴照会",
+  "problem": "これがないと、SQLCipher 4で暗号化されシャード化したDBをAIエージェントが読めず、履歴検索もできない。",
   "features": [
-    "純 Python で DB を復号",
-    "シャード横断クエリと媒体",
-    "MCP ツールと REST API"
+    "Pure PythonでSQLCipher 4復号",
+    "48のFastMCPツールとREST",
+    "撤回防止監視と横断クエリ"
   ],
   "source_quote": "Unified macOS WeChat (4.0 / 4.1 / 4.2) **Model Context Protocol (MCP)** server, pure-Python **SQLCipher 4** decryptor, multi-shard query engine, REST API (`:8300`), and anti-recall watcher (`GPL-3.0-or-later`).",
   "quality": {

@@ -1,0 +1,19 @@
+{
+  "slug": "the-omics-os--lobster",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:21:05.856Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "c133ce045d491b27304691d1b60be03bd658e9d4",
+  "one_liner": "自然言語でバイオインフォマティクス解析を実行するマルチエージェントシステム",
+  "problem": "これがなければ、オミクス解析は科学ライブラリとスクリプトを手作業でつなぐ必要があり、手順の記録や再現が難しい。",
+  "features": [
+    "自然言語で解析を指示",
+    "領域別の専門エージェント",
+    "手順をJupyterに出力"
+  ],
+  "source_quote": "Describe an analysis in plain language: specialist agents for each omics domain find and load the data, run the analysis with scientific libraries such as Scanpy and PyDESeq2, and record the analysis steps, which you can export as a Jupyter notebook.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

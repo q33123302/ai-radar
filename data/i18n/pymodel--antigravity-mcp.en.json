@@ -1,0 +1,19 @@
+{
+  "slug": "pymodel--antigravity-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:22:08.615Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "315eee2ec6319128ddcb632582fe9ec3a92646a3",
+  "one_liner": "Connect coding agents to Antigravity models over MCP for delegated work",
+  "problem": "Without it, a host agent keeps its own model and workflow and cannot hand research, code review, or implementation to the authenticated Antigravity CLI.",
+  "features": [
+    "Delegates via the agy CLI",
+    "Resolves model IDs, keeps sessions",
+    "Reports usage and partial failures"
+  ],
+  "source_quote": "Connect your coding agent to Antigravity models for research, code review, and implementation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

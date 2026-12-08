@@ -1,0 +1,19 @@
+{
+  "slug": "inviscidai--openreynolds",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:20:49.692Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f43be81fb524020230997f893f68ed38029d40dc",
+  "one_liner": "冷却や流れを自然文で伝えると、実際のCFD解析を実行して返す",
+  "problem": "これがないと、冷却や流れの設計確認にはCFDの知識と手作業のモデル作成・求解が必要になる。",
+  "features": [
+    "自然文で要件を指示",
+    "自動でメッシュ生成・求解",
+    "数値と計算ファイルを返す"
+  ],
+  "source_quote": "Describe it in plain English; an open-source agent runs a real simulation and hands back the answer with the files.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

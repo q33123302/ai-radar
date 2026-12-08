@@ -1,0 +1,19 @@
+{
+  "slug": "zhiyuanvision-lang--claimdiff",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:23:35.086Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d5c69fb77f2be9462a9ccbbafad3f1fb0d7d1e21",
+  "one_liner": "Cross-checks AI claims against the real git diff into a clickable review guide",
+  "problem": "When an agent edits many files and only reports a summary, you can't tell which claimed features were actually implemented or what unrelated logic was silently changed; raw diffs are hard to map to features.",
+  "features": [
+    "Groups hunks by feature",
+    "Flags false and silent edits",
+    "Runs fully locally"
+  ],
+  "source_quote": "Verify what your AI coding agent says it built against the real git diff: clickable feature-to-hunk review guide with mismatch warnings",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "zhiyuanvision-lang--warmpass",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:24:08.443Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bf0473d6fa3a8670c02d0dbe1d1ce97eb24cdbae",
+  "one_liner": "把本地会话日志压缩成 <1,500 token 胶囊，让新 Agent 免冷启动续接任务",
+  "problem": "切换 Agent 时，新 Agent 对上一小时的工作一无所知，只能重新读仓库、重复提问；直接粘贴旧对话又会占满上下文窗口并消耗首轮配额。",
+  "features": [
+    "本地日志提炼为胶囊",
+    "带上失败路径与下一步",
+    "全程本地并先脱敏"
+  ],
+  "source_quote": "WarmPass reads the previous agent's session log on your computer (read-only) and hands the new agent a capsule of what matters: the current goal, the decisions already made, the approaches that failed and why, the uncommitted files, and the next step.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

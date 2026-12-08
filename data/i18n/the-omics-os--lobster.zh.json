@@ -1,0 +1,19 @@
+{
+  "slug": "the-omics-os--lobster",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:21:05.855Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "c133ce045d491b27304691d1b60be03bd658e9d4",
+  "one_liner": "用自然语言驱动多智能体完成生物信息学组学分析",
+  "problem": "没有它，组学分析需要在多个科学库和脚本之间手动串联，分析步骤也难以记录与复现。",
+  "features": [
+    "自然语言描述分析流程",
+    "按组学领域分工的专家智能体",
+    "分析步骤可导出为笔记本"
+  ],
+  "source_quote": "Describe an analysis in plain language: specialist agents for each omics domain find and load the data, run the analysis with scientific libraries such as Scanpy and PyDESeq2, and record the analysis steps, which you can export as a Jupyter notebook.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

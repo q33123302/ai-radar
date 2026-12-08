@@ -1,0 +1,19 @@
+{
+  "slug": "sjkim1127--reversecore-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:20:46.450Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "655bcff050cec8a4821ac92cb70cca925f3039f9",
+  "one_liner": "AIエージェントに逆解析・マルウェア分析を行わせるMCPサーバー",
+  "problem": "これがないと、AIエージェントは逆解析やフォレンジックのツールを直接呼び出せず、バイナリ解析は手作業のままになる。",
+  "features": [
+    "186種のセキュリティツール",
+    "マルウェア判定と逆コンパイル",
+    "主要AIクライアントを自動設定"
+  ],
+  "source_quote": "An enterprise-grade Model Context Protocol server for malware triage, decompilation, modern runtime security auditing (Go/Rust, Electron, Unity), crash analysis, and digital forensics — backed by verifiable byte-level evidence.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

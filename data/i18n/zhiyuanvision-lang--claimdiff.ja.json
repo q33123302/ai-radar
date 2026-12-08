@@ -1,0 +1,19 @@
+{
+  "slug": "zhiyuanvision-lang--claimdiff",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:23:35.087Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d5c69fb77f2be9462a9ccbbafad3f1fb0d7d1e21",
+  "one_liner": "AI の報告と実際の git diff を突き合わせ、クリック式の変更ガイドを生成",
+  "problem": "AI が多数のファイルを一度に変更して要約だけを返すと、どの機能が本当に実装されたのか、どのロジックが無断で変更されたのか分からず、生の diff を目で追っても機能と対応づけられない。",
+  "features": [
+    "機能ごとに差分を集約",
+    "虚偽・無断変更を警告",
+    "完全ローカルで実行"
+  ],
+  "source_quote": "Verify what your AI coding agent says it built against the real git diff: clickable feature-to-hunk review guide with mismatch warnings",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

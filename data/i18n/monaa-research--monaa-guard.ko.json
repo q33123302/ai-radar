@@ -1,0 +1,19 @@
+{
+  "slug": "monaa-research--monaa-guard",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:23:50.489Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "facaf61f10d28fc1b54850be2b96bc619cd1b0b2",
+  "one_liner": "MCP를 압축하고 민감한 읽기를 막아 AI 에이전트의 토큰 낭비를 방지",
+  "problem": "없으면 Claude Code와 Cursor 등이 node_modules를 읽느라 토큰을 낭비하고 .env를 유출하거나 빌드 중 이탈할 수 있습니다.",
+  "features": [
+    "MCP 최대 82.9% 절감",
+    "6–9µs 로컬 지연",
+    "MCP 서버 래핑 및 진단"
+  ],
+  "source_quote": "**Stop Claude Code, Cursor & Antigravity from burning $20 reading `node_modules`, leaking `.env`, or drifting mid-build.**",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

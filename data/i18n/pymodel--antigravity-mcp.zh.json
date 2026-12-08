@@ -1,0 +1,19 @@
+{
+  "slug": "pymodel--antigravity-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:22:08.614Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "315eee2ec6319128ddcb632582fe9ec3a92646a3",
+  "one_liner": "让编码代理经 MCP 调用 Antigravity 模型做委派工作",
+  "problem": "没有它，宿主代理只能用自己的模型和工作流，无法把研究、代码审查和实现任务交给已认证的 Antigravity CLI 执行。",
+  "features": [
+    "经 agy CLI 委派任务",
+    "解析模型 ID 并保留会话",
+    "报告用量与部分失败"
+  ],
+  "source_quote": "Connect your coding agent to Antigravity models for research, code review, and implementation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

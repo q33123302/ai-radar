@@ -1,0 +1,19 @@
+{
+  "slug": "inviscidai--openreynolds",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:20:49.692Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f43be81fb524020230997f893f68ed38029d40dc",
+  "one_liner": "用自然语言描述散热或流动问题，自动跑仿真给出结果",
+  "problem": "没有它，评估散热、风冷或水路设计需要 CFD 知识和手动建模求解。",
+  "features": [
+    "自然语言描述需求",
+    "自动建模与求解",
+    "返回结果和案例文件"
+  ],
+  "source_quote": "Describe it in plain English; an open-source agent runs a real simulation and hands back the answer with the files.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

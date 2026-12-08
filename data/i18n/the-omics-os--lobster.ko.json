@@ -1,0 +1,19 @@
+{
+  "slug": "the-omics-os--lobster",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:21:05.856Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "c133ce045d491b27304691d1b60be03bd658e9d4",
+  "one_liner": "자연어로 생물정보학 분석을 수행하는 멀티 에이전트 시스템",
+  "problem": "이것이 없으면 오믹스 분석을 과학 라이브러리와 스크립트로 직접 연결해야 하며, 분석 단계를 기록하거나 재현하기 어렵다.",
+  "features": [
+    "자연어로 분석 지시",
+    "분야별 전문 에이전트",
+    "분석 단계 노트북 내보내기"
+  ],
+  "source_quote": "Describe an analysis in plain language: specialist agents for each omics domain find and load the data, run the analysis with scientific libraries such as Scanpy and PyDESeq2, and record the analysis steps, which you can export as a Jupyter notebook.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

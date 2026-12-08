@@ -1,17 +1,17 @@
 {
   "slug": "dodo-labs-ai--apive",
   "lang": "en",
-  "generated_at": "2026-12-06T06:21:16.318Z",
+  "generated_at": "2026-12-08T07:21:12.016Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d64e5f3fd2e2faeab67c1a8890a60f5560ccf9ce",
-  "one_liner": "A citable memory layer that gives AI coding agents your team's knowledge.",
-  "problem": "Without it, a coding agent only sees the local checkout and cannot search your team's wiki, tickets or chat.",
+  "readme_sha": "c3cbf62ac057c4e27b4e4d8d8f852b5791bde4fc",
+  "one_liner": "A cited, searchable index of team knowledge for AI agents",
+  "problem": "Without it, a coding agent sees only the local checkout and must query each tool separately, with no citation back to the source.",
   "features": [
-    "Syncs wiki, tickets and chat",
-    "Every fact cites its source",
-    "Flags stale facts and conflicts"
+    "Syncs docs, tickets and chat ahead of time",
+    "Returns cited passages, not whole documents",
+    "Incremental sync of changed sources"
   ],
-  "source_quote": "The memory layer for AI agents.",
+  "source_quote": "Search for AI agents over everything your team writes down.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

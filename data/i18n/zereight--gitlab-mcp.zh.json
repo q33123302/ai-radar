@@ -1,0 +1,19 @@
+{
+  "slug": "zereight--gitlab-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:19:54.938Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "61bbf8bd50d6192223d9fba64e595b195b9b5e9f",
+  "one_liner": "通过 MCP 让 AI 客户端直接调用 GitLab API 操作项目、MR、议题与流水线",
+  "problem": "没有它，你得把 MR 链接和 diff 粘贴进聊天，在 GitLab 界面里翻找作业日志，还要每轮重复说明项目路径。",
+  "features": [
+    "默认40个工具，可按需扩展",
+    "查看MR改动文件与差异",
+    "分页获取流水线作业日志"
+  ],
+  "source_quote": "`list_merge_request_changed_files` → batched `get_merge_request_file_diff`",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

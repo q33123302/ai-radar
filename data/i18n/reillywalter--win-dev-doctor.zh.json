@@ -1,0 +1,19 @@
+{
+  "slug": "reillywalter--win-dev-doctor",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:24:16.386Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "55d18953102b68d01adb7fa4af6fa11a3d13fc62",
+  "one_liner": "Windows 开发环境诊断 CLI 与 MCP 服务器",
+  "problem": "没有它，端口被占用、PATH 条目重复遮蔽、MAX_PATH 长路径报错都只能靠 netstat 和任务管理器手工排查。",
+  "features": [
+    "审计 PATH 与环境配置",
+    "排查端口占用与进程",
+    "以 MCP 服务接入 AI 助手"
+  ],
+  "source_quote": "Fast, modular **CLI & MCP doctor** for Windows developers — audit `PATH`, kill stuck ports, inspect Windows dev config, reclaim gigabytes of cache space, and connect straight to **Claude Code / Cursor / Antigravity** via MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

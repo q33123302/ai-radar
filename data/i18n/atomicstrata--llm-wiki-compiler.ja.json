@@ -1,0 +1,19 @@
+{
+  "slug": "atomicstrata--llm-wiki-compiler",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:19:58.789Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "194b040716fc70edc73705b68ff8f395e32f7e22",
+  "one_liner": "wikiページをコンパイルし、引用をレビュー",
+  "problem": "なければ、生成された回答と引用を手動でレビューし、wikiページ化する必要があります。",
+  "features": [
+    "wikiページをコンパイル",
+    "回答と引用をレビュー",
+    "ページを一括承認"
+  ],
+  "source_quote": "Review generated answers and their citations before they become pages",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

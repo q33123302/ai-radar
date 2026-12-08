@@ -1,0 +1,19 @@
+{
+  "slug": "deeflect--cloudflare-prod-audit",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:24:54.779Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5ae9569ad49d41b2df9146d777727f5628bb8571",
+  "one_liner": "Cloudflare 本番を読み取り専用で監査、課金・キャッシュ・GEO",
+  "problem": "これがないと、Worker の課金浪費、AI クローラー/GEO の破損、キャッシュ漏えいを手作業で確認する必要があります。",
+  "features": [
+    "Wrangler 設定を監査",
+    "zone 設定を確認",
+    "実 HTTP 動作を検査"
+  ],
+  "source_quote": "It audits deployed Cloudflare sites across repo/Wrangler config, zone dashboard/API settings, and live HTTP behavior, catching Worker billing waste, AI crawler/GEO breakage, caching leaks, and storage cost traps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "iamr0s--agent-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:22:06.235Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d31c31e831666576ea0e052404dc1fe5db67f8ad",
+  "one_liner": "把MCP执行节点部署到远端或手机，供电脑端AI跨网调用。",
+  "problem": "没有它，本地stdio工具无法触达远端服务器、内网GPU主机、NAS或安卓手机上的代码与算力。",
+  "features": [
+    "零Python/Node依赖",
+    "标准HTTP远程调用",
+    "全平台单文件部署"
+  ],
+  "source_quote": "Streamable HTTP (`/mcp`)",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

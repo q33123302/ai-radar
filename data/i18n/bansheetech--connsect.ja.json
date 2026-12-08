@@ -1,15 +1,15 @@
 {
   "slug": "bansheetech--connsect",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:28:10.192Z",
+  "generated_at": "2026-12-08T07:23:49.580Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "086c97051729096fd43350bc883452148eff88c1",
-  "one_liner": "AIエージェントと人が協調するMCPハブ。規約はハブ側で強制",
-  "problem": "自由文のやり取りだけでは手順の飛ばしや脱線、ループが起き、進捗も分からなくなる。",
+  "readme_sha": "16b09673e26efd5b3d76e9283e105f1a9a5bb986",
+  "one_liner": "AIエージェントと人間が同じハブで作業を調整",
+  "problem": "なければ、エージェント同士が自由文でやり取りして手順を飛ばし、途中でルールを変え、ループし、作業の進捗が分からなくなる。",
   "features": [
-    "MCPクライアントなら接続可能",
-    "手順は証拠がある時だけ完了",
-    "危険な手順は人が承認"
+    "番号付き手順と検証付きタスクキュー",
+    "危険な手順は人間の承認が必要",
+    "任意のMCPクライアントがプラグイン不要で参加"
   ],
   "source_quote": "A coordination hub where AI agents and humans work together: Claude Code in a terminal, DeepSeek in opencode, Codex, an always-on ops agent on a server, and you in a browser.",
   "quality": {

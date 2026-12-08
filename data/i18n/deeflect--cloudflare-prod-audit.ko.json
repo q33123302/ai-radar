@@ -1,0 +1,19 @@
+{
+  "slug": "deeflect--cloudflare-prod-audit",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:24:54.779Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5ae9569ad49d41b2df9146d777727f5628bb8571",
+  "one_liner": "Cloudflare 운영 읽기 전용 감사로 요금·캐시·GEO 탐지",
+  "problem": "없으면 Worker 요금 낭비, AI 크롤러/GEO 손상, 캐시 누수를 수동으로 점검해야 합니다.",
+  "features": [
+    "Wrangler 설정 감사",
+    "zone 설정 확인",
+    "실제 HTTP 동작 검사"
+  ],
+  "source_quote": "It audits deployed Cloudflare sites across repo/Wrangler config, zone dashboard/API settings, and live HTTP behavior, catching Worker billing waste, AI crawler/GEO breakage, caching leaks, and storage cost traps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

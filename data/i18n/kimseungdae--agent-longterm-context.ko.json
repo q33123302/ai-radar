@@ -1,0 +1,19 @@
+{
+  "slug": "kimseungdae--agent-longterm-context",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:24:17.742Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "283eb19a3b2d8b4af5abe857858e3ec47498f552",
+  "one_liner": "AI 에이전트 장기 기억을 SQLite 파일 하나로",
+  "problem": "없으면 전체 기록을 프롬프트에 넣어야 해 비용이 크게 늘고 컨텍스트 창을 넘어선다.",
+  "features": [
+    "저장 시 LLM 호출 없음",
+    "MCP 서버와 CLI 제공",
+    "확정과 추론을 분리"
+  ],
+  "source_quote": "Long-term memory for AI agents in one SQLite file. No LLM calls to store, no embeddings, no server, zero dependencies.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

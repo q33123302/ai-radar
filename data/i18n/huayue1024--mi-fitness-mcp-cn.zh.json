@@ -1,0 +1,19 @@
+{
+  "slug": "huayue1024--mi-fitness-mcp-cn",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:22:02.776Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8448674f34c52128edeadf364714857252f85558",
+  "one_liner": "把小米手环/手表健康数据留在本地，供 AI 问答与仪表盘查看导出",
+  "problem": "没有它，健康数据只能留在小米云端，无法用自然语言向 AI 提问，也不方便随时导出留存。",
+  "features": [
+    "本地 SQLite 存储，断网可用",
+    "扫码登录，支持增量同步",
+    "MCP 问答与 CSV/JSON 导出"
+  ],
+  "source_quote": "把小米手环 / 手表的健康数据留在自己电脑里，用自然语言问 AI，或在本地仪表盘随时查看与导出。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

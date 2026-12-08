@@ -1,0 +1,19 @@
+{
+  "slug": "deeflect--cloudflare-prod-audit",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:24:54.779Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5ae9569ad49d41b2df9146d777727f5628bb8571",
+  "one_liner": "Read-only Cloudflare production audit",
+  "problem": "Without it, Worker billing waste, AI crawler/GEO breakage, caching leaks, and storage cost traps must be checked manually.",
+  "features": [
+    "Wrangler audit",
+    "Zone settings",
+    "Live HTTP check"
+  ],
+  "source_quote": "It audits deployed Cloudflare sites across repo/Wrangler config, zone dashboard/API settings, and live HTTP behavior, catching Worker billing waste, AI crawler/GEO breakage, caching leaks, and storage cost traps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

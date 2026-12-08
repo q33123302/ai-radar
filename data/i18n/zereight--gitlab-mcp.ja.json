@@ -1,0 +1,19 @@
+{
+  "slug": "zereight--gitlab-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:19:54.938Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "61bbf8bd50d6192223d9fba64e595b195b9b5e9f",
+  "one_liner": "AI クライアントが GitLab API を呼び出し、プロジェクトや MR を操作できる MCP サーバー",
+  "problem": "これがないと、MR の URL と diff をチャットに貼り、GitLab UI でジョブログを探し、毎回プロジェクトパスを説明し直すことになる。",
+  "features": [
+    "既定40ツール、必要時に拡張",
+    "MRの変更ファイルとdiffを取得",
+    "パイプラインジョブログを取得"
+  ],
+  "source_quote": "`list_merge_request_changed_files` → batched `get_merge_request_file_diff`",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

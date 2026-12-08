@@ -1,0 +1,19 @@
+{
+  "slug": "humanharness--moga",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:23:28.016Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "31566a05b39bed98bcdb4f3e3e36ad0e3e8e4d48",
+  "one_liner": "人の好みをlintルールに変え、動画を毎回チェック",
+  "problem": "これがなければ、動画は毎回ゼロから作り直しになり、同じ指摘を繰り返し、次の動画でも同じ間違いが起きる。",
+  "features": [
+    "動画はJSONドキュメント",
+    "指摘がlintルールになる",
+    "チャットでエージェントを指示"
+  ],
+  "source_quote": "When you say what's off, MOGA keeps it as a test case, turns it into a lint rule, and checks every later video against it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "monaa-research--monaa-guard",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:23:50.489Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "facaf61f10d28fc1b54850be2b96bc619cd1b0b2",
+  "one_liner": "Compacts MCP context and prevents .env leaks, cutting AI agent token waste",
+  "problem": "Without it, Claude Code, Cursor, and other agents can burn tokens reading node_modules, leak .env files, or drift mid-build.",
+  "features": [
+    "Up to 82.9% code/diff/lock reduction",
+    "6–9 µs local latency",
+    "Wraps MCP servers and runs doctor"
+  ],
+  "source_quote": "**Stop Claude Code, Cursor & Antigravity from burning $20 reading `node_modules`, leaking `.env`, or drifting mid-build.**",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

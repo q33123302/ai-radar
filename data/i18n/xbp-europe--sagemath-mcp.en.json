@@ -1,0 +1,19 @@
+{
+  "slug": "xbp-europe--sagemath-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:22:58.453Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "451725b1143d03bb085a79c49f286cf657e0805b",
+  "one_liner": "An MCP server giving LLMs a sandboxed SageMath math toolset",
+  "problem": "Without it, an LLM can only reason about math in text: no persistent symbolic computation across tool calls, and no way to re-check a stated result.",
+  "features": [
+    "40 MCP math tools",
+    "Session-persistent variables",
+    "Built-in claim verification"
+  ],
+  "source_quote": "Each MCP session gets a dedicated Sage worker process, so variables, functions, and assumptions **persist across tool calls**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

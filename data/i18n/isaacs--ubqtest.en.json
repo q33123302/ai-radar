@@ -1,0 +1,19 @@
+{
+  "slug": "isaacs--ubqtest",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:24:12.465Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3315c3f80a9312d4e0df0b799c6a3b3130fd937d",
+  "one_liner": "Short-output TypeScript test tool built for coding agents",
+  "problem": "Most test tools print progress, colors, and a long report for a person at a terminal, which gives an agent little signal in the loop where it reads output, decides, and runs a command again.",
+  "features": [
+    "One line per pass, one block per failure",
+    "Rules catch tests that pass wrongly",
+    "Per-test coverage always on"
+  ],
+  "source_quote": "A test tool for TypeScript and JavaScript, made for coding agents",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

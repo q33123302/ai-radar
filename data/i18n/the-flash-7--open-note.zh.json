@@ -1,17 +1,17 @@
 {
   "slug": "the-flash-7--open-note",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:37:12.164Z",
+  "generated_at": "2026-12-08T07:21:21.091Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "76378bb78659c94adb057522d2d3e667e4a841f6",
-  "one_liner": "把笔记、任务、记忆放入本地 SQLite，可检索可动手的跨平台笔记 Agent",
-  "problem": "没有它，笔记只是静态文本，AI 无法在你真实的笔记上检索溯源，也无法动手整理。",
+  "readme_sha": "583efda4cd8605319ee9401a440589e53ddba5cf",
+  "one_liner": "跨平台本地笔记应用，用 AI Agent 在工作区检索、引用、整理与执行",
+  "problem": "没有它，笔记只是静态文本，检索靠翻找、整理靠手工，AI 也读不到本地知识库。",
   "features": [
-    "问答只读并逐段标注来源",
-    "Agent 模式可改笔记建任务",
-    "FTS5 与本地向量融合检索"
+    "Markdown/文本/代码三种格式",
+    "问答模式逐段标注来源",
+    "Agent 可改笔记调工具"
   ],
-  "source_quote": "OpenNote 不是「聊天框旁边放一个笔记列表」。",
+  "source_quote": "OpenNote 3.2 有全新的 Agent Harness 内核，让 Cici 在真实的工作区里 检索、引用、整理和执行。",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

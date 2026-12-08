@@ -1,17 +1,17 @@
 {
   "slug": "codeofaxel--kiln",
   "lang": "en",
-  "generated_at": "2026-12-06T06:20:06.725Z",
+  "generated_at": "2026-12-08T07:20:44.582Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fbde65961f8793b8c4cbed620ce1046f24853b92",
-  "one_liner": "Open-source MCP server that lets AI agents design, slice and print 3D objects",
-  "problem": "Without it, an agent stops at the chat: designing, slicing and printing have to be stitched together by hand.",
+  "readme_sha": "bb4e95f46bcf400f67dd9e1be9291359bbd3156e",
+  "one_liner": "Open-source MCP server for AI agents to design, slice and print 3D objects.",
+  "problem": "Without it, an agent can only produce a model file — it cannot check printability, queue a job on a printer, or roll back a design that failed.",
   "features": [
-    "Design-to-print in one chat",
-    "Git-style version control",
-    "Many printer brands"
+    "Design, slice, print in one chat",
+    "Bambu, Prusa, Klipper, OctoPrint",
+    "Git-style branch, merge, undo"
   ],
-  "source_quote": "The open-source MCP server for 3D printing.",
+  "source_quote": "Describe what you want to exist, and your agent designs it, checks it will print, and prints it on your own 3D printer, or has it printed and shipped to you.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

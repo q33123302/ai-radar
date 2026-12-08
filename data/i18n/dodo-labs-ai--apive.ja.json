@@ -1,17 +1,17 @@
 {
   "slug": "dodo-labs-ai--apive",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:21:16.319Z",
+  "generated_at": "2026-12-08T07:21:12.016Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d64e5f3fd2e2faeab67c1a8890a60f5560ccf9ce",
-  "one_liner": "AIエージェントにチームの知識を引用付きで渡すメモリ層",
-  "problem": "これがないと、コーディングエージェントはローカルのコードしか見えず、チームのwikiやチケット、チャットを検索できない。",
+  "readme_sha": "c3cbf62ac057c4e27b4e4d8d8f852b5791bde4fc",
+  "one_liner": "AIエージェントにチームの知識を引用付きで検索させる層",
+  "problem": "これがないと、コーディングエージェントはローカルのチェックアウトしか見えず、ツールごとに個別に問い合わせる必要がある。",
   "features": [
-    "wiki・チケット・チャットを同期",
-    "各事実に原典の引用を付与",
-    "古い事実と矛盾を自動検出"
+    "資料・チケット・チャットを事前同期",
+    "文書ではなく引用付き抜粋を返す",
+    "変更分だけを増分同期"
   ],
-  "source_quote": "The memory layer for AI agents.",
+  "source_quote": "Search for AI agents over everything your team writes down.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

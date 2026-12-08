@@ -1,17 +1,17 @@
 {
   "slug": "codeofaxel--kiln",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:20:06.725Z",
+  "generated_at": "2026-12-08T07:20:44.582Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fbde65961f8793b8c4cbed620ce1046f24853b92",
-  "one_liner": "AIエージェントが3Dプリントまで行えるオープンソースMCPサーバー",
-  "problem": "これがないと、AIエージェントは会話止まりで、設計・スライス・印刷は人が手作業でつなぐしかない。",
+  "readme_sha": "bb4e95f46bcf400f67dd9e1be9291359bbd3156e",
+  "one_liner": "AIエージェントが3Dプリントを設計・スライス・印刷できるMCPサーバー",
+  "problem": "これがないと、AIはモデルファイルを作るだけで、印刷可否の確認や印刷キューへの投入、失敗した設計の巻き戻しができない。",
   "features": [
-    "設計から印刷まで一括",
-    "Git式の版管理",
-    "多数のプリンタに対応"
+    "設計・スライス・印刷を一括で",
+    "多様なプリンタと接続方式に対応",
+    "Git風の分岐・マージ・取消"
   ],
-  "source_quote": "The open-source MCP server for 3D printing.",
+  "source_quote": "Describe what you want to exist, and your agent designs it, checks it will print, and prints it on your own 3D printer, or has it printed and shipped to you.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

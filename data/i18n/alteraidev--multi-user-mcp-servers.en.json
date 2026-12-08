@@ -1,0 +1,19 @@
+{
+  "slug": "alteraidev--multi-user-mcp-servers",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:23:39.270Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "636064ea991621a1a754f72af013233e015957f2",
+  "one_liner": "Multi-user MCP servers that never hold provider tokens.",
+  "problem": "Without it, multi-user agents depend on shared service accounts, which fail security review and cannot isolate one user's data from another's.",
+  "features": [
+    "Zero provider tokens on server",
+    "Per-user OAuth 2.1 isolation",
+    "Human approvals and audit logs"
+  ],
+  "source_quote": "Unlike a gateway that still uses a shared upstream credential, each server makes the actual API call as the signed-in user.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

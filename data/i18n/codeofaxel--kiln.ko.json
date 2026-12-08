@@ -1,17 +1,17 @@
 {
   "slug": "codeofaxel--kiln",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:20:06.726Z",
+  "generated_at": "2026-12-08T07:20:44.582Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fbde65961f8793b8c4cbed620ce1046f24853b92",
-  "one_liner": "AI 에이전트가 3D 모델을 설계·슬라이스·출력하는 오픈소스 MCP 서버",
-  "problem": "없으면 에이전트는 대화에서 멈추고, 설계와 슬라이싱, 출력을 사람이 직접 이어야 한다.",
+  "readme_sha": "bb4e95f46bcf400f67dd9e1be9291359bbd3156e",
+  "one_liner": "AI 에이전트가 3D 프린팅을 설계·슬라이스·출력하는 MCP 서버",
+  "problem": "없으면 AI는 모델 파일만 만들 수 있고, 출력 가능 여부 확인이나 프린터 대기열 등록, 실패한 설계 되돌리기가 불가능하다.",
   "features": [
-    "설계부터 출력까지 한 번에",
-    "Git식 버전 관리",
-    "다양한 프린터 지원"
+    "설계·슬라이스·출력 한 번에",
+    "다양한 프린터·연결 방식 지원",
+    "Git식 브랜치·병합·되돌리기"
   ],
-  "source_quote": "The open-source MCP server for 3D printing.",
+  "source_quote": "Describe what you want to exist, and your agent designs it, checks it will print, and prints it on your own 3D printer, or has it printed and shipped to you.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

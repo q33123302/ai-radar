@@ -1,17 +1,17 @@
 {
   "slug": "montbaga--agent-customs",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:41:18.686Z",
+  "generated_at": "2026-12-08T07:23:30.337Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "78ce879679613a6ea17c7d102c776ae7b2268860",
-  "one_liner": "为其他网站的 AI 代理做运行前安检与准入判定",
-  "problem": "没有它，合作方代理会在你的浏览器里、用你的 API 密钥运行，而同意卡片只显示对方名称和地址，从不显示其指令。",
+  "readme_sha": "8a4e9677a9d208b4d759725211730a0ef738e565",
+  "one_liner": "检查其他网站的 AI 代理并标记放行、暂扣或拒绝。",
+  "problem": "外部网站的 AI 助手可能在你的浏览器中运行并读取请求，而同意卡片只显示名称和地址，不显示其指令。没有它，隐藏指令或静默变更可能绕过审查。",
   "features": [
-    "运行前按固定规则读取文件",
-    "记住已批准版本，拦截静默改动",
-    "运行时锁定，话术无法改判"
+    "固定规则预检，无AI成本",
+    "三种协议五项检查",
+    "运行时三重锁"
   ],
-  "source_quote": "Agent Customs is passport control for those partners.",
+  "source_quote": "Fixed rules read the partner's files before they run, at no AI cost, and stamp them *Cleared*, *Held for review* or *Entry denied*.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

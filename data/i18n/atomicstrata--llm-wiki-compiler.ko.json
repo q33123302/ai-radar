@@ -1,0 +1,19 @@
+{
+  "slug": "atomicstrata--llm-wiki-compiler",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:19:58.789Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "194b040716fc70edc73705b68ff8f395e32f7e22",
+  "one_liner": "wiki 페이지를 컴파일하고 인용을 검토",
+  "problem": "없으면 생성된 답변과 인용을 수동으로 검토해 wiki 페이지로 만들어야 합니다.",
+  "features": [
+    "wiki 페이지 컴파일",
+    "답변·인용 검토",
+    "페이지 일괄 승인"
+  ],
+  "source_quote": "Review generated answers and their citations before they become pages",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

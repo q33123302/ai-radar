@@ -1,0 +1,19 @@
+{
+  "slug": "alteraidev--multi-user-mcp-servers",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:23:39.270Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "636064ea991621a1a754f72af013233e015957f2",
+  "one_liner": "多用户 MCP 服务器不持有厂商令牌，按用户隔离并留存审计。",
+  "problem": "没有它，多用户代理只能共用服务账号，难以通过安全审查，用户数据也无法真正隔离。",
+  "features": [
+    "服务器不存储厂商令牌",
+    "每用户 OAuth 2.1 隔离",
+    "人工审批与逐人审计日志"
+  ],
+  "source_quote": "Unlike a gateway that still uses a shared upstream credential, each server makes the actual API call as the signed-in user.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

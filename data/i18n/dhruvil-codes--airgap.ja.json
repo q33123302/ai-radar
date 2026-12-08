@@ -1,11 +1,11 @@
 {
   "slug": "dhruvil-codes--airgap",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:40:28.062Z",
+  "generated_at": "2026-12-08T07:22:39.537Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "143de487645632b021d7a2de79123e8e3a3d44ba",
-  "one_liner": "コーディングエージェントのinstall・build・testを使い捨てクラウドmicroVMで実行",
-  "problem": "エージェントが実行するコードは通常あなた自身のマシン上で、SSH鍵やクラウドトークン、個人ファイルの隣で動く。悪意あるコードなら被害を受けるのはあなたのマシンだ。",
+  "readme_sha": "d73abe12a3f919a663af539c0505477d0830654c",
+  "one_liner": "コーディングエージェントのinstall・build・testを使い捨てmicroVMで実行",
+  "problem": "なければ、エージェントが実行するコードはSSH鍵やクラウドトークン、私有ファイルの隣にある自分のマシン上で動いてしまう。",
   "features": [
     "使い捨てmicroVMで実行",
     "プロンプト注入を検査",

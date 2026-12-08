@@ -1,17 +1,17 @@
 {
   "slug": "dodo-labs-ai--apive",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:21:16.317Z",
+  "generated_at": "2026-12-08T07:21:12.015Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d64e5f3fd2e2faeab67c1a8890a60f5560ccf9ce",
-  "one_liner": "为 AI 编码代理提供可引用的团队记忆层",
-  "problem": "没有它，编码代理只看得到本地代码库，无法检索团队的 wiki、工单和聊天记录。",
+  "readme_sha": "c3cbf62ac057c4e27b4e4d8d8f852b5791bde4fc",
+  "one_liner": "为 AI 代理提供团队文档、工单与聊天的可引用检索层",
+  "problem": "没有它，编码代理只能看到本地代码副本，需逐个工具查询，答案也难以追溯到来源。",
   "features": [
-    "同步 wiki、工单与聊天",
-    "每条事实附原始出处引用",
-    "自动检测过时事实与冲突"
+    "预同步文档、工单与聊天并建索引",
+    "按片段检索并附原文引用链接",
+    "增量同步，仅处理变更内容"
   ],
-  "source_quote": "The memory layer for AI agents.",
+  "source_quote": "Search for AI agents over everything your team writes down.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

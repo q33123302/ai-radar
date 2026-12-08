@@ -1,0 +1,19 @@
+{
+  "slug": "humanharness--moga",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:23:28.016Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "31566a05b39bed98bcdb4f3e3e36ad0e3e8e4d48",
+  "one_liner": "사람의 취향을 lint 규칙으로 바꿔 모든 영상을 검사",
+  "problem": "이것이 없으면 마케팅 영상은 매번 처음부터 시작하고, 같은 지적을 다시 해야 하며, 다음 영상에서도 같은 실수가 반복된다.",
+  "features": [
+    "영상은 JSON 문서",
+    "피드백이 lint 규칙으로",
+    "채팅으로 에이전트 지시"
+  ],
+  "source_quote": "When you say what's off, MOGA keeps it as a test case, turns it into a lint rule, and checks every later video against it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

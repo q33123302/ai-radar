@@ -1,0 +1,19 @@
+{
+  "slug": "alteraidev--multi-user-mcp-servers",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:23:39.270Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "636064ea991621a1a754f72af013233e015957f2",
+  "one_liner": "제공자 토큰을 보관하지 않는 다중 사용자 MCP 서버.",
+  "problem": "이것이 없으면 다중 사용자 에이전트는 공유 서비스 계정에 의존해 보안 검토를 통과하지 못하고 사용자 간 데이터도 분리되지 않는다.",
+  "features": [
+    "서버에 토큰 저장 없음",
+    "사용자별 OAuth 2.1 격리",
+    "사람 승인과 감사 로그"
+  ],
+  "source_quote": "Unlike a gateway that still uses a shared upstream credential, each server makes the actual API call as the signed-in user.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

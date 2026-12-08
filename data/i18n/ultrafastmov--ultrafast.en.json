@@ -1,0 +1,19 @@
+{
+  "slug": "ultrafastmov--ultrafast",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:23:22.348Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ce345b9109b7419e6a65ed4bd91c24713428e612",
+  "one_liner": "Agent-written shaders, 3D, motion type and camera optics rendered on the GPU.",
+  "problem": "Without it, motion videos rely on browser screenshots per frame or hosted renderers, making renders slower and dependent on external environments.",
+  "features": [
+    "GPU frame rendering, no browser",
+    "Metal and Vulkan backends",
+    "Agent writes motion graphics"
+  ],
+  "source_quote": "Shaders, 3D, motion type and camera optics,<br>written by your agent and rendered on the GPU. Open source.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

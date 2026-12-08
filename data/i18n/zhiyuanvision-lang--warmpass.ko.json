@@ -1,0 +1,19 @@
+{
+  "slug": "zhiyuanvision-lang--warmpass",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:24:08.443Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bf0473d6fa3a8670c02d0dbe1d1ce97eb24cdbae",
+  "one_liner": "로컬 세션 로그를 <1,500토큰 캡슐로 압축해 새 Agent가 즉시 작업을 이어가게 합니다",
+  "problem": "Agent를 바꾸면 새 Agent는 직전 작업을 몰라 저장소를 다시 읽고 같은 질문을 반복합니다. 이전 대화를 붙여넣으면 컨텍스트 창을 채우고 첫 턴 쿼터도 소모합니다.",
+  "features": [
+    "로컬 로그를 캡슐로 정제",
+    "실패한 접근도 함께 전달",
+    "전부 로컬에서 비밀 정보 마스킹"
+  ],
+  "source_quote": "WarmPass reads the previous agent's session log on your computer (read-only) and hands the new agent a capsule of what matters: the current goal, the decisions already made, the approaches that failed and why, the uncommitted files, and the next step.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

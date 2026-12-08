@@ -1,0 +1,19 @@
+{
+  "slug": "xbp-europe--sagemath-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:22:58.453Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "451725b1143d03bb085a79c49f286cf657e0805b",
+  "one_liner": "LLM에 샌드박스 SageMath 수학 도구를 제공하는 MCP 서버",
+  "problem": "이것이 없으면 LLM은 텍스트로만 수학을 추론해야 하며, 도구 호출 간 계산 상태 유지와 결론 재검증이 불가능하다.",
+  "features": [
+    "40개 수학 도구",
+    "세션 변수 영속 유지",
+    "결론 검증 도구"
+  ],
+  "source_quote": "Each MCP session gets a dedicated Sage worker process, so variables, functions, and assumptions **persist across tool calls**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "xbp-europe--sagemath-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:22:58.453Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "451725b1143d03bb085a79c49f286cf657e0805b",
+  "one_liner": "LLM にサンドボックス化した SageMath 数学ツールを渡す MCP サーバー",
+  "problem": "これがないと、LLM はテキスト上で数学を推論するしかなく、ツール呼び出しをまたぐ計算状態の保持も結論の再検証もできない。",
+  "features": [
+    "40 個の数学ツール",
+    "セッション変数が永続",
+    "結論を検証するツール"
+  ],
+  "source_quote": "Each MCP session gets a dedicated Sage worker process, so variables, functions, and assumptions **persist across tool calls**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

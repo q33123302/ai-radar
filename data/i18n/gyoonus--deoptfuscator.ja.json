@@ -1,17 +1,17 @@
 {
   "slug": "gyoonus--deoptfuscator",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:34:42.073Z",
+  "generated_at": "2026-12-08T07:20:43.501Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "9266a7a0510a744ab71857a6b89931dfd77700de",
-  "one_liner": "Androidアプリのカウンタ型不透明述語を除去",
-  "problem": "これがないと、静的カウンタフィールドで駆動される不透明述語が制御フローの静的解析を難しくし、手作業での復元が必要になる。",
+  "readme_sha": "5ff1f5f4b360e6d378042f2eaf3c81654bfd5430",
+  "one_liner": "Android アプリのカウンタ不透明述語を除去",
+  "problem": "これがないと、この制御フロー難読化により逆コンパイル結果が読みにくくなり、各分岐が常に同じ方向へ進むかを人手で判断するしかない。",
   "features": [
     "除去ごとに証明を付与",
-    "Redexパス、CLI、MCPサーバー",
-    "静的のみ、APKは実行しない"
+    "CLI・Redex pass・MCP サーバー",
+    "静的のみ、APK は実行しない"
   ],
-  "source_quote": "opaque predicates driven by static counter fields",
+  "source_quote": "**Sound deobfuscation for AI agents.**",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,17 +1,17 @@
 {
   "slug": "the-flash-7--open-note",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:37:12.166Z",
+  "generated_at": "2026-12-08T07:21:21.092Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "76378bb78659c94adb057522d2d3e667e4a841f6",
-  "one_liner": "ノート・タスク・記憶をローカル SQLite に置き、AI が検索・実行するノート Agent",
-  "problem": "なければノートは静的なテキストのままで、AI が出典を示すことも整理することもできない。",
+  "readme_sha": "583efda4cd8605319ee9401a440589e53ddba5cf",
+  "one_liner": "ローカルノートをAIエージェントが検索・引用・整理・実行するクロスプラットフォームアプリ",
+  "problem": "なければノートは静的なテキストのままで、検索も整理も手作業になり、AIはローカル知識ベースに触れない。",
   "features": [
-    "Q&A は読み取り専用・出典付き",
-    "Agent はノートを編集・実行",
-    "FTS5＋ローカルベクトル検索"
+    "Markdown・テキスト・コード",
+    "引用付きの読み取り専用Q&A",
+    "Agentがノート編集とツール実行"
   ],
-  "source_quote": "OpenNote 不是「聊天框旁边放一个笔记列表」。",
+  "source_quote": "OpenNote 3.2 有全新的 Agent Harness 内核，让 Cici 在真实的工作区里 检索、引用、整理和执行。",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

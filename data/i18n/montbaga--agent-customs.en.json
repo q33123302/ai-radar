@@ -1,17 +1,17 @@
 {
   "slug": "montbaga--agent-customs",
   "lang": "en",
-  "generated_at": "2026-12-08T06:41:18.687Z",
+  "generated_at": "2026-12-08T07:23:30.337Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "78ce879679613a6ea17c7d102c776ae7b2268860",
-  "one_liner": "Safety checks that stamp other sites' AI agents Cleared, Held or Denied",
-  "problem": "Without it, a partner agent runs in your browser on your API key, while the consent card shows only its name and address — never its instructions.",
+  "readme_sha": "8a4e9677a9d208b4d759725211730a0ef738e565",
+  "one_liner": "Safety checks for external AI agents.",
+  "problem": "External AI assistants can run in your browser and read your requests, while consent cards show only names and addresses, not their instructions. Without it, hidden instructions or silent changes can go uncaught.",
   "features": [
-    "Fixed rules read files pre-run",
-    "Remembers the approved version",
-    "Runtime locks hold the verdict"
+    "Rule prechecks",
+    "A2A/MCP checks",
+    "Runtime locks"
   ],
-  "source_quote": "Agent Customs is passport control for those partners.",
+  "source_quote": "Fixed rules read the partner's files before they run, at no AI cost, and stamp them *Cleared*, *Held for review* or *Entry denied*.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

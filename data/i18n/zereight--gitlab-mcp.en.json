@@ -1,0 +1,19 @@
+{
+  "slug": "zereight--gitlab-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:19:54.938Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "61bbf8bd50d6192223d9fba64e595b195b9b5e9f",
+  "one_liner": "MCP server letting AI clients call the GitLab API for projects, MRs, issues and pipelines",
+  "problem": "Without it you paste MR URLs and diffs into chat, hunt job logs in the GitLab UI, and re-explain the project path every turn.",
+  "features": [
+    "40 default tools, expand on demand",
+    "Inspect MR changed files and diffs",
+    "Paginated pipeline job logs"
+  ],
+  "source_quote": "`list_merge_request_changed_files` → batched `get_merge_request_file_diff`",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

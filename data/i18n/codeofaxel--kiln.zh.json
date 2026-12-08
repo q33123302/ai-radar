@@ -1,17 +1,17 @@
 {
   "slug": "codeofaxel--kiln",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:20:06.724Z",
+  "generated_at": "2026-12-08T07:20:44.582Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fbde65961f8793b8c4cbed620ce1046f24853b92",
+  "readme_sha": "bb4e95f46bcf400f67dd9e1be9291359bbd3156e",
   "one_liner": "让AI代理设计、切片并打印3D模型的开源MCP服务器",
-  "problem": "没有它，AI代理只能停留在对话里，设计、切片和打印得靠人手工串联。",
+  "problem": "没有它，AI只能生成模型文件，无法校验可打印性、把任务排到打印机，也无法回退失败的设计。",
   "features": [
-    "从设计到打印一站式",
-    "Git式版本管理",
-    "兼容多品牌打印机"
+    "设计、切片、打印一站式",
+    "支持多品牌打印机与接口",
+    "Git式分支、合并与撤销"
   ],
-  "source_quote": "The open-source MCP server for 3D printing.",
+  "source_quote": "Describe what you want to exist, and your agent designs it, checks it will print, and prints it on your own 3D printer, or has it printed and shipped to you.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
