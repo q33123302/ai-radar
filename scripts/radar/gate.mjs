@@ -32,8 +32,8 @@ const GATED = path.join(DATA, 'gated.json');
   if (Array.isArray(src.items)) {
     const removed = [];
     src.items = src.items.filter((x) => {
-      if (isNoise(x.repo?.full_name)) {
-        removed.push(x.repo.full_name);
+      if (isNoise(x.full_name)) {
+        removed.push(x.full_name);
         return false;
       }
       return true;
@@ -80,7 +80,7 @@ const GATED = path.join(DATA, 'gated.json');
    */
   const MAX_NEW_PER_DAY = Number(process.env.MAX_NEW_PER_DAY ?? 8);
   const freshOnes = tiered
-    .filter((x) => !prevTier.has(x.id) && x.gate.tier !== 'C' && x.repo?.full_name)
+    .filter((x) => !prevTier.has(x.id) && x.gate.tier !== 'C' && x.full_name)
     .sort((a, b) => b.gate.score - a.gate.score);
 
   if (freshOnes.length > MAX_NEW_PER_DAY) {
@@ -90,7 +90,7 @@ const GATED = path.join(DATA, 'gated.json');
     console.log(
       `  留下的：${freshOnes
         .slice(0, MAX_NEW_PER_DAY)
-        .map((x) => `${x.repo?.full_name ?? x.id}(${x.gate.score})`)
+        .map((x) => `${x.full_name ?? x.id}(${x.gate.score})`)
         .join(', ')}`
     );
   }
