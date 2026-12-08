@@ -13,7 +13,7 @@
  *   4. 必须在两站之间至少有一项实质差异（工具数/传输/客户端/协议），否则不值得单独成页
  */
 import type { Project } from './registry';
-import { projects, localized, indexable, thinContent, mcpStrength } from './registry';
+import { projects, localized, indexable, thinContent, mcpStrength, probeOf } from './registry';
 
 export interface VsPair {
   a: Project;
@@ -128,12 +128,24 @@ export function compareRows(a: Project, b: Project, labels: Record<string, strin
 
   const lic = (p: Project) => (p.repo.license && p.repo.license !== 'NOASSERTION' ? p.repo.license : '—');
 
+  /**
+   * 工具数用实测值优先。
+   * README 声明经常不准（github-mcp-server 声明 97 实际 26），
+   * 而对比页是用来做选型决策的 —— 拿声明值比等于误导。
+   * 没有实测的才退回 registry 的 tool_count。
+   */
+  const toolsOf = (p: Project) => {
+    const real = probeOf(p)?.real_tool_count;
+    if (typeof real === 'number') return `${real} ✓`;
+    return p.tool_count != null ? String(p.tool_count) : '—';
+  };
+
   return [
     row('stars', fmtNum(a.metrics.stars), fmtNum(b.metrics.stars)),
     row('license', lic(a), lic(b)),
     row('transport', (a.transport ?? []).join(' / ') || '—', (b.transport ?? []).join(' / ') || '—'),
     row('clients', String((a.clients ?? []).length || '—'), String((b.clients ?? []).length || '—')),
-    row('tools', a.tool_count != null ? String(a.tool_count) : '—', b.tool_count != null ? String(b.tool_count) : '—'),
+    row('tools', toolsOf(a), toolsOf(b)),
     row('key', a.security.needs_api_key ? labels.yes : labels.no, b.security.needs_api_key ? labels.yes : labels.no),
     row('local', a.security.runs_local ? labels.yes : labels.no, b.security.runs_local ? labels.yes : labels.no),
     row('updated', `${daysSince(a.metrics.pushed_at)}d`, `${daysSince(b.metrics.pushed_at)}d`),

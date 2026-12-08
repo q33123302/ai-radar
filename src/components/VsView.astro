@@ -5,7 +5,7 @@
  */
 import { ui, projectHref, catHref, categoryLabel, langPrefix, type Lang } from '../i18n/site';
 import { VS_UI } from '../i18n/vs';
-import { localized, siblings } from '../lib/registry';
+import { localized, siblings, isProbed } from '../lib/registry';
 import { compareRows, type VsPair } from '../lib/vs';
 import { mdInline } from '../lib/md';
 
@@ -42,9 +42,29 @@ const related = siblings(a, 6).filter((s) => s.gate.tier === 'A' && s.slug !== b
 <header class="detail-head">
   <h1>{v.h1Tpl.replace('{a}', a.repo.full_name.split('/')[1] ?? a.slug).replace('{b}', b.repo.full_name.split('/')[1] ?? b.slug)}</h1>
   <p class="one-liner" set:html={mdInline(v.lead)}></p>
+  {/*
+    对比页最容易误导：读者会以为这两个都是我们真跑过的。
+    实际上可能只有一个（或都没有）进过 lab —— 必须标清楚。
+  */}
   <div class="meta-row">
-    <a href={projectHref(a.slug, lang)}>{nameA} →</a>
-    <a href={projectHref(b.slug, lang)}>{nameB} →</a>
+    <a href={projectHref(a.slug, lang)}>
+      {nameA}
+      {isProbed(a) ? (
+        <span class="vs-probed">{lang === 'zh' ? '已实测' : lang === 'ja' ? '実測済' : lang === 'ko' ? '실측 완료' : 'Probed'}</span>
+      ) : (
+        <span class="vs-unprobed">{lang === 'zh' ? '未实测' : lang === 'ja' ? '未実測' : lang === 'ko' ? '미실측' : 'Not probed'}</span>
+      )}
+      {' →'}
+    </a>
+    <a href={projectHref(b.slug, lang)}>
+      {nameB}
+      {isProbed(b) ? (
+        <span class="vs-probed">{lang === 'zh' ? '已实测' : lang === 'ja' ? '実測済' : lang === 'ko' ? '실측 완료' : 'Probed'}</span>
+      ) : (
+        <span class="vs-unprobed">{lang === 'zh' ? '未实测' : lang === 'ja' ? '未実測' : lang === 'ko' ? '미실측' : 'Not probed'}</span>
+      )}
+      {' →'}
+    </a>
   </div>
 </header>
 

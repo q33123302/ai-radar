@@ -1067,3 +1067,27 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 .probe-card b {
   padding-right: 56px; /* 给右上角徽章让位，长名字不压到它 */
 }
+
+
+/* ── /vs/ 对比页的实测状态标记 ── */
+.vs-probed,
+.vs-unprobed {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 850;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.vs-probed {
+  background: #E8F5E9;
+  color: #2E7D32;
+  border: 1px solid #C8E6C9;
+}
+.vs-unprobed {
+  background: #F5F2FA;
+  color: #8A7FA0;
+  border: 1px solid #E4DCF0;
+}

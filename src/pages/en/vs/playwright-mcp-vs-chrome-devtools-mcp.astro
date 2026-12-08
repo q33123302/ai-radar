@@ -146,17 +146,17 @@ const jsonLd = [
     <div class="kv-cards">
       <div class="kv-card kv-card--wide">
         <span>Automation, form filling, E2E</span>
-        <b>Playwright MCP</b>
+        <b>Playwright MCP<span class="vs-probed">Probed</span></b>
         <em>{pw?.real_tool_count ?? '—'} tools · {fmtNum(pw?.approx_tokens ?? null)} tokens · cheapest on context</em>
       </div>
       <div class="kv-card kv-card--wide">
         <span>Console, Network, performance</span>
-        <b>Chrome DevTools MCP</b>
+        <b>Chrome DevTools MCP<span class="vs-probed">Probed</span></b>
         <em>{cd?.real_tool_count ?? '—'} tools · {fmtNum(cd?.approx_tokens ?? null)} tokens · deepest debugging</em>
       </div>
       <div class="kv-card kv-card--wide">
         <span>Bulk scraping, whole-site crawls</span>
-        <b>Firecrawl MCP</b>
+        <b>Firecrawl MCP<span class="vs-probed">Probed</span></b>
         <em>{fc?.real_tool_count ?? '—'} tools · {fmtNum(fc?.approx_tokens ?? null)} tokens · heaviest, don't stack it</em>
       </div>
     </div>

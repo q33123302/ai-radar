@@ -111,7 +111,13 @@ const canonical = cleanPath
           */}
         </nav>
         <nav class="langs" aria-label={t.footer.langLabel}>
-          {LANGS.map((l) => (
+          {/*
+            只在 altLangs 明确声明时过滤语言切换器 —— 没声明的页面默认四语都有。
+            之前无条件渲染 4 个链接，导致中英两版的手工对比页
+            （/vs/playwright-mcp-vs-chrome-devtools-mcp/）也链到 /ja/ 和 /ko/，
+            而那两个页面不存在 → 每页 2 个死链。
+          */}
+          {LANGS.filter((l) => !altLangs || l.code === lang || altLangs.includes(l.code)).map((l) => (
             <a
               href={cleanPath ? `${l.prefix}/${cleanPath}/` : `${l.prefix || ''}/`}
               aria-current={l.code === lang ? 'true' : undefined}

@@ -257,13 +257,19 @@ const combo = comboItems.length
         页底 → /token/ 算自己的组合、/builder/ 挑不超预算的
     */}
     <div class="lab-links">
-      <p class="muted">
-        <a href={`${langPrefix(lang)}/vs/playwright-mcp-vs-chrome-devtools-mcp/`}>
-          {lang === 'zh'
-            ? '浏览器类三选一？看 Playwright vs Chrome DevTools 横评 →'
-            : 'Picking a browser MCP? See Playwright vs Chrome DevTools →'}
-        </a>
-      </p>
+      {/*
+        /vs/playwright-mcp-vs-chrome-devtools-mcp/ 是手工页，只做了中英两版。
+        日/韩没有对应页面 —— 无条件生成会 404（实测 ja/lab 和 ko/lab 各 1 个死链）。
+      */}
+      {(lang === 'zh' || lang === 'en') && (
+        <p class="muted">
+          <a href={`${langPrefix(lang)}/vs/playwright-mcp-vs-chrome-devtools-mcp/`}>
+            {lang === 'zh'
+              ? '浏览器类三选一？看 Playwright vs Chrome DevTools 横评 →'
+              : 'Picking a browser MCP? See Playwright vs Chrome DevTools →'}
+          </a>
+        </p>
+      )}
       <p class="muted">
         <a href={`${langPrefix(lang)}/token/`}>
           {lang === 'zh' ? '算你自己的 mcp.json 吃多少 →' : 'Measure your own mcp.json →'}

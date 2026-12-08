@@ -8,7 +8,7 @@
  * 保留分类分组 —— 纯表格 168 行同样劝退，分组后每块 10–20 行刚好。
  */
 import { ui, dailyHref, projectHref, categoryLabel, type Lang } from '../i18n/site';
-import { daily, projectsOfDaily, localized, type Project } from '../lib/registry';
+import { daily, projectsOfDaily, localized, dailyDates, type Project } from '../lib/registry';
 
 interface Props {
   lang: Lang;
@@ -35,10 +35,16 @@ const ordered = [...groups.entries()].sort((a, b) => {
 
 const fmtStars = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 
-const prev = d ? new Date(new Date(date).getTime() - 86400000).toISOString().slice(0, 10) : null;
-const next = new Date(new Date(date).getTime() + 86400000).toISOString().slice(0, 10);
-const today = new Date().toISOString().slice(0, 10);
-const hasNext = next <= today;
+/**
+ * 前后一天必须从「实际存在的日期列表」里取，不能算日期 ±1 天。
+ *
+ * 爬虫停过（12-07 没跑、12-04 不存在），算出来的日期会 404 ——
+ * 实测有 18 个死链就是这么来的（每语 6 个 × 3 语）。
+ */
+const allDates = dailyDates(); // 已是倒序
+const idx = allDates.indexOf(date);
+const prev = idx >= 0 && idx + 1 < allDates.length ? allDates[idx + 1] : null;
+const next = idx > 0 ? allDates[idx - 1] : null;
 
 const L = {
   rank: lang === 'zh' ? '排名' : lang === 'ja' ? '順位' : lang === 'ko' ? '순위' : '#',
@@ -140,7 +146,7 @@ const L = {
 
 <section>
   <p class="muted">
-    <a href={dailyHref(prev!, lang)}>← {t.daily.prev}</a>
-    {hasNext && <> · <a href={dailyHref(next, lang)}>{t.daily.next} →</a></>}
+    {prev ? <a href={dailyHref(prev, lang)}>← {t.daily.prev}</a> : <span class="muted">{t.daily.prev}</span>}
+    {next && <> · <a href={dailyHref(next, lang)}>{t.daily.next} →</a></>}
   </p>
 </section>

@@ -323,8 +323,8 @@ export function projectSeo(
 
   return probed
     ? {
-        title: `${short} MCP: ${tools} Tools, ${tokStr} Tokens`,
-        desc: `Measured live: ${short} exposes ${tools} tools and ${tokStr} resident tokens (o200k_base). Copy-ready mcpServers JSON with Cursor / Claude Desktop / Codex variants, full tool list, and gotchas.`,
+        title: `${short} MCP: ${tools} ${tools === 1 ? 'Tool' : 'Tools'}, ${tokStr} Tokens`,
+        desc: `Measured live: ${short} exposes ${tools} ${tools === 1 ? 'tool' : 'tools'} and ${tokStr} resident tokens (o200k_base). Copy-ready mcpServers JSON with Cursor / Claude Desktop / Codex variants, full tool list, and gotchas.`,
       }
     : {
         title: `${short} MCP Setup & Config`,
