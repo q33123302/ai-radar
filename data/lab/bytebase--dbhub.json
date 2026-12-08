@@ -1,0 +1,39 @@
+{
+  "slug": "bytebase--dbhub",
+  "repo": "bytebase/dbhub",
+  "first_probed_at": "2026-12-08T06:20:55.661Z",
+  "probed_at": "2026-12-08T06:20:55.661Z",
+  "probe_count": 1,
+  "ok": false,
+  "phase": "connect",
+  "elapsed_ms": 7553,
+  "real_tool_count": null,
+  "real_tool_names": [],
+  "real_tool_details": [],
+  "server_info": null,
+  "schema_bytes": null,
+  "exact_tokens": null,
+  "tokenizer": "o200k_base",
+  "approx_tokens": null,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y @bytebase/dbhub@latest --dsn postgres://u:p@localhost:5432/db  [cloud]",
+  "error": "ECONNREFUSED ::1:5432 — no PostgreSQL instance on the probe machine",
+  "stderr": "Configuration source: command line argument\nConnecting to 1 database source(s)...\n  - default: postgres://u:*@localhost:5432/db\nFailed to connect to PostgreSQL database: AggregateError [ECONNREFUSED]:\n    at _PostgresConnector.acquireClient (@bytebase/dbhub/dist/postgres.js)\n    at async ConnectorManager.connectSource (@bytebase/dbhub/dist/chunk.js)\n    at async main (@bytebase/dbhub/dist/index.js)\n  code: 'ECONNREFUSED',\n  [errors]: [ Error: connect ECONNREFUSED ::1:5432 ]",
+  "notes": "这次失败不是项目的问题，是环境问题：dbhub 启动时就必须连上数据库，连不上直接退出，不会等你发 tools/list。要测它得先起一个真实的库。同类项目里 server-postgres 就宽松得多——它延迟连接，所以没库也能拿到工具清单。",
+  "notes_en": "Environment issue, not a project fault: dbhub connects to the database at startup and exits if it cannot, so tools/list is never reachable. server-postgres is more forgiving — it connects lazily, which is why it could be measured without a live database.",
+  "history": [
+    {
+      "probed_at": "2026-12-08T06:20:55.661Z",
+      "ok": false,
+      "phase": "connect",
+      "elapsed_ms": 7553,
+      "real_tool_count": null,
+      "schema_bytes": null,
+      "exact_tokens": null,
+      "tokenizer": null,
+      "approx_tokens": null,
+      "error": "ECONNREFUSED ::1:5432"
+    }
+  ]
+}

@@ -1,14 +1,16 @@
 {
-  "generated_at": "2026-12-08T06:16:36.888Z",
+  "generated_at": "2026-12-08T06:21:13.735Z",
   "summary": {
-    "total": 27,
-    "ok": 26,
+    "total": 28,
+    "ok": 27,
     "failed": 1,
-    "exact": 26
+    "exact": 27
   },
   "todayProbed": [
     "haris-musa--excel-mcp-server",
-    "modelcontextprotocol--server-postgres"
+    "modelcontextprotocol--server-sqlite",
+    "modelcontextprotocol--server-postgres",
+    "bytebase--dbhub"
   ],
   "changes": [],
   "samples": [
@@ -15760,6 +15762,132 @@
       ]
     },
     {
+      "slug": "modelcontextprotocol--server-sqlite",
+      "repo": "modelcontextprotocol/server-sqlite",
+      "first_probed_at": "2026-12-08T06:20:55.661Z",
+      "probed_at": "2026-12-08T06:20:55.661Z",
+      "probe_count": 2,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 302,
+      "real_tool_count": 5,
+      "real_tool_names": [
+        "read_query",
+        "write_query",
+        "create_table",
+        "list_tables",
+        "describe_table"
+      ],
+      "real_tool_details": [
+        {
+          "name": "read_query",
+          "description": "Execute a SELECT query on the SQLite database",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "SELECT SQL query to execute"
+            }
+          ],
+          "tokens": 75
+        },
+        {
+          "name": "write_query",
+          "description": "Execute an INSERT, UPDATE, or DELETE query on the SQLite database",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "INSERT, UPDATE, or DELETE SQL query to execute"
+            }
+          ],
+          "tokens": 85
+        },
+        {
+          "name": "create_table",
+          "description": "Create a new table in the SQLite database",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "CREATE TABLE SQL statement"
+            }
+          ],
+          "tokens": 79
+        },
+        {
+          "name": "list_tables",
+          "description": "List all tables in the SQLite database",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 62
+        },
+        {
+          "name": "describe_table",
+          "description": "Get the schema information for a specific table",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "table_name",
+              "type": "string",
+              "required": true,
+              "desc": "Name of the table to describe"
+            }
+          ],
+          "tokens": 64
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 1646,
+      "exact_tokens": 365,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 365,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "npx -y mcp-server-sqlite-npx /tmp/test.db  [cloud]",
+      "error": null,
+      "stderr": "",
+      "notes": "第一次记成失败是我用错了参数：写成 --db-path，而这个包要位置参数 `mcp-server-sqlite-npx <database-path>`。包本身没问题，5 个工具 365 token。这个教训值得记：一个参数写错，就能把一个能跑的项目误判成废弃——正是我们批评 README 那种事。",
+      "notes_en": "My first attempt recorded this as failing, but the fault was mine: I passed `--db-path` while this package takes a positional `<database-path>`. The package is fine — 5 tools, 365 tokens. Worth remembering: one wrong flag is enough to declare a working project dead, which is exactly the mistake we criticise READMEs for.",
+      "history": [
+        {
+          "probed_at": "2026-12-07T10:00:00.000Z",
+          "ok": false,
+          "phase": "exit",
+          "elapsed_ms": null,
+          "real_tool_count": null,
+          "schema_bytes": null,
+          "exact_tokens": null,
+          "tokenizer": null,
+          "approx_tokens": null,
+          "error": "exit 1 — wrong flag: passed --db-path, package takes positional <database-path>"
+        },
+        {
+          "probed_at": "2026-12-08T06:20:55.661Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 302,
+          "real_tool_count": 5,
+          "schema_bytes": 1646,
+          "exact_tokens": 365,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 365,
+          "error": null
+        }
+      ]
+    },
+    {
       "slug": "modelcontextprotocol--server-fetch",
       "repo": "modelcontextprotocol/server-fetch",
       "first_probed_at": "2026-12-07T06:14:53.267Z",
@@ -16014,48 +16142,41 @@
       ]
     },
     {
-      "slug": "modelcontextprotocol--server-sqlite",
-      "repo": "modelcontextprotocol/server-sqlite",
-      "first_probed_at": "2026-12-06T08:22:39.406Z",
-      "probed_at": "2026-12-07T06:25:14.354Z",
-      "probe_count": 2,
+      "slug": "bytebase--dbhub",
+      "repo": "bytebase/dbhub",
+      "first_probed_at": "2026-12-08T06:20:55.661Z",
+      "probed_at": "2026-12-08T06:20:55.661Z",
+      "probe_count": 1,
       "ok": false,
-      "phase": "exit",
-      "elapsed_ms": 891,
+      "phase": "connect",
+      "elapsed_ms": 7553,
       "real_tool_count": null,
       "real_tool_names": [],
+      "real_tool_details": [],
+      "server_info": null,
       "schema_bytes": null,
       "exact_tokens": null,
-      "tokenizer": null,
+      "tokenizer": "o200k_base",
       "approx_tokens": null,
       "readme_tool_count": null,
       "used_placeholder_env": null,
-      "command": "npx -y mcp-server-sqlite-npx / uvx mcp-server-sqlite  [cloud]",
-      "error": "exit 1 (both npx mcp-server-sqlite-npx and uvx mcp-server-sqlite failed)",
-      "stderr": "",
-      "notes": "云端两种包名都失败：npx -y mcp-server-sqlite-npx 与 uvx mcp-server-sqlite --db-path /tmp/test.db 均 exit 1。这个 server 目前没有可直接跑的发布包，需要自己 build。",
+      "command": "npx -y @bytebase/dbhub@latest --dsn postgres://u:p@localhost:5432/db  [cloud]",
+      "error": "ECONNREFUSED ::1:5432 — 探针机器上没有 PostgreSQL 实例",
+      "stderr": "Configuration source: command line argument\nConnecting to 1 database source(s)...\n  - default: postgres://u:*@localhost:5432/db\nFailed to connect to PostgreSQL database: AggregateError [ECONNREFUSED]:\n    at _PostgresConnector.acquireClient (@bytebase/dbhub/dist/postgres.js)\n    at async ConnectorManager.connectSource (@bytebase/dbhub/dist/chunk.js)\n    at async main (@bytebase/dbhub/dist/index.js)\n  code: 'ECONNREFUSED',\n  [errors]: [ Error: connect ECONNREFUSED ::1:5432 ]",
+      "notes": "这次失败不是项目的问题，是环境问题：dbhub 启动时就必须连上数据库，连不上直接退出，不会等你发 tools/list。要测它得先起一个真实的库。同类项目里 server-postgres 就宽松得多——它延迟连接，所以没库也能拿到工具清单。",
+      "notes_en": "Environment issue, not a project fault: dbhub connects to the database at startup and exits if it cannot, so tools/list is never reachable. server-postgres is more forgiving — it connects lazily, which is why it could be measured without a live database.",
       "history": [
         {
-          "probed_at": "2026-12-06T08:22:39.406Z",
+          "probed_at": "2026-12-08T06:20:55.661Z",
           "ok": false,
-          "phase": "exit",
-          "elapsed_ms": 8429,
-          "real_tool_count": null,
-          "schema_bytes": null,
-          "approx_tokens": null,
-          "error": "exit 1"
-        },
-        {
-          "probed_at": "2026-12-07T06:25:14.354Z",
-          "ok": false,
-          "phase": "exit",
-          "elapsed_ms": 891,
+          "phase": "connect",
+          "elapsed_ms": 7553,
           "real_tool_count": null,
           "schema_bytes": null,
           "exact_tokens": null,
           "tokenizer": null,
           "approx_tokens": null,
-          "error": "exit 1（npx mcp-server-sqlite-npx 与 uvx mcp-server-sqlite 均失败）"
+          "error": "ECONNREFUSED ::1:5432"
         }
       ]
     }

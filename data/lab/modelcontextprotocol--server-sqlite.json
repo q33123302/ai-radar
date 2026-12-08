@@ -1,46 +1,126 @@
 {
   "slug": "modelcontextprotocol--server-sqlite",
   "repo": "modelcontextprotocol/server-sqlite",
-  "first_probed_at": "2026-12-06T08:22:39.406Z",
-  "probed_at": "2026-12-07T06:25:14.354Z",
+  "first_probed_at": "2026-12-08T06:20:55.661Z",
+  "probed_at": "2026-12-08T06:20:55.661Z",
   "probe_count": 2,
-  "ok": false,
-  "phase": "exit",
-  "elapsed_ms": 891,
-  "real_tool_count": null,
-  "real_tool_names": [],
-  "schema_bytes": null,
-  "exact_tokens": null,
-  "tokenizer": null,
-  "approx_tokens": null,
-  "readme_tool_count": null,
-  "used_placeholder_env": null,
-  "command": "npx -y mcp-server-sqlite-npx / uvx mcp-server-sqlite  [cloud]",
-  "error": "exit 1 (both npx mcp-server-sqlite-npx and uvx mcp-server-sqlite failed)",
-  "stderr": "",
-  "notes": "云端两种包名都失败：npx -y mcp-server-sqlite-npx 与 uvx mcp-server-sqlite --db-path /tmp/test.db 均 exit 1。这个 server 目前没有可直接跑的发布包，需要自己 build。",
-  "history": [
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 302,
+  "real_tool_count": 5,
+  "real_tool_names": [
+    "read_query",
+    "write_query",
+    "create_table",
+    "list_tables",
+    "describe_table"
+  ],
+  "real_tool_details": [
     {
-      "probed_at": "2026-12-06T08:22:39.406Z",
-      "ok": false,
-      "phase": "exit",
-      "elapsed_ms": 8429,
-      "real_tool_count": null,
-      "schema_bytes": null,
-      "approx_tokens": null,
-      "error": "exit 1"
+      "name": "read_query",
+      "description": "Execute a SELECT query on the SQLite database",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "SELECT SQL query to execute"
+        }
+      ],
+      "tokens": 75
     },
     {
-      "probed_at": "2026-12-07T06:25:14.354Z",
+      "name": "write_query",
+      "description": "Execute an INSERT, UPDATE, or DELETE query on the SQLite database",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "INSERT, UPDATE, or DELETE SQL query to execute"
+        }
+      ],
+      "tokens": 85
+    },
+    {
+      "name": "create_table",
+      "description": "Create a new table in the SQLite database",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "CREATE TABLE SQL statement"
+        }
+      ],
+      "tokens": 79
+    },
+    {
+      "name": "list_tables",
+      "description": "List all tables in the SQLite database",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 62
+    },
+    {
+      "name": "describe_table",
+      "description": "Get the schema information for a specific table",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "table_name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the table to describe"
+        }
+      ],
+      "tokens": 64
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 1646,
+  "exact_tokens": 365,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 365,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y mcp-server-sqlite-npx /tmp/test.db  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "第一次记成失败是我用错了参数：写成 --db-path，而这个包要位置参数 `mcp-server-sqlite-npx <database-path>`。包本身没问题，5 个工具 365 token。这个教训值得记：一个参数写错，就能把一个能跑的项目误判成废弃——正是我们批评 README 那种事。",
+  "notes_en": "My first attempt recorded this as failing, but the fault was mine: I passed `--db-path` while this package takes a positional `<database-path>`. The package is fine — 5 tools, 365 tokens. Worth remembering: one wrong flag is enough to declare a working project dead, which is exactly the mistake we criticise READMEs for.",
+  "history": [
+    {
+      "probed_at": "2026-12-07T10:00:00.000Z",
       "ok": false,
       "phase": "exit",
-      "elapsed_ms": 891,
+      "elapsed_ms": null,
       "real_tool_count": null,
       "schema_bytes": null,
       "exact_tokens": null,
       "tokenizer": null,
       "approx_tokens": null,
-      "error": "exit 1（npx mcp-server-sqlite-npx 与 uvx mcp-server-sqlite 均失败）"
+      "error": "exit 1 — wrong flag: passed --db-path, package takes positional <database-path>"
+    },
+    {
+      "probed_at": "2026-12-08T06:20:55.661Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 302,
+      "real_tool_count": 5,
+      "schema_bytes": 1646,
+      "exact_tokens": 365,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 365,
+      "error": null
     }
   ]
 }

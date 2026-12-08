@@ -30,10 +30,13 @@ ok.forEach((s, i) => {
   );
 });
 
-console.log(`\n════════ 已测失败 ${fail.length} 个（换包名可重试，同包名别重试）════════\n`);
+console.log(`\n════════ 已测失败 ${fail.length} 个 ════════\n`);
 fail.forEach((s) => {
   console.log(`  ${s.repo}`);
-  console.log(`     ${String(s.error ?? s.phase ?? '').slice(0, 90)}`);
+  console.log(`     原因: ${s.error ?? s.phase ?? '(未记录)'}`);
+  if (s.command) console.log(`     命令: ${s.command}`);
+  if (s.notes) console.log(`     备注: ${s.notes.slice(0, 160)}`);
+  console.log();
 });
 
 console.log('\n════════ 明天可测的候选（都没测过）════════\n');
@@ -41,9 +44,8 @@ const CANDIDATES = [
   ['redis/mcp-redis', 'npx -y @redis/mcp-redis', '需 Docker Redis'],
   ['qdrant/mcp-server-qdrant', 'uvx mcp-server-qdrant', '需 Docker Qdrant'],
   ['designcomputer/mysql_mcp_server', 'uvx mysql-mcp-server', '需 Docker MySQL'],
-  ['bytebase/dbhub', 'npx -y @bytebase/dbhub --dsn DSN', '需真实 DSN'],
+  ['bytebase/dbhub', 'npx -y @bytebase/dbhub --dsn DSN', '需真实 DSN，已失败一次'],
   ['isaacwasserman/mcp-snowflake-server', 'uvx mcp_snowflake_server', '需 Snowflake 账号'],
-  ['modelcontextprotocol/server-sqlite', 'uvx mcp-server-sqlite', '已失败，换包名可重试'],
 ];
 
 const done = new Set(ok.map((s) => s.repo.toLowerCase()).concat(fail.map((s) => s.repo.toLowerCase())));
