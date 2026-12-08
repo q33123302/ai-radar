@@ -1,15 +1,15 @@
 {
   "slug": "jerry-token--serialbot",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:08:01.054Z",
+  "generated_at": "2026-12-08T08:37:13.811Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "961332f142b8b337d42bb5688583cec1725171cf",
-  "one_liner": "内蔵MCPサーバーでAIエージェントが実機を書き込み・読取・検証できるシリアル補助ツール",
-  "problem": "ファームウェアが動くかは基板上で決まるが、エージェントはシリアルポートを見られず、人が書き込み・ログ監視・チャットへの貼り付けをしていた。",
+  "readme_sha": "4119c888046500296464405541a530b5779f7478",
+  "one_liner": "MCPサーバー内蔵の軽量シリアルアシスタント。AIエージェントが実機を書き込み・読み取り・検証できる",
+  "problem": "これがないと、ファームウェアが動くかどうかは実機のボード上で人が判断するしかない。人が書き込み、ログを見て、重要な行をチャットにコピーする。エージェントはコードを書けても、その動作を見ることはできない。",
   "features": [
-    "MCPサーバー内蔵",
-    "AIがログを自分で読む",
-    "ポート操作は要承認"
+    "MCPサーバーを内蔵",
+    "エージェントが書き込み・ログ読取",
+    "ポート操作は毎回承認制"
   ],
   "source_quote": "The verification loop for embedded hardware: a lightweight serial assistant whose built-in MCP server lets AI agents flash, read and verify real boards themselves",
   "quality": {

@@ -1,0 +1,19 @@
+{
+  "slug": "open-mcp-ai--termcp",
+  "lang": "en",
+  "generated_at": "2026-12-08T08:37:12.104Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d225e3a5226c1401853be8277fe6eb93fe41b0b3",
+  "one_liner": "A super terminal for AI: load any number of MCPs without blowing up context",
+  "problem": "Without it, every MCP an AI loads eats into its context, and it cannot install MCPs or run commands across machines.",
+  "features": [
+    "Exactly one tool exposed",
+    "Install MCPs at run time",
+    "Cross-machine MCP over SSH"
+  ],
+  "source_quote": "loading more MCP servers and skills does not grow the context.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

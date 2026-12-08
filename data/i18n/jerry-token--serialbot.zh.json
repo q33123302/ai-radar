@@ -1,15 +1,15 @@
 {
   "slug": "jerry-token--serialbot",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:08:01.052Z",
+  "generated_at": "2026-12-08T08:37:13.810Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "961332f142b8b337d42bb5688583cec1725171cf",
-  "one_liner": "内置 MCP 的串口助手，让 AI 代理自己烧录、读日志、验证固件",
-  "problem": "固件能不能跑只能在板子上看，但 AI 代理看不到串口，人得手动烧录、盯日志、把关键行贴进对话。",
+  "readme_sha": "4119c888046500296464405541a530b5779f7478",
+  "one_liner": "内置 MCP 服务器的串口助手，让 AI 代理直接刷写、读取并验证真实开发板",
+  "problem": "没有它，嵌入式代码是否有效只能在板子上由人判断：人负责刷写、盯日志，再把关键行复制进对话。代理能写代码，却看不到代码在硬件上做了什么。",
   "features": [
     "内置 MCP 服务器",
-    "AI 自己读写串口日志",
-    "端口操作需人工批准"
+    "代理可刷写并读取日志",
+    "端口变更需你批准"
   ],
   "source_quote": "The verification loop for embedded hardware: a lightweight serial assistant whose built-in MCP server lets AI agents flash, read and verify real boards themselves",
   "quality": {

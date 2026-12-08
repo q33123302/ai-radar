@@ -1,0 +1,19 @@
+{
+  "slug": "memrohq--memro",
+  "lang": "ja",
+  "generated_at": "2026-12-08T08:37:25.248Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6742a886a0ff93514bf909566ebf397e9526666a",
+  "one_liner": "コーディングエージェントに長期記憶と協調を提供。",
+  "problem": "なければ、コーディングエージェントは過去のセッションを忘れ、ツールごとにルールが守られず、互いのファイルを上書きしかねない。",
+  "features": [
+    "セッション横断の記憶",
+    "全エージェントにルール",
+    "ワークツリー間の調整"
+  ],
+  "source_quote": "Your coding agents remember what earlier sessions learned, follow the rules you set in every tool, and stop overwriting each other's files.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

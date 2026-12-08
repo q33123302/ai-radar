@@ -1,0 +1,19 @@
+{
+  "slug": "open-mcp-ai--termcp",
+  "lang": "ja",
+  "generated_at": "2026-12-08T08:37:12.104Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d225e3a5226c1401853be8277fe6eb93fe41b0b3",
+  "one_liner": "AI 用スーパーターミナル。MCP をいくつ入れてもコンテキストを圧迫しない",
+  "problem": "これがないと、AI が MCP を読み込むたびにコンテキストを消費し、マシンをまたいだ MCP 導入やコマンド実行もできない。",
+  "features": [
+    "公開ツールは常に1つ",
+    "実行時に MCP を導入",
+    "SSH でマシン横断 MCP"
+  ],
+  "source_quote": "loading more MCP servers and skills does not grow the context.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

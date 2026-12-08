@@ -1,0 +1,19 @@
+{
+  "slug": "memrohq--memro",
+  "lang": "zh",
+  "generated_at": "2026-12-08T08:37:25.248Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6742a886a0ff93514bf909566ebf397e9526666a",
+  "one_liner": "为编码代理提供长期记忆与协作，避免重复解释和文件覆盖。",
+  "problem": "没有它，代理会忘记早先会话所学，规则难以在每个工具中生效，还可能互相覆盖文件。",
+  "features": [
+    "跨会话跨工具记忆",
+    "规则在每个代理生效",
+    "协调工作树防覆盖"
+  ],
+  "source_quote": "Your coding agents remember what earlier sessions learned, follow the rules you set in every tool, and stop overwriting each other's files.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
