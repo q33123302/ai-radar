@@ -64,7 +64,13 @@ export interface BuilderItem {
   license: string | null;
 }
 
-export function toBuilderItem(p: Project): BuilderItem {
+/**
+ * registry 项目 → builder item。
+ *
+ * toolCount 可传入实测值（probeOf(p).real_tool_count）：README 声明的工具数
+ * 经常不准（github-mcp-server 声明 97 实际 26），而且实测值才是本站的差异点。
+ */
+export function toBuilderItem(p: Project, toolCount?: number | null): BuilderItem {
   const [owner, name] = p.repo.full_name.split('/');
   return {
     slug: p.slug,
@@ -73,7 +79,7 @@ export function toBuilderItem(p: Project): BuilderItem {
     category: p.category,
     clients: p.clients,
     transport: p.transport ?? [],
-    tool_count: p.tool_count ?? null,
+    tool_count: toolCount ?? p.tool_count ?? null,
     configs: p.install.configs,
     commands: p.install.commands,
     score: p.gate.score,

@@ -159,7 +159,7 @@ export const UI: Record<
       h1: '每日开源 AI 雷达',
       lead: '每天从 GitHub 公开数据里筛出新发布、真正能用的 MCP Server 与 AI 工具，配好配置 JSON 再发出来。',
       todayFmt: (n, total, configs) => `今日新增 ${n} 个通过质量门槛，累计收录 ${total} 个（其中 ${configs} 个可直接复制配置）`,
-      topTitle: '今日值得看',
+      topTitle: '今日新收录',
       catTitle: '按分类浏览', clientTitle: '按客户端找 MCP Server',
       whyTitle: '为什么这不是又一个 GitHub 列表',
       whyParas: [
@@ -229,7 +229,7 @@ export const UI: Record<
       h1: 'Daily Open-Source AI Radar',
       lead: 'Every day we scan public GitHub data for newly released MCP servers and AI tools that actually work, then ship the config JSON with them.',
       todayFmt: (n, total, configs) => `${n} passed the quality gate today · ${total} curated (${configs} with a paste-ready config)`,
-      topTitle: 'Worth a look today',
+      topTitle: 'Newly added today',
       catTitle: 'Browse by category', clientTitle: 'Find MCP Servers by client',
       whyTitle: 'Why this is not another GitHub list',
       whyParas: [
@@ -299,7 +299,7 @@ export const UI: Record<
       h1: '毎日のオープンソース AI レーダー',
       lead: 'GitHub の公開データから、実際に使える新着 MCP サーバーと AI ツールを毎日選別し、設定 JSON と一緒に公開しています。',
       todayFmt: (n, total, configs) => `本日 ${n} 件が品質基準を通過・累計 ${total} 件（うち ${configs} 件は設定をそのまま貼れます）`,
-      topTitle: '今日の注目',
+      topTitle: '本日の新規追加',
       catTitle: 'カテゴリから探す', clientTitle: 'クライアント別に MCP Server を探す',
       whyTitle: 'よくある GitHub リストとの違い',
       whyParas: [
@@ -369,7 +369,7 @@ export const UI: Record<
       h1: '매일 업데이트되는 오픈소스 AI 레이더',
       lead: 'GitHub 공개 데이터에서 실제로 쓸 수 있는 신규 MCP 서버와 AI 도구를 매일 선별해 설정 JSON과 함께 올립니다.',
       todayFmt: (n, total, configs) => `오늘 ${n}개가 품질 기준을 통과 · 누적 ${total}개 (${configs}개는 설정 바로 붙여넣기 가능)`,
-      topTitle: '오늘 볼 만한 것',
+      topTitle: '오늘 새로 추가',
       catTitle: '카테고리별 보기', clientTitle: '클라이언트별 MCP Server 찾기',
       whyTitle: '또 하나의 GitHub 목록이 아닌 이유',
       whyParas: [

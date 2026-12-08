@@ -8,7 +8,7 @@
  */
 import { ui, projectHref, type Lang } from '../i18n/site';
 import { BUILDER_UI } from '../i18n/builder';
-import { projects } from '../lib/registry';
+import { projects, probeOf } from '../lib/registry';
 import { BUILDER_CLIENTS, SCENARIOS, toBuilderItem, recommend, renderConfig } from '../lib/builder';
 import { mdInline } from '../lib/md';
 
@@ -17,7 +17,7 @@ const { lang } = Astro.props;
 const t = ui(lang);
 const b = BUILDER_UI[lang];
 
-const items = projects().map(toBuilderItem);
+const items = projects().map((p) => toBuilderItem(p, probeOf(p)?.real_tool_count ?? null));
 
 const combos: Record<string, unknown> = {};
 for (const client of BUILDER_CLIENTS) {

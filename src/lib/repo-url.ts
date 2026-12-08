@@ -29,6 +29,7 @@ export const REPO_URL_OVERRIDE: Record<string, string> = {
   'modelcontextprotocol/server-slack': `${ARCHIVED}/slack`,
   'modelcontextprotocol/server-sqlite': `${ARCHIVED}/sqlite`,
   'modelcontextprotocol/server-puppeteer': `${ARCHIVED}/puppeteer`,
+  'modelcontextprotocol/server-postgres': `${ARCHIVED}/postgres`,
 
   // 实测数据里用的是包名，不是仓库名 —— 两条都登记
   'slack/mcp-server': `${ARCHIVED}/slack`,

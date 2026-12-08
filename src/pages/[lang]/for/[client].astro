@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import ListView from '../../../components/ListView.astro';
 import { ui, langPrefix, clientHref, type Lang } from '../../../i18n/site';
-import { dailyDates } from '../../../lib/registry';
+import { dailyDates, isProbed } from '../../../lib/registry';
 import { allClients, clientProjects, VIRTUAL_CLIENTS } from '../../../lib/registry';
 import { clientSeo, clientLabel, CLIENT_CONFIG } from '../../../lib/seo';
 import FaqSection from '../../../components/FaqSection.astro';
@@ -25,9 +25,18 @@ const t = ui(lang);
  */
 const rank = (p: (typeof list)[number]) =>
   (p.install.configs.length > 0 ? 2 : 0) + (p.metrics.stars > 1000 ? 1 : 0);
+/**
+ * 排序：实测优先 > 有配置/高星 > Star。
+ * 同分类页：已实测的项目必须压过未实测的大仓库。
+ */
 const list = clientProjects(client)
   .slice()
-  .sort((a, b) => rank(b) - rank(a) || b.metrics.stars - a.metrics.stars);
+  .sort((a, b) => {
+    const pa = isProbed(a) ? 1 : 0;
+    const pb = isProbed(b) ? 1 : 0;
+    if (pa !== pb) return pb - pa;
+    return rank(b) - rank(a) || b.metrics.stars - a.metrics.stars;
+  });
 
 const isVirtual = (VIRTUAL_CLIENTS as readonly string[]).includes(client);
 const cfg = CLIENT_CONFIG[client];

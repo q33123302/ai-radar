@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ListView from '../../components/ListView.astro';
 import { ui, langPrefix, catHref, categoryLabel } from '../../i18n/site';
-import { byCategory, dailyDates, isTrueMcp } from '../../lib/registry';
+import { byCategory, dailyDates, isTrueMcp, isProbed } from '../../lib/registry';
 import { categorySeo } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -16,9 +16,21 @@ const t = ui(lang);
 // 默认排序：真 MCP + 有配置优先，别让无配置的大仓库把真 MCP 压到底下
 const rank = (p: (typeof list)[number]) =>
   (isTrueMcp(p) ? 2 : 0) + (p.install.configs.length > 0 ? 1 : 0);
-const list = (byCategory().get(cat) ?? [])
-  .slice()
-  .sort((a, b) => rank(b) - rank(a) || b.metrics.stars - a.metrics.stars);
+
+/**
+ * 排序：实测优先 > 真 MCP/有配置 > Star。
+ *
+ * 原来只有后两项，结果已实测的 supabase-mcp 被未实测的 korean-law-mcp 压下去
+ * （Star 权重赢过 +2 的 rank 分）。实测是本站唯一的差异点，必须当第一排序键。
+ */
+const sortProjects = (a: (typeof list)[number], b: (typeof list)[number]) => {
+  const pa = isProbed(a) ? 1 : 0;
+  const pb = isProbed(b) ? 1 : 0;
+  if (pa !== pb) return pb - pa;
+  return rank(b) - rank(a) || b.metrics.stars - a.metrics.stars;
+};
+
+const list = (byCategory().get(cat) ?? []).slice().sort(sortProjects);
 
 const seo = categorySeo(cat, list.length, list.filter((p) => p.install.configs.length > 0).length, lang);
 

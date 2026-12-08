@@ -69,6 +69,36 @@ const GATED = path.join(DATA, 'gated.json');
   const tiered = assignTiers(scored, { prevTier });
 
   /**
+   * 已实测项目强制 A 档。
+   *
+   * 探针跑通了 initialize + tools/list —— 这是比 README 长度、topics 命中
+   * 强得多的存在性证据。但 assignTiers 只看 README 质量分，
+   * 结果 excel-mcp-server（46 工具 / 17.1k tok，真跑通的）被降成 C 档，
+   * /c/productivity/ 里就找不到它。
+   *
+   * 这里读 data/lab.json，lab 里 ok 且精确计数的项目一律拉到 A。
+   */
+  const labPath = path.join(DATA, 'lab.json');
+  const labData = readJson(labPath, { samples: [] });
+  const labProbed = new Set(
+    (labData.samples ?? [])
+      .filter((s) => s?.ok && s?.exact_tokens)
+      .map((s) => String(s.repo ?? '').toLowerCase())
+      .filter(Boolean)
+  );
+
+  let promoted = 0;
+  for (const x of tiered) {
+    const key = String(x.full_name ?? '').toLowerCase();
+    if (labProbed.has(key) && x.gate.tier !== 'A') {
+      x.gate.tier = 'A';
+      x.gate.passed = true;
+      promoted++;
+    }
+  }
+  if (promoted) console.log(`已实测项目强制升 A 档: ${promoted} 个`);
+
+  /**
    * 每日新增上限：只允许每天最多 MAX_NEW_PER_DAY 个新项目进 A/B 档。
    *
    * 为什么必须有这一步：assignTiers 只管「质量分够不够」，不管「一天能进来几个」。

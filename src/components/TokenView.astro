@@ -7,7 +7,8 @@
  */
 import { ui, langPrefix, type Lang } from '../i18n/site';
 import { TOKEN_UI } from '../i18n/token';
-import { projects } from '../lib/registry';
+import { projects, probeOf } from '../lib/registry';
+import { loadLab } from '../lib/lab';
 import { CONTEXTS, PER_TOOL, PER_SERVER, TOOL_RANGE } from '../lib/token';
 import { mdInline } from '../lib/md';
 
@@ -36,12 +37,19 @@ const addAlias = (alias: string, count: number) => {
 };
 
 for (const p of projects()) {
-  if (typeof p.tool_count !== 'number' || p.tool_count <= 0) continue;
+  /**
+   * 实测值优先。原来只用 p.tool_count（README 声明值），
+   * 但 README 经常不准（github-mcp-server 声明 97 实际 26），
+   * 而且新测的项目根本没写进 registry —— 计算器里就认不出来。
+   */
+  const probe = probeOf(p);
+  const count = probe?.real_tool_count ?? p.tool_count;
+  if (typeof count !== 'number' || count <= 0) continue;
   const repo = p.repo.full_name.split('/')[1] ?? '';
-  addAlias(repo, p.tool_count);
-  addAlias(repo.replace(/^mcp-server-/, ''), p.tool_count);
-  addAlias(repo.replace(/-mcp-server$/, ''), p.tool_count);
-  addAlias(p.slug, p.tool_count);
+  addAlias(repo, count);
+  addAlias(repo.replace(/^mcp-server-/, ''), count);
+  addAlias(repo.replace(/-mcp-server$/, ''), count);
+  addAlias(p.slug, count);
 
   // 从安装命令里抠包名（npx @scope/pkg / docker ... image）
   for (const c of p.install.commands) {
@@ -50,12 +58,44 @@ for (const p of projects()) {
       if (!/^[@a-z0-9][\w./@-]*$/i.test(clean)) continue;
       if (clean.length < 4) continue;
       if (/^(-y|--|-\w|npx|uvx|docker|run|pip|install)$/i.test(clean)) continue;
-      addAlias(clean, p.tool_count);
+      addAlias(clean, count);
       // @modelcontextprotocol/server-filesystem → server-filesystem → filesystem
       const tail = clean.split('/').pop() ?? '';
-      addAlias(tail, p.tool_count);
-      addAlias(tail.replace(/^server-/, ''), p.tool_count);
-      addAlias(tail.replace(/-mcp-server$/, ''), p.tool_count);
+      addAlias(tail, count);
+      addAlias(tail.replace(/^server-/, ''), count);
+      addAlias(tail.replace(/-mcp-server$/, ''), count);
+    }
+  }
+}
+
+/**
+ * lab 里已实测但不在 registry 的项目也要能被认出来。
+ *
+ * 这些是单独用探针测的（没走爬虫入库），比如 server-postgres、excel-mcp-server。
+ * 不补进来的话，用户粘一段含它们的配置，计算器会当成「未知 server」按默认 5 个工具估算 ——
+ * 而它们的真实值就在 data/lab.json 里躺着。
+ */
+{
+  const regNames = new Set(projects().map((p) => p.repo.full_name.toLowerCase()));
+  for (const [, s] of loadLab()) {
+    if (!s?.ok || !s.exact_tokens || typeof s.real_tool_count !== 'number') continue;
+    if (regNames.has(String(s.repo).toLowerCase())) continue; // registry 里已有，前面处理过
+
+    const name = String(s.repo).split('/')[1] ?? '';
+    addAlias(name, s.real_tool_count);
+    addAlias(name.replace(/^mcp-server-/, ''), s.real_tool_count);
+    addAlias(name.replace(/-mcp-server$/, ''), s.real_tool_count);
+    addAlias(s.slug, s.real_tool_count);
+    // 从探针记录的命令里抠包名
+    for (const tok of String(s.command ?? '').split(/\s+/)) {
+      const clean = tok.replace(/^["'`]|["'`]$/g, '').replace(/[,\]]+$/, '');
+      if (!/^[@a-z0-9][\w./@-]*$/i.test(clean) || clean.length < 4) continue;
+      if (/^(-y|--|-\w|npx|uvx|docker|run|pip|install|cloud)$/i.test(clean)) continue;
+      addAlias(clean, s.real_tool_count);
+      const tail = clean.split('/').pop() ?? '';
+      addAlias(tail, s.real_tool_count);
+      addAlias(tail.replace(/^server-/, ''), s.real_tool_count);
+      addAlias(tail.replace(/-mcp-server$/, ''), s.real_tool_count);
     }
   }
 }

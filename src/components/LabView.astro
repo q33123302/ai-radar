@@ -133,7 +133,8 @@ const combo = comboItems.length
                   <span class={s.ok ? 'conf-yes' : 'conf-no'}>{s.ok ? l.ok : l.fail}</span>
                 </div>
                 <p class="lab-today-line">
-                  <strong>{s.real_tool_count ?? '—'}</strong> tools
+                  <strong>{s.real_tool_count ?? '—'}</strong>{' '}
+                  {s.real_tool_count === 1 ? 'tool' : 'tools'}
                   {s.readme_tool_count != null && s.real_tool_count !== s.readme_tool_count && (
                     <em>(README {s.readme_tool_count})</em>
                   )}
