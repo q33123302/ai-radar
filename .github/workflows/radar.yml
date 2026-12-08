@@ -39,6 +39,7 @@ jobs:
           path: |
             data/.cache
             data/i18n
+            data/gated.json
           key: radar-data-${{ github.run_id }}
           restore-keys: |
             radar-data-
@@ -51,7 +52,7 @@ jobs:
       - name: 2 enrich (README + config parse)
         env:
           GITHUB_TOKEN: ${{ secrets.RADAR_GH_TOKEN }}
-          MAX_README_FETCH: '500'
+          MAX_README_FETCH: '1200'
         run: node scripts/radar/enrich.mjs
 
       - name: 3 gate (four quality gates)
