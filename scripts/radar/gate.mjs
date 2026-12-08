@@ -80,14 +80,19 @@ const GATED = path.join(DATA, 'gated.json');
    */
   const MAX_NEW_PER_DAY = Number(process.env.MAX_NEW_PER_DAY ?? 8);
   const freshOnes = tiered
-    .filter((x) => !prevTier.has(x.id) && x.gate.tier !== 'C')
+    .filter((x) => !prevTier.has(x.id) && x.gate.tier !== 'C' && x.repo?.full_name)
     .sort((a, b) => b.gate.score - a.gate.score);
 
   if (freshOnes.length > MAX_NEW_PER_DAY) {
     const defer = new Set(freshOnes.slice(MAX_NEW_PER_DAY).map((x) => x.id));
     for (const x of tiered) if (defer.has(x.id)) x.gate.tier = 'C';
     console.log(`新增上限 ${MAX_NEW_PER_DAY}：今天 ${freshOnes.length} 个过门新增，${defer.size} 个推迟到下次`);
-    console.log(`  留下的：${freshOnes.slice(0, MAX_NEW_PER_DAY).map((x) => `${x.repo.full_name}(${x.gate.score})`).join(', ')}`);
+    console.log(
+      `  留下的：${freshOnes
+        .slice(0, MAX_NEW_PER_DAY)
+        .map((x) => `${x.repo?.full_name ?? x.id}(${x.gate.score})`)
+        .join(', ')}`
+    );
   }
 
   const counts = {
