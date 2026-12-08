@@ -374,6 +374,11 @@ export function isProbed(p: Project): boolean {
  */
 const REPO_ALIAS: Record<string, string> = {
   'github/github-mcp-server': 'modelcontextprotocol/server-github',
+  /**
+   * getsentry/toolkit 就是原来的 getsentry/sentry-mcp（仓库改名了，
+   * 描述写着 "Agentic tooling for Sentry"）。lab 里记的是探测时的旧名。
+   */
+  'getsentry/toolkit': 'getsentry/sentry-mcp',
 };
 
 export function probeOf(p: Project): any | null {
