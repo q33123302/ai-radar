@@ -1,17 +1,17 @@
 {
   "slug": "sandeepai369--searchwala",
   "lang": "zh",
-  "generated_at": "2026-12-08T07:43:37.663Z",
+  "generated_at": "2026-12-08T09:19:02.633Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4467f98c5feadd90ddb0a653b0c0bffae818f5de",
-  "one_liner": "本地私密元搜索：19 引擎共识排序，给出可点击引用的答案",
-  "problem": "没有它，你得在多个搜索引擎间来回切换、手动核对来源，还会把搜索历史留给在线服务。",
+  "readme_sha": "1788043247dec0e9571e8bfa0fa5522148486592",
+  "one_liner": "本地私密元搜索、抓取与MCP服务器",
+  "problem": "没有它，你得在多个搜索引擎间逐个比对结果，再自己打开页面阅读并核实答案出处。",
   "features": [
-    "19 引擎共识排序",
-    "整页抓取与引用答案",
-    "内置零依赖 MCP 服务"
+    "一次同时搜索19个引擎",
+    "按引擎共识排序并抓全文",
+    "内置零依赖MCP服务器"
   ],
-  "source_quote": "A private meta-search, web scraper, and MCP server — in one Rust binary",
+  "source_quote": "SearchWala searches 19 engines at once, reads the pages they agree on, and answers with citations you can click — using any LLM or none.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

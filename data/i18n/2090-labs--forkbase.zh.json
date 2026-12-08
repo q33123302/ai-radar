@@ -1,17 +1,17 @@
 {
   "slug": "2090-labs--forkbase",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:41:44.516Z",
+  "generated_at": "2026-12-08T09:19:20.094Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "110478fd91b2483603ad80a602eda7b69abd84b1",
-  "one_liner": "为自主 AI agent 提供数据分叉与合并策略的后端",
-  "problem": "没有它，agent 会直接写真实数据，缺少合并规则、人工审核和逐行回滚。",
+  "readme_sha": "5a08d87bb9a7acadd459bc80c8c555f26a33122f",
+  "one_liner": "给自主 AI agent 提供可分支、可审核、可逐行回滚数据的后端",
+  "problem": "没有它，agent 会直接写入真实数据，既没有合并策略与人工审核，出问题也无法逐行撤销。",
   "features": [
-    "每次运行独立数据分叉",
-    "TOML 合并策略决定落地",
-    "逐行撤销已合并改动"
+    "每次运行独立数据分支",
+    "合并策略与人工审核",
+    "合并结果可逐行撤销"
   ],
-  "source_quote": "Every agent run works on its own fork of your data.",
+  "source_quote": "Forkbase is the backend for products that run themselves.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

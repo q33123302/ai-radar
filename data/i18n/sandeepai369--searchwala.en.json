@@ -1,17 +1,17 @@
 {
   "slug": "sandeepai369--searchwala",
   "lang": "en",
-  "generated_at": "2026-12-08T07:43:37.664Z",
+  "generated_at": "2026-12-08T09:19:02.634Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4467f98c5feadd90ddb0a653b0c0bffae818f5de",
-  "one_liner": "Private local meta-search across 19 engines, with cited answers and an MCP server.",
-  "problem": "Without it you switch between several search engines, verify sources by hand, and hand your search history to online services.",
+  "readme_sha": "1788043247dec0e9571e8bfa0fa5522148486592",
+  "one_liner": "Private local meta-search, scraper, and MCP server in one Rust binary",
+  "problem": "Without it, you would query engines one by one, read the pages yourself, and have no clickable citation trail behind an answer.",
   "features": [
-    "19-engine consensus ranking",
-    "Full-page extraction",
-    "Zero-dependency MCP server"
+    "Searches 19 engines at once",
+    "Consensus ranking + page reading",
+    "Built-in zero-dependency MCP"
   ],
-  "source_quote": "A private meta-search, web scraper, and MCP server — in one Rust binary",
+  "source_quote": "SearchWala searches 19 engines at once, reads the pages they agree on, and answers with citations you can click — using any LLM or none.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

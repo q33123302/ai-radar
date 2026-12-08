@@ -1,15 +1,15 @@
 {
   "slug": "kjarni-ai--kjarni",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:06:07.100Z",
+  "generated_at": "2026-12-08T09:19:05.672Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b3f5008c27c7577ca1c215ae63e7da24c8d7aac6",
-  "one_liner": "用单一 Rust 原生引擎在多语言中本地运行 Transformer 模型",
-  "problem": "没有它，每种语言都要各自搭建一套推理栈，还要依赖 PyTorch 或 ONNX Runtime。",
+  "readme_sha": "f5204e5352cf668c9ecc3fdbd901e49939fab278",
+  "one_liner": "本地运行 Transformer 模型，输出与 PyTorch 一致",
+  "problem": "没有它，就得为每种语言分别搭建推理栈，还要引入 PyTorch、ONNX Runtime 等依赖。它用一个原生引擎在本机完成推理，模型自动下载后即可离线使用。",
   "features": [
-    "多语言共用同一原生引擎",
-    "模型自动下载，之后离线可用",
-    "输出与 PyTorch 一致"
+    "嵌入、分类、重排序与语义搜索",
+    "六种语言与浏览器共用同一引擎",
+    "首次自动下载模型，之后离线"
   ],
   "source_quote": "Kjarni is a transformer inference library: local AI inference as one native engine for Python, C#, Go, C++, Rust and the browser.",
   "quality": {

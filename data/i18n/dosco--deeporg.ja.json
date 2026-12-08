@@ -1,0 +1,19 @@
+{
+  "slug": "dosco--deeporg",
+  "lang": "ja",
+  "generated_at": "2026-12-08T09:19:05.014Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b3f9d380fd77c87be7edd3c4c6875a21c4ea76ca",
+  "one_liner": "社内のDB・API・ファイル・コードを自然言語で操作するAIエージェント",
+  "problem": "なければ、システムごとにツールを手作り・保守する必要があり、スキーマ変更で壊れ、新しい質問のたびにツールが増えていく。",
+  "features": [
+    "自然言語で質問・更新",
+    "アクセスルールで検査",
+    "変更は既定で承認待ち"
+  ],
+  "source_quote": "Ask it in plain words; it finds the right tables, has the database do the work, and answers with the data behind it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

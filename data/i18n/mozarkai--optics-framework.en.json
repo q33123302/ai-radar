@@ -1,15 +1,15 @@
 {
   "slug": "mozarkai--optics-framework",
   "lang": "en",
-  "generated_at": "2026-12-06T06:19:05.387Z",
+  "generated_at": "2026-12-08T09:18:57.656Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fb0f879a6abcc9bde503f0c6ad1115e04b4bbbc8",
-  "one_liner": "Data-driven test automation for mobile, web and TV with self-healing locators",
-  "problem": "When the app changes, a single locator breaks and the test stops until someone fixes it by hand.",
+  "readme_sha": "545039a9349b571abba5500f80754d25c72ab71e",
+  "one_liner": "Write tests as CSV/YAML; locators retry with the next strategy when one breaks",
+  "problem": "When the app changes, a broken locator stops the test, and someone has to fix each one by hand.",
   "features": [
     "Tests written as CSV or YAML",
-    "Locators tried in order",
-    "XPath, text, OCR, image"
+    "Multiple locators per element",
+    "Tries XPath, text, OCR, image in order"
   ],
   "source_quote": "Optics is open-source test automation for Android, iOS, web, smart TV and desktop apps.",
   "quality": {

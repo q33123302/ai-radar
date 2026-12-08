@@ -1,0 +1,19 @@
+{
+  "slug": "iconben--z-image-studio",
+  "lang": "ja",
+  "generated_at": "2026-12-08T09:18:59.671Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2053337a3a95cb8fa0f44763edf96320987c7cdc",
+  "one_liner": "Z-Image-Turbo の画像生成を CLI・WebUI・MCP でローカル実行",
+  "problem": "なければ diffusers の設定や GPU ごとの対応を自分で用意する必要がある。本ツールはローカルでそのまま生成できる。",
+  "features": [
+    "CLI・WebUI・MCP の3窓口",
+    "CUDA/ROCm/MPS/XPU 対応",
+    "LoRA 最大4個とシード制御"
+  ],
+  "source_quote": "A Cli, a webUI, and a MCP server for the **Z-Image-Turbo** text-to-image generation model (`Tongyi-MAI/Z-Image-Turbo` and its variants).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

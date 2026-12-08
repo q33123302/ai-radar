@@ -1,17 +1,17 @@
 {
   "slug": "2090-labs--forkbase",
   "lang": "en",
-  "generated_at": "2026-12-08T06:41:44.517Z",
+  "generated_at": "2026-12-08T09:19:20.095Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "110478fd91b2483603ad80a602eda7b69abd84b1",
-  "one_liner": "Backend where every agent run gets its own fork of your data",
-  "problem": "Without it, agents write straight to real data with no merge policy, human review, or row-level undo.",
+  "readme_sha": "5a08d87bb9a7acadd459bc80c8c555f26a33122f",
+  "one_liner": "Backend for self-running products: every agent run gets its own fork of your data",
+  "problem": "Without it, agents write straight to real data with no merge policy, no human review and no row-by-row undo.",
   "features": [
-    "Per-run copy-on-write data fork",
-    "TOML merge policy",
+    "Per-run data fork",
+    "Policy and human review",
     "Row-by-row undo"
   ],
-  "source_quote": "Every agent run works on its own fork of your data.",
+  "source_quote": "Forkbase is the backend for products that run themselves.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

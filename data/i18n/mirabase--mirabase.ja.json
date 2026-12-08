@@ -1,0 +1,19 @@
+{
+  "slug": "mirabase--mirabase",
+  "lang": "ja",
+  "generated_at": "2026-12-08T09:19:26.200Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d4a2712b8cadfd7ca76a66d4d2908d28847d21fb",
+  "one_liner": "AIエージェントにファイル・知識ベース・長期記憶を渡すセルフホスト型エンジン",
+  "problem": "これがないと、メモリサービス、ファイルストレージ、RAGパイプラインを別々に繋ぎ合わせる必要がある。記憶がどのファイル版のどの文から来たのかも追いにくい。",
+  "features": [
+    "書き込みごとに版を自動作成",
+    "記憶がファイル版と文を引用",
+    "トークン予算内で文脈を返す"
+  ],
+  "source_quote": "It runs on your own infrastructure, for agents that keep working files and remember decisions across sessions.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

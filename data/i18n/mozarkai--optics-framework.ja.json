@@ -1,15 +1,15 @@
 {
   "slug": "mozarkai--optics-framework",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:19:05.387Z",
+  "generated_at": "2026-12-08T09:18:57.656Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fb0f879a6abcc9bde503f0c6ad1115e04b4bbbc8",
-  "one_liner": "CSV/YAMLで書くモバイル・Web・TVテスト、要素特定を自己修復",
-  "problem": "アプリが変わると要素の特定方法が壊れ、テストが止まり手作業での修正が必要になる。",
+  "readme_sha": "545039a9349b571abba5500f80754d25c72ab71e",
+  "one_liner": "CSV/YAMLで書くテスト、要素特定は失敗時に次の手段へ自動で切替",
+  "problem": "アプリが変わって要素の特定方法が壊れるとテストが止まり、人が一つずつ直すしかない。",
   "features": [
-    "CSV/YAMLでテストを記述",
-    "複数の特定方法を順に試行",
-    "XPath・テキスト・OCR・画像"
+    "テストはCSV/YAMLのデータ",
+    "1要素に複数の特定方法",
+    "XPath・テキスト・OCR・画像を順に試行"
   ],
   "source_quote": "Optics is open-source test automation for Android, iOS, web, smart TV and desktop apps.",
   "quality": {

@@ -1,15 +1,15 @@
 {
   "slug": "mozarkai--optics-framework",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:19:05.386Z",
+  "generated_at": "2026-12-08T09:18:57.655Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fb0f879a6abcc9bde503f0c6ad1115e04b4bbbc8",
-  "one_liner": "用 CSV/YAML 写移动端、Web、电视自动化测试，定位器可自愈",
-  "problem": "应用界面一变，测试里的元素定位就失效，测试中断，只能人工逐个修复。",
+  "readme_sha": "545039a9349b571abba5500f80754d25c72ab71e",
+  "one_liner": "用 CSV/YAML 写跨端测试，定位失败自动换下一种方式",
+  "problem": "应用界面一变，原来的定位方式就失效，测试随之中断，只能人工逐个修复。",
   "features": [
-    "CSV/YAML 描述测试步骤",
-    "多种定位方式按序回退",
-    "支持 XPath、文本、OCR、图像"
+    "测试写成 CSV 或 YAML 数据",
+    "元素可配多种定位方式",
+    "按序尝试 XPath、文本、OCR、图像"
   ],
   "source_quote": "Optics is open-source test automation for Android, iOS, web, smart TV and desktop apps.",
   "quality": {

@@ -1,17 +1,17 @@
 {
   "slug": "2090-labs--forkbase",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:41:44.518Z",
+  "generated_at": "2026-12-08T09:19:20.095Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "110478fd91b2483603ad80a602eda7b69abd84b1",
-  "one_liner": "에이전트 실행마다 데이터를 포크하는 백엔드",
-  "problem": "없으면 에이전트가 실제 데이터를 직접 쓰고, 병합 정책·사람 검토·행 단위 되돌리기가 없다.",
+  "readme_sha": "5a08d87bb9a7acadd459bc80c8c555f26a33122f",
+  "one_liner": "자율적으로 움직이는 제품을 위해 실행마다 데이터 포크를 주는 백엔드",
+  "problem": "없으면 에이전트가 실제 데이터를 직접 쓰고, 병합 정책도 사람 검토도 행 단위 되돌리기도 없다.",
   "features": [
     "실행마다 데이터 포크",
-    "TOML 병합 정책",
+    "정책과 사람 검토",
     "행 단위 되돌리기"
   ],
-  "source_quote": "Every agent run works on its own fork of your data.",
+  "source_quote": "Forkbase is the backend for products that run themselves.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
