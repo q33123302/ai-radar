@@ -1,0 +1,19 @@
+{
+  "slug": "sidd27--infrawise",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:43:57.628Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5e326e6863e6287b70ff494e186d57b657fc715c",
+  "one_liner": "MCP server that gives AI coding assistants deterministic infrastructure context",
+  "problem": "AI assistants can only read source files, so they guess at table schemas, GSIs, and query patterns — producing costly or wrong code.",
+  "features": [
+    "Statically scans code and cloud infra",
+    "Exposes schemas and indexes via MCP",
+    "Connects into Claude Code"
+  ],
+  "source_quote": "It statically analyzes your codebase, cloud infrastructure, and database schemas, then exposes that context through MCP so tools like Claude Code can understand your actual tables, indexes, query patterns, and service relationships instead of guessing from source files alone.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

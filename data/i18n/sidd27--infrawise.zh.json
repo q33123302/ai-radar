@@ -1,0 +1,19 @@
+{
+  "slug": "sidd27--infrawise",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:43:57.627Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5e326e6863e6287b70ff494e186d57b657fc715c",
+  "one_liner": "为 AI 编程助手提供确定性基础设施上下文的 MCP 服务器",
+  "problem": "AI 编程助手只能读源码，不了解表结构、GSI、分区键和查询模式，只能靠猜，容易生成高成本或错误的代码。",
+  "features": [
+    "静态扫描代码与云基础设施",
+    "经 MCP 提供表结构与索引",
+    "接入 Claude Code 等助手"
+  ],
+  "source_quote": "It statically analyzes your codebase, cloud infrastructure, and database schemas, then exposes that context through MCP so tools like Claude Code can understand your actual tables, indexes, query patterns, and service relationships instead of guessing from source files alone.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

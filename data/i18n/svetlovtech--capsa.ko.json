@@ -1,15 +1,15 @@
 {
   "slug": "svetlovtech--capsa",
   "lang": "ko",
-  "generated_at": "2026-12-08T07:21:46.539Z",
+  "generated_at": "2026-12-08T07:43:45.267Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b1bca8ca6ef69a8fdb7554597da908575923d789",
-  "one_liner": "AI 에이전트를 위한 자체 호스팅 메모리·지식베이스, 단어와 의미로 검색",
-  "problem": "이것이 없으면 새 채팅이나 다른 어시스턴트에서 이전에 저장한 프로젝트 결정과 노트를 찾지 못해 맥락이 사라집니다.",
+  "readme_sha": "a6bd9a4903cdf91e86b3cc9846858d25907f8ff9",
+  "one_liner": "AI 에이전트를 위한 자체 호스팅 메모리·지식 베이스",
+  "problem": "이것이 없으면 새 채팅이나 다른 어시스턴트가 이전 결정과 그 결정이 담긴 노트를 찾지 못한다.",
   "features": [
-    "자체 HelixDB에 평문 노트 저장",
-    "단어 검색과 임베딩 검색 결합",
-    "MCP로 에이전트가 읽고 쓰기"
+    "의미와 단어 모두로 검색",
+    "평문 Markdown 노트",
+    "MCP로 에이전트에 제공"
   ],
   "source_quote": "Notes live as plaintext Markdown in your own HelixDB. capsa serves them over the Model Context Protocol (MCP).",
   "quality": {

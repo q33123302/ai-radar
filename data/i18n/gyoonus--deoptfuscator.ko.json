@@ -1,17 +1,17 @@
 {
   "slug": "gyoonus--deoptfuscator",
   "lang": "ko",
-  "generated_at": "2026-12-08T07:20:43.501Z",
+  "generated_at": "2026-12-08T07:43:41.088Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5ff1f5f4b360e6d378042f2eaf3c81654bfd5430",
-  "one_liner": "안드로이드 앱의 카운터 불투명 술어 제거",
-  "problem": "이것이 없으면 해당 제어 흐름 난독화 때문에 디컴파일된 코드를 읽기 어렵고, 각 분기가 항상 같은 방향으로 가는지 사람이 판단해야 한다.",
+  "readme_sha": "5a485a15faa01acae5097e178c81b5bef9abe611",
+  "one_liner": "Android 앱의 카운터 기반 불투명 술어 제거",
+  "problem": "이것이 없으면 난독화된 제어 흐름을 수작업으로 확인해야 하며, 어떤 분기가 항상 같은 방향으로 가는지 증명할 수 없다.",
   "features": [
     "제거마다 증명 제공",
-    "CLI·Redex pass·MCP 서버",
-    "전부 정적, APK 미실행"
+    "Redex 패스와 CLI",
+    "코딩 에이전트용 MCP 서버"
   ],
-  "source_quote": "**Sound deobfuscation for AI agents.**",
+  "source_quote": "Sound deobfuscation for AI agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

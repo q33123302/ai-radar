@@ -1,15 +1,15 @@
 {
   "slug": "ysunyang4--nexus",
   "lang": "en",
-  "generated_at": "2026-12-05T17:01:16.961Z",
+  "generated_at": "2026-12-08T07:43:31.841Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "372f126beaf848f83a56bcedfa40182a17e44b43",
-  "one_liner": "Local execution layer giving AI persistent tasks, memory and rollback on your own machine",
-  "problem": "Without it, AI work stays trapped in the chat window: task state, project memory and checkpoints are not kept, and local actions cannot be rolled back.",
+  "readme_sha": "ab8c477e6683467b053ef138fc8c3539bab03704",
+  "one_liner": "Local persistent runtime for AI agents",
+  "problem": "Without it, task state, memory, and rollback stay trapped in chat, so agent work cannot persist reliably.",
   "features": [
-    "Checkpoints & rollback",
-    "Persistent tasks & memory",
-    "Web AI, local LLMs, MCP"
+    "Local execution",
+    "Task memory",
+    "Rollback state"
   ],
   "source_quote": "Nexus is a local runtime that keeps tasks, memory and rollback state outside the chat window.",
   "quality": {

@@ -1,15 +1,15 @@
 {
   "slug": "allenjoseph05--pithio",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:40:38.681Z",
+  "generated_at": "2026-12-08T07:43:55.124Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "67e28454d8fd815d7fa3e909b73c1ffe59431b0f",
-  "one_liner": "モデルが読む前に、端末やAPIなどツール出力をローカルで圧縮する。",
-  "problem": "圧縮しないと、AIエージェントは大量の生のツール出力を読み、トークンを浪費する。単純な切り詰めでは必要な詳細が失われる。",
+  "readme_sha": "5d4f5cba5ecb0ced6d5db363a4276b3b27a64ddb",
+  "one_liner": "AI エージェントが読む文脈をローカルで圧縮し、トークンを削減",
+  "problem": "なければエージェントは端末や API、Web の全文をそのまま読み、トークンを浪費する。pithio はモデルが読む前に短縮し、原文は端末に残す。",
   "features": [
-    "ツール出力をローカル圧縮",
-    "重要な詳細を保持",
-    "原文を保存し取得可能"
+    "質問に合う段落だけ残す",
+    "原文はローカル保存で取り出せる",
+    "内蔵モデルでローカル採点"
   ],
   "source_quote": "pithio shortens what your agents read from terminals, APIs, web pages and connected tools, before the model reads it.",
   "quality": {

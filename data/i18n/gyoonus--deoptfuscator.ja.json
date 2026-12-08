@@ -1,17 +1,17 @@
 {
   "slug": "gyoonus--deoptfuscator",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:20:43.501Z",
+  "generated_at": "2026-12-08T07:43:41.088Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5ff1f5f4b360e6d378042f2eaf3c81654bfd5430",
-  "one_liner": "Android アプリのカウンタ不透明述語を除去",
-  "problem": "これがないと、この制御フロー難読化により逆コンパイル結果が読みにくくなり、各分岐が常に同じ方向へ進むかを人手で判断するしかない。",
+  "readme_sha": "5a485a15faa01acae5097e178c81b5bef9abe611",
+  "one_liner": "Android アプリのカウンタ型不透明述語を除去",
+  "problem": "これがないと、難読化された制御フローを手作業で调べるしかなく、どの分岐が常に同じ方向へ進むかを証明できない。",
   "features": [
     "除去ごとに証明を付与",
-    "CLI・Redex pass・MCP サーバー",
-    "静的のみ、APK は実行しない"
+    "Redex パスと CLI",
+    "コーディングエージェント向け MCP サーバー"
   ],
-  "source_quote": "**Sound deobfuscation for AI agents.**",
+  "source_quote": "Sound deobfuscation for AI agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,15 +1,15 @@
 {
   "slug": "svetlovtech--capsa",
   "lang": "zh",
-  "generated_at": "2026-12-08T07:21:46.538Z",
+  "generated_at": "2026-12-08T07:43:45.266Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b1bca8ca6ef69a8fdb7554597da908575923d789",
-  "one_liner": "为 AI agent 提供自托管记忆与知识库，支持按词与按义搜索",
-  "problem": "没有它，新开对话或换一个助手就连不上之前保存的项目决定与笔记，之前的上下文等于丢失。",
+  "readme_sha": "a6bd9a4903cdf91e86b3cc9846858d25907f8ff9",
+  "one_liner": "为 AI 代理提供自托管的记忆与知识库",
+  "problem": "没有它，新开一个会话或换一个助手就找不到之前的项目决策，也无法追溯到那条决策出自哪篇笔记。",
   "features": [
-    "自托管 HelixDB 存纯文本笔记",
-    "按词搜索与语义搜索并用",
-    "通过 MCP 供 agent 读写"
+    "按词与按义双路搜索",
+    "笔记为明文 Markdown",
+    "通过 MCP 供代理读写"
   ],
   "source_quote": "Notes live as plaintext Markdown in your own HelixDB. capsa serves them over the Model Context Protocol (MCP).",
   "quality": {

@@ -1,15 +1,15 @@
 {
   "slug": "ysunyang4--nexus",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:01:16.959Z",
+  "generated_at": "2026-12-08T07:43:31.840Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "372f126beaf848f83a56bcedfa40182a17e44b43",
-  "one_liner": "为 AI 提供本地执行层，任务、记忆与回滚状态都存在自己机器上",
-  "problem": "没有它，AI 的作业被限制在聊天窗口里，任务状态、项目记忆与检查点无法持久保存，也无法回滚本地操作。",
+  "readme_sha": "ab8c477e6683467b053ef138fc8c3539bab03704",
+  "one_liner": "为AI代理提供本地持久执行与回滚",
+  "problem": "没有它，任务状态、记忆与回滚状态散落在对话中，难以跨会话持续执行。",
   "features": [
+    "持久任务与记忆",
     "检查点与回滚",
-    "任务记忆持久化",
-    "连接网页 AI 与本地模型"
+    "连接Web AI与MCP"
   ],
   "source_quote": "Nexus is a local runtime that keeps tasks, memory and rollback state outside the chat window.",
   "quality": {

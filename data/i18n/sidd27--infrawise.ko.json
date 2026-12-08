@@ -1,0 +1,19 @@
+{
+  "slug": "sidd27--infrawise",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:43:57.628Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5e326e6863e6287b70ff494e186d57b657fc715c",
+  "one_liner": "AI 코딩 어시스턴트에 인프라 맥락을 제공하는 MCP 서버",
+  "problem": "AI 어시스턴트는 소스만 읽을 수 있어 테이블 스키마, GSI, 쿼리 패턴을 모른 채 추측하고 잘못된 코드를 만든다.",
+  "features": [
+    "코드와 클라우드 정적 분석",
+    "MCP로 스키마·인덱스 제공",
+    "Claude Code와 연동"
+  ],
+  "source_quote": "It statically analyzes your codebase, cloud infrastructure, and database schemas, then exposes that context through MCP so tools like Claude Code can understand your actual tables, indexes, query patterns, and service relationships instead of guessing from source files alone.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
