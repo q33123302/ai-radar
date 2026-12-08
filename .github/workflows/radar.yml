@@ -1,0 +1,98 @@
+name: daily-radar
+
+on:
+  schedule:
+    # UTC 02:17 = Beijing 10:17, avoid the top of the hour
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      full_rebuild:
+        description: 'Ignore ETag cache, refetch READMEs'
+        type: boolean
+        default: false
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: restore data cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/.cache
+            data/i18n
+          key: radar-data-${{ github.run_id }}
+          restore-keys: |
+            radar-data-
+
+      - name: 1 fetch candidates
+        env:
+          GITHUB_TOKEN: ${{ secrets.RADAR_GH_TOKEN }}
+        run: node scripts/radar/fetch.mjs ${{ inputs.full_rebuild && '--no-cache' || '' }}
+
+      - name: 2 enrich (README + config parse)
+        env:
+          GITHUB_TOKEN: ${{ secrets.RADAR_GH_TOKEN }}
+          MAX_README_FETCH: '500'
+        run: node scripts/radar/enrich.mjs
+
+      - name: 3 gate (four quality gates)
+        run: node scripts/radar/gate.mjs
+
+      - name: 4 four-language summaries
+        env:
+          LLM_BASE_URL: ${{ secrets.RADAR_LLM_BASE }}
+          LLM_API_KEY: ${{ secrets.RADAR_LLM_KEY }}
+          LLM_MODEL: ${{ vars.RADAR_LLM_MODEL || 'deepseek-chat' }}
+          DAILY_BUDGET: '200'
+        continue-on-error: true
+        run: node scripts/radar/i18n.mjs
+
+      - name: 5 emit registry + daily
+        run: node scripts/radar/emit.mjs
+
+      - name: 6 selftest + validate schema
+        run: npm test && npm run validate
+
+      - name: 7 build
+        run: npm run build
+
+      - name: 8 deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: npx wrangler pages deploy dist --project-name=ai-radar --branch=main
+
+      - name: 9 IndexNow
+        run: node scripts/radar/indexnow.mjs --from=data/daily/$(date -u +%F).json
+        continue-on-error: true
+
+      - name: 10 commit data
+        run: |
+          git config user.name  "radar-bot"
+          git config user.email "bot@dengwolai.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "no data change, skip commit"
+          else
+            git commit -m "data: $(date -u +%F) $(node -p "require('./data/registry.json').counts.total") projects"
+            git push
+          fi
