@@ -260,3 +260,108 @@ export function categorySeo(cat: string, total: number, withConfig: number, lang
 
   return { key, title: `${key}${suffix}`, desc };
 }
+
+/**
+ * /p/<slug>/ 的标题与描述。
+ *
+ * 原来的 title 是裸仓库名（`github/github-mcp-server`），中英文完全一样，
+ * 且不含任何搜索意图词 —— 300+ 个页面白拿流量机会。
+ *
+ * 公式：仓库名 + MCP 意图词 + 实测数据（有的话）+ 差异化钩子。
+ * 已实测的页面带具体工具数与 token，未实测的强调「配置 / 安装命令」。
+ */
+export function projectSeo(
+  repoFullName: string,
+  lang: Lang,
+  probe?: { real_tool_count?: number | null; exact_tokens?: number | null; ok?: boolean } | null
+): { title: string; desc: string } {
+  const probed = Boolean(probe?.ok && probe?.exact_tokens);
+  const tools = probe?.real_tool_count ?? null;
+  const tok = probe?.exact_tokens ?? null;
+  const tokStr = tok == null ? '' : tok >= 1000 ? `${(tok / 1000).toFixed(1)}k` : String(tok);
+
+  /**
+   * 英文标题压长度：完整仓库名 > 32 字符时只留 repo name。
+   * 例：modelcontextprotocol/server-sequential-thinking (47) → server-sequential-thinking
+   *     github/github-mcp-server (23) 保留全名，因为 owner 本身有辨识度。
+   */
+  const [owner, name] = repoFullName.split('/');
+  const short = repoFullName.length > 32 && name ? name : repoFullName;
+
+  if (lang === 'zh') {
+    return probed
+      ? {
+          title: `${repoFullName} MCP 实测与配置：${tools} 工具 · ${tokStr} Token`,
+          desc: `真机实测：${repoFullName} 返回 ${tools} 个工具，常驻 ${tokStr} token（o200k_base）。附可复制 mcpServers 配置、完整工具清单与踩坑记录。`,
+        }
+      : {
+          title: `${repoFullName}：MCP 配置与安装命令（Cursor / Claude）`,
+          desc: `${repoFullName} 的 MCP 配置：mcpServers JSON、安装命令、支持的客户端与替代方案。`,
+        };
+  }
+
+  if (lang === 'ja') {
+    return probed
+      ? {
+          title: `${short} MCP 実測：${tools} ツール · ${tokStr} トークン`,
+          desc: `実測で ${tools} ツール、常駐 ${tokStr} トークン（o200k_base）。コピー可能な mcpServers 設定、ツール一覧、注意点付き。`,
+        }
+      : {
+          title: `${short} — MCP サーバー設定と導入手順`,
+          desc: `${short} の MCP 設定 JSON、インストールコマンド、対応クライアント、代替案。`,
+        };
+  }
+
+  if (lang === 'ko') {
+    return probed
+      ? {
+          title: `${short} MCP 실측: ${tools}개 도구 · ${tokStr} 토큰`,
+          desc: `실측 ${tools}개 도구, 상주 ${tokStr} 토큰(o200k_base). 복사 가능한 mcpServers 설정, 도구 목록, 주의사항 포함.`,
+        }
+      : {
+          title: `${short} — MCP 서버 설정 및 설치`,
+          desc: `${short} 의 MCP 설정 JSON, 설치 명령, 지원 클라이언트, 대안.`,
+        };
+  }
+
+  return probed
+    ? {
+        title: `${short} MCP Config (${tools} tools, ${tokStr} tok)`,
+        desc: `Measured live: ${repoFullName} returns ${tools} tools and ${tokStr} resident tokens (o200k_base). Copy-ready mcpServers config, full tool list, and gotchas.`,
+      }
+    : {
+        title: `${short} — MCP Server Setup & Config`,
+        desc: `${repoFullName} MCP configuration: mcpServers JSON, install command, supported clients, and alternatives.`,
+      };
+}
+
+/**
+ * /vs/<pair>/ 的标题。
+ *
+ * 原来中英文共用同一个 titleTpl，内容完全一样 —— 对比页本该是
+ * 「两个工具怎么选」的场景词，重复标题等于把中英文两个市场都浪费。
+ */
+export function vsSeo(nameA: string, nameB: string, lang: Lang): { title: string; desc: string } {
+  if (lang === 'zh') {
+    return {
+      title: `${nameA} vs ${nameB} 对比：工具数、配置与怎么选`,
+      desc: `${nameA} 和 ${nameB} 的实测对比：工具数、常驻 token、配置方式与适用场景，帮你决定装哪个。`,
+    };
+  }
+  if (lang === 'ja') {
+    return {
+      title: `${nameA} vs ${nameB}：MCP サーバー比較`,
+      desc: `${nameA} と ${nameB} の実測比較：ツール数、常駐トークン、設定方法、使い分け。`,
+    };
+  }
+  if (lang === 'ko') {
+    return {
+      title: `${nameA} vs ${nameB}: MCP 서버 비교`,
+      desc: `${nameA} 와 ${nameB} 실측 비교: 도구 수, 상주 토큰, 설정 방법, 선택 기준.`,
+    };
+  }
+  return {
+    title: `${nameA} vs ${nameB}: MCP Server Comparison`,
+    desc: `Measured comparison of ${nameA} and ${nameB}: tool counts, resident tokens, config, and which to install.`,
+  };
+}

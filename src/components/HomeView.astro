@@ -2,7 +2,7 @@
 /** 首页视图：四语共用，靠 lang 决定文案与链接。 */
 import { ui, catHref, dailyHref, clientHref, categoryLabel, type Lang } from '../i18n/site';
 import { clientLabel } from '../lib/seo';
-import { projects, byCategory, dailyDates, daily, localized, registry, rankScore, isTrueMcp, hasConfig, allClients, clientProjects } from '../lib/registry';
+import { projects, byCategory, dailyDates, daily, localized, rankScore, isTrueMcp, hasConfig, allClients, clientProjects } from '../lib/registry';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props { lang: Lang }
@@ -13,7 +13,6 @@ const all = projects();
 const cats = byCategory();
 const dates = dailyDates();
 const latestDaily = dates[0] ?? null;
-const reg = registry();
 
 // 今日榜：优先当天入库，其次按 star 排序取前 6
 const todayKey = new Date().toISOString().slice(0, 10);
@@ -54,7 +53,7 @@ const top = (today.length ? today : all)
 <section class="hero">
   <h1>{t.home.h1}</h1>
   <p class="lead">{t.home.lead}</p>
-  <p class="counter">{t.home.todayFmt(todayAdded, reg.counts.total, withConfigCount)}</p>
+  <p class="counter">{t.home.todayFmt(todayAdded, all.length, withConfigCount)}</p>
 </section>
 
 <section>

@@ -15,6 +15,6 @@ const t = ui(lang);
 const d = daily(date);
 const n = d?.added.length ?? 0;
 ---
-<Base lang={lang} path={`daily/${date}`} title={`${t.daily.title} ${date} — ${t.siteName}`} desc={t.daily.addedFmt(n)} latestDaily={dailyDates()[0] ?? null}>
+<Base lang={lang} path={`daily/${date}`} title={`${t.daily.title} ${date} — ${t.siteName}`} desc={t.daily.addedFmt(n)} noindex latestDaily={dailyDates()[0] ?? null}>
   <DailyView lang={lang} date={date} />
 </Base>

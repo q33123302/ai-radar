@@ -53,6 +53,8 @@ export interface LabSample {
   error?: string | null;
   stderr?: string;
   notes?: string | null;
+  /** 英文版踩坑提示，英文页读这个字段（中文页读 notes） */
+  notes_en?: string | null;
   history?: LabSnapshot[];
 }
 

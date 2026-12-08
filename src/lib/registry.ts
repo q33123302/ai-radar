@@ -337,8 +337,23 @@ export function isProbed(p: Project): boolean {
  * 读单个项目的实测数据；null 表示没测过。
  * 调用方要区别对待「没测」（null）和「测了但失败」（ok=false）。
  */
+/**
+ * 仓库改过名的情况：registry 存当前地址，实测数据存的是探测时的包名。
+ *
+ * `github/github-mcp-server` 是官方迁移后的仓库地址，但探测时用的包是
+ * `@modelcontextprotocol/server-github`，所以 data/lab 里记的是旧名。
+ * 不映射的话，这个项目的 /p/ 页面会以为自己没被实测过，
+ * 标题里就少了「79 工具 / 70k token」这类实打实的搜索钩子。
+ */
+const REPO_ALIAS: Record<string, string> = {
+  'github/github-mcp-server': 'modelcontextprotocol/server-github',
+};
+
 export function probeOf(p: Project): any | null {
-  return probedIndex().get(p.repo.full_name.toLowerCase()) ?? null;
+  const idx = probedIndex();
+  const key = p.repo.full_name.toLowerCase();
+  const alias = REPO_ALIAS[key];
+  return idx.get(key) ?? (alias ? (idx.get(alias) ?? null) : null);
 }
 
 export function byCategory(): Map<string, Project[]> {

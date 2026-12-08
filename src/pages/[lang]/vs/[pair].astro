@@ -5,6 +5,7 @@ import { ui, langPrefix, LANGS, type Lang } from '../../../i18n/site';
 import { VS_UI } from '../../../i18n/vs';
 import { vsPairs } from '../../../lib/vs';
 import { localized, indexable, thinContent, dailyDates } from '../../../lib/registry';
+import { vsSeo } from '../../../lib/seo';
 
 export function getStaticPaths() {
   const langs: Lang[] = ['en', 'ja', 'ko'];
@@ -21,8 +22,9 @@ const site = 'https://ai.dengwolai.com';
 
 const nameA = pair.a.repo.full_name.split('/')[1] ?? pair.a.slug;
 const nameB = pair.b.repo.full_name.split('/')[1] ?? pair.b.slug;
-const title = `${v.titleTpl.replace('{a}', nameA).replace('{b}', nameB)} — ${t.siteName}`;
-const desc = v.lead.replace(/\*\*/g, '').replace(/`/g, '').slice(0, 150);
+const seo = vsSeo(nameA, nameB, lang);
+const title = `${seo.title} — ${t.siteName}`;
+const desc = seo.desc;
 
 // 两个项目在该语言都得可索引，否则对比页是空壳
 const noindex =

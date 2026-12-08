@@ -438,11 +438,11 @@ const jsonLd = [
     这是本站最值钱的部分 —— 目录站不会告诉你「npx 包废弃了要用 uvx」。
   */}
   {/*
-    notes 是探针实测时写的中文踩坑记录（「npx 包废弃要用 uvx」这类）。
-    英文页显示中文会破坏语言纯度，也会让门禁失败 —— 所以只在中文页渲染。
-    英文页的等价信息由 verdict 和 command 字段承担。
+    notes 是探针实测时踩到的坑（「npx 包废弃要用 uvx」这类）。
+    中文页读 notes，英文页读 notes_en —— 英文页没有 notes_en 时整块不渲染，
+    避免中英混排破坏语言纯度（也和门禁 2 一致）。
   */}
-  {s.notes && lang === 'zh' && (
+  {(lang === 'zh' ? s.notes : s.notes_en) && (
     <section class="block lab-notes">
       <h2>
         {lang === 'zh'
@@ -453,7 +453,7 @@ const jsonLd = [
               ? '주의 (실측에서 발견한 함정)'
               : 'Watch out (found while probing)'}
       </h2>
-      <p>{s.notes}</p>
+      <p>{lang === 'zh' ? s.notes : s.notes_en}</p>
     </section>
   )}
 
@@ -531,7 +531,12 @@ const jsonLd = [
             </>
           )}
           <a href={labHref(contrast.slug, lang)}>{contrast.repo}</a>
-          <span class="muted">（{contrast.real_tool_count} tools · {fmtNum(contrast.approx_tokens)} tok）</span>
+          {/* 中文用全角括号，英韩用半角、日文用全角 —— 各自语言的正字法 */}
+          <span class="muted">
+            {lang === 'ja' || lang === 'zh' ? '（' : '('}
+            {contrast.real_tool_count} tools · {fmtNum(contrast.approx_tokens)} tok
+            {lang === 'ja' || lang === 'zh' ? '）' : ')'}
+          </span>
         </p>
       )}
 

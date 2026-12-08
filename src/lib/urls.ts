@@ -144,9 +144,13 @@ export function siteUrls(lang: Lang): SiteUrl[] {
     });
   }
 
-  for (const date of dailyDates()) {
-    if (projectsOfDaily(date).length >= 3) urls.push({ path: `daily/${date}`, lastmod: date, indexable: true });
-  }
+  /**
+   * /daily/<date>/ 不登记。
+   *
+   * 按日期归档的页面没有自然搜索需求（没人搜「2026-12-05 新增了什么」），
+   * 而且每过一天就多一个薄页。它们现在标 noindex + follow，
+   * 只作为站内导航存在，不占 sitemap 和抓取配额。
+   */
 
   return urls;
 }

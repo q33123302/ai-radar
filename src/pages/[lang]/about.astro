@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { ui, type Lang } from '../../i18n/site';
+import { ui, langPrefix, type Lang } from '../../i18n/site';
 import { ABOUT } from '../../i18n/about';
 import { dailyDates } from '../../lib/registry';
 
@@ -11,8 +11,36 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 const t = ui(lang);
 const a = ABOUT[lang];
+
+const site = 'https://ai.dengwolai.com';
+const LANG_TAG: Record<string, string> = { en: 'en', ja: 'ja', ko: 'ko' };
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: a.title,
+    description: a.paras[0],
+    inLanguage: LANG_TAG[lang] ?? lang,
+    url: `${site}${langPrefix(lang)}/about/`,
+    isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${site}/` },
+    about: {
+      '@type': 'WebSite',
+      name: t.siteName,
+      description: a.paras[0],
+      inLanguage: ['zh-Hans', 'en', 'ja', 'ko'],
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${site}${langPrefix(lang) || ''}/` },
+      { '@type': 'ListItem', position: 2, name: a.title, item: `${site}${langPrefix(lang)}/about/` },
+    ],
+  },
+];
 ---
-<Base lang={lang} path="about" title={`${a.title} — ${t.siteName}`} desc={a.paras[0]} latestDaily={dailyDates()[0] ?? null}>
+<Base lang={lang} path="about" title={`${a.title} — ${t.siteName}`} desc={a.paras[0]} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
   <section class="hero">
     <h1>{a.h1}</h1>
   </section>

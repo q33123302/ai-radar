@@ -7,8 +7,35 @@ import { dailyDates } from '../lib/registry';
 const lang = 'zh' as const;
 const t = ui(lang);
 const a = ABOUT[lang];
+
+const site = 'https://ai.dengwolai.com';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: a.title,
+    description: a.paras[0],
+    inLanguage: 'zh-Hans',
+    url: `${site}/about/`,
+    isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${site}/` },
+    about: {
+      '@type': 'WebSite',
+      name: t.siteName,
+      description: a.paras[0],
+      inLanguage: ['zh-Hans', 'en', 'ja', 'ko'],
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: a.title, item: `${site}/about/` },
+    ],
+  },
+];
 ---
-<Base lang={lang} path="about" title={`${a.title} — ${t.siteName}`} desc={a.paras[0]} latestDaily={dailyDates()[0] ?? null}>
+<Base lang={lang} path="about" title={`${a.title} — ${t.siteName}`} desc={a.paras[0]} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
   <section class="hero">
     <h1>{a.h1}</h1>
   </section>

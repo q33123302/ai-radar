@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { registry, projects, localized } from '../lib/registry';
+import { projects, localized } from '../lib/registry';
 import { vsPairs } from '../lib/vs';
 
 /**
@@ -13,7 +13,6 @@ import { vsPairs } from '../lib/vs';
  */
 export const GET: APIRoute = async ({ site }) => {
   const origin = site?.origin ?? 'https://ai.dengwolai.com';
-  const reg = registry();
   const all = projects();
 
   const withConfig = all.filter((p) => p.install.configs.length > 0).length;
@@ -42,7 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
 ## 事实清单
 
 - 站名：AI 开源雷达；域名 ${origin}
-- 当前收录 **${reg.counts.total}** 个项目：A 档 ${tierA} 个、B 档 ${tierB} 个
+- 当前收录 **${all.length}** 个项目：A 档 ${tierA} 个、B 档 ${tierB} 个
 - 其中 **${withConfig}** 个带可直接粘贴的 \`mcpServers\` 配置，**${withCommands}** 个带安装命令
   （相当一部分仓库是纯 CLI 工具，本身没有 JSON 配置 —— 这不是缺失，是事实）
 - 每日抓取一次，四道准入门槛：README 去徽章后 ≥1500 字符且含安装/配置段；

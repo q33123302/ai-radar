@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import ProjectView from '../../components/ProjectView.astro';
 import { ui, langPrefix, LANGS, type Lang } from '../../i18n/site';
-import { projects, projectBySlug, localized, indexable, thinContent, dailyDates , allProjects } from '../../lib/registry';
+import { projects, projectBySlug, localized, indexable, thinContent, dailyDates , allProjects, probeOf } from '../../lib/registry';
+import { projectSeo } from '../../lib/seo';
 
 export function getStaticPaths() {
   return allProjects().map((p) => ({ params: { slug: p.slug } }));
@@ -17,8 +18,9 @@ const site = 'https://ai.dengwolai.com';
 
 // 防薄内容：tier B 的日韩页 + 正文过短的页一律 noindex
 const noindex = !indexable(p, lang) || thinContent(text);
-const title = `${p.repo.full_name} — ${t.siteName}`;
-const desc = text?.one_liner ?? p.repo.full_name;
+const seo = projectSeo(p.repo.full_name, 'zh', probeOf(p));
+const title = `${seo.title} — ${t.siteName}`;
+const desc = seo.desc;
 
 // hreflang 只指向真正可索引的语言版本 —— 否则会出现「alternate 指向 noindex 页」
 const altLangs: Lang[] = LANGS.map((l) => l.code).filter(

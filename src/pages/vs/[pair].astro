@@ -5,6 +5,7 @@ import { ui, langPrefix } from '../../i18n/site';
 import { VS_UI } from '../../i18n/vs';
 import { vsPairs } from '../../lib/vs';
 import { localized, dailyDates } from '../../lib/registry';
+import { vsSeo } from '../../lib/seo';
 
 export function getStaticPaths() {
   return vsPairs().map((pair) => ({ params: { pair: pair.slug } }));
@@ -19,8 +20,9 @@ const site = 'https://ai.dengwolai.com';
 
 const nameA = pair.a.repo.full_name.split('/')[1] ?? pair.a.slug;
 const nameB = pair.b.repo.full_name.split('/')[1] ?? pair.b.slug;
-const title = `${v.titleTpl.replace('{a}', nameA).replace('{b}', nameB)} — ${t.siteName}`;
-const desc = v.lead.replace(/\*\*/g, '').replace(/`/g, '').slice(0, 150);
+const seo = vsSeo(nameA, nameB, 'zh');
+const title = `${seo.title} — ${t.siteName}`;
+const desc = seo.desc;
 
 const pageUrl = `${site}${langPrefix(lang)}/vs/${slug}/`;
 const jsonLd = [

@@ -87,7 +87,7 @@ const fmtTok = (n: number | null | undefined) =>
                 ? '실기 실측 상주 토큰'
                 : 'measured resident tokens'}
         >
-          {probe?.real_tool_count} tools · ≈{fmtTok(probe?.approx_tokens)} tok
+          {probe?.real_tool_count} tools · {fmtTok(probe?.approx_tokens)} tok
         </span>
         <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>
       </>

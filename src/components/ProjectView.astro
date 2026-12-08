@@ -72,7 +72,7 @@ const readmeQuote = text?.source_quote ?? '';
             )}
           </div>
           <div class="kv-card kv-card--wide">
-            <span>≈ tokens</span>
+            <span>tokens (o200k_base)</span>
             <b>{probe.approx_tokens >= 1000 ? `${(probe.approx_tokens / 1000).toFixed(1)}k` : probe.approx_tokens}</b>
             <em>
               schema {Math.round(probe.schema_bytes / 1024)}KB ·
