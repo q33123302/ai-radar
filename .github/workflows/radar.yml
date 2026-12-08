@@ -94,5 +94,7 @@ jobs:
             echo "no data change, skip commit"
           else
             git commit -m "data: $(date -u +%F) $(node -p "require('./data/registry.json').counts.total") projects"
+            # 鏈湴鎴栫綉椤电涔熷彲鑳芥帹杩?commit锛屽厛 rebase 鍐嶆帹锛屽惁鍒?non-fast-forward
+            git pull --rebase origin master || true
             git push
           fi
