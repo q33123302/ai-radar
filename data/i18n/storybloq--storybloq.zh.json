@@ -1,0 +1,19 @@
+{
+  "slug": "storybloq--storybloq",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:34:26.193Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "87d79cfc7e2723453b6fc1f0b0a4fdd022c11789",
+  "one_liner": "为 Claude Code 与 Codex 保存项目记忆与工作流，跨会话续接任务",
+  "problem": "新会话容易丢失上次的决策与未完成工作，导致重复犯错、反复争论设计、上下文凭空编造。",
+  "features": [
+    "故事、计划、交接存于 .story/",
+    "CLI 与 MCP 服务器读写状态",
+    "Mac 应用实时跟随进度"
+  ],
+  "source_quote": "Keep stories, plans, handovers, and review evidence beside your code.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

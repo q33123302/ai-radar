@@ -1,15 +1,15 @@
 {
   "slug": "proofofstock--proof-of-stock",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:25:54.335Z",
+  "generated_at": "2026-12-08T06:41:23.815Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "641b50c0b4f5f56329a8cc45d95321aa76efdc89",
-  "one_liner": "AI 에이전트가 토큰화 주식을 사기 전에 발행사 자체 컨트랙트인지 확인한다",
-  "problem": "누구나 1분이면 'NVIDIA'라는 토큰을 배포할 수 있어, 이름만 보고 사는 에이전트는 가장 먼저 찾은 유사 토큰을 사게 된다. 발행사 자체 목록과 대조할 수단이 없다.",
+  "readme_sha": "2add597922118d96a19687d2a827d86c8d2469f0",
+  "one_liner": "발행사 자체 계약을 확인해 AI 에이전트가 가짜 주식 토큰을 사지 않게 막음",
+  "problem": "누구나 1분이면 'NVIDIA'라는 토큰을 배포할 수 있어, 이름만 보고 사는 에이전트는 먼저 찾은 모방품을 사게 된다.",
   "features": [
-    "발행사 자체 컨트랙트 확인",
+    "주소·티커로 진위 확인",
     "전송 규칙 확인",
-    "시험 구매로 실제 수령 확인"
+    "시험 구매 미리보기"
   ],
   "source_quote": "Proof of Stock: proof before your agent buys a tokenized stock.",
   "quality": {

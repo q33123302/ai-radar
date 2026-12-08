@@ -1,0 +1,19 @@
+{
+  "slug": "nirholas--pump-fun-workers",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:39:58.805Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f285c05fc4517a93bdc9464f9e1ac1c5aef3e6e2",
+  "one_liner": "通过 MCP 向 AI 代理提供 pump.fun 只读链上数据的 Cloudflare Worker",
+  "problem": "没有它，AI 代理无法通过 MCP 直接读取 pump.fun 代币与债券曲线数据，每个客户端都得自行搭建服务并做参数校验。",
+  "features": [
+    "10 个只读工具",
+    "链上债券曲线读取",
+    "无需钱包私钥"
+  ],
+  "source_quote": "A Cloudflare Worker that implements the [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#streamable-http) transport for AI agents to read pump.fun data on Solana.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

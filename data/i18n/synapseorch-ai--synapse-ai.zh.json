@@ -1,0 +1,19 @@
+{
+  "slug": "synapseorch-ai--synapse-ai",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:35:23.607Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "70d11a3f6d12d97768ca4c4981e90f7c5ed726e6",
+  "one_liner": "描述任务即得执行计划，审批后按固定路径运行的 AI 工作流引擎",
+  "problem": "没有它，AI 工作流的每次运行都可能偏离预期，步骤、所用模型和成本不透明，也缺少人工签核环节。",
+  "features": [
+    "自然语言生成执行计划",
+    "运行前逐项人工审批",
+    "可自托管并接入任意模型"
+  ],
+  "source_quote": "Describe the job in plain words and it shows you a plan: the steps, the model for each, what a run should cost, and where a person signs off.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

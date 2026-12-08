@@ -1,15 +1,15 @@
 {
   "slug": "ashvvvvv--agent-fingerprint-browser",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:25:19.730Z",
+  "generated_at": "2026-12-08T06:40:18.601Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1aa512c5efcfc309bc034fbc88e881183fabcea9",
-  "one_liner": "環境ごとにアカウントを分離する自ホスト型指紋ブラウザ",
-  "problem": "これがなければ複数アカウントが同じ Cookie と指紋を共有し、環境ごとに代理出口を分けることもできない。",
+  "readme_sha": "dc5dc0fa07d87a3b5b90eecb150173e51f0973f8",
+  "one_liner": "自ホスト型の多環境指紋ブラウザ。アカウントごとに環境と代理出口を分離",
+  "problem": "これがなければ複数アカウントが同じ指紋と同じ回線出口を共有することになり、環境が混ざって長期運用が難しくなる。",
   "features": [
-    "プロファイル別の指紋分離",
-    "環境別 sing-box プロキシ",
-    "noVNC / RDP で遠隔操作"
+    "環境ごとに独立した指紋",
+    "プロファイル別 sing-box 代理",
+    "noVNC / RDP 遠隔デスクトップ"
   ],
   "source_quote": "一个自托管在 Linux 服务器上的多环境指纹浏览器，主要用来长期维护各种需要环境隔离的账号。",
   "quality": {

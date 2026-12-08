@@ -1,15 +1,15 @@
 {
-  "slug": "didroai-sap-ui-mcp",
+  "slug": "didroai--sap-ui-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:21:42.668Z",
+  "generated_at": "2026-12-08T06:36:52.518Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "efe4ac4e3d0bbacf5279f452edc2cb50d93fd6d0",
-  "one_liner": "为 AI 代理提供操作 SAP 界面的 MCP、CLI 和 SDK",
-  "problem": "没有它，代理只能从截图或页面 HTML 猜测哪个是 SAP 字段。它按 SAP 的模型读取屏幕，让代理直接看到控件信息。",
+  "readme_sha": "ef0c6d9ea1a3b4b0077a144acaf01ad5910e8d14",
+  "one_liner": "让 AI 代理读取并操作 SAP GUI、Web GUI 和 Fiori 屏幕",
+  "problem": "没有它，代理只能从截图或页面 HTML 猜测哪个是哪个 SAP 字段，难以可靠地在 SAP 界面上操作。",
   "features": [
-    "MCP、CLI 与 SDK",
-    "读取 SAP 控件信息",
-    "操作后仅发送变化"
+    "按 SAP 模型逐行读取控件",
+    "操作后只回传屏幕变更",
+    "提供 MCP、CLI 与 SDK"
   ],
   "source_quote": "Let AI agents see and interact with SAP screens.",
   "quality": {

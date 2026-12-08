@@ -1,17 +1,17 @@
 {
   "slug": "ethanplusai--designtaste",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:04:16.996Z",
+  "generated_at": "2026-12-08T06:35:17.737Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d2c78ce0c00691e280b27d0a62d3129b46e6c0ed",
-  "one_liner": "AIエージェントに実在サイトのデザイン参考を渡すキュレーション図鑑＋MCP",
-  "problem": "これがなければ、エージェントは形容詞だけを頼りにデザインを推測し、ありふれたSaaSテンプレートに落ち着いてしまう。実例を見せる方が早い。",
+  "readme_sha": "89385c66eecc1e2bfdf81b709cd147af37a2008f",
+  "one_liner": "AIエージェントが実在サイトを参考にデザインするスキル",
+  "problem": "これがないと、エージェントは記憶にある全サイトの平均からデザインし、AI製のページはどれも同じ見た目になります。「モダンに」といった形容詞も役に立ちません。",
   "features": [
-    "274+の厳選サイト",
-    "認証不要のMCP",
-    "ログイン不要でリスト共有"
+    "実サイトから参考を検索",
+    "実測のフォント・配色を取得",
+    "BRAND.mdに規範を記録"
   ],
-  "source_quote": "Curated website design inspiration for humans and the agents that build for them.",
+  "source_quote": "The result is a page built on a design that already works, not on the agent's guess about what good looks like.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

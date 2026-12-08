@@ -1,0 +1,19 @@
+{
+  "slug": "geekatplaystudio--meshwright",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:37:03.638Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4cd33231fd1590e81301e2e0b1e53a30953e215f",
+  "one_liner": "诊断3D模型无法打印的原因，修复并验证结果",
+  "problem": "普通修复工具只给一个转圈动画和绿勾，既不说明哪里出错，也不说明改了什么、结果是否真的变好。",
+  "features": [
+    "12项检查并定位到模型位置",
+    "6阶段修复，无效即回退",
+    "导出前按打印机做打印检查"
+  ],
+  "source_quote": "Mesh analysis, repair, texturing and STL preparation for 3D printing",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

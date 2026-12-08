@@ -1,0 +1,19 @@
+{
+  "slug": "theabbie--tailshell",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:40:33.509Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e456a1ce6cf0e2fa695f1c1c68cf30af0a43b081",
+  "one_liner": "让 AI 智能体通过 Tailscale 用 adb 无线调试操控 Android 手机",
+  "problem": "没有它，AI 客户端无法通过一个 URL 以 MCP 或 HTTP 访问你的手机；你只能自己手动在手机与电脑之间搭 adb。",
+  "features": [
+    "同时暴露 MCP 与 HTTP API",
+    "可看屏幕并点按、滑动、输入",
+    "可开应用、链接、跑 shell"
+  ],
+  "source_quote": "Let an AI agent use your Android phone.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

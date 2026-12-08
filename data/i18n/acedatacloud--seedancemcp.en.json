@@ -1,0 +1,19 @@
+{
+  "slug": "acedatacloud--seedancemcp",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:39:44.265Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "906dca3c89c17255e0fbcea95a55aeb9569171c6",
+  "one_liner": "MCP server for Seedance AI video generation from Claude, VS Code, and other MCP clients.",
+  "problem": "Without it, you would have to wire the AceDataCloud API and Seedance into each client yourself and track task IDs manually to retrieve results.",
+  "features": [
+    "Text-to-video and image-to-video",
+    "List models and resolutions",
+    "Fetch results by task ID"
+  ],
+  "source_quote": "Generate AI videos directly from Claude, VS Code, or any MCP-compatible client.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

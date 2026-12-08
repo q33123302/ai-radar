@@ -1,0 +1,19 @@
+{
+  "slug": "skyhook-io--radar",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:33:39.751Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d5686f84d65eda2ba311e8db6c3bfa6ee5bc30b1",
+  "one_liner": "Open-source Kubernetes UI with a built-in MCP server for AI agents",
+  "problem": "Without it, you have to piece together what broke in a cluster and why from raw kubectl output, and your AI agent gets no structured view of the cluster.",
+  "features": [
+    "Issues, topology, event timeline",
+    "Built-in MCP server for agents",
+    "Single binary, kubectl plugin"
+  ],
+  "source_quote": "Radar shows you what's broken in a Kubernetes cluster, why, and what changed: issues, topology, a timeline of events and resource changes, Helm, GitOps, traffic, audit, and upgrade impact.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

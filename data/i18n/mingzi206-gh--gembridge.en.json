@@ -1,0 +1,19 @@
+{
+  "slug": "mingzi206-gh--gembridge",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:39:48.643Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ce1c0d89c5cbcdc4d01608a750623944438a12a7",
+  "one_liner": "Bridge Gemini Web and Claude Web to local repos over HTTPS",
+  "problem": "Without it, cloud AI clients cannot work directly on local repositories or manage access and snapshots from one gateway.",
+  "features": [
+    "Remote MCP with OAuth 2.1",
+    "Loopback-only local console",
+    "Automatic snapshots and rollback"
+  ],
+  "source_quote": "GemBridge is a local MCP server (`/mcp`, OAuth 2.1 + Bearer) and async task gateway (`/v1/*`, `/jobs`) that lets cloud AI clients like Gemini Web and Claude Web work directly on your local repositories over HTTPS.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

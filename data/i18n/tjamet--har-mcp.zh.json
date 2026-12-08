@@ -1,0 +1,19 @@
+{
+  "slug": "tjamet--har-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:39:20.265Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8d38575f98a31974e4d1f6e9a74ec3e360421a5a",
+  "one_liner": "解析分析 HAR 文件的 MCP 服务器，供 AI 查看网络流量",
+  "problem": "没有它，AI 助手无法直接读取 HAR 抓包内容，只能靠人工翻查文件；查看请求细节时也容易暴露认证请求头。",
+  "features": [
+    "从本地或 HTTP 加载 HAR",
+    "列出 URL 与 HTTP 方法",
+    "自动脱敏认证请求头"
+  ],
+  "source_quote": "A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) server for parsing and analyzing HAR (HTTP Archive) files.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

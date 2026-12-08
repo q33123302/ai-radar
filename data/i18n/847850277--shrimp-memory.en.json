@@ -1,15 +1,15 @@
 {
   "slug": "847850277--shrimp-memory",
   "lang": "en",
-  "generated_at": "2026-12-06T06:25:41.339Z",
+  "generated_at": "2026-12-08T06:40:27.989Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "28428de4293304c88185e6cd31f1418e9b04657d",
-  "one_liner": "Local-first Rust MCP temporal memory server that distills AI coding sessions into traceable knowledge trees",
-  "problem": "Conversations with AI are consumed once: close the window and the architecture trade-offs and debugging conclusions are gone, and every new model or session has to be explained from scratch.",
+  "readme_sha": "39285e21b47ff9e19af2627f314554cb0760f212",
+  "one_liner": "Local-first Rust MCP server distilling AI coding sessions into versioned memory trees",
+  "problem": "Conversations with AI are consumed once and scatter when the window closes; switching models or opening a new session means explaining everything from scratch again.",
   "features": [
     "Stop Hook auto-capture",
-    "Topic plus memory cards",
-    "Built-in web console"
+    "Drill back to source evidence",
+    "In-place card evolution by ID"
   ],
   "source_quote": "Own Your Memory. Distill Your Daily Work into a Compounding Engineering Asset.",
   "quality": {

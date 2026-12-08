@@ -1,15 +1,15 @@
 {
   "slug": "hyeonsang010716--opendockit",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:04:59.335Z",
+  "generated_at": "2026-12-08T06:36:58.233Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5730c3add9cc0858e636157ed1a861e38ab2cfbd",
-  "one_liner": "把多种文档转成干净、LLM 就绪的 Markdown",
-  "problem": "没有它，处理 PDF、Office、HWP 等上传文件时，表格和结构容易丢失，还要自行接入解析与视觉模型。",
+  "readme_sha": "f3bdace818feb99458ba33b44e78346a747c2494",
+  "one_liner": "把各类文档转成干净、适配 LLM 的 Markdown",
+  "problem": "没有它，PDF、HWP、Office 等文件中的表格、公式与结构会在进入 RAG 前丢失，只能按格式逐个手工清洗。",
   "features": [
-    "保留表格与复杂版式",
-    "原生解析 HWP/HWPX",
-    "隔离进程处理不可信文件"
+    "保留表格、公式与层级结构",
+    "HWP/HWPX 韩文文档原生解析",
+    "按内容而非扩展名识别格式"
   ],
   "source_quote": "Turn any document into clean, LLM-ready Markdown.",
   "quality": {

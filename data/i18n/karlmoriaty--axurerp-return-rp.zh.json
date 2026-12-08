@@ -1,17 +1,17 @@
 {
   "slug": "karlmoriaty--axurerp-return-rp",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:05:39.797Z",
+  "generated_at": "2026-12-08T06:37:41.538Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "aaaf33380429f04f4cfa40d529a568efbd9b2a86",
-  "one_liner": "把截图、需求或 RP/1 源码转成可继续编辑的原生 .rp 文件",
-  "problem": "没有它，AI 产出的只是难以继续编辑的原型，无法在 Axure 里接着改。",
+  "readme_sha": "12cdb09e60fc628fc048cb959523f7f4a35270fe",
+  "one_liner": "将截图、简报或 PRD 转成可继续编辑的原生 Axure .rp 文件",
+  "problem": "没有它，你只能在 Axure 里逐页手工搭建，或者拿到无法继续编辑的 HTML 与截图稿。",
   "features": [
-    "截图/需求/RP-1 转原生 .rp",
-    "RP/1 文本源可版本化按层修改",
-    "结构检查与浏览器交互验证"
+    "输出可编辑原生 .rp 文件",
+    "RP/1 文本源可版本管理",
+    "支持 RP 9 与 RP 11"
   ],
-  "source_quote": "Turn a screenshot, a brief or RP/1 source into a native `.rp` you can keep editing, not another prototype screenshot.",
+  "source_quote": "Pages, components, variables and interactions live in a versionable RP/1 source file, then compile into a native project.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,15 +1,15 @@
 {
   "slug": "ghost1412--shortsflow",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:08:14.896Z",
+  "generated_at": "2026-12-08T06:39:26.253Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6ee8f457520bbd8d7dd4a2d6ef8d676c22f0cbf4",
-  "one_liner": "把播客或访谈长视频在本地转成带字幕的9:16竖屏短片",
-  "problem": "如果没有它，你就得把视频上传到托管剪辑服务，或者自己手动裁切画面、加字幕。",
+  "readme_sha": "f860faf3c25cd0934dea880cf49dd998d8fc7d51",
+  "one_liner": "本地把长视频剪成带字幕的竖屏短片",
+  "problem": "没有它，就得把视频上传到托管剪辑服务，或者自己手动挑片段、裁切竖屏并加字幕。",
   "features": [
-    "本地 Whisper 生成字幕",
-    "裁切跟随人脸与说话人",
-    "无需账号、密钥或上传"
+    "本地 Whisper 转写",
+    "人脸跟踪竖屏裁切",
+    "MCP 与 REST 自动化"
   ],
   "source_quote": "Drop in a podcast or interview, get captioned vertical clips.",
   "quality": {

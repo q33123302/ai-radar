@@ -1,0 +1,19 @@
+{
+  "slug": "chengqing198-lang--paper-ai-detector",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:35:45.388Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f1c26c076e31592f83453157f11b9f3882ab836d",
+  "one_liner": "語彙に依存せず1次元構造で論文のAI生成箇所を段落単位で検出",
+  "problem": "これがなければ語彙特徴に頼るしかなく、段落単位でAI生成箇所を特定できない。",
+  "features": [
+    "CPUのみで約0.12秒/論文",
+    "段落単位のマルチピーク定位",
+    "CLI・Web・MCPで利用可能"
+  ],
+  "source_quote": "`paper-ai-detector v2.1.0` upgrades our pure-CPU **`HoloCadence-1D`** diagnostic suite (`~0.12 s/paper` on CPU, `2.2 MB` SHA-256 verified weights & tables, **zero `scikit-learn` or `pickle` runtime dependencies**) with paragraph-granularity multi-peak hybrid localization validated on a **`2,520`-manuscript (`1,680`-paragraph, `75`-journal, `6`-discipline × `5`-genre) frontier `Qwen4-35B-A3B` 12-topology paragraph-splicing benchmark**",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

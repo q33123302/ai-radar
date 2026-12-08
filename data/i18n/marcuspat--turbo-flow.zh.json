@@ -1,0 +1,19 @@
+{
+  "slug": "marcuspat--turbo-flow",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:35:33.525Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2a3ff57d0fb1b3c479d9cec3ec6ae3a58917629d",
+  "one_liner": "为 AI 写的代码提供跨模型评审的治理规则层",
+  "problem": "评审 agent 写出的代码本身正变成一项工作；而同一个模型家族不能担任它的评审。",
+  "features": [
+    "仅依赖 bash 的便携套件",
+    "跨模型评审门，拒绝同族",
+    "判定写入 git 日志并说明"
+  ],
+  "source_quote": "rig-lite gives that job to a different model family: deterministic checks first, then a fail-closed cross-model verdict — it never merges, and it always explains itself.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

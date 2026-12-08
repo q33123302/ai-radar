@@ -1,0 +1,19 @@
+{
+  "slug": "alan8983--muse-mcp-bridge",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:41:42.783Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "041513c53dc57a70e4f4c7165fe166b1ad79922e",
+  "one_liner": "直接つながっていないAIエージェント同士がMCP受信箱で仕事を渡せる",
+  "problem": "これがないと、Claude Code、Gemini CLI、Meta Muse の間に直接の経路がなく、作業は手作業で運ぶしかない。",
+  "features": [
+    "post_taskでタスク送信",
+    "claim_taskで最古を取得",
+    "complete_taskで結果報告"
+  ],
+  "source_quote": "A tiny MCP task inbox that lets agents with no direct connection pass work to each other: Claude Code, Gemini CLI, and Meta Muse.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,15 +1,15 @@
 {
   "slug": "alex09x--kyb",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:21:52.889Z",
+  "generated_at": "2026-12-08T06:37:33.780Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6c59aee6b6a43f98b448d41c6b3c7beb27f83d2a",
-  "one_liner": "AIエージェント群のためのgit版管理された検索可能な共有記憶",
-  "problem": "これがなければ、エージェントはセッション間で全てを忘れて同じインフラを何度も再発見し、障害の教訓もコンテキストウィンドウが閉じると消えてしまう。",
+  "readme_sha": "5e913b4e0a54573a39faf7084bc7527806653780",
+  "one_liner": "AIエージェント群のためのGitベース永続共有メモリ",
+  "problem": "ないと、エージェントはセッション間で忘れ、複数マシンの複数エージェントが同じインフラを何度も再発見し、障害の教訓もコンテキスト終了時に消えます。",
   "features": [
-    "gitが唯一の正、DBなし",
-    "全履歴を対象にハイブリッド検索",
-    "障害とタスクをアーカイブ"
+    "Git知識ベース",
+    "ハイブリッド検索",
+    "障害・タスク追跡"
   ],
   "source_quote": "A git-backed, searchable knowledge base and incident tracker for fleets of AI agents.",
   "quality": {

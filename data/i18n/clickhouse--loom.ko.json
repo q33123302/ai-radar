@@ -1,17 +1,17 @@
 {
   "slug": "clickhouse--loom",
   "lang": "ko",
-  "generated_at": "2026-12-05T17:02:03.480Z",
+  "generated_at": "2026-12-08T06:35:01.139Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "cbf6d6ba8988d28d27f3a81e9895b40312e4b8be",
-  "one_liner": "AI 에이전트를 위한 공유 장기 기억·문서 검색·코드 색인",
-  "problem": "이것이 없으면 에이전트는 세션마다 처음부터 시작하고, 한 에이전트가 학습한 내용을 다음 에이전트가 찾을 수 없다. 저장소의 정의와 호출자, 변경 영향을 조회하기도 어렵다.",
+  "readme_sha": "88e56591d6257e2f61690e21daa05876a4393965",
+  "one_liner": "코드에 연결된 코딩 에이전트용 장기 기억.",
+  "problem": "에이전트는 세션의 교훈을 다음으로 가져가지 못하고, 코드와 분리된 메모는 이름 변경이나 재작성 후에도 낡은 채 남습니다.",
   "features": [
-    "에이전트 간 기억 공유",
-    "문서 검색",
-    "저장소 코드 색인"
+    "코드 인덱스",
+    "기억을 코드에 연결",
+    "편집 전 교훈 표시"
   ],
-  "source_quote": "Shared memory, document search and code intelligence for AI agents.",
+  "source_quote": "Memory linked to your code, for coding agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

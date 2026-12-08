@@ -1,0 +1,19 @@
+{
+  "slug": "standardbeagle--agnt",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:39:46.701Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5643209d85a73fee0f6f8a50a018e2e699c267d8",
+  "one_liner": "AIコーディングツールに作業中ページのレイアウト・エラー・通信とビルド出力を見せる",
+  "problem": "これがないとAIは画面を見ないまま修正するため、レイアウト崩れや通信エラー、ビルド失敗を人が伝える必要がある。",
+  "features": [
+    "ページのレイアウト検査と特定",
+    "エラーの本当の原因を追跡",
+    "ビルド失敗をファイルと行で表示"
+  ],
+  "source_quote": "agnt shows your AI coding tool the page you are working on (its layout, errors and network traffic) and your build output.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

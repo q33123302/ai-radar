@@ -1,17 +1,17 @@
 {
   "slug": "sunilgentyala--aegis-integrity",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:26:34.373Z",
+  "generated_at": "2026-12-08T06:41:39.329Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a1702208d5a3d631046eb2c0f56ae7d17d132b03",
-  "one_liner": "논문의 허위 인용, AI 텍스트, 표절 신호를 로컬에서 검사",
-  "problem": "이것이 없으면 허위 인용과 표절 신호를 심사자가 먼저 발견할 수 있고, 문서를 외부 도구에 올리면 내 기기를 떠나게 된다.",
+  "readme_sha": "0bb9a089940f1358b77d96741c1290f3882a07ed",
+  "one_liner": "논문의 가짜 인용과 AI 텍스트 신호를 로컬에서 탐지",
+  "problem": "없으면 조작된 인용과 표절 신호를 심사 단계에서야 발견하게 될 수 있습니다.",
   "features": [
-    "14개 탐지 모듈을 한 파이프라인으로",
-    "허위 인용과 AI 텍스트 신호 표시",
-    "문서는 기기 밖으로 나가지 않음"
+    "인용 환각 탐지",
+    "AI 텍스트 신호 탐지",
+    "문서 전부 로컬에서 처리"
   ],
-  "source_quote": "Catch invented citations, AI-text signals and self-plagiarism in a manuscript before a reviewer does. Free, local-first, and bias-aware for non-native English writers.",
+  "source_quote": "Catch invented citations, AI-text signals and self-plagiarism in a manuscript before a reviewer does.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

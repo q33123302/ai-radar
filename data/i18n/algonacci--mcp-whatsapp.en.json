@@ -1,0 +1,19 @@
+{
+  "slug": "algonacci--mcp-whatsapp",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:40:36.218Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "935a93b79843b23d71c78b401e7975071c6e7bca",
+  "one_liner": "A single Go binary MCP server that lets clients access WhatsApp",
+  "problem": "Without it, MCP clients can't reach WhatsApp and you'd need a REST bridge or Python sidecar to connect them.",
+  "features": [
+    "Single Go binary, no REST bridge",
+    "Message history in local SQLite",
+    "Pair via QR code or phone number"
+  ],
+  "source_quote": "MCP server to give client the ability to access WhatsApp.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

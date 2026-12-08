@@ -1,0 +1,19 @@
+{
+  "slug": "tjamet--har-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:39:20.266Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8d38575f98a31974e4d1f6e9a74ec3e360421a5a",
+  "one_liner": "MCP server for parsing and analyzing HAR files",
+  "problem": "Without it, AI assistants cannot inspect network traffic captured in HAR files, and reviewing request details risks exposing authentication headers.",
+  "features": [
+    "Load HAR from file or HTTP URL",
+    "List all URLs and methods",
+    "Redact auth headers automatically"
+  ],
+  "source_quote": "A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) server for parsing and analyzing HAR (HTTP Archive) files.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

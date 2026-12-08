@@ -1,0 +1,19 @@
+{
+  "slug": "jackulau--coding-sh",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:34:36.906Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f5b78c59ece691a38ec7e8b9cfe9cc436d473221",
+  "one_liner": "记录 AI 编码代理的每次调用与花费，本地查看并把失败转为评测",
+  "problem": "没有它，代理的每次运行只留下零散日志，出错后难以复盘，也无法把失败沉淀成可重复的评测。",
+  "features": [
+    "记录提示、调用与花费",
+    "本地 SQLite 索引查看",
+    "失败会话转成评测"
+  ],
+  "source_quote": "coding.sh records what your AI agents do: every prompt, model call, tool call, file change and what it cost.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

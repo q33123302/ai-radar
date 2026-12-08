@@ -1,0 +1,19 @@
+{
+  "slug": "yotsuda--splashshell",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:39:24.782Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "73395b9e986ffb058357256ea2a38d5b922154e6",
+  "one_liner": "A REPL-sharing MCP server that keeps AI and you in one terminal session",
+  "problem": "Without it, every tool call restarts the process and reloads modules, and AI cannot see the terminal window you work in.",
+  "features": [
+    "Session stays live across calls",
+    "Commands visible in a real terminal",
+    "You type secrets yourself"
+  ],
+  "source_quote": "A REPL-sharing MCP server for AI that actually holds a session.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

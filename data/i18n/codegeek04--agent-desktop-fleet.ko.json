@@ -1,0 +1,19 @@
+{
+  "slug": "codegeek04--agent-desktop-fleet",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:35:09.816Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fc3480fc49fe5356347dc9ceadbe62ba659399b5",
+  "one_liner": "내 컴퓨터에서 샌드박스 리눅스 데스크톱을 여러 개 띄우고 MCP로 어떤 에이전트든 조작하게 한다",
+  "problem": "이게 없으면 에이전트에 넘길 데스크톱 환경을 직접 구축하고, 여러 데스크톱을 병렬로 실행·관찰하는 체계를 스스로 만들어야 한다.",
+  "features": [
+    "microVM 데스크톱 약 1초 시작",
+    "MCP 도구로 에이전트가 조작",
+    "브라우저에서 실시간 콘솔"
+  ],
+  "source_quote": "Run many lightweight, sandboxed Linux desktops on your own computer, give any agent the tools to\nuse them over MCP, and watch every one of them live.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

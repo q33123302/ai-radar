@@ -1,0 +1,19 @@
+{
+  "slug": "marcuspat--turbo-flow",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:35:33.527Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2a3ff57d0fb1b3c479d9cec3ec6ae3a58917629d",
+  "one_liner": "AI가 쓴 코드를 교차 모델 리뷰로 통제하는 규칙 계층",
+  "problem": "에이전트가 쓴 코드를 리뷰하는 일 자체가 하나의 업무가 되고 있으며, 같은 모델 계열은 리뷰어가 될 수 없다.",
+  "features": [
+    "bash만 필요한 이식형 키트",
+    "교차 모델 리뷰 게이트",
+    "git 로그에 남는 판정"
+  ],
+  "source_quote": "rig-lite gives that job to a different model family: deterministic checks first, then a fail-closed cross-model verdict — it never merges, and it always explains itself.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

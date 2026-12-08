@@ -1,0 +1,19 @@
+{
+  "slug": "skyhook-io--radar",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:33:39.753Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d5686f84d65eda2ba311e8db6c3bfa6ee5bc30b1",
+  "one_liner": "AI 에이전트용 MCP 서버가 내장된 오픈소스 Kubernetes UI",
+  "problem": "없으면 클러스터에서 무엇이 왜 깨졌는지 kubectl 원시 출력으로 짐작해야 하고, AI 에이전트는 클러스터의 구조화된 뷰를 얻지 못합니다.",
+  "features": [
+    "이슈·토폴로지·이벤트 타임라인",
+    "AI 에이전트용 MCP 서버 내장",
+    "단일 바이너리 kubectl 플러그인"
+  ],
+  "source_quote": "Radar shows you what's broken in a Kubernetes cluster, why, and what changed: issues, topology, a timeline of events and resource changes, Helm, GitOps, traffic, audit, and upgrade impact.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

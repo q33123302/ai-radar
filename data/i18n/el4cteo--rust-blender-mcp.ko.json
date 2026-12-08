@@ -1,17 +1,17 @@
 {
-  "slug": "el4cteo-rust-blender-mcp",
+  "slug": "el4cteo--rust-blender-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:20:57.745Z",
+  "generated_at": "2026-12-08T06:34:17.910Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fdc89810b7d960dcd587251b38ef145efe0ca922",
-  "one_liner": "Rust로 만든 Blender MCP 서버로 AI가 빠르게 3D 제어",
-  "problem": "이것이 없으면 모델이 직접 Python을 작성해 Blender를 조작해야 해 느리고, 변경을 되돌리거나 롤백하기도 어렵다.",
+  "readme_sha": "7e48d7fba0c3a9a0947cddbca055c15c8e3e697b",
+  "one_liner": "Rust로 만든 Blender MCP 서버로 AI 에이전트가 Blender를 빠르게 조작",
+  "problem": "이것이 없으면 AI 에이전트가 즉석에서 Python을 작성해 Blender를 다뤄야 해 느리고 되돌리기도 어렵다.",
   "features": [
-    "모델링용 타입 지정 도구 26개",
-    "모든 변경은 한 번의 undo 단위",
-    "Python은 기본적으로 보호 실행"
+    "21개의 타입 지정 도구",
+    "모든 변경은 트랜잭션",
+    "백그라운드 다중 렌더"
   ],
-  "source_quote": "Blender MCP, in Rust. 20x faster tool calls.",
+  "source_quote": "**21 typed tools** for modelling, materials, UVs, baking, animation, rendering and export, so the model rarely has to write Python.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

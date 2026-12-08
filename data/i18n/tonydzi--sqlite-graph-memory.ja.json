@@ -1,0 +1,19 @@
+{
+  "slug": "tonydzi--sqlite-graph-memory",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:40:03.353Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "062e96020cc09223690dcecb0e3d3d4d84f35b9c",
+  "one_liner": "既存の Markdown ノートを [[wikilink]] グラフとして辿るエージェント記憶",
+  "problem": "なければ、単純なベクトル検索では wikilink でつながるノートを取りこぼし、別途メモリサービスが必要になる。",
+  "features": [
+    "wikilink を辿りグラフ化",
+    "SQLite ファイル1つ",
+    "LLM API キー不要"
+  ],
+  "source_quote": "Memory for Claude Code, Cursor and Codex over the markdown notes you already keep.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

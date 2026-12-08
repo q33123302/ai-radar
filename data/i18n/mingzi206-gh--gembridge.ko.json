@@ -1,0 +1,19 @@
+{
+  "slug": "mingzi206-gh--gembridge",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:39:48.645Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ce1c0d89c5cbcdc4d01608a750623944438a12a7",
+  "one_liner": "Gemini Web와 Claude Web을 HTTPS로 로컬 저장소에 연결",
+  "problem": "없으면 클라우드 AI 클라이언트가 로컬 저장소를 직접 다루지 못하고 권한과 스냅샷 관리가 분리됩니다.",
+  "features": [
+    "원격 MCP와 OAuth 2.1",
+    "루프백 전용 로컬 콘솔",
+    "자동 스냅샷과 롤백"
+  ],
+  "source_quote": "GemBridge is a local MCP server (`/mcp`, OAuth 2.1 + Bearer) and async task gateway (`/v1/*`, `/jobs`) that lets cloud AI clients like Gemini Web and Claude Web work directly on your local repositories over HTTPS.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "componentopierce--redec",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:40:44.563Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6f02e593a05f5feb30143bb73a71a8586530f786",
+  "one_liner": "x86/x64 Windows 바이너리를 병렬로 의사 C로 디컴파일",
+  "problem": "이것이 없으면 headless IDA와 Ghidra에 빠른 질문을 하려면 전체 분석을 기다려야 하고, 문자열 참조나 호출 관계 확인이 느리다.",
+  "features": [
+    "모든 함수 동시 디컴파일",
+    "Claude용 MCP 서버",
+    "평문 출력 CLI 스크립팅"
+  ],
+  "source_quote": "redec decompiles x86 and x64 Windows binaries to pseudo-C, every function at once, in seconds.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

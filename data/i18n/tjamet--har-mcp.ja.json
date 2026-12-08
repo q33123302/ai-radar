@@ -1,0 +1,19 @@
+{
+  "slug": "tjamet--har-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:39:20.267Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8d38575f98a31974e4d1f6e9a74ec3e360421a5a",
+  "one_liner": "HAR ファイルを解析・分析する MCP サーバー",
+  "problem": "これがないと、AI アシスタントは HAR に記録された通信を調査できず、リクエスト詳細の確認時に認証ヘッダーが露出する恐れがあります。",
+  "features": [
+    "ファイルや URL から HAR を読込",
+    "URL と HTTP メソッドを一覧",
+    "認証ヘッダーを自動で伏せ字"
+  ],
+  "source_quote": "A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) server for parsing and analyzing HAR (HTTP Archive) files.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

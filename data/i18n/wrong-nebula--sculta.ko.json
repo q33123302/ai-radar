@@ -1,0 +1,19 @@
+{
+  "slug": "wrong-nebula--sculta",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:33:23.918Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5f02f72ccb0407d20ade1bc140165fb61304cd7a",
+  "one_liner": "Blender를 대체하는 순수 Rust 헤드리스 3D 모델링 엔진",
+  "problem": "없으면 AI 에이전트가 953 MB 헤드리스 Blender를 취약한 bpy 스크립트로 다뤄야 하고, 콜드 스타트가 느리고 토큰 소모가 크다.",
+  "features": [
+    "선언형 Sculta-Pipe 언어",
+    "순수 Rust 워터타이트 CSG",
+    "GPU 없는 스튜디오 렌더러"
+  ],
+  "source_quote": "Sculta replaces headless Blender's 3D mesh modeling, boolean, and studio-preview workflow for AI agents with a single pure-Rust binary—trading the 953 MB desktop stack and brittle `bpy` scripting for a compact declarative pipe language (`Sculta-Pipe`), semantic edge/face selectors, strict-by-default manifold CSG booleans, transactional snapshots, and a built-in zero-GPU studio renderer.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

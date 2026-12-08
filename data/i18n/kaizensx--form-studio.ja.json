@@ -1,17 +1,17 @@
 {
   "slug": "kaizensx--form-studio",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:24:53.324Z",
+  "generated_at": "2026-12-08T06:38:47.057Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "2175c25d6106b8d45e4b86aa8609c2e400ff6052",
-  "one_liner": "指示するだけでAIエージェントが編集可能なパラメトリックCADを生成",
-  "problem": "これがなければ、言葉から編集可能なCADモデルを作るには手作業のモデリングと検証が必要になる。",
+  "readme_sha": "f90724fdeccecb24d240ef9aea80f0716f1b105d",
+  "one_liner": "説明するだけでAIが編集可能なパラメトリックCADを作成",
+  "problem": "これがなければ、説明文や写真、スケッチからパラメトリックCADにするには、モデリングコードを手書きするか手作業で建模するしかない。",
   "features": [
-    "言葉・写真・スケッチからCAD",
-    "毎リビジョンをソリッドで検証",
+    "文章・写真・スケッチ入力",
+    "ツリーをクリック、数値を変更",
     "STEP・メッシュ・スライサー出力"
   ],
-  "source_quote": "Form Studio is an open-source CAD studio for AI agents.",
+  "source_quote": "You describe a part. An AI agent writes it as parametric CAD, and Form Studio builds and checks it.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

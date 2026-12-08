@@ -1,0 +1,19 @@
+{
+  "slug": "tarek-zy--anti-slopware",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:42:06.484Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "aba9b90201d8725e55b48866735af073c8bcfe3c",
+  "one_liner": "清理 AI 生成代码中的冗余与死代码，并用你的测试证明行为未变",
+  "problem": "AI 快速写出的代码往往有重复函数、无用导入和深层嵌套，之后每次修改都得绕着这些填充物走。",
+  "features": [
+    "删除重复与死代码",
+    "简化逻辑并修正命名",
+    "跑测试验证行为不变"
+  ],
+  "source_quote": "anti-slopware improves the quality of that code, so the next fix or feature is easier to make.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

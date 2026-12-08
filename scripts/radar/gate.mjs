@@ -11,6 +11,7 @@
 import path from 'node:path';
 import { readJson, writeJson, DATA } from './lib.mjs';
 import { evaluate, assignTiers } from './gates.mjs';
+import { isNoise } from './denylist.mjs';
 
 const ENRICHED = path.join(DATA, 'enriched.json');
 const GATED = path.join(DATA, 'gated.json');
@@ -20,6 +21,27 @@ const GATED = path.join(DATA, 'gated.json');
   if (!src) {
     console.error('缺少 data/enriched.json，先跑 enrich.mjs');
     process.exit(1);
+  }
+
+  /**
+   * 噪音黑名单：抓取端的 kind 判定太松（tags 里有一个 mcp 就标 mcp-server），
+   * 语音识别、地缘政治大屏、金融数据 API 都会混进来。
+   * 在打分之前剔除，比事后从 registry 删更彻底 —— 它们连 tier 都不会拿到。
+   */
+  const beforeNoise = src.items?.length ?? 0;
+  if (Array.isArray(src.items)) {
+    const removed = [];
+    src.items = src.items.filter((x) => {
+      if (isNoise(x.repo?.full_name)) {
+        removed.push(x.repo.full_name);
+        return false;
+      }
+      return true;
+    });
+    if (removed.length) {
+      console.log(`黑名单剔除 ${removed.length} 个噪音：${removed.join(', ')}`);
+      console.log(`  ${beforeNoise} → ${src.items.length}`);
+    }
   }
 
   /**

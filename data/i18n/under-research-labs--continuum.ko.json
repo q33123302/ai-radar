@@ -1,15 +1,15 @@
 {
   "slug": "under-research-labs--continuum",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:23:59.610Z",
+  "generated_at": "2026-12-08T06:39:31.810Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6056aedb0833c6e7c0c5092ea844d7f24a639bae",
-  "one_liner": "장기 실행 AI 에이전트를 위한 검증 가능한 시맨틱 복구",
-  "problem": "장기 실행 에이전트가 중단되면 모든 작업을 처음부터 재생해 작업과 부작용이 중복되고 토큰이 낭비되며 의사결정이 사라진다.",
+  "readme_sha": "59af80f6ec4972bb0731606c4d1f2e56c4c28656",
+  "one_liner": "장기 실행 AI 에이전트를 위한 검증 가능한 의미론적 복구",
+  "problem": "에이전트가 중단되면 보통 처음부터 전부 재실행해 작업과 부작용이 중복되고 토큰이 낭비되며 결정이 사라진다.",
   "features": [
-    "대화 덤프가 아닌 시맨틱 체크포인트",
-    "중복 부작용 거부하는 멱등 원장",
-    "해시 체인 변조 방지 이벤트 로그"
+    "의미론적 체크포인트",
+    "멱등 작업 원장",
+    "해시 체인 변조 감지 로그"
   ],
   "source_quote": "CONTINUUM: Verifiable semantic recovery for long-running AI agents.",
   "quality": {

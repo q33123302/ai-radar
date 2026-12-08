@@ -1,17 +1,17 @@
 {
   "slug": "sumonrh--openseesstudio",
   "lang": "en",
-  "generated_at": "2026-12-06T06:27:39.885Z",
+  "generated_at": "2026-12-08T06:41:56.628Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "26a6f7f16b0bc61cddb4c4175fbba2d0920ed5bc",
-  "one_liner": "Desktop 3D modeling and analysis GUI for OpenSees",
-  "problem": "Without it, the OpenSees finite-element workflow lacks a unified desktop workspace.",
+  "readme_sha": "63edad9f69c2837e9f7c60d0acad721a32fbdb63",
+  "one_liner": "Desktop GUI wrapping OpenSeesPy for 3D modeling and analysis",
+  "problem": "Without it, OpenSees modeling, analysis and post-processing mean hand-writing scripts and stitching separate tools together.",
   "features": [
-    "3D modeling wizards",
-    "Static, modal, nonlinear analysis",
-    "AI-ready MCP server"
+    "3D modeling wizards, section libraries",
+    "Static, modal, pushover, time-history",
+    "MCP server for AI assistants"
   ],
-  "source_quote": "**OpenSees Studio** wraps **OpenSeesPy** in a fast, desktop-native engineering workspace built with Python and PySide6.",
+  "source_quote": "Modern 3D graphical modeler, structural analysis GUI, and AI-ready MCP server for OpenSees",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

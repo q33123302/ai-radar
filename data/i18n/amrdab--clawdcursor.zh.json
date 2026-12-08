@@ -1,0 +1,19 @@
+{
+  "slug": "amrdab--clawdcursor",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:34:43.560Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "545a5f70db5a59173e87c8f98e31c2ba92170fa4",
+  "one_liner": "为任意 AI 提供跨平台 GUI 控制的本地 MCP 服务器",
+  "problem": "当任务没有 API、CLI 或文件编辑可用时，AI 无法操作图形界面，只能停在这一步。",
+  "features": [
+    "按元素名称读取与操作",
+    "截图仅作最后手段",
+    "每次操作后回读验证"
+  ],
+  "source_quote": "The fallback execution layer: when there's no API, CLI or file edit for the job, your AI uses the screen through clawdcursor.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

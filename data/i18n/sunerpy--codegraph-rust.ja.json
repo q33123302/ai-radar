@@ -1,15 +1,15 @@
 {
   "slug": "sunerpy--codegraph-rust",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:24:37.950Z",
+  "generated_at": "2026-12-08T06:39:33.819Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1ec8d55c79a3d62d5bb71b85d7ea9d230367e1f1",
-  "one_liner": "開発者とエージェント向けの決定論的ローカルコード知識グラフ",
-  "problem": "これがないと、エージェントは繰り返しテキスト検索で構造を再発見する必要があり、開発者はシンボル・呼び出し・依存関係を一元的に照会できない。",
+  "readme_sha": "1d8363e7529136c0089a3bbd131039f694173cce",
+  "one_liner": "ソースツリーを決定的なローカル知識グラフに変換",
+  "problem": "これがないと、エージェントや開発者は繰り返しのテキスト検索でコード構造を再発見するしかなく、呼び出しや依存の記録も残らない。",
   "features": [
-    "シンボルと呼び出し",
-    "SQLite/FTS5検索",
-    "CLIとMCP"
+    "シンボルと呼び出しをグラフ化",
+    "SQLite/FTS5 検索",
+    "CLI・MCP・ブラウザ表示"
   ],
   "source_quote": "Deterministic code intelligence for agents and developers.",
   "quality": {

@@ -1,17 +1,17 @@
 {
   "slug": "anzy-renlab-ai--pronounce",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:22:10.173Z",
+  "generated_at": "2026-12-08T06:37:45.423Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ae5f46bac224cf8cc284c000615eb0027ad89366",
-  "one_liner": "Bash 1 行で開発者向け用語 2,000 語の発音を再生、読みの確定度付き",
-  "problem": "技術名の発音は人によってばらばらで、朝会や登壇で読み間違えやすい。無ければ推測するか、信頼できる出典を探すことになる。",
+  "readme_sha": "ef8e8f461d2584289c23a29ac35f45621f23d0c2",
+  "one_liner": "Bash コマンド1つで開発用語2,008件の読み方を再生し、定着度も表示",
+  "problem": "これがないと nginx や YAML などの読み方を推測するしかなく、会議や朝会で読み間違えやすい。",
   "features": [
-    "Bash 1 行で発音を再生",
-    "各項目に読みの確定度を表示",
-    "考案者の発音動画リンクも"
+    "say-it で用語を読み上げ",
+    "読み方の定着度を表示",
+    "考案者の音声出典を確認"
   ],
-  "source_quote": "One Bash command pronounces 2,000 developer jargon names, each tagged with how settled its reading is.",
+  "source_quote": "One Bash command pronounces 2,008 developer jargon names, each tagged with how settled its reading is.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

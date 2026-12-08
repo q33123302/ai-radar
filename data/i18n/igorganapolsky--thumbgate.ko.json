@@ -1,15 +1,15 @@
 {
   "slug": "igorganapolsky--thumbgate",
   "lang": "ko",
-  "generated_at": "2026-12-05T17:06:42.757Z",
+  "generated_at": "2026-12-08T06:39:00.913Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "38eae62fc859ee9b47c26e5b034cf27d74bf22dc",
-  "one_liner": "AI 코딩 에이전트의 도구 호출을 실행 전에 검사하고 위험한 작업을 거부",
-  "problem": "도구 호출 한 번이 잘못되면 디렉터리가 지워지거나 키가 유출되거나 깨진 코드가 푸시될 수 있습니다. 이것이 없으면 알아채기 전에 실행됩니다.",
+  "readme_sha": "99a4d5b865190566a21449fadfa0b1f1f26f1870",
+  "one_liner": "AI 에이전트의 도구 호출을 실행 전에 검사해 위험한 작업을 차단",
+  "problem": "도구 호출 한 번의 실수로 디렉터리가 사라지거나 키가 유출될 수 있습니다. 없으면 실행 전에 막을 수 없습니다.",
   "features": [
-    "위험한 명령 실행 차단",
-    "시크릿 유출 차단",
-    "로컬에서 동작"
+    "실행 전 위험 명령 차단",
+    "👎 피드백이 검사로",
+    "로컬 실행, 계정 불필요"
   ],
   "source_quote": "ThumbGate checks an AI coding agent's actions before they run.",
   "quality": {

@@ -1,17 +1,17 @@
 {
   "slug": "php-programmist--piwright",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:26:32.658Z",
+  "generated_at": "2026-12-08T06:41:24.743Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "f238fe719fb376f346e0d09c09c4e9fed889a967",
-  "one_liner": "pi 코딩 에이전트를 데스크톱 GUI로 감싸 채팅·칸반·에디터·터미널을 한 창에 모음.",
-  "problem": "이것이 없으면 pi는 명령줄에서 써야 하고, 채팅·작업 칸반·git 브랜치·편집이 각각 다른 도구로 흩어진다. PiWright는 이를 하나의 네이티브 앱으로 묶는다.",
+  "readme_sha": "4fdb64c6bbd9b3a829856b2f017727bb0457e63a",
+  "one_liner": "pi 코딩 에이전트용 데스크톱 GUI로 채팅·칸반·에디터·터미널을 한 창에 통합.",
+  "problem": "없으면 pi는 터미널에서만 동작하고 채팅, git 그래프, 에디터, 터미널이 각각 다른 도구로 흩어집니다.",
   "features": [
-    "스트리밍 AI 채팅과 도구 호출",
-    "에이전트 주도 칸반 작업",
-    "git 브랜치 그래프·에디터·터미널"
+    "스트리밍 채팅과 도구 호출 블록",
+    "에이전트 주도 칸반 보드",
+    "휴대폰 원격 접속과 Telegram 알림"
   ],
-  "source_quote": "turns pi into a full IDE-like workspace: AI chat, agent-driven kanban, git branch graph, Monaco editor, terminal and remote access from your phone — in one window.",
+  "source_quote": "**PiWright** is an open-source desktop GUI for the [pi coding agent](https://github.com/earendil-works/pi) — a native Windows and Linux app (Electron + React) that turns pi into a full IDE-like workspace: AI chat, agent-driven kanban, git branch graph, Monaco editor, terminal and remote access from your phone — in one window.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

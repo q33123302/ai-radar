@@ -1,17 +1,17 @@
 {
-  "slug": "el4cteo-rust-blender-mcp",
+  "slug": "el4cteo--rust-blender-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:20:57.744Z",
+  "generated_at": "2026-12-08T06:34:17.909Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fdc89810b7d960dcd587251b38ef145efe0ca922",
-  "one_liner": "Rust 製 Blender MCP サーバーで、AI から高速に 3D 操作",
-  "problem": "これがないと、モデルが自分で Python を書いて Blender を操作する必要があり、遅いうえ変更の取り消しやロールバックも難しい。",
+  "readme_sha": "7e48d7fba0c3a9a0947cddbca055c15c8e3e697b",
+  "one_liner": "Rust 製 Blender MCP サーバーで、AI エージェントが Blender を高速に操作できる",
+  "problem": "これがないと、AI エージェントはその場で Python を書いて Blender を動かすしかなく、遅くロールバックも難しい。",
   "features": [
-    "モデリング向け 26 の型付きツール",
-    "変更はすべて 1 回で undo 可能",
-    "Python は既定で保護付き実行"
+    "21 個の型付きツール",
+    "変更はすべてトランザクション",
+    "バックグラウンドで複数レンダー"
   ],
-  "source_quote": "Blender MCP, in Rust. 20x faster tool calls.",
+  "source_quote": "**21 typed tools** for modelling, materials, UVs, baking, animation, rendering and export, so the model rarely has to write Python.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

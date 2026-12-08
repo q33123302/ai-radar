@@ -1,0 +1,19 @@
+{
+  "slug": "gyoonus--deoptfuscator",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:34:42.072Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9266a7a0510a744ab71857a6b89931dfd77700de",
+  "one_liner": "Removes counter-based opaque predicates from Android apps",
+  "problem": "Without it, opaque predicates driven by static counter fields make control flow hard to analyze statically, forcing manual reconstruction.",
+  "features": [
+    "A proof for every removal",
+    "Redex pass, CLI and MCP server",
+    "Static only, APK never run"
+  ],
+  "source_quote": "opaque predicates driven by static counter fields",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

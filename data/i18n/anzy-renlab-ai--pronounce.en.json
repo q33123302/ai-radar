@@ -1,17 +1,17 @@
 {
   "slug": "anzy-renlab-ai--pronounce",
   "lang": "en",
-  "generated_at": "2026-12-06T06:22:10.172Z",
+  "generated_at": "2026-12-08T06:37:45.423Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ae5f46bac224cf8cc284c000615eb0027ad89366",
-  "one_liner": "Hear how to say 2,000 developer jargon terms, each tagged by how settled its reading is",
-  "problem": "Tech names get mispronounced in standups and talks. Without it you guess, or search without finding an authoritative source.",
+  "readme_sha": "ef8e8f461d2584289c23a29ac35f45621f23d0c2",
+  "one_liner": "One Bash command pronounces 2,008 developer jargon names, each tagged with how settled its reading is",
+  "problem": "Without it, developers guess at names like nginx or YAML and risk mispronouncing them in standups and talks.",
   "features": [
-    "One Bash command reads a term aloud",
-    "Every entry carries a confidence tag",
-    "Some entries link the creator saying it"
+    "say-it CLI speaks the term",
+    "Confidence tag on every entry",
+    "Links to the creator's own audio"
   ],
-  "source_quote": "One Bash command pronounces 2,000 developer jargon names, each tagged with how settled its reading is.",
+  "source_quote": "One Bash command pronounces 2,008 developer jargon names, each tagged with how settled its reading is.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

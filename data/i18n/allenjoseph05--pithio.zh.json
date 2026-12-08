@@ -1,17 +1,17 @@
 {
   "slug": "allenjoseph05--pithio",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:26:29.632Z",
+  "generated_at": "2026-12-08T06:40:38.679Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8ab3cfda05226825ae02c9dacdb6881ba091fff4",
-  "one_liner": "在模型读取前压缩AI编码agent的工具输出，减少token",
-  "problem": "agent要读的终端、API和网页输出往往很长，占用大量输入token；没有它，同样的答案要花更多token，日志类内容还更容易答错。",
+  "readme_sha": "67e28454d8fd815d7fa3e909b73c1ffe59431b0f",
+  "one_liner": "在模型读取前压缩终端、API 等工具输出，让 AI 代理少读 token。",
+  "problem": "不压缩的话，AI 编程代理要读入大量原始工具输出，白白消耗 token；而简单截断又会丢掉回答所需的细节。",
   "features": [
-    "缩短终端与仓库输出",
-    "标注省略内容并可回查",
-    "相同输入输出一致"
+    "本地压缩工具输出",
+    "保留关键细节",
+    "原文留存可回取"
   ],
-  "source_quote": "pithio shortens the text and data your agents read from terminals, APIs, web pages and connected tools, before the model reads it.",
+  "source_quote": "pithio shortens what your agents read from terminals, APIs, web pages and connected tools, before the model reads it.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

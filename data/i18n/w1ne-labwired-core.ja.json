@@ -1,0 +1,19 @@
+{
+  "slug": "w1ne-labwired-core",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:35:23.837Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9e6e74bb96f7b1a280af15858c745fca10e02692",
+  "one_liner": "未改変ファームウェアをブラウザやCIで実行するシミュレータ",
+  "problem": "これがなければ、未改変ファームウェアは実機でしか検証できず、混合信号回路やボードの挙動をCIやAIコーディングエージェントで再現できない。",
+  "features": [
+    "ブラウザでログイン不要実行",
+    "混合信号の協調シミュレーション",
+    "ターミナル・CI・AI対応"
+  ],
+  "source_quote": "Run unmodified ARM, RISC-V, and Xtensa firmware against modeled silicon, circuits, and boards — in your browser, terminal, CI, or AI coding agent.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

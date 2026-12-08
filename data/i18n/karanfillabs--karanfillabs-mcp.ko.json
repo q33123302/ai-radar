@@ -1,17 +1,17 @@
 {
   "slug": "karanfillabs--karanfillabs-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:27:14.065Z",
+  "generated_at": "2026-12-08T06:42:01.221Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "938e3957d3976c86c9cde3e61a261dfe96f760c0",
-  "one_liner": "이미지나 텍스트로 영화·TV 장면을 식별하는 MCP 서버",
-  "problem": "없으면 AI 에이전트가 Karanfil Labs의 비주얼 DNA와 영상 데이터를 직접 조회할 수 없습니다.",
+  "readme_sha": "36beef2baa5499b0c287a10d27a10ac167d552b4",
+  "one_liner": "Karanfil Labs의 54개 도구를 Claude와 Cursor에서 쓰는 MCP 서버",
+  "problem": "없으면 Claude, Cursor, Windsurf에서 Karanfil Labs의 실시간 API를 직접 호출할 수 없다.",
   "features": [
-    "이미지 장면 식별",
-    "텍스트 시각 검색",
-    "NLE·LUT 내보내기"
+    "MCP 도구 54개",
+    "API 키 하나로 11개 필러",
+    "24개 언어 지원"
   ],
-  "source_quote": "Identify exact movie/series episode & timestamp from a screenshot or URL.",
+  "source_quote": "Official **54-Tool Model Context Protocol (MCP)** server for **[Karanfil Labs](https://karanfillabs.com)** — connecting Claude, Cursor, Windsurf, Cline, and autonomous AI agents to **11 Intelligence Pillars and 73 Live Endpoints** across **24 native languages**.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

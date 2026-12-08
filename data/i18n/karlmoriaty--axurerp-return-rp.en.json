@@ -1,17 +1,17 @@
 {
   "slug": "karlmoriaty--axurerp-return-rp",
   "lang": "en",
-  "generated_at": "2026-12-05T17:05:39.799Z",
+  "generated_at": "2026-12-08T06:37:41.539Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "aaaf33380429f04f4cfa40d529a568efbd9b2a86",
-  "one_liner": "Turns screenshots, briefs, or RP/1 source into editable native .rp files.",
-  "problem": "Without it, AI output stays a mockup you cannot keep editing in Axure.",
+  "readme_sha": "12cdb09e60fc628fc048cb959523f7f4a35270fe",
+  "one_liner": "Turns screenshots, briefs or PRDs into editable native Axure .rp files.",
+  "problem": "Without it, you either rebuild every page by hand in Axure or end up with HTML and mockups you cannot keep editing.",
   "features": [
-    "Screenshot, brief, RP/1 to native .rp",
-    "Versionable RP/1 source, edit by layer",
-    "Structure checks plus browser verification"
+    "Native .rp, not HTML mockups",
+    "Versionable RP/1 text source",
+    "RP 9 and RP 11 parity"
   ],
-  "source_quote": "Turn a screenshot, a brief or RP/1 source into a native `.rp` you can keep editing, not another prototype screenshot.",
+  "source_quote": "Pages, components, variables and interactions live in a versionable RP/1 source file, then compile into a native project.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

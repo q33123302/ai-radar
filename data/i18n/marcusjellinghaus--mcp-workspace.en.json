@@ -1,15 +1,15 @@
 {
   "slug": "marcusjellinghaus--mcp-workspace",
   "lang": "en",
-  "generated_at": "2026-12-06T06:22:23.307Z",
+  "generated_at": "2026-12-08T06:37:51.668Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d0b4887e74ebb1457a63bf96bf5b6d6599690988",
-  "one_liner": "MCP server giving AI assistants sandboxed file system tools inside a project directory",
-  "problem": "Without it, AI assistants cannot read or write local project files, forcing manual copy-paste with no control over what they touch.",
+  "readme_sha": "218ebb965b1a3d0ff45ac69c8e9241472133e32b",
+  "one_liner": "MCP server giving AI assistants file and git tools confined to a project directory",
+  "problem": "Without it, AI assistants have no controlled way to read or modify files inside your local project directory.",
   "features": [
-    "Read, write, exact-match edits",
-    "Paths confined to project directory",
-    "Blocks .git and gitignored paths"
+    "Read, write, edit, delete files",
+    "Paths confined to project dir",
+    "Refuses .git and ignored paths"
   ],
   "source_quote": "A simple Model Context Protocol (MCP) server providing file system operations.",
   "quality": {

@@ -1,0 +1,19 @@
+{
+  "slug": "tarek-zy--anti-slopware",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:42:06.485Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "aba9b90201d8725e55b48866735af073c8bcfe3c",
+  "one_liner": "AI生成コードの重複と無駄を除去し、自分のテストで挙動不変を証明",
+  "problem": "AIが速く書いたコードは重複した関数や未使用のimport、深いネストだらけで、以降の変更がその分だけ難しくなる。",
+  "features": [
+    "重複とデッドコードを削除",
+    "ロジックを簡素化し命名修正",
+    "テストで挙動不変を検証"
+  ],
+  "source_quote": "anti-slopware improves the quality of that code, so the next fix or feature is easier to make.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

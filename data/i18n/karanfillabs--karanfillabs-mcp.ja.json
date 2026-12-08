@@ -1,17 +1,17 @@
 {
   "slug": "karanfillabs--karanfillabs-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:27:14.064Z",
+  "generated_at": "2026-12-08T06:42:01.221Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "938e3957d3976c86c9cde3e61a261dfe96f760c0",
-  "one_liner": "画像やテキストから映画・TV場面を特定するMCPサーバー",
-  "problem": "ない場合、AIエージェントはKaranfil Labsの視覚DNAや映像データを直接検索できません。",
+  "readme_sha": "36beef2baa5499b0c287a10d27a10ac167d552b4",
+  "one_liner": "Karanfil Labs の54ツールを Claude や Cursor から使える MCP サーバー",
+  "problem": "これがないと、Claude や Cursor、Windsurf から Karanfil Labs の API を直接呼び出せない。",
   "features": [
-    "画像から場面特定",
-    "テキスト視覚検索",
-    "NLE・LUT出力"
+    "54 の MCP ツール",
+    "11 ピラーを1キーで",
+    "24 言語に対応"
   ],
-  "source_quote": "Identify exact movie/series episode & timestamp from a screenshot or URL.",
+  "source_quote": "Official **54-Tool Model Context Protocol (MCP)** server for **[Karanfil Labs](https://karanfillabs.com)** — connecting Claude, Cursor, Windsurf, Cline, and autonomous AI agents to **11 Intelligence Pillars and 73 Live Endpoints** across **24 native languages**.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

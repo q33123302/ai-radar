@@ -1,15 +1,15 @@
 {
   "slug": "jankutschera--theonotes",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:26:41.869Z",
+  "generated_at": "2026-12-08T06:41:45.960Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "c4df7074145d38ac31a3ffbff3e31c64d5101b4f",
-  "one_liner": "开源 Markdown 笔记应用，覆盖 Apple 多设备，内置 Claude MCP 服务器",
-  "problem": "Apple Notes 与 Obsidian 不开源，笔记也不是按你输入的 Markdown 原样存储。没有它，就难以在 Apple 设备间保留纯 Markdown 笔记，也无法让 Claude 直接读写本地笔记库。",
+  "readme_sha": "f34b81e06b1717f9401edc82601515241c604b68",
+  "one_liner": "开源Markdown笔记应用，支持苹果多设备，内置MCP服务器供Claude读写。",
+  "problem": "没有它，笔记会被锁在私有格式的应用里，Mac、iPhone、iPad 与 Apple Watch 之间也缺少统一的 Markdown 笔记库，Claude 更无法直接读写你的笔记。",
   "features": [
-    "笔记按 Markdown 原样存储",
-    "自己的 iCloud 账户同步",
-    "theonotes mcp-server 供 Claude 读写"
+    "按输入原样存Markdown",
+    "走自己的iCloud同步",
+    "内置MCP服务器供Claude"
   ],
   "source_quote": "Theo Notes is a notes app that stores every note as Markdown, exactly as you typed it.",
   "quality": {

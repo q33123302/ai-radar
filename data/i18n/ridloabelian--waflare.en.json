@@ -1,0 +1,19 @@
+{
+  "slug": "ridloabelian--waflare",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:40:21.036Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "551080b2213bb74faa717cb6882d017e2148a4fb",
+  "one_liner": "One edge Worker unifying WhatsApp gateway, CRM, MCP and voice",
+  "problem": "Without it you would glue together separate bots for WhatsApp webhooks, MCP servers, CRM inboxes, Whisper transcription, AI failover and key-transparency auditing. Waflare runs every capability inside one unified edge worker that deploys to Cloudflare Workers and also runs natively on local Node.js 22+ with zero build steps.",
+  "features": [
+    "28-tool dual-mode MCP server",
+    "CRM inbox with 24h window",
+    "Whisper STT and Opus TTS"
+  ],
+  "source_quote": "Instead of gluing together separate bots for WhatsApp webhooks, MCP servers, CRM inboxes, Whisper voice transcription, AI failover, Cloudflare ChatOps, and E2EE Key Transparency auditing, **`waflare`** runs every capability inside **one unified edge worker** that deploys to Cloudflare Workers **and** runs natively on local Node.js 22+ (`--experimental-strip-types`) with zero build steps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

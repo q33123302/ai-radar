@@ -1,0 +1,19 @@
+{
+  "slug": "marcuspat--turbo-flow",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:35:33.527Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2a3ff57d0fb1b3c479d9cec3ec6ae3a58917629d",
+  "one_liner": "AI が書いたコードを別モデル系列のレビューで統治するルール層",
+  "problem": "エージェントが書いたコードのレビュー自体が一つの仕事になりつつあり、同じモデル系列はレビューを担当できない。",
+  "features": [
+    "bash だけで動く portable kit",
+    "別系列モデルのレビューゲート",
+    "判定は git ログに記録"
+  ],
+  "source_quote": "rig-lite gives that job to a different model family: deterministic checks first, then a fail-closed cross-model verdict — it never merges, and it always explains itself.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

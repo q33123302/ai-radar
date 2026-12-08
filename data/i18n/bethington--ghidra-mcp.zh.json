@@ -1,0 +1,19 @@
+{
+  "slug": "bethington--ghidra-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:33:29.983Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ad199a8f09d1e0ddb8cb0857d4e75645453ea854",
+  "one_liner": "用 MCP 把 Ghidra 逆向能力桥接给 AI 客户端，含 219 个工具",
+  "problem": "没有它，AI 工具无法直接驱动 Ghidra 的逆向分析能力，只能靠人工在 Ghidra 里操作。它由 Ghidra 内提供 HTTP 服务的扩展和 AI 客户端连接的 MCP 桥接两部分组成。",
+  "features": [
+    "Ghidra 扩展提供 HTTP 服务",
+    "219 个 MCP 工具",
+    "P-code 仿真与调试器集成"
+  ],
+  "source_quote": "A production-ready Model Context Protocol (MCP) server that bridges Ghidra's powerful reverse engineering capabilities with modern AI tools and automation frameworks.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

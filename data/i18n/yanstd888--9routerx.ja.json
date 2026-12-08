@@ -1,17 +1,17 @@
 {
   "slug": "yanstd888--9routerx",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:01:52.293Z",
+  "generated_at": "2026-12-08T06:34:59.464Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "be25b8f241df538915336716a2776bd403b3f49f",
-  "one_liner": "単一GoバイナリのAIゲートウェイ。OpenAI/Anthropic互換でトークン20〜40%削減",
-  "problem": "これがないと、サブスクの分散・上流のレート制限・トークン課金の肥大化・CLI文脈の膨張がクライアントごとの対処に留まる。本ツールはゲートウェイ層でローカルに解決する。",
+  "readme_sha": "6061f1da596be88c04c9bb0b548284c6f78f69b9",
+  "one_liner": "単一バイナリの自ホストLLMゲートウェイでトークンを節約",
+  "problem": "なければ、複数プロバイダーの接続とフェイルオーバーを自前で構築し、ツール出力のトークン消費も増える。",
   "features": [
-    "単一バイナリのGoゲートウェイ",
-    "サブスク→格安→無料のフェイルオーバー",
-    "セマンティックキャッシュと鍵別管理"
+    "Go単一バイナリで導入",
+    "多段自動フェイルオーバー",
+    "ツール出力を20–40%節約"
   ],
-  "source_quote": "High-performance local AI gateway and OpenAI/Anthropic-compatible LLM router compiled into a single Go binary.",
+  "source_quote": "It exposes Chat Completions, Anthropic Messages, Responses, embeddings, model catalogs, Ollama-compatible chat, MCP, and A2A routes.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "delures--revit-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:41:40.077Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6f97155a3d12a402a4033bc46d66ccad506bc923",
+  "one_liner": "AI クライアントが MCP で Revit を操作する C# サーバー",
+  "problem": "これがないと、AI クライアントは実行中の Revit セッションでモデルを読み、要素を作成し、干渉を確認し、C# コードを実行できません。",
+  "features": [
+    "モデルを読む",
+    "要素作成と衝突確認",
+    "任意の C# 実行"
+  ],
+  "source_quote": "It lets an AI agent (Claude Desktop, Claude Code, Cursor, Antigravity, VS Code, OpenCode and other MCP clients) read the model, create elements, check clashes and run arbitrary C# code inside a running Revit session.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

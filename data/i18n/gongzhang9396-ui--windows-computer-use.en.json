@@ -1,0 +1,19 @@
+{
+  "slug": "gongzhang9396-ui--windows-computer-use",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:41:38.618Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fc37c07aa62bb3557e8e6ac931be72a43aba2b3d",
+  "one_liner": "Lightweight Windows desktop automation MCP engine using semantic + visual grounding",
+  "problem": "Typical computer-use agents send a full-resolution screenshot on every click and guess raw pixel coordinates, which blows out context within 10 steps on heavyweight desktop apps and drifts under 125%/150% DPI scaling.",
+  "features": [
+    "Hybrid semantic + visual grounding",
+    "Native WinRT OCR",
+    "Zero-OpenCV icon matching"
+  ],
+  "source_quote": "Lightweight, precise, context-efficient Windows desktop automation MCP engine.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

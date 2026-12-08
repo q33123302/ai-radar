@@ -1,0 +1,19 @@
+{
+  "slug": "yakiooo--eda-diff-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:39:18.615Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4e846e972b016a357c7ece602b410d2f4db675c4",
+  "one_liner": ".eprj3 프로젝트 두 버전을 비교해 구조화 ECO diff와 고위험 변경 경고 출력",
+  "problem": "AI 개정 후에는 네트리스트와 BOM이 매번 달라질 수 있어 수백 개 부품을 수작업으로 대조하기 어렵고, 독립적인 버전 검토 도구도 없다.",
+  "features": [
+    "부품·네트·적층 구조 diff",
+    "고위험 변경 자동 표시",
+    "변경 사항 자연어 설명"
+  ],
+  "source_quote": "给 `.eprj3` 工程做 git diff：输入两个版本，输出结构化 ECO 报告 + 高风险变更告警。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

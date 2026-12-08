@@ -1,0 +1,19 @@
+{
+  "slug": "signal8ai--signal8-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:38:21.441Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9a160c988a504efaef3c200cbbb8858d539e74ff",
+  "one_liner": "AIエージェントにSEC書類・インサイダー・議会取引データを提供するMCPサーバー",
+  "problem": "これがないと、ClaudeやChatGPT、CursorからSEC EDGAR書類、Form 4、STOCK Act取引を直接照会できない。",
+  "features": [
+    "132の読み取り専用ツール",
+    "SEC・Form 4・13F・議会取引",
+    "ホスト版またはnpxでローカル実行"
+  ],
+  "source_quote": "MCP server for SEC filings, insider trading (Form 4) and congressional (STOCK Act) trades data, for Claude, ChatGPT and Cursor.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

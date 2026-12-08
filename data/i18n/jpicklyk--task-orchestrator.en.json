@@ -1,0 +1,19 @@
+{
+  "slug": "jpicklyk--task-orchestrator",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:35:15.242Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e9b0064c271693c683bcf8b406542a556eeeb8c8",
+  "one_liner": "Server-enforced task workflow and quality gates for AI agents",
+  "problem": "Prompts can't guarantee required docs exist, dependencies are ordered, or who made each change. These structural concerns need to live in the server, not the prompt.",
+  "features": [
+    "Persistent work item graph",
+    "Server blocks failed gates",
+    "Actor attribution on changes"
+  ],
+  "source_quote": "Task Orchestrator is an [MCP server](https://modelcontextprotocol.io) that gives AI coding agents a persistent work item graph with quality gates enforced by the server, not the prompt.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

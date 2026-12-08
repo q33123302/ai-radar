@@ -1,0 +1,19 @@
+{
+  "slug": "cognitohazard--ltspice-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:36:31.351Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fdcdfda5e770378e36b26b37ed4750081618dcfe",
+  "one_liner": "AIがMCP経由でSPICE回路を設計・シミュレーション・解析",
+  "problem": "これがないと、AIはLTspiceやngspiceで回路をシミュレーションしたり、LTspiceの回路図を編集したりできない。",
+  "features": [
+    "1回の呼び出しで各種解析",
+    "利得・ノイズ・歪みを測定",
+    "対話的な波形表示と回路図編集"
+  ],
+  "source_quote": "ltspice-mcp is an MCP server for circuit simulation with LTspice and ngspice.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

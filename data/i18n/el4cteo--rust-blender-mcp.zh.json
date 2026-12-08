@@ -1,17 +1,17 @@
 {
-  "slug": "el4cteo-rust-blender-mcp",
+  "slug": "el4cteo--rust-blender-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:20:57.742Z",
+  "generated_at": "2026-12-08T06:34:17.908Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fdc89810b7d960dcd587251b38ef145efe0ca922",
-  "one_liner": "用 Rust 实现的 Blender MCP 服务，让 AI 客户端高速操控 Blender",
-  "problem": "没有它，模型只能自己写 Python 脚本操作 Blender，速度慢，改动也难以撤销和回滚。",
+  "readme_sha": "7e48d7fba0c3a9a0947cddbca055c15c8e3e697b",
+  "one_liner": "用 Rust 写的 Blender MCP 服务器，让 AI 代理快速操控 Blender",
+  "problem": "没有它，AI 代理只能靠模型现写 Python 来操作 Blender，调用慢，改动也难以撤销。",
   "features": [
-    "26 个类型化工具覆盖建模渲染",
-    "每次改动即事务，失败可回滚",
-    "默认受控执行 Python 脚本"
+    "21 个类型化工具",
+    "每次改动即事务可回滚",
+    "后台渲染多相机多通道"
   ],
-  "source_quote": "Blender MCP, in Rust. 20x faster tool calls.",
+  "source_quote": "**21 typed tools** for modelling, materials, UVs, baking, animation, rendering and export, so the model rarely has to write Python.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

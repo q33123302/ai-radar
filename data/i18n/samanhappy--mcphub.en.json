@@ -1,15 +1,15 @@
 {
   "slug": "samanhappy--mcphub",
   "lang": "en",
-  "generated_at": "2026-12-06T06:17:58.851Z",
+  "generated_at": "2026-12-08T06:33:46.975Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "eecfb27d796b6779c710540c2c75ffcf370e900a",
-  "one_liner": "Self-hosted MCP gateway and control plane to connect, route, and govern MCP servers.",
-  "problem": "Without it, every AI client has to be wired to each MCP server separately, and access control, credentials, and health monitoring stay scattered across setups.",
+  "readme_sha": "0d48f2c934c05ed09c0b5d8b23ba22a0de70e444",
+  "one_liner": "A self-hosted gateway and control plane that connects, routes, and governs MCP servers for AI clients.",
+  "problem": "Without it, every AI client has to configure and authenticate each MCP server separately, so capabilities stay scattered and access is hard to govern.",
   "features": [
-    "Stable MCP endpoints",
-    "Groups and smart routing",
-    "OAuth and per-user keys"
+    "Unified gateway endpoints",
+    "Smart routing and Code Mode",
+    "OAuth and per-user credentials"
   ],
   "source_quote": "MCPHub provides a unified control point between AI clients and MCP servers.",
   "quality": {

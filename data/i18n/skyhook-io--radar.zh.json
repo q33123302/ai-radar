@@ -1,0 +1,19 @@
+{
+  "slug": "skyhook-io--radar",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:33:39.751Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d5686f84d65eda2ba311e8db6c3bfa6ee5bc30b1",
+  "one_liner": "开源 Kubernetes UI，内置 MCP 服务器供 AI 代理读取集群数据",
+  "problem": "集群出问题时，很难快速看清哪里坏了、为什么坏、最近改了什么。没有它，只能从 kubectl 原始输出里逐个拼线索，AI 代理也拿不到集群的结构化视图。",
+  "features": [
+    "问题、拓扑、事件时间线一览",
+    "内置 MCP 服务器供 AI 代理",
+    "单二进制，可作 kubectl 插件"
+  ],
+  "source_quote": "Radar shows you what's broken in a Kubernetes cluster, why, and what changed: issues, topology, a timeline of events and resource changes, Helm, GitOps, traffic, audit, and upgrade impact.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

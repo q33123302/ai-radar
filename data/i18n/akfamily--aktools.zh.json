@@ -1,0 +1,19 @@
+{
+  "slug": "akfamily--aktools",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:34:02.963Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ea6ea19a457ad9aa4cbaea13c91c4fd67c543bb7",
+  "one_liner": "把 AKShare 财经数据封装成 HTTP API 与 MCP 服务",
+  "problem": "没有它，AKShare 的接口只能在 Python 里调用，非 Python 语言取数不便，AI 助手也无法自行查找接口并取回数据。",
+  "features": [
+    "一行命令启动 HTTP API",
+    "AI 助手内自然语言取数",
+    "任意编程语言按网址调用"
+  ],
+  "source_quote": "AKTools exposes [AKShare](https://github.com/akfamily/akshare)'s financial data as an HTTP API and an MCP server, so you can fetch it from any programming language or AI assistant.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

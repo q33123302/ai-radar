@@ -1,15 +1,15 @@
 {
   "slug": "alex09x--kyb",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:21:52.890Z",
+  "generated_at": "2026-12-08T06:37:33.781Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6c59aee6b6a43f98b448d41c6b3c7beb27f83d2a",
-  "one_liner": "AI 에이전트 플릿을 위한 git 기반 검색 가능한 공유 메모리",
-  "problem": "이것이 없으면 에이전트는 세션 사이에 모든 것을 잊고 같은 인프라를 반복해서 재발견하며, 장애 교훈은 컨텍스트 윈도가 닫히면 사라진다.",
+  "readme_sha": "5e913b4e0a54573a39faf7084bc7527806653780",
+  "one_liner": "AI 에이전트 함대를 위한 Git 기반 영구 공유 메모리",
+  "problem": "없으면 AI 에이전트가 세션 사이에 모든 것을 잊고, 여러 머신의 에이전트가 같은 인프라를 반복 재발견하며, 장애 교훈도 컨텍스트가 닫히면 사라집니다.",
   "features": [
-    "git이 유일한 원본, DB 없음",
-    "전체 이력 하이브리드 검색",
-    "장애·작업 아카이브 추적"
+    "Git 지식 베이스",
+    "하이브리드 검색",
+    "장애·작업 추적"
   ],
   "source_quote": "A git-backed, searchable knowledge base and incident tracker for fleets of AI agents.",
   "quality": {

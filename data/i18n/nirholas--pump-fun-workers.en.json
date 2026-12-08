@@ -1,0 +1,19 @@
+{
+  "slug": "nirholas--pump-fun-workers",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:39:58.806Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f285c05fc4517a93bdc9464f9e1ac1c5aef3e6e2",
+  "one_liner": "Cloudflare Worker serving read-only pump.fun token data to AI agents over MCP",
+  "problem": "Without it, AI agents have no stateless MCP endpoint for pump.fun token and on-chain bonding-curve data, so each client must build and validate its own.",
+  "features": [
+    "10 read-only tools",
+    "Stateless, no sessions",
+    "Every argument validated"
+  ],
+  "source_quote": "A Cloudflare Worker that implements the [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#streamable-http) transport for AI agents to read pump.fun data on Solana.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

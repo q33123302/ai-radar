@@ -1,0 +1,19 @@
+{
+  "slug": "akfamily--aktools",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:34:02.965Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ea6ea19a457ad9aa4cbaea13c91c4fd67c543bb7",
+  "one_liner": "AKShareの金融データをHTTP APIとMCPで公開",
+  "problem": "これがないと、AKShareのデータはPythonからしか取得できず、AIアシスタントが自分でインターフェースを探してデータを取ることもできない。",
+  "features": [
+    "コマンド1行でHTTP API起動",
+    "AIアシスタントから自然言語で取得",
+    "任意の言語からURLで呼び出し"
+  ],
+  "source_quote": "AKTools exposes [AKShare](https://github.com/akfamily/akshare)'s financial data as an HTTP API and an MCP server, so you can fetch it from any programming language or AI assistant.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

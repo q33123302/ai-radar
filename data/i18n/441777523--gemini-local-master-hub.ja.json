@@ -1,17 +1,17 @@
 {
   "slug": "441777523--gemini-local-master-hub",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:24:37.522Z",
+  "generated_at": "2026-12-08T06:37:04.658Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1452787bbee13414736499c0f5ae5db811442dc6",
-  "one_liner": "Gemini Web/Desktop に 47 のローカル MCP ツールを提供",
-  "problem": "これがないと Gemini ウェブ版はクラウド会話のままで、ディスク上のコードを読めず、スクリプトや PowerShell も実行できず、ブラウザのエラーも見えず、デスクトップソフトも操作できない。",
+  "readme_sha": "8a83e698531e144e34d8a197df1618af28175f7b",
+  "one_liner": "Gemini ウェブ/デスクトップを48ツールのローカル開発エージェントに",
+  "problem": "なければ Gemini はクラウド上のチャットのままで、ローカルコードの読み取りもスクリプト実行もブラウザやデスクトップの操作もできない。",
   "features": [
-    "ローカルコードの読み書きと一括検索",
-    "Shell 不要の Node/Python 実行",
-    "デュアルブラウザとデスクトップ自動化"
+    "48個のローカルツール",
+    "マルチエージェントに委任",
+    "ブラウザ/デスクトップ操作"
   ],
-  "source_quote": "把 Gemini 网页版 / 桌面端直接变成「本机 Antigravity（反重力）级全能开发代理 + Windows 电脑中控大脑」",
+  "source_quote": "把 Gemini 网页版 / 桌面端直接变成「本机 Antigravity（反重力）级全能开发代理 + Windows 电脑中控大脑」——48 个本地工具，既能自己写代码、跑 Node/Python 脚本、控双栈浏览器与桌面软件，也能当总指挥把活派给你电脑里自己选定的任意 AI 智能体。",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

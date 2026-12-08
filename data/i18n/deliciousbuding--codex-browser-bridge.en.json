@@ -1,0 +1,19 @@
+{
+  "slug": "deliciousbuding--codex-browser-bridge",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:39:00.062Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "78a46ea670587a2990bd75229d3b9698d5b243a6",
+  "one_liner": "MCP server and CLI that reuse local Codex browser and computer runtimes",
+  "problem": "Without it, tools like Claude Code and Cursor cannot reuse an already installed Codex Browser Use or Computer Use runtime.",
+  "features": [
+    "Reuse Browser Use runtime",
+    "Reach Computer Use desktop",
+    "MCP and CLI entries"
+  ],
+  "source_quote": "MCP server and CLI for reusing the installed Codex **Browser Use** (`node_repl`) and **Computer Use** (`cua_repl`) runtimes from Claude Code, Antigravity, Cursor, OpenClaw, Hermes Agent, and shell scripts.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

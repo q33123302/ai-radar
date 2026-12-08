@@ -1,15 +1,15 @@
 {
   "slug": "paiml--paiml-mcp-agent-toolkit",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:20:23.473Z",
+  "generated_at": "2026-12-08T06:35:40.287Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8d26dad9ca23d91918fa4b5900e7a0cc1152bd07",
-  "one_liner": "コードベースのAIコンテキストをゼロ設定で生成",
-  "problem": "これがないと、LLM向けコンテキストを手作業で用意する必要があり、技術的負債やテスト品質を一律に測れない。",
+  "readme_sha": "67abf5b888f8f9f13903a642e8add70e7a29c706",
+  "one_liner": "任意のコードベースにゼロ設定でAIコンテキストを生成",
+  "problem": "これがないと、LLM向けのコンテキストを手作業で整える必要があり、技術的負債を定量評価できない。",
   "features": [
-    "ゼロ設定のコンテキスト生成",
-    "技術的負債の採点",
-    "MCPサーバーと品質ゲート"
+    "ゼロ設定でコンテキスト生成",
+    "A+〜Fの技術的負債評価",
+    "20ツールのMCPサーバー"
   ],
   "source_quote": "Zero-configuration AI context generation for any codebase",
   "quality": {

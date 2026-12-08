@@ -1,0 +1,19 @@
+{
+  "slug": "yakiooo--eda-diff-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:39:18.613Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4e846e972b016a357c7ece602b410d2f4db675c4",
+  "one_liner": "Structured ECO diff and high-risk change review for .eprj3 EDA projects",
+  "problem": "After AI-assisted revisions, netlists and BOMs can differ every time, so checking hundreds of components by hand is impractical and no standalone version-review tool exists.",
+  "features": [
+    "Component, net, stackup diff",
+    "Flags high-risk changes",
+    "Plain-language explanations"
+  ],
+  "source_quote": "给 `.eprj3` 工程做 git diff：输入两个版本，输出结构化 ECO 报告 + 高风险变更告警。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

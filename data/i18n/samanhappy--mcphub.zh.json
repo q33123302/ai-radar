@@ -1,15 +1,15 @@
 {
   "slug": "samanhappy--mcphub",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:17:58.851Z",
+  "generated_at": "2026-12-08T06:33:46.974Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "eecfb27d796b6779c710540c2c75ffcf370e900a",
-  "one_liner": "自托管的 MCP 网关与控制面，统一连接、路由和管控 MCP 服务器。",
-  "problem": "没有它，每个 AI 客户端都要单独连接各个 MCP 服务器，访问控制、凭据和运行状态分散在多处，难以统一管理。",
+  "readme_sha": "0d48f2c934c05ed09c0b5d8b23ba22a0de70e444",
+  "one_liner": "为 AI 客户端与 MCP 服务器提供统一网关，集中连接、路由与访问控制。",
+  "problem": "没有它，每个 AI 客户端都要单独配置和鉴权各自的 MCP 服务器，能力分散、访问难以管控，运行状态也无法集中查看。",
   "features": [
-    "统一网关稳定端点",
-    "分组与智能路由",
-    "OAuth 与按用户凭据"
+    "统一网关与稳定端点",
+    "智能路由与代码模式",
+    "OAuth 与按用户凭证"
   ],
   "source_quote": "MCPHub provides a unified control point between AI clients and MCP servers.",
   "quality": {

@@ -1,17 +1,17 @@
 {
   "slug": "capture0x--redwitness",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:03:25.541Z",
+  "generated_at": "2026-12-08T06:35:51.073Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5c851c0d63dafd7cfc620b95e8ba90f0c27d139e",
-  "one_liner": "LLM アプリ・RAG・エージェント向け AI ペネトレーションテスト",
-  "problem": "これがないと、チャットボット・RAG・AI エージェントのプロンプトインジェクションやジェイルブレイク、データ漏えいを手作業で探すしかなく、再現と証拠提示が難しい。",
+  "readme_sha": "9a54fdd6d7aac9a8e91f473333c37a86b48c2267",
+  "one_liner": "LLM アプリのプロンプトインジェクション等を検出するAIペネトレーションテスト基盤",
+  "problem": "これがなければ、チャットボットや RAG、AI エージェントにおけるプロンプトインジェクション、脱獄、データ漏洩を体系的に検証できない。",
   "features": [
-    "署名済みスコープで制限",
-    "逐語証拠とリプレイ検証",
-    "顧客向けレポートを出力"
+    "署名付きスコープ",
+    "リプレイで検証",
+    "提出可能なレポート"
   ],
-  "source_quote": "AI penetration testing platform for LLM applications",
+  "source_quote": "Find prompt injection, jailbreaks, system prompt leaks, data exfiltration and tool abuse in chatbots, RAG pipelines and AI agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

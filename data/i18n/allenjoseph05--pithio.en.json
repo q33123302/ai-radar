@@ -1,17 +1,17 @@
 {
   "slug": "allenjoseph05--pithio",
   "lang": "en",
-  "generated_at": "2026-12-06T06:26:29.633Z",
+  "generated_at": "2026-12-08T06:40:38.680Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8ab3cfda05226825ae02c9dacdb6881ba091fff4",
-  "one_liner": "Locally compresses tool output before AI agents read it, cutting tokens",
-  "problem": "Agents read long terminal, API and web output, which consumes input tokens; without it, the same answers cost more tokens and logs are answered less accurately.",
+  "readme_sha": "67e28454d8fd815d7fa3e909b73c1ffe59431b0f",
+  "one_liner": "Compresses what AI agents read from terminals, APIs and tools before the model sees it.",
+  "problem": "Without it, agents read large raw tool outputs and spend tokens on irrelevant text; trimming outright loses details the question needs.",
   "features": [
-    "Shortens terminal and repo output",
-    "Notes what was left out",
-    "Same input, same output"
+    "Local compression",
+    "Keeps key details",
+    "Full original stored"
   ],
-  "source_quote": "pithio shortens the text and data your agents read from terminals, APIs, web pages and connected tools, before the model reads it.",
+  "source_quote": "pithio shortens what your agents read from terminals, APIs, web pages and connected tools, before the model reads it.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

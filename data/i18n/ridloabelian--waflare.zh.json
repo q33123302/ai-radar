@@ -1,0 +1,19 @@
+{
+  "slug": "ridloabelian--waflare",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:40:21.035Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "551080b2213bb74faa717cb6882d017e2148a4fb",
+  "one_liner": "把 WhatsApp 网关、CRM、MCP 与语音并入单一边缘 Worker",
+  "problem": "没有它，就得为 WhatsApp webhook、MCP 服务器、CRM 收件箱、Whisper 语音转写和 AI 故障转移分别拼接独立机器人。它把这些能力收进一个统一边缘 Worker，同一份代码既可部署到 Cloudflare Workers，也能在本地 Node.js 22+ 原生运行。",
+  "features": [
+    "28 工具双模式 MCP 服务器",
+    "CRM 收件箱与 24h 窗口",
+    "Whisper 语音转写与 TTS"
+  ],
+  "source_quote": "Instead of gluing together separate bots for WhatsApp webhooks, MCP servers, CRM inboxes, Whisper voice transcription, AI failover, Cloudflare ChatOps, and E2EE Key Transparency auditing, **`waflare`** runs every capability inside **one unified edge worker** that deploys to Cloudflare Workers **and** runs natively on local Node.js 22+ (`--experimental-strip-types`) with zero build steps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

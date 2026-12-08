@@ -1,15 +1,15 @@
 {
   "slug": "akzar1el--mcp-trendpulse",
   "lang": "en",
-  "generated_at": "2026-12-06T06:23:48.014Z",
+  "generated_at": "2026-12-08T06:39:32.510Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ba66532747f1a6a241ce6d9676e0e7f353f75c64",
-  "one_liner": "Python MCP server combining Google News and Google Trends for research.",
-  "problem": "Without it, MCP clients cannot inspect current news and search-interest trends or compare keyword momentum within one research workflow.",
+  "readme_sha": "7d406f5447aaa825ba36c2b899bf93904b9f786f",
+  "one_liner": "MCP server combining Google News and Google Trends for news and search-interest research.",
+  "problem": "Without it, you must gather Google News and Google Trends data separately, making it hard to combine current-news context with keyword momentum in MCP workflows.",
   "features": [
-    "Google News search and extraction",
-    "Google Trends analysis",
-    "Keyword momentum and related demand"
+    "News research",
+    "Trend compare",
+    "Related demand"
   ],
   "source_quote": "It combines Google News discovery and article extraction with Google Trends analysis so MCP clients can inspect what is trending, compare keyword momentum, explore related demand, and add current-news context to research workflows.",
   "quality": {

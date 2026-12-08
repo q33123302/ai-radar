@@ -1,0 +1,19 @@
+{
+  "slug": "arifsoul--qwen3-tts-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:41:59.979Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6ed0d9dd3c2650b23f784669de80383d796e8951",
+  "one_liner": "Qwen3-TTS の本番向け API サーバーを手軽にデプロイ",
+  "problem": "これがなければ GPU 推論・API キー認証・HTTPS トンネル・VRAM 管理をすべて自前で用意する必要がある。",
+  "features": [
+    "Colab で公開 API を生成",
+    "ゼロショット音声クローン",
+    "VRAM 対応 LRU 管理"
+  ],
+  "source_quote": "Production-ready **Qwen3-TTS** API server yang didesain khusus agar mudah dijalankan di **Google Colab**",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

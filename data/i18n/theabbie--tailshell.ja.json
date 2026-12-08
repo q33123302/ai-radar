@@ -1,0 +1,19 @@
+{
+  "slug": "theabbie--tailshell",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:40:33.510Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e456a1ce6cf0e2fa695f1c1c68cf30af0a43b081",
+  "one_liner": "Tailscale 経由で AI エージェントに Android 端末を adb 無線デバッグで操作させる",
+  "problem": "これがないと、AI クライアントは MCP サーバーや HTTP API として端末を公開する単一 URL を持てず、adb を自分で操作するしかない。",
+  "features": [
+    "MCP サーバーと HTTP API",
+    "画面を見てタップ・スワイプ・入力",
+    "アプリやリンクを開き shell 実行"
+  ],
+  "source_quote": "Let an AI agent use your Android phone.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

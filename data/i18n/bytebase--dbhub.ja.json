@@ -1,0 +1,19 @@
+{
+  "slug": "bytebase--dbhub",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:33:41.669Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4c30fa44949332939d6aa19be2fd19c6b7c678b0",
+  "one_liner": "複数DBへ接続・探索する省トークンMCPサーバー",
+  "problem": "ない場合、MCPクライアントが複数のデータベースへ接続・探索するための統一的な軽量入口を持てません。",
+  "features": [
+    "ゼロ依存で軽量",
+    "複数DBを単一IF",
+    "読み取り専用と行制限"
+  ],
+  "source_quote": "DBHub is a minimal MCP server: token-efficient, zero-dependency, and just two tools by default with opt-in extras.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

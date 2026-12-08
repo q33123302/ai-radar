@@ -1,0 +1,19 @@
+{
+  "slug": "ridloabelian--waflare",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:40:21.038Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "551080b2213bb74faa717cb6882d017e2148a4fb",
+  "one_liner": "WhatsApp 게이트웨이·CRM·MCP·음성을 하나의 Worker로 통합",
+  "problem": "이것이 없으면 WhatsApp 웹훅, MCP 서버, CRM 인박스, Whisper 음성 전사, AI 페일오버를 각각 별도 봇으로 이어 붙여야 합니다. 와플레어는 모든 기능을 하나의 엣지 Worker 안에서 실행하며, Cloudflare Workers 배포와 로컬 Node.js 22+ 네이티브 실행을 모두 지원합니다.",
+  "features": [
+    "28개 도구 듀얼 모드 MCP 서버",
+    "CRM 인박스와 24h 윈도우",
+    "Whisper 음성 전사와 TTS"
+  ],
+  "source_quote": "Instead of gluing together separate bots for WhatsApp webhooks, MCP servers, CRM inboxes, Whisper voice transcription, AI failover, Cloudflare ChatOps, and E2EE Key Transparency auditing, **`waflare`** runs every capability inside **one unified edge worker** that deploys to Cloudflare Workers **and** runs natively on local Node.js 22+ (`--experimental-strip-types`) with zero build steps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

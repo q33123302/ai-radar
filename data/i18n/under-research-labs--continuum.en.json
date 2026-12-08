@@ -1,15 +1,15 @@
 {
   "slug": "under-research-labs--continuum",
   "lang": "en",
-  "generated_at": "2026-12-06T06:23:59.609Z",
+  "generated_at": "2026-12-08T06:39:31.808Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6056aedb0833c6e7c0c5092ea844d7f24a639bae",
+  "readme_sha": "59af80f6ec4972bb0731606c4d1f2e56c4c28656",
   "one_liner": "Verifiable semantic recovery for long-running AI agents",
-  "problem": "When a long-running agent crashes, replaying everything from scratch duplicates work and side effects, wastes tokens, and loses decisions.",
+  "problem": "When agents crash, the usual response is to replay everything from scratch, which duplicates work and side effects, wastes tokens, and loses decisions.",
   "features": [
-    "Semantic checkpoints, not chat dumps",
-    "Idempotent ledger refuses duplicate effects",
-    "Hash-chained tamper-evident event log"
+    "Semantic checkpoints",
+    "Idempotent action ledger",
+    "Hash-chained tamper-evident log"
   ],
   "source_quote": "CONTINUUM: Verifiable semantic recovery for long-running AI agents.",
   "quality": {

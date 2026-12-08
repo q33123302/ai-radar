@@ -1,0 +1,19 @@
+{
+  "slug": "tonydzi--sqlite-graph-memory",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:40:03.352Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "062e96020cc09223690dcecb0e3d3d4d84f35b9c",
+  "one_liner": "Memory for coding agents over your existing Markdown notes, following [[wikilinks]] as a graph.",
+  "problem": "Without it, a plain vector search can miss the note your wikilinks point to, and you would need a separate memory service.",
+  "features": [
+    "Follows your wikilinks",
+    "One SQLite file",
+    "No LLM API key"
+  ],
+  "source_quote": "Memory for Claude Code, Cursor and Codex over the markdown notes you already keep.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

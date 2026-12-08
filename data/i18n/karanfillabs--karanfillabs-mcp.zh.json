@@ -1,17 +1,17 @@
 {
   "slug": "karanfillabs--karanfillabs-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:27:14.063Z",
+  "generated_at": "2026-12-08T06:42:01.218Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "938e3957d3976c86c9cde3e61a261dfe96f760c0",
-  "one_liner": "用截图或文字识别影视场景并查询视觉 DNA 的 MCP 服务器",
-  "problem": "没有它，AI 代理无法直接查询 Karanfil Labs 的视觉 DNA 与影视场景数据。",
+  "readme_sha": "36beef2baa5499b0c287a10d27a10ac167d552b4",
+  "one_liner": "把 Karanfil Labs 的 54 个工具接入 Claude、Cursor 等客户端的 MCP 服务器",
+  "problem": "没有它，Claude、Cursor、Windsurf 等客户端无法直接调用 Karanfil Labs 的实时接口。",
   "features": [
-    "截图识别影视场景",
-    "文字搜索95M+帧",
-    "导出NLE时间线与LUT"
+    "54 个 MCP 工具",
+    "一个 API Key 覆盖 11 支柱",
+    "支持 24 种原生语言"
   ],
-  "source_quote": "Identify exact movie/series episode & timestamp from a screenshot or URL.",
+  "source_quote": "Official **54-Tool Model Context Protocol (MCP)** server for **[Karanfil Labs](https://karanfillabs.com)** — connecting Claude, Cursor, Windsurf, Cline, and autonomous AI agents to **11 Intelligence Pillars and 73 Live Endpoints** across **24 native languages**.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

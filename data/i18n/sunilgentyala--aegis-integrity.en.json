@@ -1,17 +1,17 @@
 {
   "slug": "sunilgentyala--aegis-integrity",
   "lang": "en",
-  "generated_at": "2026-12-06T06:26:34.372Z",
+  "generated_at": "2026-12-08T06:41:39.327Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a1702208d5a3d631046eb2c0f56ae7d17d132b03",
-  "one_liner": "Local checks for invented citations, AI-text and plagiarism signals",
-  "problem": "Without it, invented citations and plagiarism signals may reach a reviewer first, and uploading documents to third-party tools takes them off your machine.",
+  "readme_sha": "0bb9a089940f1358b77d96741c1290f3882a07ed",
+  "one_liner": "Local-first fake citation and AI-text detection",
+  "problem": "Without it, invented citations and plagiarism signals may only surface when a reviewer finds them.",
   "features": [
-    "Fourteen modules, one local pipeline",
-    "Flags hallucinated citations and AI-text signals",
-    "Documents never leave your machine"
+    "Citation hallucination checks",
+    "AI-text signal detection",
+    "Runs entirely on your machine"
   ],
-  "source_quote": "Catch invented citations, AI-text signals and self-plagiarism in a manuscript before a reviewer does. Free, local-first, and bias-aware for non-native English writers.",
+  "source_quote": "Catch invented citations, AI-text signals and self-plagiarism in a manuscript before a reviewer does.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

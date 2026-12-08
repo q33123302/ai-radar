@@ -1,0 +1,19 @@
+{
+  "slug": "standardbeagle--agnt",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:39:46.702Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5643209d85a73fee0f6f8a50a018e2e699c267d8",
+  "one_liner": "AI 코딩 도구가 작업 중인 페이지의 레이아웃·오류·네트워크와 빌드 출력을 보게 한다",
+  "problem": "없으면 AI가 화면을 보지 못한 채 수정하므로 레이아웃 문제, 요청 실패, 빌드 오류를 사람이 직접 전달해야 한다.",
+  "features": [
+    "페이지 레이아웃 검사와 위치 확인",
+    "오류의 실제 원인 추적",
+    "빌드 실패를 파일·줄로 표시"
+  ],
+  "source_quote": "agnt shows your AI coding tool the page you are working on (its layout, errors and network traffic) and your build output.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

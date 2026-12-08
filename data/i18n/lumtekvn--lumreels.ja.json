@@ -1,17 +1,17 @@
 {
   "slug": "lumtekvn--lumreels",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:01:09.622Z",
+  "generated_at": "2026-12-08T06:34:30.835Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5106a9487b52dba18f854496e1af069c9bd0538b",
-  "one_liner": "テキストから縦型のMP4動画を生成",
-  "problem": "なければ、縦型ショート動画は素材探しとテンプレート操作から始めることに。LumReels はスタイルの記述を読んで AI が各シーンをコードし、MP4 を書き出す。",
+  "readme_sha": "9c400df88e44fdca48438a9849ed0e606f8fd8bf",
+  "one_liner": "テキストから100以上のスタイルで1080×1920縦型動画を生成",
+  "problem": "なければ素材集めとテンプレート作業、音楽や音声の用意をすべて手作業で行うことになる。",
   "features": [
-    "100+ のビジュアルスタイル",
-    "AI がシーンをコード",
-    "音楽・効果音・音声付き"
+    "100以上のスタイル",
+    "音楽・効果音・英越音声",
+    "MCP・CLI・REST対応"
   ],
-  "source_quote": "Then it renders an MP4 with music, sound effects and an English or Vietnamese voice-over.",
+  "source_quote": "turns a piece of text into a 1080×1920 vertical video in one of 100+ visual styles, with new styles added every week.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

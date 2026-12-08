@@ -1,0 +1,19 @@
+{
+  "slug": "yotsuda--splashshell",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:39:24.783Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "73395b9e986ffb058357256ea2a38d5b922154e6",
+  "one_liner": "AI と同じ端末で永続 REPL セッションを共有する MCP",
+  "problem": "これがないと、ツール呼び出しのたびにプロセスを再起動し、モジュールを読み込み直すことになり、AI はあなたの端末画面も見えません。",
+  "features": [
+    "呼び出し間でセッションを維持",
+    "実端末でコマンドを可視化",
+    "秘密の入力は自分でタイプ"
+  ],
+  "source_quote": "A REPL-sharing MCP server for AI that actually holds a session.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

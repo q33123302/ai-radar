@@ -1,0 +1,19 @@
+{
+  "slug": "bakboem--ai-3d-character-pipeline",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:36:56.608Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "03eea999a4c00d51eb272e5643461976d55b9271",
+  "one_liner": "从文本提示生成可用于 WebGPU 的绑定动画 3D 角色",
+  "problem": "没有它，模块化盔甲要反复处理权重转移与穿模，Mixamo 动作套到 A-Pose 骨骼还会扭曲手臂。",
+  "features": [
+    "整体着装快速生成",
+    "骨骼对齐误差<0.5°",
+    "19 个动作修复工具"
+  ],
+  "source_quote": "One solo developer, one automated pipeline — from a text prompt to a 60fps WebGPU-ready rigged & animated 3D character (~1.1 MB GLB) in minutes.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

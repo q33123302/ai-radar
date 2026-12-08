@@ -1,0 +1,19 @@
+{
+  "slug": "gyoonus--deoptfuscator",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:34:42.072Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9266a7a0510a744ab71857a6b89931dfd77700de",
+  "one_liner": "移除安卓应用中的计数器型不透明谓词",
+  "problem": "没有它，由静态计数器字段驱动的不透明谓词会让控制流难以静态分析，只能靠人工还原分支。",
+  "features": [
+    "每次移除都附证明",
+    "提供 Redex pass、CLI、MCP",
+    "全程静态，不安装运行 APK"
+  ],
+  "source_quote": "opaque predicates driven by static counter fields",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

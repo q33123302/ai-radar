@@ -1,0 +1,19 @@
+{
+  "slug": "intake-es--mothlog",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:41:54.080Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "de99c1e1c7149d1d51bddcc8b5efc585a0b7fa4b",
+  "one_liner": "自托管错误追踪，兼容 Sentry 协议，并内置 MCP 服务器供编码代理使用。",
+  "problem": "没有它，团队只能依赖第三方托管错误追踪服务，或自建一套编码代理无法直接查询和处置的错误系统。",
+  "features": [
+    "改 DSN 即接入 Sentry SDK",
+    "内置 MCP 服务器供代理使用",
+    "单个 Go 二进制，可用 SQLite"
+  ],
+  "source_quote": "Point any Sentry SDK at Mothlog by changing only the DSN.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

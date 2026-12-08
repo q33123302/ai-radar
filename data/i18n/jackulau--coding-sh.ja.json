@@ -1,0 +1,19 @@
+{
+  "slug": "jackulau--coding-sh",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:34:36.908Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f5b78c59ece691a38ec7e8b9cfe9cc436d473221",
+  "one_liner": "AIエージェントの呼び出しとコストを記録し、ローカルで確認",
+  "problem": "これがないと、エージェントの実行は散在したログしか残らず、失敗の振り返りや評価への変換ができない。",
+  "features": [
+    "プロンプトとコストを記録",
+    "ローカルSQLiteで閲覧",
+    "失敗を評価に変換"
+  ],
+  "source_quote": "coding.sh records what your AI agents do: every prompt, model call, tool call, file change and what it cost.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

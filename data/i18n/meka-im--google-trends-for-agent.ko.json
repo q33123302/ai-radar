@@ -1,15 +1,15 @@
 {
-  "slug": "meka-im-google-trends-for-agent",
+  "slug": "meka-im--google-trends-for-agent",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:20:10.032Z",
+  "generated_at": "2026-12-08T06:34:47.133Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "c339eb7eeed3cdbb64430e7cac86dc67ee649a56",
+  "readme_sha": "958e828bbd71dd2a98a4d564dab40d3702470e31",
   "one_liner": "AI 에이전트·CLI·MCP용 보정된 일일 검색량",
-  "problem": "없으면 원시 0–100 상대 곡선과 잦은 HTTP 429 실패만 받게 되어 에이전트 활용이 어렵습니다.",
+  "problem": "없으면 0–100 상대 곡선이나 잦은 HTTP 429 실패만 얻게 됩니다.",
   "features": [
     "보정된 일일 검색량",
-    "안정적 JSON과 오류 코드",
-    "CLI 및 MCP 도구"
+    "안정적 JSON 응답",
+    "CLI 및 MCP 지원"
   ],
   "source_quote": "`google-trends-for-agent` (`gtfa`) is a modern open-source (MIT) alternative to the archived [`pytrends`](https://github.com/GeneralMills/pytrends) library, built for AI agents, CLI workflows, and MCP clients.",
   "quality": {

@@ -1,0 +1,19 @@
+{
+  "slug": "wmentor--go-magnetar",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:39:12.633Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "70eb11172bb5ffb5b2838159f3ed61c204c69e5b",
+  "one_liner": "単一バイナリの AI スマートシェル。対話・コマンド実行・ローカル RAG を統合",
+  "problem": "これがないと、LLM クライアント、シェル、ベクトル DB を自前で組み合わせ、自分のコンテンツに基づく回答環境を一から作る必要がある。依存関係を全て含む単体バイナリとして配布される。",
+  "features": [
+    "多ターン対話 REPL",
+    "文書や URL をローカルに索引化",
+    "カスタムスキルと MCP モード"
+  ],
+  "source_quote": "An AI smart shell with an integrated knowledge base and customizable skills.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "the-flash-7--open-note",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:37:12.166Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "76378bb78659c94adb057522d2d3e667e4a841f6",
+  "one_liner": "ノート・タスク・記憶をローカル SQLite に置き、AI が検索・実行するノート Agent",
+  "problem": "なければノートは静的なテキストのままで、AI が出典を示すことも整理することもできない。",
+  "features": [
+    "Q&A は読み取り専用・出典付き",
+    "Agent はノートを編集・実行",
+    "FTS5＋ローカルベクトル検索"
+  ],
+  "source_quote": "OpenNote 不是「聊天框旁边放一个笔记列表」。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "popcornnnnnnnn--wechat-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:39:18.938Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ebb92784c0db3c84fbb01941b55aebb9f9446a41",
+  "one_liner": "MCP server for macOS WeChat: decrypt its database and query chat history",
+  "problem": "Without it, AI agents cannot read macOS WeChat's encrypted local databases or chat history.",
+  "features": [
+    "Pure-Python DB decryption",
+    "Multi-shard queries & media",
+    "MCP tools plus REST API"
+  ],
+  "source_quote": "Unified macOS WeChat (4.0 / 4.1 / 4.2) **Model Context Protocol (MCP)** server, pure-Python **SQLCipher 4** decryptor, multi-shard query engine, REST API (`:8300`), and anti-recall watcher (`GPL-3.0-or-later`).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

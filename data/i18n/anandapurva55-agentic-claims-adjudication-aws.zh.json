@@ -1,0 +1,19 @@
+{
+  "slug": "anandapurva55-agentic-claims-adjudication-aws",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:35:06.624Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4abe30d00398f85932d59780e32873818e261dc5",
+  "one_liner": "多智能体辅助车险理赔，规则给建议、人工终审",
+  "problem": "没有它，理赔员需手工核对索赔表、维修估价、照片和保单条款，误判会损害保险公司或客户。",
+  "features": [
+    "四智能体协作",
+    "保单条款RAG检索",
+    "人工终审把关"
+  ],
+  "source_quote": "AI agents read the claim and check it against the policy, rules recommend approve, deny or refer along with the amount, and the adjuster makes the final call.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

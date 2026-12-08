@@ -1,14 +1,14 @@
 {
-  "slug": "meka-im-google-trends-for-agent",
+  "slug": "meka-im--google-trends-for-agent",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:20:10.030Z",
+  "generated_at": "2026-12-08T06:34:47.130Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "c339eb7eeed3cdbb64430e7cac86dc67ee649a56",
-  "one_liner": "为 AI 代理提供校准每日搜索量，替代 pytrends",
-  "problem": "没有它，只能得到 0–100 的相对曲线，还常遇 HTTP 429 失败，AI 代理难以直接使用。",
+  "readme_sha": "958e828bbd71dd2a98a4d564dab40d3702470e31",
+  "one_liner": "替代 pytrends，为 AI 代理提供校准每日搜索量",
+  "problem": "没有它，AI 代理只能拿到 0–100 相对曲线，还常遇 HTTP 429 失败。",
   "features": [
     "校准每日搜索量",
-    "稳定 JSON 与错误码",
+    "稳定 JSON 返回",
     "CLI 与 MCP 工具"
   ],
   "source_quote": "`google-trends-for-agent` (`gtfa`) is a modern open-source (MIT) alternative to the archived [`pytrends`](https://github.com/GeneralMills/pytrends) library, built for AI agents, CLI workflows, and MCP clients.",

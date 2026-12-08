@@ -1,0 +1,19 @@
+{
+  "slug": "codegeek04--agent-desktop-fleet",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:35:09.813Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fc3480fc49fe5356347dc9ceadbe62ba659399b5",
+  "one_liner": "在自己电脑上批量运行沙箱 Linux 桌面，并通过 MCP 让任意智能体操作",
+  "problem": "没有它，就得自己搭建微虚拟机与桌面自动化，才能给智能体一台可用的电脑，而且难以并行运行并实时观察多个桌面。",
+  "features": [
+    "microVM 桌面约一秒启动",
+    "MCP 工具供任意智能体操作",
+    "浏览器里实时观看台面"
+  ],
+  "source_quote": "Run many lightweight, sandboxed Linux desktops on your own computer, give any agent the tools to\nuse them over MCP, and watch every one of them live.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,15 +1,15 @@
 {
   "slug": "ryanduguid--australian-accounting",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:23:50.662Z",
+  "generated_at": "2026-12-08T06:39:25.597Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e1b67d21cfa149c11a9128902fdf0bdc8077cbb4",
-  "one_liner": "豪州の税務・給与計算をローカルで行うエンジンと MCP サーバー",
-  "problem": "これがないと、豪州の税務・給与ルールを数値に適用する作業を手作業で行う必要があり、AI アシスタントもローカルで計算できません。",
+  "readme_sha": "dc69ba7e205e30b10e5eaf5b81fb6f8643158c74",
+  "one_liner": "豪州の税務・給与計算をローカルで行うエンジンとMCPサーバー",
+  "problem": "これがないと、会計士や簿記担当者が豪州の税務・給与ルールを自前で実装する必要があり、AIアシスタントはローカルMCP経由でこれらのエンジンを利用できません。",
   "features": [
-    "9つの税務・給与エンジン",
-    "ローカル MCP サーバー",
-    "根拠の事実と拒否事項も返す"
+    "9つの計算エンジン",
+    "ローカルMCPサーバー",
+    "合成データのみ"
   ],
   "source_quote": "Australian Accounting is a set of local tax and payroll calculation engines and an\nMCP server for Australian accountants and bookkeepers, and the developers who build\ntooling for them.",
   "quality": {

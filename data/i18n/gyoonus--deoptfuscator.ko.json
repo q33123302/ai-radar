@@ -1,0 +1,19 @@
+{
+  "slug": "gyoonus--deoptfuscator",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:34:42.074Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9266a7a0510a744ab71857a6b89931dfd77700de",
+  "one_liner": "안드로이드 앱의 카운터 기반 불투명 술어 제거",
+  "problem": "이것이 없으면 정적 카운터 필드로 구동되는 불투명 술어 때문에 제어 흐름을 정적으로 분석하기 어렵고 수작업 복원이 필요하다.",
+  "features": [
+    "제거마다 증명 제공",
+    "Redex 패스, CLI, MCP 서버",
+    "정적 분석만, APK 실행 없음"
+  ],
+  "source_quote": "opaque predicates driven by static counter fields",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,17 +1,17 @@
 {
-  "slug": "el4cteo-rust-blender-mcp",
+  "slug": "el4cteo--rust-blender-mcp",
   "lang": "en",
-  "generated_at": "2026-12-06T06:20:57.743Z",
+  "generated_at": "2026-12-08T06:34:17.909Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fdc89810b7d960dcd587251b38ef145efe0ca922",
-  "one_liner": "A Rust Blender MCP server for fast, typed AI-driven 3D tooling",
-  "problem": "Without it, the model has to write Python itself to drive Blender, which is slower and leaves changes hard to undo or roll back.",
+  "readme_sha": "7e48d7fba0c3a9a0947cddbca055c15c8e3e697b",
+  "one_liner": "A Rust Blender MCP server that lets AI agents drive Blender with fast tool calls.",
+  "problem": "Without it, agents must write Python on the fly to drive Blender, which is slow and hard to undo.",
   "features": [
-    "26 typed tools for modelling and render",
-    "Every change is one undoable transaction",
-    "Guarded Python execution by default"
+    "21 typed tools",
+    "Every change is a transaction",
+    "Background renders, many passes"
   ],
-  "source_quote": "Blender MCP, in Rust. 20x faster tool calls.",
+  "source_quote": "**21 typed tools** for modelling, materials, UVs, baking, animation, rendering and export, so the model rarely has to write Python.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "jackulau--coding-sh",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:34:36.907Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f5b78c59ece691a38ec7e8b9cfe9cc436d473221",
+  "one_liner": "Records every AI agent prompt, tool call, file change and cost, locally.",
+  "problem": "Without it, agent runs leave only scattered logs, so failures are hard to review and cannot be turned into repeatable evals.",
+  "features": [
+    "Logs prompts, calls, costs",
+    "Local SQLite viewer",
+    "Turn failures into evals"
+  ],
+  "source_quote": "coding.sh records what your AI agents do: every prompt, model call, tool call, file change and what it cost.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

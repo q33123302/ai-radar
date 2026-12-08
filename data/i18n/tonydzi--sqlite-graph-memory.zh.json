@@ -1,0 +1,19 @@
+{
+  "slug": "tonydzi--sqlite-graph-memory",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:40:03.351Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "062e96020cc09223690dcecb0e3d3d4d84f35b9c",
+  "one_liner": "让编码代理按 wikilink 图检索你已有的 Markdown 笔记记忆",
+  "problem": "没有它，普通向量搜索会漏掉通过 [[wikilinks]] 关联的笔记，你还得另建一套记忆服务。",
+  "features": [
+    "沿 wikilink 图检索",
+    "单个 SQLite 文件",
+    "无需 LLM API 密钥"
+  ],
+  "source_quote": "Memory for Claude Code, Cursor and Codex over the markdown notes you already keep.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "arifsoul--chatterbox-tts-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:41:56.058Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "de1cb53b2420bfe118ae03a60b0cbed5d6068505",
+  "one_liner": "为印尼语 Chatterbox-TTS 提供 Colab API/MCP",
+  "problem": "没有它，需自行搭建印尼语 TTS 服务，并处理 Colab 部署、API 密钥与 MCP 配置。",
+  "features": [
+    "印尼语 TTS 与克隆",
+    "多模型 HTTP API",
+    "Drive 模型持久化"
+  ],
+  "source_quote": "Production-ready **Chatterbox-TTS** HTTP API & **MCP Server** dengan dukungan penuh **Bahasa Indonesia** dari [`grandhigh/Chatterbox-TTS-Indonesian`](https://huggingface.co/grandhigh/Chatterbox-TTS-Indonesian), didesain khusus agar mudah dijalankan di **Google Colab** (langsung menghasilkan **Public HTTPS `API_URL`** + **`API_KEY`** + **MCP Config**) dengan **penyimpanan model permanen di Google Drive** (`/content/drive/MyDrive/chatterbox-tts-mcp/models/`).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "akfamily--aktools",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:34:02.964Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ea6ea19a457ad9aa4cbaea13c91c4fd67c543bb7",
+  "one_liner": "Exposes AKShare financial data as an HTTP API and MCP server",
+  "problem": "Without it, AKShare's data is only reachable from Python, and AI assistants cannot look up interfaces, fill in parameters and fetch data on their own.",
+  "features": [
+    "HTTP API in one command",
+    "Natural-language data in AI assistants",
+    "Callable from any language via URL"
+  ],
+  "source_quote": "AKTools exposes [AKShare](https://github.com/akfamily/akshare)'s financial data as an HTTP API and an MCP server, so you can fetch it from any programming language or AI assistant.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

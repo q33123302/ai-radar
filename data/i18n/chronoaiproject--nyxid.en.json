@@ -1,0 +1,19 @@
+{
+  "slug": "chronoaiproject--nyxid",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:38:38.727Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "da17581b95914371a5d03c4d2288127fc976414b",
+  "one_liner": "Securely connect AI agents to any API.",
+  "problem": "Without it, agents may see raw credentials and lack a gateway for reaching public, internal, or localhost services.",
+  "features": [
+    "Automatic credential injection",
+    "NAT traversal to localhost",
+    "REST APIs as MCP tools"
+  ],
+  "source_quote": "NyxID proxies requests, injects credentials automatically, punches through\nNAT (Network Address Translation) to reach your local services, and wraps\nany REST API as MCP (Model Context Protocol) tools.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,15 +1,15 @@
 {
   "slug": "jmmana--sqlguardllm",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:25:02.016Z",
+  "generated_at": "2026-12-08T06:39:37.854Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "2caaeb7a8e3458a0da3910c07dd2f85f1efd38de",
-  "one_liner": "在 SQL 执行前按策略校验改写，防止 LLM 写错查询",
-  "problem": "没有它，LLM 生成的 SQL 可能被提示注入诱导，越权读取表、列或行。",
+  "readme_sha": "575a9d51dd8a59664487050f176316323e5c8a03",
+  "one_liner": "在 LLM 生成的 SQL 执行前按策略校验并改写，只放行只读查询",
+  "problem": "没有它，模型写出的 SQL 可能访问不该读的表、绕过行级过滤，或直接对数据库写入。",
   "features": [
-    "按语法树校验与改写",
-    "表/列白名单与行过滤",
-    "支持 30+ SQL 方言"
+    "按语法树判定而非文本匹配",
+    "表列白名单与按用户行过滤",
+    "30+ 方言，写操作需显式开启"
   ],
   "source_quote": "The SQL firewall for LLM apps and agents.",
   "quality": {

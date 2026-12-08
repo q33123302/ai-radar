@@ -1,0 +1,19 @@
+{
+  "slug": "yotsuda--splashshell",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:39:24.783Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "73395b9e986ffb058357256ea2a38d5b922154e6",
+  "one_liner": "AI와 같은 터미널에서 지속되는 REPL 세션을 공유하는 MCP",
+  "problem": "이것이 없으면 도구 호출마다 프로세스를 다시 시작하고 모듈을 다시 로드해야 하며, AI는 당신의 터미널 창을 볼 수 없습니다.",
+  "features": [
+    "호출 사이에도 세션 유지",
+    "실제 터미널에서 명령 확인",
+    "민감한 입력은 직접 타이핑"
+  ],
+  "source_quote": "A REPL-sharing MCP server for AI that actually holds a session.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

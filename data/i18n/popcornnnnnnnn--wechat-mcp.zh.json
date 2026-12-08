@@ -1,0 +1,19 @@
+{
+  "slug": "popcornnnnnnnn--wechat-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:39:18.936Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ebb92784c0db3c84fbb01941b55aebb9f9446a41",
+  "one_liner": "为 macOS 微信提供 MCP 服务，解密数据库并查询聊天历史",
+  "problem": "没有它，AI 代理无法读取 macOS 微信加密的本地数据库与聊天记录。",
+  "features": [
+    "纯Python解密数据库",
+    "跨分片查询与媒体解码",
+    "MCP工具与REST接口"
+  ],
+  "source_quote": "Unified macOS WeChat (4.0 / 4.1 / 4.2) **Model Context Protocol (MCP)** server, pure-Python **SQLCipher 4** decryptor, multi-shard query engine, REST API (`:8300`), and anti-recall watcher (`GPL-3.0-or-later`).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

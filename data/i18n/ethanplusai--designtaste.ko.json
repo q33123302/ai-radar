@@ -1,17 +1,17 @@
 {
   "slug": "ethanplusai--designtaste",
   "lang": "ko",
-  "generated_at": "2026-12-05T17:04:16.997Z",
+  "generated_at": "2026-12-08T06:35:17.737Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d2c78ce0c00691e280b27d0a62d3129b46e6c0ed",
-  "one_liner": "AI 에이전트에 실제 웹사이트 디자인 참고를 주는 갤러리+MCP",
-  "problem": "없으면 에이전트는 형용사만으로 취향을 추측해 뻔한 SaaS 템플릿을 만들어낸다. 실제 사례를 보여주는 편이 훨씬 빠르다.",
+  "readme_sha": "89385c66eecc1e2bfdf81b709cd147af37a2008f",
+  "one_liner": "AI 에이전트가 실제 웹사이트를 참고해 디자인하도록 돕는 스킬",
+  "problem": "없으면 에이전트는 학습한 모든 사이트의 평균에서 디자인해 AI가 만든 페이지가 서로 비슷해집니다. \"모던하게\" 같은 형용사는 도움이 되지 않습니다.",
   "features": [
-    "274+ 엄선된 사이트",
-    "인증 없는 MCP 서버",
-    "로그인 없는 보드 공유"
+    "실제 사이트에서 영감 검색",
+    "실측 폰트·색상 값 추출",
+    "BRAND.md 규칙 기록"
   ],
-  "source_quote": "Curated website design inspiration for humans and the agents that build for them.",
+  "source_quote": "The result is a page built on a design that already works, not on the agent's guess about what good looks like.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

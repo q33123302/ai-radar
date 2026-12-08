@@ -1,15 +1,15 @@
 {
   "slug": "hyeonsang010716--opendockit",
   "lang": "en",
-  "generated_at": "2026-12-05T17:04:59.336Z",
+  "generated_at": "2026-12-08T06:36:58.233Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5730c3add9cc0858e636157ed1a861e38ab2cfbd",
-  "one_liner": "Convert documents into clean, LLM-ready Markdown.",
-  "problem": "Without it, PDFs, Office files, HWP/HWPX and other uploads can lose tables and structure, and parsing plus vision-model integration must be handled separately.",
+  "readme_sha": "f3bdace818feb99458ba33b44e78346a747c2494",
+  "one_liner": "Turn any document into clean, LLM-ready Markdown.",
+  "problem": "Without it, tables, equations and structure are lost when PDFs, HWP or Office files go into RAG, so each format needs manual cleanup first.",
   "features": [
-    "Preserves tables and structure",
+    "Keeps tables, equations, structure",
     "Native HWP/HWPX parsing",
-    "Safe isolated conversion"
+    "Isolated worker for untrusted files"
   ],
   "source_quote": "Turn any document into clean, LLM-ready Markdown.",
   "quality": {

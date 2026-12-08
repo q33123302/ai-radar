@@ -1,17 +1,17 @@
 {
   "slug": "sattyamjjain--agent-airlock",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:25:20.466Z",
+  "generated_at": "2026-12-08T06:39:52.308Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "dddc7afa2976e7107250dd1ae17854e1295c8d72",
+  "readme_sha": "3f9200463fa218df78f2f2d4e8ca464656eadbcf",
   "one_liner": "AIエージェントのツール呼び出し引数をPydanticで厳格に検証する契約レイヤー",
-  "problem": "どのツールをどの引数で呼ぶかはLLMが決め、あなたのコードに届く前に検査するものがない。型変換や署名にない引数が挙動を静かに変えてしまう。",
+  "problem": "LLMが誤った型や存在しない引数を渡しても、呼び出し境界に契約がなければそのまま関数に届き、挙動が静かに変わってしまいます。",
   "features": [
-    "Pydantic厳格モードで検証",
-    "署名外の引数を除去",
+    "Pydantic V2の厳格モードで検証",
+    "シグネチャ外の引数を除去",
     "fix_hintsで自己修復リトライ"
   ],
-  "source_quote": "Strict argument validation, ghost-argument stripping, and self-healing retries — one decorator, any agent or MCP server. Pydantic-only core.",
+  "source_quote": "An in-process contract layer for AI agent tool calls",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

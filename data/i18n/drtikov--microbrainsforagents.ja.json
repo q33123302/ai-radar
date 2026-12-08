@@ -1,15 +1,15 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:21:56.100Z",
+  "generated_at": "2026-12-08T06:37:38.114Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8a5ff6b5f0e9b9f8f3920d42db01537faecbbc66",
-  "one_liner": "ツール実行前に危険な操作を遮断する2ms未満のローカル判定ゲート",
-  "problem": "これが無いと、破壊的コマンドや秘密情報の漏洩は事後にしか分からず、何度もやり直す無駄なトークンを消費します。",
+  "readme_sha": "d74c05b9e08a093ec2af3df0b80c55028e25b0cd",
+  "one_liner": "実行前に危険なツール呼び出しを遮断する決定論的ポリシーエンジン",
+  "problem": "なければ、自律型コーディングエージェントは破壊的コマンドの実行や秘密情報の漏洩を起こし、再試行ループとプロンプトのトークンを浪費する。",
   "features": [
-    "ローカルCPUで2ms未満の事前判定",
-    "多言語ASTでdiffを走査",
-    "シェル実行前のコマンド検査"
+    "ローカルCPUで事前検査",
+    "多言語ASTとシェル検査",
+    "曖昧な命令は人に確認"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {

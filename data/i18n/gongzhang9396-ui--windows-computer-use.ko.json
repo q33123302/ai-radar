@@ -1,0 +1,19 @@
+{
+  "slug": "gongzhang9396-ui--windows-computer-use",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:41:38.619Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fc37c07aa62bb3557e8e6ac931be72a43aba2b3d",
+  "one_liner": "의미+시각 그라운딩을 쓰는 경량 Windows 데스크톱 자동화 MCP 엔진",
+  "problem": "일반적인 computer-use 에이전트는 클릭할 때마다 전체 해상도 스크린샷을 보내고 원시 픽셀 좌표를 추측해, 무거운 데스크톱 앱에서 10스텝 안에 컨텍스트가 소진되고 125%/150% DPI 스케일링에서 어긋난다.",
+  "features": [
+    "의미+시각 하이브리드 그라운딩",
+    "네이티브 WinRT OCR",
+    "OpenCV 없는 아이콘 매칭"
+  ],
+  "source_quote": "Lightweight, precise, context-efficient Windows desktop automation MCP engine.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

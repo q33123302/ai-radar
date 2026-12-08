@@ -1,17 +1,17 @@
 {
   "slug": "yanstd888--9routerx",
   "lang": "en",
-  "generated_at": "2026-12-05T17:01:52.292Z",
+  "generated_at": "2026-12-08T06:34:59.463Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "be25b8f241df538915336716a2776bd403b3f49f",
-  "one_liner": "Single-binary Go AI gateway, OpenAI/Anthropic-compatible, cuts tokens 20–40%",
-  "problem": "Without it, subscriptions stay fragmented, upstream rate limits and token bills run unchecked, and bloated CLI context is handled client by client. It resolves these bottlenecks locally at the gateway layer.",
+  "readme_sha": "6061f1da596be88c04c9bb0b548284c6f78f69b9",
+  "one_liner": "Self-hosted single-binary LLM gateway with multi-provider routing and token saving.",
+  "problem": "Without it, you would need to assemble multi-provider routing and failover yourself, while tool outputs consume more tokens.",
   "features": [
-    "One Go binary gateway",
-    "Subscription→Cheap→Free failover",
-    "Semantic cache, per-key budgets"
+    "Single Go binary deployment",
+    "Multi-tier automatic failover",
+    "20–40% tool-output token savings"
   ],
-  "source_quote": "High-performance local AI gateway and OpenAI/Anthropic-compatible LLM router compiled into a single Go binary.",
+  "source_quote": "It exposes Chat Completions, Anthropic Messages, Responses, embeddings, model catalogs, Ollama-compatible chat, MCP, and A2A routes.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

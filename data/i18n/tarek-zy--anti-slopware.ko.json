@@ -1,0 +1,19 @@
+{
+  "slug": "tarek-zy--anti-slopware",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:42:06.486Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "aba9b90201d8725e55b48866735af073c8bcfe3c",
+  "one_liner": "AI가 쓴 코드의 중복과 죽은 코드를 정리하고 테스트로 동작 불변을 증명",
+  "problem": "AI가 빠르게 작성한 코드는 중복 함수, 쓰지 않는 import, 깊은 중첩투성이라 이후 모든 수정이 그 주변을 우회해야 한다.",
+  "features": [
+    "중복·죽은 코드 제거",
+    "로직 단순화·이름 수정",
+    "테스트로 동작 불변 검증"
+  ],
+  "source_quote": "anti-slopware improves the quality of that code, so the next fix or feature is easier to make.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

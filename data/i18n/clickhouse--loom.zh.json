@@ -1,17 +1,17 @@
 {
   "slug": "clickhouse--loom",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:02:03.476Z",
+  "generated_at": "2026-12-08T06:35:01.137Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "cbf6d6ba8988d28d27f3a81e9895b40312e4b8be",
-  "one_liner": "为 AI 代理提供共享长期记忆、文档检索与代码索引",
-  "problem": "没有它，每个代理会话都从零开始，一个代理学到的内容无法被下一个代理找到。代理也难以查询仓库中的定义、调用方与变更影响。",
+  "readme_sha": "88e56591d6257e2f61690e21daa05876a4393965",
+  "one_liner": "让编码代理的长期记忆与代码关联，变更时提示。",
+  "problem": "代理不会把一次会话的经验带到下一次；脱离代码的笔记在函数改名或重写后仍停留在旧内容。",
   "features": [
-    "跨代理共享长期记忆",
-    "文档检索与代码索引",
-    "记忆关联到具体代码"
+    "索引代码定义与调用",
+    "记忆关联文件与符号",
+    "编辑前显示相关经验"
   ],
-  "source_quote": "Shared memory, document search and code intelligence for AI agents.",
+  "source_quote": "Memory linked to your code, for coding agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

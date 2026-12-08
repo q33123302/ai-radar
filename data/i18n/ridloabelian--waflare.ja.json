@@ -1,0 +1,19 @@
+{
+  "slug": "ridloabelian--waflare",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:40:21.037Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "551080b2213bb74faa717cb6882d017e2148a4fb",
+  "one_liner": "WhatsApp ゲートウェイ・CRM・MCP・音声を単一 Worker に統合",
+  "problem": "これがなければ、WhatsApp webhook、MCP サーバー、CRM 受信トレイ、Whisper 文字起こし、AI フェイルオーバーごとに別々のボットを繋ぎ合わせる必要があります。本プロジェクトは全機能を単一のエッジ Worker に収め、Cloudflare Workers への配備とローカル Node.js 22+ でのネイティブ実行を両立します。",
+  "features": [
+    "28 ツールのデュアルモード MCP",
+    "CRM 受信トレイと 24h ウィンドウ",
+    "Whisper 音声認識と TTS"
+  ],
+  "source_quote": "Instead of gluing together separate bots for WhatsApp webhooks, MCP servers, CRM inboxes, Whisper voice transcription, AI failover, Cloudflare ChatOps, and E2EE Key Transparency auditing, **`waflare`** runs every capability inside **one unified edge worker** that deploys to Cloudflare Workers **and** runs natively on local Node.js 22+ (`--experimental-strip-types`) with zero build steps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

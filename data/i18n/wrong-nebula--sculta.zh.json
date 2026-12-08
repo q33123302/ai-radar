@@ -1,0 +1,19 @@
+{
+  "slug": "wrong-nebula--sculta",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:33:23.915Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5f02f72ccb0407d20ade1bc140165fb61304cd7a",
+  "one_liner": "纯 Rust 无头 3D 建模引擎，替代 Blender 供 AI 代理使用",
+  "problem": "没有它，AI 代理只能用脆弱的 bpy 脚本驱动 953 MB 的 Blender 无头栈，冷启动慢且令牌消耗大。",
+  "features": [
+    "声明式 Sculta-Pipe 建模语言",
+    "纯 Rust 流形 CSG 布尔内核",
+    "零 GPU 工作室渲染与 MCP 服务"
+  ],
+  "source_quote": "Sculta replaces headless Blender's 3D mesh modeling, boolean, and studio-preview workflow for AI agents with a single pure-Rust binary—trading the 953 MB desktop stack and brittle `bpy` scripting for a compact declarative pipe language (`Sculta-Pipe`), semantic edge/face selectors, strict-by-default manifold CSG booleans, transactional snapshots, and a built-in zero-GPU studio renderer.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

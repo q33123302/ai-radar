@@ -1,0 +1,19 @@
+{
+  "slug": "selim163--reel-lens-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:42:13.208Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "74b3fd728b9f00a245d345c2572c3eb6ff727487",
+  "one_liner": "A local MCP server that lets Claude watch videos",
+  "problem": "Without it, an AI assistant only gets a link, not what is said or shown, so it cannot build from a demo or write up a recording.",
+  "features": [
+    "Timestamped Whisper transcript",
+    "One still frame per scene",
+    "Creator, caption, date, views, likes"
+  ],
+  "source_quote": "Paste a video link. Your AI assistant watches it and gets to work.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

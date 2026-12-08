@@ -1,15 +1,15 @@
 {
   "slug": "proofofstock--proof-of-stock",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:25:54.332Z",
+  "generated_at": "2026-12-08T06:41:23.810Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "641b50c0b4f5f56329a8cc45d95321aa76efdc89",
-  "one_liner": "AI 代理买代币化股票前，先确认是否为发行方真合约",
-  "problem": "任何人都能一分钟部署一个叫「NVIDIA」的代币，按名字买币的代理会买到最先找到的仿冒品。没有它，代理无法核对发行方自己的列表。",
+  "readme_sha": "2add597922118d96a19687d2a827d86c8d2469f0",
+  "one_liner": "帮 AI 代理只买发行方正版合约，避开同名假股票代币",
+  "problem": "任何人一分钟就能部署一个叫「NVIDIA」的代币，按名字下单的代理会买到最先遇到的仿冒品。",
   "features": [
-    "核对发行方自有合约",
-    "查看转账规则",
-    "试买看实际到手"
+    "按地址或代码核验正版",
+    "检查代币转账规则",
+    "试买预览实际到账"
   ],
   "source_quote": "Proof of Stock: proof before your agent buys a tokenized stock.",
   "quality": {

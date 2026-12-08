@@ -1,0 +1,19 @@
+{
+  "slug": "deliciousbuding--codex-browser-bridge",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:39:00.061Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "78a46ea670587a2990bd75229d3b9698d5b243a6",
+  "one_liner": "用 MCP 与 CLI 复用本地 Codex 浏览器与桌面运行时",
+  "problem": "没有它，Claude Code、Cursor 等工具无法直接复用已安装的 Codex Browser Use 与 Computer Use 运行时。",
+  "features": [
+    "复用 Browser Use 运行时",
+    "接入 Computer Use 桌面",
+    "提供 MCP 与 CLI 入口"
+  ],
+  "source_quote": "MCP server and CLI for reusing the installed Codex **Browser Use** (`node_repl`) and **Computer Use** (`cua_repl`) runtimes from Claude Code, Antigravity, Cursor, OpenClaw, Hermes Agent, and shell scripts.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

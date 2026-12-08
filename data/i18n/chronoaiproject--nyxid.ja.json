@@ -1,0 +1,19 @@
+{
+  "slug": "chronoaiproject--nyxid",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:38:38.729Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "da17581b95914371a5d03c4d2288127fc976414b",
+  "one_liner": "AIエージェントを任意のAPIへ安全に接続するゲートウェイ。",
+  "problem": "なければ、AIエージェントが生の認証情報に触れ、公開・内部・ローカルサービスへの接続を一元的に扱えません。",
+  "features": [
+    "認証情報を自動注入",
+    "NAT越しにローカル接続",
+    "REST API を MCP 化"
+  ],
+  "source_quote": "NyxID proxies requests, injects credentials automatically, punches through\nNAT (Network Address Translation) to reach your local services, and wraps\nany REST API as MCP (Model Context Protocol) tools.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

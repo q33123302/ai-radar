@@ -1,0 +1,19 @@
+{
+  "slug": "algonacci--mcp-whatsapp",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:40:36.220Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "935a93b79843b23d71c78b401e7975071c6e7bca",
+  "one_liner": "단일 Go 바이너리로 MCP 클라이언트에 WhatsApp 접근을 제공",
+  "problem": "이것이 없으면 MCP 클라이언트가 WhatsApp에 접근할 수 없고 REST 브리지나 Python 사이드카가 따로 필요하다.",
+  "features": [
+    "단일 Go 바이너리, REST 브리지 불필요",
+    "메시지 기록을 로컬 SQLite에 저장",
+    "QR 또는 전화번호로 페어링"
+  ],
+  "source_quote": "MCP server to give client the ability to access WhatsApp.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

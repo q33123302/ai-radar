@@ -1,0 +1,19 @@
+{
+  "slug": "mikkoparkkola--mcp-gateway",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:36:35.477Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "890e63f01022a1fd0052eee301d4ecd9ed686b1b",
+  "one_liner": "전체 도구 카탈로그를 작은 메타 표면 뒤에 두는 자체 호스팅 MCP 게이트웨이.",
+  "problem": "연결된 각 MCP 도구가 컨텍스트 오버헤드를 차지하며, 서버가 많으면 노출된 도구 목록이 컨텍스트를 소모해 사전 선택을 강요합니다.",
+  "features": [
+    "단일 Rust 바이너리",
+    "온디맨드 검색",
+    "API 통합 내장"
+  ],
+  "source_quote": "MCP Gateway is a single Rust binary that sits between an AI client and all of its tools.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,17 +1,17 @@
 {
   "slug": "pddamq--reelflow",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:10:33.448Z",
+  "generated_at": "2026-12-08T06:36:16.728Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0978b66d70aa1c3bbe84620e24939da1d4075910",
-  "one_liner": "ローカル優先のAIショート動画スタジオ兼投稿ツール",
-  "problem": "なければ、ダウンロード、字幕、台本改写、縦型クリップ、各平台への投稿を別ツールで行う必要があり、作業が分断されます。",
+  "readme_sha": "21c67de8e49eb43655af0ebbacad9842ee7147d3",
+  "one_liner": "Douyin公式CLIを包むローカルAIショート動画制作・配信スタジオ",
+  "problem": "これがないと、公式CLIをターミナルで手動操作する必要があり、視覚的な確認、動画編集、AI分析、マルチプラットフォーム配信が欠けます。",
   "features": [
-    "ローカル動画処理",
-    "MCPエージェント制御",
-    "マルチプラットフォーム投稿"
+    "公式CLI導入とQRログイン",
+    "文字起こしをAI分析へ",
+    "9:16ライブ切抜き・6媒体配信"
   ],
-  "source_quote": "**ReelFlow is a free, self-hosted AI short-video factory that runs directly on your PC or home NAS.**",
+  "source_quote": "ReelFlow turns ByteDance's newly launched official `douyin-open-cli` into a full-featured, local-first AI short-video factory and multi-platform publishing studio.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

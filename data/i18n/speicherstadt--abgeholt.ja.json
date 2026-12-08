@@ -1,17 +1,17 @@
 {
   "slug": "speicherstadt--abgeholt",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:26:18.254Z",
+  "generated_at": "2026-12-08T06:41:27.593Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "57ac031c56ea25fca9cf3c8f3f3abc4450c3d174",
-  "one_liner": "オンラインポータルの請求書を自動取得し、会計や文書アーカイブへ転送する。",
-  "problem": "そうでなければ毎月20ほどのポータルに個別ログインし、各請求メニューから手作業で請求書を落とすことになる。",
+  "readme_sha": "a0d54dc0b99a66f95581fe8ca17e3011aa93a1dd",
+  "one_liner": "各オンラインポータルの請求書を自動取得し、会計や文書保管へ転送する",
+  "problem": "これがなければ、毎月20のポータルにログインし、請求書を手作業で探して保存することになる。",
   "features": [
-    "API／ブラウザのレシピ",
+    "API・ブラウザのレシピ",
     "認証情報は暗号化して保存",
-    "Webhookで転送"
+    "Webhookで会計・書庫へ転送"
   ],
-  "source_quote": "Because you don't want to log in to twenty portals every month.",
+  "source_quote": "Abgeholt fetches your invoices from online portals, from Amazon to your mobile provider, and hands them on,",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

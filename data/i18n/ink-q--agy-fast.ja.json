@@ -1,17 +1,17 @@
 {
-  "slug": "ink-q-agy-fast",
+  "slug": "ink-q--agy-fast",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:18:09.902Z",
+  "generated_at": "2026-12-08T06:33:37.811Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "c1d538111aa67b623f6a5de6a92f4690ff15f6b0",
-  "one_liner": "Antigravity の遅延とトークンクォータを削減する MCP プラグイン",
-  "problem": "これがないと、Antigravity エージェントはより多くの LLM ターンを必要とし、課金対象のトークンクォータとアップロード通信をより多く消費します。",
+  "readme_sha": "82b59b68f5edddf07bddfc03880af3d63cc20df8",
+  "one_liner": "Antigravity の遅延・トークンクォータ・アップロード通信を削減するローカル MCP プラグイン",
+  "problem": "ない場合、検索や複数ファイル編集、ビルド確認の往復が増え、遅延・課金クォータ・アップロード通信が増える。",
   "features": [
-    "高頻度検索を一括処理",
-    "多言語シンボル概要",
-    "複数ファイルのアトミック編集"
+    "検索と編集を一括実行",
+    "セッションごとに作業領域を注入",
+    "零依存・クライアント無改変"
   ],
-  "source_quote": "It cuts agent wall-clock latency, billable token quota, and upload traffic by consolidating high-frequency searches, multi-language symbol outlines, atomic multi-file edits, and build/test checks into batched local calls—and injecting a sub-50 ms workspace snapshot once per session—without patching client binaries or bypassing Antigravity's built-in safety evaluations.",
+  "source_quote": "It cuts agent wall-clock latency, billable token quota, and upload traffic by consolidating high-frequency searches, multi-language symbol outlines, atomic multi-file edits, and build/test checks into batched local calls",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

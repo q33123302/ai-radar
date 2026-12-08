@@ -1,0 +1,19 @@
+{
+  "slug": "nirholas--pump-fun-workers",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:39:58.807Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f285c05fc4517a93bdc9464f9e1ac1c5aef3e6e2",
+  "one_liner": "MCP経由でAIエージェントにpump.funの読み取り専用データを提供するWorker",
+  "problem": "これがないと、AIエージェントはpump.funのトークンやオンチェーン情報をMCP経由で取得できず、各クライアントが自前で実装する必要がある。",
+  "features": [
+    "読み取り専用ツール10個",
+    "ステートレスでセッションなし",
+    "引数を事前に検証"
+  ],
+  "source_quote": "A Cloudflare Worker that implements the [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#streamable-http) transport for AI agents to read pump.fun data on Solana.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

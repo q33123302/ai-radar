@@ -1,17 +1,17 @@
 {
-  "slug": "ink-q-agy-fast",
+  "slug": "ink-q--agy-fast",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:18:09.900Z",
+  "generated_at": "2026-12-08T06:33:37.809Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "c1d538111aa67b623f6a5de6a92f4690ff15f6b0",
-  "one_liner": "Antigravity 的 MCP 加速插件，降低延迟与 Token 配额",
-  "problem": "没有它，Antigravity 代理会需要更多 LLM 轮次，并消耗更多计费 Token 配额和上传流量。",
+  "readme_sha": "82b59b68f5edddf07bddfc03880af3d63cc20df8",
+  "one_liner": "为 Google Antigravity 降低延迟、token 配额与上传流量的本地 MCP 插件",
+  "problem": "没有它，高频搜索、符号大纲、多文件编辑与构建检查要多次往返，延迟、计费配额和上传流量更高。",
   "features": [
-    "高频搜索批量本地调用",
-    "多语言符号大纲",
-    "原子多文件编辑"
+    "批量合并高频搜索与多文件编辑",
+    "会话内注入工作区快照",
+    "零依赖且不修改客户端"
   ],
-  "source_quote": "It cuts agent wall-clock latency, billable token quota, and upload traffic by consolidating high-frequency searches, multi-language symbol outlines, atomic multi-file edits, and build/test checks into batched local calls—and injecting a sub-50 ms workspace snapshot once per session—without patching client binaries or bypassing Antigravity's built-in safety evaluations.",
+  "source_quote": "It cuts agent wall-clock latency, billable token quota, and upload traffic by consolidating high-frequency searches, multi-language symbol outlines, atomic multi-file edits, and build/test checks into batched local calls",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

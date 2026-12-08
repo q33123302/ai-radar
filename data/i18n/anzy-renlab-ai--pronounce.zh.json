@@ -1,17 +1,17 @@
 {
   "slug": "anzy-renlab-ai--pronounce",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:22:10.171Z",
+  "generated_at": "2026-12-08T06:37:45.422Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ae5f46bac224cf8cc284c000615eb0027ad89366",
-  "one_liner": "一条 Bash 命令朗读 2,000 个开发者术语，并标注读音确定度",
-  "problem": "技术名称读音不统一，站会或演讲中容易念错。没有它，只能靠猜或临时搜索，也未必找得到可靠出处。",
+  "readme_sha": "ef8e8f461d2584289c23a29ac35f45621f23d0c2",
+  "one_liner": "一条 Bash 命令读出 2,008 个开发术语读音，并标注读音确定度",
+  "problem": "没有它，开发者只能凭猜测念 nginx、YAML 这类术语，在会议和站会上容易念错。",
   "features": [
-    "Bash 一条命令即可朗读",
-    "每个词条标注读音确定度",
-    "52 个词条附创作者念法视频"
+    "say-it 命令直接朗读术语",
+    "每条标注读音确定度",
+    "可查创作者原声出处"
   ],
-  "source_quote": "One Bash command pronounces 2,000 developer jargon names, each tagged with how settled its reading is.",
+  "source_quote": "One Bash command pronounces 2,008 developer jargon names, each tagged with how settled its reading is.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

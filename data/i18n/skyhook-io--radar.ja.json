@@ -1,0 +1,19 @@
+{
+  "slug": "skyhook-io--radar",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:33:39.752Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d5686f84d65eda2ba311e8db6c3bfa6ee5bc30b1",
+  "one_liner": "AIエージェント向けMCPサーバーを内蔵したオープンソースKubernetes UI",
+  "problem": "これがないと、クラスタの何がなぜ壊れたのかをkubectlの生出力から推測するしかなく、AIエージェントもクラスタの構造的なビューを得られません。",
+  "features": [
+    "問題・トポロジ・イベント履歴",
+    "AIエージェント向けMCPサーバー内蔵",
+    "単一バイナリのkubectlプラグイン"
+  ],
+  "source_quote": "Radar shows you what's broken in a Kubernetes cluster, why, and what changed: issues, topology, a timeline of events and resource changes, Helm, GitOps, traffic, audit, and upgrade impact.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

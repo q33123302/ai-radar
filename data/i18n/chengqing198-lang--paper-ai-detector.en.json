@@ -1,0 +1,19 @@
+{
+  "slug": "chengqing198-lang--paper-ai-detector",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:35:45.387Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f1c26c076e31592f83453157f11b9f3882ab836d",
+  "one_liner": "Content-lexicon-blind 1D structural detection of AI text in papers, localized per paragraph.",
+  "problem": "Without it, AI-added text in manuscripts can only be judged from wording, with no paragraph-level localization of where it occurs.",
+  "features": [
+    "Pure CPU, ~0.12 s per paper",
+    "Paragraph-level multi-peak wavelet localization",
+    "CLI, Web API and MCP access"
+  ],
+  "source_quote": "`paper-ai-detector v2.1.0` upgrades our pure-CPU **`HoloCadence-1D`** diagnostic suite (`~0.12 s/paper` on CPU, `2.2 MB` SHA-256 verified weights & tables, **zero `scikit-learn` or `pickle` runtime dependencies**) with paragraph-granularity multi-peak hybrid localization validated on a **`2,520`-manuscript (`1,680`-paragraph, `75`-journal, `6`-discipline × `5`-genre) frontier `Qwen4-35B-A3B` 12-topology paragraph-splicing benchmark**",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

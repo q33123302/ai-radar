@@ -1,15 +1,15 @@
 {
   "slug": "samanhappy--mcphub",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:17:58.853Z",
+  "generated_at": "2026-12-08T06:33:46.977Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "eecfb27d796b6779c710540c2c75ffcf370e900a",
-  "one_liner": "MCP 서버를 연결·제어·운영하는 셀프 호스팅 MCP 게이트웨이.",
-  "problem": "없으면 AI 클라이언트마다 각 MCP 서버를 따로 연결해야 하고, 접근 제어와 자격 증명, 상태 모니터링이 여러 곳에 흩어집니다.",
+  "readme_sha": "0d48f2c934c05ed09c0b5d8b23ba22a0de70e444",
+  "one_liner": "AI 클라이언트와 MCP 서버 사이를 잇는 셀프 호스팅 게이트웨이.",
+  "problem": "이것이 없으면 각 AI 클라이언트마다 MCP 서버를 따로 설정하고 인증해야 하며, 기능이 흩어져 접근 제어가 어려워진다.",
   "features": [
-    "안정적인 MCP 엔드포인트",
-    "그룹·스마트 라우팅",
-    "OAuth·사용자별 자격 증명"
+    "통합 게이트웨이 엔드포인트",
+    "스마트 라우팅과 코드 모드",
+    "OAuth 및 사용자별 자격 증명"
   ],
   "source_quote": "MCPHub provides a unified control point between AI clients and MCP servers.",
   "quality": {

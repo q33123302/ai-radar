@@ -1,17 +1,17 @@
 {
   "slug": "neumyor--openswarm",
   "lang": "en",
-  "generated_at": "2026-12-05T17:06:45.049Z",
+  "generated_at": "2026-12-08T06:37:42.663Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "16d42cdebd718f7908adad24a7d1a9d470e83cfc",
-  "one_liner": "Adds swarm mode to your coding agent, turning one agent into a team",
-  "problem": "A single agent works through a big task one step at a time, its context fills with everything it has read, and nobody checks its work but itself. OpenSwarm adds a coordinator, parallel workers, and built-in review.",
+  "readme_sha": "7e098d4913efb99001b59d7526e89f9341cbc988",
+  "one_liner": "A collaboration layer that lets AI agents from different harnesses work as one team.",
+  "problem": "Without it, agent teams stay isolated inside each harness, with no open way for agents from different harnesses to work in the same team.",
   "features": [
-    "Fresh context per worker",
-    "Real parallelism across workers",
-    "Built-in review sends fixes back"
+    "One set of team rules",
+    "Four shared tools",
+    "Any MCP client"
   ],
-  "source_quote": "Turn any coding agent into a team.",
+  "source_quote": "so agents from Claude Code, Codex, DeepSeek Harness and any MCP client can work as one team.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

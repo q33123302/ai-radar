@@ -1,15 +1,15 @@
 {
   "slug": "mksglu--context-mode",
   "lang": "en",
-  "generated_at": "2026-12-06T06:17:17.174Z",
+  "generated_at": "2026-12-08T06:33:11.855Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "107a12e7e155ca44d1d9d4b8cde2480e897ea7ca",
-  "one_liner": "Keeps tool output out of the context window",
-  "problem": "Every file read, command run and page fetch lands in full in the agent's context window. Context Mode runs that work in a local sandbox, keeps the full output in a SQLite index on your machine, and returns only the part the agent asks for.",
+  "readme_sha": "2638cb922f1899e59cc74e0826be561339425d28",
+  "one_liner": "Local plugin that keeps tool output out of the agent's context window",
+  "problem": "Every file read, command and page fetch lands in the context window in full, so long outputs crowd out the conversation itself.",
   "features": [
-    "Local sandbox + SQLite index",
-    "All data stays on your machine",
-    "Zero telemetry, works offline"
+    "Tools run in a local sandbox",
+    "Full output kept in SQLite index",
+    "Zero telemetry, stays on device"
   ],
   "source_quote": "The Context Mode plugin runs that work in a local sandbox, keeps the full output in a SQLite index on your machine, and gives the agent the part it asks for.",
   "quality": {

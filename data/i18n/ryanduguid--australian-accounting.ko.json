@@ -1,15 +1,15 @@
 {
   "slug": "ryanduguid--australian-accounting",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:23:50.663Z",
+  "generated_at": "2026-12-08T06:39:25.598Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e1b67d21cfa149c11a9128902fdf0bdc8077cbb4",
-  "one_liner": "호주 세무·급여 계산을 로컬에서 처리하는 엔진과 MCP 서버",
-  "problem": "이것이 없으면 호주 세무·급여 규칙을 수치에 적용하는 작업을 수작업으로 해야 하고, AI 어시스턴트가 로컬에서 계산할 수 없습니다.",
+  "readme_sha": "dc69ba7e205e30b10e5eaf5b81fb6f8643158c74",
+  "one_liner": "호주 세무·급여 계산용 로컬 엔진과 MCP 서버",
+  "problem": "이것이 없으면 회계사와 부기 담당자가 호주 세무·급여 규칙을 직접 구현해야 하며, AI 어시스턴트는 로컬 MCP를 통해 이 엔진들을 사용할 수 없습니다.",
   "features": [
-    "9개 세무·급여 계산 엔진",
-    "로컬 MCP 서버 제공",
-    "사용한 사실과 거부 사항 반환"
+    "9개 계산 엔진",
+    "로컬 MCP 서버",
+    "합성 데이터만 사용"
   ],
   "source_quote": "Australian Accounting is a set of local tax and payroll calculation engines and an\nMCP server for Australian accountants and bookkeepers, and the developers who build\ntooling for them.",
   "quality": {

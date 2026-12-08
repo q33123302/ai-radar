@@ -1,0 +1,19 @@
+{
+  "slug": "dhruvil-codes--airgap",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:40:28.061Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "143de487645632b021d7a2de79123e8e3a3d44ba",
+  "one_liner": "Runs your coding agent's installs, builds and tests in disposable cloud microVMs.",
+  "problem": "The code your agent runs normally executes on your own computer, next to your SSH keys, cloud tokens and private files — if it is malicious, your machine pays for it.",
+  "features": [
+    "Disposable microVM execution",
+    "Prompt-injection scanning",
+    "Secrets scrubbed from logs"
+  ],
+  "source_quote": "airgap runs your coding agent's installs, builds and tests in disposable microVMs, scans untrusted text for prompt injection, and scrubs secrets from logs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

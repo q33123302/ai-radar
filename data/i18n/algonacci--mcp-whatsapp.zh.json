@@ -1,0 +1,19 @@
+{
+  "slug": "algonacci--mcp-whatsapp",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:40:36.217Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "935a93b79843b23d71c78b401e7975071c6e7bca",
+  "one_liner": "单个 Go 二进制让 MCP 客户端直接访问 WhatsApp",
+  "problem": "没有它，MCP 客户端无法访问 WhatsApp，得另加 REST 桥接或 Python sidecar 才能打通。",
+  "features": [
+    "单 Go 二进制，无 REST 桥接",
+    "消息历史存本地 SQLite",
+    "支持扫码或手机号配对"
+  ],
+  "source_quote": "MCP server to give client the ability to access WhatsApp.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

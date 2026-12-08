@@ -1,0 +1,19 @@
+{
+  "slug": "agent-passport-system--agent-passport-system",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:35:52.656Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d4c00278dbf5f4fa38bc257473488458bb390f05",
+  "one_liner": "AIエージェントに限定権限を与え、実行前に越権を拒否し、署名証跡を残す。",
+  "problem": "なければ、エージェントの権限を検証できず、越権行為を実行前に止められず、事後に署名済み証拠も残らない。",
+  "features": [
+    "エージェントの身元と権限",
+    "実行前に越権拒否",
+    "署名済み証跡を検証"
+  ],
+  "source_quote": "APS lets a person or company give an AI agent limited authority to act on its behalf, and produces verifiable proof of what the agent does with it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

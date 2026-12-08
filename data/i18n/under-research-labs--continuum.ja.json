@@ -1,15 +1,15 @@
 {
   "slug": "under-research-labs--continuum",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:23:59.610Z",
+  "generated_at": "2026-12-08T06:39:31.809Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6056aedb0833c6e7c0c5092ea844d7f24a639bae",
-  "one_liner": "長時間実行AIエージェントの検証可能なセマンティック復旧",
-  "problem": "長時間動くエージェントがクラッシュすると、最初から全て再生され、作業や副作用の重複、トークン浪費、意思決定の喪失が起きる。",
+  "readme_sha": "59af80f6ec4972bb0731606c4d1f2e56c4c28656",
+  "one_liner": "長時間稼働するAIエージェントの検証可能な意味論的リカバリ",
+  "problem": "エージェントがクラッシュすると最初から全て再生するしかなく、作業や副作用の重複、トークンの浪費、意思決定の喪失が起きる。",
   "features": [
-    "会話ダンプではないセマンティックチェックポイント",
-    "重複副作用を拒む冪等アクション台帳",
-    "ハッシュ連鎖の改ざん検知イベントログ"
+    "意味論的チェックポイント",
+    "冪等なアクション台帳",
+    "ハッシュチェーン改ざん検知ログ"
   ],
   "source_quote": "CONTINUUM: Verifiable semantic recovery for long-running AI agents.",
   "quality": {

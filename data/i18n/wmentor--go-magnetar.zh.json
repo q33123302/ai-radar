@@ -1,0 +1,19 @@
+{
+  "slug": "wmentor--go-magnetar",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:39:12.631Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "70eb11172bb5ffb5b2838159f3ed61c204c69e5b",
+  "one_liner": "单二进制 AI 智能 shell，集成对话、命令执行与本地 RAG 知识库",
+  "problem": "没有它，需要自己拼装 LLM 客户端、shell 与向量库，才能让模型基于自己的文档作答。它是一个自带全部依赖的独立可执行文件，下载即用。",
+  "features": [
+    "多轮对话与命令执行",
+    "文档网页索引入本地向量库",
+    "可定制技能与 MCP 服务模式"
+  ],
+  "source_quote": "An AI smart shell with an integrated knowledge base and customizable skills.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

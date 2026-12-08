@@ -1,17 +1,17 @@
 {
   "slug": "krittof--synapsevault",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:23:23.650Z",
+  "generated_at": "2026-12-08T06:38:55.177Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "f41510464f7314879c2d999fb54182378030117d",
-  "one_liner": "マルチAgent AIワークフロー向けのローカル優先長期メモリハブ",
-  "problem": "AIアシスタントを切り替えるたびに、好みや設計判断、デバッグの教訓を繰り返し伝える必要がある。",
+  "readme_sha": "5604a9b1d1af5b371d8f66298ff951779ccb8242",
+  "one_liner": "マルチエージェントAIワークフロー向けのローカル優先・ゼロ依存の長期記憶ハブ",
+  "problem": "これがなければ、Cursor や Claude Code などのアシスタントを切り替えるたびに、好み・設計判断・デバッグの教訓を繰り返し伝えることになります。",
   "features": [
-    "Python標準ライブラリのみで依存ゼロ",
-    "各Agentに記憶を自動注入",
-    "ローカルSQLiteへの直接フォールバック"
+    "標準ライブラリのみで依存ゼロ",
+    "SQLite によるローカル記憶",
+    "複数エージェントへ自動注入"
   ],
-  "source_quote": "**SynapseVault** (`llm-memory-local`) is a **beyond-naive-vector-DB**, local-first, **zero-dependency Python 3.11+ standard-library** structured long-term memory hub for multi-Agent AI workflows.",
+  "source_quote": "Stop repeating your preferences, architecture decisions, and debugging lessons every time you switch between **Cursor**, **Claude Code**, **OpenAI Codex**, **Antigravity**, **DeepSeek Harness (`dsh`)**, **WorkBuddy (Tencent)**, **Doubao Desktop**, or any MCP-compatible AI assistant.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

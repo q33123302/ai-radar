@@ -1,0 +1,19 @@
+{
+  "slug": "marcuspat--turbo-flow",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:35:33.526Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2a3ff57d0fb1b3c479d9cec3ec6ae3a58917629d",
+  "one_liner": "A portable rules layer that gates AI-written code with cross-model review.",
+  "problem": "Reviewing what agents write is becoming a job in itself, and the builder's own model family can't serve as reviewer.",
+  "features": [
+    "Portable kit, bash only",
+    "Cross-model review gate",
+    "Verdicts logged in git"
+  ],
+  "source_quote": "rig-lite gives that job to a different model family: deterministic checks first, then a fail-closed cross-model verdict — it never merges, and it always explains itself.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

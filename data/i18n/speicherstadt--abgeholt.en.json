@@ -1,17 +1,17 @@
 {
   "slug": "speicherstadt--abgeholt",
   "lang": "en",
-  "generated_at": "2026-12-06T06:26:18.253Z",
+  "generated_at": "2026-12-08T06:41:27.593Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "57ac031c56ea25fca9cf3c8f3f3abc4450c3d174",
-  "one_liner": "Automatically fetch invoices from online portals and forward them to bookkeeping or your document archive.",
-  "problem": "Otherwise you log in to twenty portals every month and hunt for each receipt behind a different billing menu.",
+  "readme_sha": "a0d54dc0b99a66f95581fe8ca17e3011aa93a1dd",
+  "one_liner": "Fetches invoices from online portals and forwards them to bookkeeping or a document archive.",
+  "problem": "Without it you log in to twenty portals every month and hunt down each receipt by hand.",
   "features": [
-    "API or headless browser recipes",
+    "API or Playwright recipes",
     "Credentials encrypted locally",
-    "Webhook forwarding"
+    "Webhook forwarding to apps"
   ],
-  "source_quote": "Because you don't want to log in to twenty portals every month.",
+  "source_quote": "Abgeholt fetches your invoices from online portals, from Amazon to your mobile provider, and hands them on,",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "jsv4--docxodus",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:36:06.716Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f9afbd850032754a91f3dc98bb67c30b1109fc32",
+  "one_liner": "OOXMLエンジンでdocxを描画・編集・比較",
+  "problem": "docxは一部のプログラムしか理解できないXMLのzipであり、忠実な描画や無損失保存、構造比較が難しい。",
+  "features": [
+    "DOCXをHTMLに忠実描画",
+    "ブラウザ内ブロック編集",
+    "Wordネイティブ変更履歴"
+  ],
+  "source_quote": "Render them, edit them, diff them, and hand them to an agent — from .NET, the browser, Python, or the shell.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

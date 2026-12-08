@@ -1,0 +1,19 @@
+{
+  "slug": "the-flash-7--open-note",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:37:12.164Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "76378bb78659c94adb057522d2d3e667e4a841f6",
+  "one_liner": "把笔记、任务、记忆放入本地 SQLite，可检索可动手的跨平台笔记 Agent",
+  "problem": "没有它，笔记只是静态文本，AI 无法在你真实的笔记上检索溯源，也无法动手整理。",
+  "features": [
+    "问答只读并逐段标注来源",
+    "Agent 模式可改笔记建任务",
+    "FTS5 与本地向量融合检索"
+  ],
+  "source_quote": "OpenNote 不是「聊天框旁边放一个笔记列表」。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "deliciousbuding--codex-browser-bridge",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:39:00.064Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "78a46ea670587a2990bd75229d3b9698d5b243a6",
+  "one_liner": "로컬 Codex 브라우저·데스크톱 런타임을 MCP와 CLI로 재사용",
+  "problem": "이것이 없으면 Claude Code, Cursor 같은 도구가 이미 설치된 Codex Browser Use와 Computer Use 런타임을 직접 재사용할 수 없다.",
+  "features": [
+    "Browser Use 런타임 재사용",
+    "Computer Use 데스크톱 연결",
+    "MCP와 CLI 진입점"
+  ],
+  "source_quote": "MCP server and CLI for reusing the installed Codex **Browser Use** (`node_repl`) and **Computer Use** (`cua_repl`) runtimes from Claude Code, Antigravity, Cursor, OpenClaw, Hermes Agent, and shell scripts.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

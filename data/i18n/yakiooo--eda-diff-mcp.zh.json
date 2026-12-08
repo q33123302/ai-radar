@@ -1,0 +1,19 @@
+{
+  "slug": "yakiooo--eda-diff-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:39:18.612Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4e846e972b016a357c7ece602b410d2f4db675c4",
+  "one_liner": "对比 .eprj3 工程两个版本，输出结构化 ECO 变更与高风险告警",
+  "problem": "AI 辅助改版后网表与 BOM 每次都可能不同，人工核对几百个器件不现实，也缺少独立的版本审查工具。",
+  "features": [
+    "器件/网络/叠层结构化diff",
+    "自动标记高风险变更",
+    "变更附自然语言解释"
+  ],
+  "source_quote": "给 `.eprj3` 工程做 git diff：输入两个版本，输出结构化 ECO 报告 + 高风险变更告警。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

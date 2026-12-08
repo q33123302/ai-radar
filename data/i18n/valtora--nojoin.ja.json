@@ -1,15 +1,15 @@
 {
   "slug": "valtora--nojoin",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:04:31.393Z",
+  "generated_at": "2026-12-08T06:36:42.963Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "bf6c69873731d7a9c61183009d85aa7fe491ff51",
-  "one_liner": "ブラウザで会議を録音し、自前のハードウェアで文字起こしする。",
-  "problem": "これがないと、ボットが会議に入室し、音声が外部サービスへ渡ってしまう。",
+  "readme_sha": "20289be5a1157cc34cfec95bb26c53ea557c18a4",
+  "one_liner": "ブラウザ録音とローカル文字起こしの会議メモ",
+  "problem": "なければ、ボットを通話に入れるか、音声を外部クラウドの文字起こしサービスに渡すことになる。",
   "features": [
-    "ブラウザ録音、ボット不要",
-    "自前ハードで文字起こし",
-    "MCP で AI が読み書き"
+    "Meet/Teams/Zoom をブラウザ録音",
+    "自前ハードウェアで文字起こし",
+    "MCP 経由で Claude が編集"
   ],
   "source_quote": "Nojoin records your Meet, Teams and Zoom calls from the browser and transcribes them on your own hardware, so no bot joins the call and the audio stays with you.",
   "quality": {

@@ -1,0 +1,19 @@
+{
+  "slug": "algonacci--mcp-whatsapp",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:40:36.219Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "935a93b79843b23d71c78b401e7975071c6e7bca",
+  "one_liner": "単一の Go バイナリで MCP クライアントに WhatsApp アクセスを提供",
+  "problem": "これがないと MCP クライアントから WhatsApp を利用できず、REST ブリッジや Python サイドカーが別途必要になる。",
+  "features": [
+    "単一 Go バイナリ構成",
+    "履歴はローカル SQLite に保存",
+    "QR または電話番号でペアリング"
+  ],
+  "source_quote": "MCP server to give client the ability to access WhatsApp.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

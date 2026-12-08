@@ -1,15 +1,15 @@
 {
   "slug": "jmmana--sqlguardllm",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:25:02.018Z",
+  "generated_at": "2026-12-08T06:39:37.857Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "2caaeb7a8e3458a0da3910c07dd2f85f1efd38de",
-  "one_liner": "LLM 생성 SQL을 실행 전 검증하는 SQL 방화벽",
-  "problem": "없으면 프롬프트 인젝션으로 LLM이 잘못된 SQL을 작성해 허용되지 않은 테이블·컬럼·행을 읽을 수 있습니다.",
+  "readme_sha": "575a9d51dd8a59664487050f176316323e5c8a03",
+  "one_liner": "LLM이 생성한 SQL을 실행 전 정책으로 검증·재작성하는 방화벽",
+  "problem": "없으면 모델이 작성한 SQL이 읽으면 안 되는 테이블을 조회하거나 행 필터를 우회한 채 실행될 수 있다.",
   "features": [
-    "구문 트리 기반 검증·재작성",
-    "읽기 전용·허용·행 필터",
-    "30+ SQL 방언 지원"
+    "텍스트가 아닌 구문 트리로 판정",
+    "테이블·컬럼 허용 목록과 행 필터",
+    "30+ 방언, 쓰기는 선택적 활성화"
   ],
   "source_quote": "The SQL firewall for LLM apps and agents.",
   "quality": {

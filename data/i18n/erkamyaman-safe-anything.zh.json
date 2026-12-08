@@ -1,0 +1,19 @@
+{
+  "slug": "erkamyaman-safe-anything",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:34:19.590Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6f476159eaab86b9edabd88cf8a65882871d05b4",
+  "one_liner": "一条命令找出代码、密钥、配置、依赖和 AI Agent 的安全隐患",
+  "problem": "没有它，XSS、SQL 注入、泄露的密钥和有风险的依赖与配置，可能直到被别人利用才被发现。",
+  "features": [
+    "代码漏洞与注入检测",
+    "泄露密钥扫描",
+    "AI Agent 配置审查"
+  ],
+  "source_quote": "Find the holes before someone else does.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

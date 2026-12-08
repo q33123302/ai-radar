@@ -1,14 +1,14 @@
 {
   "slug": "under-research-labs--continuum",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:23:59.608Z",
+  "generated_at": "2026-12-08T06:39:31.807Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6056aedb0833c6e7c0c5092ea844d7f24a639bae",
-  "one_liner": "为长时间运行的 AI 智能体提供可验证的语义崩溃恢复",
-  "problem": "长任务智能体崩溃后通常从头重放全部流程，导致工作与副作用重复、token 浪费、决策丢失。",
+  "readme_sha": "59af80f6ec4972bb0731606c4d1f2e56c4c28656",
+  "one_liner": "为长期运行的AI代理提供可验证的语义恢复",
+  "problem": "代理崩溃后通常只能从头重放全部过程，导致工作与副作用重复、浪费token并丢失已有决策。",
   "features": [
     "语义检查点，非对话转储",
-    "幂等动作账本拒绝重复副作用",
+    "幂等操作账本拒绝重复副作用",
     "哈希链式防篡改事件日志"
   ],
   "source_quote": "CONTINUUM: Verifiable semantic recovery for long-running AI agents.",

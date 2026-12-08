@@ -1,14 +1,14 @@
 {
   "slug": "ashvvvvv--agent-fingerprint-browser",
   "lang": "en",
-  "generated_at": "2026-12-06T06:25:19.730Z",
+  "generated_at": "2026-12-08T06:40:18.600Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1aa512c5efcfc309bc034fbc88e881183fabcea9",
-  "one_liner": "Self-hosted fingerprint browser that isolates accounts per workspace",
-  "problem": "Without it, multiple accounts share one browser's cookies and fingerprint, and proxy exits can't be separated per environment.",
+  "readme_sha": "dc5dc0fa07d87a3b5b90eecb150173e51f0973f8",
+  "one_liner": "Self-hosted multi-environment fingerprint browser isolating each account's profile and proxy exit",
+  "problem": "Without it, multiple accounts share one browser fingerprint and one network exit, so environments bleed into each other and are hard to maintain over time.",
   "features": [
     "Per-profile fingerprint isolation",
-    "Per-environment sing-box proxy",
+    "Per-profile sing-box proxy",
     "noVNC / RDP remote desktop"
   ],
   "source_quote": "一个自托管在 Linux 服务器上的多环境指纹浏览器，主要用来长期维护各种需要环境隔离的账号。",

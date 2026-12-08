@@ -1,15 +1,15 @@
 {
   "slug": "mksglu--context-mode",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:17:17.175Z",
+  "generated_at": "2026-12-08T06:33:11.857Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "107a12e7e155ca44d1d9d4b8cde2480e897ea7ca",
-  "one_liner": "도구 출력을 컨텍스트 창 밖으로 빼냅니다",
-  "problem": "에이전트가 파일을 읽고 명령을 실행하고 페이지를 가져올 때마다 결과 전체가 컨텍스트 창에 들어갑니다. Context Mode는 그 작업을 로컬 샌드박스에서 실행하고, 에이전트가 요청한 부분만 돌려줍니다.",
+  "readme_sha": "2638cb922f1899e59cc74e0826be561339425d28",
+  "one_liner": "도구 출력을 에이전트 컨텍스트 창 밖으로 빼는 로컬 플러그인",
+  "problem": "없으면 파일 읽기와 명령 실행, 페이지 수집의 전체 출력이 컨텍스트 창에 그대로 쌓여 대화 공간을 잡아먹는다.",
   "features": [
-    "로컬 샌드박스와 SQLite 색인",
-    "모든 데이터는 내 기기에 보관",
-    "텔레메트리 없음, 오프라인 사용"
+    "로컬 샌드박스에서 실행",
+    "SQLite 색인에 전체 저장",
+    "텔레메트리 없이 기기 내 처리"
   ],
   "source_quote": "The Context Mode plugin runs that work in a local sandbox, keeps the full output in a SQLite index on your machine, and gives the agent the part it asks for.",
   "quality": {

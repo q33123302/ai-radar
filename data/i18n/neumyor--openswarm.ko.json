@@ -1,17 +1,17 @@
 {
   "slug": "neumyor--openswarm",
   "lang": "ko",
-  "generated_at": "2026-12-05T17:06:45.052Z",
+  "generated_at": "2026-12-08T06:37:42.664Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "16d42cdebd718f7908adad24a7d1a9d470e83cfc",
-  "one_liner": "기존 코딩 agent에 swarm 모드를 추가해 팀으로 만든다",
-  "problem": "단일 agent는 큰 작업을 한 단계씩 처리하며 읽은 내용으로 컨텍스트가 차고, 자신의 작업을 스스로만 검토한다. OpenSwarm은 코디네이터, 병렬 worker, 내장 리뷰를 더한다.",
+  "readme_sha": "7e098d4913efb99001b59d7526e89f9341cbc988",
+  "one_liner": "서로 다른 하네스의 AI 에이전트를 한 팀으로 만드는 협업 계층.",
+  "problem": "없으면 각 하네스의 에이전트 팀이 분리되어, 서로 다른 하네스의 에이전트가 같은 팀으로 협업할 수 없습니다.",
   "features": [
-    "worker마다 새 컨텍스트",
-    "여러 worker 실제 병렬 실행",
-    "내장 리뷰가 수정을 반려"
+    "통합 팀 규칙",
+    "4개 공유 도구",
+    "모든 MCP 클라이언트"
   ],
-  "source_quote": "Turn any coding agent into a team.",
+  "source_quote": "so agents from Claude Code, Codex, DeepSeek Harness and any MCP client can work as one team.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

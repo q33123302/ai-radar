@@ -1,0 +1,19 @@
+{
+  "slug": "w1ne-labwired-core",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:35:23.835Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9e6e74bb96f7b1a280af15858c745fca10e02692",
+  "one_liner": "在浏览器、终端或 CI 中运行未修改固件的仿真",
+  "problem": "没有它，未修改的固件只能在真实硬件上验证，混合信号电路与板级行为也难以在 CI 或 AI 代理中复现。",
+  "features": [
+    "浏览器零登录运行固件",
+    "混合信号电路协同仿真",
+    "终端、CI、AI 代理可用"
+  ],
+  "source_quote": "Run unmodified ARM, RISC-V, and Xtensa firmware against modeled silicon, circuits, and boards — in your browser, terminal, CI, or AI coding agent.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

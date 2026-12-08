@@ -1,0 +1,19 @@
+{
+  "slug": "yotsuda--splashshell",
+  "lang": "zh",
+  "generated_at": "2026-12-08T06:39:24.779Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "73395b9e986ffb058357256ea2a38d5b922154e6",
+  "one_liner": "让 AI 与你在同一终端共享持久的 REPL 会话",
+  "problem": "没有它，每次工具调用都要重启进程、重新加载模块，AI 也看不到你正在操作的终端窗口。",
+  "features": [
+    "会话在多次工具调用间保持",
+    "命令在真实终端窗口可见",
+    "敏感输入由用户亲自键入"
+  ],
+  "source_quote": "A REPL-sharing MCP server for AI that actually holds a session.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

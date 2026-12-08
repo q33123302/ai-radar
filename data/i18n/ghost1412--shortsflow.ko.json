@@ -1,15 +1,15 @@
 {
   "slug": "ghost1412--shortsflow",
   "lang": "ko",
-  "generated_at": "2026-12-05T17:08:14.900Z",
+  "generated_at": "2026-12-08T06:39:26.255Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6ee8f457520bbd8d7dd4a2d6ef8d676c22f0cbf4",
-  "one_liner": "팟캐스트나 인터뷰를 자막 있는 9:16 세로 클립으로 변환",
-  "problem": "없으면 호스팅 클리퍼에 영상을 업로드하거나 직접 잘라 자막을 달아야 한다.",
+  "readme_sha": "f860faf3c25cd0934dea880cf49dd998d8fc7d51",
+  "one_liner": "긴 영상을 로컬에서 자막 있는 세로형 클립으로 변환",
+  "problem": "없으면 영상을 호스팅 클리퍼에 업로드하거나 구간 선택·리프레임·자막을 직접 해야 한다.",
   "features": [
     "로컬 Whisper 자막",
-    "얼굴 추적 자동 크롭",
-    "계정·키·업로드 불필요"
+    "얼굴 추적 9:16 크롭",
+    "MCP·REST 자동화"
   ],
   "source_quote": "Drop in a podcast or interview, get captioned vertical clips.",
   "quality": {

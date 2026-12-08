@@ -1,0 +1,19 @@
+{
+  "slug": "wrong-nebula--sculta",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:33:23.916Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5f02f72ccb0407d20ade1bc140165fb61304cd7a",
+  "one_liner": "Pure-Rust headless 3D modeling engine replacing Blender for AI agents",
+  "problem": "Without it, agents must drive a 953 MB headless Blender stack through brittle bpy scripting, with slow cold starts and heavy token use.",
+  "features": [
+    "Declarative Sculta-Pipe modeling language",
+    "Watertight pure-Rust CSG boolean kernel",
+    "Zero-GPU studio renderer plus MCP server"
+  ],
+  "source_quote": "Sculta replaces headless Blender's 3D mesh modeling, boolean, and studio-preview workflow for AI agents with a single pure-Rust binary—trading the 953 MB desktop stack and brittle `bpy` scripting for a compact declarative pipe language (`Sculta-Pipe`), semantic edge/face selectors, strict-by-default manifold CSG booleans, transactional snapshots, and a built-in zero-GPU studio renderer.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "jackulau--coding-sh",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:34:36.908Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f5b78c59ece691a38ec7e8b9cfe9cc436d473221",
+  "one_liner": "AI 에이전트의 모든 호출과 비용을 기록해 로컬에서 확인",
+  "problem": "없으면 에이전트 실행이 흩어진 로그로만 남아 실패를 되짚기 어렵고 평가로 만들 수 없다.",
+  "features": [
+    "프롬프트·호출·비용 기록",
+    "로컬 SQLite 뷰어",
+    "실패를 평가로 전환"
+  ],
+  "source_quote": "coding.sh records what your AI agents do: every prompt, model call, tool call, file change and what it cost.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,15 +1,15 @@
 {
   "slug": "mksglu--context-mode",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:17:17.175Z",
+  "generated_at": "2026-12-08T06:33:11.856Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "107a12e7e155ca44d1d9d4b8cde2480e897ea7ca",
-  "one_liner": "ツール出力をコンテキスト窓の外へ出す",
-  "problem": "エージェントがファイルを読み、コマンドを実行し、ページを取得するたび、その結果はすべてコンテキストウィンドウに入ってしまいます。Context Mode はその処理をローカルサンドボックスで実行し、エージェントが求めた部分だけを返します。",
+  "readme_sha": "2638cb922f1899e59cc74e0826be561339425d28",
+  "one_liner": "ツール出力をエージェントのコンテキスト窓から外すローカルプラグイン",
+  "problem": "なければ、ファイル読み込みやコマンド実行、ページ取得の全出力がそのままコンテキスト窓に入り、会話の余地を圧迫する。",
   "features": [
-    "ローカルサンドボックスとSQLite索引",
-    "データはすべて端末内に保存",
-    "テレメトリなし・オフライン可"
+    "ローカルサンドボックスで実行",
+    "SQLite 索引に全文を保存",
+    "テレメトリなし、端末内で完結"
   ],
   "source_quote": "The Context Mode plugin runs that work in a local sandbox, keeps the full output in a SQLite index on your machine, and gives the agent the part it asks for.",
   "quality": {

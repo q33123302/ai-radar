@@ -1,0 +1,19 @@
+{
+  "slug": "popcornnnnnnnn--wechat-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:39:18.939Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ebb92784c0db3c84fbb01941b55aebb9f9446a41",
+  "one_liner": "macOS 위챗 DB를 복호화하고 채팅 기록을 조회하는 MCP 서버",
+  "problem": "이것이 없으면 AI 에이전트가 macOS 위챗의 암호화된 로컬 DB와 채팅 기록을 읽을 수 없다.",
+  "features": [
+    "순수 Python DB 복호화",
+    "샤드 간 쿼리와 미디어",
+    "MCP 도구와 REST API"
+  ],
+  "source_quote": "Unified macOS WeChat (4.0 / 4.1 / 4.2) **Model Context Protocol (MCP)** server, pure-Python **SQLCipher 4** decryptor, multi-shard query engine, REST API (`:8300`), and anti-recall watcher (`GPL-3.0-or-later`).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

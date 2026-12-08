@@ -1,0 +1,19 @@
+{
+  "slug": "componentopierce--redec",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:40:44.562Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6f02e593a05f5feb30143bb73a71a8586530f786",
+  "one_liner": "Parallel x86/x64 Windows decompiler to pseudo-C in seconds",
+  "problem": "Without it, quick questions to headless IDA and Ghidra wait on full analysis; finding where a string is used or who calls a function is slow.",
+  "features": [
+    "Every function decompiled at once",
+    "MCP server for Claude",
+    "CLI with plain text output"
+  ],
+  "source_quote": "redec decompiles x86 and x64 Windows binaries to pseudo-C, every function at once, in seconds.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "tjamet--har-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:39:20.267Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8d38575f98a31974e4d1f6e9a74ec3e360421a5a",
+  "one_liner": "HAR 파일을 파싱·분석하는 MCP 서버",
+  "problem": "없으면 AI 어시스턴트가 HAR에 기록된 네트워크 트래픽을 확인할 수 없고, 요청 상세 조회 시 인증 헤더가 노출될 수 있습니다.",
+  "features": [
+    "파일 또는 URL에서 HAR 로드",
+    "URL과 HTTP 메서드 목록화",
+    "인증 헤더 자동 마스킹"
+  ],
+  "source_quote": "A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) server for parsing and analyzing HAR (HTTP Archive) files.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

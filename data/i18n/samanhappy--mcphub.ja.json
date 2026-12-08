@@ -1,15 +1,15 @@
 {
   "slug": "samanhappy--mcphub",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:17:58.852Z",
+  "generated_at": "2026-12-08T06:33:46.976Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "eecfb27d796b6779c710540c2c75ffcf370e900a",
-  "one_liner": "MCPサーバーを接続・制御・運用するセルフホスト型MCPゲートウェイ。",
-  "problem": "これがないと、AIクライアントごとに各MCPサーバーへ個別に接続する必要があり、アクセス制御や認証情報、稼働状況の管理が分散してしまいます。",
+  "readme_sha": "0d48f2c934c05ed09c0b5d8b23ba22a0de70e444",
+  "one_liner": "AI クライアントと MCP サーバーの間に立つセルフホスト型ゲートウェイ。",
+  "problem": "これがないと、AI クライアントごとに各 MCP サーバーを個別に設定・認証する必要があり、機能が分散してアクセス制御も難しくなる。",
   "features": [
-    "安定したMCPエンドポイント",
-    "グループとスマートルーティング",
-    "OAuthとユーザー別認証情報"
+    "統一ゲートウェイと安定した端点",
+    "スマートルーティングとコードモード",
+    "OAuth とユーザー別認証情報"
   ],
   "source_quote": "MCPHub provides a unified control point between AI clients and MCP servers.",
   "quality": {

@@ -1,0 +1,19 @@
+{
+  "slug": "intake-es--mothlog",
+  "lang": "ko",
+  "generated_at": "2026-12-08T06:41:54.082Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "de99c1e1c7149d1d51bddcc8b5efc585a0b7fa4b",
+  "one_liner": "Sentry 프로토콜을 지원하는 셀프 호스팅 오류 추적, MCP 서버 내장.",
+  "problem": "없으면 호스팅 서비스에 의존하거나, 코딩 에이전트가 조회하고 처리할 수 없는 오류 저장소를 직접 운영해야 합니다.",
+  "features": [
+    "DSN만 바꿔 Sentry SDK 연결",
+    "MCP 서버와 REST API 내장",
+    "Go 바이너리 하나, Postgres/SQLite"
+  ],
+  "source_quote": "Point any Sentry SDK at Mothlog by changing only the DSN.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

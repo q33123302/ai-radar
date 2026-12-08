@@ -1,0 +1,19 @@
+{
+  "slug": "tarek-zy--anti-slopware",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:42:06.484Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "aba9b90201d8725e55b48866735af073c8bcfe3c",
+  "one_liner": "Cleans up AI-written filler code and proves behavior unchanged with your own tests",
+  "problem": "Code that AI agents write fast is full of duplicates, unused imports and deep nesting, which every later change has to work around.",
+  "features": [
+    "Removes duplication, dead code",
+    "Flattens logic, fixes names",
+    "Runs tests, reverts breakage"
+  ],
+  "source_quote": "anti-slopware improves the quality of that code, so the next fix or feature is easier to make.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "tammo1007--alyn",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:35:50.657Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1fc32c3ee1d5c766fc53b828639935ae6860254b",
+  "one_liner": "タスクごとに最適なAIスキルを選び読み込む",
+  "problem": "GitHubには数千のエージェントスキルがあるが、ほとんどのエージェントは適切なものを使えない。なければ手作業で探し、フォルダをコピーするしかない。",
+  "features": [
+    "1行でMCP接続",
+    "タスクに合うスキルを検索・読込",
+    "CLIでスキルとパックを導入"
+  ],
+  "source_quote": "For every task, your agent asks Alyn which skill fits, loads it and follows it.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

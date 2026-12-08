@@ -1,15 +1,15 @@
 {
   "slug": "igorganapolsky--thumbgate",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:06:42.756Z",
+  "generated_at": "2026-12-08T06:39:00.912Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "38eae62fc859ee9b47c26e5b034cf27d74bf22dc",
-  "one_liner": "AIコーディングエージェントのツール実行前に検査し危険な操作を拒否",
-  "problem": "ツール呼び出しを1回誤るだけで、ディレクトリ消失やキー漏洩、壊れたコードのプッシュが起きます。これがないと、気づく前に実行されます。",
+  "readme_sha": "99a4d5b865190566a21449fadfa0b1f1f26f1870",
+  "one_liner": "AIエージェントのツール呼び出しを実行前に検査し、危険な操作を止める",
+  "problem": "ツール呼び出しを一度誤るだけでディレクトリ消失や鍵漏洩が起こり得る。なければ実行前に止められない。",
   "features": [
-    "危険なコマンドを遮断",
-    "秘密漏洩をブロック",
-    "ローカル完結で動作"
+    "実行前に危険を遮断",
+    "👎が検査に反映",
+    "ローカル実行・アカウント不要"
   ],
   "source_quote": "ThumbGate checks an AI coding agent's actions before they run.",
   "quality": {

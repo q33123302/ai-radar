@@ -1,0 +1,19 @@
+{
+  "slug": "dhruvil-codes--airgap",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:40:28.062Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "143de487645632b021d7a2de79123e8e3a3d44ba",
+  "one_liner": "コーディングエージェントのinstall・build・testを使い捨てクラウドmicroVMで実行",
+  "problem": "エージェントが実行するコードは通常あなた自身のマシン上で、SSH鍵やクラウドトークン、個人ファイルの隣で動く。悪意あるコードなら被害を受けるのはあなたのマシンだ。",
+  "features": [
+    "使い捨てmicroVMで実行",
+    "プロンプト注入を検査",
+    "ログから秘密情報を除去"
+  ],
+  "source_quote": "airgap runs your coding agent's installs, builds and tests in disposable microVMs, scans untrusted text for prompt injection, and scrubs secrets from logs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

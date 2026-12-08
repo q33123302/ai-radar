@@ -1,0 +1,19 @@
+{
+  "slug": "montbaga--agent-customs",
+  "lang": "ja",
+  "generated_at": "2026-12-08T06:41:18.688Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "78ce879679613a6ea17c7d102c776ae7b2268860",
+  "one_liner": "他サイトのAIエージェントを実行前に審査し許可・保留・拒否を判定",
+  "problem": "これがないと、提携先のエージェントがあなたのブラウザとAPIキーで動作し、同意カードには名前とアドレスしか表示されません。",
+  "features": [
+    "実行前に固定ルールで審査",
+    "承認済みバージョンを記憶",
+    "実行時ロックで判定を維持"
+  ],
+  "source_quote": "Agent Customs is passport control for those partners.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

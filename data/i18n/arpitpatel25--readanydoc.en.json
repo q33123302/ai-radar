@@ -1,17 +1,17 @@
 {
   "slug": "arpitpatel25--readanydoc",
   "lang": "en",
-  "generated_at": "2026-12-06T06:26:15.117Z",
+  "generated_at": "2026-12-08T06:41:33.782Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "aa03da2a311b714e1d68ca7662b3cfc8eb1a5237",
-  "one_liner": "Open-source document parsing for LLMs: PDFs, scans and Office files into Markdown, tables and cited data.",
-  "problem": "Without it, you would have to stitch together OCR, layout analysis and citation tracking yourself to turn documents into reliable LLM-ready data.",
+  "readme_sha": "dc5bc6eb3820ad8392abad424108894890badb3b",
+  "one_liner": "Open-source document parsing that turns PDFs and scans into Markdown and cited data.",
+  "problem": "Without it, you would have to wire a vision model to block, table and field logic yourself, or depend on a closed commercial parser.",
   "features": [
-    "PDF, scans, Office to Markdown",
-    "Every value keeps a citation",
-    "Reducto-compatible HTTP API"
+    "Vision-model page parsing",
+    "Citation for every value",
+    "Reducto-compatible API"
   ],
-  "source_quote": "ReadAnyDoc is open-source document parsing for LLMs, a Reducto alternative:",
+  "source_quote": "ReadAnyDoc is open-source document parsing for LLMs, a Reducto alternative: parse and extract documents with vision models, on your own machine and your own model account.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "mikkoparkkola--mcp-gateway",
+  "lang": "en",
+  "generated_at": "2026-12-08T06:36:35.475Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "890e63f01022a1fd0052eee301d4ecd9ed686b1b",
+  "one_liner": "A self-hosted MCP gateway that keeps the full tool catalog behind a compact meta-surface.",
+  "problem": "Every connected MCP tool adds context overhead; with many servers the exposed tool list consumes context and forces upfront tool selection.",
+  "features": [
+    "Single Rust binary",
+    "On-demand discovery",
+    "Built-in API integrations"
+  ],
+  "source_quote": "MCP Gateway is a single Rust binary that sits between an AI client and all of its tools.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

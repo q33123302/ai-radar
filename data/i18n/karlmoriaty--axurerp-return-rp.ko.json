@@ -1,17 +1,17 @@
 {
   "slug": "karlmoriaty--axurerp-return-rp",
   "lang": "ko",
-  "generated_at": "2026-12-05T17:05:39.801Z",
+  "generated_at": "2026-12-08T06:37:41.540Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "aaaf33380429f04f4cfa40d529a568efbd9b2a86",
-  "one_liner": "스크린샷·요구사항·RP/1 소스를 편집 가능한 .rp로 변환",
-  "problem": "이것이 없으면 AI 결과물은 편집할 수 없는 목업에 머물러 Axure에서 이어서 다듬을 수 없다.",
+  "readme_sha": "12cdb09e60fc628fc048cb959523f7f4a35270fe",
+  "one_liner": "스크린샷·브리프·PRD를 편집 가능한 네이티브 .rp로 변환",
+  "problem": "없으면 Axure에서 페이지를 처음부터 다시 만들거나, 계속 편집할 수 없는 HTML과 목업을 받게 됩니다.",
   "features": [
-    "스크린샷·요구사항·RP/1 → .rp",
-    "RP/1 소스 버전 관리·레이어 편집",
-    "구조 검사·브라우저 상호작용 검증"
+    "네이티브 .rp 출력",
+    "RP/1 텍스트 소스 관리",
+    "RP 9·RP 11 상호 호환"
   ],
-  "source_quote": "Turn a screenshot, a brief or RP/1 source into a native `.rp` you can keep editing, not another prototype screenshot.",
+  "source_quote": "Pages, components, variables and interactions live in a versionable RP/1 source file, then compile into a native project.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
