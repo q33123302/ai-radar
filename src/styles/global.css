@@ -1043,3 +1043,27 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 .lab-tooltable .col-num .lab-req {
   white-space: nowrap;
 }
+
+
+/* ── 「已实测」徽章 ──
+   卡片单独被截图/转发时也能看出这是真机实测数据，不是估算。 */
+.probe-card {
+  position: relative;
+}
+.probe-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #E8F5E9;
+  color: #2E7D32;
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border: 1px solid #C8E6C9;
+}
+.probe-card b {
+  padding-right: 56px; /* 给右上角徽章让位，长名字不压到它 */
+}

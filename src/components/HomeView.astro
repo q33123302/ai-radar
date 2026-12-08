@@ -99,6 +99,20 @@ const top = (today.length ? today : all)
     <div class="probe-grid">
       {latestProbes.map(([slug, s]) => (
         <a class="probe-card" href={`${langPrefix(lang)}/lab/${slug}/`}>
+          {/*
+            「已实测」徽章：区块标题虽然写了「最新真机实测」，
+            但卡片被单独截图/转发时就看不出这是什么数据了。
+            这个标记是整个站最核心的信任信号 —— 真跑过 initialize + tools/list。
+          */}
+          <span class="probe-badge">
+            {lang === 'zh'
+              ? '已实测'
+              : lang === 'ja'
+                ? '実測済'
+                : lang === 'ko'
+                  ? '실측 완료'
+                  : 'Probed'}
+          </span>
           <b>{probeName(s.repo)}</b>
           <span class="probe-cat">{s.repo.split('/')[0]}</span>
           <span class="probe-metrics">
