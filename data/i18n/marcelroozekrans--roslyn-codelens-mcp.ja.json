@@ -1,0 +1,19 @@
+{
+  "slug": "marcelroozekrans--roslyn-codelens-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:59:04.075Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7f3787ffbf59c211497eddec08388eacaaff9075",
+  "one_liner": "AIエージェントに.NETコードの意味理解を与えるMCPサーバー",
+  "problem": "なければ、AIエージェントはテキストしか読めず、型階層や呼び出し関係、DI登録といった意味構造を把握できない。",
+  "features": [
+    "実装と呼び出し元を検索",
+    "型階層とDI登録を取得",
+    "記号に関連するテストを特定"
+  ],
+  "source_quote": "A Roslyn-based MCP server that gives AI agents deep semantic understanding of .NET codebases — type hierarchies, call graphs, DI registrations, diagnostics, refactoring, and more.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

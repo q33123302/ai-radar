@@ -1,15 +1,15 @@
 {
   "slug": "akzar1el--mcp-trendpulse",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:22:23.930Z",
+  "generated_at": "2026-12-08T07:59:51.212Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6cb75b5efcd0b38a40d6d0c137c1486691ebd4cd",
-  "one_liner": "Google ニュースとトレンドを調査する Python 製 MCP サーバー",
-  "problem": "これがないと、ニュースと検索関心のデータを別々のツールで手作業に集め、キーワードの勢いや関連需要を比較する必要があります。",
+  "readme_sha": "bcc1da8ea576906b324818bf01a87eece96e1bd7",
+  "one_liner": "Google のニュースと検索トレンドを調べる MCP サーバー",
+  "problem": "ないと、MCP クライアントは現在のニュースと検索トレンドを一つのワークフローで調べにくくなります。",
   "features": [
-    "Google ニュース検索と記事抽出",
-    "トレンドでキーワード勢い比較",
-    "調査に最新ニュース文脈を追加"
+    "Google News 検索",
+    "記事本文を抽出",
+    "検索トレンド分析"
   ],
   "source_quote": "It combines Google News discovery and article extraction with Google Trends analysis so MCP clients can inspect what is trending, compare keyword momentum, explore related demand, and add current-news context to research workflows.",
   "quality": {

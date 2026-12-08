@@ -1,0 +1,19 @@
+{
+  "slug": "tokensave-dev--tokensave-cli",
+  "lang": "ja",
+  "generated_at": "2026-12-08T07:58:59.636Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "594bd7b4530c3a36706778f8ea0a67b9b7c8f365",
+  "one_liner": "リポジトリをコードグラフ化し、MCP経由でAIエージェントに提供",
+  "problem": "これがないと、AIエージェントはgrepやglob、ファイル読み込みでコードベースを走査し、トークンとツール呼び出しを浪費します。",
+  "features": [
+    "事前索引済み知識グラフ",
+    "MCPで記号と関係を検索",
+    "完全ローカル処理"
+  ],
+  "source_quote": "Instead of scanning files, the agent queries the graph and gets instant, structured answers -- the right symbols, their relationships, and source code, in one call.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

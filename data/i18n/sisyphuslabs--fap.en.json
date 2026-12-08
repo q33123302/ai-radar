@@ -1,0 +1,19 @@
+{
+  "slug": "sisyphuslabs--fap",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:59:43.420Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "c35b5678bfca39bd67188f0cbec6c13a1810156c",
+  "one_liner": "One protocol to run coding agents in the background, locally or remotely.",
+  "problem": "Without it, callers and agents lack a shared contract across local or remote machines, and callers must confirm completion themselves.",
+  "features": [
+    "Create, message, read, steer, close threads",
+    "One JSON object per line over stdin/stdout",
+    "Reach another machine through a link"
+  ],
+  "source_quote": "One protocol for running coding agents in the background, on this machine or another one.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

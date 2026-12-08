@@ -1,0 +1,19 @@
+{
+  "slug": "tokensave-dev--tokensave-cli",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:58:59.636Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "594bd7b4530c3a36706778f8ea0a67b9b7c8f365",
+  "one_liner": "저장소를 코드 그래프로 인덱싱해 MCP로 AI 에이전트에 제공",
+  "problem": "이것이 없으면 AI 에이전트가 grep, glob, 파일 읽기로 코드베이스를 훑으며 토큰과 도구 호출을 낭비한다.",
+  "features": [
+    "사전 인덱싱된 지식 그래프",
+    "MCP로 심볼·관계 조회",
+    "전부 로컬에서 처리"
+  ],
+  "source_quote": "Instead of scanning files, the agent queries the graph and gets instant, structured answers -- the right symbols, their relationships, and source code, in one call.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

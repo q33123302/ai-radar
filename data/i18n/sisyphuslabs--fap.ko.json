@@ -1,0 +1,19 @@
+{
+  "slug": "sisyphuslabs--fap",
+  "lang": "ko",
+  "generated_at": "2026-12-08T07:59:43.420Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "c35b5678bfca39bd67188f0cbec6c13a1810156c",
+  "one_liner": "백그라운드에서 코딩 에이전트를 로컬 또는 원격으로 실행하는 통합 프로토콜.",
+  "problem": "이것이 없으면 호출자와 다양한 에이전트, 원격 호스트 사이에 공통 계약이 없고 완료 여부도 직접 확인해야 한다.",
+  "features": [
+    "스레드 생성·메시지·읽기·종료",
+    "stdin/stdout에 한 줄당 JSON 객체",
+    "link로 다른 머신 접근"
+  ],
+  "source_quote": "One protocol for running coding agents in the background, on this machine or another one.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "sisyphuslabs--fap",
+  "lang": "zh",
+  "generated_at": "2026-12-08T07:59:43.420Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "c35b5678bfca39bd67188f0cbec6c13a1810156c",
+  "one_liner": "统一协议，让程序在后台跨机器运行编码代理并获知完成。",
+  "problem": "没有它，调用方与各类 agent、本机或远端主机之间缺少统一契约。调用方还得自己确认任务何时完成。",
+  "features": [
+    "创建线程、发消息、读回答、关闭",
+    "stdin/stdout 每行一个 JSON 对象",
+    "通过 link 访问另一台机器"
+  ],
+  "source_quote": "One protocol for running coding agents in the background, on this machine or another one.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

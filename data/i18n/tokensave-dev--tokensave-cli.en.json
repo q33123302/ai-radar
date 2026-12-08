@@ -1,0 +1,19 @@
+{
+  "slug": "tokensave-dev--tokensave-cli",
+  "lang": "en",
+  "generated_at": "2026-12-08T07:58:59.636Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "594bd7b4530c3a36706778f8ea0a67b9b7c8f365",
+  "one_liner": "Indexes a repo into a code graph and serves it to AI agents over MCP",
+  "problem": "Without it, agents scan files with grep, glob and reads to build context, burning tokens and tool calls.",
+  "features": [
+    "Pre-indexed semantic graph",
+    "Query symbols via MCP",
+    "Runs fully locally"
+  ],
+  "source_quote": "Instead of scanning files, the agent queries the graph and gets instant, structured answers -- the right symbols, their relationships, and source code, in one call.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
