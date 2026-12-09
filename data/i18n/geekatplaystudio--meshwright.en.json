@@ -1,15 +1,15 @@
 {
   "slug": "geekatplaystudio--meshwright",
   "lang": "en",
-  "generated_at": "2026-12-08T07:21:41.021Z",
+  "generated_at": "2026-12-09T06:30:12.151Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "3dde155d15c3532f3ca0dcbdf6d53038409f1a77",
-  "one_liner": "Diagnose, repair and verify 3D-printable meshes.",
-  "problem": "Typical repair tools only give a spinner and a green tick, without saying what is wrong, what changed, or what the result measures.",
+  "readme_sha": "be88852cfd593acd5aa6a5fbcb87c5c087351a9d",
+  "one_liner": "Diagnose, repair and verify 3D-print meshes before you slice.",
+  "problem": "Typical repair tools hand you a spinner and a green tick, without saying what was wrong, where it was, what changed, or whether the result measures any better. Without it, you find out your model won't print only after slicing.",
   "features": [
-    "12 named checks with locations",
-    "6 measured repair stages",
-    "Fresh re-analysis verifies results"
+    "12 named checks with clickable locations",
+    "6 repair stages, kept only if proven",
+    "QuadriFlow retopology with measured deviation"
   ],
   "source_quote": "Mesh analysis, repair, texturing and STL preparation for 3D printing",
   "quality": {

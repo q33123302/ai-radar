@@ -1,17 +1,17 @@
 {
   "slug": "mirabase--mirabase",
   "lang": "en",
-  "generated_at": "2026-12-08T09:19:26.200Z",
+  "generated_at": "2026-12-09T06:30:31.738Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d4a2712b8cadfd7ca76a66d4d2908d28847d21fb",
-  "one_liner": "Self-hosted engine giving AI agents files, a knowledge base and long-term memory.",
-  "problem": "Without it, you wire a memory service, file storage and a RAG pipeline together yourself. Memories also cannot be traced back to the file version and sentence they came from.",
+  "readme_sha": "0de880e620c663b9eb2fa8165b702a2d3faa586e",
+  "one_liner": "Open-source engine giving AI agents a file system, knowledge base and long-term memory",
+  "problem": "Without it you wire together a memory service, file storage and a RAG pipeline separately, and agents lose decisions between sessions.",
   "features": [
-    "Every file write becomes a version",
-    "Memories cite source version and sentence",
-    "Context compiler fits a token budget"
+    "Versions every write",
+    "Memories cite file version and sentence",
+    "Context compiler within a token budget"
   ],
-  "source_quote": "It runs on your own infrastructure, for agents that keep working files and remember decisions across sessions.",
+  "source_quote": "Mirabase versions every write, indexes it for search, and extracts memories that each cite the file version and sentence they came from and follow the file when it changes",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

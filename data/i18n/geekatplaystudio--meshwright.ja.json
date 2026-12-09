@@ -1,15 +1,15 @@
 {
   "slug": "geekatplaystudio--meshwright",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:21:41.022Z",
+  "generated_at": "2026-12-09T06:30:12.151Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "3dde155d15c3532f3ca0dcbdf6d53038409f1a77",
-  "one_liner": "3Dプリント用メッシュを診断・修復し結果を検証",
-  "problem": "一般的な修復ツールは問題の場所や変更内容、結果の測定値を示さないため、印刷できるか判断できない。",
+  "readme_sha": "be88852cfd593acd5aa6a5fbcb87c5c087351a9d",
+  "one_liner": "3Dプリント用メッシュを診断・修復し、結果を検証する",
+  "problem": "一般的な修復ツールはスピナーと緑のチェックを返すだけで、何が悪いのか、どこにあるのか、何をしたのか、結果が本当に良くなったのかを教えてくれない。これがないと、スライス後に印刷できないと分かることになる。",
   "features": [
-    "12項目の検査で位置を表示",
-    "6段階の修復を測定",
-    "再解析で結果を検証"
+    "12項目の検査をモデル上に表示",
+    "6段階修復、効果のみ採用",
+    "QuadriFlow再トポロジと偏差測定"
   ],
   "source_quote": "Mesh analysis, repair, texturing and STL preparation for 3D printing",
   "quality": {

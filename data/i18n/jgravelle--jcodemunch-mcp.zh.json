@@ -1,17 +1,17 @@
 {
   "slug": "jgravelle--jcodemunch-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:17:58.328Z",
+  "generated_at": "2026-12-09T06:28:46.686Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "092aa84569b908e726ca9d477034e08379c881bb",
-  "one_liner": "MCP 服务器按符号而非整文件检索代码",
-  "problem": "AI 代理通常打开整个文件来探索仓库，把上下文窗口浪费在大量无关代码上。",
+  "readme_sha": "4253ca2dec5362028ec83e44c89da68ff813e158",
+  "one_liner": "按符号检索代码的本地 MCP 服务器，大幅省 token",
+  "problem": "没有它，AI 代理只能整文件打开、反复扫读无关代码，把上下文窗口浪费在冗余内容上。",
   "features": [
-    "AST 解析建立本地索引",
-    "按符号取函数与类",
+    "AST 解析建本地索引",
+    "按符号取精确实现",
     "兼容任意 MCP 客户端"
   ],
-  "source_quote": "It parses source with tree-sitter, stores structured symbol metadata (signature, kind, qualified name, summary, byte offsets) alongside raw file content in a local index, and fetches exact implementations on demand instead of re-reading files over and over.",
+  "source_quote": "An MCP server that retrieves source code by symbol, not by file, using tree-sitter AST parsing.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

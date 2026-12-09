@@ -1,17 +1,17 @@
 {
   "slug": "arpitpatel25--readanydoc",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:41:33.781Z",
+  "generated_at": "2026-12-09T06:31:51.026Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "dc5bc6eb3820ad8392abad424108894890badb3b",
-  "one_liner": "开源文档解析，把PDF与扫描件转成Markdown和带引用的数据",
-  "problem": "没有它，就得自己把视觉模型与分块、表格、字段定位逻辑拼起来，或依赖闭源商业解析服务。",
+  "readme_sha": "ca6b3336a19eb5717a560bda59c24afd78bb529d",
+  "one_liner": "开源文档解析，把 PDF 与扫描件转成带引用的结构化数据",
+  "problem": "没有它，就得自己拼接 OCR、表格识别和坐标引用，或者依赖闭源的文档解析服务。",
   "features": [
-    "视觉模型逐页解析",
-    "每个值带页面引用",
-    "兼容Reducto接口"
+    "PDF 扫描件转 Markdown",
+    "每个字段带位置引用",
+    "Python 库或兼容 API"
   ],
-  "source_quote": "ReadAnyDoc is open-source document parsing for LLMs, a Reducto alternative: parse and extract documents with vision models, on your own machine and your own model account.",
+  "source_quote": "ReadAnyDoc is open-source document parsing for LLMs, a Reducto alternative:",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

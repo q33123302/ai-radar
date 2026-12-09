@@ -1,17 +1,17 @@
 {
   "slug": "bitq-m--awesome-antigravity-plugins",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:35:45.737Z",
+  "generated_at": "2026-12-09T06:29:43.682Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "74920b9e895e11cab6f02811c77cefe2fd0ec1a6",
-  "one_liner": "五段階のセキュリティ審査済み Google Antigravity プラグイン厳選リスト",
-  "problem": "これがないと、開発者は Antigravity プラグインを自力で探し、権限範囲と安全性を個別に判断する必要がある。",
+  "readme_sha": "d9d819ba92219750841e09ad2a4d45259759f617",
+  "one_liner": "5段階の権限ラベルとセキュリティ監査を備えた Antigravity プラグイン厳選ディレクトリ",
+  "problem": "これがなければ、Antigravity プラグインごとに提供元や権限範囲を自分で確認する必要があり、認証情報の読み取りやプロンプトインジェクションに気づきにくい。",
   "features": [
-    "5段階の権限境界ラベル",
-    "毎時のPRセキュリティ審査",
-    "毎日のコミット差分静的監査"
+    "プラグイン・Sidecar・MCP App を収録",
+    "各項目に5段階の権限境界を表示",
+    "毎時 PR 審査・毎日コミット差分監査"
   ],
-  "source_quote": "A curated, **security-audited** directory of open-source plugins, Auxiliary Pane UI sidecars, interactive MCP Apps, macOS/Desktop HUDs, CLI statuslines, multi-agent workflows, and official Marketplace extensions for **Google Antigravity (`agy` CLI & Antigravity 2.0 Desktop/IDE)**",
+  "source_quote": "A curated, **security-audited** directory of open-source plugins, Auxiliary Pane UI sidecars, interactive MCP Apps, macOS/Desktop HUDs, CLI statuslines, multi-agent workflows, and official Marketplace extensions for **Google Antigravity (`agy` CLI & Antigravity 2.0 Desktop/IDE)**—every entry labeled with a **5-tier permission boundary** (`🛡️` `🟢` `🔵` `🟡` `🔴`) and continuously verified via **hourly PR security triage & daily commit-diff static audits**.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

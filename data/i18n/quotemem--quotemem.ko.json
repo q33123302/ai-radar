@@ -1,15 +1,15 @@
 {
   "slug": "quotemem--quotemem",
   "lang": "ko",
-  "generated_at": "2026-12-08T08:08:47.210Z",
+  "generated_at": "2026-12-09T06:30:55.204Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e1872095212cbdfefb879e719751c55c982b786e",
-  "one_liner": "정확한 원문을 보존하는 AI 에이전트 장기 기억 서비스",
-  "problem": "이것이 없으면 에이전트의 기억은 원문 근거를 잃고, 업데이트는 이전 버전을 덮어쓰며, 잊기 요청도 계속 지켜지지 않습니다.",
+  "readme_sha": "fb1730778685bc34ae908cd1095e911587888234",
+  "one_liner": "모든 기억이 원문 인용을 보존하는 AI 에이전트용 장기 기억",
+  "problem": "이것이 없으면 에이전트가 기억한 내용을 원래 발언까지 추적할 수 없고, 사실이 바뀔 때 이전 버전이 사라지며, 잊어 달라는 요청이 이후 읽기에서 계속 지켜진다는 보장도 없습니다.",
   "features": [
-    "기억마다 정확한 인용을 보존",
-    "업데이트 시 이전 기억 유지",
-    "잊기는 사실을 숨기고 흔적을 남김"
+    "기억을 인용문 바이트 범위에 연결",
+    "갱신 시 이전 기억을 past로 보존",
+    "망각은 묘비를 남겨 이후 검사"
   ],
   "source_quote": "QuoteMem is a long-term memory service for AI agents that keeps the exact words behind every memory.",
   "quality": {

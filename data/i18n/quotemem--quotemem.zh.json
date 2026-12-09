@@ -1,15 +1,15 @@
 {
   "slug": "quotemem--quotemem",
   "lang": "zh",
-  "generated_at": "2026-12-08T08:08:47.208Z",
+  "generated_at": "2026-12-09T06:30:55.204Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e1872095212cbdfefb879e719751c55c982b786e",
-  "one_liner": "为 AI 代理提供保留原话引用的长期记忆服务",
-  "problem": "没有它，代理的记忆会失去原话依据，事实更新会覆盖旧版本，遗忘请求也无法持续生效。",
+  "readme_sha": "fb1730778685bc34ae908cd1095e911587888234",
+  "one_liner": "为 AI 代理提供长期记忆，每条记忆都保留原始引文",
+  "problem": "没有它，代理记住的内容无法追溯到原话；事实更新会覆盖旧版本；用户要求遗忘后，也无法保证相关内容不再出现在读取结果中。",
   "features": [
-    "每条记忆绑定原话字节范围",
-    "更新保留旧版本并标记 past",
-    "遗忘撤下事实并留下墓碑"
+    "记忆绑定原始引文字节范围",
+    "更新后保留旧记忆并标记 past",
+    "遗忘留存墓碑并校验后续记忆"
   ],
   "source_quote": "QuoteMem is a long-term memory service for AI agents that keeps the exact words behind every memory.",
   "quality": {

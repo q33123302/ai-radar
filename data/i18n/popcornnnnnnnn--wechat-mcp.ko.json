@@ -1,15 +1,15 @@
 {
   "slug": "popcornnnnnnnn--wechat-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-08T08:08:52.130Z",
+  "generated_at": "2026-12-09T06:30:44.305Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5e0f87ad2aa285df8688bd12e16ee9ccd8cc500d",
-  "one_liner": "macOS 위챗 DB를 복호화해 AI에 제공하는 MCP 서버",
-  "problem": "이것이 없으면 AI 에이전트가 macOS 위챗의 암호화된 샤드를 읽지 못해 기록, 미디어, 회수된 메시지를 직접 찾아야 한다.",
+  "readme_sha": "277ee09f824277dd1c7b1ab44b44844974d07009",
+  "one_liner": "macOS WeChat용 MCP 서버, DB 복호화와 기록 조회 제공",
+  "problem": "이것이 없으면 AI 에이전트가 macOS WeChat의 암호화된 샤드 DB를 읽을 수 없고, SQLCipher 복호화와 다중 샤드 조회를 직접 처리해야 한다.",
   "features": [
-    "순수 Python SQLCipher 복호화",
-    "48개 MCP 도구와 REST API",
-    "회수 감시·다중 샤드 조회"
+    "순수 Python SQLCipher 4 복호화",
+    "48개 FastMCP 도구",
+    "다중 샤드 조회·지속 동기화"
   ],
   "source_quote": "Unified macOS WeChat (4.0 / 4.1 / 4.2) **Model Context Protocol (MCP)** server, pure-Python **SQLCipher 4** decryptor, multi-shard query engine, REST API (`:8300`), and anti-recall watcher (`GPL-3.0-or-later`).",
   "quality": {

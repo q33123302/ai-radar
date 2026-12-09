@@ -1,15 +1,15 @@
 {
   "slug": "samvallad33--vestige",
   "lang": "zh",
-  "generated_at": "2026-12-08T07:20:18.946Z",
+  "generated_at": "2026-12-09T06:29:08.644Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "3f4e47d2b3dc53b690aaf6f2c4110c63d24db874",
-  "one_liner": "本地 Rust 防护栏，阻止 AI 编码代理破坏仓库、泄露密钥或遗忘决策",
-  "problem": "没有它，AI 编码代理可能执行破坏性命令、泄露密钥，并在会话之间忘记架构决策。",
+  "readme_sha": "3703fe5ada961e99322fad715bed79e0141fac58",
+  "one_liner": "本地 Rust 护栏，阻止 AI 编码代理破坏仓库、泄露密钥或忘记决策。",
+  "problem": "没有它，AI 代理可能执行 git reset --hard 等破坏性命令、泄露密钥，并在新会话中遗忘既有架构决策。",
   "features": [
     "执行前拦截破坏性命令",
-    "签名审计日志",
-    "跨会话记忆决策"
+    "BLAKE3 链式签名审计日志",
+    "跨会话记忆保留决策"
   ],
   "source_quote": "Vestige stops AI coding agents from breaking your repository, leaking secrets, or forgetting yesterday's architecture decisions.",
   "quality": {

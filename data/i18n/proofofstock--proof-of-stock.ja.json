@@ -1,15 +1,15 @@
 {
   "slug": "proofofstock--proof-of-stock",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:41:23.814Z",
+  "generated_at": "2026-12-09T06:31:40.516Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "2add597922118d96a19687d2a827d86c8d2469f0",
-  "one_liner": "発行体自身のコントラクトを確認し、AIエージェントが偽のトークン化株式を買うのを防ぐ",
-  "problem": "誰でも一分で「NVIDIA」というトークンを配備できるため、名前だけで買うエージェントは最初に見つけた模倣品を買ってしまう。",
+  "readme_sha": "20c3591b175359007fd60d8d517a4076ed601ed3",
+  "one_liner": "AIエージェントが偽のトークン化株式を買うのを防ぎ、発行体のコントラクトと転送規則を確認する",
+  "problem": "誰でも1分で「NVIDIA」というトークンを発行でき、名前で買うエージェントは最初に見つけた類似品を買ってしまう。",
   "features": [
-    "アドレス・ティッカー照合",
-    "送金ルールの確認",
-    "試し買いの内容確認"
+    "発行体自身のコントラクト確認",
+    "転送規則の確認",
+    "試し買いの到着内容表示"
   ],
   "source_quote": "Proof of Stock: proof before your agent buys a tokenized stock.",
   "quality": {

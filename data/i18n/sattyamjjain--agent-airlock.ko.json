@@ -1,15 +1,15 @@
 {
   "slug": "sattyamjjain--agent-airlock",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:39:52.308Z",
+  "generated_at": "2026-12-09T06:31:14.607Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "3f9200463fa218df78f2f2d4e8ca464656eadbcf",
-  "one_liner": "AI 에이전트 도구 호출 인자를 Pydantic으로 엄격히 검증하는 계약 레이어",
-  "problem": "LLM이 잘못된 타입이나 없는 인자를 보내도 호출 경계에 계약이 없으면 그대로 함수에 도달해 동작이 조용히 바뀝니다.",
+  "readme_sha": "afc2672c0c7d014210d25b31baee998718955836",
+  "one_liner": "AI 에이전트 도구 호출을 위한 인프로세스 계약 계층",
+  "problem": "LLM이 도구와 인자를 결정하지만 코드에 도달하기 전 검증이 없다. 타입 강제 변환과 서명에 없는 인자가 동작을 조용히 바꾼다.",
   "features": [
-    "Pydantic V2 엄격 모드 검증",
-    "시그니처 밖 인자 제거",
-    "fix_hints로 자가 복구 재시도"
+    "Pydantic 엄격 모드 검증",
+    "유령 인자 제거",
+    "fix_hints 자가 치유 재시도"
   ],
   "source_quote": "An in-process contract layer for AI agent tool calls",
   "quality": {

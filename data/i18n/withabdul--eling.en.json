@@ -1,0 +1,19 @@
+{
+  "slug": "withabdul--eling",
+  "lang": "en",
+  "generated_at": "2026-12-09T06:30:24.991Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "eae6f60a9baad48966eee903857b025d68fe5691",
+  "one_liner": "Local-first, high-recall long-term memory engine for AI coding agents",
+  "problem": "Without it, agents either dump raw chat logs into prompts and burn tokens, or call an LLM on every message — slow, expensive, and lossy.",
+  "features": [
+    "Verbatim facts stored, zero-cost writes",
+    "FTS5, embeddings and graph recall",
+    "Idle-time consolidation and forgetting"
+  ],
+  "source_quote": "Local-first, high-recall long-term memory engine for AI coding agents (Antigravity, Codex CLI, Cursor, OpenCode, and any MCP client) — built in Rust as a single SQLite-backed binary.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

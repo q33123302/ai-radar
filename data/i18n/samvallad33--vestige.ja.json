@@ -1,15 +1,15 @@
 {
   "slug": "samvallad33--vestige",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:20:18.946Z",
+  "generated_at": "2026-12-09T06:29:08.645Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "3f4e47d2b3dc53b690aaf6f2c4110c63d24db874",
-  "one_liner": "AIコーディングエージェントの破壊・漏洩・忘却を防ぐローカルRustガードレール",
-  "problem": "ない場合、AIコーディングエージェントは破壊的なコマンドを実行し、秘密情報を漏らし、セッションをまたいで設計判断を忘れる可能性があります。",
+  "readme_sha": "3703fe5ada961e99322fad715bed79e0141fac58",
+  "one_liner": "AIコーディングエージェントによるリポジトリ破壊・秘密漏えい・決定忘れを防ぐローカルRustガードレール。",
+  "problem": "なければ、エージェントが git reset --hard などの破壊的コマンドを実行し、秘密情報を漏えいし、前回の設計判断を忘れてしまいます。",
   "features": [
     "破壊的コマンドを実行前に阻止",
-    "署名付き監査ログ",
-    "セッション間の記憶"
+    "BLAKE3署名付き監査ログ",
+    "セッションを跨ぐ記憶"
   ],
   "source_quote": "Vestige stops AI coding agents from breaking your repository, leaking secrets, or forgetting yesterday's architecture decisions.",
   "quality": {

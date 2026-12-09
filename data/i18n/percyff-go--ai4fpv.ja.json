@@ -1,17 +1,17 @@
 {
   "slug": "percyff-go--ai4fpv",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:39:14.224Z",
+  "generated_at": "2026-12-09T06:30:59.555Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e707bc2ae9916cf7c69cad4ee4a97485c52623bc",
-  "one_liner": "AIエージェントがMCP経由でOSS CAD SuiteのRTL形式検証を実行",
-  "problem": "これがないと、AIエージェントはsbyなどを動かすMCPインターフェースも、誤った結論を避ける手順も持てない。",
+  "readme_sha": "de348f723495416aa6cbf76b1485cd67913a694e",
+  "one_liner": "AI コーディングエージェントが MCP 経由で OSS CAD Suite の RTL 形式検証を実行",
+  "problem": "これがないと、エージェントは sby などのコマンドを自前で組み立てる必要があり、検証結果を誤解しやすくなる。成熟した上流ツールを包む透明な補助であり、自動サインオフ基盤ではない。",
   "features": [
-    "MCPツール15個",
-    "誤判断を防ぐスキル",
-    "隔離ディレクトリでsby実行"
+    "MCP ツール 15 個を提供",
+    "RTL FPV ワークフロー技能を内蔵",
+    "隔離ディレクトリで構造化結果"
   ],
-  "source_quote": "It is a transparent helper around mature upstream tools, not an automated sign-off platform.",
+  "source_quote": "**AI4FPV** lets an AI coding agent (Claude Code, GitHub Copilot CLI, Cursor, or any MCP client) run RTL formal verification with the open-source **OSS CAD Suite**",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

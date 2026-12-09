@@ -1,15 +1,15 @@
 {
-  "slug": "erkamyaman-safe-anything",
+  "slug": "erkamyaman--safe-anything",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:18:26.549Z",
+  "generated_at": "2026-12-09T06:29:30.102Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6f476159eaab86b9edabd88cf8a65882871d05b4",
-  "one_liner": "一条命令扫描代码漏洞、泄露密钥、配置风险与 AI 代理设置",
-  "problem": "没有它，XSS、SQL 注入、泄露密钥和危险的代理配置只能靠人工排查，容易漏掉。",
+  "readme_sha": "f7a44f683cef79875cab18e5a789d21a6286dfc3",
+  "one_liner": "一条命令扫描代码、密钥、配置和 AI agent 的安全风险。",
+  "problem": "没有它，代码漏洞、泄露密钥、风险配置和 agent 设置问题可能被漏掉。发现问题时也缺少行号、原因和修复建议。",
   "features": [
-    "扫描代码漏洞与泄露密钥",
-    "检查移动与云配置风险",
-    "审查 AI 代理设置"
+    "代码漏洞扫描",
+    "泄露密钥检测",
+    "AI agent 配置审查"
   ],
   "source_quote": "Every finding comes with the line, the reason and the fix.",
   "quality": {

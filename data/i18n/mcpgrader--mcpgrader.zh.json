@@ -1,0 +1,19 @@
+{
+  "slug": "mcpgrader--mcpgrader",
+  "lang": "zh",
+  "generated_at": "2026-12-09T06:32:10.744Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bf837b76cd7e7029ffca9adb0f08f09903ee7c0b",
+  "one_liner": "离线单二进制为 MCP 服务器与 CLI 打 A–F 评级",
+  "problem": "没有它，MCP 服务器和命令行工具在规范、质量、安全与 token 成本上的问题只能靠人工逐项排查，也无法在 CI 里设置评级门槛。",
+  "features": [
+    "规范、质量、安全、token 成本合并为 A–F",
+    "离线运行，评级时不联网",
+    "CI 退出码、--fail-under 与多种报告"
+  ],
+  "source_quote": "Report cards for MCP servers and CLIs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

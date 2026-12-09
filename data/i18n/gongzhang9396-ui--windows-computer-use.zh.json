@@ -1,17 +1,17 @@
 {
   "slug": "gongzhang9396-ui--windows-computer-use",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:41:38.617Z",
+  "generated_at": "2026-12-09T06:32:07.146Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fc37c07aa62bb3557e8e6ac931be72a43aba2b3d",
-  "one_liner": "轻量 Windows 桌面自动化 MCP 引擎，用语义+视觉定位替代像素猜测",
-  "problem": "常见 computer-use agent 每次点击都发送全分辨率截图并猜原始像素坐标，在 Unreal Engine、Blender、CAD、Office 等重型桌面应用上十步内就耗尽上下文，还会在 125%/150% DPI 缩放下漂移。",
+  "readme_sha": "853e81f89d497f137fd901015bb6fd220a3be318",
+  "one_liner": "轻量精准的 Windows 桌面自动化 MCP 引擎，减少截图与坐标猜测",
+  "problem": "没有它，代理每次点击都发送全分辨率截图并猜像素坐标，在重型桌面应用上很快耗尽上下文，还会出现 DPI 缩放漂移和 CJK 文本乱码。",
   "features": [
-    "混合语义与视觉定位",
-    "原生 WinRT OCR 识别",
+    "UIA 语义+视觉定位",
+    "原生 WinRT OCR",
     "零 OpenCV 图标匹配"
   ],
-  "source_quote": "Lightweight, precise, context-efficient Windows desktop automation MCP engine.",
+  "source_quote": "Pure desktop control with zero overhead by default — and when you need tutorials or SOP manuals, opt into human-paced video capture, annotated screenshots, voiceover, and Word export on demand.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,17 +1,17 @@
 {
   "slug": "andrewngcanton-gif--mcp-superassistant-g",
   "lang": "en",
-  "generated_at": "2026-12-08T06:34:31.893Z",
+  "generated_at": "2026-12-09T06:29:07.436Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "2c1a4920d07f74d4cf0ba29fa7140bfe97f10451",
-  "one_liner": "Turns Gemini Web and AI Studio subscriptions into a local MCP coding loop",
-  "problem": "Without it, you must hand-copy code and results between the chat and your local project, so multi-round reading, editing, building and testing is slow and error-prone.",
+  "readme_sha": "da3bb92e3b001ebfd8a0aeaf9be4bb3b02a7779e",
+  "one_liner": "Turns Gemini Web and Google AI Studio into a local coding agent that reads and edits projects and runs commands.",
+  "problem": "Without it, you copy code and commands by hand between the web chat and your local project, and every round resends the full instructions, so multi-turn tool calls are slow and error-prone.",
   "features": [
-    "Reuse subscriptions, no API bill",
-    "Automatic multi-round tool calls",
-    "Zero-build .zip extension install"
+    "Zero-build .zip Chrome install",
+    "Compact tool descriptions",
+    "Batches slow tool calls"
   ],
-  "source_quote": "把 Google AI Studio 与 Gemini 网页版订阅变成一个免 API 账单焦虑的本地 AI 编程助手——自动完成「多轮读码 / 搜码 → 改文件 → 跑构建与测试 → 回传结果」的完整闭环。",
+  "source_quote": "把 Google AI Studio 与 Gemini 网页版订阅变成一个免 API 账单焦虑的本地 AI 编程助手",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

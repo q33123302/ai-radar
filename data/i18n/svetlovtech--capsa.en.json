@@ -1,17 +1,17 @@
 {
   "slug": "svetlovtech--capsa",
   "lang": "en",
-  "generated_at": "2026-12-08T07:43:45.266Z",
+  "generated_at": "2026-12-09T06:30:38.814Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a6bd9a4903cdf91e86b3cc9846858d25907f8ff9",
-  "one_liner": "Self-hosted memory and knowledge base for AI agents",
-  "problem": "Without it, a new chat or a different assistant cannot find earlier project decisions or the note they came from.",
+  "readme_sha": "ebd27676b4e2244f028134d4a64934a7bbe95b6a",
+  "one_liner": "Self-hosted memory and knowledge base for AI agents, served over MCP",
+  "problem": "Without it, a decision saved in one chat is gone once you switch sessions or assistants.",
   "features": [
-    "Search by meaning and by words",
-    "Plaintext Markdown notes",
-    "Served to agents over MCP"
+    "OKF files in and out",
+    "Meaning and word search, no model",
+    "One binary, one server"
   ],
-  "source_quote": "Notes live as plaintext Markdown in your own HelixDB. capsa serves them over the Model Context Protocol (MCP).",
+  "source_quote": "**capsa** is a memory and knowledge base for AI agents, over a HelixDB server you run yourself: nothing is hosted but the database.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

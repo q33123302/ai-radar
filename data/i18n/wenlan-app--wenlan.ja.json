@@ -1,17 +1,17 @@
 {
   "slug": "wenlan-app--wenlan",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:19:08.378Z",
+  "generated_at": "2026-12-09T06:29:17.285Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d4598b489c2c62b993b2e0af07d043de633b348d",
-  "one_liner": "複数の AI ツールとチームで文書・スキル・ルールを最新かつ同期した状態に保つ。",
-  "problem": "AI ツールごとにメモリとルールが分かれているため、ツールごとにファイルをコピーして手作業で揃えることになり、古いルールも残りやすい。",
+  "readme_sha": "bf1e8c11680f0b68b13a0f1e2902ca0ffc24ad43",
+  "one_liner": "文書・スキル・ルールを1つにまとめ、複数のAIツールへ同期する",
+  "problem": "なければ、AIツールごとに記憶とルールが別々に保たれ、手作業でコピーして揃えるしかない。",
   "features": [
-    "全ツールで同じスキルを共有",
-    "出典付きのページ",
-    "Markdown ファイルで自己ホスト"
+    "出典を検証したページ",
+    "スキルとルールは1つ",
+    "Markdownで自己ホスト"
   ],
-  "source_quote": "Docs, skills and rules for you, your team and your agents, kept current and in sync.",
+  "source_quote": "Wenlan writes your docs, skills and rules from what you settle as you work, keeps them current, and gives your AI tools the same copy.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

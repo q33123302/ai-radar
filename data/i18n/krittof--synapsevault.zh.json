@@ -1,17 +1,17 @@
 {
   "slug": "krittof--synapsevault",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:38:55.175Z",
+  "generated_at": "2026-12-09T06:30:48.769Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5604a9b1d1af5b371d8f66298ff951779ccb8242",
-  "one_liner": "为多 Agent AI 工作流提供本地优先的长期记忆库",
-  "problem": "没有它，每次在 Cursor、Claude Code 等助手之间切换，都要重新重复偏好、架构决策和调试经验。",
+  "readme_sha": "ba280d14d298bb8b5d3209e8316848bb2eb96278",
+  "one_liner": "为多Agent AI工作流提供本地优先、零依赖的Python长期记忆库",
+  "problem": "切换AI工具时，用户需反复重述偏好、架构决策和调试经验。",
   "features": [
-    "零依赖，仅用标准库",
-    "SQLite 本地长期记忆",
-    "多 Agent 自动召回注入"
+    "本地SQLite长期记忆",
+    "MCP工具与钩子注入",
+    "零依赖Python标准库"
   ],
-  "source_quote": "Stop repeating your preferences, architecture decisions, and debugging lessons every time you switch between **Cursor**, **Claude Code**, **OpenAI Codex**, **Antigravity**, **DeepSeek Harness (`dsh`)**, **WorkBuddy (Tencent)**, **Doubao Desktop**, or any MCP-compatible AI assistant.",
+  "source_quote": "**SynapseVault** (`llm-memory-local`) is a **beyond-naive-vector-DB**, local-first, **zero-dependency Python 3.11+ standard-library** structured long-term memory hub for multi-Agent AI workflows.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

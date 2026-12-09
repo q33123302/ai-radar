@@ -1,15 +1,15 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "en",
-  "generated_at": "2026-12-08T06:37:38.114Z",
+  "generated_at": "2026-12-09T06:30:19.863Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d74c05b9e08a093ec2af3df0b80c55028e25b0cd",
-  "one_liner": "Deterministic pre-flight policy engine that blocks unsafe agent tool calls before execution.",
-  "problem": "Without it, autonomous coding agents run destructive commands, leak secrets, and burn multi-turn retry loops and prompt tokens.",
+  "readme_sha": "4d1a7c20b4290a82f5058b90b84a0000f19f766b",
+  "one_liner": "Pre-flight gate that blocks unsafe AI agent tool calls before execution",
+  "problem": "Without it, destructive commands and secret exfiltration are only caught after execution, forcing expensive multi-turn error recovery loops and wasted prompt tokens.",
   "features": [
-    "Local CPU pre-flight gate",
-    "Polyglot AST and shell scanning",
-    "Escalates ambiguous calls to humans"
+    "Deterministic pre-flight gating",
+    "Polyglot AST diff scanning",
+    "Deny, escalate, or allow"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {

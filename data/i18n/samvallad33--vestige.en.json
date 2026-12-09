@@ -1,14 +1,14 @@
 {
   "slug": "samvallad33--vestige",
   "lang": "en",
-  "generated_at": "2026-12-08T07:20:18.946Z",
+  "generated_at": "2026-12-09T06:29:08.645Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "3f4e47d2b3dc53b690aaf6f2c4110c63d24db874",
-  "one_liner": "Rust guardrails for AI coding agents.",
-  "problem": "Without it, AI coding agents can break repositories, leak secrets, and forget architecture decisions between sessions.",
+  "readme_sha": "3703fe5ada961e99322fad715bed79e0141fac58",
+  "one_liner": "Local Rust guardrails stopping AI coding agents from breaking repos, leaking secrets, or forgetting decisions.",
+  "problem": "Without it, agents can run destructive commands like git reset --hard, leak secrets, and forget architecture decisions between sessions.",
   "features": [
     "Blocks destructive commands",
-    "Signed audit log",
+    "Signed BLAKE3 audit ledger",
     "Cross-session memory"
   ],
   "source_quote": "Vestige stops AI coding agents from breaking your repository, leaking secrets, or forgetting yesterday's architecture decisions.",

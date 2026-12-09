@@ -1,15 +1,15 @@
 {
   "slug": "geekatplaystudio--meshwright",
   "lang": "ko",
-  "generated_at": "2026-12-08T07:21:41.022Z",
+  "generated_at": "2026-12-09T06:30:12.151Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "3dde155d15c3532f3ca0dcbdf6d53038409f1a77",
-  "one_liner": "3D 프린팅 메시를 진단·수정하고 결과를 검증",
-  "problem": "일반 수정 도구는 문제 위치, 변경 내용, 결과 측정값을 알려주지 않아 인쇄 가능 여부를 판단할 수 없다.",
+  "readme_sha": "be88852cfd593acd5aa6a5fbcb87c5c087351a9d",
+  "one_liner": "3D 프린팅 메시를 진단·수리하고 결과를 검증한다",
+  "problem": "일반적인 수리 도구는 스피너와 초록 체크만 보여줄 뿐, 무엇이 잘못됐고 어디에 있으며 무엇을 바꿨는지, 결과가 실제로 나아졌는지는 알려주지 않는다. 이것이 없으면 슬라이스한 뒤에야 출력이 안 된다는 것을 알게 된다.",
   "features": [
-    "12개 검사로 위치 표시",
-    "6단계 수정만 유지",
-    "재분석으로 결과 검증"
+    "12개 검사 항목을 모델 위에 표시",
+    "6단계 수리, 효과 있을 때만 유지",
+    "QuadriFlow 리토폴로지와 편차 측정"
   ],
   "source_quote": "Mesh analysis, repair, texturing and STL preparation for 3D printing",
   "quality": {

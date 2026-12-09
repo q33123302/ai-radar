@@ -1,15 +1,15 @@
 {
   "slug": "delures--revit-mcp",
   "lang": "en",
-  "generated_at": "2026-12-08T09:36:56.794Z",
+  "generated_at": "2026-12-09T06:31:28.363Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0f5340e9b94887f6cb9663f6adb70d14901895c5",
-  "one_liner": "Lets AI agents read, edit and clash-check a running Revit model",
-  "problem": "Without it, MCP clients cannot reach a running Revit session, so reading the model, creating elements and clash checks stay manual work.",
+  "readme_sha": "0d913e86e65f1a252c533f035b5cd015fa3af1e5",
+  "one_liner": "MCP server letting AI agents read and edit Revit models",
+  "problem": "Without it, an AI client cannot read the Revit model, create elements or run C# code inside a live Revit session.",
   "features": [
-    "Read the Revit model",
-    "Create elements, check clashes",
-    "Run arbitrary C# code"
+    "Read model, create elements",
+    "Check clashes",
+    "Run C# code in session"
   ],
   "source_quote": "It lets an AI agent (Claude Desktop, Claude Code, Cursor, Antigravity, VS Code, OpenCode and other MCP clients) read the model, create elements, check clashes and run arbitrary C# code inside a running Revit session.",
   "quality": {

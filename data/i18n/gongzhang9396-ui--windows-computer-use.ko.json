@@ -1,17 +1,17 @@
 {
   "slug": "gongzhang9396-ui--windows-computer-use",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:41:38.619Z",
+  "generated_at": "2026-12-09T06:32:07.147Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fc37c07aa62bb3557e8e6ac931be72a43aba2b3d",
-  "one_liner": "의미+시각 그라운딩을 쓰는 경량 Windows 데스크톱 자동화 MCP 엔진",
-  "problem": "일반적인 computer-use 에이전트는 클릭할 때마다 전체 해상도 스크린샷을 보내고 원시 픽셀 좌표를 추측해, 무거운 데스크톱 앱에서 10스텝 안에 컨텍스트가 소진되고 125%/150% DPI 스케일링에서 어긋난다.",
+  "readme_sha": "853e81f89d497f137fd901015bb6fd220a3be318",
+  "one_liner": "경량·정밀 Windows 데스크톱 자동화 MCP 엔진",
+  "problem": "이것이 없으면 computer-use 에이전트가 클릭마다 전체 해상도 스크린샷을 보내고 픽셀 좌표를 추측해, 무거운 데스크톱 앱에서 컨텍스트가 폭증하고 DPI 드리프트·CJK 깨짐·속도 저하가 발생합니다.",
   "features": [
-    "의미+시각 하이브리드 그라운딩",
+    "UIA+시각 하이브리드 그라운딩",
     "네이티브 WinRT OCR",
-    "OpenCV 없는 아이콘 매칭"
+    "DPI 인식 좌표 공간"
   ],
-  "source_quote": "Lightweight, precise, context-efficient Windows desktop automation MCP engine.",
+  "source_quote": "Pure desktop control with zero overhead by default — and when you need tutorials or SOP manuals, opt into human-paced video capture, annotated screenshots, voiceover, and Word export on demand.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

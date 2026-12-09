@@ -1,0 +1,19 @@
+{
+  "slug": "withabdul--eling",
+  "lang": "zh",
+  "generated_at": "2026-12-09T06:30:24.991Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "eae6f60a9baad48966eee903857b025d68fe5691",
+  "one_liner": "为 AI 编码助手提供本地优先、高召回的长期记忆引擎",
+  "problem": "没有它，AI 助手要么把原始对话塞进提示词浪费 token，要么每条消息都调用 LLM 总结，既慢又贵还有损。",
+  "features": [
+    "原始事实逐条留存，写入零成本",
+    "FTS5、向量与图三路召回",
+    "空闲时后台整理与遗忘记忆"
+  ],
+  "source_quote": "Local-first, high-recall long-term memory engine for AI coding agents (Antigravity, Codex CLI, Cursor, OpenCode, and any MCP client) — built in Rust as a single SQLite-backed binary.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

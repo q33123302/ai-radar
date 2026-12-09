@@ -1,15 +1,15 @@
 {
   "slug": "v0val0x--droidpath",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:40:58.975Z",
+  "generated_at": "2026-12-09T06:31:33.277Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "aeaa2dee216cae7fd71b74b5ee2a434b1b74c99c",
-  "one_liner": "为自主 Android AI 代理提供的亚毫秒级执行与 UI 路由基础设施",
-  "problem": "纯视觉模型循环每步都截图，单任务要烧掉数千 token 和 10 秒以上；传统 Android 自动化工具则是为脆弱的 QA 脚本而建。",
+  "readme_sha": "a2f38d08bc052a738149a2935c41fcba8a2aa1d8",
+  "one_liner": "为 Android AI 智能体提供毫秒级执行层，替代截图式 VLM 循环",
+  "problem": "没有它，Android 自动化只能依赖脆弱的 QA 脚本，或每次点击都截图的 VLM 循环，耗费大量 token 和 10 秒以上延迟。",
   "features": [
-    "Shadow DOM 增量流式传输",
-    "持久化 A* 空间图路由",
-    "MCP 工具与 Python SDK"
+    "Shadow DOM 增量无障碍流",
+    "持久化 A* 符号 UI 路由",
+    "12 个 MCP 工具与 Python SDK"
   ],
   "source_quote": "DroidPath is built from the ground up as an execution layer for autonomous AI agents:",
   "quality": {

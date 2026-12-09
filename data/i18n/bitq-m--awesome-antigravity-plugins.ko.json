@@ -1,17 +1,17 @@
 {
   "slug": "bitq-m--awesome-antigravity-plugins",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:35:45.737Z",
+  "generated_at": "2026-12-09T06:29:43.682Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "74920b9e895e11cab6f02811c77cefe2fd0ec1a6",
-  "one_liner": "5단계 보안 심사를 거친 Google Antigravity 플러그인 큐레이션 목록",
-  "problem": "이것이 없으면 개발자가 Antigravity 플러그인을 직접 찾아 권한 범위와 안전성을 하나씩 판단해야 한다.",
+  "readme_sha": "d9d819ba92219750841e09ad2a4d45259759f617",
+  "one_liner": "5단계 권한 등급과 보안 감사를 갖춘 Antigravity 플러그인 큐레이션 목록",
+  "problem": "이것이 없으면 Antigravity 플러그인마다 출처와 권한 경계를 직접 확인해야 하며, 자격 증명 읽기나 프롬프트 인젝션 위험을 놓치기 쉽다.",
   "features": [
-    "5단계 권한 경계 라벨",
-    "매시간 PR 보안 심사",
-    "매일 커밋 diff 정적 감사"
+    "플러그인·사이드카·MCP 앱 수록",
+    "항목마다 5단계 권한 경계 표시",
+    "매시간 PR 심사·매일 커밋 감사"
   ],
-  "source_quote": "A curated, **security-audited** directory of open-source plugins, Auxiliary Pane UI sidecars, interactive MCP Apps, macOS/Desktop HUDs, CLI statuslines, multi-agent workflows, and official Marketplace extensions for **Google Antigravity (`agy` CLI & Antigravity 2.0 Desktop/IDE)**",
+  "source_quote": "A curated, **security-audited** directory of open-source plugins, Auxiliary Pane UI sidecars, interactive MCP Apps, macOS/Desktop HUDs, CLI statuslines, multi-agent workflows, and official Marketplace extensions for **Google Antigravity (`agy` CLI & Antigravity 2.0 Desktop/IDE)**—every entry labeled with a **5-tier permission boundary** (`🛡️` `🟢` `🔵` `🟡` `🔴`) and continuously verified via **hourly PR security triage & daily commit-diff static audits**.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

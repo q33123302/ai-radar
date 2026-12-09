@@ -1,15 +1,15 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:37:38.114Z",
+  "generated_at": "2026-12-09T06:30:19.863Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d74c05b9e08a093ec2af3df0b80c55028e25b0cd",
-  "one_liner": "実行前に危険なツール呼び出しを遮断する決定論的ポリシーエンジン",
-  "problem": "なければ、自律型コーディングエージェントは破壊的コマンドの実行や秘密情報の漏洩を起こし、再試行ループとプロンプトのトークンを浪費する。",
+  "readme_sha": "4d1a7c20b4290a82f5058b90b84a0000f19f766b",
+  "one_liner": "実行前にAIエージェントの危険なツール呼び出しを遮断するゲート",
+  "problem": "これがなければ、破壊的コマンドや秘密情報の流出は実行後にしか判明せず、何度もリトライしてトークンを浪費することになる。",
   "features": [
-    "ローカルCPUで事前検査",
-    "多言語ASTとシェル検査",
-    "曖昧な命令は人に確認"
+    "実行前の決定論的ポリシー判定",
+    "多言語ASTによる差分検査",
+    "拒否・エスカレーション・許可"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {

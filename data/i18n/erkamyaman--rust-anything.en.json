@@ -1,0 +1,19 @@
+{
+  "slug": "erkamyaman--rust-anything",
+  "lang": "en",
+  "generated_at": "2026-12-09T06:28:36.093Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "34785b1604ac379227e9b40dbeade251edc8fd8b",
+  "one_liner": "Port your app to Rust piece by piece and prove it behaves the same",
+  "problem": "Without it, a rewritten Rust version can only be shown to compile, not to produce the same output, errors and edge cases as the original.",
+  "features": [
+    "One function at a time",
+    "Replays recorded cases",
+    "Done only when all match"
+  ],
+  "source_quote": "Rust Anything records what the original code does, replays every recorded case against the port, and only calls the port done when every case matches.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

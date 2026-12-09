@@ -1,0 +1,19 @@
+{
+  "slug": "mcpgrader--mcpgrader",
+  "lang": "ko",
+  "generated_at": "2026-12-09T06:32:10.744Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bf837b76cd7e7029ffca9adb0f08f09903ee7c0b",
+  "one_liner": "오프라인 단일 바이너리로 MCP 서버와 CLI를 A–F 평가",
+  "problem": "이것이 없으면 MCP 서버와 명령줄 도구의 스펙 준수, 품질, 보안, 토큰 비용 문제를 일일이 수동으로 확인해야 하고 CI에서 등급 기준을 강제할 수 없다.",
+  "features": [
+    "스펙·품질·보안·토큰 비용을 A–F로 통합",
+    "오프라인 실행, 평가 중 네트워크 불필요",
+    "CI 종료 코드와 --fail-under, 다양한 출력"
+  ],
+  "source_quote": "Report cards for MCP servers and CLIs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

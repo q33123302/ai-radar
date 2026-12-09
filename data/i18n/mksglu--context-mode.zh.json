@@ -1,15 +1,15 @@
 {
   "slug": "mksglu--context-mode",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:33:11.854Z",
+  "generated_at": "2026-12-09T06:28:34.031Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "2638cb922f1899e59cc74e0826be561339425d28",
-  "one_liner": "把工具输出挡在编码代理上下文窗口外的本地插件",
-  "problem": "代理读文件、跑命令、抓网页的完整结果都会塞进上下文窗口，长输出很快把真正要对话的空间挤满。",
+  "readme_sha": "eba4e62f1c1240156790558ffa814233b3066307",
+  "one_liner": "把工具输出挡在编码 agent 上下文窗口外，本地存储",
+  "problem": "没有它，agent 读取文件、执行命令和抓取页面产生的完整结果都会塞进上下文窗口。它把完整输出存到本机 SQLite 索引，只给 agent 它要的那部分。",
   "features": [
-    "本地沙箱里执行工具",
-    "SQLite 索引保留全文",
-    "零遥测，数据留在本机"
+    "本地沙箱运行工具",
+    "SQLite FTS5 索引搜索",
+    "回复体积大幅缩小"
   ],
   "source_quote": "The Context Mode plugin runs that work in a local sandbox, keeps the full output in a SQLite index on your machine, and gives the agent the part it asks for.",
   "quality": {

@@ -1,0 +1,19 @@
+{
+  "slug": "mcpgrader--mcpgrader",
+  "lang": "ja",
+  "generated_at": "2026-12-09T06:32:10.744Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bf837b76cd7e7029ffca9adb0f08f09903ee7c0b",
+  "one_liner": "オフライン単一バイナリで MCP サーバーと CLI を A–F 評価",
+  "problem": "これがないと、MCP サーバーやコマンドラインツールの仕様準拠・品質・セキュリティ・トークンコストを手作業で確認するしかなく、CI で評価のしきい値を課せない。",
+  "features": [
+    "仕様・品質・安全・トークンコストを A–F に集約",
+    "オフライン動作、評価中はネット不要",
+    "CI 向け終了コードと --fail-under、各種出力"
+  ],
+  "source_quote": "Report cards for MCP servers and CLIs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

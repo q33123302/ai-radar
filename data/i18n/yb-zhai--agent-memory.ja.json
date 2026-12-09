@@ -1,17 +1,17 @@
 {
   "slug": "yb-zhai--agent-memory",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:21:20.424Z",
+  "generated_at": "2026-12-09T06:30:04.281Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "bea7c0135cb81c58b205cc014264d6d34a271acd",
-  "one_liner": "ゼロ依存・完全ローカルのAgent記憶。4アーム召回と星雲パネル",
-  "problem": "これがなければ、Agentはセッションが変わると過去の設計判断や失敗を忘れ、オフラインでは非構造テキストを検索できない。",
+  "readme_sha": "6284a32a01c0e00a3c630254e4f4c83c1159cab6",
+  "one_liner": "AIエージェント向けの零依存・完全ローカルな記憶検索",
+  "problem": "これがないと、エージェントはセッションが変わった途端に昨日の設計判断や先週の失敗を忘れ、ユーザーが毎回背景を説明し直すことになる。",
   "features": [
-    "ローカルJSONLの4アーム召回",
-    "星雲パネルで可視化",
-    "書き込み前の自動マスキング"
+    "JSONL四臂の召回",
+    "星雲の可視化パネル",
+    "オフライン・LLM不要"
   ],
-  "source_quote": "Nebula Memory 是 **AI Agent 的本地语义记忆** —— 解决「非结构化文本（对话、纪要、研报、代码片段）的快速检索」。",
+  "source_quote": "零依赖 · 纯本地 · 可视化的 Agent 记忆系统。装完即用，不花钱，不上云。",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

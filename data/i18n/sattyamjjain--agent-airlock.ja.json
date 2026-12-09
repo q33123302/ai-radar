@@ -1,15 +1,15 @@
 {
   "slug": "sattyamjjain--agent-airlock",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:39:52.308Z",
+  "generated_at": "2026-12-09T06:31:14.607Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "3f9200463fa218df78f2f2d4e8ca464656eadbcf",
-  "one_liner": "AIエージェントのツール呼び出し引数をPydanticで厳格に検証する契約レイヤー",
-  "problem": "LLMが誤った型や存在しない引数を渡しても、呼び出し境界に契約がなければそのまま関数に届き、挙動が静かに変わってしまいます。",
+  "readme_sha": "afc2672c0c7d014210d25b31baee998718955836",
+  "one_liner": "AI エージェントのツール呼び出しに契約層を提供",
+  "problem": "LLM がツールと引数を決めるが、コードに届く前の検証はない。型変換や署名にない引数が挙動を静かに変えてしまう。",
   "features": [
-    "Pydantic V2の厳格モードで検証",
-    "シグネチャ外の引数を除去",
-    "fix_hintsで自己修復リトライ"
+    "Pydantic 厳格モード検証",
+    "幽霊引数の除去",
+    "fix_hints による自己修復"
   ],
   "source_quote": "An in-process contract layer for AI agent tool calls",
   "quality": {

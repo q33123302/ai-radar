@@ -1,0 +1,19 @@
+{
+  "slug": "coding-dev-tools--engraphis",
+  "lang": "en",
+  "generated_at": "2026-12-09T06:29:40.840Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7ee64e3e16fadf7514bffb046244b8a88b62cc3d",
+  "one_liner": "Local, inspectable project memory that gives coding agents citable context",
+  "problem": "Without it, a fresh agent session answers architecture questions confidently but without citations, improvising instead of remembering.",
+  "features": [
+    "Scoped knowledge in local SQLite",
+    "Bi-temporal history, no overwrite",
+    "Bounded context with citations"
+  ],
+  "source_quote": "Engraphis stores scoped project knowledge in local SQLite, keeps bi-temporal history instead of silently overwriting it, and returns bounded context with citations, or abstains when the evidence is weak.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

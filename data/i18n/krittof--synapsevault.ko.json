@@ -1,17 +1,17 @@
 {
   "slug": "krittof--synapsevault",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:38:55.178Z",
+  "generated_at": "2026-12-09T06:30:48.769Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5604a9b1d1af5b371d8f66298ff951779ccb8242",
-  "one_liner": "멀티 에이전트 AI 워크플로를 위한 로컬 우선·무의존성 장기 기억 허브",
-  "problem": "없으면 Cursor, Claude Code 같은 어시스턴트를 전환할 때마다 선호와 설계 결정, 디버깅 교훈을 다시 설명해야 합니다.",
+  "readme_sha": "ba280d14d298bb8b5d3209e8316848bb2eb96278",
+  "one_liner": "멀티 Agent AI 워크플로용 로컬 우선·무의존 Python 장기 기억 허브",
+  "problem": "없으면 AI 도구를 전환할 때마다 선호, 아키텍처 결정, 디버깅 교훈을 반복해야 한다.",
   "features": [
-    "표준 라이브러리만 쓰는 무의존성",
-    "SQLite 기반 로컬 장기 기억",
-    "여러 에이전트에 자동 주입"
+    "로컬 SQLite 장기 기억",
+    "MCP 도구와 훅 주입",
+    "무의존 Python 표준 라이브러리"
   ],
-  "source_quote": "Stop repeating your preferences, architecture decisions, and debugging lessons every time you switch between **Cursor**, **Claude Code**, **OpenAI Codex**, **Antigravity**, **DeepSeek Harness (`dsh`)**, **WorkBuddy (Tencent)**, **Doubao Desktop**, or any MCP-compatible AI assistant.",
+  "source_quote": "**SynapseVault** (`llm-memory-local`) is a **beyond-naive-vector-DB**, local-first, **zero-dependency Python 3.11+ standard-library** structured long-term memory hub for multi-Agent AI workflows.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

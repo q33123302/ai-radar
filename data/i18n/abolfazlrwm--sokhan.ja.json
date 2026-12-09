@@ -1,15 +1,15 @@
 {
   "slug": "abolfazlrwm--sokhan",
   "lang": "ja",
-  "generated_at": "2026-12-08T09:36:31.825Z",
+  "generated_at": "2026-12-09T06:30:51.395Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4cc6d0089ea2921fe88e3cd75d123e91de6d028f",
+  "readme_sha": "ed1bfa332435155b634cecabd3af425674d7ab58",
   "one_liner": "ペルシア語音声をブラウザまたは自前サーバーで文字起こし",
-  "problem": "これがないと、ペルシア語の音声は手作業で書き起こすか外部サービスに預けるしかなく、検索も字幕出力もできない。",
+  "problem": "これがないと、ペルシア語の音声は外部サービスか手作業の文字起こしに頼ることになり、録音を端末外に出す必要があります。",
   "features": [
-    "ブラウザ内で処理、音声は端末内",
-    "検索できる記録と字幕出力",
-    "転写の修正と再試行が可能"
+    "ブラウザ内で処理、音声は外部送信なし",
+    "TXT・SRT 字幕を書き出し",
+    "自前ホスティング、検索と API"
   ],
   "source_quote": "Turn Persian speech into text on your own device.",
   "quality": {

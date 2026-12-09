@@ -1,15 +1,15 @@
 {
   "slug": "v0val0x--droidpath",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:40:58.976Z",
+  "generated_at": "2026-12-09T06:31:33.277Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "aeaa2dee216cae7fd71b74b5ee2a434b1b74c99c",
-  "one_liner": "自律型 Android AI エージェント向けのサブミリ秒実行基盤と API",
-  "problem": "視覚言語モデルのループはタップごとにスクリーンショットを撮るため、タスクごとに数千トークンと 10 秒以上を消費します。従来の Android 自動化は脆弱な QA スクリプト向けでした。",
+  "readme_sha": "a2f38d08bc052a738149a2935c41fcba8a2aa1d8",
+  "one_liner": "Android AI エージェント向けのミリ秒級実行基盤・API。",
+  "problem": "これがないと、Android 自動化は脆い QA スクリプトか、タップごとにスクリーンショットを撮る VLM ループに頼ることになり、トークンと 10 秒以上を浪費する。",
   "features": [
-    "Shadow DOM ストリーミング",
-    "永続 A* UI ルーティング",
-    "MCP ツールと Python SDK"
+    "Shadow DOM アクセシビリティ配信",
+    "永続 A* シンボリック UI ルーター",
+    "12 の MCP ツールと Python SDK"
   ],
   "source_quote": "DroidPath is built from the ground up as an execution layer for autonomous AI agents:",
   "quality": {

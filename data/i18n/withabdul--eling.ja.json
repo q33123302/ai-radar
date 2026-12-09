@@ -1,0 +1,19 @@
+{
+  "slug": "withabdul--eling",
+  "lang": "ja",
+  "generated_at": "2026-12-09T06:30:24.991Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "eae6f60a9baad48966eee903857b025d68fe5691",
+  "one_liner": "AIコーディングエージェント向けのローカル優先・高再現率な長期記憶エンジン",
+  "problem": "これがないと、AI は生の会話ログをプロンプトに流し込むか、毎メッセージ LLM で要約するしかなく、遅く高コストで情報も失われる。",
+  "features": [
+    "原文をそのまま保存、書き込み無料",
+    "FTS5・埋め込み・グラフで検索",
+    "アイドル時に記憶を整理・削除"
+  ],
+  "source_quote": "Local-first, high-recall long-term memory engine for AI coding agents (Antigravity, Codex CLI, Cursor, OpenCode, and any MCP client) — built in Rust as a single SQLite-backed binary.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

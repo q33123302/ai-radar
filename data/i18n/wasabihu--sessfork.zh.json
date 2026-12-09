@@ -1,15 +1,15 @@
 {
   "slug": "wasabihu--sessfork",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:38:11.322Z",
+  "generated_at": "2026-12-09T06:30:33.312Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "348c5ca700ac8f2c8487e9ca5ccd7abbc947a3cb",
-  "one_liner": "把 Chrome 登录态复制到无头 AI 浏览器，不抢焦点",
-  "problem": "AI 代理直接连主 Chrome 复用登录会话时，会抢占当前窗口、切换标签页，打断你的工作流。",
+  "readme_sha": "7500f8d29e42cb5d5e608e4df7d0a31e528c990d",
+  "one_liner": "把 Chrome 登录态复刻到无头 AI 代理浏览器，不抢焦点",
+  "problem": "AI 代理直连主 Chrome 复用登录态时会抢占活动窗口、切换标签页，打断用户当前操作。",
   "features": [
-    "无头复用已登录会话",
-    "内存解密 Cookie",
-    "静默接入 MCP 服务"
+    "无锁快照 Cookie 与 LocalStorage",
+    "生成 0600 storageState 文件",
+    "后台 MCP 浏览器不抢窗口焦点"
   ],
   "source_quote": "Fork live Chrome auth sessions (Cookies + LocalStorage) into headless AI agent browsers — zero window focus theft, zero runtime dependencies.",
   "quality": {

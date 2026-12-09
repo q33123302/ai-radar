@@ -1,15 +1,15 @@
 {
   "slug": "cloudmail-hq--cloudmail",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:36:07.060Z",
+  "generated_at": "2026-12-09T06:29:54.969Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d085900ba8887d7cc47938f5e26c0e1b5b07ea86",
-  "one_liner": "自分の Cloudflare でチームと AI エージェントのメールを自ホスト",
-  "problem": "Google Workspace や Outlook ではメールが自分のアカウント外にあり、席位ごとに課金される。cloudmail は各メールボックスを自分の Cloudflare アカウントに置き、一度だけ支払う。",
+  "readme_sha": "8f9643dc07834fd5d8c10aa64f61ed6a0e27e4f0",
+  "one_liner": "自社Cloudflareで動くチームとAIエージェントのWebmail",
+  "problem": "なければ、チームとAIエージェントのメールを外部サービスに依存し、自分のアカウントに置けません。",
   "features": [
-    "自分の Cloudflare アカウントで自ホスト",
-    "AI による要約と下書き返信を内蔵",
-    "AI エージェントごとに専用メールボックス"
+    "自社Cloudflareに導入",
+    "AI返信の下書き",
+    "MCP・CLIで接続"
   ],
   "source_quote": "Mailboxes for your team and your AI agents, with AI-drafted replies.",
   "quality": {

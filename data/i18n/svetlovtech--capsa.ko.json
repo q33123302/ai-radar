@@ -1,17 +1,17 @@
 {
   "slug": "svetlovtech--capsa",
   "lang": "ko",
-  "generated_at": "2026-12-08T07:43:45.267Z",
+  "generated_at": "2026-12-09T06:30:38.814Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a6bd9a4903cdf91e86b3cc9846858d25907f8ff9",
-  "one_liner": "AI 에이전트를 위한 자체 호스팅 메모리·지식 베이스",
-  "problem": "이것이 없으면 새 채팅이나 다른 어시스턴트가 이전 결정과 그 결정이 담긴 노트를 찾지 못한다.",
+  "readme_sha": "ebd27676b4e2244f028134d4a64934a7bbe95b6a",
+  "one_liner": "MCP로 제공되는 AI 에이전트용 자체 호스팅 메모리·지식 베이스",
+  "problem": "없으면 세션이나 어시스턴트가 바뀌는 순간 저장해 둔 결정을 다시 찾을 수 없다.",
   "features": [
-    "의미와 단어 모두로 검색",
-    "평문 Markdown 노트",
-    "MCP로 에이전트에 제공"
+    "OKF 파일 가져오기·내보내기",
+    "의미·단어 검색, 모델 불필요",
+    "단일 바이너리, 단일 서버"
   ],
-  "source_quote": "Notes live as plaintext Markdown in your own HelixDB. capsa serves them over the Model Context Protocol (MCP).",
+  "source_quote": "**capsa** is a memory and knowledge base for AI agents, over a HelixDB server you run yourself: nothing is hosted but the database.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

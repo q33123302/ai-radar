@@ -1,15 +1,15 @@
 {
   "slug": "v0val0x--droidpath",
   "lang": "en",
-  "generated_at": "2026-12-08T06:40:58.976Z",
+  "generated_at": "2026-12-09T06:31:33.277Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "aeaa2dee216cae7fd71b74b5ee2a434b1b74c99c",
-  "one_liner": "Sub-millisecond execution infrastructure and API for autonomous Android AI agents",
-  "problem": "Pure vision-language loops burn thousands of tokens and 10+ seconds per task screenshotting at every tap, while traditional Android automation was built for brittle QA scripts.",
+  "readme_sha": "a2f38d08bc052a738149a2935c41fcba8a2aa1d8",
+  "one_liner": "Millisecond-scale execution layer and API for autonomous Android AI agents.",
+  "problem": "Without it, Android automation falls back to brittle QA scripts or VLM loops that screenshot every tap, burning thousands of tokens and 10+ seconds per task.",
   "features": [
-    "Shadow DOM streaming",
-    "Persistent A* UI routing",
-    "MCP tools and Python SDK"
+    "Shadow DOM accessibility streaming",
+    "Persistent A* symbolic UI router",
+    "12 MCP tools + Python SDK"
   ],
   "source_quote": "DroidPath is built from the ground up as an execution layer for autonomous AI agents:",
   "quality": {

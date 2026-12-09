@@ -1,17 +1,17 @@
 {
   "slug": "arpitpatel25--readanydoc",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:41:33.783Z",
+  "generated_at": "2026-12-09T06:31:51.026Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "dc5bc6eb3820ad8392abad424108894890badb3b",
-  "one_liner": "PDF와 스캔을 Markdown과 인용 포함 데이터로 바꾸는 오픈소스 문서 파싱",
-  "problem": "없으면 비전 모델과 블록·표·필드 추출 로직을 직접 조합하거나 상용 파서에 의존해야 한다.",
+  "readme_sha": "ca6b3336a19eb5717a560bda59c24afd78bb529d",
+  "one_liner": "오픈소스 문서 파싱: PDF와 스캔을 인용 포함 구조화 데이터로 변환",
+  "problem": "없으면 OCR, 표 추출, 좌표 인용을 직접 조합하거나 폐쇄형 파싱 서비스에 의존해야 한다.",
   "features": [
-    "비전 모델 페이지 파싱",
-    "값마다 페이지 인용",
-    "Reducto 호환 API"
+    "PDF·스캔 → Markdown",
+    "값마다 위치 인용 제공",
+    "Python 라이브러리/호환 API"
   ],
-  "source_quote": "ReadAnyDoc is open-source document parsing for LLMs, a Reducto alternative: parse and extract documents with vision models, on your own machine and your own model account.",
+  "source_quote": "ReadAnyDoc is open-source document parsing for LLMs, a Reducto alternative:",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

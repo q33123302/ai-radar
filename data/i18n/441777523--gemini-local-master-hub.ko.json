@@ -1,17 +1,17 @@
 {
   "slug": "441777523--gemini-local-master-hub",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:37:04.659Z",
+  "generated_at": "2026-12-09T06:30:03.642Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8a83e698531e144e34d8a197df1618af28175f7b",
-  "one_liner": "Gemini 웹/데스크톱을 48개 도구의 로컬 개발 에이전트로",
-  "problem": "없으면 Gemini는 클라우드 채팅에 머물러 로컬 코드 읽기, 스크립트 실행, 브라우저·데스크톱 조작이 불가능하다.",
+  "readme_sha": "0c2b79ac617acd01b3aa327d34af073a129d6467",
+  "one_liner": "Gemini 웹/데스크톱에서 로컬 48개 도구를 실행",
+  "problem": "이것이 없으면 Gemini는 클라우드 채팅에 머물러 로컬 코드 열람, 스크립트 실행, 브라우저 오류 확인, 다른 로컬 AI 에이전트와의 협업이 불가능하다.",
   "features": [
-    "48개 로컬 MCP 도구",
-    "다중 에이전트 디스패치",
-    "브라우저·데스크톱 제어"
+    "로컬 48개 도구 통합",
+    "다중 에이전트 비동기 위임",
+    "Tailscale/Cloudflare 터널"
   ],
-  "source_quote": "把 Gemini 网页版 / 桌面端直接变成「本机 Antigravity（反重力）级全能开发代理 + Windows 电脑中控大脑」——48 个本地工具，既能自己写代码、跑 Node/Python 脚本、控双栈浏览器与桌面软件，也能当总指挥把活派给你电脑里自己选定的任意 AI 智能体。",
+  "source_quote": "把 Gemini 网页版 / 桌面端直接变成「本机 Antigravity（反重力）级全能开发代理 + 跨平台电脑中控大脑」",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

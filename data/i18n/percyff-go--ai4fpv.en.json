@@ -1,17 +1,17 @@
 {
   "slug": "percyff-go--ai4fpv",
   "lang": "en",
-  "generated_at": "2026-12-08T06:39:14.224Z",
+  "generated_at": "2026-12-09T06:30:59.555Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e707bc2ae9916cf7c69cad4ee4a97485c52623bc",
-  "one_liner": "Lets AI coding agents run RTL formal verification via MCP and OSS CAD Suite",
-  "problem": "Without it, an AI agent has no MCP interface to drive sby and related OSS CAD Suite tools, and no workflow guidance to avoid wrong conclusions.",
+  "readme_sha": "de348f723495416aa6cbf76b1485cd67913a694e",
+  "one_liner": "Let AI coding agents run RTL formal verification via MCP with OSS CAD Suite",
+  "problem": "Without it, agents must assemble sby and related commands themselves and can easily misread verification results. It is a transparent helper around mature upstream tools, not an automated sign-off platform.",
   "features": [
-    "MCP server with 15 tools",
-    "Skill prevents wrong conclusions",
-    "Runs sby in isolated dirs"
+    "15 MCP tools included",
+    "Built-in RTL FPV skill",
+    "Isolated dirs, structured results"
   ],
-  "source_quote": "It is a transparent helper around mature upstream tools, not an automated sign-off platform.",
+  "source_quote": "**AI4FPV** lets an AI coding agent (Claude Code, GitHub Copilot CLI, Cursor, or any MCP client) run RTL formal verification with the open-source **OSS CAD Suite**",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

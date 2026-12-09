@@ -1,15 +1,15 @@
 {
   "slug": "jayspiffy--gameassetstudio",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:35:35.400Z",
+  "generated_at": "2026-12-09T06:29:30.325Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "65af37d51d6dd5b30bcad238638820a85864b258",
-  "one_liner": "2D 게임 에셋을 로컬에서 생성·애니화해 엔진으로 출력",
-  "problem": "없으면 AI 생성 PNG 이후의 애니메이션과 엔진 내보내기를 직접 처리해야 한다.",
+  "readme_sha": "03a2532c790c42299cd39d3a68d5ffd7cb8b631c",
+  "one_liner": "로컬 GPU에서 2D 스프라이트와 애니메이션을 만들어 엔진으로 내보내는 스튜디오",
+  "problem": "이것이 없으면 AI 게임 아트는 정사각형 PNG에 그쳐 애니메이션, 컷아웃, 타일, 엔진 내보내기를 직접 이어 붙여야 한다.",
   "features": [
-    "로컬 GPU 생성",
-    "4/8방향 애니",
-    "Godot 4 동기화"
+    "텍스트→스프라이트, 4/8방향",
+    "Wan 2.2 애니메이션, 2D 본 리그",
+    "47타일 오토타일, 노멀맵 조명"
   ],
   "source_quote": "Generate a character, turn it into animated sprites, and export it straight to Godot 4 or Unity — 100% locally on your own GPU (MIT license, zero subscriptions).",
   "quality": {

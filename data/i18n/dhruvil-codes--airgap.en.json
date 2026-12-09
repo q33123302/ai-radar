@@ -1,15 +1,15 @@
 {
   "slug": "dhruvil-codes--airgap",
   "lang": "en",
-  "generated_at": "2026-12-08T07:36:02.757Z",
+  "generated_at": "2026-12-09T06:31:03.518Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "143de487645632b021d7a2de79123e8e3a3d44ba",
-  "one_liner": "Runs coding agents' installs, builds and tests in disposable cloud microVMs",
-  "problem": "Without it, the code your agent runs executes on your own machine, next to your SSH keys, cloud tokens and private files.",
+  "readme_sha": "22b53b9b5566d1a2a1e27f2bbed02877459652c4",
+  "one_liner": "Runs your coding agent's installs, builds and tests in disposable microVMs",
+  "problem": "Permission prompts don't stop malicious code: allowing npm install or pytest runs postinstall and build scripts right next to your ~/.aws, ~/.ssh and .env files.",
   "features": [
-    "Disposable microVM sandbox",
-    "Prompt-injection text scanning",
-    "Secrets scrubbed from logs"
+    "Disposable microVM isolation",
+    "Prompt-injection scanning",
+    "Secret scrubbing in logs"
   ],
   "source_quote": "airgap runs your coding agent's installs, builds and tests in disposable microVMs, scans untrusted text for prompt injection, and scrubs secrets from logs.",
   "quality": {

@@ -1,17 +1,17 @@
 {
   "slug": "tensorpass--aiconnect",
   "lang": "en",
-  "generated_at": "2026-12-05T17:05:29.587Z",
+  "generated_at": "2026-12-09T06:30:14.520Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "eb0dab1a9b45ef1e479ebcdece72bf6c115bc1b5",
-  "one_liner": "Run website AI chat on each visitor's own AI account, at no inference cost to the site.",
-  "problem": "Without it, a site needs its own provider API key, pays for every visitor's tokens, rate-limits everyone on one key and absorbs abuse costs.",
+  "readme_sha": "f955abd324e0a3dc04206045149ffe7380239362",
+  "one_liner": "Website AI chat that runs on each visitor's own ChatGPT, Claude or Gemini plan",
+  "problem": "Without it, a site either pays for every answer and holds provider keys itself, or cannot offer visitors an AI chat at all.",
   "features": [
-    "Visitors bring their own AI account",
-    "Site holds no provider key",
-    "One script tag, one element"
+    "One script tag, one element",
+    "No provider key on your site",
+    "React, Web Components, MCP"
   ],
-  "source_quote": "Add an AI chat to your website that answers on each visitor's own ChatGPT, Claude or Gemini plan.",
+  "source_quote": "Add an AI chat to your website that answers on each visitor's own ChatGPT, Claude or Gemini plan. Your site pays nothing per answer and holds no provider key.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

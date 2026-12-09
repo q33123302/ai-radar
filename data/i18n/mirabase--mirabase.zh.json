@@ -1,17 +1,17 @@
 {
   "slug": "mirabase--mirabase",
   "lang": "zh",
-  "generated_at": "2026-12-08T09:19:26.199Z",
+  "generated_at": "2026-12-09T06:30:31.738Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d4a2712b8cadfd7ca76a66d4d2908d28847d21fb",
-  "one_liner": "为 AI 代理提供文件、知识库与长期记忆的自托管引擎",
-  "problem": "没有它，代理所需的文件存储、知识库和 RAG 管道要分开搭建并自行串联。记忆也难以追溯到具体的文件版本和句子。",
+  "readme_sha": "0de880e620c663b9eb2fa8165b702a2d3faa586e",
+  "one_liner": "为 AI 代理提供文件系统、知识库与长期记忆的开源引擎",
+  "problem": "没有它，就得把记忆服务、文件存储和 RAG 管线各自拼起来，代理也难以跨会话记住决策。",
   "features": [
-    "文件每次写入生成版本",
-    "记忆引用来源文件与句子",
-    "上下文编译器控制 token 预算"
+    "每次写入自动版本化",
+    "记忆引用文件版本与句子",
+    "按 token 预算编译上下文"
   ],
-  "source_quote": "It runs on your own infrastructure, for agents that keep working files and remember decisions across sessions.",
+  "source_quote": "Mirabase versions every write, indexes it for search, and extracts memories that each cite the file version and sentence they came from and follow the file when it changes",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

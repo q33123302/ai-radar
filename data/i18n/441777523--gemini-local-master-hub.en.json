@@ -1,17 +1,17 @@
 {
   "slug": "441777523--gemini-local-master-hub",
   "lang": "en",
-  "generated_at": "2026-12-08T06:37:04.657Z",
+  "generated_at": "2026-12-09T06:30:03.642Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8a83e698531e144e34d8a197df1618af28175f7b",
-  "one_liner": "Turns Gemini web/desktop into a 48-tool local dev agent hub",
-  "problem": "Without it, Gemini stays a cloud chat: it cannot read local code, run scripts, see browser errors, or drive desktop apps.",
+  "readme_sha": "0c2b79ac617acd01b3aa327d34af073a129d6467",
+  "one_liner": "Turns Gemini web/desktop into a local hub with 48 tools",
+  "problem": "Without it, Gemini stays a cloud chat: it cannot read local code, run scripts, see browser errors, or coordinate with other local AI coding agents.",
   "features": [
-    "48 local MCP tools",
-    "Dispatch to local agents",
-    "Browser & desktop control"
+    "48 local tools in one hub",
+    "Async multi-agent dispatch",
+    "Tailscale & Cloudflare tunnels"
   ],
-  "source_quote": "把 Gemini 网页版 / 桌面端直接变成「本机 Antigravity（反重力）级全能开发代理 + Windows 电脑中控大脑」——48 个本地工具，既能自己写代码、跑 Node/Python 脚本、控双栈浏览器与桌面软件，也能当总指挥把活派给你电脑里自己选定的任意 AI 智能体。",
+  "source_quote": "把 Gemini 网页版 / 桌面端直接变成「本机 Antigravity（反重力）级全能开发代理 + 跨平台电脑中控大脑」",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

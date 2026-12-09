@@ -1,15 +1,15 @@
 {
   "slug": "wasabihu--sessfork",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:38:11.324Z",
+  "generated_at": "2026-12-09T06:30:33.312Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "348c5ca700ac8f2c8487e9ca5ccd7abbc947a3cb",
-  "one_liner": "Chrome 로그인 세션을 포커스 탈취 없이 헤드리스 AI 브라우저로 복제",
-  "problem": "AI 에이전트가 메인 Chrome에 직접 연결해 로그인 세션을 재사용하면 창을 빼앗고 탭을 전환해 작업 흐름을 끊습니다.",
+  "readme_sha": "7500f8d29e42cb5d5e608e4df7d0a31e528c990d",
+  "one_liner": "Chrome 로그인 상태를 헤드리스 AI 에이전트 브라우저로 복제, 포커스 탈취 없음",
+  "problem": "AI 에이전트가 기본 Chrome에 직접 붙으면 활성 창을 점유하고 탭을 바꿔 작업 흐름을 끊는다.",
   "features": [
-    "포커스 탈취 없음",
-    "쿠키·LocalStorage 복제",
-    "Playwright MCP 백그라운드 실행"
+    "Cookie·LocalStorage 무락 스냅샷",
+    "0600 storageState 파일 생성",
+    "포커스를 안 뺏는 백그라운드 MCP 브라우저"
   ],
   "source_quote": "Fork live Chrome auth sessions (Cookies + LocalStorage) into headless AI agent browsers — zero window focus theft, zero runtime dependencies.",
   "quality": {

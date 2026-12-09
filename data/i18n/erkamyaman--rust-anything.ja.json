@@ -1,0 +1,19 @@
+{
+  "slug": "erkamyaman--rust-anything",
+  "lang": "ja",
+  "generated_at": "2026-12-09T06:28:36.093Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "34785b1604ac379227e9b40dbeade251edc8fd8b",
+  "one_liner": "コーディングエージェントでアプリをRustへ段階的に移植し、動作一致を検証",
+  "problem": "これがなければ、Rust版がコンパイルできるかしか分からず、出力・エラー・エッジケースが元と同じかは確認できない。",
+  "features": [
+    "関数単位で移植",
+    "記録したケースを再生",
+    "全件一致で完了"
+  ],
+  "source_quote": "Rust Anything records what the original code does, replays every recorded case against the port, and only calls the port done when every case matches.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "mcpgrader--mcpgrader",
+  "lang": "en",
+  "generated_at": "2026-12-09T06:32:10.744Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bf837b76cd7e7029ffca9adb0f08f09903ee7c0b",
+  "one_liner": "One offline binary grades MCP servers and CLIs A–F",
+  "problem": "Without it, spec, quality, security and token-cost issues in MCP servers and command-line tools have to be checked by hand, and there is no grade gate to enforce in CI.",
+  "features": [
+    "Spec, quality, security and token cost roll into one letter",
+    "Runs offline, no network during grading",
+    "CI exit codes, --fail-under and report formats"
+  ],
+  "source_quote": "Report cards for MCP servers and CLIs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

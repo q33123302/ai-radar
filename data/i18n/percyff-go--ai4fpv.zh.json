@@ -1,17 +1,17 @@
 {
   "slug": "percyff-go--ai4fpv",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:39:14.222Z",
+  "generated_at": "2026-12-09T06:30:59.554Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e707bc2ae9916cf7c69cad4ee4a97485c52623bc",
+  "readme_sha": "de348f723495416aa6cbf76b1485cd67913a694e",
   "one_liner": "让 AI 编码代理通过 MCP 用 OSS CAD Suite 跑 RTL 形式验证",
-  "problem": "没有它，AI 代理缺少调用 OSS CAD Suite 运行 sby 等工具的 MCP 接口，也没有避免形式验证误判的流程指引。",
+  "problem": "没有它，代理需自行拼装 sby 等命令，并容易误读反例等验证结论。它把成熟上游工具包装成透明助手，而非自动签核平台。",
   "features": [
-    "MCP 服务器含 15 个工具",
-    "技能防止验证误判",
-    "隔离目录运行 sby"
+    "提供 15 个 MCP 工具",
+    "内置 RTL FPV 工作流技能",
+    "隔离目录返回结构化结果"
   ],
-  "source_quote": "It is a transparent helper around mature upstream tools, not an automated sign-off platform.",
+  "source_quote": "**AI4FPV** lets an AI coding agent (Claude Code, GitHub Copilot CLI, Cursor, or any MCP client) run RTL formal verification with the open-source **OSS CAD Suite**",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

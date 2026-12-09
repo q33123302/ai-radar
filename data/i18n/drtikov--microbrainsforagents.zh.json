@@ -1,15 +1,15 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:37:38.113Z",
+  "generated_at": "2026-12-09T06:30:19.863Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d74c05b9e08a093ec2af3df0b80c55028e25b0cd",
-  "one_liner": "在工具执行前拦截危险命令、密钥泄露与语法错误的确定性策略引擎",
-  "problem": "没有它，自主编码代理会执行破坏性命令、泄露密钥，并浪费大量重试轮次与提示词令牌。",
+  "readme_sha": "4d1a7c20b4290a82f5058b90b84a0000f19f766b",
+  "one_liner": "在工具执行前拦截 AI 代理的危险命令、密钥泄露与语法错误",
+  "problem": "没有它，破坏性命令和密钥外泄只能在执行后才被发现，代理还要浪费多轮重试和 token 去纠错。",
   "features": [
-    "本地 CPU 预检并硬性拒绝",
-    "多语言 AST 与结构扫描",
-    "可疑命令升级人工确认"
+    "执行前确定性策略拦截",
+    "多语言 AST 差异扫描",
+    "拒绝/升级/放行三档"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {
