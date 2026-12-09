@@ -1,17 +1,17 @@
 {
   "slug": "mirabase--mirabase",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:30:31.738Z",
+  "generated_at": "2026-12-09T15:04:57.177Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0de880e620c663b9eb2fa8165b702a2d3faa586e",
-  "one_liner": "AIエージェントにファイルシステム・知識ベース・長期記憶を与えるオープンソースエンジン",
-  "problem": "なければメモリサービス、ファイルストレージ、RAGパイプラインを別々に繋ぐ必要があり、セッションを跨いだ決定を覚えられない。",
+  "readme_sha": "8e5d184dca5c084234e1694b81535ba000bf3db8",
+  "one_liner": "AIエージェントにファイル・知識ベース・長期記憶を与えるOSSエンジン",
+  "problem": "無ければメモリサービス、ファイルストレージ、RAGパイプラインを別々に繋ぐ必要があり、エージェントは正確なコンテキストを得にくい。",
   "features": [
-    "書き込みを全てバージョン管理",
-    "記憶は版と文を引用",
-    "トークン予算内で文脈を生成"
+    "書き込みを版管理し索引化",
+    "記憶はファイル版と文を引用",
+    "トークン予算で文脈を生成"
   ],
-  "source_quote": "Mirabase versions every write, indexes it for search, and extracts memories that each cite the file version and sentence they came from and follow the file when it changes",
+  "source_quote": "Mirabase is the open-source agentic Dropbox: one engine that gives AI agents a file system, a knowledge base and long-term memory.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

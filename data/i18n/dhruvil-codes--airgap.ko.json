@@ -1,15 +1,15 @@
 {
   "slug": "dhruvil-codes--airgap",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:31:03.518Z",
+  "generated_at": "2026-12-09T15:05:29.226Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "22b53b9b5566d1a2a1e27f2bbed02877459652c4",
-  "one_liner": "코딩 에이전트의 설치·빌드·테스트를 일회용 microVM에서 실행",
-  "problem": "권한 허용만으로는 악성 postinstall 스크립트를 막을 수 없어 ~/.aws, ~/.ssh, .env가 있는 워크스테이션에서 그대로 실행됩니다.",
+  "readme_sha": "de687f8b2818de6bccb052255b3e39e5cae5eff2",
+  "one_liner": "일회용 microVM에서 에이전트 명령을 실행",
+  "problem": "설치·빌드·테스트를 허용하면 SSH, AWS 자격 증명, .env 옆에서 악성 스크립트가 실행될 수 있습니다.",
   "features": [
     "일회용 microVM 격리",
-    "프롬프트 인젝션 스캔",
-    "로그 시크릿 마스킹"
+    "프롬프트 주입 스캔",
+    "로그 비밀값 정리"
   ],
   "source_quote": "airgap runs your coding agent's installs, builds and tests in disposable microVMs, scans untrusted text for prompt injection, and scrubs secrets from logs.",
   "quality": {

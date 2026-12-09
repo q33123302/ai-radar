@@ -1,15 +1,15 @@
 {
   "slug": "quotemem--quotemem",
   "lang": "en",
-  "generated_at": "2026-12-09T06:30:55.204Z",
+  "generated_at": "2026-12-09T15:05:29.738Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fb1730778685bc34ae908cd1095e911587888234",
-  "one_liner": "Long-term memory for AI agents that keeps the exact quote behind every memory",
-  "problem": "Without it, what an agent remembers cannot be traced back to the words it came from, updates overwrite the old version of a fact, and a forget cannot be guaranteed to stay forgotten.",
+  "readme_sha": "0f7029388494c6467b4edd9ee0dbb22a282055ce",
+  "one_liner": "Long-term memory for AI agents that keeps exact source quotes.",
+  "problem": "Without it, agent memories lack their exact source text, updates overwrite the old version, and forget requests cannot withhold the original words or check later writes.",
   "features": [
-    "Memories tied by byte range to quotes",
-    "Old memories kept as past on update",
-    "Forget leaves a tombstone checked later"
+    "Every memory keeps its exact quote",
+    "Updates keep the old memory",
+    "Forget withholds facts and leaves a tombstone"
   ],
   "source_quote": "QuoteMem is a long-term memory service for AI agents that keeps the exact words behind every memory.",
   "quality": {

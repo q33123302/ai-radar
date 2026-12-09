@@ -1,17 +1,17 @@
 {
   "slug": "popcornnnnnnnn--wechat-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:30:44.305Z",
+  "generated_at": "2026-12-09T15:05:16.626Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "277ee09f824277dd1c7b1ab44b44844974d07009",
-  "one_liner": "为 macOS 微信 4.x 提供 MCP 服务、数据库解密与历史查询",
-  "problem": "没有它，AI 代理无法读取 macOS 微信本地加密分片数据库，SQLCipher 解密与多分片查询都得手工处理。",
+  "readme_sha": "a80944182e391f97180cd08052be2eebca8f3f1c",
+  "one_liner": "为微信 4.x 提供 MCP 服务器、数据库解密与多分片查询",
+  "problem": "没有它，要读取微信 4.x 本地数据，就得自己实现 SQLCipher 解密、跨分片合并与媒体解码。",
   "features": [
-    "纯 Python SQLCipher 解密",
-    "48 个 FastMCP 工具",
-    "多分片查询与持续同步"
+    "纯 Python SQLCipher 4 解密",
+    "跨分片查询与媒体提取",
+    "FastMCP 工具与 REST API"
   ],
-  "source_quote": "Unified macOS WeChat (4.0 / 4.1 / 4.2) **Model Context Protocol (MCP)** server, pure-Python **SQLCipher 4** decryptor, multi-shard query engine, REST API (`:8300`), and anti-recall watcher (`GPL-3.0-or-later`).",
+  "source_quote": "Unified WeChat 4.x **Model Context Protocol (MCP)** server, pure-Python **SQLCipher 4** decryptor, multi-shard query engine, REST API (`:8300`), and anti-recall watcher (`GPL-3.0-or-later`).",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

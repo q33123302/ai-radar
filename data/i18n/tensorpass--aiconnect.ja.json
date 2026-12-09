@@ -1,17 +1,17 @@
 {
   "slug": "tensorpass--aiconnect",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:30:14.520Z",
+  "generated_at": "2026-12-09T15:04:29.959Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "f955abd324e0a3dc04206045149ffe7380239362",
-  "one_liner": "サイトのAIチャットを訪問者自身のChatGPTなどのアカウントで動かす",
-  "problem": "これがなければ、サイト側が回答ごとの費用を負担しプロバイダーの鍵を保管するか、訪問者にAIチャットを提供できないかのどちらかになる。",
+  "readme_sha": "c5ddec709f088d698e43fb6b6f7e923f874b41d3",
+  "one_liner": "サイトのAIチャットを訪問者自身のAIアカウントで動かす",
+  "problem": "これがないと、サイトが回答ごとの費用を負担してプロバイダーキーを保持するか、AIチャットを諦めることになります。",
   "features": [
-    "script 1行と要素1つ",
-    "サイトは鍵を保持しない",
-    "React と MCP に対応"
+    "訪問者のAIアカウントで応答",
+    "サイトは従量費・鍵不要",
+    "1タグ1要素で導入"
   ],
-  "source_quote": "Add an AI chat to your website that answers on each visitor's own ChatGPT, Claude or Gemini plan. Your site pays nothing per answer and holds no provider key.",
+  "source_quote": "Add an AI chat to your website that answers on each visitor's own ChatGPT, Claude or Gemini plan.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,15 +1,15 @@
 {
   "slug": "vieforge--vieforge",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:26:29.360Z",
+  "generated_at": "2026-12-09T15:06:12.760Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8f5573df8eeb6a6a870f14bb3a309a51f7463385",
-  "one_liner": "코드 우선, 로컬 LLM 다음, 클라우드 마지막으로 클라우드 토큰 소모를 줄이는 3계층 AI 에이전트 하네스.",
-  "problem": "없으면 에이전트가 노이즈 로그를 다시 보내고, 중단된 배치를 재실행해 클라우드 API 비용을 다시 내며, 8GB GPU에서 OOM 위험이 생긴다.",
+  "readme_sha": "e4166dbaedf49b08db7f2cc8b4094885d7047ee8",
+  "one_liner": "클라우드 토큰 소모를 줄이는 3계층 하이브리드 AI 에이전트 하네스",
+  "problem": "이것이 없으면 중단된 배치 작업을 처음부터 다시 실행해 클라우드 API 비용을 다시 지불해야 하고, 잡음이 많은 CI/테스트 로그와 짧은 컨텍스트 작업이 클라우드 토큰을 계속 소모하며 8GB GPU는 OOM 위험이 있다.",
   "features": [
-    "코드 우선, 로컬 다음, 클라우드 마지막",
-    "SQLite로 중단 작업 재개",
-    "8GB GPU OOM 방지"
+    "클라우드·로컬·격리 3계층",
+    "SQLite WAL 체크포인트 재개",
+    "잡음 많은 CI 로그 91% 절감"
   ],
   "source_quote": "Turn any consumer workstation into a **checkpointed, budget-guarded, multi-project AI execution harness**.",
   "quality": {

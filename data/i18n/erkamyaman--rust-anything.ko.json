@@ -1,15 +1,15 @@
 {
   "slug": "erkamyaman--rust-anything",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:28:36.093Z",
+  "generated_at": "2026-12-09T15:02:57.003Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "34785b1604ac379227e9b40dbeade251edc8fd8b",
+  "readme_sha": "a16502bf9d1756c31bfe843187d77409776c4a77",
   "one_liner": "코딩 에이전트로 앱을 Rust로 조각조각 이식하고 동작 일치를 검증",
-  "problem": "없으면 Rust 버전이 컴파일되는지만 알 수 있고, 출력·에러·엣지 케이스가 원본과 같은지는 확인할 수 없다.",
+  "problem": "이것이 없으면 다시 작성한 Rust 버전이 같은 출력·에러·경계 조건을 내는지 확인할 수 없다.",
   "features": [
-    "함수 단위 이식",
-    "기록한 케이스 재생",
-    "전부 일치해야 완료"
+    "원본 동작을 기록해 재생",
+    "모든 케이스 일치해야 완료",
+    "함수 단위 이식·되돌리기"
   ],
   "source_quote": "Rust Anything records what the original code does, replays every recorded case against the port, and only calls the port done when every case matches.",
   "quality": {

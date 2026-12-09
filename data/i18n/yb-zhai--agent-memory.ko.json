@@ -1,17 +1,17 @@
 {
   "slug": "yb-zhai--agent-memory",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:30:04.282Z",
+  "generated_at": "2026-12-09T15:04:47.272Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6284a32a01c0e00a3c630254e4f4c83c1159cab6",
-  "one_liner": "AI 에이전트를 위한 무의존·완전 로컬 기억 검색",
-  "problem": "없으면 에이전트가 세션이 바뀌는 순간 어제의 설계 결정과 지난주 실수를 잊어, 사용자가 매번 배경을 다시 설명해야 한다.",
+  "readme_sha": "f0f58bcedf8d67ccc96e2ce5c4492718c22c4814",
+  "one_liner": "AI 에이전트를 위한 제로 의존성 완전 로컬 메모리 엔진",
+  "problem": "없으면 이전 세션의 결정과 시행착오를 떠올릴 수 없어 대화 기록을 다시 읽어야 한다.",
   "features": [
-    "JSONL 4갈래 회수",
-    "성운 시각화 패널",
-    "오프라인·LLM 불필요"
+    "로컬 JSONL 4갈래 회수",
+    "기억 성운 시각화 패널",
+    "쓰기 전 자동 마스킹"
   ],
-  "source_quote": "零依赖 · 纯本地 · 可视化的 Agent 记忆系统。装完即用，不花钱，不上云。",
+  "source_quote": "> **零依赖 · 纯本地 · 可视化的 Agent 记忆系统。装完即用，不花钱，不上云。**",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

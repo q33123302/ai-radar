@@ -1,15 +1,15 @@
 {
   "slug": "qainsights--jmeter-ai",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:21:47.444Z",
+  "generated_at": "2026-12-09T15:04:36.851Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6fb8192cc8710da39051b8a45503ec522016b0eb",
-  "one_liner": "JMeter のテストプランを対話で作成・編集する AI アシスタント",
-  "problem": "これがないと、JMeter のテストプランやアサーション、レポートを手作業で設定する必要があります。",
+  "readme_sha": "05c61a0b6d86d29649cfa6fdf67963ab46d1bbde",
+  "one_liner": "Apache JMeter 内で AI と対話しテスト計画を作成・編集",
+  "problem": "これがないと JMeter のテスト計画は各要素を手作業で設定する必要があります。あれば 1 つのプロンプトで Agent モードが負荷テストを組み立てます。",
   "features": [
-    "マルチモデル対話で計画作成",
-    "Agent モードで一括生成",
-    "MCP サーバーと CLI 端末を内蔵"
+    "マルチモデル AI チャット",
+    "Agent モードで計画生成",
+    "MCP サーバー内蔵"
   ],
   "source_quote": "Agent Mode builds a 20-user load test with an assertion and a Summary Report from a single prompt (sped up 3x).",
   "quality": {

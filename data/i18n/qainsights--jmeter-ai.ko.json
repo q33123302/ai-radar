@@ -1,15 +1,15 @@
 {
   "slug": "qainsights--jmeter-ai",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:21:47.444Z",
+  "generated_at": "2026-12-09T15:04:36.851Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6fb8192cc8710da39051b8a45503ec522016b0eb",
-  "one_liner": "JMeter 테스트 플랜을 대화로 작성·편집하는 AI 어시스턴트",
-  "problem": "없다면 JMeter 테스트 플랜과 어설션, 리포트를 수동으로 하나씩 설정해야 합니다.",
+  "readme_sha": "05c61a0b6d86d29649cfa6fdf67963ab46d1bbde",
+  "one_liner": "Apache JMeter 안에서 AI 대화와 Agent 모드로 테스트 계획 작성·편집",
+  "problem": "없으면 JMeter 테스트 계획을 요소마다 직접 설정해야 합니다. 있으면 한 번의 프롬프트로 Agent 모드가 부하 테스트를 구성합니다.",
   "features": [
-    "멀티 모델 대화로 플랜 작성",
-    "Agent 모드 한 줄 생성",
-    "MCP 서버와 CLI 터미널 내장"
+    "멀티 모델 AI 채팅",
+    "Agent 모드 계획 생성",
+    "MCP 서버 내장"
   ],
   "source_quote": "Agent Mode builds a 20-user load test with an assertion and a Summary Report from a single prompt (sped up 3x).",
   "quality": {

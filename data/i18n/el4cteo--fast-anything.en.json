@@ -1,15 +1,15 @@
 {
   "slug": "el4cteo--fast-anything",
   "lang": "en",
-  "generated_at": "2026-12-05T16:59:22.674Z",
+  "generated_at": "2026-12-09T15:03:16.149Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1098c35778e90135140488f08d51c980127a003e",
-  "one_liner": "Port only the slow functions to Rust, verified on real calls.",
-  "problem": "Rewriting the whole app is costly, and hand-optimizing leaves no proof the results still match.",
+  "readme_sha": "050988d645f886b129b3c8e7983697af79cd2740",
+  "one_liner": "Port only the slow 5% to Rust and prove it behaves the same",
+  "problem": "Rewriting a whole app in Rust is expensive and risky. Without it, optimization is guesswork and ported functions go unverified.",
   "features": [
-    "Ranks hot functions",
-    "Replays recorded calls",
-    "Reversible per function"
+    "Ranks functions by time",
+    "Agent ports one function at a time",
+    "Replays recorded calls to verify"
   ],
   "source_quote": "Most of an app's runtime sits in a few functions. **fast-anything** finds them, has your coding agent port *only those* to Rust, proves the port returns the same results on real recorded calls, and swaps it in.",
   "quality": {

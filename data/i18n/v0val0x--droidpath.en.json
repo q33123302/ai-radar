@@ -1,17 +1,17 @@
 {
   "slug": "v0val0x--droidpath",
   "lang": "en",
-  "generated_at": "2026-12-09T06:31:33.277Z",
+  "generated_at": "2026-12-09T15:06:08.503Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a2f38d08bc052a738149a2935c41fcba8a2aa1d8",
-  "one_liner": "Millisecond-scale execution layer and API for autonomous Android AI agents.",
-  "problem": "Without it, Android automation falls back to brittle QA scripts or VLM loops that screenshot every tap, burning thousands of tokens and 10+ seconds per task.",
+  "readme_sha": "633cf33edebe1ec33abe40454a4132efe73e18fb",
+  "one_liner": "Android control for AI agents via the accessibility tree, not screenshots",
+  "problem": "Without it, an agent has to work from screenshots and spend one LLM turn per tap, with no pause for hazardous actions.",
   "features": [
-    "Shadow DOM accessibility streaming",
-    "Persistent A* symbolic UI router",
-    "12 MCP tools + Python SDK"
+    "Live accessibility-tree streaming",
+    "Persistent route graph reuse",
+    "Confirmation on hazardous actions"
   ],
-  "source_quote": "DroidPath is built from the ground up as an execution layer for autonomous AI agents:",
+  "source_quote": "Android control for AI agents through the accessibility tree, not screenshots",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

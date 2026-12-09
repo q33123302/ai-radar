@@ -1,14 +1,14 @@
 {
   "slug": "dagucloud--dagu",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:28:42.572Z",
+  "generated_at": "2026-12-09T15:03:27.526Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1d19f2215a12c0799f597a8be5e640b030a24975",
-  "one_liner": "YAMLでDAGを定義する単一バイナリの自己ホスト型ワークフローエンジン",
-  "problem": "なければcronでは依存関係・再試行・履歴がなく、Airflowではプラットフォームの運用が必要になる。",
+  "readme_sha": "3f5013313f11eaa725d6c00918d5d9321e92fad8",
+  "one_liner": "既存スクリプトをYAMLでワークフロー化する単一バイナリのエンジン",
+  "problem": "なければcronで実行するしかなく、依存関係・再試行・実行履歴が得られない。Airflowは別基盤の運用が必要になる。",
   "features": [
-    "単一バイナリ、DB不要",
     "YAMLでDAGを定義",
+    "単一バイナリ、DB不要",
     "cronスケジュールと再試行"
   ],
   "source_quote": "Dagu is a local-first workflow engine for operations and internal automation.",

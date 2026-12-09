@@ -1,15 +1,15 @@
 {
-  "slug": "firecrawl-firecrawl-mcp-server",
+  "slug": "firecrawl--firecrawl-mcp-server",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:17:33.363Z",
+  "generated_at": "2026-12-09T15:03:23.177Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b91873bcfc4ca448c16402e528039732f3456f95",
-  "one_liner": "任意の MCP クライアントから Firecrawl でウェブ検索・取得・操作を可能にする",
-  "problem": "これがないと、エージェントはウェブの検索・閲覧・操作を直接行えず、取得やブラウザ自動化を自前で組む必要がある。",
+  "readme_sha": "2e6395fdc8f42b2fa9f6e72fb860b03245cd1d87",
+  "one_liner": "MCP クライアントに Firecrawl の Web 検索・取得・操作を提供",
+  "problem": "これがないと、エージェントは MCP 経由で Web を検索・読取・操作する統一手段を持てない。",
   "features": [
-    "ウェブ検索と Markdown 取得",
-    "サイト巡回と URL のマップ",
-    "ブラウザでクリック・入力"
+    "Web 検索とスクレイピング",
+    "PDF と文書を解析",
+    "ブラウザ操作と変更監視"
   ],
   "source_quote": "This MCP server brings Firecrawl to any MCP client.",
   "quality": {

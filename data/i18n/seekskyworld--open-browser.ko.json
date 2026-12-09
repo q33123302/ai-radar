@@ -1,17 +1,17 @@
 {
-  "slug": "seekskyworld-open-browser",
+  "slug": "seekskyworld--open-browser",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:22:33.668Z",
+  "generated_at": "2026-12-09T15:04:55.948Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b645d49375fd77cdc5589e854b786866c8dd2b2a",
-  "one_liner": "AI 에이전트용 로컬 Chromium, 병렬 작업과 중간 인계 지원.",
-  "problem": "없으면 여러 에이전트가 한 브라우저를 두고 경쟁하고 로그인된 페이지나 사람 인계를 조정하기 어렵다.",
+  "readme_sha": "775b9c149a274379f2fe957e0a38e5b59224a2fd",
+  "one_liner": "AI 에이전트를 위한 로컬 Chromium 브라우저, 병렬 탭과 사람 인계 지원.",
+  "problem": "이것이 없으면 여러 에이전트가 하나의 브라우저 창을 공유해야 해서 병렬 작업과 중간 인계가 어렵다.",
   "features": [
-    "병렬 에이전트 탭",
-    "로그인 페이지 인계",
-    "작업 중 인계"
+    "백그라운드 탭 병렬 실행",
+    "같은 탭 사람이 인계",
+    "로컬 내장 Chromium"
   ],
-  "source_quote": "open-browser is an open-source desktop browser for agents.",
+  "source_quote": "open-browser is an open-source desktop browser for agents. It runs locally and ships with its own Chromium.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

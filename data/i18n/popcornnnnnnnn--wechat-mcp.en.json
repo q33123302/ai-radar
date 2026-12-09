@@ -1,17 +1,17 @@
 {
   "slug": "popcornnnnnnnn--wechat-mcp",
   "lang": "en",
-  "generated_at": "2026-12-09T06:30:44.305Z",
+  "generated_at": "2026-12-09T15:05:16.626Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "277ee09f824277dd1c7b1ab44b44844974d07009",
-  "one_liner": "MCP server for macOS WeChat with SQLCipher decryption and history queries",
-  "problem": "Without it, an AI agent cannot read macOS WeChat's encrypted shard databases, and you would have to handle SQLCipher decryption and multi-shard queries by hand.",
+  "readme_sha": "a80944182e391f97180cd08052be2eebca8f3f1c",
+  "one_liner": "MCP server, SQLCipher decryptor and multi-shard query engine for WeChat 4.x",
+  "problem": "Without it, reading WeChat 4.x local data means hand-building decryption, cross-shard merging and media decoding yourself.",
   "features": [
-    "Pure-Python SQLCipher 4 decryptor",
-    "48 FastMCP tools + REST API",
-    "Multi-shard queries & sync"
+    "Pure-Python SQLCipher 4 decryption",
+    "Cross-shard queries and media export",
+    "FastMCP tools plus REST API"
   ],
-  "source_quote": "Unified macOS WeChat (4.0 / 4.1 / 4.2) **Model Context Protocol (MCP)** server, pure-Python **SQLCipher 4** decryptor, multi-shard query engine, REST API (`:8300`), and anti-recall watcher (`GPL-3.0-or-later`).",
+  "source_quote": "Unified WeChat 4.x **Model Context Protocol (MCP)** server, pure-Python **SQLCipher 4** decryptor, multi-shard query engine, REST API (`:8300`), and anti-recall watcher (`GPL-3.0-or-later`).",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

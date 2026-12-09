@@ -1,17 +1,17 @@
 {
   "slug": "v0val0x--droidpath",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:31:33.277Z",
+  "generated_at": "2026-12-09T15:06:08.503Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a2f38d08bc052a738149a2935c41fcba8a2aa1d8",
-  "one_liner": "Android AI エージェント向けのミリ秒級実行基盤・API。",
-  "problem": "これがないと、Android 自動化は脆い QA スクリプトか、タップごとにスクリーンショットを撮る VLM ループに頼ることになり、トークンと 10 秒以上を浪費する。",
+  "readme_sha": "633cf33edebe1ec33abe40454a4132efe73e18fb",
+  "one_liner": "スクリーンショットではなくアクセシビリティツリーでAIエージェントがAndroidを操作",
+  "problem": "これがないと、AIエージェントはスクリーンショット頼みでタップごとにLLMターンを消費し、危険な操作を止める仕組みもない。",
   "features": [
-    "Shadow DOM アクセシビリティ配信",
-    "永続 A* シンボリック UI ルーター",
-    "12 の MCP ツールと Python SDK"
+    "アクセシビリティツリーを配信",
+    "永続グラフで経路を再利用",
+    "危険操作は確認待ち"
   ],
-  "source_quote": "DroidPath is built from the ground up as an execution layer for autonomous AI agents:",
+  "source_quote": "Android control for AI agents through the accessibility tree, not screenshots",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

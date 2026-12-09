@@ -1,15 +1,15 @@
 {
   "slug": "apify--apify-mcp-server",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:59:05.391Z",
+  "generated_at": "2026-12-09T15:03:05.405Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4a4120982dfe2a65ff0ea7af5af0c05c0e792795",
-  "one_liner": "让 AI 代理通过 Apify 数千个现成工具抓取网页数据",
-  "problem": "没有它，代理无法直接做网页抓取、数据提取和浏览器自动化，只能为每个站点单独接入一个 MCP 服务器。",
+  "readme_sha": "a68aa3ee54523ac9c6deeb90e9d36236c6af26c3",
+  "one_liner": "让 AI 代理通过 MCP 使用 Apify Store 海量工具抓取数据",
+  "problem": "没有它，代理需为每个网站单独接入 MCP 服务器，难以用单一连接搜索、运行并读取 Actor 结果。",
   "features": [
-    "接入数千个现成 Actor",
-    "托管端点支持 OAuth",
-    "也可本地 stdio 运行"
+    "接入数千现成 Actor",
+    "网页抓取与浏览器自动化",
+    "托管 OAuth 或本地 stdio"
   ],
   "source_quote": "One connection to the Apify MCP server gives your agent thousands of tools to choose from, for jobs like web fetch, SERP monitoring, lead generation and enrichment, and pulling data from e-commerce sites and social media.",
   "quality": {

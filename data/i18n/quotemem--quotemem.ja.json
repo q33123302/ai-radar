@@ -1,15 +1,15 @@
 {
   "slug": "quotemem--quotemem",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:30:55.204Z",
+  "generated_at": "2026-12-09T15:05:29.738Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fb1730778685bc34ae908cd1095e911587888234",
-  "one_liner": "すべての記憶が元の引用文を保持するAIエージェント向け長期記憶",
-  "problem": "これがないと、エージェントが覚えた内容を元の発言までたどれず、事実の更新で古い版が失われ、忘れてほしいという要求も読み取りから除外され続ける保証がありません。",
+  "readme_sha": "0f7029388494c6467b4edd9ee0dbb22a282055ce",
+  "one_liner": "AIエージェント向けの原文引用を保つ長期記憶",
+  "problem": "これがないと、エージェントの記憶は原文の根拠を失い、更新は旧版を上書きし、忘却は原語句を伏せたり後の追加を確認したりできません。",
   "features": [
-    "記憶を引用文のバイト範囲に紐付け",
-    "更新時は旧記憶をpastで保持",
-    "忘却は墓標を残し以後を検査"
+    "各記憶は正確な引用を保持",
+    "更新は旧記憶を保持",
+    "忘却は事実を伏せ墓碑を残す"
   ],
   "source_quote": "QuoteMem is a long-term memory service for AI agents that keeps the exact words behind every memory.",
   "quality": {

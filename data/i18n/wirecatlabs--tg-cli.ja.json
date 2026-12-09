@@ -1,14 +1,14 @@
 {
   "slug": "wirecatlabs--tg-cli",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:31:19.461Z",
+  "generated_at": "2026-12-09T15:05:39.688Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0c9fb946007917e8bc45501128ed82e1702d97b3",
-  "one_liner": "ターミナルでTelegramアカウントとボットをAIエージェントと完全操作。",
-  "problem": "これがないと、AIエージェントはTelegramのチャット履歴やボットに直接アクセスできず、検索や自動処理を手作業で行う必要があります。",
+  "readme_sha": "7c2b0cabdcba84b53e9d8cc505023fdd8fa01aee",
+  "one_liner": "AIエージェント向けTelegram CLI、アカウントを端末で操作",
+  "problem": "これがないと、チャットと全履歴はTelegramの中に閉じたままで、AIエージェントからは触れません。過去のメッセージ探しやグループ管理は手作業になります。",
   "features": [
+    "自分のアカウントとボットを操作",
     "全履歴をローカル検索",
-    "AIエージェントと連携",
     "自動返信とグループ管理"
   ],
   "source_quote": "Full control of your Telegram from the terminal.",

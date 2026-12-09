@@ -1,15 +1,15 @@
 {
   "slug": "el4cteo--fast-anything",
   "lang": "ja",
-  "generated_at": "2026-12-05T16:59:22.675Z",
+  "generated_at": "2026-12-09T15:03:16.150Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1098c35778e90135140488f08d51c980127a003e",
-  "one_liner": "遅い一部の関数だけをRust化し、実呼び出しで同等性を検証",
-  "problem": "全体を書き直すのは高コストで、手作業の最適化は結果一致を証明できない。",
+  "readme_sha": "050988d645f886b129b3c8e7983697af79cd2740",
+  "one_liner": "遅い5%の関数だけをRustに移植し、同じ結果を証明",
+  "problem": "アプリ全体をRustで書き直すのは高コストで危険。これがなければ最適化は勘に頼り、移植した関数の正しさも確認できない。",
   "features": [
-    "ホット関数を順位付け",
-    "録画した呼び出しで検証",
-    "関数単位で切替可能"
+    "関数を時間順にランク付け",
+    "エージェントが1関数ずつ移植",
+    "記録した呼び出しで検証"
   ],
   "source_quote": "Most of an app's runtime sits in a few functions. **fast-anything** finds them, has your coding agent port *only those* to Rust, proves the port returns the same results on real recorded calls, and swaps it in.",
   "quality": {

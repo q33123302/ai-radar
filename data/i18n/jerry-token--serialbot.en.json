@@ -1,17 +1,17 @@
 {
   "slug": "jerry-token--serialbot",
   "lang": "en",
-  "generated_at": "2026-12-05T17:08:01.053Z",
+  "generated_at": "2026-12-09T15:05:26.794Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "961332f142b8b337d42bb5688583cec1725171cf",
-  "one_liner": "A serial assistant whose built-in MCP server lets AI agents flash, read and verify real boards themselves.",
-  "problem": "Whether firmware works is decided on the board, but the agent cannot see the serial port, so a person has to flash, watch the log and paste lines into the chat.",
+  "readme_sha": "6f5c5f5fe083aab76211cf6a5e0b737e3134b5f1",
+  "one_liner": "A serial assistant whose built-in MCP server lets AI agents flash, read and verify real boards.",
+  "problem": "Without it, a person must flash, watch the UART log and paste the interesting lines into the chat, so the agent never sees what the code does.",
   "features": [
-    "Built-in MCP server",
-    "Agent reads the log itself",
-    "Port changes need approval"
+    "Built-in MCP serial server",
+    "Agent flashes and reads logs",
+    "Every port change needs approval"
   ],
-  "source_quote": "The verification loop for embedded hardware: a lightweight serial assistant whose built-in MCP server lets AI agents flash, read and verify real boards themselves",
+  "source_quote": "The agent can write the code, but it cannot see what the code does.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

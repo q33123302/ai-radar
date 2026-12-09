@@ -1,15 +1,15 @@
 {
   "slug": "samuelgursky--davinci-resolve-mcp",
   "lang": "en",
-  "generated_at": "2026-12-09T06:58:23.544Z",
+  "generated_at": "2026-12-09T15:03:32.521Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "c7d9718e7b7c51bdbf04ec50e49f43c586328120",
-  "one_liner": "AI control for DaVinci Resolve via MCP",
-  "problem": "Without it, AI assistants cannot control DaVinci Resolve through the official Scripting API, and editing or workflow tasks are not directly executable by them.",
+  "readme_sha": "913eeddda1c270dec90f7bfb8748c2d9e4bab454",
+  "one_liner": "MCP server that lets AI assistants control DaVinci Resolve Studio via its official Scripting API",
+  "problem": "Without it, AI assistants cannot drive Resolve's editing, media pool organization, or render setup, leaving every step to manual operation.",
   "features": [
-    "API coverage",
-    "Guarded helpers",
-    "Browser panel"
+    "Full scripting API coverage",
+    "Guarded workflow helpers",
+    "Local browser control panel"
   ],
   "source_quote": "A Model Context Protocol (MCP) server that lets AI assistants control DaVinci Resolve Studio through the official Scripting API.",
   "quality": {

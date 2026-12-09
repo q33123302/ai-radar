@@ -1,17 +1,17 @@
 {
   "slug": "yb-zhai--agent-memory",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:30:04.281Z",
+  "generated_at": "2026-12-09T15:04:47.272Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6284a32a01c0e00a3c630254e4f4c83c1159cab6",
-  "one_liner": "为 AI Agent 提供零依赖、纯本地的记忆检索，断网可用不花钱",
-  "problem": "没有它，Agent 换个会话就忘记昨天聊过的架构决策和上周踩的坑，用户只能反复交代背景。",
+  "readme_sha": "f0f58bcedf8d67ccc96e2ce5c4492718c22c4814",
+  "one_liner": "给 AI Agent 用的零依赖纯本地记忆引擎，断网可用",
+  "problem": "没有它，跨会话的架构决策和踩过的坑无法召回，只能翻聊天记录重来。",
   "features": [
     "本地 JSONL 四臂召回",
-    "可交互星云可视化面板",
-    "零依赖不联网不调模型"
+    "记忆星云可视化面板",
+    "写入前自动脱敏"
   ],
-  "source_quote": "零依赖 · 纯本地 · 可视化的 Agent 记忆系统。装完即用，不花钱，不上云。",
+  "source_quote": "> **零依赖 · 纯本地 · 可视化的 Agent 记忆系统。装完即用，不花钱，不上云。**",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

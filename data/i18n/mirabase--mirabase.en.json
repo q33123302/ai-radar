@@ -1,17 +1,17 @@
 {
   "slug": "mirabase--mirabase",
   "lang": "en",
-  "generated_at": "2026-12-09T06:30:31.738Z",
+  "generated_at": "2026-12-09T15:04:57.176Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0de880e620c663b9eb2fa8165b702a2d3faa586e",
-  "one_liner": "Open-source engine giving AI agents a file system, knowledge base and long-term memory",
-  "problem": "Without it you wire together a memory service, file storage and a RAG pipeline separately, and agents lose decisions between sessions.",
+  "readme_sha": "8e5d184dca5c084234e1694b81535ba000bf3db8",
+  "one_liner": "Open-source engine giving AI agents files, a knowledge base and long-term memory",
+  "problem": "Without it, you wire a memory service, file storage and a RAG pipeline together, and agents struggle to get precise context.",
   "features": [
-    "Versions every write",
-    "Memories cite file version and sentence",
-    "Context compiler within a token budget"
+    "Versioned, indexed writes",
+    "Memory cites source version",
+    "Token-budgeted context"
   ],
-  "source_quote": "Mirabase versions every write, indexes it for search, and extracts memories that each cite the file version and sentence they came from and follow the file when it changes",
+  "source_quote": "Mirabase is the open-source agentic Dropbox: one engine that gives AI agents a file system, a knowledge base and long-term memory.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

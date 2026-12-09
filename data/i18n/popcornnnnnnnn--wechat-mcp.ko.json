@@ -1,17 +1,17 @@
 {
   "slug": "popcornnnnnnnn--wechat-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:30:44.305Z",
+  "generated_at": "2026-12-09T15:05:16.626Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "277ee09f824277dd1c7b1ab44b44844974d07009",
-  "one_liner": "macOS WeChat용 MCP 서버, DB 복호화와 기록 조회 제공",
-  "problem": "이것이 없으면 AI 에이전트가 macOS WeChat의 암호화된 샤드 DB를 읽을 수 없고, SQLCipher 복호화와 다중 샤드 조회를 직접 처리해야 한다.",
+  "readme_sha": "a80944182e391f97180cd08052be2eebca8f3f1c",
+  "one_liner": "WeChat 4.x용 MCP 서버, SQLCipher 복호화, 다중 샤드 조회 엔진",
+  "problem": "이것이 없으면 WeChat 4.x 로컬 데이터를 읽기 위해 SQLCipher 복호화와 샤드 병합을 직접 구현해야 합니다.",
   "features": [
-    "순수 Python SQLCipher 4 복호화",
-    "48개 FastMCP 도구",
-    "다중 샤드 조회·지속 동기화"
+    "순수 파이썬 SQLCipher 4 복호화",
+    "샤드 간 쿼리와 미디어 추출",
+    "FastMCP 도구와 REST API"
   ],
-  "source_quote": "Unified macOS WeChat (4.0 / 4.1 / 4.2) **Model Context Protocol (MCP)** server, pure-Python **SQLCipher 4** decryptor, multi-shard query engine, REST API (`:8300`), and anti-recall watcher (`GPL-3.0-or-later`).",
+  "source_quote": "Unified WeChat 4.x **Model Context Protocol (MCP)** server, pure-Python **SQLCipher 4** decryptor, multi-shard query engine, REST API (`:8300`), and anti-recall watcher (`GPL-3.0-or-later`).",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

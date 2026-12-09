@@ -1,15 +1,15 @@
 {
   "slug": "langmail--langmail-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:31:32.530Z",
+  "generated_at": "2026-12-09T15:06:05.458Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "da1993b4d79e138b578c0b28cd04fabcd00fd18e",
-  "one_liner": "JMAP/CalDAV で自前メールボックスのメール・カレンダー・連絡先を AI エージェントに渡す MCP サーバー",
-  "problem": "これがないと、AI エージェントは自分のメールボックスにアクセスできず、メールや予定を手でコピーするしかありません。",
+  "readme_sha": "766100e2e3ee9c86efe506225f2bbedb4e7e823d",
+  "one_liner": "JMAP MCPサーバー：AIエージェントに自メールボックスのメール・カレンダー・連絡先を提供",
+  "problem": "これがないと、AIエージェントは自メールボックスのメール・カレンダー・連絡先を直接扱えません。",
   "features": [
-    "JMAP で自前メールボックスに接続",
-    "メール・カレンダー・連絡先",
-    "ユーザー名とアプリパスワードで認証"
+    "JMAPとCalDAVでログイン",
+    "ユーザー名とアプリパスワード",
+    "ほかのサービス不要"
   ],
   "source_quote": "JMAP MCP server: gives your AI agent the mail, calendar and contacts of your own mailbox.",
   "quality": {

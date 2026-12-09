@@ -1,17 +1,17 @@
 {
   "slug": "yb-zhai--agent-memory",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:30:04.281Z",
+  "generated_at": "2026-12-09T15:04:47.272Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6284a32a01c0e00a3c630254e4f4c83c1159cab6",
-  "one_liner": "AIエージェント向けの零依存・完全ローカルな記憶検索",
-  "problem": "これがないと、エージェントはセッションが変わった途端に昨日の設計判断や先週の失敗を忘れ、ユーザーが毎回背景を説明し直すことになる。",
+  "readme_sha": "f0f58bcedf8d67ccc96e2ce5c4492718c22c4814",
+  "one_liner": "AIエージェント向けの零依存・完全ローカル記憶エンジン",
+  "problem": "これがないと、過去セッションの決定や失敗談を呼び出せず、会話ログを読み返すしかない。",
   "features": [
-    "JSONL四臂の召回",
-    "星雲の可視化パネル",
-    "オフライン・LLM不要"
+    "ローカルJSONLで4系統想起",
+    "記憶星雲の可視化パネル",
+    "書き込み前の自動マスキング"
   ],
-  "source_quote": "零依赖 · 纯本地 · 可视化的 Agent 记忆系统。装完即用，不花钱，不上云。",
+  "source_quote": "> **零依赖 · 纯本地 · 可视化的 Agent 记忆系统。装完即用，不花钱，不上云。**",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

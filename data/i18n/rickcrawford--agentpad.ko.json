@@ -1,0 +1,19 @@
+{
+  "slug": "rickcrawford--agentpad",
+  "lang": "ko",
+  "generated_at": "2026-12-09T15:06:12.173Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2cfbd35135a5776dda8d4368357a63430fecf4a8",
+  "one_liner": "9개의 LCD 키로 여러 코딩 에이전트를 모니터링하고, 키를 눌러 해당 터미널로 이동한다",
+  "problem": "에이전트를 한 번에 네다섯 개 돌리면 터미널 탭을 오가며 찾아야 하고, 권한 프롬프트에 멈춘 세션은 찾아봐야 알 수 있다.",
+  "features": [
+    "9개 키에 상태 표시",
+    "키를 눌러 터미널 전환",
+    "MCP로 A~G 응답"
+  ],
+  "source_quote": "Each key shows what one agent is doing, and pressing it brings that terminal forward.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

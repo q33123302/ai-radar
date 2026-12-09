@@ -1,17 +1,17 @@
 {
   "slug": "svetlovtech--capsa",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:30:38.814Z",
+  "generated_at": "2026-12-09T15:05:07.607Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ebd27676b4e2244f028134d4a64934a7bbe95b6a",
-  "one_liner": "MCP経由で使う、AIエージェント向け自ホスト型メモリと知識ベース",
-  "problem": "これがないと、セッションやアシスタントが変わった時点で、保存した決定を辿れなくなる。",
+  "readme_sha": "cec827b08e359cd51ffbdd317cb6f23a96ab4e6b",
+  "one_liner": "AIエージェント向けの自ホスト型メモリと知識ベースをMCP経由で提供",
+  "problem": "これがないと、新しいチャットや別のアシスタントは以前の決定やノートを引き継げず、毎回ゼロから始めることになる。",
   "features": [
-    "OKFファイルの入出力",
-    "意味と語句で検索、モデル不要",
-    "単一バイナリ・単一サーバー"
+    "OKF Markdownを入出力",
+    "検索にモデルを使わない",
+    "バイナリ1つとHelixDB 1台"
   ],
-  "source_quote": "**capsa** is a memory and knowledge base for AI agents, over a HelixDB server you run yourself: nothing is hosted but the database.",
+  "source_quote": "An agent searches it by meaning and by words, reads a concept whole, writes it under a version check and remembers raw notes into it.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

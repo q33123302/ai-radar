@@ -1,0 +1,19 @@
+{
+  "slug": "rickcrawford--agentpad",
+  "lang": "ja",
+  "generated_at": "2026-12-09T15:06:12.173Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2cfbd35135a5776dda8d4368357a63430fecf4a8",
+  "one_liner": "9つのLCDキーで複数のコーディングエージェントを監視し、押すとその端末へ切り替わる",
+  "problem": "エージェントを同時に4〜5個動かすとターミナルタブのいたちごっこになり、権限プロンプトで止まったセッションも探しに行くまで気づけない。",
+  "features": [
+    "9キーに状態を表示",
+    "押して端末を前面に",
+    "MCPでA〜Gに回答"
+  ],
+  "source_quote": "Each key shows what one agent is doing, and pressing it brings that terminal forward.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

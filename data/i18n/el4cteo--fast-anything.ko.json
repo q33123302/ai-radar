@@ -1,15 +1,15 @@
 {
   "slug": "el4cteo--fast-anything",
   "lang": "ko",
-  "generated_at": "2026-12-05T16:59:22.676Z",
+  "generated_at": "2026-12-09T15:03:16.150Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1098c35778e90135140488f08d51c980127a003e",
-  "one_liner": "느린 일부 함수만 Rust로 옮기고 실제 호출로 동일성 검증",
-  "problem": "전체를 다시 쓰는 비용이 크고, 수작업 최적화는 결과가 같다는 증명이 없다.",
+  "readme_sha": "050988d645f886b129b3c8e7983697af79cd2740",
+  "one_liner": "느린 5% 함수만 Rust로 옮기고 동일한 결과를 증명",
+  "problem": "앱 전체를 Rust로 다시 쓰는 것은 비용과 위험이 크다. 이것이 없으면 최적화는 추측에 그치고 이식한 함수의 정확성도 검증되지 않는다.",
   "features": [
-    "핫 함수 순위화",
-    "녹화 호출 재생 검증",
-    "함수 단위로 켜고 끄기"
+    "함수를 시간순으로 순위화",
+    "에이전트가 함수 하나씩 이식",
+    "기록된 호출로 동작 검증"
   ],
   "source_quote": "Most of an app's runtime sits in a few functions. **fast-anything** finds them, has your coding agent port *only those* to Rust, proves the port returns the same results on real recorded calls, and swaps it in.",
   "quality": {

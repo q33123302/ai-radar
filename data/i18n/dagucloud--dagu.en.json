@@ -1,15 +1,15 @@
 {
   "slug": "dagucloud--dagu",
   "lang": "en",
-  "generated_at": "2026-12-09T06:28:42.572Z",
+  "generated_at": "2026-12-09T15:03:27.526Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1d19f2215a12c0799f597a8be5e640b030a24975",
-  "one_liner": "Self-hostable single-binary workflow engine for YAML-defined DAGs",
-  "problem": "Without it, cron gives no dependencies, retries, or history, while Airflow means operating a whole platform.",
+  "readme_sha": "3f5013313f11eaa725d6c00918d5d9321e92fad8",
+  "one_liner": "Single-binary workflow engine that turns your existing scripts into scheduled YAML DAGs",
+  "problem": "Without it, scripts run on cron with no dependencies, retries, or run history, while Airflow means operating a separate platform.",
   "features": [
-    "Single binary, no database",
     "Declarative YAML DAGs",
-    "Cron scheduling and retries"
+    "One binary, no database",
+    "Cron schedules and retries"
   ],
   "source_quote": "Dagu is a local-first workflow engine for operations and internal automation.",
   "quality": {

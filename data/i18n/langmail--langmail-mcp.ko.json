@@ -1,15 +1,15 @@
 {
   "slug": "langmail--langmail-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:31:32.530Z",
+  "generated_at": "2026-12-09T15:06:05.458Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "da1993b4d79e138b578c0b28cd04fabcd00fd18e",
-  "one_liner": "JMAP/CalDAV로 내 메일함의 메일·캘린더·연락처를 AI 에이전트에 연결하는 MCP 서버",
-  "problem": "이것이 없으면 AI 에이전트가 내 메일함에 접근할 수 없어 메일과 일정을 직접 복사해야 합니다.",
+  "readme_sha": "766100e2e3ee9c86efe506225f2bbedb4e7e823d",
+  "one_liner": "JMAP MCP 서버: AI 에이전트가 내 메일함의 메일·캘린더·연락처에 접근",
+  "problem": "이것이 없으면 AI 에이전트가 내 메일함의 메일·캘린더·연락처를 직접 다룰 수 없습니다.",
   "features": [
-    "JMAP으로 내 메일함 연결",
-    "메일·캘린더·연락처 제공",
-    "사용자 이름과 앱 비밀번호로 로그인"
+    "JMAP·CalDAV 로그인",
+    "사용자 이름·앱 비밀번호",
+    "다른 서비스 불필요"
   ],
   "source_quote": "JMAP MCP server: gives your AI agent the mail, calendar and contacts of your own mailbox.",
   "quality": {

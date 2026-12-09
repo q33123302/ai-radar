@@ -1,15 +1,15 @@
 {
   "slug": "dagucloud--dagu",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:28:42.572Z",
+  "generated_at": "2026-12-09T15:03:27.527Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1d19f2215a12c0799f597a8be5e640b030a24975",
-  "one_liner": "YAML로 DAG를 정의하는 단일 바이너리 자체 호스팅 워크플로 엔진",
-  "problem": "없으면 cron은 의존성·재시도·이력이 없고, Airflow는 플랫폼 운영이 필요하다.",
+  "readme_sha": "3f5013313f11eaa725d6c00918d5d9321e92fad8",
+  "one_liner": "기존 스크립트를 YAML 워크플로로 만드는 단일 바이너리 엔진",
+  "problem": "없으면 cron으로만 실행해 의존성·재시도·실행 이력이 없고, Airflow는 별도 플랫폼 운영이 필요하다.",
   "features": [
-    "단일 바이너리, DB 불필요",
     "YAML로 DAG 정의",
-    "cron 스케줄·재시도"
+    "단일 바이너리, DB 불필요",
+    "cron 스케줄과 재시도"
   ],
   "source_quote": "Dagu is a local-first workflow engine for operations and internal automation.",
   "quality": {

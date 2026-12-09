@@ -1,17 +1,17 @@
 {
   "slug": "labsai--eddi",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:29:24.068Z",
+  "generated_at": "2026-12-09T15:03:44.517Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "aa4a0563e72c94c2cd04a5e522aa2ee9363363b5",
-  "one_liner": "自社サーバーで AI エージェントを実行・制限・承認・監査",
-  "problem": "これがないと、エージェントが何をしてよいかの制限、重要な判断の人手承認、各ステップの記録を一貫して管理できない。",
+  "readme_sha": "8dc677dbeb6027db27a745f8887910e5a6dbd47e",
+  "one_liner": "自社サーバーでAIエージェントを運用し、権限・承認・監査を管理",
+  "problem": "なければ、モデル・プロンプト・ツール・記憶がアプリコードに散在し、権限や承認、操作記録を一元管理できない。",
   "features": [
-    "エージェントは版管理された JSON 設定",
+    "エージェントはJSON設定",
     "ツール・レート・予算を制限",
-    "人手承認と監査台帳"
+    "人的承認と監査台帳"
   ],
-  "source_quote": "Run teams of AI agents on your own infrastructure, limit what they may do, put a person in front of the decisions that matter, and keep a record of every step.",
+  "source_quote": "EDDI (E.D.D.I, Enhanced Dialog Driven Interface) is a server you run between your users, your LLMs and your business systems.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

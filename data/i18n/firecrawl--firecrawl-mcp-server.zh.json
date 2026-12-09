@@ -1,15 +1,15 @@
 {
-  "slug": "firecrawl-firecrawl-mcp-server",
+  "slug": "firecrawl--firecrawl-mcp-server",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:17:33.361Z",
+  "generated_at": "2026-12-09T15:03:23.176Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b91873bcfc4ca448c16402e528039732f3456f95",
-  "one_liner": "为任意 MCP 客户端接入 Firecrawl，让智能体搜索、抓取并操作网页",
-  "problem": "没有它，智能体无法直接搜索、读取和操作网页，只能自行拼接抓取与浏览器自动化流程。",
+  "readme_sha": "2e6395fdc8f42b2fa9f6e72fb860b03245cd1d87",
+  "one_liner": "让任意 MCP 客户端接入 Firecrawl，搜索、抓取并操作网页",
+  "problem": "没有它，AI 代理难以通过 MCP 统一搜索、读取和操作网页，需要自行对接多个接口。",
   "features": [
-    "搜索网页并抓取为 Markdown",
-    "爬取站点或映射全部 URL",
-    "真实浏览器点击填表交互"
+    "搜索并抓取网页内容",
+    "解析 PDF 与文档",
+    "浏览器交互与变更监控"
   ],
   "source_quote": "This MCP server brings Firecrawl to any MCP client.",
   "quality": {

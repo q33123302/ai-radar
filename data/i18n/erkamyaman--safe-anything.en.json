@@ -1,17 +1,17 @@
 {
   "slug": "erkamyaman--safe-anything",
   "lang": "en",
-  "generated_at": "2026-12-09T06:29:30.103Z",
+  "generated_at": "2026-12-09T15:03:33.817Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "f7a44f683cef79875cab18e5a789d21a6286dfc3",
-  "one_liner": "Scan code, secrets, configs, AI agents.",
-  "problem": "Without it, code vulnerabilities, leaked secrets, risky configs, and agent setup mistakes can be missed. Findings lack the line, reason, and fix.",
+  "readme_sha": "0ce552008f14c2083fdbf6483852b2563d9c1c84",
+  "one_liner": "One command scans code, secrets, dependencies and AI agent setups for security holes.",
+  "problem": "Without it, code vulnerabilities, leaked secrets and risky AI agent setups can ship unnoticed.",
   "features": [
-    "Code vuln scan",
-    "Secret scanning",
-    "Agent configs"
+    "Finds code flaws and secrets",
+    "Checks deps and stack config",
+    "Reviews AI agent setups"
   ],
-  "source_quote": "Every finding comes with the line, the reason and the fix.",
+  "source_quote": "One command finds XSS, SQL injection and other vulnerabilities in your code, leaked secrets,",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

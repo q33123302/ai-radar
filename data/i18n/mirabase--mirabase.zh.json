@@ -1,17 +1,17 @@
 {
   "slug": "mirabase--mirabase",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:30:31.738Z",
+  "generated_at": "2026-12-09T15:04:57.176Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0de880e620c663b9eb2fa8165b702a2d3faa586e",
-  "one_liner": "为 AI 代理提供文件系统、知识库与长期记忆的开源引擎",
-  "problem": "没有它，就得把记忆服务、文件存储和 RAG 管线各自拼起来，代理也难以跨会话记住决策。",
+  "readme_sha": "8e5d184dca5c084234e1694b81535ba000bf3db8",
+  "one_liner": "为 AI agent 统一提供文件、知识库与长期记忆的开源引擎",
+  "problem": "没有它，就得把记忆服务、文件存储和 RAG 管道拼在一起，agent 难以拿到精准上下文。",
   "features": [
-    "每次写入自动版本化",
-    "记忆引用文件版本与句子",
+    "写入即版本化并建索引",
+    "记忆可溯源到文件版本",
     "按 token 预算编译上下文"
   ],
-  "source_quote": "Mirabase versions every write, indexes it for search, and extracts memories that each cite the file version and sentence they came from and follow the file when it changes",
+  "source_quote": "Mirabase is the open-source agentic Dropbox: one engine that gives AI agents a file system, a knowledge base and long-term memory.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

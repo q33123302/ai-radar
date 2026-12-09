@@ -1,14 +1,14 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:30:19.863Z",
+  "generated_at": "2026-12-09T15:05:02.375Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4d1a7c20b4290a82f5058b90b84a0000f19f766b",
-  "one_liner": "실행 전 AI 에이전트의 위험한 도구 호출을 차단하는 게이트",
-  "problem": "이것이 없으면 파괴적 명령과 비밀 유출을 실행 후에야 발견하게 되어, 여러 차례 재시도로 토큰을 낭비하게 된다.",
+  "readme_sha": "a6dfb50db415ee846a73a10095a9f946d0520657",
+  "one_liner": "LLM 코딩 에이전트용 결정론적 사전 정책 게이트 및 캐시 인식 도구 라우터.",
+  "problem": "없으면 에이전트가 파괴적 명령을 실행하거나 비밀을 유출해 값비싼 재시도 루프와 프롬프트 토큰을 낭비할 수 있다.",
   "features": [
-    "실행 전 결정론적 정책 차단",
-    "다언어 AST 차이 스캔",
+    "위험한 도구 호출 차단",
+    "AST와 셸 명령 검사",
     "거부·에스컬레이션·허용"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",

@@ -1,14 +1,14 @@
 {
   "slug": "dhruvil-codes--airgap",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:31:03.518Z",
+  "generated_at": "2026-12-09T15:05:29.225Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "22b53b9b5566d1a2a1e27f2bbed02877459652c4",
-  "one_liner": "コーディングエージェントのinstall・build・testを使い捨てmicroVMで実行",
-  "problem": "許可プロンプトでは悪意あるpostinstallスクリプトを止められず、~/.awsや~/.ssh、.envのある端末上でそのまま実行されてしまう。",
+  "readme_sha": "de687f8b2818de6bccb052255b3e39e5cae5eff2",
+  "one_liner": "使い捨てmicroVMでエージェントのコマンドを実行",
+  "problem": "インストールやビルド、テストを許可すると、SSH・AWS認証情報・.envの隣で悪意あるスクリプトが実行されます。",
   "features": [
     "使い捨てmicroVMで隔離",
-    "プロンプトインジェクション走査",
+    "プロンプト注入を走査",
     "ログの秘密情報を除去"
   ],
   "source_quote": "airgap runs your coding agent's installs, builds and tests in disposable microVMs, scans untrusted text for prompt injection, and scrubs secrets from logs.",

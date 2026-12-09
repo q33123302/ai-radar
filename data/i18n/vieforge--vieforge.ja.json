@@ -1,15 +1,15 @@
 {
   "slug": "vieforge--vieforge",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:26:29.360Z",
+  "generated_at": "2026-12-09T15:06:12.760Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8f5573df8eeb6a6a870f14bb3a309a51f7463385",
-  "one_liner": "コード優先・ローカルLLM次・クラウド最後でクラウドトークン消費を抑える3層AIエージェントハーネス。",
-  "problem": "なければ、エージェントはノイズログを再送し、中断したバッチを再実行してクラウドAPIに再課金し、8GB GPUでOOMする恐れがある。",
+  "readme_sha": "e4166dbaedf49b08db7f2cc8b4094885d7047ee8",
+  "one_liner": "クラウドtoken消費を抑える3層ハイブリッドAIエージェント基盤",
+  "problem": "これがないと、中断したバッチ処理は最初からやり直してクラウドAPI費用を二重に支払うことになり、雑多なCI/テストログや短いコンテキストの処理がクラウドtokenを消費し続け、8GB GPUはOOMしやすくなる。",
   "features": [
-    "コード優先、ローカル次、クラウド最後",
-    "SQLiteで中断ジョブを再開",
-    "8GB GPUのOOMを防ぐ"
+    "クラウド/ローカル/隔離の3層",
+    "SQLite WALで中断再開",
+    "雑多なCIログを91%削減"
   ],
   "source_quote": "Turn any consumer workstation into a **checkpointed, budget-guarded, multi-project AI execution harness**.",
   "quality": {

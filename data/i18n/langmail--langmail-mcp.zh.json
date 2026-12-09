@@ -1,15 +1,15 @@
 {
   "slug": "langmail--langmail-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:31:32.530Z",
+  "generated_at": "2026-12-09T15:06:05.457Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "da1993b4d79e138b578c0b28cd04fabcd00fd18e",
-  "one_liner": "用 JMAP/CalDAV 把自有邮箱的邮件、日历和联系人接入 AI agent 的 MCP 服务器",
-  "problem": "没有它，AI agent 无法访问你自己的邮箱，只能靠手动复制邮件、日历和联系人内容。",
+  "readme_sha": "766100e2e3ee9c86efe506225f2bbedb4e7e823d",
+  "one_liner": "JMAP MCP 服务器：让 AI 代理访问自有邮箱的邮件、日历和联系人",
+  "problem": "没有它，AI 代理无法直接获取自有邮箱中的邮件、日历和联系人。",
   "features": [
-    "JMAP 接入自有邮箱",
-    "覆盖邮件、日历、联系人",
-    "用户名加应用密码登录"
+    "用户名和应用密码登录",
+    "邮件、日历、联系人",
+    "无需其他服务"
   ],
   "source_quote": "JMAP MCP server: gives your AI agent the mail, calendar and contacts of your own mailbox.",
   "quality": {

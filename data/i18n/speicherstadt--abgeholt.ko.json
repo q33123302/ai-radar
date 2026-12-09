@@ -1,17 +1,17 @@
 {
   "slug": "speicherstadt--abgeholt",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:31:26.751Z",
+  "generated_at": "2026-12-09T15:06:00.024Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0ada981965671850f0a3ba04fc5082329dc89a68",
-  "one_liner": "온라인 포털의 인보이스를 자동으로 가져와 회계나 문서 보관으로 전달한다",
-  "problem": "없으면 매달 20개가 넘는 포털에 각각 로그인해 인보이스를 직접 찾아 내려받아야 한다.",
+  "readme_sha": "070e3a91f9e34c07f3b879e068a0c8cce8989d3d",
+  "one_liner": "온라인 포털의 청구서를 자동으로 가져와 회계나 보관으로 전달",
+  "problem": "매달 스무 개가 넘는 포털에 각각 로그인해 청구서를 일일이 찾아 내려받아야 한다.",
   "features": [
-    "API 또는 헤드리스 브라우저",
-    "세션은 로컬에 암호화 저장",
-    "webhook으로 외부 앱에 전달"
+    "API·헤드리스 브라우저 수집",
+    "자격 증명 로컬 암호화 저장",
+    "Webhook으로 회계·보관 전달"
   ],
-  "source_quote": "Because you don't want to log in to twenty portals every month.",
+  "source_quote": "Abgeholt fetches your invoices from online portals, from Amazon to your mobile provider, and hands them on,",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

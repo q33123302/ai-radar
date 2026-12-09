@@ -1,17 +1,17 @@
 {
   "slug": "erkamyaman--safe-anything",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:29:30.102Z",
+  "generated_at": "2026-12-09T15:03:33.817Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "f7a44f683cef79875cab18e5a789d21a6286dfc3",
-  "one_liner": "一条命令扫描代码、密钥、配置和 AI agent 的安全风险。",
-  "problem": "没有它，代码漏洞、泄露密钥、风险配置和 agent 设置问题可能被漏掉。发现问题时也缺少行号、原因和修复建议。",
+  "readme_sha": "0ce552008f14c2083fdbf6483852b2563d9c1c84",
+  "one_liner": "一条命令扫描代码漏洞、泄露密钥、依赖与 AI 代理配置风险",
+  "problem": "没有它，代码漏洞、泄露的密钥和不安全的 AI 代理配置可能在上线前无人发现。",
   "features": [
-    "代码漏洞扫描",
-    "泄露密钥检测",
-    "AI agent 配置审查"
+    "查代码漏洞与泄露密钥",
+    "查依赖与栈配置风险",
+    "审查 AI 代理配置"
   ],
-  "source_quote": "Every finding comes with the line, the reason and the fix.",
+  "source_quote": "One command finds XSS, SQL injection and other vulnerabilities in your code, leaked secrets,",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

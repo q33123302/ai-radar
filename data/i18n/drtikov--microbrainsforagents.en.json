@@ -1,15 +1,15 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "en",
-  "generated_at": "2026-12-09T06:30:19.863Z",
+  "generated_at": "2026-12-09T15:05:02.374Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4d1a7c20b4290a82f5058b90b84a0000f19f766b",
-  "one_liner": "Pre-flight gate that blocks unsafe AI agent tool calls before execution",
-  "problem": "Without it, destructive commands and secret exfiltration are only caught after execution, forcing expensive multi-turn error recovery loops and wasted prompt tokens.",
+  "readme_sha": "a6dfb50db415ee846a73a10095a9f946d0520657",
+  "one_liner": "Deterministic pre-flight policy gate and cache-aware tool router for LLM coding agents.",
+  "problem": "Without it, agents may run destructive commands or leak secrets, wasting expensive retry loops and prompt tokens.",
   "features": [
-    "Deterministic pre-flight gating",
-    "Polyglot AST diff scanning",
-    "Deny, escalate, or allow"
+    "Blocks unsafe tool calls",
+    "Inspects ASTs and shell commands",
+    "Deny, escalate or allow by policy"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {

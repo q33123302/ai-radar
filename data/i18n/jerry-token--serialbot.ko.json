@@ -1,17 +1,17 @@
 {
   "slug": "jerry-token--serialbot",
   "lang": "ko",
-  "generated_at": "2026-12-08T08:37:13.811Z",
+  "generated_at": "2026-12-09T15:05:26.794Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4119c888046500296464405541a530b5779f7478",
-  "one_liner": "MCP 서버를 내장한 경량 시리얼 어시스턴트로 AI 에이전트가 실제 보드를 플래시·읽기·검증한다",
-  "problem": "이것이 없으면 펌웨어가 동작하는지는 보드 위에서 사람이 판단해야 한다. 사람이 플래시하고 로그를 보며 중요한 줄을 채팅에 복사한다. 에이전트는 코드를 쓸 수 있어도 그 동작을 볼 수 없다.",
+  "readme_sha": "6f5c5f5fe083aab76211cf6a5e0b737e3134b5f1",
+  "one_liner": "내장 MCP 서버로 AI 에이전트가 실제 보드를 플래싱하고 검증하는 시리얼 도구",
+  "problem": "없으면 사람이 직접 플래싱하고 UART 로그를 보며 중요한 줄을 채팅에 붙여넣어야 하고, 에이전트는 코드가 보드에서 하는 일을 볼 수 없다.",
   "features": [
-    "MCP 서버 내장",
-    "에이전트가 플래시·로그 읽기",
-    "포트 변경은 매번 승인"
+    "내장 MCP 시리얼 서버",
+    "AI가 플래싱·로그 읽기",
+    "포트 변경은 승인 필요"
   ],
-  "source_quote": "The verification loop for embedded hardware: a lightweight serial assistant whose built-in MCP server lets AI agents flash, read and verify real boards themselves",
+  "source_quote": "The agent can write the code, but it cannot see what the code does.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

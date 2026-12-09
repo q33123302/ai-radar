@@ -1,14 +1,14 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:30:19.863Z",
+  "generated_at": "2026-12-09T15:05:02.375Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4d1a7c20b4290a82f5058b90b84a0000f19f766b",
-  "one_liner": "実行前にAIエージェントの危険なツール呼び出しを遮断するゲート",
-  "problem": "これがなければ、破壊的コマンドや秘密情報の流出は実行後にしか判明せず、何度もリトライしてトークンを浪費することになる。",
+  "readme_sha": "a6dfb50db415ee846a73a10095a9f946d0520657",
+  "one_liner": "LLMコーディングエージェント向けの決定論的プリフライト政策ゲートとキャッシュ対応ツールルーター。",
+  "problem": "なければ、エージェントが破壊的コマンドを実行したり秘密情報を漏えいし、高コストな再試行ループとプロンプトトークンを浪費し得る。",
   "features": [
-    "実行前の決定論的ポリシー判定",
-    "多言語ASTによる差分検査",
+    "危険なツール呼び出しを遮断",
+    "ASTとシェルコマンドを検査",
     "拒否・エスカレーション・許可"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",

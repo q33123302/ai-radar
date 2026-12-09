@@ -1,15 +1,15 @@
 {
   "slug": "erkamyaman--rust-anything",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:28:36.093Z",
+  "generated_at": "2026-12-09T15:02:57.002Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "34785b1604ac379227e9b40dbeade251edc8fd8b",
-  "one_liner": "用编码代理逐块把应用移植到 Rust，并验证行为一致",
-  "problem": "没有它，代理改写的 Rust 版只能确认能编译，输出、报错和边界情况是否与原版相同无从验证。",
+  "readme_sha": "a16502bf9d1756c31bfe843187d77409776c4a77",
+  "one_liner": "让编码代理逐段把应用移植为 Rust，并验证行为一致",
+  "problem": "没有它，代理重写出的 Rust 版本是否与原版行为相同无从验证，只能以「能编译」当作完成。",
   "features": [
-    "逐函数移植，调用方不变",
-    "录制原行为并逐例回放",
-    "全部用例一致才算完成"
+    "录制原代码行为并回放",
+    "全部用例一致才算完成",
+    "单函数粒度，可随时切回"
   ],
   "source_quote": "Rust Anything records what the original code does, replays every recorded case against the port, and only calls the port done when every case matches.",
   "quality": {

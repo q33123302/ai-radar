@@ -1,15 +1,15 @@
 {
   "slug": "el4cteo--fast-anything",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:59:22.672Z",
+  "generated_at": "2026-12-09T15:03:16.149Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1098c35778e90135140488f08d51c980127a003e",
-  "one_liner": "找出最慢的少数函数，用编码代理移植到 Rust 并验证等价",
-  "problem": "整体重写代价高；凭感觉优化又无法证明结果一致。",
+  "readme_sha": "050988d645f886b129b3c8e7983697af79cd2740",
+  "one_liner": "只把最慢的 5% 函数移植成 Rust，并证明结果一致",
+  "problem": "把整个应用重写成 Rust 成本高、风险大。没有它，优化只能靠猜，改写的函数是否正确也无从验证。",
   "features": [
-    "扫描并按耗时排序热点函数",
-    "录制真实调用回放验证等价",
-    "可逐个函数启用与回滚"
+    "扫描并按耗时排序函数",
+    "编码代理只移植热点函数",
+    "回放真实调用验证一致"
   ],
   "source_quote": "Most of an app's runtime sits in a few functions. **fast-anything** finds them, has your coding agent port *only those* to Rust, proves the port returns the same results on real recorded calls, and swaps it in.",
   "quality": {

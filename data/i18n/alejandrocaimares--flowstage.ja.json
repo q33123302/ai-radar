@@ -1,17 +1,17 @@
 {
   "slug": "alejandrocaimares--flowstage",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:24:23.362Z",
+  "generated_at": "2026-12-09T15:06:24.486Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "7c73a4cdc08028dd43028dd2f87c39575d80a20d",
-  "one_liner": "ブラウザアプリのプロトタイプ・キャンバス・フロー再生ツール",
-  "problem": "ないと、状態やフローの再生、コメントがスクリーンショットや別のデザインツールに分散してしまう。",
+  "readme_sha": "74caac1ab8960103bc879e171a9171fda5e47e5a",
+  "one_liner": "ブラウザで動くアプリをそのまま原型・キャンバス・フローに",
+  "problem": "これがないと画面遷移の説明はスクショと口頭頼みになり、実アプリを共有の舞台で確認できない。",
   "features": [
     "実機フレームでアプリを表示",
-    "状態を並べるキャンバス",
-    "コメントを agent タスクに"
+    "全状態をキャンバスに凍結",
+    "コメントが agent のタスクに"
   ],
-  "source_quote": "**Prototype · Canvas · Flow for any app that runs in a browser.** With no ties to one stack.",
+  "source_quote": "press play and watch a finger drive the real app step by step, with captions, 0.5–2× speed, jump to any step, and several devices in one flow (customer phone + staff laptop).",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

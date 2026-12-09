@@ -1,17 +1,17 @@
 {
   "slug": "erkamyaman--safe-anything",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:29:30.103Z",
+  "generated_at": "2026-12-09T15:03:33.817Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "f7a44f683cef79875cab18e5a789d21a6286dfc3",
-  "one_liner": "コード、秘密情報、設定、AIエージェントのリスクを一括スキャン。",
-  "problem": "なければ、コード脆弱性、漏洩した秘密情報、危険な設定、エージェント設定の誤りを見逃す可能性があります。指摘に行番号・理由・修正案が伴いません。",
+  "readme_sha": "0ce552008f14c2083fdbf6483852b2563d9c1c84",
+  "one_liner": "コードの脆弱性、秘密情報、依存関係、AIエージェント設定を1コマンドで検査",
+  "problem": "これがないと、コードの脆弱性や漏れた秘密情報、危険なAIエージェント設定に気づかないまま出荷しかねません。",
   "features": [
-    "コード脆弱性",
-    "秘密情報検出",
-    "エージェント設定"
+    "コード脆弱性と秘密情報を検出",
+    "依存関係と構成の风险を検査",
+    "AIエージェント設定を審査"
   ],
-  "source_quote": "Every finding comes with the line, the reason and the fix.",
+  "source_quote": "One command finds XSS, SQL injection and other vulnerabilities in your code, leaked secrets,",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

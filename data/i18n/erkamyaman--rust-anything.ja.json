@@ -1,15 +1,15 @@
 {
   "slug": "erkamyaman--rust-anything",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:28:36.093Z",
+  "generated_at": "2026-12-09T15:02:57.003Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "34785b1604ac379227e9b40dbeade251edc8fd8b",
-  "one_liner": "コーディングエージェントでアプリをRustへ段階的に移植し、動作一致を検証",
-  "problem": "これがなければ、Rust版がコンパイルできるかしか分からず、出力・エラー・エッジケースが元と同じかは確認できない。",
+  "readme_sha": "a16502bf9d1756c31bfe843187d77409776c4a77",
+  "one_liner": "コーディングエージェントでアプリをRustへ段階移行し、動作一致を検証",
+  "problem": "これがなければ、書き換えたRust版が同じ出力・エラー・境界条件になるかを確かめられない。",
   "features": [
-    "関数単位で移植",
-    "記録したケースを再生",
-    "全件一致で完了"
+    "元コードの動作を記録し再生",
+    "全ケース一致で完了と判定",
+    "関数単位で移行・切戻し可"
   ],
   "source_quote": "Rust Anything records what the original code does, replays every recorded case against the port, and only calls the port done when every case matches.",
   "quality": {

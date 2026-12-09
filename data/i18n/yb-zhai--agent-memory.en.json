@@ -1,17 +1,17 @@
 {
   "slug": "yb-zhai--agent-memory",
   "lang": "en",
-  "generated_at": "2026-12-09T06:30:04.281Z",
+  "generated_at": "2026-12-09T15:04:47.272Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6284a32a01c0e00a3c630254e4f4c83c1159cab6",
-  "one_liner": "Zero-dependency, local-first memory recall for AI agents",
-  "problem": "Without it, an agent forgets yesterday's architecture decisions and last week's pitfalls the moment the session changes, so users must restate context every time.",
+  "readme_sha": "f0f58bcedf8d67ccc96e2ce5c4492718c22c4814",
+  "one_liner": "Zero-dependency, fully local memory engine for AI agents",
+  "problem": "Without it, decisions and pitfalls from past sessions cannot be recalled and must be re-read from chat logs.",
   "features": [
-    "Four-arm JSONL recall",
+    "Four-arm recall on local JSONL",
     "Interactive nebula panel",
-    "Offline, no LLM, no cloud"
+    "Auto-redaction before write"
   ],
-  "source_quote": "零依赖 · 纯本地 · 可视化的 Agent 记忆系统。装完即用，不花钱，不上云。",
+  "source_quote": "> **零依赖 · 纯本地 · 可视化的 Agent 记忆系统。装完即用，不花钱，不上云。**",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
