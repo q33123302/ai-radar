@@ -1,0 +1,19 @@
+{
+  "slug": "yocontra--pulsar",
+  "lang": "ja",
+  "generated_at": "2026-12-09T18:49:43.280Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5f79f22314f39579da5c024b5af7bdda67f83078",
+  "one_liner": "異なるツールのコーディングエージェントをつなぐメッセージバス。",
+  "problem": "これがないと、別ツールのエージェント同士は互いを見つけてメッセージを送れず、複数マシンやモバイルからの確認も難しくなります。",
+  "features": [
+    "ツール間で相互発見",
+    "マシン間通信に対応",
+    "モバイルで確認・承認"
+  ],
+  "source_quote": "Pulsar lets agents in different tools find each other, send messages, and reply.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

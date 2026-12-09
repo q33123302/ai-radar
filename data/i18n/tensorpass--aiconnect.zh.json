@@ -1,15 +1,15 @@
 {
   "slug": "tensorpass--aiconnect",
   "lang": "zh",
-  "generated_at": "2026-12-09T15:04:29.958Z",
+  "generated_at": "2026-12-09T18:49:34.002Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "c5ddec709f088d698e43fb6b6f7e923f874b41d3",
-  "one_liner": "让网站 AI 聊天运行在访客自己的 AI 账号上",
-  "problem": "没有它，网站要么自己承担每次回答的模型费用并保管提供商密钥，要么就无法提供 AI 聊天。",
+  "readme_sha": "fd2287f46eb6e01c1388dc277cb7cf8483d14f45",
+  "one_liner": "网站AI聊天运行在访客自己的ChatGPT/Claude/Gemini账号上",
+  "problem": "没有它，网站要么自己承担每次回答的模型费用，要么保管提供商的密钥。",
   "features": [
-    "访客用自己 AI 账号作答",
-    "站点零按次费用、无密钥",
-    "一段脚本加一个元素接入"
+    "一行脚本嵌入聊天",
+    "访客自带AI账号",
+    "支持React与MCP"
   ],
   "source_quote": "Add an AI chat to your website that answers on each visitor's own ChatGPT, Claude or Gemini plan.",
   "quality": {

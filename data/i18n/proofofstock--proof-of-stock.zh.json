@@ -1,17 +1,17 @@
 {
   "slug": "proofofstock--proof-of-stock",
   "lang": "zh",
-  "generated_at": "2026-12-09T15:06:05.955Z",
+  "generated_at": "2026-12-09T18:49:44.382Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a6f9ad95bb0c137a44bc543786eeb4163603161b",
-  "one_liner": "在AI代理买入代币化股票前，核验发行方官方合约、转账规则与试买结果",
-  "problem": "任何人都能在一分钟内部署一个名为「NVIDIA」的代币，仿冒品不断出现在同一条链上。代理若按名称买入，就会买到它最先找到的那个。",
+  "readme_sha": "fa1405fcf7e168d01adb7f9ec5f8bf484decf3f4",
+  "one_liner": "防止 AI 代理买到假冒的代币化股票",
+  "problem": "任何人都能在一分钟内部署一个名为「NVIDIA」的代币，按名字买入的代理会买下它最先找到的那一个。",
   "features": [
     "核对发行方官方合约",
-    "检查代币转账规则",
-    "试买预览实际到手"
+    "检查转账规则与试买",
+    "免费 MCP 服务，无需密钥"
   ],
-  "source_quote": "Paste an address or a ticker; we check it against the issuer's own list on Base (Coinbase) and Robinhood Chain (Robinhood).",
+  "source_quote": "The issuer's own contract, its transfer rules, and a trial buy that shows what would really arrive.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

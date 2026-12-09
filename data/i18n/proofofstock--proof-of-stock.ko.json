@@ -1,17 +1,17 @@
 {
   "slug": "proofofstock--proof-of-stock",
   "lang": "ko",
-  "generated_at": "2026-12-09T15:06:05.956Z",
+  "generated_at": "2026-12-09T18:49:44.383Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a6f9ad95bb0c137a44bc543786eeb4163603161b",
-  "one_liner": "AI 에이전트가 토큰화 주식을 사기 전 발행사 계약을 검증",
-  "problem": "누구나 1분 만에 'NVIDIA'라는 토큰을 배포할 수 있고, 유사 토큰이 같은 체인에 계속 등장한다. 이름으로 매수하는 에이전트는 가장 먼저 찾은 것을 사게 된다.",
+  "readme_sha": "fa1405fcf7e168d01adb7f9ec5f8bf484decf3f4",
+  "one_liner": "AI 에이전트의 가짜 토큰 주식 매수를 막음",
+  "problem": "누구나 1분 만에 'NVIDIA' 토큰을 배포할 수 있어, 이름으로 매수하는 에이전트는 먼저 찾은 것을 사게 된다.",
   "features": [
-    "발행사 자체 컨트랙트 확인",
-    "전송 규칙 확인",
-    "시험 매수로 실제 수령 확인"
+    "발행사 공식 컨트랙트 확인",
+    "전송 규칙과 시험 매수 확인",
+    "무료 MCP 서버, 키 불필요"
   ],
-  "source_quote": "Paste an address or a ticker; we check it against the issuer's own list on Base (Coinbase) and Robinhood Chain (Robinhood).",
+  "source_quote": "The issuer's own contract, its transfer rules, and a trial buy that shows what would really arrive.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

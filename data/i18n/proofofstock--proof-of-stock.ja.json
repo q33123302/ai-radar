@@ -1,17 +1,17 @@
 {
   "slug": "proofofstock--proof-of-stock",
   "lang": "ja",
-  "generated_at": "2026-12-09T15:06:05.955Z",
+  "generated_at": "2026-12-09T18:49:44.383Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a6f9ad95bb0c137a44bc543786eeb4163603161b",
-  "one_liner": "AIエージェントがトークン化株式を買う前に発行体の契約を検証",
-  "problem": "誰でも1分で「NVIDIA」というトークンを配備でき、類似トークンが同じチェーン上に現れ続ける。名前で買うエージェントは最初に見つけたものを買ってしまう。",
+  "readme_sha": "fa1405fcf7e168d01adb7f9ec5f8bf484decf3f4",
+  "one_liner": "AIエージェントの偽トークン株購入を防ぐ",
+  "problem": "誰でも1分で「NVIDIA」というトークンを配備でき、名前で買うエージェントは最初に見つけたものを買ってしまう。",
   "features": [
-    "発行体自身の契約を確認",
-    "送金ルールを確認",
-    "試し買いで受取内容を表示"
+    "発行体の公式コントラクトを確認",
+    "送金ルールと試し買いを確認",
+    "無料MCPサーバー、キー不要"
   ],
-  "source_quote": "Paste an address or a ticker; we check it against the issuer's own list on Base (Coinbase) and Robinhood Chain (Robinhood).",
+  "source_quote": "The issuer's own contract, its transfer rules, and a trial buy that shows what would really arrive.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
