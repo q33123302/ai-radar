@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T06:46:53.074Z",
+  "generated_at": "2026-12-09T06:58:39.755Z",
   "counts": {
-    "total": 437,
-    "tier_a": 101,
-    "tier_b": 104,
-    "pending": 232
+    "total": 440,
+    "tier_a": 100,
+    "tier_b": 103,
+    "pending": 237
   },
   "projects": [
     {
@@ -22,7 +22,7 @@
         "size_kb": 968002
       },
       "metrics": {
-        "stars": 213586,
+        "stars": 213587,
         "forks": 61788,
         "open_issues": 1363,
         "created_at": "2019-06-22T09:24:21Z",
@@ -504,7 +504,7 @@
         "size_kb": 66534
       },
       "metrics": {
-        "stars": 35176,
+        "stars": 35177,
         "forks": 2426,
         "open_issues": 10,
         "created_at": "2026-02-23T05:56:28Z",
@@ -632,11 +632,11 @@
         "size_kb": 614525
       },
       "metrics": {
-        "stars": 26557,
+        "stars": 26586,
         "forks": 1393,
-        "open_issues": 146,
+        "open_issues": 149,
         "created_at": "2026-06-30T04:32:45Z",
-        "pushed_at": "2026-12-09T06:42:07Z",
+        "pushed_at": "2026-12-09T06:52:25Z",
         "archived": false,
         "fork": false
       },
@@ -788,11 +788,11 @@
         "size_kb": 123323
       },
       "metrics": {
-        "stars": 23458,
-        "forks": 3028,
-        "open_issues": 17,
+        "stars": 23463,
+        "forks": 3029,
+        "open_issues": 16,
         "created_at": "2025-07-08T04:51:15Z",
-        "pushed_at": "2026-12-09T06:16:05Z",
+        "pushed_at": "2026-12-09T06:50:05Z",
         "archived": false,
         "fork": false
       },
@@ -922,14 +922,14 @@
         "default_branch": "develop",
         "license": "MIT",
         "language": "Python",
-        "size_kb": 185197
+        "size_kb": 183634
       },
       "metrics": {
         "stars": 19899,
         "forks": 8596,
         "open_issues": 764,
         "created_at": "2026-02-11T17:02:53Z",
-        "pushed_at": "2026-12-09T06:41:29Z",
+        "pushed_at": "2026-12-09T06:54:18Z",
         "archived": false,
         "fork": false
       },
@@ -1159,14 +1159,14 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "Java",
-        "size_kb": 3828016
+        "size_kb": 3828743
       },
       "metrics": {
         "stars": 15993,
         "forks": 2559,
-        "open_issues": 817,
+        "open_issues": 812,
         "created_at": "2021-08-01T21:17:17Z",
-        "pushed_at": "2026-12-09T06:41:31Z",
+        "pushed_at": "2026-12-09T06:53:59Z",
         "archived": false,
         "fork": false
       },
@@ -1222,11 +1222,11 @@
         "size_kb": 258593
       },
       "metrics": {
-        "stars": 15402,
+        "stars": 15404,
         "forks": 1314,
-        "open_issues": 27,
+        "open_issues": 11,
         "created_at": "2026-11-16T12:10:36Z",
-        "pushed_at": "2026-12-09T06:40:56Z",
+        "pushed_at": "2026-12-09T06:50:49Z",
         "archived": false,
         "fork": false
       },
@@ -1283,8 +1283,8 @@
         "size_kb": 21359
       },
       "metrics": {
-        "stars": 14315,
-        "forks": 1176,
+        "stars": 14331,
+        "forks": 1177,
         "open_issues": 140,
         "created_at": "2026-12-02T18:09:07Z",
         "pushed_at": "2026-12-09T06:19:52Z",
@@ -1405,7 +1405,7 @@
         "size_kb": 8462
       },
       "metrics": {
-        "stars": 8537,
+        "stars": 8538,
         "forks": 1020,
         "open_issues": 1,
         "created_at": "2026-10-25T05:25:45Z",
@@ -1796,11 +1796,11 @@
         "size_kb": 1778493
       },
       "metrics": {
-        "stars": 6342,
+        "stars": 6346,
         "forks": 968,
-        "open_issues": 154,
+        "open_issues": 152,
         "created_at": "2026-11-25T10:35:45Z",
-        "pushed_at": "2026-12-09T06:40:52Z",
+        "pushed_at": "2026-12-09T06:53:25Z",
         "archived": false,
         "fork": false
       },
@@ -2008,14 +2008,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 86,
-        "tier": "A",
+        "passed": false,
+        "score": 58,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "browser",
@@ -2029,40 +2027,18 @@
         "css",
         "cursor"
       ],
-      "clients": [
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx designlang stripe.com      # free, MIT, no account, Node 20+"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx designlang https://stripe.com                      # extract everything: tokens, Tailwind, shadcn, Figma, DESIGN.md"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx designlang slop https://yoursite.com               # how generic does it look? a score out of 100, with every tell"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx designlang verify-ui localhost:3000 --brand DESIGN.md  # check your UI against your brand at 390, 768 and 1280px"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -2278,7 +2254,7 @@
         "size_kb": 5458
       },
       "metrics": {
-        "stars": 4971,
+        "stars": 4973,
         "forks": 248,
         "open_issues": 16,
         "created_at": "2026-11-19T04:58:46Z",
@@ -2341,9 +2317,9 @@
       "metrics": {
         "stars": 4784,
         "forks": 445,
-        "open_issues": 262,
+        "open_issues": 266,
         "created_at": "2022-04-22T13:00:42Z",
-        "pushed_at": "2026-12-09T06:42:08Z",
+        "pushed_at": "2026-12-09T06:54:08Z",
         "archived": false,
         "fork": false
       },
@@ -2459,14 +2435,14 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
-        "size_kb": 53285
+        "size_kb": 53845
       },
       "metrics": {
-        "stars": 4611,
-        "forks": 524,
-        "open_issues": 5,
+        "stars": 4671,
+        "forks": 537,
+        "open_issues": 6,
         "created_at": "2025-03-18T03:11:04Z",
-        "pushed_at": "2026-12-06T03:57:11Z",
+        "pushed_at": "2026-12-09T06:50:40Z",
         "archived": false,
         "fork": false
       },
@@ -2538,7 +2514,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-09"
     },
     {
       "id": 896007696,
@@ -2674,14 +2650,14 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
-        "size_kb": 3058
+        "size_kb": 3070
       },
       "metrics": {
-        "stars": 4412,
+        "stars": 4414,
         "forks": 503,
         "open_issues": 0,
         "created_at": "2025-02-12T06:39:48Z",
-        "pushed_at": "2026-12-08T08:38:56Z",
+        "pushed_at": "2026-12-09T05:54:02Z",
         "archived": false,
         "fork": false
       },
@@ -2722,7 +2698,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08"
+      "last_seen": "2026-12-09"
     },
     {
       "id": 945530209,
@@ -2807,6 +2783,97 @@
       "i18n_status": {},
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-08"
+    },
+    {
+      "id": 471472540,
+      "slug": "textbee--textbee",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "textbee/textbee",
+        "html_url": "https://github.com/textbee/textbee",
+        "homepage": "https://textbee.dev",
+        "default_branch": "main",
+        "license": "AGPL-3.0",
+        "language": "TypeScript",
+        "size_kb": 12406
+      },
+      "metrics": {
+        "stars": 3441,
+        "forks": 557,
+        "open_issues": 44,
+        "created_at": "2022-03-18T18:15:53Z",
+        "pushed_at": "2026-12-09T05:52:20Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 89,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "other",
+      "tags": [
+        "android",
+        "android-sms",
+        "android-sms-gateway",
+        "android-sms-sender",
+        "api",
+        "foss",
+        "gateway",
+        "mcp-server"
+      ],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "vscode",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": true,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "pip",
+            "cmd": "pip install textbee"
+          },
+          {
+            "label": "claude",
+            "cmd": "claude mcp add --transport http -s user textbee https://mcp.textbee.dev/mcp"
+          },
+          {
+            "label": "claude",
+            "cmd": "claude mcp add textbee -s user -e TEXTBEE_API_KEY=YOUR_API_KEY -- npx -y @textbee/mcp"
+          },
+          {
+            "label": "docker",
+            "cmd": "docker compose up -d"
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"textbee\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@textbee/mcp\"\n      ],\n      \"env\": {\n        \"TEXTBEE_API_KEY\": \"YOUR_API_KEY\"\n      }\n    }\n  }\n}"
+          }
+        ]
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
     },
     {
       "id": 1448515937,
@@ -2915,7 +2982,7 @@
         "forks": 572,
         "open_issues": 4,
         "created_at": "2026-03-28T08:33:25Z",
-        "pushed_at": "2026-12-09T06:13:46Z",
+        "pushed_at": "2026-12-09T06:45:49Z",
         "archived": false,
         "fork": false
       },
@@ -3295,7 +3362,7 @@
         "forks": 382,
         "open_issues": 1,
         "created_at": "2026-02-09T01:58:27Z",
-        "pushed_at": "2026-12-09T05:22:16Z",
+        "pushed_at": "2026-12-09T06:48:54Z",
         "archived": false,
         "fork": false
       },
@@ -3757,9 +3824,9 @@
       "metrics": {
         "stars": 2372,
         "forks": 328,
-        "open_issues": 543,
+        "open_issues": 548,
         "created_at": "2025-05-23T15:56:00Z",
-        "pushed_at": "2026-12-09T06:38:39Z",
+        "pushed_at": "2026-12-09T06:54:08Z",
         "archived": false,
         "fork": false
       },
@@ -4769,14 +4836,14 @@
         "default_branch": "main",
         "license": "AGPL-3.0",
         "language": "Go",
-        "size_kb": 145648
+        "size_kb": 145953
       },
       "metrics": {
         "stars": 1208,
         "forks": 87,
         "open_issues": 3,
         "created_at": "2026-03-24T08:35:45Z",
-        "pushed_at": "2026-12-09T06:20:07Z",
+        "pushed_at": "2026-12-09T06:48:08Z",
         "archived": false,
         "fork": false
       },
@@ -4834,9 +4901,9 @@
       "metrics": {
         "stars": 1177,
         "forks": 152,
-        "open_issues": 7,
+        "open_issues": 8,
         "created_at": "2025-05-23T08:31:26Z",
-        "pushed_at": "2026-12-09T04:33:24Z",
+        "pushed_at": "2026-12-09T06:52:46Z",
         "archived": false,
         "fork": false
       },
@@ -5177,7 +5244,7 @@
     {
       "id": 1467769720,
       "slug": "erkamyaman--safe-anything",
-      "kind": "mcp-server",
+      "kind": "ai-tool",
       "repo": {
         "full_name": "erkamyaman/safe-anything",
         "html_url": "https://github.com/erkamyaman/safe-anything",
@@ -5249,7 +5316,7 @@
         "size_kb": 6019
       },
       "metrics": {
-        "stars": 1051,
+        "stars": 1053,
         "forks": 76,
         "open_issues": 4,
         "created_at": "2026-12-03T19:33:16Z",
@@ -6133,67 +6200,6 @@
       "last_seen": "2026-12-08"
     },
     {
-      "id": 939611454,
-      "slug": "mario-andreschak--flujo",
-      "kind": "mcp-server",
-      "repo": {
-        "full_name": "mario-andreschak/FLUJO",
-        "html_url": "https://github.com/mario-andreschak/FLUJO",
-        "homepage": "https://try.flujo.com.co",
-        "default_branch": "main",
-        "license": "MIT",
-        "language": "TypeScript",
-        "size_kb": 320816
-      },
-      "metrics": {
-        "stars": 678,
-        "forks": 91,
-        "open_issues": 2,
-        "created_at": "2025-02-26T20:23:56Z",
-        "pushed_at": "2026-12-09T06:27:54Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 48,
-        "tier": "C",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "agent",
-      "tags": [
-        "agentic-ai",
-        "agentic-framework",
-        "agentic-workflow",
-        "ai-chat",
-        "automation",
-        "autonomous-agents",
-        "claude",
-        "claude-code"
-      ],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-05",
-      "last_seen": "2026-12-09"
-    },
-    {
       "id": 1471018789,
       "slug": "andrewngcanton-gif--mcp-superassistant-g",
       "kind": "ai-tool",
@@ -6207,7 +6213,7 @@
         "size_kb": 4335
       },
       "metrics": {
-        "stars": 678,
+        "stars": 679,
         "forks": 71,
         "open_issues": 4,
         "created_at": "2026-11-25T00:19:47Z",
@@ -6234,6 +6240,67 @@
         "chrome-extension",
         "coding-agent",
         "gemini"
+      ],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": 939611454,
+      "slug": "mario-andreschak--flujo",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "mario-andreschak/FLUJO",
+        "html_url": "https://github.com/mario-andreschak/FLUJO",
+        "homepage": "https://try.flujo.com.co",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "TypeScript",
+        "size_kb": 320919
+      },
+      "metrics": {
+        "stars": 678,
+        "forks": 91,
+        "open_issues": 2,
+        "created_at": "2025-02-26T20:23:56Z",
+        "pushed_at": "2026-12-09T06:51:09Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": false,
+        "score": 48,
+        "tier": "C",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "agent",
+      "tags": [
+        "agentic-ai",
+        "agentic-framework",
+        "agentic-workflow",
+        "ai-chat",
+        "automation",
+        "autonomous-agents",
+        "claude",
+        "claude-code"
       ],
       "clients": [],
       "transport": [
@@ -6814,9 +6881,9 @@
       "metrics": {
         "stars": 569,
         "forks": 237,
-        "open_issues": 754,
+        "open_issues": 756,
         "created_at": "2026-04-29T15:16:22Z",
-        "pushed_at": "2026-12-09T06:42:09Z",
+        "pushed_at": "2026-12-09T06:49:11Z",
         "archived": false,
         "fork": false
       },
@@ -7454,7 +7521,7 @@
         "forks": 7,
         "open_issues": 20,
         "created_at": "2026-04-19T22:07:06Z",
-        "pushed_at": "2026-12-09T06:36:38Z",
+        "pushed_at": "2026-12-09T06:47:42Z",
         "archived": false,
         "fork": false
       },
@@ -7576,16 +7643,19 @@
         "forks": 58,
         "open_issues": 0,
         "created_at": "2020-04-11T05:44:00Z",
-        "pushed_at": "2026-12-09T06:18:19Z",
+        "pushed_at": "2026-12-09T06:50:55Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": false,
-        "score": 49,
-        "tier": "C",
+        "passed": true,
+        "score": 83,
+        "tier": "A",
         "reasons": [
-          "active"
+          "readme",
+          "active",
+          "substance",
+          "config"
         ]
       },
       "category": "other",
@@ -7599,19 +7669,44 @@
         "deobfuscator",
         "deoptfuscator"
       ],
-      "clients": [],
+      "clients": [
+        "cli"
+      ],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": true
       },
       "install": {
-        "commands": [],
-        "configs": []
+        "commands": [
+          {
+            "label": "docker",
+            "cmd": "docker run --rm -v \"$PWD:/work\" ghcr.io/gyoonus/deoptfuscator app.apk"
+          },
+          {
+            "label": "claude",
+            "cmd": "claude mcp add deoptfuscator -- uvx deoptfuscator mcp"
+          },
+          {
+            "label": "pip",
+            "cmd": "pip install 'deoptfuscator[llm]'"
+          },
+          {
+            "label": "pip",
+            "cmd": "pip install deoptfuscator"
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"deoptfuscator\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"deoptfuscator\",\n        \"mcp\"\n      ]\n    }\n  }\n}"
+          }
+        ]
       },
       "tool_count": null,
       "i18n_status": {},
@@ -8431,7 +8526,7 @@
         "forks": 131,
         "open_issues": 103,
         "created_at": "2016-10-13T13:29:22Z",
-        "pushed_at": "2026-12-09T06:38:37Z",
+        "pushed_at": "2026-12-09T06:51:45Z",
         "archived": false,
         "fork": false
       },
@@ -8633,14 +8728,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 72,
-        "tier": "A",
+        "passed": false,
+        "score": 44,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "agent",
@@ -8654,31 +8747,18 @@
         "quarkus-extension",
         "spring-boot"
       ],
-      "clients": [
-        "cursor",
-        "cline",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run --rm -p 127.0.0.1:8080:8080  -e BOOTUI_TRUST_CONTAINER_GATEWAY=AUTO jdubois/bootui-sample-app"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add https://github.com/jdubois/boot-ui/tree/main/skills/bootui"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -9315,7 +9395,7 @@
         "forks": 67,
         "open_issues": 172,
         "created_at": "2026-10-08T12:50:03Z",
-        "pushed_at": "2026-12-09T06:41:28Z",
+        "pushed_at": "2026-12-09T06:53:31Z",
         "archived": false,
         "fork": false
       },
@@ -9504,6 +9584,67 @@
       "last_seen": "2026-12-05"
     },
     {
+      "id": 1481865329,
+      "slug": "ethanplusai--designtaste",
+      "kind": "ai-tool",
+      "repo": {
+        "full_name": "ethanplusai/designtaste",
+        "html_url": "https://github.com/ethanplusai/designtaste",
+        "homepage": "https://designtaste.wtf",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "JavaScript",
+        "size_kb": 128467
+      },
+      "metrics": {
+        "stars": 284,
+        "forks": 28,
+        "open_issues": 0,
+        "created_at": "2026-12-03T08:39:35Z",
+        "pushed_at": "2026-12-08T18:44:37Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": false,
+        "score": 46,
+        "tier": "C",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "media",
+      "tags": [
+        "ai-agents",
+        "chatgpt",
+        "claude-code",
+        "codex",
+        "curated-list",
+        "cursor",
+        "design-gallery",
+        "design-inspiration"
+      ],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-09"
+    },
+    {
       "id": 1458640645,
       "slug": "anandapurva55--agentic-claims-adjudication-aws",
       "kind": "ai-tool",
@@ -9544,67 +9685,6 @@
         "aws-s3",
         "docker",
         "fastapi"
-      ],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-05",
-      "last_seen": "2026-12-09"
-    },
-    {
-      "id": 1481865329,
-      "slug": "ethanplusai--designtaste",
-      "kind": "ai-tool",
-      "repo": {
-        "full_name": "ethanplusai/designtaste",
-        "html_url": "https://github.com/ethanplusai/designtaste",
-        "homepage": "https://designtaste.wtf",
-        "default_branch": "main",
-        "license": "MIT",
-        "language": "JavaScript",
-        "size_kb": 128467
-      },
-      "metrics": {
-        "stars": 283,
-        "forks": 28,
-        "open_issues": 0,
-        "created_at": "2026-12-03T08:39:35Z",
-        "pushed_at": "2026-12-08T18:44:37Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 46,
-        "tier": "C",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "media",
-      "tags": [
-        "ai-agents",
-        "chatgpt",
-        "claude-code",
-        "codex",
-        "curated-list",
-        "cursor",
-        "design-gallery",
-        "design-inspiration"
       ],
       "clients": [],
       "transport": [
@@ -10564,7 +10644,7 @@
         "forks": 56,
         "open_issues": 89,
         "created_at": "2026-02-10T12:30:44Z",
-        "pushed_at": "2026-12-09T06:40:20Z",
+        "pushed_at": "2026-12-09T06:42:17Z",
         "archived": false,
         "fork": false
       },
@@ -10841,7 +10921,7 @@
         "forks": 32,
         "open_issues": 24,
         "created_at": "2026-01-21T11:27:27Z",
-        "pushed_at": "2026-12-09T06:41:25Z",
+        "pushed_at": "2026-12-09T06:49:36Z",
         "archived": false,
         "fork": false
       },
@@ -10949,6 +11029,90 @@
       "i18n_status": {},
       "first_seen": "2026-12-05",
       "last_seen": "2026-12-05"
+    },
+    {
+      "id": 957747274,
+      "slug": "membaseai--membase",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "membaseai/membase",
+        "html_url": "https://github.com/membaseai/membase",
+        "homepage": "https://membase.com",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "Python",
+        "size_kb": 11798
+      },
+      "metrics": {
+        "stars": 187,
+        "forks": 18,
+        "open_issues": 2,
+        "created_at": "2025-03-31T03:54:26Z",
+        "pushed_at": "2026-12-09T06:44:52Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 70,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "data",
+      "tags": [
+        "agent-memory",
+        "ai-memory",
+        "gemini-cli-extension",
+        "llm",
+        "long-term-memory",
+        "mcp",
+        "mcp-server",
+        "membase"
+      ],
+      "clients": [
+        "cursor",
+        "cline",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "pip",
+            "cmd": "pip install membase-ai              # hosted · Python 3.10+ · needs MEMBASE_API_KEY"
+          },
+          {
+            "label": "pip",
+            "cmd": "pip install 'membase-ai[local]'     # local  · Python 3.12 or 3.13 · needs OPENAI_API_KEY"
+          },
+          {
+            "label": "pip",
+            "cmd": "pip install 'membase-ai[media]'     # local + photos, videos and audio"
+          },
+          {
+            "label": "claude",
+            "cmd": "claude mcp add membase -- membase --local mcp                                   # local"
+          }
+        ],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
     },
     {
       "id": 1284672605,
@@ -11349,9 +11513,9 @@
       "metrics": {
         "stars": 172,
         "forks": 30,
-        "open_issues": 24,
+        "open_issues": 22,
         "created_at": "2025-05-25T18:34:04Z",
-        "pushed_at": "2026-12-09T06:17:46Z",
+        "pushed_at": "2026-12-09T06:42:55Z",
         "archived": false,
         "fork": false
       },
@@ -11776,7 +11940,7 @@
         "size_kb": 6368
       },
       "metrics": {
-        "stars": 156,
+        "stars": 157,
         "forks": 16,
         "open_issues": 1,
         "created_at": "2026-12-06T10:15:39Z",
@@ -12430,7 +12594,7 @@
         "forks": 32,
         "open_issues": 123,
         "created_at": "2024-09-16T18:29:09Z",
-        "pushed_at": "2026-12-09T06:42:04Z",
+        "pushed_at": "2026-12-09T06:53:11Z",
         "archived": false,
         "fork": false
       },
@@ -13515,7 +13679,7 @@
         "forks": 9,
         "open_issues": 1,
         "created_at": "2026-06-16T18:04:40Z",
-        "pushed_at": "2026-12-09T06:40:52Z",
+        "pushed_at": "2026-12-09T06:53:53Z",
         "archived": false,
         "fork": false
       },
@@ -13644,21 +13808,19 @@
       "metrics": {
         "stars": 110,
         "forks": 21,
-        "open_issues": 2,
+        "open_issues": 0,
         "created_at": "2025-08-21T17:22:10Z",
-        "pushed_at": "2026-12-09T06:27:51Z",
+        "pushed_at": "2026-12-09T06:47:21Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 75,
-        "tier": "A",
+        "passed": false,
+        "score": 41,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -13672,27 +13834,19 @@
         "dotnet",
         "game-modding"
       ],
-      "clients": [
-        "claude-desktop"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
         "commands": [],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"cheatengine\": {\n      \"command\": \"C:/Tools/CheatEngine.Mcp/CheatEngine.Mcp.Gateway.exe\"\n    }\n  }\n}"
-          }
-        ]
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -14856,6 +15010,67 @@
       "last_seen": "2026-12-06"
     },
     {
+      "id": 1455312287,
+      "slug": "tensorpass--aiconnect",
+      "kind": "ai-tool",
+      "repo": {
+        "full_name": "tensorpass/aiconnect",
+        "html_url": "https://github.com/tensorpass/aiconnect",
+        "homepage": "https://tensorpass.app/docs",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "size_kb": 990
+      },
+      "metrics": {
+        "stars": 82,
+        "forks": 21,
+        "open_issues": 6,
+        "created_at": "2026-11-12T13:05:27Z",
+        "pushed_at": "2026-12-08T23:13:39Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": false,
+        "score": 47,
+        "tier": "C",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "browser",
+      "tags": [
+        "ai-chatbot",
+        "ai-sdk",
+        "ai-wallet",
+        "anthropic",
+        "browser-extension",
+        "byok",
+        "chatgpt",
+        "claude"
+      ],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-09"
+    },
+    {
       "id": 1416288697,
       "slug": "devot-notes--devot",
       "kind": "mcp-server",
@@ -15099,67 +15314,6 @@
       "last_seen": "2026-12-09"
     },
     {
-      "id": 1455312287,
-      "slug": "tensorpass--aiconnect",
-      "kind": "ai-tool",
-      "repo": {
-        "full_name": "tensorpass/aiconnect",
-        "html_url": "https://github.com/tensorpass/aiconnect",
-        "homepage": "https://tensorpass.app/docs",
-        "default_branch": "main",
-        "license": "Apache-2.0",
-        "language": "TypeScript",
-        "size_kb": 990
-      },
-      "metrics": {
-        "stars": 81,
-        "forks": 21,
-        "open_issues": 5,
-        "created_at": "2026-11-12T13:05:27Z",
-        "pushed_at": "2026-12-08T23:13:39Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 47,
-        "tier": "C",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "browser",
-      "tags": [
-        "ai-chatbot",
-        "ai-sdk",
-        "ai-wallet",
-        "anthropic",
-        "browser-extension",
-        "byok",
-        "chatgpt",
-        "claude"
-      ],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-05",
-      "last_seen": "2026-12-09"
-    },
-    {
       "id": 1049995250,
       "slug": "writerslogic--scrivener-mcp",
       "kind": "mcp-server",
@@ -15273,14 +15427,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 77,
-        "tier": "A",
+        "passed": false,
+        "score": 43,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "cloud",
@@ -15294,57 +15446,19 @@
         "codex",
         "copilot"
       ],
-      "clients": [
-        "cursor",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "stdio",
-        "sse"
+        "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "uvx",
-            "cmd": "uvx --python 3.14 --from n24q02m-crg crg graph build --full-rebuild  --repo-root /path/to/repo"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx --python 3.14 --from n24q02m-crg crg graph stats  --repo-root /path/to/repo"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install n24q02m-crg"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose up -d"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"crg\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--python\",\n        \"3.14\",\n        \"n24q02m-crg@latest\"\n      ],\n      \"env\": {\n        \"MCP_TRANSPORT\": \"stdio\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"crg\": {\n      \"url\": \"http://127.0.0.1:8772/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <token>\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"crg\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--python\",\n        \"3.14\",\n        \"n24q02m-crg@latest\"\n      ],\n      \"env\": {\n        \"MCP_TRANSPORT\": \"stdio\",\n        \"EMBEDDING_MODELS\": \"cohere/embed-v4.0\",\n        \"HULL_EMBED_API_KEY\": \"sk-or-...\",\n        \"HULL_CHAT_API_KEY\": \"sk-or-...\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -15519,7 +15633,7 @@
         "forks": 9,
         "open_issues": 125,
         "created_at": "2026-03-05T06:13:52Z",
-        "pushed_at": "2026-12-09T05:17:10Z",
+        "pushed_at": "2026-12-09T06:47:12Z",
         "archived": false,
         "fork": false
       },
@@ -16136,7 +16250,7 @@
         "forks": 13,
         "open_issues": 59,
         "created_at": "2025-04-06T01:52:12Z",
-        "pushed_at": "2026-12-09T06:36:33Z",
+        "pushed_at": "2026-12-09T06:52:46Z",
         "archived": false,
         "fork": false
       },
@@ -16246,24 +16360,26 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
-        "size_kb": 34008
+        "size_kb": 34661
       },
       "metrics": {
         "stars": 62,
         "forks": 12,
         "open_issues": 5,
         "created_at": "2025-11-04T16:54:20Z",
-        "pushed_at": "2026-12-09T05:42:54Z",
+        "pushed_at": "2026-12-09T06:46:56Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": false,
-        "score": 46,
-        "tier": "C",
+        "passed": true,
+        "score": 80,
+        "tier": "A",
         "reasons": [
+          "readme",
           "active",
-          "substance"
+          "substance",
+          "config"
         ]
       },
       "category": "other",
@@ -16277,19 +16393,46 @@
         "marine-weather",
         "mcp"
       ],
-      "clients": [],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "vscode",
+        "cline",
+        "cli"
+      ],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
+        "needs_api_key": false,
+        "runs_local": true,
+        "network_access": true,
         "needs_root": false
       },
       "install": {
-        "commands": [],
-        "configs": []
+        "commands": [
+          {
+            "label": "claude",
+            "cmd": "claude mcp add weather -- npx -y @dangahagan/weather-mcp@latest"
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"weather\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@dangahagan/weather-mcp@latest\"\n      ]\n    }\n  }\n}"
+          },
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"weather\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@dangahagan/weather-mcp@latest\"\n      ]\n    }\n  }\n}"
+          },
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"weather\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@dangahagan/weather-mcp@latest\"\n      ],\n      \"env\": {\n        \"ENABLED_TOOLS\": \"all\",\n        \"CACHE_MAX_SIZE\": \"2000\",\n        \"LOG_LEVEL\": \"1\"\n      }\n    }\n  }\n}"
+          }
+        ]
       },
       "tool_count": null,
       "i18n_status": {},
@@ -16705,14 +16848,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 80,
-        "tier": "A",
+        "passed": false,
+        "score": 46,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "browser",
@@ -16726,49 +16867,19 @@
         "llm",
         "local-ai"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker build -t searchwala ."
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -p 7860:7860 -v searchwala-data:/home/searchwala/.searchwala searchwala"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add searchwala -- searchwala mcp"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose -f docker-compose.open-webui.yml up --build"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"searchwala\": {\n      \"command\": \"searchwala\",\n      \"args\": [\n        \"mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -17997,6 +18108,88 @@
       "last_seen": "2026-12-09"
     },
     {
+      "id": 1480474910,
+      "slug": "xtxiaoting14332--gemini-agent-mcp",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "XTxiaoting14332/gemini-agent-mcp",
+        "html_url": "https://github.com/XTxiaoting14332/gemini-agent-mcp",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "GPL-3.0",
+        "language": "TypeScript",
+        "size_kb": 366
+      },
+      "metrics": {
+        "stars": 48,
+        "forks": 9,
+        "open_issues": 0,
+        "created_at": "2026-12-02T08:59:50Z",
+        "pushed_at": "2026-12-09T06:49:44Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 80,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "agent",
+      "tags": [
+        "gemini",
+        "mcp"
+      ],
+      "clients": [
+        "cli"
+      ],
+      "transport": [
+        "http"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": true
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx wrangler secret put ADMIN_PASSWORD"
+          },
+          {
+            "label": "npx",
+            "cmd": "npx wrangler secret put CLIENT_TOKEN"
+          },
+          {
+            "label": "npx",
+            "cmd": "npx wrangler secret put SESSION_SECRET"
+          },
+          {
+            "label": "npx",
+            "cmd": "npx wrangler deploy"
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"workstation\": {\n      \"httpUrl\": \"https://your-gateway.example.com/mcp/<deviceId>\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <DEVICE_GATEWAY_TOKEN>\",\n        \"X-Gateway-Token\": \"<DEVICE_GATEWAY_TOKEN>\"\n      }\n    }\n  }\n}"
+          }
+        ]
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-09"
+    },
+    {
       "id": 1449850581,
       "slug": "tokensafe-dev--tokensafe",
       "kind": "mcp-server",
@@ -18268,7 +18461,7 @@
         "forks": 1,
         "open_issues": 23,
         "created_at": "2026-12-02T21:16:18Z",
-        "pushed_at": "2026-12-09T06:31:49Z",
+        "pushed_at": "2026-12-09T06:53:58Z",
         "archived": false,
         "fork": false
       },
@@ -18858,7 +19051,7 @@
         "forks": 10,
         "open_issues": 6,
         "created_at": "2026-05-01T00:06:42Z",
-        "pushed_at": "2026-12-09T06:33:01Z",
+        "pushed_at": "2026-12-09T06:49:43Z",
         "archived": false,
         "fork": false
       },
@@ -19521,88 +19714,6 @@
       "i18n_status": {},
       "first_seen": "2026-12-05",
       "last_seen": "2026-12-05"
-    },
-    {
-      "id": 1480474910,
-      "slug": "xtxiaoting14332--gemini-agent-mcp",
-      "kind": "ai-tool",
-      "repo": {
-        "full_name": "XTxiaoting14332/gemini-agent-mcp",
-        "html_url": "https://github.com/XTxiaoting14332/gemini-agent-mcp",
-        "homepage": "",
-        "default_branch": "main",
-        "license": "GPL-3.0",
-        "language": "TypeScript",
-        "size_kb": 366
-      },
-      "metrics": {
-        "stars": 42,
-        "forks": 7,
-        "open_issues": 0,
-        "created_at": "2026-12-02T08:59:50Z",
-        "pushed_at": "2026-12-05T11:58:00Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": true,
-        "score": 79,
-        "tier": "B",
-        "reasons": [
-          "readme",
-          "active",
-          "substance",
-          "config"
-        ]
-      },
-      "category": "agent",
-      "tags": [
-        "gemini",
-        "mcp"
-      ],
-      "clients": [
-        "cli"
-      ],
-      "transport": [
-        "http"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
-      },
-      "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx wrangler secret put ADMIN_PASSWORD"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx wrangler secret put CLIENT_TOKEN"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx wrangler secret put SESSION_SECRET"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx wrangler deploy"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"workstation\": {\n      \"httpUrl\": \"https://your-gateway.example.com/mcp/<deviceId>\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <DEVICE_GATEWAY_TOKEN>\",\n        \"X-Gateway-Token\": \"<DEVICE_GATEWAY_TOKEN>\"\n      }\n    }\n  }\n}"
-          }
-        ]
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-05",
-      "last_seen": "2026-12-06"
     },
     {
       "id": 1455981732,
@@ -20421,7 +20532,7 @@
     {
       "id": 1460780197,
       "slug": "popcornnnnnnnn--wechat-mcp",
-      "kind": "mcp-server",
+      "kind": "ai-tool",
       "repo": {
         "full_name": "Popcornnnnnnnn/wechat-mcp",
         "html_url": "https://github.com/Popcornnnnnnnn/wechat-mcp",
@@ -20434,9 +20545,9 @@
       "metrics": {
         "stars": 36,
         "forks": 40,
-        "open_issues": 0,
+        "open_issues": 1,
         "created_at": "2026-11-17T01:40:46Z",
-        "pushed_at": "2026-12-09T06:37:17Z",
+        "pushed_at": "2026-12-09T06:53:13Z",
         "archived": false,
         "fork": false
       },
@@ -21148,9 +21259,9 @@
       "metrics": {
         "stars": 34,
         "forks": 1,
-        "open_issues": 1,
+        "open_issues": 2,
         "created_at": "2026-11-13T09:15:35Z",
-        "pushed_at": "2026-12-08T20:59:58Z",
+        "pushed_at": "2026-12-09T06:54:42Z",
         "archived": false,
         "fork": false
       },
@@ -21921,6 +22032,58 @@
       "last_seen": "2026-12-09"
     },
     {
+      "id": 1481629520,
+      "slug": "ssesweb--local-mcp",
+      "kind": "ai-tool",
+      "repo": {
+        "full_name": "ssesweb/local-mcp",
+        "html_url": "https://github.com/ssesweb/local-mcp",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "JavaScript",
+        "size_kb": 29293
+      },
+      "metrics": {
+        "stars": 32,
+        "forks": 3,
+        "open_issues": 1,
+        "created_at": "2026-12-03T04:12:36Z",
+        "pushed_at": "2026-12-09T06:05:35Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": false,
+        "score": 40,
+        "tier": "C",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "agent",
+      "tags": [],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
       "id": 1307038669,
       "slug": "lesur-ai--hivemind",
       "kind": "mcp-server",
@@ -22278,58 +22441,6 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-09"
-    },
-    {
-      "id": 1481629520,
-      "slug": "ssesweb--local-mcp",
-      "kind": "ai-tool",
-      "repo": {
-        "full_name": "ssesweb/local-mcp",
-        "html_url": "https://github.com/ssesweb/local-mcp",
-        "homepage": "",
-        "default_branch": "main",
-        "license": "Apache-2.0",
-        "language": "JavaScript",
-        "size_kb": 29293
-      },
-      "metrics": {
-        "stars": 31,
-        "forks": 3,
-        "open_issues": 0,
-        "created_at": "2026-12-03T04:12:36Z",
-        "pushed_at": "2026-12-09T06:05:35Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 40,
-        "tier": "C",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "agent",
-      "tags": [],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-09",
       "last_seen": "2026-12-09"
     },
     {
@@ -22957,7 +23068,7 @@
     {
       "id": 1461469760,
       "slug": "dhruvil-codes--airgap",
-      "kind": "ai-tool",
+      "kind": "mcp-server",
       "repo": {
         "full_name": "dhruvil-codes/airgap",
         "html_url": "https://github.com/dhruvil-codes/airgap",
@@ -22970,9 +23081,9 @@
       "metrics": {
         "stars": 29,
         "forks": 1,
-        "open_issues": 9,
+        "open_issues": 8,
         "created_at": "2026-11-17T13:45:14Z",
-        "pushed_at": "2026-12-09T06:28:24Z",
+        "pushed_at": "2026-12-09T06:51:21Z",
         "archived": false,
         "fork": false
       },
@@ -25095,7 +25206,7 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "Python",
-        "size_kb": 45432
+        "size_kb": 45440
       },
       "metrics": {
         "stars": 21,
@@ -25693,14 +25804,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 76,
-        "tier": "A",
+        "passed": false,
+        "score": 42,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -25714,34 +25823,19 @@
         "python",
         "retro"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http chiptune-studio http://localhost:5880/mcp --header \"Authorization: Bearer <token>\""
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"chiptune-studio\": {\n      \"command\": \"C:\\\\Program Files\\\\ChipTune Studio\\\\ChipTuneStudio.exe\",\n      \"args\": [\n        \"--mcp-stdio\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -29325,14 +29419,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 67,
-        "tier": "A",
+        "passed": false,
+        "score": 39,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -29346,26 +29438,18 @@
         "cursor",
         "editable-pptx"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx skills add YuanMouJun/yuanmou-ppt-skill"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -30333,6 +30417,81 @@
       },
       "install": {
         "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": 1487527274,
+      "slug": "context-index--contextindex",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "context-index/ContextIndex",
+        "html_url": "https://github.com/context-index/ContextIndex",
+        "homepage": "https://contextindex.ch",
+        "default_branch": "main",
+        "license": null,
+        "language": "MDX",
+        "size_kb": 1260738
+      },
+      "metrics": {
+        "stars": 3,
+        "forks": 0,
+        "open_issues": 4,
+        "created_at": "2026-12-07T19:41:40Z",
+        "pushed_at": "2026-12-09T06:54:22Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 60,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "data",
+      "tags": [
+        "ai-agents",
+        "code-search",
+        "dotnet",
+        "knowledge-base",
+        "mcp",
+        "offline-first",
+        "rag",
+        "self-hosted"
+      ],
+      "clients": [
+        "cli"
+      ],
+      "transport": [
+        "stdio",
+        "http"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "docker",
+            "cmd": "docker run -d --name contextindex -p 127.0.0.1:5184:8080  -v contextindex-data:/data -v \"$PWD:/sources/project:ro\"  \"ghcr.io/context-index/contextindex:${VERSION:?Set VERSION to the published version}\""
+          },
+          {
+            "label": "docker",
+            "cmd": "docker logs contextindex"
+          }
+        ],
         "configs": []
       },
       "tool_count": null,

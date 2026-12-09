@@ -1,17 +1,17 @@
 {
   "slug": "gyoonus--deoptfuscator",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:29:17.147Z",
+  "generated_at": "2026-12-09T06:58:38.185Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "65919790d63570107bfe157fffbdf3aa7f5cae03",
-  "one_liner": "Android 앱의 카운터 기반 불투명 조건자를 제거",
-  "problem": "이것이 없으면 이러한 제어 흐름 난독화를 수작업으로 분석해야 한다. 모든 입력에서 같은 방향으로 가는 것이 증명된 분기만 바꾸고, 제거마다 증명을 제공한다.",
+  "readme_sha": "f5c572376e76d1c3019a662a1297ed46c29d39b7",
+  "one_liner": "Android 앱의 카운터 기반 불투명 술어 제거",
+  "problem": "처리하지 않으면 카운터 필드 기반 불투명 술어가 Android 앱 제어 흐름에 남습니다.",
   "features": [
-    "Redex 패스와 CLI",
-    "에이전트용 MCP 서버",
-    "정적 분석만, APK 실행 안 함"
+    "카운터 불투명 술어 제거",
+    "CLI와 MCP 서버 제공",
+    "정적 처리, APK 실행 안 함"
   ],
-  "source_quote": "Deoptfuscator removes a specific control-flow obfuscation technique from Android apps: opaque predicates driven by static counter fields",
+  "source_quote": "Deoptfuscator removes a specific control-flow obfuscation technique from Android apps: opaque predicates driven by static counter fields (see [How it works](#how-it-works)).",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

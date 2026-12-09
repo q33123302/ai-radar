@@ -1,17 +1,17 @@
 {
   "slug": "gyoonus--deoptfuscator",
   "lang": "en",
-  "generated_at": "2026-12-09T06:29:17.147Z",
+  "generated_at": "2026-12-09T06:58:38.185Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "65919790d63570107bfe157fffbdf3aa7f5cae03",
-  "one_liner": "Removes static counter-driven opaque predicates from Android apps",
-  "problem": "Without it, this control-flow obfuscation must be analyzed by hand; it rewrites only branches proven to go the same way for every input, with a proof for each removal.",
+  "readme_sha": "f5c572376e76d1c3019a662a1297ed46c29d39b7",
+  "one_liner": "Removes counter-driven opaque predicates from Android apps",
+  "problem": "Without it, counter-field-driven opaque predicates remain in Android app control flow.",
   "features": [
-    "Redex pass and CLI",
-    "MCP server for agents",
-    "Static; APK not run"
+    "Removes counter-driven opaque predicates",
+    "CLI and MCP server",
+    "Static; no APK run"
   ],
-  "source_quote": "Deoptfuscator removes a specific control-flow obfuscation technique from Android apps: opaque predicates driven by static counter fields",
+  "source_quote": "Deoptfuscator removes a specific control-flow obfuscation technique from Android apps: opaque predicates driven by static counter fields (see [How it works](#how-it-works)).",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

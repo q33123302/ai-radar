@@ -1,17 +1,17 @@
 {
   "slug": "weather-mcp--weather-mcp",
   "lang": "en",
-  "generated_at": "2026-12-09T06:30:20.375Z",
+  "generated_at": "2026-12-09T06:58:33.658Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a3e30a4825b2ee85ca6367f4edd66e9d1d19e101",
-  "one_liner": "Free MCP server bringing live weather data to AI assistants, no API keys",
-  "problem": "Without it, an AI assistant can only guess about weather from training data and cannot pull forecasts, alerts, or current conditions.",
+  "readme_sha": "68475b6f7b9334f731ee6b5eb1f7b763b51837dc",
+  "one_liner": "MCP server that gives AI assistants live weather data, with no API keys.",
+  "problem": "Without it, AI assistants can't pull live forecasts, alerts, or historical weather and have to guess.",
   "features": [
-    "Forecasts, current conditions",
-    "Alerts and air quality",
-    "85+ years of history"
+    "21 weather tools, no API keys",
+    "Forecasts, alerts, air quality",
+    "85+ years of historical weather"
   ],
-  "source_quote": "connects AI assistants (Claude, Cursor, Cline, Zed, and any other MCP client) to live weather data: forecasts, current conditions, alerts, air quality, marine conditions, lightning, radar, rivers, wildfires, aviation weather, and 85+ years of historical weather.",
+  "source_quote": "Weather MCP is a [Model Context Protocol](https://modelcontextprotocol.io) server that connects AI assistants (Claude, Cursor, Cline, Zed, and any other MCP client) to live weather data: forecasts, current conditions, alerts, air quality, marine conditions, lightning, radar, rivers, wildfires, aviation weather, and 85+ years of historical weather.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

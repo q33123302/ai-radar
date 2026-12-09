@@ -1,15 +1,15 @@
 {
-  "slug": "xtxiaoting14332-gemini-agent-mcp",
+  "slug": "xtxiaoting14332--gemini-agent-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:22:46.354Z",
+  "generated_at": "2026-12-09T06:58:32.263Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "755f258458f61614da0b3f3ee50c207d49ac008d",
-  "one_liner": "Gemini가 NAT 뒤 로컬 작업공간을 원격 MCP로 조작",
-  "problem": "이것이 없으면 Gemini Web/CLI 클라이언트는 NAT 뒤 머신의 작업공간, 파일 diff, 셸 명령에 원격 MCP로 접근할 수 없다.",
+  "readme_sha": "8ce2711150b57f9939990dbd42ea2a6940c7fc70",
+  "one_liner": "Gemini 클라이언트가 NAT 뒤 로컬 머신을 조작하는 원격 MCP 하네스",
+  "problem": "이것이 없으면 Gemini Web이나 CLI 클라이언트가 NAT 뒤 로컬 워크스페이스를 살펴보거나 셸 명령을 실행할 수 없다.",
   "features": [
-    "원격 작업공간 확인",
-    "파일 편집·diff 추적",
-    "셸 명령 실행"
+    "로컬 파일 읽기·편집",
+    "diff와 명령 로그 추적",
+    "게이트웨이로 NAT 통과"
   ],
   "source_quote": "A remote MCP (Model Context Protocol) agent harness that lets Gemini Web or CLI clients inspect workspaces, read and edit files, track diffs, and execute shell commands on local machines behind NAT via a lightweight gateway and Go client binary.",
   "quality": {
