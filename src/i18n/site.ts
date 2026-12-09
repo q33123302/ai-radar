@@ -49,8 +49,17 @@ export const projectHref = (slug: string, lang: Lang) => withPrefix(`p/${slug}`,
 export const catHref = (cat: string, lang: Lang) => withPrefix(`c/${cat}`, lang);
 export const clientHref = (client: string, lang: Lang) => withPrefix(`for/${client}`, lang);
 export const tagHref = (tag: string, lang: Lang) => withPrefix(`t/${tag}`, lang);
-/** 单条实测详情页（按项目建永久 URL，复测原地更新，不按日期换地址） */
-export const labHref = (slug: string, lang: Lang) => withPrefix(`lab/${slug}`, lang);
+/**
+ * 实测详情链接。
+ *
+ * 原来指向 /lab/<slug>/，但那个路径已经 301 到 /p/<slug>/（同一份实测数据
+ * 挂两套 URL 会互抢 canonical）。站内链接如果还写 /lab/<slug>/，
+ * 每个点击都要多一跳 301 —— 直接指向 /p/ 更干净。
+ *
+ * 保留这个函数名而不是全站换成 projectHref：调用点多（首页卡片、/lab/
+ * 列表、内链区），改一处比改二十处稳。
+ */
+export const labHref = (slug: string, lang: Lang) => withPrefix(`p/${slug}`, lang);
 
 /**
  * hreflang 全组 + x-default（指向英文，与主站一致）。

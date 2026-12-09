@@ -106,6 +106,38 @@ function toRegistryEntry(x) {
   // 只保留会生成页面的项目 + 曾入库现在降级的（tier C 保留，页面不生成）
   const projects = [...byId.values()].sort((a, b) => b.metrics.stars - a.metrics.stars);
 
+  /**
+   * 已实测项目强制 A 档（emit 侧兜底）。
+   *
+   * gate.mjs 里已经有一段同样的逻辑，但它只遍历 gated.items ——
+   * 也就是只覆盖「爬虫抓到了」的项目。手工导入的实测项目（sentry-mcp /
+   * mongodb-mcp-server / context7 / mcp-obsidian 这些爬虫没抓到的）
+   * 从不流经 gate，于是 registry 里保留着旧 C 档，/p/ 不进 sitemap、
+   * 分类页也找不到它们。
+   *
+   * 实测是比 README 质量分强得多的存在性证据，这里对最终 projects 再扫一遍。
+   */
+  const labPath = path.join(DATA, 'lab.json');
+  const labData = readJson(labPath, { samples: [] });
+  const labProbed = new Set(
+    (labData.samples ?? [])
+      .filter((s) => s?.ok && s?.exact_tokens)
+      .map((s) => String(s.repo ?? '').toLowerCase())
+      .filter(Boolean)
+  );
+
+  let promoted = 0;
+  for (const p of projects) {
+    const key = String(p.repo?.full_name ?? '').toLowerCase();
+    if (labProbed.has(key) && p.gate.tier !== 'A') {
+      p.gate.tier = 'A';
+      p.gate.passed = true;
+      if (!p.gate.reasons.includes('probed')) p.gate.reasons.push('probed');
+      promoted++;
+    }
+  }
+  if (promoted) console.log(`emit: 已实测项目强制升 A ${promoted} 个（gate 未覆盖的手工导入项）`);
+
   const counts = {
     total: projects.length,
     tier_a: projects.filter((p) => p.gate.tier === 'A').length,

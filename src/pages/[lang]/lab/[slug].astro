@@ -14,10 +14,12 @@ import { repoUrl } from '../../../lib/repo-url';
 import { loadLab, type LabSample } from '../../../lib/lab';
 
 
+/**
+ * 同上：/<lang>/lab/<slug>/ 也不再生成，由 _redirects 301 到 /<lang>/p/<slug>/。
+ * 只写 301 不产出静态文件，才不会出现「部分 200 部分 301」的不一致。
+ */
 export function getStaticPaths() {
-  const lab = loadLab();
-  const langs: Lang[] = ['en', 'ja', 'ko'];
-  return langs.flatMap((lang) => [...lab.keys()].map((slug) => ({ params: { lang, slug } })));
+  return [];
 }
 
 const { slug } = Astro.params as { slug: string };

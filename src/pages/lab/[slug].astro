@@ -23,9 +23,20 @@ import { repoUrl } from '../../lib/repo-url';
 import { loadLab, type LabSample } from '../../lib/lab';
 
 
+/**
+ * 不再生成 /lab/<slug>/ 详情页。
+ *
+ * 它与 /p/<slug>/ 是同一份实测数据的两个 URL，各自 canonical 会互抢排名。
+ * 处理方式：public/_redirects 里把 /lab/<slug>/* 301 到 /p/<slug>/。
+ *
+ * 但只写 301 不够 —— 如果这里仍生成静态文件，Cloudflare 边缘缓存会让
+ * 部分 slug 返回 200（实测 autoclip 200 / haris-musa 301，行为不一致），
+ * 所以必须真的不产出这个路径，让 301 独占。
+ *
+ * /lab/ 总榜页（src/pages/lab/index.astro）不受影响，继续生成。
+ */
 export function getStaticPaths() {
-  const lab = loadLab();
-  return [...lab.keys()].map((slug) => ({ params: { slug } }));
+  return [];
 }
 
 const { slug } = Astro.params as { slug: string };

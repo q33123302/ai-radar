@@ -98,7 +98,7 @@ const top = (today.length ? today : all)
     </h2>
     <div class="probe-grid">
       {latestProbes.map(([slug, s]) => (
-        <a class="probe-card" href={`${langPrefix(lang)}/lab/${slug}/`}>
+        <a class="probe-card" href={`${langPrefix(lang)}/p/${slug}/`}>
           {/*
             「已实测」徽章：区块标题虽然写了「最新真机实测」，
             但卡片被单独截图/转发时就看不出这是什么数据了。
