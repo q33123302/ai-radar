@@ -1,0 +1,19 @@
+{
+  "slug": "jordan-gibbs--prosode",
+  "lang": "ja",
+  "generated_at": "2026-12-09T18:30:58.473Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a4e88cf5464935897ade1c01e4d5c7934c71c0a7",
+  "one_liner": "自分の文章サンプルで声のLoRAを訓練し、MCPで提供する",
+  "problem": "これがないと、コーディングエージェントの草稿は事実は正確でも没個性な言葉遣いになり、自分の声に読めない。",
+  "features": [
+    "20〜200件で声LoRAを訓練",
+    "NLIによる事実再ランキング",
+    "MCP経由で公開"
+  ],
+  "source_quote": "Prosode translates that draft 1-to-1 into your writing voice with zero invented numbers or claims.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

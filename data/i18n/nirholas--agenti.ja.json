@@ -1,17 +1,17 @@
 {
   "slug": "nirholas--agenti",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:21:22.398Z",
+  "generated_at": "2026-12-09T18:30:43.951Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "c6aa54d8807e975a3ca461ae9e78689075110081",
-  "one_liner": "AIエージェントにウォレットとx402決済を与えるSDK/MCPサーバー",
-  "problem": "これがないと、API支払いや代理間の報酬受領のたびに人間が介入し、自律性が失われる。",
+  "readme_sha": "9473367c0b5a826411d14b21ba804a471dfccfc1",
+  "one_liner": "AIエージェントにウォレットとx402決済を与える",
+  "problem": "これがないと、API代金の支払いや報酬の受け取りのたびに人間が介入する必要があり、自律性が損なわれる。",
   "features": [
-    "EVMとSolanaのウォレット生成",
-    "LLMクライアント向けMCPサーバー",
-    "x402などの決済プロトコル層"
+    "1行でSDK導入",
+    "MCPサーバーでツール化",
+    "x402で支払い・受取"
   ],
-  "source_quote": "Agenti gives every AI — Claude, GPT-4, Llama, Gemini, or any custom LLM — the ability to hold, spend, earn, and receive cryptocurrency natively, autonomously, across any chain.",
+  "source_quote": "The money layer for AI agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

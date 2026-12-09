@@ -1,0 +1,19 @@
+{
+  "slug": "jbknick--codeplumb",
+  "lang": "zh",
+  "generated_at": "2026-12-09T18:31:00.009Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "cba60f5334cd69d6594aba3c948c843c8f83ec10",
+  "one_liner": "本地检测重复代码、变更影响范围与架构边界违规",
+  "problem": "没有它，被重写而非复用的代码、跨包的多跳影响范围和越界导入只能靠人工发现，容易遗漏并逐渐累积成架构腐化。",
+  "features": [
+    "识别多级近似重复代码",
+    "追踪多跳变更影响范围",
+    "拦截跨架构边界导入"
+  ],
+  "source_quote": "Keep your codebase healthy while agents write the code: find duplicated code, see what a change breaks, and catch boundary violations.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

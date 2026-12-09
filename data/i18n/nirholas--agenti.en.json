@@ -1,17 +1,17 @@
 {
   "slug": "nirholas--agenti",
   "lang": "en",
-  "generated_at": "2026-12-06T06:21:22.397Z",
+  "generated_at": "2026-12-09T18:30:43.951Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "c6aa54d8807e975a3ca461ae9e78689075110081",
-  "one_liner": "SDK and MCP server giving AI agents wallets and x402 payments.",
-  "problem": "Without it, an AI agent needs a human to pay for APIs, buy resources, compensate other agents, or receive payment, breaking autonomy.",
+  "readme_sha": "9473367c0b5a826411d14b21ba804a471dfccfc1",
+  "one_liner": "Money layer giving AI agents wallets and x402 payments",
+  "problem": "Without it, an agent that can think but can't pay needs a human to step in for every payment, breaking autonomy.",
   "features": [
-    "EVM + Solana wallet generation",
-    "MCP server for LLM clients",
-    "x402 payment protocol layer"
+    "One-line SDK wallets",
+    "MCP server native tool",
+    "x402 pay and receive"
   ],
-  "source_quote": "Agenti gives every AI — Claude, GPT-4, Llama, Gemini, or any custom LLM — the ability to hold, spend, earn, and receive cryptocurrency natively, autonomously, across any chain.",
+  "source_quote": "The money layer for AI agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

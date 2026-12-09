@@ -1,0 +1,19 @@
+{
+  "slug": "jbknick--codeplumb",
+  "lang": "ja",
+  "generated_at": "2026-12-09T18:31:00.009Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "cba60f5334cd69d6594aba3c948c843c8f83ec10",
+  "one_liner": "重複コード・変更影響範囲・境界違反をローカルで検出",
+  "problem": "これがなければ、再利用されず書き直されたコードや複数ホップにわたる影響範囲、境界を越えるインポートは目視確認に頼るしかなく、見落とされやすい。",
+  "features": [
+    "近似の重複コードを検出",
+    "多段の影響範囲を追跡",
+    "境界違反のimportを検出"
+  ],
+  "source_quote": "Keep your codebase healthy while agents write the code: find duplicated code, see what a change breaks, and catch boundary violations.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

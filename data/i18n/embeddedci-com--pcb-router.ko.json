@@ -1,0 +1,19 @@
+{
+  "slug": "embeddedci-com--pcb-router",
+  "lang": "ko",
+  "generated_at": "2026-12-09T18:30:46.651Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "93f9f0cde0d35f3902556bd7d5bbb0dc9503de17",
+  "one_liner": "BGA 이스케이프와 버스 배선을 위한 에이전트 기반 KiCad 루프",
+  "problem": "이것이 없으면 BGA에서 신호를 빼내고 두 BGA 사이에 넓은 버스를 배선하며 FPGA 핀 교환으로 얽힌 버스를 푸는 일을 수작업으로 해야 한다.",
+  "features": [
+    "BGA 이스케이프·내층 버스 배선",
+    "FPGA 핀 교환으로 버스 해결",
+    "라운드마다 KiCad DRC 검사"
+  ],
+  "source_quote": "An agent-driven layout loop for KiCad boards.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

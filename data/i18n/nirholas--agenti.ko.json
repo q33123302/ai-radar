@@ -1,17 +1,17 @@
 {
   "slug": "nirholas--agenti",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:21:22.399Z",
+  "generated_at": "2026-12-09T18:30:43.951Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "c6aa54d8807e975a3ca461ae9e78689075110081",
-  "one_liner": "AI 에이전트에 지갑과 x402 결제를 제공하는 SDK/MCP 서버",
-  "problem": "이것이 없으면 API 결제, 자원 구매, 에이전트 간 보상 수령마다 사람이 개입해야 해 자율성이 깨진다.",
+  "readme_sha": "9473367c0b5a826411d14b21ba804a471dfccfc1",
+  "one_liner": "AI 에이전트에 지갑과 x402 결제 기능 부여",
+  "problem": "이것이 없으면 에이전트가 API 비용을 지불하거나 작업 대금을 받을 때마다 사람이 개입해야 해 자율성이 깨진다.",
   "features": [
-    "EVM·Solana 지갑 생성",
-    "LLM 클라이언트용 MCP 서버",
-    "x402 등 결제 프로토콜 계층"
+    "한 줄 SDK 연동",
+    "MCP 서버 네이티브 도구",
+    "x402 결제·수신"
   ],
-  "source_quote": "Agenti gives every AI — Claude, GPT-4, Llama, Gemini, or any custom LLM — the ability to hold, spend, earn, and receive cryptocurrency natively, autonomously, across any chain.",
+  "source_quote": "The money layer for AI agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

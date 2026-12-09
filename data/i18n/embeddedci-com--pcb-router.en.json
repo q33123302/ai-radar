@@ -1,0 +1,19 @@
+{
+  "slug": "embeddedci-com--pcb-router",
+  "lang": "en",
+  "generated_at": "2026-12-09T18:30:46.651Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "93f9f0cde0d35f3902556bd7d5bbb0dc9503de17",
+  "one_liner": "Agent-driven KiCad routing loop for BGA escapes and buses",
+  "problem": "Without it, getting signals out of BGAs, running a wide bus between two of them, and untangling that bus with FPGA pin swaps is manual, one-net-at-a-time work.",
+  "features": [
+    "BGA escape and inner-layer bus routing",
+    "FPGA pin swaps to untangle buses",
+    "Each round checked by KiCad DRC"
+  ],
+  "source_quote": "An agent-driven layout loop for KiCad boards.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
