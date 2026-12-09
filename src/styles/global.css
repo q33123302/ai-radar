@@ -1091,3 +1091,53 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   color: #8A7FA0;
   border: 1px solid #E4DCF0;
 }
+
+
+/* ── Answer-First 块 ──
+   AI 检索器先抽这一段：定义句 + 3 条真数据 FAQ。
+   视觉上要沉一点，让它在实测卡片之前先被读到。 */
+.answer-block {
+  border-left: 3px solid #D8C7EE;
+  background: #FAF8FD;
+  padding: 18px 22px;
+  border-radius: 4px;
+  margin-bottom: 26px;
+}
+.answer-lead {
+  font-size: 0.94rem;
+  line-height: 1.75;
+  margin: 0 0 16px;
+  color: #2b2438;
+}
+.answer-faq {
+  margin: 0;
+  border-top: 1px dashed #E4DCF0;
+  padding-top: 14px;
+}
+.answer-faq-item {
+  margin-bottom: 12px;
+}
+.answer-faq-item:last-child {
+  margin-bottom: 0;
+}
+.answer-faq dt {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #4a3d5c;
+  margin-bottom: 3px;
+  line-height: 1.5;
+}
+.answer-faq dd {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: #5c5268;
+}
+@media (max-width: 640px) {
+  .answer-block {
+    padding: 14px 16px;
+  }
+  .answer-lead {
+    font-size: 0.9rem;
+  }
+}

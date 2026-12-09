@@ -1,0 +1,99 @@
+---
+/**
+ * Answer-First 区块 + 真数据 FAQ。
+ *
+ * 目的：让 AI 检索器一眼抽到「这是什么 / 多少工具 / 占多少上下文」这三件事，
+ * 不用在整页里找。结构化 FAQ 用 FAQPage JSON-LD 标注，Perplexity / ChatGPT
+ * 这类会主动读 schema 的检索器能直接复用。
+ *
+ * 原则：只用实测出来的数据，一个数字都不编。
+ *   tools / tokens / perTool / schemaKb / elapsedMs 全部来自 data/lab/<slug>.json。
+ *
+ * 长度：定义句 40-60 字（中文），不水字数 —— 用户已确认 134-167 词是未验证数字。
+ */
+import type { Lang } from '../i18n/site';
+
+interface Props {
+  lang: Lang;
+  repo: string;
+  tools: number;
+  tokens: number;
+  schemaKb: number;
+  elapsedMs: number;
+  category?: string | null;
+}
+
+const { lang, repo, tools, tokens, schemaKb, elapsedMs, category } = Astro.props;
+
+const perTool = Math.max(1, Math.round(tokens / Math.max(tools, 1)));
+const pctOf200k = ((tokens / 200000) * 100).toFixed(tokens / 200000 < 0.01 ? 2 : 1);
+const short = repo.split('/')[1] ?? repo;
+
+/** 定义句：40-60 字。四个数字全在，去掉一切可省的修饰 */
+const lead =
+  lang === 'zh'
+    ? `${short} 实测：${tools} 个工具，占 ${tokens.toLocaleString()} token（200K 的 ${pctOf200k}%），单工具 ${perTool} token。`
+    : lang === 'ja'
+      ? `${short} 実測：${tools} ツール、${tokens.toLocaleString()} トークン（200K の ${pctOf200k}%）、1 ツール ${perTool}。`
+      : lang === 'ko'
+        ? `${short} 실측: ${tools}개 도구, ${tokens.toLocaleString()} 토큰(200K의 ${pctOf200k}%), 도구당 ${perTool}.`
+        : `${short}: ${tools} tools, ${tokens.toLocaleString()} tokens (~${pctOf200k}% of 200K), ${perTool} per tool.`;
+
+/** 3 条真数据 FAQ */
+const faqs =
+  lang === 'zh'
+    ? [
+        {
+          q: `${short} 有多少个工具？`,
+          a: `${tools} 个。这是真跑 initialize + tools/list 拿到的数量，不是 README 声明的数字。`,
+        },
+        {
+          q: `装 ${short} 会吃掉多少上下文？`,
+          a: `${tokens.toLocaleString()} token，约占 200K 上下文的 ${pctOf200k}%。工具定义总共 ${schemaKb}KB，平均每个工具 ${perTool} token。`,
+        },
+        {
+          q: `${short} 首次启动要多久？`,
+          a: `本机实测 ${elapsedMs}ms（含首次拉取依赖）。二次启动更快，因为包已缓存。`,
+        },
+      ]
+    : lang === 'ja'
+      ? [
+          { q: `${short} のツール数は？`, a: `${tools} 個。initialize + tools/list の実測値で、README の記載ではありません。` },
+          { q: `${short} はどれだけコンテキストを消費しますか？`, a: `${tokens.toLocaleString()} トークン、200K の約 ${pctOf200k}%。スキーマ合計 ${schemaKb}KB、1 ツール平均 ${perTool} トークン。` },
+          { q: `初回起動にかかる時間は？`, a: `実測 ${elapsedMs}ms（依存取得込み）。2 回目以降はキャッシュされ高速です。` },
+        ]
+      : lang === 'ko'
+        ? [
+            { q: `${short} 도구 수는?`, a: `${tools}개. initialize + tools/list 실측값이며 README 표기가 아닙니다.` },
+            { q: `${short} 는 컨텍스트를 얼마나 쓰나요?`, a: `${tokens.toLocaleString()} 토큰, 200K의 약 ${pctOf200k}%. 스키마 합계 ${schemaKb}KB, 도구당 평균 ${perTool} 토큰.` },
+            { q: `첫 실행 시간은?`, a: `실측 ${elapsedMs}ms(의존성 다운로드 포함). 두 번째부터는 캐시로 더 빠릅니다.` },
+          ]
+        : [
+            { q: `How many tools does ${short} expose?`, a: `${tools}. That is the real initialize + tools/list count, not the number claimed in the README.` },
+            { q: `How much context does ${short} consume?`, a: `${tokens.toLocaleString()} tokens, about ${pctOf200k}% of a 200K context window. The schemas total ${schemaKb}KB, averaging ${perTool} tokens per tool.` },
+            { q: `How long does the first start take?`, a: `${elapsedMs}ms measured on the test machine, including dependency download. Subsequent starts are faster from cache.` },
+          ];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<section class="block answer-block">
+  <p class="answer-lead">{lead}</p>
+  <dl class="answer-faq">
+    {faqs.map((f) => (
+      <div class="answer-faq-item">
+        <dt>{f.q}</dt>
+        <dd>{f.a}</dd>
+      </div>
+    ))}
+  </dl>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</section>

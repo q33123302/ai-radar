@@ -37,7 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
 - [分类](https://ai.dengwolai.com/c/dev-tools/)：dev-tools / data / browser / search / productivity
 
 ## 索引口径
-A 档四语全进 sitemap；B 档日/韩暂 noindex，获得搜索展现后再升档。
+仅真机实测跑通的项目四语进 sitemap；未实测暂 noindex，实测通过即升档。
 纯训练爬虫（GPTBot / ClaudeBot / CCBot）禁止，搜索引用爬虫放行。
 `;
 

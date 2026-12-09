@@ -1,5 +1,6 @@
 ---
 /** 详情页视图：8 块内容齐全，是防薄内容的主战场。 */
+import AnswerBlock from './AnswerBlock.astro';
 import { ui, projectHref, catHref, homeHref, categoryLabel, langPrefix, type Lang } from '../i18n/site';
 import { CONVERT_UI } from '../i18n/convert';
 import { localized, siblings, type Project , probeOf } from '../lib/registry';
@@ -86,6 +87,23 @@ const readmeQuote = text?.source_quote ?? '';
             : 'See probed servers →'}
     </a>
   </p>
+)}
+
+{/*
+  Answer-First 块：AI 检索器一眼能抽到「多少工具 / 占多少 token」。
+  放在实测区块之前 —— 这是页面的价值主张，不该埋在数据卡片后面。
+  只用实测数字，一个都不编。
+*/}
+{probe?.ok && probe.real_tool_count && probe.approx_tokens && (
+  <AnswerBlock
+    lang={lang}
+    repo={p.repo.full_name}
+    tools={probe.real_tool_count}
+    tokens={probe.approx_tokens}
+    schemaKb={Math.round((probe.schema_bytes ?? 0) / 1024)}
+    elapsedMs={probe.elapsed_ms ?? 0}
+    category={p.category}
+  />
 )}
 
 {/*

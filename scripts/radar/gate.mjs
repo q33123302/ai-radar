@@ -111,6 +111,16 @@ const GATED = path.join(DATA, 'gated.json');
   const MAX_NEW_PER_DAY = Number(process.env.MAX_NEW_PER_DAY ?? 8);
   const freshOnes = tiered
     .filter((x) => !prevTier.has(x.id) && x.gate.tier !== 'C' && x.full_name)
+    /**
+     * 已实测项目不占每日新增额度，也不该被上限降级。
+     *
+     * 手工导入的实测项目（sentry / mongodb / context7 等）从来不在 prevTier 里
+     * —— 它们不流经爬虫，gated.json 里根本没有它们的记录。于是每次都被当成
+     * 「今天新过门」的项目，跟真正的新增挤 8 个名额，超了就被 L118 降回 C。
+     *
+     * 实测跑通是比质量分强得多的证据，一天测几个都该立刻上台。
+     */
+    .filter((x) => !labProbed.has(String(x.full_name ?? '').toLowerCase()))
     .sort((a, b) => b.gate.score - a.gate.score);
 
   if (freshOnes.length > MAX_NEW_PER_DAY) {
