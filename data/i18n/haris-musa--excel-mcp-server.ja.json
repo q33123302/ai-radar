@@ -1,15 +1,15 @@
 {
   "slug": "haris-musa--excel-mcp-server",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:43:32.145Z",
+  "generated_at": "2026-12-09T18:07:57.568Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d8ce7818f2dee6bc2b9f2eb05b49bc1bab84ae0f",
-  "one_liner": "AIがExcelなしでExcelファイルを作成・編集できるMCPサーバー",
-  "problem": "これがないと、AIクライアントはグラフやピボットテーブル、数式を含むExcelファイルを直接作成・編集できず、手作業に頼ることになる。",
+  "readme_sha": "09f5c677a432cb3210b18392f13df7938882c1fe",
+  "one_liner": "AIがExcelファイルを作成・読取・編集",
+  "problem": "これがないと、AIクライアントはMCP経由でExcelファイルを作成・読み取り・編集できません。",
   "features": [
     "グラフとピボットテーブル",
-    "内蔵の数式計算エンジン",
-    "大容量ファイルの分割読み込み"
+    "Excel不要の数式計算",
+    "大容量ファイルの分割読込"
   ],
   "source_quote": "An open-source [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that lets\nClaude, Cursor, VS Code Copilot, Codex and other AI clients create, read and edit Excel files:\ncharts, PivotTables, formulas, tables and more.",
   "quality": {

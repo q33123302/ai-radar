@@ -1,17 +1,17 @@
 {
   "slug": "isaacs--ubqtest",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:32:05.757Z",
+  "generated_at": "2026-12-09T18:09:39.873Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5068d2cfee3783e3937abf06c39eb2963799e83a",
-  "one_liner": "为编码代理设计的 TypeScript 与 JavaScript 测试工具",
-  "problem": "多数测试工具面向终端里的人打印进度、颜色和长报告，代理在一次任务中反复读到的信号又长又杂。没有它，代理只能从冗长输出里自己找失败位置和重跑命令。",
+  "readme_sha": "189fbbd75da1bd7055f46f4d76bc053075e17211",
+  "one_liner": "为编码 Agent 打造的 TypeScript 测试工具，输出短、规则严",
+  "problem": "多数测试工具面向终端前的人，打印进度、颜色和长报告；Agent 在一个任务里反复读输出、再跑命令，这些内容只会是噪音。",
   "features": [
-    "一次通过只输出一行",
-    "规则拦截假通过测试",
-    "本地 SQLite 存运行历史"
+    "短输出，失败附定位与命令",
+    "无断言或残留状态即失败",
+    "内置 DOM 与逐测试覆盖率"
   ],
-  "source_quote": "A test tool for TypeScript and JavaScript, made for coding agents",
+  "source_quote": "A test tool for TypeScript and JavaScript, made for coding agents and the people who work with them.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

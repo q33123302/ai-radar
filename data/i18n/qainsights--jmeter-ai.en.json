@@ -1,17 +1,17 @@
 {
   "slug": "qainsights--jmeter-ai",
   "lang": "en",
-  "generated_at": "2026-12-09T15:04:36.850Z",
+  "generated_at": "2026-12-09T18:09:04.965Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "05c61a0b6d86d29649cfa6fdf67963ab46d1bbde",
-  "one_liner": "AI assistant inside Apache JMeter to build and edit test plans",
-  "problem": "Without it, a JMeter test plan has to be configured element by element; with it, Agent Mode assembles a load test from a single prompt.",
+  "readme_sha": "fbba299563ebf45071c1df6a15f545e4599793ca",
+  "one_liner": "AI assistant for JMeter test plans",
+  "problem": "Without it, users cannot build or edit JMeter test plans through AI chat inside JMeter.",
   "features": [
     "Multi-model AI chat",
-    "Agent Mode test plans",
+    "Prompt-based test plan editing",
     "Built-in MCP server"
   ],
-  "source_quote": "Agent Mode builds a 20-user load test with an assertion and a Summary Report from a single prompt (sped up 3x).",
+  "source_quote": "AI-powered assistant for Apache JMeter",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

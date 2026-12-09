@@ -1,15 +1,15 @@
 {
   "slug": "didroai--sap-ui-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:36:52.520Z",
+  "generated_at": "2026-12-09T18:08:49.641Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ef0c6d9ea1a3b4b0077a144acaf01ad5910e8d14",
-  "one_liner": "AI 에이전트가 SAP GUI, Web GUI, Fiori 화면을 보고 조작하게 한다",
-  "problem": "이것이 없으면 에이전트가 스크린샷이나 페이지 HTML에서 SAP 필드를 추측해야 해 화면 조작이 불안정해진다.",
+  "readme_sha": "c09a26805a99eaa2de1636b47e742dcd9f833a38",
+  "one_liner": "AI 에이전트가 SAP 화면을 보고 조작하게 함",
+  "problem": "이것이 없으면 에이전트는 스크린샷이나 페이지 HTML만으로 어떤 SAP 필드인지 추측해야 한다.",
   "features": [
-    "SAP 모델대로 화면을 읽음",
-    "변경된 부분만 전송",
-    "MCP·CLI·SDK 제공"
+    "MCP 서버·CLI·SDK 제공",
+    "SAP 모델대로 컨트롤을 읽음",
+    "작업 후 변경분만 전송"
   ],
   "source_quote": "Let AI agents see and interact with SAP screens.",
   "quality": {

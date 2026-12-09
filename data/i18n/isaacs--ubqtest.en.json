@@ -1,17 +1,17 @@
 {
   "slug": "isaacs--ubqtest",
   "lang": "en",
-  "generated_at": "2026-12-09T06:32:05.757Z",
+  "generated_at": "2026-12-09T18:09:39.873Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5068d2cfee3783e3937abf06c39eb2963799e83a",
-  "one_liner": "A TypeScript and JavaScript test tool built for coding agents",
-  "problem": "Most test tools print progress, colors and a long report for a person at a terminal, so an agent that reads output many times per task gets noisy signal. Without it, the agent must dig the failing place and rerun command out of a long report itself.",
+  "readme_sha": "189fbbd75da1bd7055f46f4d76bc053075e17211",
+  "one_liner": "A TypeScript and JavaScript test tool built for coding agents and their humans.",
+  "problem": "Most test tools print progress, colors and long reports for a person at a terminal, which is noise for an agent that reads output and reruns commands many times in one task.",
   "features": [
-    "A pass prints one line",
-    "Rules catch false passes",
-    "Past runs in local SQLite"
+    "Short output, one line per pass",
+    "Fails tests that pass wrongly",
+    "DOM and per-test coverage"
   ],
-  "source_quote": "A test tool for TypeScript and JavaScript, made for coding agents",
+  "source_quote": "A test tool for TypeScript and JavaScript, made for coding agents and the people who work with them.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

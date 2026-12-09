@@ -1,14 +1,14 @@
 {
   "slug": "deusdata--codebase-memory-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-05T16:58:48.191Z",
+  "generated_at": "2026-12-09T18:07:58.478Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4e2a1eadf69e95bc03d9fae84aab069f867ea982",
-  "one_liner": "코드·문서·인프라를 로컬 지식 그래프로 연결하는 MCP 서버",
-  "problem": "없으면 낯선 기능을 찾거나 서비스 간 호출을 추적하고 변경 영향을 평가할 때 파일을 반복해서 읽어야 하며, 에이전트는 구조적 맥락을 얻지 못한다.",
+  "readme_sha": "510c61e328f0f3b4ac093246a8668cc9b48a0fce",
+  "one_liner": "코드·문서·설정·인프라를 로컬 지식 그래프로 연결하는 MCP 서버.",
+  "problem": "이것이 없으면 AI 에이전트가 기능 탐색, 서비스 간 호출 추적, 변경 영향 평가를 위해 파일을 반복해서 읽어야 합니다.",
   "features": [
-    "로컬 지식 그래프",
-    "MCP 도구 17개",
+    "영구 로컬 지식 그래프",
+    "17개 MCP 도구",
     "CBM Lens 시각화"
   ],
   "source_quote": "codebase-memory-mcp is an MCP server that connects code, documentation, configuration, and infrastructure in a persistent local knowledge graph.",

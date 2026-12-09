@@ -1,17 +1,17 @@
 {
   "slug": "isaacs--ubqtest",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:32:05.757Z",
+  "generated_at": "2026-12-09T18:09:39.873Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5068d2cfee3783e3937abf06c39eb2963799e83a",
-  "one_liner": "コーディングエージェント向けのTypeScript/JSテストツール",
-  "problem": "多くのテストツールはターミナルの人間向けに進捗・色・長いレポートを出力するため、タスク中に何度も出力を読むエージェントには信号が雑になる。それが無いと、失敗箇所と再実行コマンドを長いレポートから自分で探すことになる。",
+  "readme_sha": "189fbbd75da1bd7055f46f4d76bc053075e17211",
+  "one_liner": "コーディングエージェント向けの TypeScript テストツール",
+  "problem": "多くのテストツールはターミナルの人間向けに進捗や色、長いレポートを出力するため、出力を読んで何度も再実行するエージェントにはノイズになる。",
   "features": [
-    "合格は1行で出力",
-    "誤った合格を捕まえる規則",
-    "過去実行をSQLiteに保存"
+    "合格は1行の短い出力",
+    "誤った理由の合格を失敗に",
+    "DOMとテスト毎のカバレッジ"
   ],
-  "source_quote": "A test tool for TypeScript and JavaScript, made for coding agents",
+  "source_quote": "A test tool for TypeScript and JavaScript, made for coding agents and the people who work with them.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

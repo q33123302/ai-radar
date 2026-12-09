@@ -1,15 +1,15 @@
 {
   "slug": "withabdul--eling",
   "lang": "ko",
-  "generated_at": "2026-12-09T15:04:38.736Z",
+  "generated_at": "2026-12-09T18:09:06.992Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8de1e21a0eea88ffa1f5ea26e9595da4590c27fe",
-  "one_liner": "AI 코딩 에이전트를 위한 로컬 우선·높은 재현율의 장기 기억 엔진",
-  "problem": "이것이 없으면 AI 기억 도구는 원시 채팅 로그를 프롬프트에 넣거나 메시지마다 LLM으로 요약해야 해서 토큰을 낭비하고 느리며 손실이 생깁니다.",
+  "readme_sha": "79776a7411148391a0c9beb28bd960629517bb59",
+  "one_liner": "AI 코딩 에이전트를 위한 로컬 우선·고회수 장기 기억 엔진.",
+  "problem": "없으면 원본 채팅 로그가 프롬프트를 차지해 중요한 규칙을 묻고, 메시지마다 LLM 요약은 느리고 비싸며 손실적입니다.",
   "features": [
-    "원문 그대로 저장",
-    "3경로 하이브리드 검색",
-    "유휴 시 통합"
+    "LLM 쓰기 호출 없음",
+    "SQLite 원문 저장",
+    "3경로 융합 검색"
   ],
   "source_quote": "Local-first, high-recall long-term memory engine for AI coding agents (Antigravity, Codex CLI, Cursor, OpenCode, and any MCP client) — built in Rust as a single SQLite-backed binary.",
   "quality": {

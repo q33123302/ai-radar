@@ -1,17 +1,17 @@
 {
   "slug": "svetlovtech--capsa",
   "lang": "zh",
-  "generated_at": "2026-12-09T15:05:07.607Z",
+  "generated_at": "2026-12-09T18:09:19.457Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "cec827b08e359cd51ffbdd317cb6f23a96ab4e6b",
-  "one_liner": "为 AI 代理提供自托管记忆与知识库，经 MCP 做语义与关键词检索",
-  "problem": "没有它，新开一个对话或换一个助手就接不上此前的决定和笔记；代理也没有一个共享、可检索的知识落点。",
+  "readme_sha": "89271219c73fcb6004eb6c74f052238308dc5d56",
+  "one_liner": "为 AI 代理提供自托管的记忆与知识库",
+  "problem": "没有它，新会话中的 AI 代理难以找回早先保存的项目决策与笔记。",
   "features": [
-    "OKF Markdown 导入导出",
-    "检索不走模型",
-    "单二进制连单个 HelixDB"
+    "语义与关键词搜索",
+    "OKF Markdown 存储",
+    "MCP 单二进制自托管"
   ],
-  "source_quote": "An agent searches it by meaning and by words, reads a concept whole, writes it under a version check and remembers raw notes into it.",
+  "source_quote": "**capsa** is a memory and knowledge base for AI agents, over a HelixDB server you run yourself: nothing is hosted but the database.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

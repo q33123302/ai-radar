@@ -1,17 +1,17 @@
 {
   "slug": "gyoonus--deoptfuscator",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:58:38.184Z",
+  "generated_at": "2026-12-09T18:08:30.149Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "f5c572376e76d1c3019a662a1297ed46c29d39b7",
-  "one_liner": "移除 Android 应用中计数器驱动的不透明谓词",
-  "problem": "若不处理，这类由静态计数字段驱动的控制流混淆会留在 Android 应用中。",
+  "readme_sha": "80c8fcff75b701a2eaf924784e6530828253a3c7",
+  "one_liner": "去除 Android 应用的计数器不透明谓词，逐次附证明",
+  "problem": "计数器驱动的 opaque predicates 会掩盖 Android 应用的控制流，使静态分析和代码理解变得困难。",
   "features": [
     "移除计数器不透明谓词",
-    "CLI 与 MCP 均可用",
-    "纯静态不运行 APK"
+    "每次移除均带证明",
+    "面向编码代理的 MCP 服务器"
   ],
-  "source_quote": "Deoptfuscator removes a specific control-flow obfuscation technique from Android apps: opaque predicates driven by static counter fields (see [How it works](#how-it-works)).",
+  "source_quote": "**Sound deobfuscation for AI agents.**",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

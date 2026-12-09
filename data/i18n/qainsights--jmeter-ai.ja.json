@@ -1,17 +1,17 @@
 {
   "slug": "qainsights--jmeter-ai",
   "lang": "ja",
-  "generated_at": "2026-12-09T15:04:36.851Z",
+  "generated_at": "2026-12-09T18:09:04.966Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "05c61a0b6d86d29649cfa6fdf67963ab46d1bbde",
-  "one_liner": "Apache JMeter 内で AI と対話しテスト計画を作成・編集",
-  "problem": "これがないと JMeter のテスト計画は各要素を手作業で設定する必要があります。あれば 1 つのプロンプトで Agent モードが負荷テストを組み立てます。",
+  "readme_sha": "fbba299563ebf45071c1df6a15f545e4599793ca",
+  "one_liner": "Apache JMeterのテスト計画をAIで作成・編集",
+  "problem": "ない場合、JMeter内でAIチャットを使ってテスト計画を作成・編集できません。",
   "features": [
-    "マルチモデル AI チャット",
-    "Agent モードで計画生成",
-    "MCP サーバー内蔵"
+    "マルチモデルAIチャット",
+    "プロンプトで計画作成",
+    "MCPサーバー内蔵"
   ],
-  "source_quote": "Agent Mode builds a 20-user load test with an assertion and a Summary Report from a single prompt (sped up 3x).",
+  "source_quote": "AI-powered assistant for Apache JMeter",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

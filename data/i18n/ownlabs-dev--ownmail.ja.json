@@ -1,0 +1,19 @@
+{
+  "slug": "ownlabs-dev--ownmail",
+  "lang": "ja",
+  "generated_at": "2026-12-09T18:09:29.322Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5c5c84a2926dc225c383ff30a9f52d3b41978e57",
+  "one_liner": "Goプログラム1つで自前メールサーバー、AIエージェントも使える",
+  "problem": "なければ Postfix、Dovecot、Rspamd などを組み合わせ、同期し続ける必要がある。",
+  "features": [
+    "SMTP・IMAP・フィルタを単一プロセスで",
+    "メールボックスごとのMCPエンドポイント",
+    "DNSレコードをライブで確認"
+  ],
+  "source_quote": "Your own mail server in one Go program — with mailboxes AI agents can use.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

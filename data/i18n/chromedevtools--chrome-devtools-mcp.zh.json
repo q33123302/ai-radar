@@ -1,17 +1,17 @@
 {
   "slug": "chromedevtools--chrome-devtools-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-09T15:02:51.017Z",
+  "generated_at": "2026-12-09T18:07:44.977Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "aa8b37a5b9cfc21c058ff690e0ba03034be8b8d7",
-  "one_liner": "让编码智能体通过 MCP 控制并检查真实 Chrome 浏览器",
-  "problem": "没有它，AI 编码助手无法直接操作浏览器，也难以获得 DevTools 级别的调试与性能数据。",
+  "readme_sha": "4773311660fb50ecb540a6cfbc09b3a9e808c9ca",
+  "one_liner": "让 AI 编码代理控制并检查真实 Chrome，做自动化、调试与性能分析",
+  "problem": "没有它，编码代理无法操作正在运行的 Chrome，自动化、深度调试和性能分析都只能手工完成。",
   "features": [
     "录制追踪并提取性能洞察",
-    "分析网络请求与页面截图",
-    "可靠自动化并自动等待结果"
+    "查网络请求、截图与控制台",
+    "基于 Puppeteer 的可靠自动化"
   ],
-  "source_quote": "Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot)\ncontrol and inspect a live Chrome browser.",
+  "source_quote": "control and inspect a live Chrome browser",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "merlinh0--agent-bridge",
+  "lang": "ja",
+  "generated_at": "2026-12-09T18:09:36.669Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8d734921c128105edadcdabd701491dc03f6592d",
+  "one_liner": "Claude から並列AIコーディングエージェントを編成するMCPサーバー",
+  "problem": "これがないと、複数のエージェントを端末タブとブランチの間で手動でコピー&ペーストして調整する必要がある。",
+  "features": [
+    "エージェントごとに独立したリポジトリ",
+    "任意モデルまたは Claude Code",
+    "モデルポリシーと思考レベル"
+  ],
+  "source_quote": "**agent-bridge** is an MCP server that turns a Claude conversation (Claude Desktop or Claude Code) into an **orchestrator for parallel AI coding agents**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

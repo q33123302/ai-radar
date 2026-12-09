@@ -1,15 +1,15 @@
 {
   "slug": "wimo-dev--turno",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:27:16.426Z",
+  "generated_at": "2026-12-09T18:09:31.174Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "56ad0a47f5f4f5011d5eee12652f5e86e8f07f9f",
-  "one_liner": "코딩 에이전트 계정을 바꿔도 대화와 MCP 로그인을 유지",
-  "problem": "이것이 없으면 계정을 바꿀 때마다 대화 맥락이 끊기고, MCP 서버마다 다시 로그인해야 하며 브라우저 세션도 새로 시작해야 한다.",
+  "readme_sha": "714e80f8d646d6dafbad97ff37004969f61d125d",
+  "one_liner": "코딩 에이전트의 계정을 바꿔도 대화, MCP 로그인, 브라우저 세션을 유지",
+  "problem": "없으면 업무용과 개인용 계정을 오갈 때마다 세션을 새로 시작하고 MCP 서버와 브라우저에 다시 로그인해야 한다.",
   "features": [
-    "대화를 다른 계정에서 계속·분기",
-    "MCP 로그인을 게이트웨이로 공유",
-    "폴더별 계정 자동 지정"
+    "대화 핸드오프·분기",
+    "MCP 로그인 공유",
+    "프로젝트별 계정 자동"
   ],
   "source_quote": "Switch accounts. Keep everything else.",
   "quality": {

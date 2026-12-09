@@ -1,15 +1,15 @@
 {
   "slug": "withabdul--eling",
   "lang": "zh",
-  "generated_at": "2026-12-09T15:04:38.735Z",
+  "generated_at": "2026-12-09T18:09:06.991Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8de1e21a0eea88ffa1f5ea26e9595da4590c27fe",
-  "one_liner": "为 AI 编程代理提供本地优先、高召回的长期记忆引擎",
-  "problem": "没有它，AI 记忆工具往往把原始聊天记录塞进提示词，或为每条消息调用 LLM 总结，既费 token 又慢且有损。",
+  "readme_sha": "79776a7411148391a0c9beb28bd960629517bb59",
+  "one_liner": "为 AI 编码代理提供本地优先、高召回的长时记忆引擎。",
+  "problem": "没有它，聊天日志会挤占提示词并埋没重要规则；逐条 LLM 摘要又慢、贵且有损。",
   "features": [
-    "零 LLM 写入成本",
-    "三路混合召回",
-    "按命令彻底遗忘"
+    "零 LLM 写入调用",
+    "SQLite 逐字存储",
+    "三路融合召回"
   ],
   "source_quote": "Local-first, high-recall long-term memory engine for AI coding agents (Antigravity, Codex CLI, Cursor, OpenCode, and any MCP client) — built in Rust as a single SQLite-backed binary.",
   "quality": {

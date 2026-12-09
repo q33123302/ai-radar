@@ -1,17 +1,17 @@
 {
   "slug": "qainsights--jmeter-ai",
   "lang": "zh",
-  "generated_at": "2026-12-09T15:04:36.850Z",
+  "generated_at": "2026-12-09T18:09:04.965Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "05c61a0b6d86d29649cfa6fdf67963ab46d1bbde",
-  "one_liner": "在 Apache JMeter 内用 AI 对话与 Agent 模式生成和编辑测试计划",
-  "problem": "没有它，JMeter 测试计划需要逐项手动配置；有了它，一句提示即可让 Agent 模式搭建负载测试。",
+  "readme_sha": "fbba299563ebf45071c1df6a15f545e4599793ca",
+  "one_liner": "为 Apache JMeter 提供 AI 助手，生成和编辑测试计划",
+  "problem": "没有它，用户无法在 JMeter 内通过 AI 对话构建和编辑测试计划。",
   "features": [
     "多模型 AI 对话",
-    "Agent 模式建测试计划",
+    "提示词生成测试计划",
     "内置 MCP 服务器"
   ],
-  "source_quote": "Agent Mode builds a 20-user load test with an assertion and a Summary Report from a single prompt (sped up 3x).",
+  "source_quote": "AI-powered assistant for Apache JMeter",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

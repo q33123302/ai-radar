@@ -1,15 +1,15 @@
 {
   "slug": "didroai--sap-ui-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:36:52.519Z",
+  "generated_at": "2026-12-09T18:08:49.641Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ef0c6d9ea1a3b4b0077a144acaf01ad5910e8d14",
-  "one_liner": "AIエージェントがSAP GUI・Web GUI・Fiori画面を見て操作できるようにする",
-  "problem": "これがないと、エージェントはスクリーンショットやページHTMLからSAP項目を推測するしかなく、画面操作が不安定になる。",
+  "readme_sha": "c09a26805a99eaa2de1636b47e742dcd9f833a38",
+  "one_liner": "AIエージェントがSAP画面を認識し操作できる",
+  "problem": "これがないと、エージェントはスクリーンショットやページのHTMLからどのSAP項目かを推測するしかない。",
   "features": [
-    "SAPの画面モデルで項目を読む",
-    "変更点だけを返す",
-    "MCP・CLI・SDKを提供"
+    "MCPサーバー・CLI・SDKを提供",
+    "SAPのモデル通りにコントロールを読む",
+    "操作後は変更分だけを送信"
   ],
   "source_quote": "Let AI agents see and interact with SAP screens.",
   "quality": {

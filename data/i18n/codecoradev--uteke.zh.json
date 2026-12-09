@@ -1,0 +1,19 @@
+{
+  "slug": "codecoradev--uteke",
+  "lang": "zh",
+  "generated_at": "2026-12-09T18:08:27.771Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8d142c1ae4e22719bde85eb5b3144c5d1d0662e9",
+  "one_liner": "为任意 AI 代理提供长期记忆的离线 Rust 单二进制服务",
+  "problem": "没有它，AI 代理无法跨会话记住事实，检索历史只能依赖云端 API 或额外服务。",
+  "features": [
+    "离线运行，无需 API key",
+    "按语义与关键词召回",
+    "一行 MCP 配置接入代理"
+  ],
+  "source_quote": "Long-term memory for any AI agent.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

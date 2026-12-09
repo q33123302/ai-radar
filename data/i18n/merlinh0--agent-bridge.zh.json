@@ -1,0 +1,19 @@
+{
+  "slug": "merlinh0--agent-bridge",
+  "lang": "zh",
+  "generated_at": "2026-12-09T18:09:36.669Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8d734921c128105edadcdabd701491dc03f6592d",
+  "one_liner": "让 Claude 通过 MCP 编排多个并行 AI 编码代理",
+  "problem": "没有它，你需要在多个终端标签和分支之间手动复制粘贴，才能协调多个编码代理的工作。",
+  "features": [
+    "每个代理独立仓库副本与分支",
+    "支持任意模型或 Claude Code",
+    "可设模型策略与思考等级"
+  ],
+  "source_quote": "**agent-bridge** is an MCP server that turns a Claude conversation (Claude Desktop or Claude Code) into an **orchestrator for parallel AI coding agents**.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

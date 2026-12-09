@@ -1,0 +1,19 @@
+{
+  "slug": "nhadaututtheky--neural-memory",
+  "lang": "ja",
+  "generated_at": "2026-12-09T18:08:42.739Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "2b2c96f074c5803a64c07e857aded1af8ada0a53",
+  "one_liner": "AIエージェントにセッションを超えた記憶を与え、拡散活性化で連想召回する。",
+  "problem": "これがないと、AIエージェントはセッション間で全てを忘れ、多くの記憶ツールは類似度検索しかできず、明示的な関係をたどれない。",
+  "features": [
+    "記憶を相互接続ニューロンで保存",
+    "拡散活性化で連想召回",
+    "明示的な関係で推論"
+  ],
+  "source_quote": "Memories are stored as interconnected neurons and recalled through spreading activation — the same way the human brain works.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

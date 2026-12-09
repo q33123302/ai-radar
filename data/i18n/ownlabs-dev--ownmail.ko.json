@@ -1,0 +1,19 @@
+{
+  "slug": "ownlabs-dev--ownmail",
+  "lang": "ko",
+  "generated_at": "2026-12-09T18:09:29.322Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5c5c84a2926dc225c383ff30a9f52d3b41978e57",
+  "one_liner": "Go 프로그램 하나로 직접 운영하는 메일 서버, AI 에이전트용 메일함 포함",
+  "problem": "없으면 Postfix, Dovecot, Rspamd 등을 조합하고 계속 동기화해야 한다.",
+  "features": [
+    "SMTP·IMAP·필터를 단일 프로세스로",
+    "메일함별 MCP 엔드포인트",
+    "DNS 레코드 실시간 점검"
+  ],
+  "source_quote": "Your own mail server in one Go program — with mailboxes AI agents can use.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
