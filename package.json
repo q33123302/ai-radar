@@ -29,7 +29,8 @@
     "indexnow:new": "node scripts/radar/indexnow.mjs --only=new",
     "check:lab": "node scripts/radar/check-lab-data.mjs --strict",
     "audit:bugs": "node scripts/radar/audit-bugs.mjs --strict",
-    "build:redirects": "node scripts/radar/build-redirects.mjs"
+    "build:redirects": "node scripts/radar/build-redirects.mjs",
+    "lab:promote": "node scripts/radar/promote-probed.mjs"
   },
   "dependencies": {
     "astro": "^5.1.0",

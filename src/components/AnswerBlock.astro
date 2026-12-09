@@ -37,7 +37,7 @@ const lead =
       ? `${short} 実測：${tools} ツール、${tokens.toLocaleString()} トークン（200K の ${pctOf200k}%）、1 ツール ${perTool}。`
       : lang === 'ko'
         ? `${short} 실측: ${tools}개 도구, ${tokens.toLocaleString()} 토큰(200K의 ${pctOf200k}%), 도구당 ${perTool}.`
-        : `${short}: ${tools} tools, ${tokens.toLocaleString()} tokens (~${pctOf200k}% of 200K), ${perTool} per tool.`;
+        : `${short}: ${tools} ${tools === 1 ? 'tool' : 'tools'}, ${tokens.toLocaleString()} tokens (~${pctOf200k}% of 200K), ${perTool} per tool.`;
 
 /** 3 条真数据 FAQ */
 const faqs =
