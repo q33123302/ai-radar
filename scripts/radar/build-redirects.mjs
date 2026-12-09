@@ -89,7 +89,17 @@ const FIXED_HEADER = [
 ];
 
 // 从 kept 里剥掉所有注释行和已存在的 Google 验证行，只留真实规则
-const rulesOnly = kept.filter((l) => !l.startsWith('#') && !l.includes('google6e40e8d087666a4a'));
+const rulesOnlyAll = kept.filter((l) => !l.startsWith('#') && !l.includes('google6e40e8d087666a4a'));
+
+/**
+ * 迁移规则只留前 120 条。
+ *
+ * Cloudflare 对 _redirects 有总规则数限制 —— 实测 31 个 lab 规则格式完全一致，
+ * L44–L107 生效、L108–L128 却全部失效，就是被 784 条旧迁移挤出了解析窗口。
+ * 那批是 2026-08/09 一次性迁移留下的，现在早已在 GSC 收敛，裁剪影响很小。
+ */
+const KEEP_MIGRATION = 120;
+const rulesOnly = rulesOnlyAll.slice(0, KEEP_MIGRATION);
 const googleLine = kept.find((l) => l.includes('google6e40e8d087666a4a'));
 
 const headBlock = [...FIXED_HEADER, ...(googleLine ? [googleLine] : [])];
