@@ -1,0 +1,19 @@
+{
+  "slug": "growthbook--growthbook-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-09T18:39:46.557Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8c98a8133784be53037832ab5d587909ff606ce1",
+  "one_liner": "为 GrowthBook 提供 MCP 服务器，暴露技能与读写 API 工具",
+  "problem": "没有它，MCP 客户端无法直接调用 GrowthBook API 或读取技能工作流，需要自行封装读写工具。",
+  "features": [
+    "提供四个 MCP 工具",
+    "读写 API 工具分离",
+    "支持 stdio/HTTP 传输"
+  ],
+  "source_quote": "A thin MCP server for GrowthBook with four tools:",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

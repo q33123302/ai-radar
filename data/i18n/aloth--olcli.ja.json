@@ -1,0 +1,19 @@
+{
+  "slug": "aloth--olcli",
+  "lang": "ja",
+  "generated_at": "2026-12-09T18:39:30.249Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "743f61d088949754799fd532a9bcf60e88df443f",
+  "one_liner": "ターミナルから Overleaf の LaTeX プロジェクトを取得・同期・コンパイル",
+  "problem": "これがないと Overleaf プロジェクトはブラウザ上でしか編集できず、Overleaf 純正の Git 連携は有料機能です。",
+  "features": [
+    "取得・プッシュ・同期・コンパイル",
+    "Git リモートヘルパー",
+    "AI エージェント向け MCP"
+  ],
+  "source_quote": "Pull, push, sync, diff and compile LaTeX projects; read and answer review comments; use Overleaf as a git remote; give AI agents an MCP server that asks you before it writes.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

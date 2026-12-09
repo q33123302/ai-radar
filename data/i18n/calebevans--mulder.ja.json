@@ -1,0 +1,19 @@
+{
+  "slug": "calebevans--mulder",
+  "lang": "ja",
+  "generated_at": "2026-12-09T18:39:40.502Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "707a861c5e1095f1c2b10f7fe113597501aa88bc",
+  "one_liner": "ディスク・メモリ・通信・ログを調べるローカルMCPサーバー。",
+  "problem": "これがないと、証拠の整理、Windowsログオンとプロセスの関連付け、パケットからのDNS抽出をローカルで行えず、検索可能なSQLite案件DBと監査ログも残せない。",
+  "features": [
+    "4種の証拠を検査",
+    "ログオンとプロセスを関連付け",
+    "SQLite案件DBと監査ログ"
+  ],
+  "source_quote": "mulder is an MCP server for examining disk images, memory dumps, packet captures, and event logs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

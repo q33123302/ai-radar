@@ -1,0 +1,19 @@
+{
+  "slug": "calebevans--mulder",
+  "lang": "en",
+  "generated_at": "2026-12-09T18:39:40.501Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "707a861c5e1095f1c2b10f7fe113597501aa88bc",
+  "one_liner": "Local MCP server for examining disk images, memory dumps, packet captures, and event logs.",
+  "problem": "Without it, there is no local MCP tool to catalog evidence, correlate Windows logons with process activity, and extract DNS queries from packet captures, with a searchable SQLite case database and audit log.",
+  "features": [
+    "Inspect four evidence types",
+    "Correlate logons and processes",
+    "SQLite case DB and audit log"
+  ],
+  "source_quote": "mulder is an MCP server for examining disk images, memory dumps, packet captures, and event logs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

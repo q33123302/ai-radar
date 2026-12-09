@@ -1,17 +1,17 @@
 {
   "slug": "jbknick--codeplumb",
   "lang": "ko",
-  "generated_at": "2026-12-09T18:31:00.009Z",
+  "generated_at": "2026-12-09T18:39:52.182Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "cba60f5334cd69d6594aba3c948c843c8f83ec10",
-  "one_liner": "중복 코드·변경 영향 범위·경계 위반을 로컬에서 탐지",
-  "problem": "이것이 없으면 재사용 대신 다시 작성된 코드와 여러 패키지·저장소에 걸친 다단계 영향 범위, 경계를 넘는 import를 수동 검토에 의존해야 하며 놓치기 쉽다.",
+  "readme_sha": "130a7a50355cc6a3ffa9bfc028704e972c6ec86b",
+  "one_liner": "로컬 코드베이스 건강 도구: 중복 코드 탐지, 변경 영향 추적, 경계 위반 검사",
+  "problem": "이것이 없으면 코딩 에이전트가 기존 코드를 재사용하지 않고 다시 작성하고, 변경의 여러 단계에 걸친 영향을 파악하기 어려우며, 아키텍처 경계를 넘는 import가 머지 전에 놓친다.",
   "features": [
-    "근사 중복 코드 탐지",
-    "다단계 영향 범위 추적",
-    "경계 위반 import 감지"
+    "4단계 근사 중복 탐지",
+    "다단계 변경 영향 추적",
+    "경계 위반 탐지"
   ],
-  "source_quote": "Keep your codebase healthy while agents write the code: find duplicated code, see what a change breaks, and catch boundary violations.",
+  "source_quote": "CodePlumb is a local tool for monorepos and multi-repo projects.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

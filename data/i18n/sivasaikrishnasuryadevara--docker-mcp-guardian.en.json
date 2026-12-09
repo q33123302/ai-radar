@@ -1,0 +1,19 @@
+{
+  "slug": "sivasaikrishnasuryadevara--docker-mcp-guardian",
+  "lang": "en",
+  "generated_at": "2026-12-09T18:39:36.106Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "085fd5d6a1b84dc2fbeaf32c1b36f0f6e93cd4e1",
+  "one_liner": "Let AI agents inspect Docker safely, read-only by default",
+  "problem": "Handing the Docker socket to an AI agent grants it full control, and logs or environment variables can leak sensitive data.",
+  "features": [
+    "Read-only tools by default",
+    "Writes gated by env flag",
+    "Env var keys only, no values"
+  ],
+  "source_quote": "A security-hardened Model Context Protocol (MCP) server written in Python with FastMCP that connects local LLM agents (Claude Desktop, Claude Code) to the Docker daemon with strict zero-trust boundaries.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

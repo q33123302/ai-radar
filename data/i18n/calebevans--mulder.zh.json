@@ -1,0 +1,19 @@
+{
+  "slug": "calebevans--mulder",
+  "lang": "zh",
+  "generated_at": "2026-12-09T18:39:40.501Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "707a861c5e1095f1c2b10f7fe113597501aa88bc",
+  "one_liner": "本地MCP服务器，用于检查磁盘镜像、内存转储、数据包捕获与事件日志。",
+  "problem": "没有它，就缺少本地工具来编目证据、关联 Windows 登录与进程活动，并从数据包中提取 DNS 查询；案件也没有可检索的 SQLite 数据库和工具调用审计日志。",
+  "features": [
+    "本地检查四类证据",
+    "关联登录与进程活动",
+    "SQLite案件库与审计"
+  ],
+  "source_quote": "mulder is an MCP server for examining disk images, memory dumps, packet captures, and event logs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

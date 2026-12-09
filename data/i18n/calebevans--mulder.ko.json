@@ -1,0 +1,19 @@
+{
+  "slug": "calebevans--mulder",
+  "lang": "ko",
+  "generated_at": "2026-12-09T18:39:40.502Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "707a861c5e1095f1c2b10f7fe113597501aa88bc",
+  "one_liner": "디스크 이미지, 메모리 덤프, 패킷 캡처, 로그를 조사하는 로컬 MCP 서버.",
+  "problem": "이것이 없으면 증거 목록화, Windows 로그온과 프로세스 활동 연관, 패킷 캡처의 DNS 쿼리 추출을 로컬에서 수행할 수 없고, 검색 가능한 SQLite 케이스 DB와 도구 호출 감사 로그도 남길 수 없다.",
+  "features": [
+    "네 가지 증거 로컬 검사",
+    "로그온·프로세스 연관",
+    "SQLite 케이스 DB·감사 로그"
+  ],
+  "source_quote": "mulder is an MCP server for examining disk images, memory dumps, packet captures, and event logs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

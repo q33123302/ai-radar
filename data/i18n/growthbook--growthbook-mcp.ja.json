@@ -1,0 +1,19 @@
+{
+  "slug": "growthbook--growthbook-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-09T18:39:46.557Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8c98a8133784be53037832ab5d587909ff606ce1",
+  "one_liner": "GrowthBook のスキルと読み書き API を MCP で提供するサーバー",
+  "problem": "これがないと、MCP クライアントから GrowthBook API の呼び出しやスキルの読み込みを行う手段がない。",
+  "features": [
+    "4つの MCP ツール",
+    "読み書きツールを分離",
+    "ビルド時にスキルを同梱"
+  ],
+  "source_quote": "A thin MCP server for GrowthBook with four tools:",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

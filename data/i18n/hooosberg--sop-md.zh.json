@@ -1,0 +1,19 @@
+{
+  "slug": "hooosberg--sop-md",
+  "lang": "zh",
+  "generated_at": "2026-12-09T18:39:46.357Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "868e0b596877ffa0337e766d842a91c39ab388b4",
+  "one_liner": "为多步骤 AI 代理提供纯文本工作流契约与有界路由规范",
+  "problem": "跨会话、跨项目的多步骤操作中，步骤契约与护栏容易漂移，不可逆动作缺少人工审批，进度与阻塞难以追踪，外部端点状态还可能污染静态流程文件。",
+  "features": [
+    "三个 Git 原生纯文本工件",
+    "零依赖 Python 标准库 CLI",
+    "半衰期路由与跨会话检查点"
+  ],
+  "source_quote": "A Plain-Text Workflow Contract and Bounded Routing Specification for Multi-Step AI Agent Operations",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

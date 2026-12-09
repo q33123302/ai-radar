@@ -1,0 +1,19 @@
+{
+  "slug": "aloth--olcli",
+  "lang": "zh",
+  "generated_at": "2026-12-09T18:39:30.249Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "743f61d088949754799fd532a9bcf60e88df443f",
+  "one_liner": "在终端拉取、推送、同步并编译 Overleaf LaTeX 项目",
+  "problem": "没有它，只能在浏览器里编辑 Overleaf 项目，无法用本地编辑器或 AI 代理参与协作；Overleaf 自带的 Git 集成属于付费功能。",
+  "features": [
+    "拉取、推送、同步、编译",
+    "可作为 Git 远程仓库",
+    "为 AI 代理提供 MCP 服务"
+  ],
+  "source_quote": "Pull, push, sync, diff and compile LaTeX projects; read and answer review comments; use Overleaf as a git remote; give AI agents an MCP server that asks you before it writes.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
