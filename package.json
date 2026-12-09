@@ -27,7 +27,8 @@
     "lab:rebuild": "node scripts/radar/build-lab-json.mjs",
     "lab:publish": "npm run lab:rebuild && npm run build:gated",
     "indexnow:new": "node scripts/radar/indexnow.mjs --only=new",
-    "check:lab": "node scripts/radar/check-lab-data.mjs --strict"
+    "check:lab": "node scripts/radar/check-lab-data.mjs --strict",
+    "audit:bugs": "node scripts/radar/audit-bugs.mjs --strict"
   },
   "dependencies": {
     "astro": "^5.1.0",
