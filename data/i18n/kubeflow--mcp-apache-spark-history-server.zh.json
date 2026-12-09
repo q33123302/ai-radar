@@ -1,0 +1,19 @@
+{
+  "slug": "kubeflow--mcp-apache-spark-history-server",
+  "lang": "zh",
+  "generated_at": "2026-12-09T20:00:08.100Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fcdc636100bc589e9bf1b497a8281b178142f97b",
+  "one_liner": "让 AI 代理与工程师查询 Spark History Server，分析作业与失败",
+  "problem": "没有它，工程师只能手动逐个查看 Spark History Server 中的应用与作业；AI 代理也无法直接获取这些数据来做分析。",
+  "features": [
+    "CLI 查询应用、作业与阶段",
+    "MCP 服务器供 AI 代理调用",
+    "支持应用间性能对比"
+  ],
+  "source_quote": "Connect AI agents and engineers to Apache Spark History Server for job analysis, performance comparison, and failure investigation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

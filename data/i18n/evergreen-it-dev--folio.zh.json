@@ -1,17 +1,17 @@
 {
   "slug": "evergreen-it-dev--folio",
   "lang": "zh",
-  "generated_at": "2026-12-09T19:45:02.175Z",
+  "generated_at": "2026-12-09T20:00:14.783Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b15f9641e5da0c8d2b8f551c32ca59925e031411",
-  "one_liner": "开源 AI wiki，人与 AI agent 在 Git 上共用的第二大脑",
-  "problem": "没有它，团队文档锁在 Notion、Confluence 这类工具里，AI agent 也无法直接读写页面。内容要先导出才能自己掌控。",
+  "readme_sha": "5f4e8db8c5c0615265375ce0551662ba690a7e13",
+  "one_liner": "开源可自托管的 Git Wiki，人和 AI 代理共同读写。",
+  "problem": "没有它，团队知识不会以纯文件形式留在 Git 中，AI 代理也难以直接读写同一批页面。",
   "features": [
-    "页面是 Git 里的纯文件",
-    "浏览器内实时协作编辑",
-    "Agent 通过 MCP 读写页面"
+    "Git 中纯文件存储",
+    "浏览器实时协作编辑",
+    "AI 代理经 MCP 读写"
   ],
-  "source_quote": "AI agents read and write the same pages over MCP.",
+  "source_quote": "Your team's wiki lives in Git.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

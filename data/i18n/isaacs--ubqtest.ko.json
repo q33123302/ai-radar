@@ -1,17 +1,17 @@
 {
   "slug": "isaacs--ubqtest",
   "lang": "ko",
-  "generated_at": "2026-12-09T18:09:39.873Z",
+  "generated_at": "2026-12-09T20:00:23.466Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "189fbbd75da1bd7055f46f4d76bc053075e17211",
-  "one_liner": "코딩 에이전트를 위한 TypeScript 테스트 도구",
-  "problem": "대부분의 테스트 도구는 터미널의 사람을 위해 진행 상황과 색상, 긴 리포트를 출력하므로, 출력을 읽고 여러 번 다시 실행하는 에이전트에게는 소음이 된다.",
+  "readme_sha": "cdb14f1dcbfc0c4c9b2b138178c5fd58cfa43ad4",
+  "one_liner": "코딩 에이전트와 사람을 위한 TS/JS 테스트 도구",
+  "problem": "대부분의 테스트 도구는 터미널 사용자를 위해 진행 상황, 색상, 긴 보고서를 출력한다. 에이전트는 출력을 읽고 판단해 다시 실행한다.",
   "features": [
-    "통과는 한 줄로 짧게 출력",
-    "잘못된 이유의 통과를 실패 처리",
-    "DOM과 테스트별 커버리지"
+    "짧은 출력",
+    "가짜 통과 규칙",
+    "간단한 API"
   ],
-  "source_quote": "A test tool for TypeScript and JavaScript, made for coding agents and the people who work with them.",
+  "source_quote": "A test tool for TypeScript and JavaScript, made for coding agents\nand the people who work with them.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

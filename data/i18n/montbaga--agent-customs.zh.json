@@ -1,15 +1,15 @@
 {
   "slug": "montbaga--agent-customs",
   "lang": "zh",
-  "generated_at": "2026-12-09T19:04:18.411Z",
+  "generated_at": "2026-12-09T20:00:19.799Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b783eb4c611a9f4c180c791208b59628123799df",
-  "one_liner": "为外部网站的 AI agent 做安全审查，判定放行、暂扣或拒绝。",
-  "problem": "没有它，合作方 AI 助手会在你的浏览器里用你的 API key 运行，隐藏指令和静默变更难以发现。",
+  "readme_sha": "86341159f15bc7e3c44961c7e54218f636806c9c",
+  "one_liner": "为跨站 AI 代理提供运行前安全检查与准入盖章",
+  "problem": "没有它，合作方代理会在你的浏览器和 API 密钥下运行，隐藏指令与静默变更难以发现。",
   "features": [
-    "审查 A2A 卡片与 MCP",
-    "放行、暂扣或拒绝",
-    "运行时三把锁守护"
+    "三类协议五项检查",
+    "准入/复核/拒绝盖章",
+    "运行时三重锁定"
   ],
   "source_quote": "Agent Customs is passport control for those partners.",
   "quality": {

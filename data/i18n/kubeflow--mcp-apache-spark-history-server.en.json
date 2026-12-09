@@ -1,0 +1,19 @@
+{
+  "slug": "kubeflow--mcp-apache-spark-history-server",
+  "lang": "en",
+  "generated_at": "2026-12-09T20:00:08.100Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "fcdc636100bc589e9bf1b497a8281b178142f97b",
+  "one_liner": "MCP server and CLI for Apache Spark History Server",
+  "problem": "Without it, engineers must inspect Spark applications and jobs by hand, and AI agents cannot reach Spark History Server data to investigate them.",
+  "features": [
+    "CLI queries apps, jobs, stages",
+    "MCP server for AI agents",
+    "Compare application performance"
+  ],
+  "source_quote": "Connect AI agents and engineers to Apache Spark History Server for job analysis, performance comparison, and failure investigation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

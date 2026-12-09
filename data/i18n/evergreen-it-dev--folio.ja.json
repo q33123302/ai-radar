@@ -1,17 +1,17 @@
 {
   "slug": "evergreen-it-dev--folio",
   "lang": "ja",
-  "generated_at": "2026-12-09T19:45:02.175Z",
+  "generated_at": "2026-12-09T20:00:14.784Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b15f9641e5da0c8d2b8f551c32ca59925e031411",
-  "one_liner": "人とAIエージェントのための、Git上で動くオープンソースAIウィキ",
-  "problem": "これがないと、チームのドキュメントはNotionやConfluenceに閉じ込められ、AIエージェントは同じページを直接読み書きできない。内容を自分で持つにはエクスポートが必要になる。",
+  "readme_sha": "5f4e8db8c5c0615265375ce0551662ba690a7e13",
+  "one_liner": "人とAIエージェントが読み書きするGit上のオープンソースWiki。",
+  "problem": "なければ、チームのWikiはGit内のプレーンファイルとして残らず、AIエージェントがMCP経由で同じページを読み書きできません。",
   "features": [
-    "ページはGit内のプレーンファイル",
+    "Git内のプレーンファイル",
     "ブラウザでリアルタイム編集",
-    "エージェントはMCP経由で读写"
+    "AIエージェントがMCPで読み書き"
   ],
-  "source_quote": "AI agents read and write the same pages over MCP.",
+  "source_quote": "Your team's wiki lives in Git.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
