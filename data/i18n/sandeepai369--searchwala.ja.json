@@ -1,17 +1,17 @@
 {
   "slug": "sandeepai369--searchwala",
   "lang": "ja",
-  "generated_at": "2026-12-08T09:19:02.634Z",
+  "generated_at": "2026-12-09T06:46:44.161Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1788043247dec0e9571e8bfa0fa5522148486592",
-  "one_liner": "ローカル動作のプライベート・メタ検索＋MCPサーバー",
-  "problem": "これがなければ、複数の検索エンジンを手作業で比較し、ページを自分で読んで出典を確かめるしかない。",
+  "readme_sha": "4c7995ba5dfd9ec761f2f4a5f81a463ac1f8ca9a",
+  "one_liner": "19のエンジンを横断するプライベートなローカル検索とMCPサーバー。",
+  "problem": "なければ、検索エンジンを個別に調べてページを手動で確認するしかなく、AIエージェントはAPIキー不要のローカル多エンジン検索やページ抽出を持てません。",
   "features": [
-    "19エンジンを一括検索",
-    "合意順ランキングと本文抽出",
-    "依存なしのMCPサーバー内蔵"
+    "19エンジンの合意順位",
+    "全文抽出と引用表示",
+    "ゼロ依存MCPサーバー"
   ],
-  "source_quote": "SearchWala searches 19 engines at once, reads the pages they agree on, and answers with citations you can click — using any LLM or none.",
+  "source_quote": "A private meta-search, web scraper, and MCP server — in one Rust binary",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "manavarya09--design-extract",
+  "lang": "en",
+  "generated_at": "2026-12-09T06:46:33.453Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1008e9da7f83b540be9328a84883fe3b2c3950f6",
+  "one_liner": "Extract any site's design system as tokens for AI coding",
+  "problem": "Without it, you guess a brand's colours and spacing by eye, so AI agents ship generic default UI instead of on-brand components.",
+  "features": [
+    "W3C DTCG design tokens",
+    "Tailwind and shadcn themes",
+    "MCP server for AI editors"
+  ],
+  "source_quote": "It reads any live website's design system (colours, type, spacing, radii, shadows, motion, components) and hands it to your code and your AI editor as design tokens, a Tailwind theme, a shadcn/ui theme, CSS variables, Figma variables and an MCP server",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

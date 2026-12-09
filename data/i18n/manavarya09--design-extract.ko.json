@@ -1,0 +1,19 @@
+{
+  "slug": "manavarya09--design-extract",
+  "lang": "ko",
+  "generated_at": "2026-12-09T06:46:33.453Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1008e9da7f83b540be9328a84883fe3b2c3950f6",
+  "one_liner": "한 명령으로 웹사이트 디자인 시스템을 토큰으로 추출",
+  "problem": "이것이 없으면 브랜드 색상과 간격을 눈으로 짐작해야 하고, AI가 만든 UI는 기본 스타일로 흐르기 쉽습니다.",
+  "features": [
+    "DTCG 디자인 토큰 생성",
+    "Tailwind·shadcn 테마",
+    "AI용 MCP 서버"
+  ],
+  "source_quote": "It reads any live website's design system (colours, type, spacing, radii, shadows, motion, components) and hands it to your code and your AI editor as design tokens, a Tailwind theme, a shadcn/ui theme, CSS variables, Figma variables and an MCP server",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

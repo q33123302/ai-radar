@@ -1,0 +1,19 @@
+{
+  "slug": "manavarya09--design-extract",
+  "lang": "zh",
+  "generated_at": "2026-12-09T06:46:33.453Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1008e9da7f83b540be9328a84883fe3b2c3950f6",
+  "one_liner": "一行命令提取网站设计系统，生成设计令牌供 AI 编码使用",
+  "problem": "没有它，只能靠肉眼猜测品牌的颜色与间距，AI 生成的界面容易落入通用默认样式。",
+  "features": [
+    "生成 DTCG 设计令牌",
+    "输出 Tailwind 与 shadcn 主题",
+    "MCP 服务供 AI 编辑器调用"
+  ],
+  "source_quote": "It reads any live website's design system (colours, type, spacing, radii, shadows, motion, components) and hands it to your code and your AI editor as design tokens, a Tailwind theme, a shadcn/ui theme, CSS variables, Figma variables and an MCP server",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
