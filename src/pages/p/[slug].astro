@@ -23,10 +23,20 @@ const seo = projectSeo(p.repo.full_name, 'zh', probeOf(p), p.category);
 const title = `${seo.title} — ${t.siteName}`;
 const desc = seo.desc;
 
-// hreflang 只指向真正可索引的语言版本 —— 否则会出现「alternate 指向 noindex 页」
-const altLangs: Lang[] = LANGS.map((l) => l.code).filter(
-  (code) => indexable(p, code) && !thinContent(localized(slug, code))
-);
+/**
+ * hreflang 组。
+ *
+ * 原来这里多带了一个 `!thinContent(localized(slug, code))` —— 但实测项目
+ * 是手工导入的，还没有四语文案，localized() 返回 null，thinContent 一律判薄，
+ * 结果 altLangs 变成空数组，/p/ 页一条 hreflang 都没有（线上实测 mongodb 页 0 个）。
+ *
+ * 现在按「页面是否可索引」来判断：
+ *   - 已实测（index）：四语都生成了页面，全声明 + x-default 指英文
+ *   - 未实测（noindex）：只声明自己，避免 alternate 指向 noindex 页
+ */
+const altLangs: Lang[] = noindex
+  ? [lang]
+  : LANGS.map((l) => l.code).filter((code) => indexable(p, code));
 
 const pageUrl = `${site}${langPrefix(lang)}/p/${slug}/`;
 const jsonLd = [

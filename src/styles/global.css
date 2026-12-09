@@ -1141,3 +1141,22 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
     font-size: 0.9rem;
   }
 }
+
+
+/* ── Answer-First 里的 FAQ 用 h3 当子标题（比 dt 更符合结构化语义）── */
+.answer-faq h3 {
+  font-weight: 700;
+  font-size: 0.87rem;
+  color: #4a3d5c;
+  margin: 16px 0 5px;
+  line-height: 1.5;
+}
+.answer-faq h3:first-child {
+  margin-top: 0;
+}
+.answer-faq p {
+  margin: 0 0 2px;
+  font-size: 0.84rem;
+  line-height: 1.72;
+  color: #5c5268;
+}

@@ -19,10 +19,26 @@ const DAILY_DIR = path.join(DATA, 'daily');
 
 const today = new Date().toISOString().slice(0, 10);
 
+/**
+ * slug 一律 {owner}--{repo} 双横杠。
+ *
+ * 上游 fetch.mjs 生成的 slug 有时是单横杠（n8n-io-n8n、xerj-org-xerj 等 7 个），
+ * 那是历史遗留格式。直接透传会产生两类问题：
+ *   1. 门禁 3（slug 必须双横杠）拦截
+ *   2. 站内链接按双横杠拼 → /p/xerj-org--xerj/ 404
+ *
+ * 已有双横杠的 slug 必须原样保留 —— 那些 URL 已经被索引，改了就是 404。
+ */
+function normalizeSlug(fullName, existing) {
+  if (existing && existing.includes('--')) return existing;
+  const n = String(fullName ?? '');
+  return n.includes('/') ? n.replace('/', '--') : (existing ?? n);
+}
+
 function toRegistryEntry(x) {
   return {
     id: x.id,
-    slug: x.slug,
+    slug: normalizeSlug(x.full_name, x.slug),
     kind: x.kind,
     repo: {
       full_name: x.full_name,
@@ -126,10 +142,26 @@ function toRegistryEntry(x) {
       .filter(Boolean)
   );
 
+  /**
+   * 仓库改过名的映射，必须和 src/lib/registry.ts 的 REPO_ALIAS 保持一致。
+   *
+   * 少了这层，getsentry/toolkit 永远匹配不上（lab 里存的是探测时的
+   * getsentry/sentry-mcp），emit 的兜底就永远升不到它，gate 一降级
+   * 它就从 sitemap 消失 —— 这是它反复掉出索引的真正原因。
+   */
+  const REPO_ALIAS = {
+    'github/github-mcp-server': 'modelcontextprotocol/server-github',
+    'getsentry/toolkit': 'getsentry/sentry-mcp',
+  };
+  const isLabProbed = (fullName) => {
+    const k = String(fullName ?? '').toLowerCase();
+    return labProbed.has(k) || labProbed.has(REPO_ALIAS[k] ?? '');
+  };
+
   let promoted = 0;
   for (const p of projects) {
-    const key = String(p.repo?.full_name ?? '').toLowerCase();
-    if (labProbed.has(key) && p.gate.tier !== 'A') {
+    if (!isLabProbed(p.repo?.full_name)) continue;
+    if (p.gate.tier !== 'A' || !p.gate.passed) {
       p.gate.tier = 'A';
       p.gate.passed = true;
       if (!p.gate.reasons.includes('probed')) p.gate.reasons.push('probed');

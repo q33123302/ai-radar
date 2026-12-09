@@ -87,10 +87,19 @@ const GATED = path.join(DATA, 'gated.json');
       .filter(Boolean)
   );
 
+  /** 仓库改过名的映射，与 src/lib/registry.ts 的 REPO_ALIAS 同步 */
+  const REPO_ALIAS = {
+    'github/github-mcp-server': 'modelcontextprotocol/server-github',
+    'getsentry/toolkit': 'getsentry/sentry-mcp',
+  };
+  const isLabProbed = (fullName) => {
+    const k = String(fullName ?? '').toLowerCase();
+    return labProbed.has(k) || labProbed.has(REPO_ALIAS[k] ?? '');
+  };
+
   let promoted = 0;
   for (const x of tiered) {
-    const key = String(x.full_name ?? '').toLowerCase();
-    if (labProbed.has(key) && x.gate.tier !== 'A') {
+    if (isLabProbed(x.full_name) && (x.gate.tier !== 'A' || !x.gate.passed)) {
       x.gate.tier = 'A';
       x.gate.passed = true;
       promoted++;
@@ -120,7 +129,7 @@ const GATED = path.join(DATA, 'gated.json');
      *
      * 实测跑通是比质量分强得多的证据，一天测几个都该立刻上台。
      */
-    .filter((x) => !labProbed.has(String(x.full_name ?? '').toLowerCase()))
+    .filter((x) => !isLabProbed(x.full_name))
     .sort((a, b) => b.gate.score - a.gate.score);
 
   if (freshOnes.length > MAX_NEW_PER_DAY) {

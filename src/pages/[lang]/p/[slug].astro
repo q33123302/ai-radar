@@ -22,9 +22,13 @@ const seo = projectSeo(p.repo.full_name, lang, probeOf(p), p.category);
 const title = `${seo.title} — ${t.siteName}`;
 const desc = seo.desc;
 
-const altLangs: Lang[] = LANGS.map((l) => l.code).filter(
-  (code) => indexable(p, code) && !thinContent(localized(slug, code))
-);
+/**
+ * hreflang 组。同 /p/[slug].astro：不再用 thinContent 过滤。
+ * 已实测（index）声明四语 + x-default；未实测（noindex）只声明自己。
+ */
+const altLangs: Lang[] = noindex
+  ? [lang]
+  : LANGS.map((l) => l.code).filter((code) => indexable(p, code));
 
 const pageUrl = `${site}${langPrefix(lang)}/p/${slug}/`;
 const jsonLd = [
