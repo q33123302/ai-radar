@@ -76,6 +76,14 @@ jobs:
       - name: 7 build
         run: npm run build
 
+
+      # 閮ㄧ讲鍓嶅璁★細鍐呴摼 404 / 绌哄瓧娈?/ undefined路NaN / 鑻辨枃椤典腑鏂囨畫鐣?/ 1 tools
+
+
+      # 纭激鐩存帴闃绘柇锛屼笉璁╁畠涓婄嚎
+      - name: 7.5 audit (blocking)
+        run: npm run audit:bugs
+
       - name: 8 deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
@@ -95,7 +103,7 @@ jobs:
             echo "no data change, skip commit"
           else
             git commit -m "data: $(date -u +%F) $(node -p "require('./data/registry.json').counts.total") projects"
-            # 閺堫剙婀撮幋鏍秹妞ょ數顏稊鐔峰讲閼宠姤甯规潻?commit閿涘苯鍘?rebase 閸愬秵甯归敍灞芥儊閸?non-fast-forward
+            # 闁哄牜鍓欏﹢鎾箣閺嶎偆绉瑰銈囨暩椤忣剚绋婇悢宄拌闁煎疇濮ょ敮瑙勬交?commit闁挎稑鑻崢?rebase 闁告劕绉电敮褰掓晬鐏炶姤鍎婇柛?non-fast-forward
             git pull --rebase origin master || true
             git push
           fi
