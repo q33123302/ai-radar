@@ -1,17 +1,17 @@
 {
   "slug": "seekskyworld--open-browser",
   "lang": "ja",
-  "generated_at": "2026-12-09T15:04:55.948Z",
+  "generated_at": "2026-12-09T19:18:55.013Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "775b9c149a274379f2fe957e0a38e5b59224a2fd",
-  "one_liner": "AIエージェント向けローカルChromiumブラウザ。並列タブと人手の引き継ぎに対応。",
-  "problem": "これがなければ、複数エージェントが同じブラウザ画面を奪い合うことになり、並列作業や途中での引き継ぎが難しくなる。",
+  "readme_sha": "184e49c4e461fd3cfc3afa7f47ad13cf75158589",
+  "one_liner": "AIエージェント向けのローカルChromiumブラウザ。並列タブと人手接管に対応。",
+  "problem": "なければ、エージェントのタスクを独立したバックグラウンドタブで並行実行したり、作業中にページを引き継いだりしにくくなります。",
   "features": [
-    "バックグラウンドで並列実行",
-    "同じタブを人が引き継ぎ",
-    "ローカル同梱のChromium"
+    "並列タブでタスク実行",
+    "作業中に人手接管",
+    "タスク単位の権限付与"
   ],
-  "source_quote": "open-browser is an open-source desktop browser for agents. It runs locally and ships with its own Chromium.",
+  "source_quote": "open-browser is an open-source desktop browser for agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,17 +1,17 @@
 {
   "slug": "proofofstock--proof-of-stock",
   "lang": "en",
-  "generated_at": "2026-12-09T18:49:44.382Z",
+  "generated_at": "2026-12-09T19:19:07.952Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fa1405fcf7e168d01adb7f9ec5f8bf484decf3f4",
-  "one_liner": "Stops AI agents from buying fake tokenized stocks",
-  "problem": "Anyone can deploy a token called \"NVIDIA\" in a minute, and an agent that buys by name takes whichever one it finds first.",
+  "readme_sha": "92a1361d448a0df66b46df434296810816f6f754",
+  "one_liner": "Pre-trade checks keep AI agents from buying fake stock tokens",
+  "problem": "Anyone can deploy a token called \"NVIDIA\" in a minute, and an agent that buys by name buys whichever it finds first. Without this, an agent has no way to check the token, the quote or its own limits before anything is signed.",
   "features": [
-    "Checks the issuer's own contract",
-    "Shows transfer rules and trial buy",
-    "Free MCP server, no key"
+    "Verify the issuer's own list",
+    "Pool quote and dry-run swap",
+    "Spending policy in agent code"
   ],
-  "source_quote": "The issuer's own contract, its transfer rules, and a trial buy that shows what would really arrive.",
+  "source_quote": "We prove the token, quote your size, dry-run the swap and hold your limits, before anything is signed.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

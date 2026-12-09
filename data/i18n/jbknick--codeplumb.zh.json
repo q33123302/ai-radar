@@ -1,15 +1,15 @@
 {
   "slug": "jbknick--codeplumb",
   "lang": "zh",
-  "generated_at": "2026-12-09T19:04:13.409Z",
+  "generated_at": "2026-12-09T19:19:03.888Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "66eafa7109d0f894dfd5c30a8e742fe801ea01d7",
-  "one_liner": "本地检测重复代码、变更波及与架构越界",
-  "problem": "没有它，代理重写的重复代码、跨仓库的多跳影响和越界导入，往往要等到合并之后才会暴露。",
+  "readme_sha": "fff80a917c04b919ee7a1a6952fa5e3da05c5f6b",
+  "one_liner": "本地查找重复代码、追踪改动跨跳影响与边界违规",
+  "problem": "没有它，代理写码时容易重写已有实现，改动的影响范围和跨架构边界违规也难以在合并前发现。",
   "features": [
-    "四级重复代码检测",
-    "多跳变更影响追踪",
-    "跨架构边界导入告警"
+    "查四级相似重复代码",
+    "跨包跨仓多跳影响追踪",
+    "合并前标记边界违规"
   ],
   "source_quote": "Keep your codebase healthy while agents write the code: find duplicated code, see what a change breaks, and catch boundary violations.",
   "quality": {

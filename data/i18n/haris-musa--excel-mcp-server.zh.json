@@ -1,15 +1,15 @@
 {
   "slug": "haris-musa--excel-mcp-server",
   "lang": "zh",
-  "generated_at": "2026-12-09T18:07:57.568Z",
+  "generated_at": "2026-12-09T19:18:44.941Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "09f5c677a432cb3210b18392f13df7938882c1fe",
-  "one_liner": "让 AI 通过 MCP 创建、读取和编辑 Excel 文件",
-  "problem": "没有它，AI 客户端无法通过 MCP 创建、读取和编辑 Excel 文件，图表、透视表和公式等操作也缺少支持。",
+  "readme_sha": "2c394cd4101680a2be995f69b08ff48791e0324b",
+  "one_liner": "让 AI 客户端无需 Excel 即可创建、读取和编辑 Excel 文件",
+  "problem": "没有它，AI 客户端无法通过 MCP 直接创建、读取和编辑含图表、数据透视表和公式的 Excel 文件。",
   "features": [
-    "图表与数据透视表",
-    "无需 Excel 的公式",
-    "大文件分页流式读取"
+    "图表与真实数据透视表",
+    "内置公式引擎与动态数组",
+    "大文件流式读取与编辑"
   ],
   "source_quote": "An open-source [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that lets\nClaude, Cursor, VS Code Copilot, Codex and other AI clients create, read and edit Excel files:\ncharts, PivotTables, formulas, tables and more.",
   "quality": {

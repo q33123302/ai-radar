@@ -1,15 +1,15 @@
 {
   "slug": "valtora--nojoin",
   "lang": "en",
-  "generated_at": "2026-12-08T06:36:42.962Z",
+  "generated_at": "2026-12-09T19:19:00.984Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "20289be5a1157cc34cfec95bb26c53ea557c18a4",
-  "one_liner": "Local meeting notes, no bot in the call",
-  "problem": "Without it, a bot has to join the call or the audio goes to a third-party cloud transcription service.",
+  "readme_sha": "75a8c33e046ee9950411676ddd1416c9d18a0429",
+  "one_liner": "Self-hosted meeting notes that record from the browser and transcribe on your hardware, with no bot in the call.",
+  "problem": "Without it, meeting notes may require a bot in the call or audio sent to an external service, and assistants have a harder time searching and editing the library.",
   "features": [
-    "Records Meet, Teams, Zoom in browser",
-    "Transcribes on your own hardware",
-    "Claude/ChatGPT read-write via MCP"
+    "Browser call recording",
+    "On-prem hardware transcription",
+    "MCP assistant read/write access"
   ],
   "source_quote": "Nojoin records your Meet, Teams and Zoom calls from the browser and transcribes them on your own hardware, so no bot joins the call and the audio stays with you.",
   "quality": {

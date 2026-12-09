@@ -1,17 +1,17 @@
 {
   "slug": "proofofstock--proof-of-stock",
   "lang": "ja",
-  "generated_at": "2026-12-09T18:49:44.383Z",
+  "generated_at": "2026-12-09T19:19:07.952Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fa1405fcf7e168d01adb7f9ec5f8bf484decf3f4",
-  "one_liner": "AIエージェントの偽トークン株購入を防ぐ",
-  "problem": "誰でも1分で「NVIDIA」というトークンを配備でき、名前で買うエージェントは最初に見つけたものを買ってしまう。",
+  "readme_sha": "92a1361d448a0df66b46df434296810816f6f754",
+  "one_liner": "AIエージェントが偽の株式トークンを買う前に検証する",
+  "problem": "誰でも1分で「NVIDIA」というトークンを配備でき、名前で買うエージェントは最初に見つけたものを買ってしまう。これがなければ、署名前にトークンの真正性・見積り・上限を確認できない。",
   "features": [
-    "発行体の公式コントラクトを確認",
-    "送金ルールと試し買いを確認",
-    "無料MCPサーバー、キー不要"
+    "発行体の公式リストを照合",
+    "プール見積りとドライラン",
+    "エージェント内の支出上限"
   ],
-  "source_quote": "The issuer's own contract, its transfer rules, and a trial buy that shows what would really arrive.",
+  "source_quote": "We prove the token, quote your size, dry-run the swap and hold your limits, before anything is signed.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

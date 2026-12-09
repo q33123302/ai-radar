@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T19:04:18.470Z",
+  "generated_at": "2026-12-09T19:19:08.011Z",
   "counts": {
-    "total": 488,
-    "tier_a": 99,
-    "tier_b": 91,
-    "pending": 298
+    "total": 491,
+    "tier_a": 97,
+    "tier_b": 85,
+    "pending": 309
   },
   "projects": [
     {
@@ -24,9 +24,9 @@
       "metrics": {
         "stars": 213574,
         "forks": 61788,
-        "open_issues": 1347,
+        "open_issues": 1348,
         "created_at": "2019-06-22T09:24:21Z",
-        "pushed_at": "2026-12-09T18:51:54Z",
+        "pushed_at": "2026-12-09T19:07:41Z",
         "archived": false,
         "fork": false
       },
@@ -83,7 +83,7 @@
         "size_kb": 762911
       },
       "metrics": {
-        "stars": 83734,
+        "stars": 83736,
         "forks": 9881,
         "open_issues": 599,
         "created_at": "2025-06-02T21:24:20Z",
@@ -203,8 +203,8 @@
         "size_kb": 15129
       },
       "metrics": {
-        "stars": 62872,
-        "forks": 5296,
+        "stars": 62878,
+        "forks": 5297,
         "open_issues": 0,
         "created_at": "2025-09-11T10:39:55Z",
         "pushed_at": "2026-12-09T18:49:59Z",
@@ -213,12 +213,10 @@
       },
       "gate": {
         "passed": true,
-        "score": 86,
+        "score": 52,
         "tier": "A",
         "reasons": [
-          "readme",
-          "active",
-          "config"
+          "active"
         ]
       },
       "category": "browser",
@@ -232,34 +230,19 @@
         "mcp-server",
         "puppeteer"
       ],
-      "clients": [
-        "cursor",
-        "vscode",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npm",
-            "cmd": "npm i chrome-devtools-mcp@latest -g"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"chrome-devtools\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"chrome-devtools-mcp@latest\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -611,11 +594,11 @@
         "size_kb": 620996
       },
       "metrics": {
-        "stars": 26701,
+        "stars": 26704,
         "forks": 1394,
         "open_issues": 133,
         "created_at": "2026-06-30T04:32:45Z",
-        "pushed_at": "2026-12-09T18:30:28Z",
+        "pushed_at": "2026-12-09T19:08:03Z",
         "archived": false,
         "fork": false
       },
@@ -764,7 +747,7 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
-        "size_kb": 124003
+        "size_kb": 124091
       },
       "metrics": {
         "stars": 23583,
@@ -1101,7 +1084,7 @@
       "metrics": {
         "stars": 15999,
         "forks": 2562,
-        "open_issues": 787,
+        "open_issues": 788,
         "created_at": "2021-08-01T21:17:17Z",
         "pushed_at": "2026-12-09T18:31:56Z",
         "archived": false,
@@ -1217,11 +1200,11 @@
         "default_branch": "main",
         "license": "GPL-3.0",
         "language": "Rust",
-        "size_kb": 22659
+        "size_kb": 23230
       },
       "metrics": {
-        "stars": 15463,
-        "forks": 1264,
+        "stars": 15492,
+        "forks": 1267,
         "open_issues": 146,
         "created_at": "2026-12-02T18:09:07Z",
         "pushed_at": "2026-12-09T18:40:26Z",
@@ -1339,10 +1322,10 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "TypeScript",
-        "size_kb": 4582
+        "size_kb": 4586
       },
       "metrics": {
-        "stars": 11236,
+        "stars": 11235,
         "forks": 998,
         "open_issues": 75,
         "created_at": "2025-03-28T16:21:06Z",
@@ -1400,7 +1383,7 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
-        "size_kb": 148810
+        "size_kb": 148768
       },
       "metrics": {
         "stars": 11065,
@@ -1461,7 +1444,7 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
-        "size_kb": 102703
+        "size_kb": 102769
       },
       "metrics": {
         "stars": 10391,
@@ -1611,7 +1594,7 @@
         "forks": 963,
         "open_issues": 211,
         "created_at": "2024-12-06T07:50:27Z",
-        "pushed_at": "2026-12-09T18:43:46Z",
+        "pushed_at": "2026-12-09T19:07:00Z",
         "archived": false,
         "fork": false
       },
@@ -1621,8 +1604,7 @@
         "tier": "A",
         "reasons": [
           "active",
-          "substance",
-          "probed"
+          "substance"
         ]
       },
       "category": "browser",
@@ -1832,14 +1814,14 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "TypeScript",
-        "size_kb": 1793378
+        "size_kb": 1794033
       },
       "metrics": {
         "stars": 6454,
         "forks": 977,
         "open_issues": 178,
         "created_at": "2026-11-25T10:35:45Z",
-        "pushed_at": "2026-12-09T18:44:04Z",
+        "pushed_at": "2026-12-09T19:10:44Z",
         "archived": false,
         "fork": false
       },
@@ -2432,7 +2414,7 @@
         "size_kb": 4176
       },
       "metrics": {
-        "stars": 5084,
+        "stars": 5085,
         "forks": 249,
         "open_issues": 8,
         "created_at": "2026-11-19T04:58:46Z",
@@ -2556,7 +2538,7 @@
       "metrics": {
         "stars": 5041,
         "forks": 235,
-        "open_issues": 228,
+        "open_issues": 229,
         "created_at": "2026-04-03T20:56:07Z",
         "pushed_at": "2026-12-09T18:58:02Z",
         "archived": false,
@@ -2619,7 +2601,7 @@
         "forks": 447,
         "open_issues": 272,
         "created_at": "2022-04-22T13:00:42Z",
-        "pushed_at": "2026-12-09T18:50:52Z",
+        "pushed_at": "2026-12-09T19:13:27Z",
         "archived": false,
         "fork": false
       },
@@ -2894,9 +2876,9 @@
       "metrics": {
         "stars": 4476,
         "forks": 1229,
-        "open_issues": 54,
+        "open_issues": 51,
         "created_at": "2025-07-15T12:07:55Z",
-        "pushed_at": "2026-12-09T18:54:30Z",
+        "pushed_at": "2026-12-09T19:12:54Z",
         "archived": false,
         "fork": false
       },
@@ -2955,19 +2937,21 @@
       "metrics": {
         "stars": 4415,
         "forks": 505,
-        "open_issues": 2,
+        "open_issues": 1,
         "created_at": "2025-02-12T06:39:48Z",
-        "pushed_at": "2026-12-09T18:40:08Z",
+        "pushed_at": "2026-12-09T19:05:54Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
-        "score": 55,
+        "score": 89,
         "tier": "A",
         "reasons": [
+          "readme",
           "active",
-          "substance"
+          "substance",
+          "config"
         ]
       },
       "category": "productivity",
@@ -2981,19 +2965,52 @@
         "formulas",
         "llm"
       ],
-      "clients": [],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "vscode",
+        "cli"
+      ],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
+        "needs_api_key": true,
+        "runs_local": true,
+        "network_access": true,
         "needs_root": false
       },
       "install": {
-        "commands": [],
-        "configs": []
+        "commands": [
+          {
+            "label": "claude",
+            "cmd": "claude mcp add excel --scope user -- uvx excel-mcp-server stdio --allow-dir /path/to/workbooks"
+          },
+          {
+            "label": "uvx",
+            "cmd": "uvx excel-mcp-server streamable-http --allow-dir /srv/workbooks"
+          },
+          {
+            "label": "docker",
+            "cmd": "docker build -t excel-mcp-server ."
+          },
+          {
+            "label": "docker",
+            "cmd": "docker run -p 8017:8017 -v \"$PWD/workbooks:/data\" -e EXCEL_MCP_AUTH_TOKEN=change-me excel-mcp-server"
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"excel\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"excel-mcp-server\",\n        \"stdio\",\n        \"--allow-dir\",\n        \"/path/to/workbooks\"\n      ]\n    }\n  }\n}"
+          },
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"servers\": {\n    \"excel\": {\n      \"type\": \"stdio\",\n      \"command\": \"uvx\",\n      \"args\": [\n        \"excel-mcp-server\",\n        \"stdio\",\n        \"--allow-dir\",\n        \"${workspaceFolder}\"\n      ]\n    }\n  }\n}"
+          }
+        ]
       },
       "tool_count": null,
       "i18n_status": {},
@@ -3291,7 +3308,7 @@
         "forks": 210,
         "open_issues": 17,
         "created_at": "2019-03-24T13:43:05Z",
-        "pushed_at": "2026-12-09T18:58:32Z",
+        "pushed_at": "2026-12-09T19:12:41Z",
         "archived": false,
         "fork": false
       },
@@ -4075,7 +4092,7 @@
         "forks": 329,
         "open_issues": 561,
         "created_at": "2025-05-23T15:56:00Z",
-        "pushed_at": "2026-12-09T18:58:25Z",
+        "pushed_at": "2026-12-09T19:13:23Z",
         "archived": false,
         "fork": false
       },
@@ -4789,7 +4806,7 @@
         "size_kb": 60893
       },
       "metrics": {
-        "stars": 1488,
+        "stars": 1489,
         "forks": 127,
         "open_issues": 3,
         "created_at": "2026-11-17T02:25:25Z",
@@ -5160,14 +5177,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 88,
-        "tier": "A",
+        "passed": false,
+        "score": 54,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -5181,59 +5196,19 @@
         "gsap",
         "lightswind-ui"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx lightswind@latest init"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx lightswind add globe"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx lightswind add border-beam"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx lightswind add toast"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"lightswind-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"lightswind\",\n        \"mcp\"\n      ],\n      \"env\": {\n        \"LIGHTSWIND_LICENSE_KEY\": \"sk_pro_YOUR_KEY\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"lightswind-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"lightswind\",\n        \"mcp\"\n      ],\n      \"env\": {\n        \"LIGHTSWIND_LICENSE_KEY\": \"sk_pro_YOUR_KEY\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"lightswind-mcp\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"lightswind\",\n        \"mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -5433,7 +5408,7 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "TypeScript",
-        "size_kb": 21553
+        "size_kb": 21597
       },
       "metrics": {
         "stars": 1170,
@@ -5494,7 +5469,7 @@
         "size_kb": 6019
       },
       "metrics": {
-        "stars": 1135,
+        "stars": 1136,
         "forks": 86,
         "open_issues": 4,
         "created_at": "2026-12-03T19:33:16Z",
@@ -5961,12 +5936,11 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
+        "passed": false,
         "score": 45,
-        "tier": "A",
+        "tier": "C",
         "reasons": [
-          "active",
-          "probed"
+          "active"
         ]
       },
       "category": "agent",
@@ -6507,25 +6481,23 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "Go",
-        "size_kb": 25141
+        "size_kb": 25247
       },
       "metrics": {
-        "stars": 743,
+        "stars": 744,
         "forks": 81,
-        "open_issues": 117,
+        "open_issues": 120,
         "created_at": "2026-08-03T14:28:59Z",
-        "pushed_at": "2026-12-09T14:49:55Z",
+        "pushed_at": "2026-12-09T19:04:25Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": false,
-        "score": 74,
+        "score": 46,
         "tier": "C",
         "reasons": [
-          "readme",
-          "active",
-          "config"
+          "active"
         ]
       },
       "category": "productivity",
@@ -6539,30 +6511,18 @@
         "mcp-server",
         "metrics"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run -d -p 8080:8080  -v oxynote_data:/oxynote/data  ghcr.io/oxynote/oxynote"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -d -p 8081:8080  -e OXYNOTE_PUBLIC_URL=http://localhost:8081  -v oxynote_data:/oxynote/data  ghcr.io/oxynote/oxynote"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -6629,6 +6589,104 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-05",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": 759567420,
+      "slug": "nirholas--xactions",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "nirholas/XActions",
+        "html_url": "https://github.com/nirholas/XActions",
+        "homepage": "https://xactions.app/features",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "HTML",
+        "size_kb": 83441
+      },
+      "metrics": {
+        "stars": 682,
+        "forks": 117,
+        "open_issues": 5,
+        "created_at": "2024-02-18T22:13:53Z",
+        "pushed_at": "2026-12-09T18:04:04Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 82,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "browser",
+      "tags": [
+        "automation",
+        "claude-code-plugin",
+        "mcp-server",
+        "model-context-protocol",
+        "puppeteer",
+        "twitter",
+        "twitter-scraper",
+        "x"
+      ],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "vscode",
+        "windsurf",
+        "cli"
+      ],
+      "transport": [
+        "stdio",
+        "http"
+      ],
+      "security": {
+        "needs_api_key": false,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx xactions profile nasa"
+          },
+          {
+            "label": "npx",
+            "cmd": "npx xactions tweets nasa --limit 100 --output nasa.csv   # timeline to a spreadsheet"
+          },
+          {
+            "label": "npx",
+            "cmd": "npx xactions login                                        # unlock search, followers, DMs"
+          },
+          {
+            "label": "npx",
+            "cmd": "npx xactions search \"your brand\" --limit 50               # what people are saying"
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"xactions\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"xactions-mcp\"\n      ],\n      \"env\": {\n        \"XACTIONS_SESSION_COOKIE\": \"your_auth_token_here\"\n      }\n    }\n  }\n}"
+          },
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"xactions\": {\n      \"type\": \"http\",\n      \"url\": \"http://localhost:3000/mcp\"\n    }\n  }\n}"
+          }
+        ]
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-06",
       "last_seen": "2026-12-09"
     },
     {
@@ -6726,9 +6784,9 @@
       "metrics": {
         "stars": 678,
         "forks": 90,
-        "open_issues": 3,
+        "open_issues": 7,
         "created_at": "2025-02-26T20:23:56Z",
-        "pushed_at": "2026-12-09T18:16:32Z",
+        "pushed_at": "2026-12-09T19:13:33Z",
         "archived": false,
         "fork": false
       },
@@ -6770,104 +6828,6 @@
       "i18n_status": {},
       "first_seen": "2026-12-05",
       "last_seen": "2026-12-09"
-    },
-    {
-      "id": 759567420,
-      "slug": "nirholas--xactions",
-      "kind": "mcp-server",
-      "repo": {
-        "full_name": "nirholas/XActions",
-        "html_url": "https://github.com/nirholas/XActions",
-        "homepage": "https://xactions.app/features",
-        "default_branch": "main",
-        "license": "Apache-2.0",
-        "language": "HTML",
-        "size_kb": 81890
-      },
-      "metrics": {
-        "stars": 677,
-        "forks": 118,
-        "open_issues": 6,
-        "created_at": "2024-02-18T22:13:53Z",
-        "pushed_at": "2026-12-06T05:47:53Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": true,
-        "score": 82,
-        "tier": "A",
-        "reasons": [
-          "readme",
-          "active",
-          "substance",
-          "config"
-        ]
-      },
-      "category": "browser",
-      "tags": [
-        "automation",
-        "claude-code-plugin",
-        "mcp-server",
-        "model-context-protocol",
-        "puppeteer",
-        "twitter",
-        "twitter-scraper",
-        "x"
-      ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
-      "transport": [
-        "stdio",
-        "http"
-      ],
-      "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx xactions profile nasa"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx xactions tweets nasa --limit 100 --output nasa.csv   # timeline to a spreadsheet"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx xactions login                                        # unlock search, followers, DMs"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx xactions search \"your brand\" --limit 50               # what people are saying"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"xactions\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"xactions-mcp\"\n      ],\n      \"env\": {\n        \"XACTIONS_SESSION_COOKIE\": \"your_auth_token_here\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"xactions\": {\n      \"type\": \"http\",\n      \"url\": \"http://localhost:3000/mcp\"\n    }\n  }\n}"
-          }
-        ]
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-06",
-      "last_seen": "2026-12-06"
     },
     {
       "id": 1476749632,
@@ -6978,7 +6938,7 @@
         "forks": 91,
         "open_issues": 19,
         "created_at": "2026-06-23T12:53:55Z",
-        "pushed_at": "2026-12-09T18:34:08Z",
+        "pushed_at": "2026-12-09T19:01:31Z",
         "archived": false,
         "fork": false
       },
@@ -7524,7 +7484,7 @@
         "forks": 236,
         "open_issues": 684,
         "created_at": "2026-04-29T15:16:22Z",
-        "pushed_at": "2026-12-09T18:58:38Z",
+        "pushed_at": "2026-12-09T19:13:26Z",
         "archived": false,
         "fork": false
       },
@@ -8150,9 +8110,9 @@
       "metrics": {
         "stars": 502,
         "forks": 7,
-        "open_issues": 14,
+        "open_issues": 13,
         "created_at": "2026-04-19T22:07:06Z",
-        "pushed_at": "2026-12-09T18:40:25Z",
+        "pushed_at": "2026-12-09T19:04:59Z",
         "archived": false,
         "fork": false
       },
@@ -8218,14 +8178,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 79,
-        "tier": "A",
+        "passed": false,
+        "score": 51,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "agent",
@@ -8239,32 +8197,18 @@
         "iphone-mirroring",
         "mcp"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "http"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx -y mirroir-mcp install    # or: brew tap jfarcand/tap && brew install mirroir-mcp"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y mirroir-mcp doctor     # names anything left to fix"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -8739,7 +8683,7 @@
         "size_kb": 2471
       },
       "metrics": {
-        "stars": 448,
+        "stars": 449,
         "forks": 3,
         "open_issues": 2,
         "created_at": "2026-11-25T12:20:21Z",
@@ -8802,9 +8746,9 @@
       "metrics": {
         "stars": 422,
         "forks": 63,
-        "open_issues": 277,
+        "open_issues": 278,
         "created_at": "2025-03-14T12:37:02Z",
-        "pushed_at": "2026-12-09T18:29:42Z",
+        "pushed_at": "2026-12-09T19:10:40Z",
         "archived": false,
         "fork": false
       },
@@ -8949,7 +8893,7 @@
         "forks": 33,
         "open_issues": 37,
         "created_at": "2025-06-27T23:40:24Z",
-        "pushed_at": "2026-12-09T18:42:44Z",
+        "pushed_at": "2026-12-09T19:04:17Z",
         "archived": false,
         "fork": false
       },
@@ -9100,7 +9044,7 @@
         "forks": 133,
         "open_issues": 97,
         "created_at": "2016-10-13T13:29:22Z",
-        "pushed_at": "2026-12-09T18:52:40Z",
+        "pushed_at": "2026-12-09T19:11:47Z",
         "archived": false,
         "fork": false
       },
@@ -9290,7 +9234,7 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "Java",
-        "size_kb": 248528
+        "size_kb": 248535
       },
       "metrics": {
         "stars": 357,
@@ -9938,7 +9882,7 @@
         "forks": 86,
         "open_issues": 9,
         "created_at": "2026-01-08T20:46:03Z",
-        "pushed_at": "2026-12-09T18:45:03Z",
+        "pushed_at": "2026-12-09T19:10:35Z",
         "archived": false,
         "fork": false
       },
@@ -9997,9 +9941,9 @@
       "metrics": {
         "stars": 303,
         "forks": 68,
-        "open_issues": 168,
+        "open_issues": 163,
         "created_at": "2026-10-08T12:50:03Z",
-        "pushed_at": "2026-12-09T18:57:23Z",
+        "pushed_at": "2026-12-09T19:12:45Z",
         "archived": false,
         "fork": false
       },
@@ -10056,7 +10000,7 @@
         "size_kb": 128487
       },
       "metrics": {
-        "stars": 299,
+        "stars": 300,
         "forks": 32,
         "open_issues": 2,
         "created_at": "2026-12-03T08:39:35Z",
@@ -11258,7 +11202,7 @@
         "size_kb": 4588
       },
       "metrics": {
-        "stars": 225,
+        "stars": 227,
         "forks": 27,
         "open_issues": 4,
         "created_at": "2026-12-06T10:15:39Z",
@@ -11323,7 +11267,7 @@
         "forks": 50,
         "open_issues": 21,
         "created_at": "2026-08-24T12:44:40Z",
-        "pushed_at": "2026-12-09T18:58:20Z",
+        "pushed_at": "2026-12-09T19:12:46Z",
         "archived": false,
         "fork": false
       },
@@ -12497,7 +12441,7 @@
         "default_branch": "master",
         "license": "MIT",
         "language": "Rust",
-        "size_kb": 124699
+        "size_kb": 124706
       },
       "metrics": {
         "stars": 172,
@@ -12946,7 +12890,7 @@
         "size_kb": 12122
       },
       "metrics": {
-        "stars": 154,
+        "stars": 155,
         "forks": 61,
         "open_issues": 0,
         "created_at": "2026-11-19T11:57:39Z",
@@ -13304,7 +13248,7 @@
         "forks": 21,
         "open_issues": 16,
         "created_at": "2026-06-23T07:14:56Z",
-        "pushed_at": "2026-12-09T18:53:52Z",
+        "pushed_at": "2026-12-09T19:01:53Z",
         "archived": false,
         "fork": false
       },
@@ -13532,14 +13476,14 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
-        "size_kb": 188392
+        "size_kb": 188421
       },
       "metrics": {
         "stars": 138,
         "forks": 32,
-        "open_issues": 128,
+        "open_issues": 129,
         "created_at": "2024-09-16T18:29:09Z",
-        "pushed_at": "2026-12-09T18:58:22Z",
+        "pushed_at": "2026-12-09T19:12:42Z",
         "archived": false,
         "fork": false
       },
@@ -13605,14 +13549,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 78,
-        "tier": "A",
+        "passed": false,
+        "score": 44,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -13626,46 +13568,19 @@
         "ifc",
         "mcp"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run -i --rm aec-model-bridge"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx aec-model-bridge"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"aec-model-bridge\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--from\",\n        \"git+https://github.com/Sam-AEC/aec-model-bridge#subdirectory=packages/mcp-server-revit\",\n        \"aec-model-bridge\"\n      ],\n      \"env\": {\n        \"MCP_REVIT_MODE\": \"bridge\",\n        \"MCP_REVIT_WORKSPACE_DIR\": \"C:\\\\RevitProjects\",\n        \"MCP_REVIT_ALLOWED_DIRECTORIES\": \"C:\\\\RevitProjects\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"aec-model-bridge\": {\n      \"command\": \"C:\\\\path\\\\to\\\\aec-model-bridge\\\\.venv\\\\Scripts\\\\python.exe\",\n      \"args\": [\n        \"-m\",\n        \"revit_mcp_server.mcp_server\"\n      ],\n      \"env\": {\n        \"MCP_REVIT_MODE\": \"bridge\",\n        \"MCP_REVIT_WORKSPACE_DIR\": \"C:\\\\RevitProjects\",\n        \"MCP_REVIT_ALLOWED_DIRECTORIES\": \"C:\\\\RevitProjects\"\n      }\n    },\n    \"aec-model-bridge-revit-2026\": {\n      \"command\": \"C:\\\\path\\\\to\\\\aec-model-bridge\\\\.venv\\\\Scripts\\\\python.exe\",\n      \"args\": [\n        \"-m\",\n        \"revit_mcp_server.mcp_server\"\n      ],\n      \"env\": {\n        \"MCP_REVIT_MODE\": \"bridge\",\n        \"MCP_REVIT_HOST_VERSION\": \"2026\",\n        \"MCP_REVIT_WORKSPACE_DIR\": \"C:\\\\RevitProjects\",\n        \"MCP_REVIT_ALLOWED_DIRECTORIES\": \"C:\\\\RevitProjects\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -14687,7 +14602,7 @@
         "forks": 9,
         "open_issues": 1,
         "created_at": "2026-06-16T18:04:40Z",
-        "pushed_at": "2026-12-09T18:58:17Z",
+        "pushed_at": "2026-12-09T19:13:05Z",
         "archived": false,
         "fork": false
       },
@@ -14855,6 +14770,84 @@
       "install": {
         "commands": [],
         "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": 1306509662,
+      "slug": "infokom-ki--wazuh-mcp-server",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "INFOKOM-KI/Wazuh-MCP-Server",
+        "html_url": "https://github.com/INFOKOM-KI/Wazuh-MCP-Server",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "BSD-3-Clause",
+        "language": "Python",
+        "size_kb": 22472
+      },
+      "metrics": {
+        "stars": 110,
+        "forks": 29,
+        "open_issues": 0,
+        "created_at": "2026-07-20T10:55:49Z",
+        "pushed_at": "2026-12-09T19:09:46Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 74,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "other",
+      "tags": [
+        "ai-agents",
+        "blue-team",
+        "llm",
+        "mcp",
+        "mcp-server",
+        "security-automation",
+        "security-operations-center",
+        "security-tools"
+      ],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": false,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": true
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "pip",
+            "cmd": "pip install \"markitdown[pdf,docx,pptx,xlsx,xls,outlook]\""
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"blue-team-mcp\": {\n      \"command\": \"ssh\",\n      \"args\": [\n        \"-i\",\n        \"~/.ssh/id_ed25519\",\n        \"user@DEFENDER_HOST\",\n        \"mcp-server-blueteam\"\n      ],\n      \"transport\": \"stdio\"\n    }\n  }\n}"
+          }
+        ]
       },
       "tool_count": null,
       "i18n_status": {},
@@ -15582,14 +15575,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 80,
-        "tier": "A",
+        "passed": false,
+        "score": 46,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -15597,58 +15588,19 @@
         "mcp-server",
         "modelcontextprotocol"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add circleci-mcp-server -e CIRCLECI_TOKEN=your-circleci-token -- npx -y @circleci/mcp-server-circleci@latest"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add circleci-mcp-server -e CIRCLECI_TOKEN=your-circleci-token -e CIRCLECI_BASE_URL=https://circleci.com -- docker run --rm -i -e CIRCLECI_TOKEN -e CIRCLECI_BASE_URL circleci/mcp-server-circleci"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y @smithery/cli install @CircleCI-Public/mcp-server-circleci --client claude"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run --rm -p 8000:8000  -e start=remote  -e port=8000  -e REQUIRE_REQUEST_TOKEN=true  circleci/mcp-server-circleci"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"circleci-mcp-server\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@circleci/mcp-server-circleci@latest\"\n      ],\n      \"env\": {\n        \"CIRCLECI_TOKEN\": \"your-circleci-token\",\n        \"CIRCLECI_BASE_URL\": \"https://circleci.com\",\n        \"MAX_MCP_OUTPUT_LENGTH\": \"50000\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"circleci-mcp-server\": {\n      \"command\": \"docker\",\n      \"args\": [\n        \"run\",\n        \"--rm\",\n        \"-i\",\n        \"-e\",\n        \"CIRCLECI_TOKEN\",\n        \"-e\",\n        \"CIRCLECI_BASE_URL\",\n        \"-e\",\n        \"MAX_MCP_OUTPUT_LENGTH\",\n        \"circleci/mcp-server-circleci\"\n      ],\n      \"env\": {\n        \"CIRCLECI_TOKEN\": \"your-circleci-token\",\n        \"CIRCLECI_BASE_URL\": \"https://circleci.com\",\n        \"MAX_MCP_OUTPUT_LENGTH\": \"50000\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"inputs\": [\n    {\n      \"type\": \"promptString\",\n      \"id\": \"circleci-token\",\n      \"description\": \"CircleCI API Token\",\n      \"password\": true\n    },\n    {\n      \"type\": \"promptString\",\n      \"id\": \"circleci-base-url\",\n      \"description\": \"CircleCI Base URL\",\n      \"default\": \"https://circleci.com\"\n    }\n  ],\n  \"servers\": {\n    \"circleci-mcp-server\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@circleci/mcp-server-circleci@latest\"\n      ],\n      \"env\": {\n        \"CIRCLECI_TOKEN\": \"${input:circleci-token}\",\n        \"CIRCLECI_BASE_URL\": \"${input:circleci-base-url}\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -15717,6 +15669,67 @@
       "last_seen": "2026-12-09"
     },
     {
+      "id": 1455312287,
+      "slug": "tensorpass--aiconnect",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "tensorpass/aiconnect",
+        "html_url": "https://github.com/tensorpass/aiconnect",
+        "homepage": "https://tensorpass.app/docs",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "size_kb": 987
+      },
+      "metrics": {
+        "stars": 92,
+        "forks": 35,
+        "open_issues": 4,
+        "created_at": "2026-11-12T13:05:27Z",
+        "pushed_at": "2026-12-09T19:05:00Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": false,
+        "score": 47,
+        "tier": "C",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "browser",
+      "tags": [
+        "ai-chatbot",
+        "ai-sdk",
+        "ai-wallet",
+        "anthropic",
+        "browser-extension",
+        "byok",
+        "chatgpt",
+        "claude"
+      ],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-09"
+    },
+    {
       "id": 1102515745,
       "slug": "valtora--nojoin",
       "kind": "mcp-server",
@@ -15732,9 +15745,9 @@
       "metrics": {
         "stars": 90,
         "forks": 9,
-        "open_issues": 18,
+        "open_issues": 16,
         "created_at": "2025-11-23T15:50:22Z",
-        "pushed_at": "2026-12-09T18:16:55Z",
+        "pushed_at": "2026-12-09T19:12:57Z",
         "archived": false,
         "fork": false
       },
@@ -15875,9 +15888,9 @@
       "metrics": {
         "stars": 90,
         "forks": 10,
-        "open_issues": 119,
+        "open_issues": 120,
         "created_at": "2025-07-21T20:40:22Z",
-        "pushed_at": "2026-12-09T17:26:38Z",
+        "pushed_at": "2026-12-09T19:11:21Z",
         "archived": false,
         "fork": false
       },
@@ -15974,85 +15987,6 @@
       "last_seen": "2026-12-09"
     },
     {
-      "id": 1455312287,
-      "slug": "tensorpass--aiconnect",
-      "kind": "mcp-server",
-      "repo": {
-        "full_name": "tensorpass/aiconnect",
-        "html_url": "https://github.com/tensorpass/aiconnect",
-        "homepage": "https://tensorpass.app/docs",
-        "default_branch": "main",
-        "license": "Apache-2.0",
-        "language": "TypeScript",
-        "size_kb": 987
-      },
-      "metrics": {
-        "stars": 90,
-        "forks": 35,
-        "open_issues": 4,
-        "created_at": "2026-11-12T13:05:27Z",
-        "pushed_at": "2026-12-09T18:57:20Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": true,
-        "score": 75,
-        "tier": "A",
-        "reasons": [
-          "readme",
-          "active",
-          "substance",
-          "config"
-        ]
-      },
-      "category": "browser",
-      "tags": [
-        "ai-chatbot",
-        "ai-sdk",
-        "ai-wallet",
-        "anthropic",
-        "browser-extension",
-        "byok",
-        "chatgpt",
-        "claude"
-      ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
-      "transport": [
-        "http"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx @tensorpass/aiconnect site-key shop.example"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add tensorpass/aiconnect"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add https://tensorpass.app"
-          }
-        ],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-05",
-      "last_seen": "2026-12-09"
-    },
-    {
       "id": 253370253,
       "slug": "nirholas--agenti",
       "kind": "mcp-server",
@@ -16063,7 +15997,7 @@
         "default_branch": "main",
         "license": null,
         "language": "TypeScript",
-        "size_kb": 2584
+        "size_kb": 2599
       },
       "metrics": {
         "stars": 85,
@@ -16929,7 +16863,7 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
-        "size_kb": 4048
+        "size_kb": 4145
       },
       "metrics": {
         "stars": 73,
@@ -17063,14 +16997,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 72,
-        "tier": "A",
+        "passed": false,
+        "score": 44,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -17084,26 +17016,18 @@
         "ai-workflow",
         "autonomous-agents"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx -y atris aeo scan yoursite.com --vs competitor.com"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -17996,14 +17920,14 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
-        "size_kb": 5956
+        "size_kb": 5986
       },
       "metrics": {
         "stars": 60,
         "forks": 3,
-        "open_issues": 0,
+        "open_issues": 1,
         "created_at": "2026-05-24T08:49:18Z",
-        "pushed_at": "2026-12-09T18:58:14Z",
+        "pushed_at": "2026-12-09T19:04:17Z",
         "archived": false,
         "fork": false
       },
@@ -18069,14 +17993,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 76,
-        "tier": "A",
+        "passed": false,
+        "score": 42,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -18089,95 +18011,6 @@
         "codex",
         "cursor",
         "gemini-cli"
-      ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "windsurf",
-        "cli"
-      ],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [
-          {
-            "label": "uvx",
-            "cmd": "uvx sop-md validate [--json]                # Validate *.sop.md frontmatter & unit links"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx sop-md validate-graph [--json]          # Check DAG cycles, @mounts, extends:, run.yaml & dataflow contracts"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx sop-md activate --query \"release\" [--json]  # Match Master SOP, surface @mounts, Field Notes & routing gates"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx sop-md smell [--json]                   # Inspect read-time decayed routing states (--target / --limit)"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"sop-md\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"sop-md\",\n        \"mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09"
-    },
-    {
-      "id": 1472887141,
-      "slug": "seekskyworld--open-browser",
-      "kind": "ai-tool",
-      "repo": {
-        "full_name": "seekskyworld/open-browser",
-        "html_url": "https://github.com/seekskyworld/open-browser",
-        "homepage": "",
-        "default_branch": "main",
-        "license": "Apache-2.0",
-        "language": "JavaScript",
-        "size_kb": 8885
-      },
-      "metrics": {
-        "stars": 58,
-        "forks": 8,
-        "open_issues": 0,
-        "created_at": "2026-11-26T08:38:05Z",
-        "pushed_at": "2026-12-09T09:59:53Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 46,
-        "tier": "C",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "browser",
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "browser-automation",
-        "chromium",
-        "human-in-the-loop",
-        "mcp-server",
-        "model-context-protocol",
-        "multi-agent"
       ],
       "clients": [],
       "transport": [
@@ -18192,6 +18025,79 @@
       "install": {
         "commands": [],
         "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": 1472887141,
+      "slug": "seekskyworld--open-browser",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "seekskyworld/open-browser",
+        "html_url": "https://github.com/seekskyworld/open-browser",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "JavaScript",
+        "size_kb": 8885
+      },
+      "metrics": {
+        "stars": 58,
+        "forks": 8,
+        "open_issues": 0,
+        "created_at": "2026-11-26T08:38:05Z",
+        "pushed_at": "2026-12-09T19:02:03Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 80,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "browser",
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "browser-automation",
+        "chromium",
+        "human-in-the-loop",
+        "mcp-server",
+        "model-context-protocol",
+        "multi-agent"
+      ],
+      "clients": [
+        "cursor",
+        "cline",
+        "windsurf"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"open-browser\": {\n      \"command\": \"/Applications/open-browser.app/Contents/Resources/node/bin/node\",\n      \"args\": [\n        \"/Applications/open-browser.app/Contents/Resources/app/mcp.mjs\"\n      ]\n    }\n  }\n}"
+          }
+        ]
       },
       "tool_count": null,
       "i18n_status": {},
@@ -18302,7 +18208,7 @@
         "forks": 7,
         "open_issues": 1,
         "created_at": "2026-12-03T03:53:33Z",
-        "pushed_at": "2026-12-09T18:57:16Z",
+        "pushed_at": "2026-12-09T19:13:09Z",
         "archived": false,
         "fork": false
       },
@@ -19270,7 +19176,7 @@
         "forks": 1,
         "open_issues": 1,
         "created_at": "2026-10-06T09:06:45Z",
-        "pushed_at": "2026-12-09T18:58:42Z",
+        "pushed_at": "2026-12-09T19:12:20Z",
         "archived": false,
         "fork": false
       },
@@ -19960,7 +19866,7 @@
         "forks": 3,
         "open_issues": 0,
         "created_at": "2026-11-08T00:30:49Z",
-        "pushed_at": "2026-12-09T18:43:32Z",
+        "pushed_at": "2026-12-09T19:11:50Z",
         "archived": false,
         "fork": false
       },
@@ -20212,9 +20118,9 @@
       "metrics": {
         "stars": 47,
         "forks": 1,
-        "open_issues": 20,
+        "open_issues": 21,
         "created_at": "2026-12-02T21:16:18Z",
-        "pushed_at": "2026-12-09T18:41:11Z",
+        "pushed_at": "2026-12-09T19:05:37Z",
         "archived": false,
         "fork": false
       },
@@ -20732,9 +20638,9 @@
       "metrics": {
         "stars": 45,
         "forks": 10,
-        "open_issues": 6,
+        "open_issues": 5,
         "created_at": "2026-05-01T00:06:42Z",
-        "pushed_at": "2026-12-09T18:52:58Z",
+        "pushed_at": "2026-12-09T19:10:36Z",
         "archived": false,
         "fork": false
       },
@@ -20849,14 +20755,14 @@
         "default_branch": "main",
         "license": null,
         "language": "TypeScript",
-        "size_kb": 1022637
+        "size_kb": 1023177
       },
       "metrics": {
         "stars": 44,
         "forks": 11,
         "open_issues": 7,
         "created_at": "2026-01-07T04:25:20Z",
-        "pushed_at": "2026-12-09T18:04:32Z",
+        "pushed_at": "2026-12-09T19:05:46Z",
         "archived": false,
         "fork": false
       },
@@ -21376,7 +21282,7 @@
         "forks": 8,
         "open_issues": 0,
         "created_at": "2026-11-13T00:33:41Z",
-        "pushed_at": "2026-12-08T16:53:37Z",
+        "pushed_at": "2026-12-09T19:04:47Z",
         "archived": false,
         "fork": false
       },
@@ -21710,6 +21616,77 @@
       "last_seen": "2026-12-09"
     },
     {
+      "id": 1415754681,
+      "slug": "laaielichter--reverseport",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "laaielichter/Reverseport",
+        "html_url": "https://github.com/laaielichter/Reverseport",
+        "homepage": "https://laaielichter.github.io/Reverseport/",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "TypeScript",
+        "size_kb": 29263
+      },
+      "metrics": {
+        "stars": 40,
+        "forks": 18,
+        "open_issues": 21,
+        "created_at": "2026-10-12T15:00:35Z",
+        "pushed_at": "2026-12-09T19:09:58Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 73,
+        "tier": "C",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "dev-tools",
+      "tags": [
+        "agent-skills",
+        "ai-agents",
+        "binary-analysis",
+        "claude-code",
+        "claude-code-plugin",
+        "decompiler",
+        "game-development",
+        "gdscript"
+      ],
+      "clients": [
+        "cursor",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx reverseport setup"
+          }
+        ],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-09"
+    },
+    {
       "id": 1484064332,
       "slug": "0xtaoz--brain-recall",
       "kind": "ai-tool",
@@ -21769,67 +21746,6 @@
       "i18n_status": {},
       "first_seen": "2026-12-06",
       "last_seen": "2026-12-08"
-    },
-    {
-      "id": 1415754681,
-      "slug": "laaielichter--reverseport",
-      "kind": "mcp-server",
-      "repo": {
-        "full_name": "laaielichter/Reverseport",
-        "html_url": "https://github.com/laaielichter/Reverseport",
-        "homepage": "https://laaielichter.github.io/Reverseport/",
-        "default_branch": "main",
-        "license": "MIT",
-        "language": "TypeScript",
-        "size_kb": 29260
-      },
-      "metrics": {
-        "stars": 39,
-        "forks": 18,
-        "open_issues": 22,
-        "created_at": "2026-10-12T15:00:35Z",
-        "pushed_at": "2026-12-09T17:50:38Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 45,
-        "tier": "C",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "dev-tools",
-      "tags": [
-        "agent-skills",
-        "ai-agents",
-        "binary-analysis",
-        "claude-code",
-        "claude-code-plugin",
-        "decompiler",
-        "game-development",
-        "gdscript"
-      ],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-05",
-      "last_seen": "2026-12-09"
     },
     {
       "id": 910456060,
@@ -22050,6 +21966,90 @@
         "configs": []
       },
       "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": 1127946302,
+      "slug": "nirholas--ucai",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "nirholas/UCAI",
+        "html_url": "https://github.com/nirholas/UCAI",
+        "homepage": "",
+        "default_branch": "main",
+        "license": null,
+        "language": "Python",
+        "size_kb": 3138
+      },
+      "metrics": {
+        "stars": 38,
+        "forks": 11,
+        "open_issues": 0,
+        "created_at": "2026-01-04T22:31:46Z",
+        "pushed_at": "2026-12-09T18:04:03Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 75,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "dev-tools",
+      "tags": [
+        "abi",
+        "claude-code-plugin",
+        "evm",
+        "mcp-server",
+        "model-context-protocol",
+        "python",
+        "smart-contracts",
+        "web3"
+      ],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "cli"
+      ],
+      "transport": [
+        "stdio",
+        "http"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "pip",
+            "cmd": "pip install abi-to-mcp"
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"uniswap\": {\n      \"command\": \"python\",\n      \"args\": [\n        \"/Users/YOU/uniswap-server/server.py\"\n      ],\n      \"env\": {\n        \"RPC_URL\": \"https://eth.llamarpc.com\"\n      }\n    }\n  }\n}"
+          },
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"ucai\": {\n      \"type\": \"http\",\n      \"url\": \"https://modelcontextprotocol.name/mcp/ucai\"\n    }\n  }\n}"
+          }
+        ]
+      },
+      "tool_count": 3,
       "i18n_status": {},
       "first_seen": "2026-12-09",
       "last_seen": "2026-12-09"
@@ -22474,21 +22474,21 @@
         "default_branch": "main",
         "license": null,
         "language": "TypeScript",
-        "size_kb": 1930
+        "size_kb": 2091
       },
       "metrics": {
         "stars": 35,
         "forks": 6,
         "open_issues": 0,
         "created_at": "2026-01-17T16:52:20Z",
-        "pushed_at": "2026-12-06T05:05:43Z",
+        "pushed_at": "2026-12-09T18:04:14Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
         "score": 75,
-        "tier": "B",
+        "tier": "A",
         "reasons": [
           "readme",
           "active",
@@ -22552,7 +22552,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-09"
     },
     {
       "id": 1449637547,
@@ -22803,9 +22803,9 @@
       "metrics": {
         "stars": 34,
         "forks": 9,
-        "open_issues": 7,
+        "open_issues": 8,
         "created_at": "2026-03-03T18:13:26Z",
-        "pushed_at": "2026-12-09T18:58:09Z",
+        "pushed_at": "2026-12-09T19:12:09Z",
         "archived": false,
         "fork": false
       },
@@ -23056,21 +23056,21 @@
         "default_branch": "master",
         "license": "MIT",
         "language": "Rust",
-        "size_kb": 6638
+        "size_kb": 7017
       },
       "metrics": {
-        "stars": 33,
+        "stars": 34,
         "forks": 9,
-        "open_issues": 13,
+        "open_issues": 18,
         "created_at": "2026-03-14T10:15:58Z",
-        "pushed_at": "2026-12-05T16:22:27Z",
+        "pushed_at": "2026-12-09T18:05:19Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
-        "score": 70,
-        "tier": "B",
+        "score": 71,
+        "tier": "C",
         "reasons": [
           "readme",
           "active",
@@ -23138,7 +23138,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-05",
-      "last_seen": "2026-12-05"
+      "last_seen": "2026-12-09"
     },
     {
       "id": 1385624519,
@@ -23363,21 +23363,21 @@
         "default_branch": "main",
         "license": null,
         "language": "TypeScript",
-        "size_kb": 10839
+        "size_kb": 10869
       },
       "metrics": {
         "stars": 33,
         "forks": 8,
-        "open_issues": 2,
+        "open_issues": 1,
         "created_at": "2026-01-22T13:37:16Z",
-        "pushed_at": "2026-12-06T04:20:43Z",
+        "pushed_at": "2026-12-09T18:04:10Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
         "score": 74,
-        "tier": "B",
+        "tier": "A",
         "reasons": [
           "readme",
           "active",
@@ -23432,7 +23432,7 @@
       "tool_count": 3,
       "i18n_status": {},
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-09"
     },
     {
       "id": 1359008684,
@@ -23725,21 +23725,21 @@
         "default_branch": "main",
         "license": null,
         "language": "TypeScript",
-        "size_kb": 1280
+        "size_kb": 1426
       },
       "metrics": {
         "stars": 32,
         "forks": 4,
         "open_issues": 0,
         "created_at": "2026-01-09T05:33:57Z",
-        "pushed_at": "2026-12-06T05:25:35Z",
+        "pushed_at": "2026-12-09T18:04:11Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
         "score": 66,
-        "tier": "B",
+        "tier": "C",
         "reasons": [
           "readme",
           "active",
@@ -23784,7 +23784,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-09"
     },
     {
       "id": 1164657235,
@@ -24259,6 +24259,84 @@
       "last_seen": "2026-12-09"
     },
     {
+      "id": 1205561997,
+      "slug": "nirholas--kol-quest",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "nirholas/kol-quest",
+        "html_url": "https://github.com/nirholas/kol-quest",
+        "homepage": "https://kol.quest",
+        "default_branch": "main",
+        "license": null,
+        "language": "TypeScript",
+        "size_kb": 77718
+      },
+      "metrics": {
+        "stars": 31,
+        "forks": 5,
+        "open_issues": 0,
+        "created_at": "2026-04-09T04:32:22Z",
+        "pushed_at": "2026-12-09T18:04:15Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 74,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "dev-tools",
+      "tags": [
+        "bsc",
+        "claude-code-plugin",
+        "kol",
+        "mcp-server",
+        "smart-money",
+        "solana",
+        "typescript",
+        "wallet-tracker"
+      ],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": true
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx playwright install chromium"
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"kolquest\": {\n      \"command\": \"bun\",\n      \"args\": [\n        \"mcp/index.ts\"\n      ],\n      \"cwd\": \"/path/to/kol-quest\"\n    }\n  }\n}"
+          }
+        ]
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
       "id": 1142234153,
       "slug": "nirholas--boosty",
       "kind": "mcp-server",
@@ -24651,21 +24729,21 @@
         "default_branch": "main",
         "license": null,
         "language": "HTML",
-        "size_kb": 1581
+        "size_kb": 1586
       },
       "metrics": {
         "stars": 29,
         "forks": 5,
         "open_issues": 0,
         "created_at": "2026-01-19T13:45:13Z",
-        "pushed_at": "2026-12-06T04:46:52Z",
+        "pushed_at": "2026-12-09T18:04:11Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
         "score": 74,
-        "tier": "B",
+        "tier": "A",
         "reasons": [
           "readme",
           "active",
@@ -24739,7 +24817,7 @@
       "tool_count": 6,
       "i18n_status": {},
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-06"
+      "last_seen": "2026-12-09"
     },
     {
       "id": 1148531699,
@@ -24964,21 +25042,21 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
-        "size_kb": 1850
+        "size_kb": 1926
       },
       "metrics": {
         "stars": 28,
         "forks": 38,
         "open_issues": 3,
         "created_at": "2026-05-22T10:58:31Z",
-        "pushed_at": "2026-12-05T13:46:13Z",
+        "pushed_at": "2026-12-09T17:59:16Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
         "score": 75,
-        "tier": "B",
+        "tier": "A",
         "reasons": [
           "readme",
           "active",
@@ -25049,7 +25127,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-05",
-      "last_seen": "2026-12-05"
+      "last_seen": "2026-12-09"
     },
     {
       "id": 1449349521,
@@ -25123,7 +25201,7 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Rust",
-        "size_kb": 25074
+        "size_kb": 25645
       },
       "metrics": {
         "stars": 28,
@@ -25250,9 +25328,9 @@
       "metrics": {
         "stars": 28,
         "forks": 1,
-        "open_issues": 5,
+        "open_issues": 4,
         "created_at": "2026-11-10T17:37:16Z",
-        "pushed_at": "2026-12-09T18:53:17Z",
+        "pushed_at": "2026-12-09T18:59:56Z",
         "archived": false,
         "fork": false
       },
@@ -25607,7 +25685,7 @@
         "forks": 0,
         "open_issues": 13,
         "created_at": "2026-07-07T23:08:23Z",
-        "pushed_at": "2026-12-09T18:12:50Z",
+        "pushed_at": "2026-12-09T19:13:35Z",
         "archived": false,
         "fork": false
       },
@@ -27107,7 +27185,7 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "JavaScript",
-        "size_kb": 20517
+        "size_kb": 23058
       },
       "metrics": {
         "stars": 21,
@@ -27645,14 +27723,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 71,
-        "tier": "A",
+        "passed": false,
+        "score": 39,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -27666,47 +27742,19 @@
         "google-ads",
         "linkedin-ads"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx -y @synterai/mcp-server@1.4.9 --help"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http synter-ads https://mcp.synterai.com"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add synter -- npx -y @synterai/mcp-server@1.4.9 --toolset ad-ops --read-only"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y @synterai/mcp-server@1.4.9"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"synter\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@synterai/mcp-server@1.4.9\"\n      ],\n      \"env\": {\n        \"SYNTER_API_KEY\": \"${SYNTER_API_KEY}\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -28059,14 +28107,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 77,
-        "tier": "A",
+        "passed": false,
+        "score": 43,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -28080,35 +28126,19 @@
         "copilot",
         "fastify"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cline",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker compose up -d"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"adaptive-gateway\": {\n      \"command\": \"node\",\n      \"args\": [\n        \"/path/to/gateway/scripts/mcp-stdio.mjs\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -28458,9 +28488,9 @@
       "metrics": {
         "stars": 16,
         "forks": 0,
-        "open_issues": 68,
+        "open_issues": 69,
         "created_at": "2026-11-15T16:04:21Z",
-        "pushed_at": "2026-12-09T18:56:26Z",
+        "pushed_at": "2026-12-09T19:12:59Z",
         "archived": false,
         "fork": false
       },
@@ -29212,17 +29242,19 @@
         "forks": 1,
         "open_issues": 4,
         "created_at": "2026-11-10T18:36:10Z",
-        "pushed_at": "2026-12-09T18:41:20Z",
+        "pushed_at": "2026-12-09T19:07:18Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": false,
-        "score": 40,
-        "tier": "C",
+        "passed": true,
+        "score": 68,
+        "tier": "A",
         "reasons": [
+          "readme",
           "active",
-          "substance"
+          "substance",
+          "config"
         ]
       },
       "category": "data",
@@ -29236,18 +29268,27 @@
         "robinhood-chain",
         "rwa"
       ],
-      "clients": [],
+      "clients": [
+        "cursor",
+        "vscode",
+        "cli"
+      ],
       "transport": [
-        "stdio"
+        "http"
       ],
       "security": {
         "needs_api_key": null,
         "runs_local": null,
-        "network_access": null,
+        "network_access": true,
         "needs_root": false
       },
       "install": {
-        "commands": [],
+        "commands": [
+          {
+            "label": "claude",
+            "cmd": "claude mcp add --transport http proofofstock https://proofofstock.com/mcp"
+          }
+        ],
         "configs": []
       },
       "tool_count": null,
@@ -29662,63 +29703,34 @@
         "forks": 2,
         "open_issues": 0,
         "created_at": "2026-11-14T07:22:52Z",
-        "pushed_at": "2026-12-09T18:58:01Z",
+        "pushed_at": "2026-12-09T19:04:22Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 76,
-        "tier": "A",
+        "passed": false,
+        "score": 42,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "browser",
       "tags": [],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx -y agent-customs check https://sunny.example/.well-known/agent.json https://shady.example/mcp.json ./saved-network"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y agent-customs check $(cat urls.txt)"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add agent-customs -- npx -y agent-customs mcp"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx agent-customs check"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"agent-customs\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"agent-customs\",\n        \"mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -29736,14 +29748,14 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "TypeScript",
-        "size_kb": 15596
+        "size_kb": 15595
       },
       "metrics": {
         "stars": 13,
         "forks": 0,
-        "open_issues": 15,
+        "open_issues": 14,
         "created_at": "2026-11-16T15:10:25Z",
-        "pushed_at": "2026-12-09T18:10:31Z",
+        "pushed_at": "2026-12-09T19:06:05Z",
         "archived": false,
         "fork": false
       },
@@ -29865,7 +29877,7 @@
         "forks": 5,
         "open_issues": 8,
         "created_at": "2026-11-14T16:48:58Z",
-        "pushed_at": "2026-12-09T13:03:45Z",
+        "pushed_at": "2026-12-09T19:10:22Z",
         "archived": false,
         "fork": false
       },
@@ -32290,7 +32302,7 @@
         "default_branch": "main",
         "license": "BlueOak-1.0.0",
         "language": "TypeScript",
-        "size_kb": 5833
+        "size_kb": 5805
       },
       "metrics": {
         "stars": 5,
@@ -33124,9 +33136,9 @@
       "metrics": {
         "stars": 3,
         "forks": 0,
-        "open_issues": 20,
+        "open_issues": 24,
         "created_at": "2026-12-05T20:57:17Z",
-        "pushed_at": "2026-12-09T18:51:53Z",
+        "pushed_at": "2026-12-09T19:07:38Z",
         "archived": false,
         "fork": false
       },

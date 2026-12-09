@@ -1,17 +1,17 @@
 {
   "slug": "proofofstock--proof-of-stock",
   "lang": "ko",
-  "generated_at": "2026-12-09T18:49:44.383Z",
+  "generated_at": "2026-12-09T19:19:07.952Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "fa1405fcf7e168d01adb7f9ec5f8bf484decf3f4",
-  "one_liner": "AI 에이전트의 가짜 토큰 주식 매수를 막음",
-  "problem": "누구나 1분 만에 'NVIDIA' 토큰을 배포할 수 있어, 이름으로 매수하는 에이전트는 먼저 찾은 것을 사게 된다.",
+  "readme_sha": "92a1361d448a0df66b46df434296810816f6f754",
+  "one_liner": "AI 에이전트가 가짜 주식 토큰 매수 전 검증",
+  "problem": "누구나 1분이면 'NVIDIA'라는 토큰을 배포할 수 있어, 이름으로 매수하는 에이전트는 먼저 발견한 토큰을 사게 된다. 이것이 없으면 서명 전에 토큰 진위, 견적, 한도를 확인할 수 없다.",
   "features": [
-    "발행사 공식 컨트랙트 확인",
-    "전송 규칙과 시험 매수 확인",
-    "무료 MCP 서버, 키 불필요"
+    "발행사 공식 목록 대조",
+    "풀 견적과 드라이런",
+    "에이전트 내 지출 한도"
   ],
-  "source_quote": "The issuer's own contract, its transfer rules, and a trial buy that shows what would really arrive.",
+  "source_quote": "We prove the token, quote your size, dry-run the swap and hold your limits, before anything is signed.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

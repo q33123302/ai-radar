@@ -1,15 +1,15 @@
 {
   "slug": "valtora--nojoin",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:36:42.961Z",
+  "generated_at": "2026-12-09T19:19:00.983Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "20289be5a1157cc34cfec95bb26c53ea557c18a4",
-  "one_liner": "浏览器录制会议并在本地硬件转写，无需机器人入会",
-  "problem": "没有它，要么让机器人加入通话，要么把会议音频交给第三方云端转写服务。",
+  "readme_sha": "75a8c33e046ee9950411676ddd1416c9d18a0429",
+  "one_liner": "浏览器录制会议并在自有硬件转写，无需机器人入会。",
+  "problem": "没有它，会议记录可能依赖入会机器人或外部转写服务，记录也难被助手检索编辑。",
   "features": [
-    "浏览器直录 Meet/Teams/Zoom",
-    "本地硬件转写，音频不外流",
-    "助手经 MCP 读写会议库"
+    "浏览器录制三类会议",
+    "自有硬件转写并留存音频",
+    "MCP让助手读写会议库"
   ],
   "source_quote": "Nojoin records your Meet, Teams and Zoom calls from the browser and transcribes them on your own hardware, so no bot joins the call and the audio stays with you.",
   "quality": {
