@@ -3,9 +3,9 @@
   "generated_at": "2026-12-09T19:04:18.470Z",
   "counts": {
     "total": 488,
-    "tier_a": 98,
+    "tier_a": 99,
     "tier_b": 91,
-    "pending": 299
+    "pending": 298
   },
   "projects": [
     {
@@ -161,7 +161,7 @@
           "substance"
         ]
       },
-      "category": "other",
+      "category": "search",
       "tags": [
         "llm",
         "mcp",
@@ -5961,11 +5961,12 @@
         "fork": false
       },
       "gate": {
-        "passed": false,
+        "passed": true,
         "score": 45,
-        "tier": "C",
+        "tier": "A",
         "reasons": [
-          "active"
+          "active",
+          "probed"
         ]
       },
       "category": "agent",
