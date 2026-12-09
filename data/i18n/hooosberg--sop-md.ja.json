@@ -1,15 +1,15 @@
 {
   "slug": "hooosberg--sop-md",
   "lang": "ja",
-  "generated_at": "2026-12-09T18:39:46.357Z",
+  "generated_at": "2026-12-09T19:04:07.895Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "868e0b596877ffa0337e766d842a91c39ab388b4",
-  "one_liner": "マルチステップ AI エージェント向けの平文ワークフロー契約と有界ルーティング仕様",
-  "problem": "複数ステップ・複数セッション・複数プロジェクトにまたがる操作では、ステップ契約とガードレールがずれ、不可逆な操作に人手承認の停止点がなく、進捗とブロッカーが失われ、一時的な外部エンドポイント状態が静的な手順ファイルを汚染し得る。",
+  "readme_sha": "954e0f5141810401b20896a8f13c9a5166bd1750",
+  "one_liner": "マルチステップAIエージェント運用のためのプレーンテキスト作業契約。",
+  "problem": "これがないと、手順契約とガードレールがフォルダ間に散在し、不可逆操作の明示的な承認停止や複数日タスクの進捗・障害の追跡が失われる。",
   "features": [
-    "3つの Git ネイティブな平文成果物",
-    "依存なし Python CLI",
-    "半減期ルーティングと実行チェックポイント"
+    "順序付き単位とゲートの主SOP",
+    "セッション跨ぎの実行チェックポイント",
+    "trails.logの半減期ルーティング"
   ],
   "source_quote": "A Plain-Text Workflow Contract and Bounded Routing Specification for Multi-Step AI Agent Operations",
   "quality": {

@@ -1,0 +1,19 @@
+{
+  "slug": "jfarcand--mirroir-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-09T19:03:52.789Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "12871a4d39152ba702e4b77317cd3aa72898401d",
+  "one_liner": "任意のMCPエージェントがmacOS iPhoneミラーリング経由で実機iPhoneを操作。スマホ側のインストールは不要。",
+  "problem": "これがないと、エージェントは実機iPhoneのアプリをタップ・入力・スワイプ・読み取りできず、作業は手動のままです。",
+  "features": [
+    "タップ・入力・スワイプ・読取",
+    "iPhone側はインストール不要",
+    "送信などは確認を待つ"
+  ],
+  "source_quote": "Claude, Codex, Cursor or any MCP agent taps, types, swipes and reads your iPhone through macOS iPhone Mirroring, with the apps already signed in on it. Nothing to install on the phone.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

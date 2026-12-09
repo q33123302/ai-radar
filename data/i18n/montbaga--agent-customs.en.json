@@ -1,15 +1,15 @@
 {
   "slug": "montbaga--agent-customs",
   "lang": "en",
-  "generated_at": "2026-12-09T06:31:40.677Z",
+  "generated_at": "2026-12-09T19:04:18.411Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "bc57c8d2b57a5fc439ac3fe262cb05c99a6196ec",
-  "one_liner": "Safety checks for AI agents from other websites.",
-  "problem": "A partner site's assistant can run in your browser and read your request, while the consent card shows only its name and address, not its instructions.",
+  "readme_sha": "b783eb4c611a9f4c180c791208b59628123799df",
+  "one_liner": "Safety checks that stamp external AI agents Cleared, Held or Denied.",
+  "problem": "Without it, partner agents run in your browser on your API key, and hidden instructions or silent changes go unnoticed.",
   "features": [
-    "Inspect A2A and MCP",
-    "Stamp Cleared/Held/Denied",
-    "Three runtime locks"
+    "Inspects A2A cards and MCP servers",
+    "Stamps Cleared, Held or Denied",
+    "Runtime locks guard the site"
   ],
   "source_quote": "Agent Customs is passport control for those partners.",
   "quality": {

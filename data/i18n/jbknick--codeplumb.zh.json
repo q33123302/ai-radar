@@ -1,17 +1,17 @@
 {
   "slug": "jbknick--codeplumb",
   "lang": "zh",
-  "generated_at": "2026-12-09T18:39:52.181Z",
+  "generated_at": "2026-12-09T19:04:13.409Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "130a7a50355cc6a3ffa9bfc028704e972c6ec86b",
-  "one_liner": "本地代码库健康工具：查重复代码、追踪改动影响、拦截越界导入",
-  "problem": "没有它，编码代理容易重复实现已有逻辑，一次改动的多跳下游影响难以看清，跨架构边界的导入也会在合并前被漏掉。",
+  "readme_sha": "66eafa7109d0f894dfd5c30a8e742fe801ea01d7",
+  "one_liner": "本地检测重复代码、变更波及与架构越界",
+  "problem": "没有它，代理重写的重复代码、跨仓库的多跳影响和越界导入，往往要等到合并之后才会暴露。",
   "features": [
-    "四层近似重复代码检测",
-    "多跳改动影响范围追踪",
-    "架构边界违规导入拦截"
+    "四级重复代码检测",
+    "多跳变更影响追踪",
+    "跨架构边界导入告警"
   ],
-  "source_quote": "CodePlumb is a local tool for monorepos and multi-repo projects.",
+  "source_quote": "Keep your codebase healthy while agents write the code: find duplicated code, see what a change breaks, and catch boundary violations.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

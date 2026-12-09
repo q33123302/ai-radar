@@ -1,0 +1,19 @@
+{
+  "slug": "renefichtmueller--adaptive-llm-gateway",
+  "lang": "zh",
+  "generated_at": "2026-12-09T19:04:12.887Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "80449f1a4bcd6dd13457e61a65d2a438c083d106",
+  "one_liner": "把多份AI订阅整合成一个OpenAI/Anthropic兼容API",
+  "problem": "没有它，每个IDE插件和agent框架都要各自接入，而现有网关都假设你按token付费，订阅额度也无法统一查看。",
+  "features": [
+    "提示注入与PII脱敏防护",
+    "统一订阅额度钱包",
+    "MCP服务器模式"
+  ],
+  "source_quote": "It auto-discovers everything installed on your machine, wraps each subscription CLI as a local HTTP bridge, exposes one OpenAI- and Anthropic-compatible URL, and adds a security + savings layer on top that no other gateway has:",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

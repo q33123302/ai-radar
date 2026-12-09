@@ -1,0 +1,19 @@
+{
+  "slug": "sam-aec--aec-model-bridge",
+  "lang": "zh",
+  "generated_at": "2026-12-09T19:03:51.108Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1e9146c0e9a9b7607eb99d325e597022decaf69f",
+  "one_liner": "让 AI 读取打开的 Revit 模型，改动须经人工批准",
+  "problem": "没有它，BIM 协调人员只能手动检查模型质量、逐项准备参数修改，AI 也没有安全读取打开模型的途径。",
+  "features": [
+    "读取模型即时返回",
+    "改动须人工批准执行",
+    "执行留凭据可回滚"
+  ],
+  "source_quote": "AI assistants use it to read your open model and propose edits.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

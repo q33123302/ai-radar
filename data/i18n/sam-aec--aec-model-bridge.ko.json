@@ -1,0 +1,19 @@
+{
+  "slug": "sam-aec--aec-model-bridge",
+  "lang": "ko",
+  "generated_at": "2026-12-09T19:03:51.109Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1e9146c0e9a9b7607eb99d325e597022decaf69f",
+  "one_liner": "AI가 열린 Revit 모델을 읽고, 변경은 승인 후 적용",
+  "problem": "이것이 없으면 BIM 코디네이터가 모델 품질 확인과 파라미터 수정 준비를 수작업으로 해야 하며, AI가 열린 모델을 안전하게 읽을 방법도 없다.",
+  "features": [
+    "읽기는 즉시 실행",
+    "쓰기는 승인 필요",
+    "실행 계획은 증빙 남김"
+  ],
+  "source_quote": "AI assistants use it to read your open model and propose edits.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

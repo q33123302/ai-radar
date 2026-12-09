@@ -1,17 +1,17 @@
 {
   "slug": "chromedevtools--chrome-devtools-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-09T18:07:44.978Z",
+  "generated_at": "2026-12-09T19:03:28.550Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4773311660fb50ecb540a6cfbc09b3a9e808c9ca",
-  "one_liner": "コーディングエージェントが実Chromeを操作・検査し、自動化とデバッグ、性能分析を可能にする",
-  "problem": "これがないと、コーディングエージェントは起動中のChromeを操作できず、自動化や深いデバッグ、性能分析は手作業になる。",
+  "readme_sha": "5860e9ae5dc6c25549e64b470ef70d6e34f28f79",
+  "one_liner": "コーディングエージェントがChromeを制御・検査",
+  "problem": "これがないと、コーディングエージェントは実際のChromeを制御・検査できず、デバッグや性能分析は手作業になる。",
   "features": [
-    "トレースから性能を分析",
-    "通信・画面・コンソールを確認",
-    "Puppeteerによる堅牢な自動化"
+    "トレースで性能を分析",
+    "通信とコンソールを調査",
+    "Puppeteerで確実に自動化"
   ],
-  "source_quote": "control and inspect a live Chrome browser",
+  "source_quote": "Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot)\ncontrol and inspect a live Chrome browser.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

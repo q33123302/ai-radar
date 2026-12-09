@@ -1,0 +1,19 @@
+{
+  "slug": "atrislabs--atris",
+  "lang": "zh",
+  "generated_at": "2026-12-09T19:04:00.267Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3e1df3e42718984701747df4b8af0fcb8671ab43",
+  "one_liner": "把任意仓库变成 AI 代理可实际操作的工作空间",
+  "problem": "没有它，编码代理跨会话没有共享上下文，任务与日志无处沉淀，工作是否完成只能靠承诺而非真实验证。",
+  "features": [
+    "仓库内持久共享记忆",
+    "plan→do→review 闭环",
+    "任务、日志与真实验证"
+  ],
+  "source_quote": "It turns any repo into a workspace an agent can actually operate: shared context it reads before it acts, a `plan -> do -> review` loop, durable tasks and daily logs, and verification that ends work on a real check instead of a promise.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

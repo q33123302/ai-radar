@@ -1,0 +1,19 @@
+{
+  "slug": "atrislabs--atris",
+  "lang": "ja",
+  "generated_at": "2026-12-09T19:04:00.267Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3e1df3e42718984701747df4b8af0fcb8671ab43",
+  "one_liner": "任意のリポジトリをAIエージェントの作業空間に変える",
+  "problem": "これがないと、コーディングエージェントはセッションをまたぐ共有コンテキストを持てず、タスクやログも残らず、完了は約束だけで検証されない。",
+  "features": [
+    "リポジトリ内の共有メモリ",
+    "plan→do→review ループ",
+    "タスク・日誌・検証"
+  ],
+  "source_quote": "It turns any repo into a workspace an agent can actually operate: shared context it reads before it acts, a `plan -> do -> review` loop, durable tasks and daily logs, and verification that ends work on a real check instead of a promise.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

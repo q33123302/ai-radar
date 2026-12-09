@@ -1,17 +1,17 @@
 {
   "slug": "jbknick--codeplumb",
   "lang": "ja",
-  "generated_at": "2026-12-09T18:39:52.182Z",
+  "generated_at": "2026-12-09T19:04:13.409Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "130a7a50355cc6a3ffa9bfc028704e972c6ec86b",
-  "one_liner": "ローカルなコードベース健全性ツール：重複検出・変更影響追跡・境界違反検出",
-  "problem": "これがないと、コーディングエージェントは既存コードを再利用せず書き直し、変更の多段の影響を把握できず、アーキテクチャ境界を越える import がマージ前に見逃される。",
+  "readme_sha": "66eafa7109d0f894dfd5c30a8e742fe801ea01d7",
+  "one_liner": "重複コード・変更影響・境界違反をローカル検出",
+  "problem": "これがないと、エージェントが書き直した重複コードや多段の影響範囲、境界を越えた import はマージ後にしか気づけない。",
   "features": [
-    "4段階の近似重複検出",
+    "4段階の重複検出",
     "多段の変更影響追跡",
-    "境界違反の検出"
+    "境界違反の指摘"
   ],
-  "source_quote": "CodePlumb is a local tool for monorepos and multi-repo projects.",
+  "source_quote": "Keep your codebase healthy while agents write the code: find duplicated code, see what a change breaks, and catch boundary violations.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

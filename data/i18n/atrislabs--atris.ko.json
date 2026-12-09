@@ -1,0 +1,19 @@
+{
+  "slug": "atrislabs--atris",
+  "lang": "ko",
+  "generated_at": "2026-12-09T19:04:00.267Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3e1df3e42718984701747df4b8af0fcb8671ab43",
+  "one_liner": "모든 저장소를 AI 에이전트가 운영하는 작업 공간으로",
+  "problem": "이것이 없으면 코딩 에이전트는 세션 간 공유 컨텍스트를 잃고, 작업과 로그를 남길 곳이 없으며, 완료를 약속이 아닌 실제 검증으로 끝내지 못한다.",
+  "features": [
+    "저장소 파일 공유 메모리",
+    "plan→do→review 루프",
+    "작업·로그·검증"
+  ],
+  "source_quote": "It turns any repo into a workspace an agent can actually operate: shared context it reads before it acts, a `plan -> do -> review` loop, durable tasks and daily logs, and verification that ends work on a real check instead of a promise.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

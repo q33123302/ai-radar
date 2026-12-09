@@ -1,17 +1,17 @@
 {
   "slug": "chromedevtools--chrome-devtools-mcp",
   "lang": "en",
-  "generated_at": "2026-12-09T18:07:44.977Z",
+  "generated_at": "2026-12-09T19:03:28.550Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4773311660fb50ecb540a6cfbc09b3a9e808c9ca",
-  "one_liner": "Lets coding agents control and inspect a live Chrome browser for automation, debugging, and performance analysis",
-  "problem": "Without it, a coding agent cannot drive a live Chrome instance, so automation, in-depth debugging, and performance analysis fall back to manual work.",
+  "readme_sha": "5860e9ae5dc6c25549e64b470ef70d6e34f28f79",
+  "one_liner": "Lets coding agents control and inspect a live Chrome browser",
+  "problem": "Without it, a coding agent cannot directly control or inspect a live Chrome browser, so debugging and performance analysis have to be done by hand.",
   "features": [
-    "Trace-based performance insights",
-    "Network, screenshot and console checks",
+    "Traces for performance insights",
+    "Network, console, screenshots",
     "Reliable Puppeteer automation"
   ],
-  "source_quote": "control and inspect a live Chrome browser",
+  "source_quote": "Chrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot)\ncontrol and inspect a live Chrome browser.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

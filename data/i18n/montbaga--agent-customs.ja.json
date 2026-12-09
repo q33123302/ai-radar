@@ -1,15 +1,15 @@
 {
   "slug": "montbaga--agent-customs",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:31:40.677Z",
+  "generated_at": "2026-12-09T19:04:18.411Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "bc57c8d2b57a5fc439ac3fe262cb05c99a6196ec",
-  "one_liner": "外部AIエージェントを実行前に審査し、許可・保留・拒否",
-  "problem": "他サイトのAIアシスタントがブラウザ内で動き、依頼を読む可能性がある。同意カードには名前と住所しか出ず、指示は見えない。",
+  "readme_sha": "b783eb4c611a9f4c180c791208b59628123799df",
+  "one_liner": "外部サイトのAIエージェントを審査し、許可・保留・拒否を判定。",
+  "problem": "なければ、提携エージェントがあなたのブラウザとAPIキーで動作し、隠れた指示や無断変更に気づけない。",
   "features": [
     "A2AカードとMCPを検査",
     "許可・保留・拒否を判定",
-    "実行時ロックを維持"
+    "実行時の3つのロック"
   ],
   "source_quote": "Agent Customs is passport control for those partners.",
   "quality": {

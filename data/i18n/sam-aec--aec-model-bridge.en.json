@@ -1,0 +1,19 @@
+{
+  "slug": "sam-aec--aec-model-bridge",
+  "lang": "en",
+  "generated_at": "2026-12-09T19:03:51.109Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "1e9146c0e9a9b7607eb99d325e597022decaf69f",
+  "one_liner": "AI reads your open Revit model; every change waits for your approval",
+  "problem": "Without it, BIM coordinators check model quality and prepare parameter fixes by hand, and an assistant has no safe way to read the open model.",
+  "features": [
+    "Reads run straight away",
+    "Writes wait for approval",
+    "Plans leave proof files"
+  ],
+  "source_quote": "AI assistants use it to read your open model and propose edits.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

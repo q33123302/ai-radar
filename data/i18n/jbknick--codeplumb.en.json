@@ -1,17 +1,17 @@
 {
   "slug": "jbknick--codeplumb",
   "lang": "en",
-  "generated_at": "2026-12-09T18:39:52.182Z",
+  "generated_at": "2026-12-09T19:04:13.409Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "130a7a50355cc6a3ffa9bfc028704e972c6ec86b",
-  "one_liner": "Local codebase health tool: find near-duplicates, trace change impact, catch boundary violations",
-  "problem": "Without it, coding agents rewrite code instead of reusing it, downstream impact of a change is hard to see, and imports crossing architectural boundaries slip through before merge.",
+  "readme_sha": "66eafa7109d0f894dfd5c30a8e742fe801ea01d7",
+  "one_liner": "Local tool to find duplicate code and trace change impact",
+  "problem": "Without it, agent-rewritten duplicates, multi-hop impact and boundary-crossing imports only surface after merge.",
   "features": [
-    "Four-level near-duplicate detection",
-    "Multi-hop blast radius tracing",
-    "Boundary violation flagging"
+    "Four-level duplicate detection",
+    "Multi-hop blast radius",
+    "Boundary violation flags"
   ],
-  "source_quote": "CodePlumb is a local tool for monorepos and multi-repo projects.",
+  "source_quote": "Keep your codebase healthy while agents write the code: find duplicated code, see what a change breaks, and catch boundary violations.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
