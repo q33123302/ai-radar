@@ -62,7 +62,7 @@ const LANGS = ['', 'en/', 'ja/', 'ko/'];
 const labRules = [];
 labRules.push('');
 labRules.push('# /lab/<slug>/ merged into /p/<slug>/ (same probe data, two URLs fought each other)');
-labRules.push('# auto-generated from data/lab/*.json — do not hand-edit');
+labRules.push('# auto-generated from data/lab/*.json - do not hand-edit');
 for (const s of samples.sort((a, b) => a.slug.localeCompare(b.slug))) {
   for (const p of LANGS) {
     labRules.push(`/${p}lab/${s.slug}/*  /${p}p/${s.slug}/  301`);
@@ -72,7 +72,28 @@ for (const s of samples.sort((a, b) => a.slug.localeCompare(b.slug))) {
 console.log(`新增 lab 301: ${labRules.length - 3} 条（${samples.length} 项目 × 4 语）`);
 
 // ④ 合并写出（LF）
-const out = [...kept, ...labRules, ''].join('\n');
+/**
+ * lab 规则必须排在最前。
+ *
+ * Cloudflare 对 _redirects 有解析行数上限 -- 实测 L834 的 lab 301 生效、
+ * L898 的失效，785 条 slug 迁移规则把它们挤出了解析窗口。
+ * 所以顺序改成：固定 header + Google 验证 → lab 301 → 其余（含旧迁移）。
+ *
+ * header 用固定文案而不是从 HEAD 取：HEAD 里的注释已经被上一次运行改过，
+ * 再取一遍会叠加出重复段落。
+ */
+const FIXED_HEADER = [
+  '# Cloudflare Pages 308-redirects /xxx.html to /xxx by default.',
+  '# Google Search Console HTML-file verification needs that URL to return 200,',
+  '# so this uses rewrite (trailing 200 = internal rewrite, not a redirect).',
+];
+
+// 从 kept 里剥掉所有注释行和已存在的 Google 验证行，只留真实规则
+const rulesOnly = kept.filter((l) => !l.startsWith('#') && !l.includes('google6e40e8d087666a4a'));
+const googleLine = kept.find((l) => l.includes('google6e40e8d087666a4a'));
+
+const headBlock = [...FIXED_HEADER, ...(googleLine ? [googleLine] : [])];
+const out = [...headBlock, ...labRules, ...rulesOnly, ''].join('\n');
 fs.writeFileSync(REDIR, out, 'utf8');
 
 // ⑤ 验证
