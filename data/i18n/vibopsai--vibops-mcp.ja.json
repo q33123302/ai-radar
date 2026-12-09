@@ -1,0 +1,19 @@
+{
+  "slug": "vibopsai--vibops-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-09T19:45:09.416Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "69614e3dea9132ead6456548cd9a3a5c87850827",
+  "one_liner": "MCP経由でAIアシスタントからGPUのデプロイ・運用・コスト管理を会話で行えるようにする。",
+  "problem": "これがないと、コードからGPU本番環境までにgit、Docker、CI/CD、Helm、kubectl、GPU監視、コスト管理、コンプライアンス、アラートなど複数のツールをつなぎ合わせる必要がある。",
+  "features": [
+    "会話でモデルとコンテナを配備",
+    "VM管理とGPU異常の修復",
+    "エージェント別のコストと予算"
+  ],
+  "source_quote": "From code to GPU in one conversation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

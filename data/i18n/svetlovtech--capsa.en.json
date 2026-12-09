@@ -1,15 +1,15 @@
 {
   "slug": "svetlovtech--capsa",
   "lang": "en",
-  "generated_at": "2026-12-09T18:09:19.458Z",
+  "generated_at": "2026-12-09T19:45:08.398Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "89271219c73fcb6004eb6c74f052238308dc5d56",
-  "one_liner": "Self-hosted memory/KB for AI agents",
-  "problem": "Without it, a new chat cannot recover earlier saved project decisions and notes.",
+  "readme_sha": "0307be6df4ebb0043770c777e448953617f67d10",
+  "one_liner": "Self-hosted memory and knowledge base for AI agents, read and written over MCP",
+  "problem": "Without it, a new chat or a different assistant cannot pick up where the work left off, and a saved decision stays out of reach.",
   "features": [
-    "Meaning search",
-    "OKF Markdown",
-    "MCP one binary"
+    "One binary, one HelixDB server",
+    "Search by meaning and by words",
+    "MCP writes with audit and version check"
   ],
   "source_quote": "**capsa** is a memory and knowledge base for AI agents, over a HelixDB server you run yourself: nothing is hosted but the database.",
   "quality": {

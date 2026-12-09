@@ -1,0 +1,19 @@
+{
+  "slug": "evergreen-it-dev--folio",
+  "lang": "ja",
+  "generated_at": "2026-12-09T19:45:02.175Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b15f9641e5da0c8d2b8f551c32ca59925e031411",
+  "one_liner": "人とAIエージェントのための、Git上で動くオープンソースAIウィキ",
+  "problem": "これがないと、チームのドキュメントはNotionやConfluenceに閉じ込められ、AIエージェントは同じページを直接読み書きできない。内容を自分で持つにはエクスポートが必要になる。",
+  "features": [
+    "ページはGit内のプレーンファイル",
+    "ブラウザでリアルタイム編集",
+    "エージェントはMCP経由で读写"
+  ],
+  "source_quote": "AI agents read and write the same pages over MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

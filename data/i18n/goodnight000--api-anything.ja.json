@@ -1,0 +1,19 @@
+{
+  "slug": "goodnight000--api-anything",
+  "lang": "ja",
+  "generated_at": "2026-12-09T19:44:43.006Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8de94ef97ea29772009acd57304f25c98e235a42",
+  "one_liner": "APIのないサイトをエージェントが呼べるJSON APIに変える",
+  "problem": "これがないと、読み取りのたびにブラウザを動かす必要があり、エージェントはサイトのデータをJSONで呼べない。",
+  "features": [
+    "サイトの通信から読み取りを学習",
+    "HTTP優先、必要時ブラウザ",
+    "サイト変更時に自動修復"
+  ],
+  "source_quote": "Give your agent an API for websites that don't have one.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

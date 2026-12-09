@@ -1,0 +1,19 @@
+{
+  "slug": "goodnight000--api-anything",
+  "lang": "zh",
+  "generated_at": "2026-12-09T19:44:43.005Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8de94ef97ea29772009acd57304f25c98e235a42",
+  "one_liner": "为没有 API 的网站生成可被 agent 调用的 JSON API",
+  "problem": "没有它，每次读取网页都要驱动浏览器，agent 也无法以 JSON 直接调用站点数据。",
+  "features": [
+    "从站点自身流量学习读取",
+    "优先纯 HTTP，必要时用浏览器",
+    "站点变更后可自动修复"
+  ],
+  "source_quote": "Give your agent an API for websites that don't have one.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

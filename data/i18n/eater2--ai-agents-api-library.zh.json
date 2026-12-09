@@ -1,15 +1,15 @@
 {
   "slug": "eater2--ai-agents-api-library",
   "lang": "zh",
-  "generated_at": "2026-12-05T17:06:48.729Z",
+  "generated_at": "2026-12-09T19:45:05.389Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5255a285e6e5804346c8b1a2837259e5e99a0bfb",
-  "one_liner": "汇总340个可供AI代理调用的API与MCP服务器目录",
-  "problem": "没有它，代理要逐个寻找服务并确认认证方式与MCP支持，难以批量接入。",
+  "readme_sha": "65a6aff07a5a98742dfd5802edfb93eeb97c507a",
+  "one_liner": "面向 AI 智能体的第三方 API 与 MCP 服务器目录，机器可读。",
+  "problem": "没有它，智能体接入外部服务时要逐个查找文档、确认认证方式与 MCP 支持。该目录把这些信息集中记录在一处。",
   "features": [
-    "340个服务，30个分类",
-    "记录认证方式与免费额度",
-    "提供JSON、llms.txt和MCP"
+    "340 项服务，30 个分类",
+    "记录认证方式与 MCP 支持",
+    "提供 JSON 与 llms.txt"
   ],
   "source_quote": "A curated, machine-readable encyclopedia of third-party APIs and MCP servers that AI agents can call on a user's behalf.",
   "quality": {
