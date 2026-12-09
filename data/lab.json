@@ -1,17 +1,15 @@
 {
-  "generated_at": "2026-12-08T08:44:47.833Z",
+  "generated_at": "2026-12-09T06:40:53.169Z",
   "summary": {
-    "total": 28,
-    "ok": 27,
+    "total": 31,
+    "ok": 30,
     "failed": 1,
-    "exact": 27
+    "exact": 30
   },
   "todayProbed": [
-    "haris-musa--excel-mcp-server",
-    "zhouxiaoka--autoclip",
-    "modelcontextprotocol--server-sqlite",
-    "modelcontextprotocol--server-postgres",
-    "bytebase--dbhub"
+    "chrisryugj--korean-law-mcp",
+    "deusdata--codebase-memory-mcp",
+    "bethington--ghidra-mcp"
   ],
   "changes": [],
   "samples": [
@@ -12232,6 +12230,1676 @@
       ]
     },
     {
+      "repo": "chrisryugj/korean-law-mcp",
+      "ok": true,
+      "phase": "done",
+      "real_tool_count": 10,
+      "real_tool_names": [
+        "search_law",
+        "get_law_text",
+        "ordinance_radar",
+        "get_annexes",
+        "legal_research",
+        "legal_analysis",
+        "discover_tools",
+        "execute_tool",
+        "search_decisions",
+        "get_decision_text"
+      ],
+      "real_tool_details": [
+        {
+          "name": "search_law",
+          "description": "Korean-law-mcp — [법령검색] 법령명·조례명·행정규칙명 키워드검색 → lawId, mst 획득. 지자체 조례·규칙(자치법규), 훈령·예규·고시(행정규칙)도 검색 — 0건 시 자치법규/행정규칙으로 자동 폴백(예: '광진구 복무조례', '외국환거래규정'). 약칭 자동변환. 제명변경·시행예정 개정 자동 병기. 폐지된 법령·행정규칙은 폐지 사실과 후속(통합) 규정을 자동 안내. 법령·조례·행정규칙 조회 전 식별자 확보용.",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "검색할 법령명 (예: '관세법', 'fta특례법', '화관법')"
+            },
+            {
+              "name": "display",
+              "type": "number",
+              "required": false,
+              "desc": "최대 결과 개수 (기본 50 — 짧은 법령명 정확매칭 누락 방지)"
+            },
+            {
+              "name": "page",
+              "type": "number",
+              "required": false,
+              "desc": "페이지 (기본 1). 결과가 많을 때 다음 페이지"
+            }
+          ],
+          "tokens": 341
+        },
+        {
+          "name": "get_law_text",
+          "description": "Korean-law-mcp — [법령조회] 조문 전문 조회. mst/lawId 필수, jo로 특정 조문만 가능 — jo는 '제148조의2' 같은 자연어 조문 표기를 그대로 받는다(권장). 6자리 JO 코드를 직접 쓰려면 조번호 4자리 zero-pad + 의X 2자리: 제10조의2→001002, 제234조의2→023402(234002 아님). jo='부칙' 이면 부칙 원문(시행일·경과조치, 최근 공포부터). 과거 시점 본문은 efYd 에 그 날짜를 넣으면 그날 시행 중이던 버전으로 자동 보정한다(제명이 바뀌기 전 버전 포함).",
+          "propCount": 7,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "mst",
+              "type": "string",
+              "required": false,
+              "desc": "법령일련번호 (MST)"
+            },
+            {
+              "name": "lawId",
+              "type": "string",
+              "required": false,
+              "desc": "법령ID"
+            },
+            {
+              "name": "lawName",
+              "type": "string",
+              "required": false,
+              "desc": "법령명 (mst·lawId 대신, 예: '근로기준법'. 이름으로 찾아 현행 법령ID 로 조회)"
+            },
+            {
+              "name": "jo",
+              "type": "string",
+              "required": false,
+              "desc": "조문 번호. 자연어 표기 권장 — '제38조'·'제148조의2'를 그대로 넣으면 서버가 변환한다. 6자리 JO 코드 직접 지정 시 조번호 4자리 zero-pad + 의X 2자리: 제38조→003800, 제10조의2→"
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "required": false,
+              "desc": "목차(jo 없이 부를 때) 몇 번째 조부터 (0부터, 큰 법령 목차를 나눠 볼 때)"
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "required": false,
+              "desc": "목차에 낼 조 수"
+            },
+            {
+              "name": "efYd",
+              "type": "string",
+              "required": false,
+              "desc": "기준일 또는 시행일자 (YYYYMMDD). 시행일이면 그 버전, 시행일이 아닌 날짜(건축허가일·사건일 같은 조회 기준일)면 그날 시행 중이던 버전으로 자동 보정한다(제명이 바뀌기 전 버전 포함). 현행 본문은 efY"
+            }
+          ],
+          "tokens": 592
+        },
+        {
+          "name": "ordinance_radar",
+          "description": "Korean-law-mcp — [자치법규] 조례 정비 레이더 — 조례가 인용한 근거 상위법령(법률/시행령/시행규칙)을 본문에서 추출하고, 각 상위법의 현행 시행일과 조례 시행일을 대조해 '상위법이 조례 시행 이후 개정됨 → 정비 검토 대상'을 자동 플래그. 조례 담당 공무원의 상위법 개정 추적·조례 정비 판단용. ordinSeq(또는 id)나 ordinanceName 중 하나 지정.",
+          "propCount": 4,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "ordinSeq",
+              "type": "string",
+              "required": false,
+              "desc": "자치법규 일련번호 (ordinSeq)"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "desc": "ordinSeq 별칭 — 힌트가 id=로 안내하는 경우 대응"
+            },
+            {
+              "name": "ordinanceName",
+              "type": "string",
+              "required": false,
+              "desc": "자치법규명 — 지정 시 검색 후 첫 결과 사용 (예: '서울특별시 광진구 주차장 설치 및 관리 조례')"
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": false,
+              "desc": "ordinanceName 별칭 — 자연어 조례명으로 검색"
+            }
+          ],
+          "tokens": 320
+        },
+        {
+          "name": "get_annexes",
+          "description": "Korean-law-mcp — [별표] 별표/서식 조회. lawName+'별표N'으로 내용 추출. 금액/기준은 별표에 있는 경우 많음. date(기준일)를 주면 그날 시행 중이던 버전의 별표 — 건축허가·착공·처분 시점의 설치기준·과태료표 등 과거 기준이 필요할 때(제명이 바뀐 법령도 옛 버전까지, 별표 번호가 시점마다 달라 query로 별표명을 주는 편이 안전).",
+          "propCount": 7,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "lawName",
+              "type": "string",
+              "required": true,
+              "desc": "법령명 (예: '관세법'). 별표를 바로 지정하려면 '... 별표4' 또는 '... 별표1의2'처럼 함께 입력 가능"
+            },
+            {
+              "name": "knd",
+              "type": "string",
+              "required": false,
+              "desc": "1=별표, 2=서식, 3=부칙별표, 4=부칙서식, 5=전체"
+            },
+            {
+              "name": "bylSeq",
+              "type": "string",
+              "required": false,
+              "desc": "별표번호 (예: '000300'). 지정 시 해당 별표 파일을 다운로드하여 텍스트로 추출"
+            },
+            {
+              "name": "annexNo",
+              "type": "string",
+              "required": false,
+              "desc": "별표 번호 (예: '4', '별표4', '제4호'). bylSeq 대체 입력"
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": false,
+              "desc": "별표명으로 좁히기 (예: '운전면허 취소·정지', '과태료'). 번호를 모를 때 사용. 1건으로 좁혀지면 그 별표 본문을 바로 추출"
+            },
+            {
+              "name": "jo",
+              "type": "string",
+              "required": false,
+              "desc": "위임 조문 (예: '제38조', '38'). 조문 동반 질의('관세법 제38조 별표2')의 조문 맥락 — 별표명의 '(제38조 관련)' 표기와 대조해 좁히고, 응답에 위임 관계를 표기"
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "required": false,
+              "desc": "기준일 (예: '2015-06-01'). 지정 시 그날 시행 중이던 법령 버전의 별표를 조회 — 건축허가·착공·처분·위반 시점 기준이 필요할 때. 제명이 바뀐 법령도 옛 버전까지 찾는다. 별표 번호는 시점마다 다를 "
+            }
+          ],
+          "tokens": 629
+        },
+        {
+          "name": "legal_research",
+          "description": "Korean-law-mcp — [⛓리서치] 다단계 법령 리서치 통합 — 여러 API를 병렬로 엮는 복합 질문 전용. task: full_research=도메인·법령명 불명확한 자연어 질문 폴백(기본값, 예 '음주운전 처벌 기준') | law_system=법률·시행령·시행규칙 3단+위임+별표(예 '관세법 체계') | action_basis=처분·허가의 법적 근거+해석례+판례+행심(예 '영업정지 근거') | dispute_prep=불복·소송 준비, 판례+심판례+도메인 결정례(예 '과세처분 불복') | amendment_track=개정 이력+신구대조+연혁(예 '2023년 개정 뭐 바뀜') | ordinance_compare=조례 전국 비교+상위법 적합성(예 '서울시 주차 조례') | procedure_detail",
+          "propCount": 15,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": false,
+              "desc": "자연어 질문/법령명/키워드 (예: '음주운전 처벌 기준', '관세법 체계'). document_review 외 모든 task에서 필수"
+            },
+            {
+              "name": "task",
+              "type": "string",
+              "required": false,
+              "desc": "리서치 유형 (도구 설명의 task 표 참조). 미지정 시 full_research"
+            },
+            {
+              "name": "scenario",
+              "type": "string",
+              "required": false,
+              "desc": "확장 시나리오. 미지정 시 쿼리에서 자동 감지. task별 호환: law_system=delegation·impact | action_basis=penalty | amendment_track=timeline·time"
+            },
+            {
+              "name": "domain",
+              "type": "string",
+              "required": false,
+              "desc": "[dispute_prep] 전문 분야 (tax=조세심판, labor=노동위, privacy=개인정보위, competition=공정위). 미지정 시 자동 감지"
+            },
+            {
+              "name": "articles",
+              "type": "array",
+              "required": false,
+              "desc": "[law_system] 함께 조회할 조문 번호 (예: ['제38조'])"
+            },
+            {
+              "name": "terms",
+              "type": "array",
+              "required": false,
+              "desc": "법령명 없는 일상 질문이면 쟁점을 법률용어로 바꾼 말 2~4개 (예: '회사가 갑자기 그만두래요' → ['부당해고', '해고 예고']). 기반 법령을 찾을 때 질문보다 먼저 쓴다"
+            },
+            {
+              "name": "parentLaw",
+              "type": "string",
+              "required": false,
+              "desc": "[ordinance_compare] 상위 법령명. 미지정 시 자동 검색"
+            },
+            {
+              "name": "mst",
+              "type": "string",
+              "required": false,
+              "desc": "[amendment_track] 법령일련번호 (알고 있으면)"
+            },
+            {
+              "name": "lawId",
+              "type": "string",
+              "required": false,
+              "desc": "[amendment_track] 법령ID (알고 있으면)"
+            },
+            {
+              "name": "fromDate",
+              "type": "string",
+              "required": false,
+              "desc": "[time_travel] 비교 시작 시점 YYYYMMDD"
+            },
+            {
+              "name": "toDate",
+              "type": "string",
+              "required": false,
+              "desc": "[time_travel] 비교 종료 시점 YYYYMMDD (비우면 오늘)"
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "required": false,
+              "desc": "[time_travel] 이 날 시행된 판과 그 직전 판을 비교 (이번 개정으로 뭐가 바뀌었나)"
+            },
+            {
+              "name": "includeHistory",
+              "type": "boolean",
+              "required": false,
+              "desc": "[amendment_track] 조문별 개정 이력(제정 시점부터 전건)까지 포함. 기본 false — 이 섹션이 응답 상한을 먼저 소진해 신구대조표가 잘린다 (#158)"
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": false,
+              "desc": "[document_review 전용·필수] 검토할 계약서/약관 전문 텍스트"
+            },
+            {
+              "name": "maxClauses",
+              "type": "number",
+              "required": false,
+              "desc": "[document_review] 최대 분석 조항 수 (기본 15)"
+            }
+          ],
+          "tokens": 1179
+        },
+        {
+          "name": "legal_analysis",
+          "description": "Korean-law-mcp — [정밀분석] 검증·분석·신구조문대비표 5종 통합. mode: verify_citations=텍스트 속 법령 조문·판례 인용('민법 제750조', '대법원 2013다61381' 등)이 실존하는지 법제처 DB 교차검증, LLM 환각 방지 — 판례는 실존불가/미확인 구분(text 필수) | cite_check=판례 생사 확인 — 사건번호로 후속 인용 역추적+변경·폐기 감지, 한국형 Citator(caseNumber 필수) | applicable_law=사건 시점에 시행되던 법령 버전+그 시점 조문+부칙 경과조치, 행위시법 판단(lawName+date 필수, jo 선택). 제명이 바뀐 법령은 옛 이름 시절 버전으로 특정. 법령이 아니면 행정규칙(고시·훈령 — 예: '스프링클러설비의 화",
+          "propCount": 14,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "mode",
+              "type": "string",
+              "required": true,
+              "desc": "분석 유형 (도구 설명의 mode 표 참조)"
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": false,
+              "desc": "[verify_citations 필수] 검증할 법률 텍스트 (LLM 답변/계약서 등 조문 인용 포함 문자열)"
+            },
+            {
+              "name": "caseNumber",
+              "type": "string",
+              "required": false,
+              "desc": "[cite_check 필수] 사건번호 (예: '2013다61381', 문장 포함 가능)"
+            },
+            {
+              "name": "lawName",
+              "type": "string",
+              "required": false,
+              "desc": "[applicable_law·impact_map·amendment_table 필수] 법령명 (예: '민법', '도로교통법'). applicable_law는 약칭·옛 법령명과 행정규칙명(고시 — 예: '스프링클러설비의"
+            },
+            {
+              "name": "jo",
+              "type": "string",
+              "required": false,
+              "desc": "[impact_map 필수, applicable_law 선택] 조문 번호 — 자연어 표기('제103조', '제10조의2')와 6자리 JO 코드('010300', '001002') 모두 수용"
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "required": false,
+              "desc": "[applicable_law 필수] 기준일 — 행위·계약·처분 시점 (예: '2023-05-10', '20230510')"
+            },
+            {
+              "name": "maxCitations",
+              "type": "number",
+              "required": false,
+              "desc": "[verify_citations] 검증할 최대 인용 개수 (기본 15, 많을수록 느림)"
+            },
+            {
+              "name": "display",
+              "type": "number",
+              "required": false,
+              "desc": "[cite_check] 후속 인용 판례 최대 표시 수 (기본 20)"
+            },
+            {
+              "name": "deepScan",
+              "type": "boolean",
+              "required": false,
+              "desc": "[cite_check] 후속 인용 상위 판례 본문 정밀 스캔 (기본 true, false면 빠르지만 변경·폐기 감지 생략)"
+            },
+            {
+              "name": "includeOrdinances",
+              "type": "boolean",
+              "required": false,
+              "desc": "[impact_map] 자치법규 인용 검색 포함 (기본 true, false면 전국 조례 팬아웃 생략)"
+            },
+            {
+              "name": "includeMermaid",
+              "type": "boolean",
+              "required": false,
+              "desc": "[impact_map] mermaid 그래프 코드 출력 (기본 true)"
+            },
+            {
+              "name": "amendments",
+              "type": "array",
+              "required": false,
+              "desc": "[amendment_table 필수] 신구조문대비표를 만들 개정 조문 목록"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "desc": "[amendment_table] 대비표 제목 (예: '건축법 일부개정법률안'). 생략 시 법령명으로 만든다"
+            },
+            {
+              "name": "outputPath",
+              "type": "string",
+              "required": false,
+              "desc": "[amendment_table] 한글(.hwpx) 저장 경로 — 로컬 실행(STDIO·CLI)에서만"
+            }
+          ],
+          "tokens": 1489
+        },
+        {
+          "name": "discover_tools",
+          "description": "Korean-law-mcp — [메타] 전문도구(조세심판·관세·헌재·행심·공정위·개인정보위·노동위·학칙·조약·영문법령·용어 등 80+개) 카테고리 검색. 도구 이름과 설명을 돌려준다",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "intent",
+              "type": "string",
+              "required": true,
+              "desc": "찾고 싶은 도구의 의도 또는 카테고리 (예: '공정위', '조약', '용어', '헌재')"
+            }
+          ],
+          "tokens": 197
+        },
+        {
+          "name": "execute_tool",
+          "description": "Korean-law-mcp — [메타] 전문도구를 이름(tool_name)과 인자(params)로 실행",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "tool_name",
+              "type": "string",
+              "required": true,
+              "desc": "실행할 전문도구 이름"
+            },
+            {
+              "name": "params",
+              "type": "object",
+              "required": true,
+              "desc": "도구에 전달할 파라미터 객체"
+            }
+          ],
+          "tokens": 150
+        },
+        {
+          "name": "search_decisions",
+          "description": "Korean-law-mcp — [통합검색] 23개 도메인(판례·해석례·헌재·행심·조세심판·관세·국세청·고용노동부·행정안전부 해석·중앙부처 1차 해석·공정위·개인정보위·노동위·산재보험재심사·고용보험심사·권익위·소청심사·학칙·공사공단·공공기관·조약·영문법령) 통합 검색. domain으로 선택. 판례 본문까지 필요하면 domain='precedent', options.includeText=true, options.detailLimit=N. 판례 기본은 판례명 검색이라 법리·사실관계·유사판례 탐색은 options.search='both'(판례명+본문). 세무 관련 국세청 직접 회신 해석은 domain='nts', 고용노동부 행정해석(질의회시)은 domain='moel'(본문검색 options.search=2), 지",
+          "propCount": 6,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "required": true,
+              "desc": "도메인 선택 (enum 값 참조)"
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": false,
+              "desc": "검색 키워드"
+            },
+            {
+              "name": "display",
+              "type": "number",
+              "required": false,
+              "desc": "결과 수 (기본20)"
+            },
+            {
+              "name": "page",
+              "type": "number",
+              "required": false,
+              "desc": "페이지 (기본1)"
+            },
+            {
+              "name": "sort",
+              "type": "string",
+              "required": false,
+              "desc": "정렬: lasc/ldes/dasc/ddes/nasc/ndes"
+            },
+            {
+              "name": "options",
+              "type": "object",
+              "required": false,
+              "desc": "도메인별 옵션. prec:{court,caseNumber,fromDate,toDate,search(1=판례명 기본·2=본문·\"both\"=판례명+본문)} tax_tribunal:{cls,gana,dpaYd,rslYd}"
+            }
+          ],
+          "tokens": 781
+        },
+        {
+          "name": "get_decision_text",
+          "description": "Korean-law-mcp — [통합조회] 23개 도메인 전문 조회. domain+id. full=false(기본) 시 본문 계단식 축약",
+          "propCount": 4,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "domain",
+              "type": "string",
+              "required": true,
+              "desc": "도메인 선택 (enum 값 참조)"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "desc": "일련번호/ID (search 결과에서 획득. nts·ministry=moef는 본문조회ID(ntstDcmId))"
+            },
+            {
+              "name": "full",
+              "type": "boolean",
+              "required": false,
+              "desc": "true=본문 전문 그대로. 미지정=이유/전문 섹션 계단식 축약 (판시·요지·주문은 항상 full)"
+            },
+            {
+              "name": "options",
+              "type": "object",
+              "required": false,
+              "desc": "도메인별 옵션. treaty:{chrClsCd:'010202'(한)/'010203'(영)} english_law:{mst,lawName} ministry:{ministry(search 때와 같은 부처)} prec/c"
+            }
+          ],
+          "tokens": 385
+        }
+      ],
+      "schema_bytes": 21380,
+      "exact_tokens": 6065,
+      "tokenizer": "o200k_base",
+      "server_info": null,
+      "elapsed_ms": 4469,
+      "slug": "chrisryugj--korean-law-mcp",
+      "probed_at": "2026-12-09T06:39:28.145Z",
+      "first_probed_at": "2026-12-09T06:39:28.145Z",
+      "probe_count": 1,
+      "notes": "覆盖韩国法律条文、判例和条例。10 个工具里 search_law 和 get_law_text 是主入口，ordinance_radar 查地方条例。实测全部 10 个工具都返回了完整 schema，没有占位空壳。适合需要引用韩国法规的场景，中文/韩文查询都能命中。",
+      "notes_en": "Covers Korean statutes, case law and local ordinances. search_law and get_law_text are the main entry points, ordinance_radar handles municipal rules. All 10 tools returned complete schemas — no placeholder stubs.",
+      "approx_tokens": 6065
+    },
+    {
+      "repo": "DeusData/codebase-memory-mcp",
+      "ok": true,
+      "phase": "done",
+      "real_tool_count": 17,
+      "real_tool_names": [
+        "index_repository",
+        "search_graph",
+        "query_graph",
+        "trace_path",
+        "get_code_snippet",
+        "get_file_outline",
+        "get_graph_schema",
+        "compare_graphs",
+        "get_architecture",
+        "search_code",
+        "list_projects",
+        "delete_project",
+        "index_status",
+        "check_index_coverage",
+        "detect_changes",
+        "manage_adr",
+        "ingest_traces"
+      ],
+      "real_tool_details": [
+        {
+          "name": "index_repository",
+          "description": "Index a repository. full/moderate add semantics; fast omits them; cross-repo-intelligence links services. Reports coverage gaps. Waits for the whole index by default; a large repo can exceed a client's per-call deadline. async:true starts (or joins) the index in the daemon and returns at once; poll with status:true (same repo_path) until state is succeeded, failed or cancelled. async needs a daemo",
+          "propCount": 9,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "repo_path",
+              "type": "string",
+              "required": true,
+              "desc": "Repository path"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "full: all+semantic; moderate: filtered+semantic; fast: filtered only; cross-repo-intelligence: link services."
+            },
+            {
+              "name": "target_projects",
+              "type": "array",
+              "required": false,
+              "desc": "Cross-repo targets; [\"*\"] means all."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "desc": "Name override; Non-ASCII bytes are encoded; unsafe characters normalized."
+            },
+            {
+              "name": "persistence",
+              "type": "boolean",
+              "required": false,
+              "desc": "Write .codebase-memory/graph.db.zst."
+            },
+            {
+              "name": "index_worktree",
+              "type": "boolean",
+              "required": false,
+              "desc": "Index repo_path even when it is a linked git worktree and the ignore_worktrees config key is enabled. No effect otherwis"
+            },
+            {
+              "name": "doc_candidates",
+              "type": "boolean",
+              "required": false,
+              "desc": "Doc-code candidates; default: the doc_candidates setting, else on for full, off for moderate/fast."
+            },
+            {
+              "name": "async",
+              "type": "boolean",
+              "required": false,
+              "desc": "Start the index in the background and return immediately; it keeps running if this call is cancelled or times out. Not w"
+            },
+            {
+              "name": "status",
+              "type": "boolean",
+              "required": false,
+              "desc": "Report the running or last index job (queued/running/succeeded/failed/cancelled) instead of indexing. Pass the same repo"
+            }
+          ],
+          "tokens": 493
+        },
+        {
+          "name": "search_graph",
+          "description": "Find symbols via BM25 query, regex name/qn filters, or semantic_query. Rows keep qn/file/lines and in/out over CALLS/USAGE/CALL_REFERENCE/INHERITS/IMPLEMENTS.",
+          "propCount": 22,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "name_pattern",
+              "type": "string",
+              "required": false,
+              "desc": "Symbol name regex."
+            },
+            {
+              "name": "qn_pattern",
+              "type": "string",
+              "required": false,
+              "desc": "Qualified name regex."
+            },
+            {
+              "name": "file_pattern",
+              "type": "string",
+              "required": false,
+              "desc": "Path glob: * and ? match across /; without wildcards, matches a path substring. ASCII case-insensitive."
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "required": false,
+              "desc": "Resource kind, e.g. Deployment."
+            },
+            {
+              "name": "namespace",
+              "type": "string",
+              "required": false,
+              "desc": "Resource namespace."
+            },
+            {
+              "name": "relationship",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "min_degree",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "max_degree",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "exclude_entry_points",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "include_connected",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "semantic_query",
+              "type": "array",
+              "required": false,
+              "desc": "Keywords; [] ignored; else omit query."
+            },
+            {
+              "name": "semantic_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "semantic_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "max_output_tokens",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "fields",
+              "type": "array",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "detail",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 425
+        },
+        {
+          "name": "query_graph",
+          "description": "Read-only Cypher for multi-hop, aggregation, complexity, or cross-service analysis. Default: 200 visible rows with exact/lower-bound totals and truncation; continue safely with next_cursor. graph=missed is a file tree of flagged coverage gaps; absence is not proof of completeness. Use get_graph_schema(diagnostics=full) for properties.",
+          "propCount": 8,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "Cypher query"
+            },
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "graph",
+              "type": "string",
+              "required": false,
+              "desc": "code graph (default) or missed coverage-gap file tree."
+            },
+            {
+              "name": "max_rows",
+              "type": "integer",
+              "required": false,
+              "desc": "Visible rows (default 200; max 99998); 0 uses the legacy maximum. Evaluation is unchanged."
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false,
+              "desc": "Live compatibility paging; cannot be combined with cursor."
+            },
+            {
+              "name": "cursor",
+              "type": "string",
+              "required": false,
+              "desc": "Snapshot continuation; keep query/project/graph. Format, budget, and max_rows may change."
+            },
+            {
+              "name": "max_output_tokens",
+              "type": "integer",
+              "required": false,
+              "desc": "Sizing hint; hard ceiling is 4 UTF-8 bytes/token. Rows stay whole."
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": "tree may use local @N+suffix prefix refs; json uses direct strings."
+            }
+          ],
+          "tokens": 346
+        },
+        {
+          "name": "trace_path",
+          "description": "Trace callers/callees, data flow, or cross-service paths. Defaults exclude tests and resolver evidence. Rows keep qn/hop with explicit totals, relations, and continuations.",
+          "propCount": 15,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "function_name",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "direction",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "depth",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": "Rows/page; gte flags the 5000-node engine ceiling."
+            },
+            {
+              "name": "max_output_tokens",
+              "type": "integer",
+              "required": false,
+              "desc": "Sizing hint; hard ceiling is 4 UTF-8 bytes/token. Evidence/args yield before nearest graph rows."
+            },
+            {
+              "name": "cursor",
+              "type": "string",
+              "required": false,
+              "desc": "Pass next/next_cursor with traversal args unchanged; budget may increase."
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "calls; argument-aware data_flow; service edges; topology: infra objects, routes, controllers (from a Resource/Route); de"
+            },
+            {
+              "name": "include_overrides",
+              "type": "boolean",
+              "required": false,
+              "desc": "For outbound calls, list OVERRIDE implementations separately as possible callees. Declared CALLS edges remain unchanged."
+            },
+            {
+              "name": "parameter_name",
+              "type": "string",
+              "required": false,
+              "desc": "data_flow parameter filter."
+            },
+            {
+              "name": "edge_types",
+              "type": "array",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "risk_labels",
+              "type": "boolean",
+              "required": false,
+              "desc": "Add hop-risk labels."
+            },
+            {
+              "name": "include_tests",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": "tree chooses smaller complete direct/grouped output; json uses stable grouped tables."
+            },
+            {
+              "name": "include_evidence",
+              "type": "boolean",
+              "required": false,
+              "desc": "Add resolver class and confidence."
+            }
+          ],
+          "tokens": 500
+        },
+        {
+          "name": "get_code_snippet",
+          "description": "Read a search_graph symbol. auto bounds source and outlines large containers; full restores up to 500 lines. Source/outline pages continue; coverage_note marks gaps.",
+          "propCount": 10,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "qualified_name",
+              "type": "string",
+              "required": true,
+              "desc": "search_graph qn, or short name."
+            },
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "include_neighbors",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "source_mode",
+              "type": "string",
+              "required": false,
+              "desc": "auto outlines 200+ line containers; full returns source; outline lists members."
+            },
+            {
+              "name": "member_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "member_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "start_line",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "max_lines",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "max_output_tokens",
+              "type": "integer",
+              "required": false,
+              "desc": "auto/outline sizing hint (default 2500), hard ceiling 4 UTF-8 bytes/token. Lines stay whole; explicit full is uncapped u"
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 306
+        },
+        {
+          "name": "get_file_outline",
+          "description": "Declaration outline of one exact repository-relative file: optional exact label filter, source order, exact total/offset/limit paging; file/folder/container nodes excluded.",
+          "propCount": 6,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "file_path",
+              "type": "string",
+              "required": true,
+              "desc": "Exact repository-relative file path"
+            },
+            {
+              "name": "labels",
+              "type": "array",
+              "required": false,
+              "desc": "Optional exact node-label filter"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 190
+        },
+        {
+          "name": "get_graph_schema",
+          "description": "Get node-label and edge-type counts. diagnostics=full also lists queryable properties.",
+          "propCount": 5,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "diagnostics",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 144
+        },
+        {
+          "name": "compare_graphs",
+          "description": "Compare two indexed snapshots: deterministic target-only additions and base-only removals of stable node/edge identities; each set capped by limit and a 512 KiB budget with exact totals and truncation reasons.",
+          "propCount": 4,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "base_project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "target_project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "scan_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 167
+        },
+        {
+          "name": "get_architecture",
+          "description": "Bounded static architecture; poll pending jobs. include_behavior_evidence=true adds indexed call arguments, parameter declarations and return types; not full dataflow or runtime traces.",
+          "propCount": 8,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "path",
+              "type": "string",
+              "required": false,
+              "desc": "Directory prefix."
+            },
+            {
+              "name": "aspects",
+              "type": "array",
+              "required": false,
+              "desc": "Default: languages/packages/entry_points. overview omits file_tree. cycles/system_structure opt-in; system_structure alo"
+            },
+            {
+              "name": "entry_node_id",
+              "type": "integer",
+              "required": false,
+              "desc": "Start symbol."
+            },
+            {
+              "name": "target_node_id",
+              "type": "integer",
+              "required": false,
+              "desc": "Requires entry_node_id."
+            },
+            {
+              "name": "expected_generation",
+              "type": "string",
+              "required": false,
+              "desc": "Optional stale guard."
+            },
+            {
+              "name": "include_behavior_evidence",
+              "type": "boolean",
+              "required": false,
+              "desc": "system_structure only."
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 278
+        },
+        {
+          "name": "search_code",
+          "description": "Graph-ranked text search: compact symbols, full bounded source, or file paths.",
+          "propCount": 20,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "pattern",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "file_pattern",
+              "type": "string",
+              "required": false,
+              "desc": "Glob on file name; with '/', on repo-relative path (** = any dirs)."
+            },
+            {
+              "name": "path_filter",
+              "type": "string",
+              "required": false,
+              "desc": "Regex on repo-relative path."
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "context",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "regex",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "debug",
+              "type": "boolean",
+              "required": false,
+              "desc": "Add scope_ms/scan_ms/enrich_ms phase timings."
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "result_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "result_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "raw_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "raw_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "raw_content_offset",
+              "type": "integer",
+              "required": false,
+              "desc": "Raw-line byte offset; omit for match-centered preview."
+            },
+            {
+              "name": "directory_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "directory_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "match_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "source_max_lines",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "max_output_tokens",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 418
+        },
+        {
+          "name": "list_projects",
+          "description": "List projects with stable paging. Identity is lean; stats adds graph sizes.",
+          "propCount": 6,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "detail",
+              "type": "string",
+              "required": false,
+              "desc": "stats adds node/edge/database-size counts."
+            },
+            {
+              "name": "include_details",
+              "type": "boolean",
+              "required": false,
+              "desc": "Alias for detail=stats: include branch, node/edge counts and database size. Slower."
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "metadata_only",
+              "type": "boolean",
+              "required": false,
+              "desc": "Compatibility: omit counts, size, and branch."
+            }
+          ],
+          "tokens": 197
+        },
+        {
+          "name": "delete_project",
+          "description": "Delete a project from the index, including its ADR store",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 68
+        },
+        {
+          "name": "index_status",
+          "description": "Project readiness, counts, root, watch state, coverage gaps, and doc_links (doc-comment references: MENTIONS edges, unresolved by reason). diagnostics adds coverage rows; verbose adds Git paths. Best-effort only; verify cited paths with check_index_coverage.",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "verbose",
+              "type": "boolean",
+              "required": false,
+              "desc": "Add worktree/shadow Git paths for index-location debugging."
+            },
+            {
+              "name": "diagnostics",
+              "type": "string",
+              "required": false,
+              "desc": "Coverage rows: counts, five samples, or up to 500."
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 190
+        },
+        {
+          "name": "check_index_coverage",
+          "description": "Best-effort exact-path/scope coverage and freshness; needs paths/scopes. full diagnostics adds raw detail. Clean is not proof of completeness.",
+          "propCount": 9,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "paths",
+              "type": "array",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "path_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "path_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "scopes",
+              "type": "array",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "scope_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "scope_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "diagnostics",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 230
+        },
+        {
+          "name": "detect_changes",
+          "description": "Map a Git diff to files and impact. Page with snapshot cursors.",
+          "propCount": 26,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "scope",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "direction",
+              "type": "string",
+              "required": false,
+              "desc": "inbound=callers; outbound=dependencies; both=union."
+            },
+            {
+              "name": "depth",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "edge_types",
+              "type": "array",
+              "required": false,
+              "desc": "Inbound walk; default CALLS."
+            },
+            {
+              "name": "fixpoint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Walk to closure; no depth."
+            },
+            {
+              "name": "via",
+              "type": "boolean",
+              "required": false,
+              "desc": "Add via_qn, via_edge."
+            },
+            {
+              "name": "seeds",
+              "type": "string",
+              "required": false,
+              "desc": "List changed-symbol seeds with independent pagination."
+            },
+            {
+              "name": "seed_filter",
+              "type": "string",
+              "required": false,
+              "desc": "Product excludes indexed test metadata and configured test globs."
+            },
+            {
+              "name": "config_path",
+              "type": "string",
+              "required": false,
+              "desc": "Project config override; absolute or project-relative."
+            },
+            {
+              "name": "seed_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "seed_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "seed_cursor",
+              "type": "string",
+              "required": false,
+              "desc": "Continue seeds:list; excludes nonzero seed_offset."
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "impact_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "impact_cursor",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "changed_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "changed_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "changed_cursor",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "module_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "module_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "module_cursor",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "max_output_tokens",
+              "type": "integer",
+              "required": false,
+              "desc": "Sizing hint; hard ceiling is 4 UTF-8 bytes/token."
+            },
+            {
+              "name": "base_branch",
+              "type": "string",
+              "required": false,
+              "desc": "Default: origin/HEAD, else main, else master, else the upstream."
+            },
+            {
+              "name": "since",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 547
+        },
+        {
+          "name": "manage_adr",
+          "description": "Outline an ADR by default; get reads it; update replaces it",
+          "propCount": 7,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "outline pages headings; get reads; update replaces the whole document; set_sections rewrites only the named sections and"
+            },
+            {
+              "name": "content",
+              "type": "string",
+              "required": false,
+              "desc": "Whole document for update"
+            },
+            {
+              "name": "section_updates",
+              "type": "object",
+              "required": false,
+              "desc": "set_sections: section name -> new body. Any heading name works; names match exactly, including case."
+            },
+            {
+              "name": "section_limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "section_offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 254
+        },
+        {
+          "name": "ingest_traces",
+          "description": "Record observed runtime calls so the graph can distinguish observed from merely possible paths. Each trace is a call path (qualified names, adjacent = caller→callee) or a bare caller/callee pair. Stored per run label, keyed by qualified name (reindex-proof). Only pairs whose both endpoints are indexed symbols are stored; the response reports unresolved names (up to 10) so the producer can fix its ",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "traces",
+              "type": "array",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "desc": "Run identity, e.g. 'pytest 2026-08-27' (default 'unlabeled'); counts accumulate per label and whole runs age out togethe"
+            },
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 276
+        }
+      ],
+      "schema_bytes": 21684,
+      "exact_tokens": 5031,
+      "tokenizer": "o200k_base",
+      "server_info": null,
+      "elapsed_ms": 547,
+      "slug": "deusdata--codebase-memory-mcp",
+      "probed_at": "2026-12-09T06:39:28.143Z",
+      "first_probed_at": "2026-12-09T06:39:28.143Z",
+      "probe_count": 1,
+      "notes": "它把整个代码库建成持久化知识图谱，之后查「谁调用了这个函数」「这个符号在哪定义」都不用重新扫。17 个工具里最值的是 index_project 和 query_graph：前者一次性建索引（大仓库要跑几分钟），后者才是日常查询入口。注意它有自己的 daemon 模式，常驻后每次 CLI 调用省掉冷启动。",
+      "notes_en": "Builds a persistent knowledge graph of your codebase, so \"who calls this function\" no longer requires a rescan. The 17 tools center on index_project (one-time indexing, minutes on a big repo) and query_graph (daily queries). It ships a daemon mode that removes per-call cold start.",
+      "approx_tokens": 5031
+    },
+    {
       "slug": "microsoft--playwright-mcp",
       "repo": "microsoft/playwright-mcp",
       "first_probed_at": "2026-12-06T17:33:46.777Z",
@@ -16825,6 +18493,172 @@
           "error": null
         }
       ]
+    },
+    {
+      "repo": "bethington/ghidra-mcp",
+      "ok": true,
+      "phase": "done",
+      "real_tool_count": 8,
+      "real_tool_names": [
+        "list_instances",
+        "connect_instance",
+        "list_tool_groups",
+        "load_tool_group",
+        "unload_tool_group",
+        "check_tools",
+        "search_tools",
+        "import_file"
+      ],
+      "real_tool_details": [
+        {
+          "name": "list_instances",
+          "description": "List known Ghidra instances from UDS discovery and the active TCP fallback. Returns JSON with each instance's project name, PID, open programs, and socket path or TCP URL. Also shows which instance is currently connected.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 94
+        },
+        {
+          "name": "connect_instance",
+          "description": "Switch the MCP bridge to a different Ghidra instance by project name. IMPORTANT: Before calling this function only the static bridge tools are exposed (list_instances, connect_instance, tool-group management, debugger proxy). After a successful connect the bridge fetches the instance's /mcp/schema and registers Ghidra analysis tools dynamically. By default all tool groups are loaded on connect. Wh",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": "Project name (or substring) to connect to"
+            }
+          ],
+          "tokens": 238
+        },
+        {
+          "name": "list_tool_groups",
+          "description": "List all available tool groups with their tool counts and loaded status. Returns each category with: tool count, loaded status, and tool names. Use load_tool_group(group) to load a group's tools.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 89
+        },
+        {
+          "name": "load_tool_group",
+          "description": "Load all tools in a category. Accepts a category name or \"all\" to load everything. Use list_tool_groups() to see available categories. Args: group: Category name (e.g. \"function\", \"datatype\") or \"all\"",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "group",
+              "type": "string",
+              "required": true,
+              "desc": "Category name (e.g. \"function\", \"datatype\") or \"all\""
+            }
+          ],
+          "tokens": 135
+        },
+        {
+          "name": "unload_tool_group",
+          "description": "Unload all tools in a category. Default groups are protected from unloading. Args: group: Category name to unload",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "group",
+              "type": "string",
+              "required": true,
+              "desc": "Category name to unload"
+            }
+          ],
+          "tokens": 95
+        },
+        {
+          "name": "check_tools",
+          "description": "Check if specific tools are callable right now. Returns status for each tool: \"callable\", \"not_loaded\" (exists but group not loaded), or \"not_found\" (doesn't exist). Args: tools: Comma-separated tool names, e.g. \"rename_symbol,batch_set_comments,analyze_function_completeness\"",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "tools",
+              "type": "string",
+              "required": true,
+              "desc": "Comma-separated tool names, e.g. \"rename_symbol,batch_set_comments,analyze_function_completeness\""
+            }
+          ],
+          "tokens": 157
+        },
+        {
+          "name": "search_tools",
+          "description": "Search the full Ghidra tool catalog by keyword — including tools whose group is not currently loaded. Use this to discover the right tool without paying the context cost of loading all groups (run the bridge with --lazy and search on demand). Matches against tool name, description, and category. Each result reports whether the tool is callable right now; if not, it includes the exact load_tool_gro",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "Space-separated keywords, e.g. \"rename function\" or \"xref struct\"."
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": "Maximum number of results to return (default 15)."
+            }
+          ],
+          "tokens": 240
+        },
+        {
+          "name": "import_file",
+          "description": "Import a binary file from disk into the current Ghidra project. Imports the file, opens it in the CodeBrowser, and optionally starts auto-analysis. When analysis is enabled, sends a log notification when analysis completes. For raw firmware binaries, specify language (e.g. \"ARM:LE:32:Cortex\") and optionally compiler_spec (e.g. \"default\"). Without language, Ghidra auto-detects the format (works for",
+          "propCount": 5,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "file_path",
+              "type": "string",
+              "required": true,
+              "desc": "Absolute path to the binary file on disk"
+            },
+            {
+              "name": "project_folder",
+              "type": "string",
+              "required": false,
+              "desc": "Destination folder in the Ghidra project (default: \"/\")"
+            },
+            {
+              "name": "language",
+              "type": "anyOf",
+              "required": false,
+              "desc": "Language ID for raw binaries (e.g. \"ARM:LE:32:Cortex\", \"x86:LE:64:default\")"
+            },
+            {
+              "name": "compiler_spec",
+              "type": "anyOf",
+              "required": false,
+              "desc": "Compiler spec ID (e.g. \"default\", \"gcc\"). Uses language default if omitted."
+            },
+            {
+              "name": "auto_analyze",
+              "type": "boolean",
+              "required": false,
+              "desc": "Start auto-analysis after import (default: true)"
+            }
+          ],
+          "tokens": 461
+        }
+      ],
+      "schema_bytes": 6431,
+      "exact_tokens": 1511,
+      "tokenizer": "o200k_base",
+      "server_info": null,
+      "elapsed_ms": 271,
+      "slug": "bethington--ghidra-mcp",
+      "probed_at": "2026-12-09T06:39:28.146Z",
+      "first_probed_at": "2026-12-09T06:39:28.146Z",
+      "probe_count": 1,
+      "notes": "README 宣称 219 个 MCP 工具，但实测只拿到 8 个 —— 这不是它坏了：它的架构是「Ghidra 扩展在 Ghidra 进程内起 HTTP 服务（127.0.0.1:8089）+ Python bridge 转 MCP」，219 个工具要等扩展加载并打开分析项目后才注册。测试机没装 Ghidra 12.2 和 Java 25，所以只看到 8 个连接管理类工具（connect_instance / list_instances 之类）。装齐之后工具数会大幅上升，届时以 README 的 219 为准更接近真值。",
+      "notes_en": "README claims 219 MCP tools but this probe saw 8 — not a defect: the architecture is a Ghidra extension serving HTTP on 127.0.0.1:8089 plus a Python bridge that speaks MCP. The 219 tools register only after the extension loads inside a running Ghidra with an open project. This machine has no Ghidra 12.2 / Java 25, so only the 8 connection-management tools were registered. Expect far more once Ghidra is installed.",
+      "approx_tokens": 1511
     },
     {
       "slug": "exa-labs--exa-mcp-server",

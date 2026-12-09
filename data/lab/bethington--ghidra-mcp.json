@@ -1,0 +1,166 @@
+{
+  "repo": "bethington/ghidra-mcp",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 8,
+  "real_tool_names": [
+    "list_instances",
+    "connect_instance",
+    "list_tool_groups",
+    "load_tool_group",
+    "unload_tool_group",
+    "check_tools",
+    "search_tools",
+    "import_file"
+  ],
+  "real_tool_details": [
+    {
+      "name": "list_instances",
+      "description": "List known Ghidra instances from UDS discovery and the active TCP fallback. Returns JSON with each instance's project name, PID, open programs, and socket path or TCP URL. Also shows which instance is currently connected.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 94
+    },
+    {
+      "name": "connect_instance",
+      "description": "Switch the MCP bridge to a different Ghidra instance by project name. IMPORTANT: Before calling this function only the static bridge tools are exposed (list_instances, connect_instance, tool-group management, debugger proxy). After a successful connect the bridge fetches the instance's /mcp/schema and registers Ghidra analysis tools dynamically. By default all tool groups are loaded on connect. Wh",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": "Project name (or substring) to connect to"
+        }
+      ],
+      "tokens": 238
+    },
+    {
+      "name": "list_tool_groups",
+      "description": "List all available tool groups with their tool counts and loaded status. Returns each category with: tool count, loaded status, and tool names. Use load_tool_group(group) to load a group's tools.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 89
+    },
+    {
+      "name": "load_tool_group",
+      "description": "Load all tools in a category. Accepts a category name or \"all\" to load everything. Use list_tool_groups() to see available categories. Args: group: Category name (e.g. \"function\", \"datatype\") or \"all\"",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "group",
+          "type": "string",
+          "required": true,
+          "desc": "Category name (e.g. \"function\", \"datatype\") or \"all\""
+        }
+      ],
+      "tokens": 135
+    },
+    {
+      "name": "unload_tool_group",
+      "description": "Unload all tools in a category. Default groups are protected from unloading. Args: group: Category name to unload",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "group",
+          "type": "string",
+          "required": true,
+          "desc": "Category name to unload"
+        }
+      ],
+      "tokens": 95
+    },
+    {
+      "name": "check_tools",
+      "description": "Check if specific tools are callable right now. Returns status for each tool: \"callable\", \"not_loaded\" (exists but group not loaded), or \"not_found\" (doesn't exist). Args: tools: Comma-separated tool names, e.g. \"rename_symbol,batch_set_comments,analyze_function_completeness\"",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "tools",
+          "type": "string",
+          "required": true,
+          "desc": "Comma-separated tool names, e.g. \"rename_symbol,batch_set_comments,analyze_function_completeness\""
+        }
+      ],
+      "tokens": 157
+    },
+    {
+      "name": "search_tools",
+      "description": "Search the full Ghidra tool catalog by keyword — including tools whose group is not currently loaded. Use this to discover the right tool without paying the context cost of loading all groups (run the bridge with --lazy and search on demand). Matches against tool name, description, and category. Each result reports whether the tool is callable right now; if not, it includes the exact load_tool_gro",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Space-separated keywords, e.g. \"rename function\" or \"xref struct\"."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum number of results to return (default 15)."
+        }
+      ],
+      "tokens": 240
+    },
+    {
+      "name": "import_file",
+      "description": "Import a binary file from disk into the current Ghidra project. Imports the file, opens it in the CodeBrowser, and optionally starts auto-analysis. When analysis is enabled, sends a log notification when analysis completes. For raw firmware binaries, specify language (e.g. \"ARM:LE:32:Cortex\") and optionally compiler_spec (e.g. \"default\"). Without language, Ghidra auto-detects the format (works for",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute path to the binary file on disk"
+        },
+        {
+          "name": "project_folder",
+          "type": "string",
+          "required": false,
+          "desc": "Destination folder in the Ghidra project (default: \"/\")"
+        },
+        {
+          "name": "language",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Language ID for raw binaries (e.g. \"ARM:LE:32:Cortex\", \"x86:LE:64:default\")"
+        },
+        {
+          "name": "compiler_spec",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Compiler spec ID (e.g. \"default\", \"gcc\"). Uses language default if omitted."
+        },
+        {
+          "name": "auto_analyze",
+          "type": "boolean",
+          "required": false,
+          "desc": "Start auto-analysis after import (default: true)"
+        }
+      ],
+      "tokens": 461
+    }
+  ],
+  "schema_bytes": 6431,
+  "exact_tokens": 1511,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 271,
+  "slug": "bethington--ghidra-mcp",
+  "probed_at": "2026-12-09T06:39:28.146Z",
+  "first_probed_at": "2026-12-09T06:39:28.146Z",
+  "probe_count": 1,
+  "notes": "README 宣称 219 个 MCP 工具，但实测只拿到 8 个 —— 这不是它坏了：它的架构是「Ghidra 扩展在 Ghidra 进程内起 HTTP 服务（127.0.0.1:8089）+ Python bridge 转 MCP」，219 个工具要等扩展加载并打开分析项目后才注册。测试机没装 Ghidra 12.2 和 Java 25，所以只看到 8 个连接管理类工具（connect_instance / list_instances 之类）。装齐之后工具数会大幅上升，届时以 README 的 219 为准更接近真值。",
+  "notes_en": "README claims 219 MCP tools but this probe saw 8 — not a defect: the architecture is a Ghidra extension serving HTTP on 127.0.0.1:8089 plus a Python bridge that speaks MCP. The 219 tools register only after the extension loads inside a running Ghidra with an open project. This machine has no Ghidra 12.2 / Java 25, so only the 8 connection-management tools were registered. Expect far more once Ghidra is installed.",
+  "approx_tokens": 1511
+}

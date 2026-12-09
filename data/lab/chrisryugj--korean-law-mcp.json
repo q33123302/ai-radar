@@ -1,0 +1,500 @@
+{
+  "repo": "chrisryugj/korean-law-mcp",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 10,
+  "real_tool_names": [
+    "search_law",
+    "get_law_text",
+    "ordinance_radar",
+    "get_annexes",
+    "legal_research",
+    "legal_analysis",
+    "discover_tools",
+    "execute_tool",
+    "search_decisions",
+    "get_decision_text"
+  ],
+  "real_tool_details": [
+    {
+      "name": "search_law",
+      "description": "Korean-law-mcp — [법령검색] 법령명·조례명·행정규칙명 키워드검색 → lawId, mst 획득. 지자체 조례·규칙(자치법규), 훈령·예규·고시(행정규칙)도 검색 — 0건 시 자치법규/행정규칙으로 자동 폴백(예: '광진구 복무조례', '외국환거래규정'). 약칭 자동변환. 제명변경·시행예정 개정 자동 병기. 폐지된 법령·행정규칙은 폐지 사실과 후속(통합) 규정을 자동 안내. 법령·조례·행정규칙 조회 전 식별자 확보용.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "검색할 법령명 (예: '관세법', 'fta특례법', '화관법')"
+        },
+        {
+          "name": "display",
+          "type": "number",
+          "required": false,
+          "desc": "최대 결과 개수 (기본 50 — 짧은 법령명 정확매칭 누락 방지)"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "desc": "페이지 (기본 1). 결과가 많을 때 다음 페이지"
+        }
+      ],
+      "tokens": 341
+    },
+    {
+      "name": "get_law_text",
+      "description": "Korean-law-mcp — [법령조회] 조문 전문 조회. mst/lawId 필수, jo로 특정 조문만 가능 — jo는 '제148조의2' 같은 자연어 조문 표기를 그대로 받는다(권장). 6자리 JO 코드를 직접 쓰려면 조번호 4자리 zero-pad + 의X 2자리: 제10조의2→001002, 제234조의2→023402(234002 아님). jo='부칙' 이면 부칙 원문(시행일·경과조치, 최근 공포부터). 과거 시점 본문은 efYd 에 그 날짜를 넣으면 그날 시행 중이던 버전으로 자동 보정한다(제명이 바뀌기 전 버전 포함).",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "mst",
+          "type": "string",
+          "required": false,
+          "desc": "법령일련번호 (MST)"
+        },
+        {
+          "name": "lawId",
+          "type": "string",
+          "required": false,
+          "desc": "법령ID"
+        },
+        {
+          "name": "lawName",
+          "type": "string",
+          "required": false,
+          "desc": "법령명 (mst·lawId 대신, 예: '근로기준법'. 이름으로 찾아 현행 법령ID 로 조회)"
+        },
+        {
+          "name": "jo",
+          "type": "string",
+          "required": false,
+          "desc": "조문 번호. 자연어 표기 권장 — '제38조'·'제148조의2'를 그대로 넣으면 서버가 변환한다. 6자리 JO 코드 직접 지정 시 조번호 4자리 zero-pad + 의X 2자리: 제38조→003800, 제10조의2→"
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": "목차(jo 없이 부를 때) 몇 번째 조부터 (0부터, 큰 법령 목차를 나눠 볼 때)"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "목차에 낼 조 수"
+        },
+        {
+          "name": "efYd",
+          "type": "string",
+          "required": false,
+          "desc": "기준일 또는 시행일자 (YYYYMMDD). 시행일이면 그 버전, 시행일이 아닌 날짜(건축허가일·사건일 같은 조회 기준일)면 그날 시행 중이던 버전으로 자동 보정한다(제명이 바뀌기 전 버전 포함). 현행 본문은 efY"
+        }
+      ],
+      "tokens": 592
+    },
+    {
+      "name": "ordinance_radar",
+      "description": "Korean-law-mcp — [자치법규] 조례 정비 레이더 — 조례가 인용한 근거 상위법령(법률/시행령/시행규칙)을 본문에서 추출하고, 각 상위법의 현행 시행일과 조례 시행일을 대조해 '상위법이 조례 시행 이후 개정됨 → 정비 검토 대상'을 자동 플래그. 조례 담당 공무원의 상위법 개정 추적·조례 정비 판단용. ordinSeq(또는 id)나 ordinanceName 중 하나 지정.",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "ordinSeq",
+          "type": "string",
+          "required": false,
+          "desc": "자치법규 일련번호 (ordinSeq)"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "desc": "ordinSeq 별칭 — 힌트가 id=로 안내하는 경우 대응"
+        },
+        {
+          "name": "ordinanceName",
+          "type": "string",
+          "required": false,
+          "desc": "자치법규명 — 지정 시 검색 후 첫 결과 사용 (예: '서울특별시 광진구 주차장 설치 및 관리 조례')"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "ordinanceName 별칭 — 자연어 조례명으로 검색"
+        }
+      ],
+      "tokens": 320
+    },
+    {
+      "name": "get_annexes",
+      "description": "Korean-law-mcp — [별표] 별표/서식 조회. lawName+'별표N'으로 내용 추출. 금액/기준은 별표에 있는 경우 많음. date(기준일)를 주면 그날 시행 중이던 버전의 별표 — 건축허가·착공·처분 시점의 설치기준·과태료표 등 과거 기준이 필요할 때(제명이 바뀐 법령도 옛 버전까지, 별표 번호가 시점마다 달라 query로 별표명을 주는 편이 안전).",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "lawName",
+          "type": "string",
+          "required": true,
+          "desc": "법령명 (예: '관세법'). 별표를 바로 지정하려면 '... 별표4' 또는 '... 별표1의2'처럼 함께 입력 가능"
+        },
+        {
+          "name": "knd",
+          "type": "string",
+          "required": false,
+          "desc": "1=별표, 2=서식, 3=부칙별표, 4=부칙서식, 5=전체"
+        },
+        {
+          "name": "bylSeq",
+          "type": "string",
+          "required": false,
+          "desc": "별표번호 (예: '000300'). 지정 시 해당 별표 파일을 다운로드하여 텍스트로 추출"
+        },
+        {
+          "name": "annexNo",
+          "type": "string",
+          "required": false,
+          "desc": "별표 번호 (예: '4', '별표4', '제4호'). bylSeq 대체 입력"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "별표명으로 좁히기 (예: '운전면허 취소·정지', '과태료'). 번호를 모를 때 사용. 1건으로 좁혀지면 그 별표 본문을 바로 추출"
+        },
+        {
+          "name": "jo",
+          "type": "string",
+          "required": false,
+          "desc": "위임 조문 (예: '제38조', '38'). 조문 동반 질의('관세법 제38조 별표2')의 조문 맥락 — 별표명의 '(제38조 관련)' 표기와 대조해 좁히고, 응답에 위임 관계를 표기"
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "required": false,
+          "desc": "기준일 (예: '2015-06-01'). 지정 시 그날 시행 중이던 법령 버전의 별표를 조회 — 건축허가·착공·처분·위반 시점 기준이 필요할 때. 제명이 바뀐 법령도 옛 버전까지 찾는다. 별표 번호는 시점마다 다를 "
+        }
+      ],
+      "tokens": 629
+    },
+    {
+      "name": "legal_research",
+      "description": "Korean-law-mcp — [⛓리서치] 다단계 법령 리서치 통합 — 여러 API를 병렬로 엮는 복합 질문 전용. task: full_research=도메인·법령명 불명확한 자연어 질문 폴백(기본값, 예 '음주운전 처벌 기준') | law_system=법률·시행령·시행규칙 3단+위임+별표(예 '관세법 체계') | action_basis=처분·허가의 법적 근거+해석례+판례+행심(예 '영업정지 근거') | dispute_prep=불복·소송 준비, 판례+심판례+도메인 결정례(예 '과세처분 불복') | amendment_track=개정 이력+신구대조+연혁(예 '2023년 개정 뭐 바뀜') | ordinance_compare=조례 전국 비교+상위법 적합성(예 '서울시 주차 조례') | procedure_detail",
+      "propCount": 15,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "자연어 질문/법령명/키워드 (예: '음주운전 처벌 기준', '관세법 체계'). document_review 외 모든 task에서 필수"
+        },
+        {
+          "name": "task",
+          "type": "string",
+          "required": false,
+          "desc": "리서치 유형 (도구 설명의 task 표 참조). 미지정 시 full_research"
+        },
+        {
+          "name": "scenario",
+          "type": "string",
+          "required": false,
+          "desc": "확장 시나리오. 미지정 시 쿼리에서 자동 감지. task별 호환: law_system=delegation·impact | action_basis=penalty | amendment_track=timeline·time"
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "desc": "[dispute_prep] 전문 분야 (tax=조세심판, labor=노동위, privacy=개인정보위, competition=공정위). 미지정 시 자동 감지"
+        },
+        {
+          "name": "articles",
+          "type": "array",
+          "required": false,
+          "desc": "[law_system] 함께 조회할 조문 번호 (예: ['제38조'])"
+        },
+        {
+          "name": "terms",
+          "type": "array",
+          "required": false,
+          "desc": "법령명 없는 일상 질문이면 쟁점을 법률용어로 바꾼 말 2~4개 (예: '회사가 갑자기 그만두래요' → ['부당해고', '해고 예고']). 기반 법령을 찾을 때 질문보다 먼저 쓴다"
+        },
+        {
+          "name": "parentLaw",
+          "type": "string",
+          "required": false,
+          "desc": "[ordinance_compare] 상위 법령명. 미지정 시 자동 검색"
+        },
+        {
+          "name": "mst",
+          "type": "string",
+          "required": false,
+          "desc": "[amendment_track] 법령일련번호 (알고 있으면)"
+        },
+        {
+          "name": "lawId",
+          "type": "string",
+          "required": false,
+          "desc": "[amendment_track] 법령ID (알고 있으면)"
+        },
+        {
+          "name": "fromDate",
+          "type": "string",
+          "required": false,
+          "desc": "[time_travel] 비교 시작 시점 YYYYMMDD"
+        },
+        {
+          "name": "toDate",
+          "type": "string",
+          "required": false,
+          "desc": "[time_travel] 비교 종료 시점 YYYYMMDD (비우면 오늘)"
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "required": false,
+          "desc": "[time_travel] 이 날 시행된 판과 그 직전 판을 비교 (이번 개정으로 뭐가 바뀌었나)"
+        },
+        {
+          "name": "includeHistory",
+          "type": "boolean",
+          "required": false,
+          "desc": "[amendment_track] 조문별 개정 이력(제정 시점부터 전건)까지 포함. 기본 false — 이 섹션이 응답 상한을 먼저 소진해 신구대조표가 잘린다 (#158)"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "[document_review 전용·필수] 검토할 계약서/약관 전문 텍스트"
+        },
+        {
+          "name": "maxClauses",
+          "type": "number",
+          "required": false,
+          "desc": "[document_review] 최대 분석 조항 수 (기본 15)"
+        }
+      ],
+      "tokens": 1179
+    },
+    {
+      "name": "legal_analysis",
+      "description": "Korean-law-mcp — [정밀분석] 검증·분석·신구조문대비표 5종 통합. mode: verify_citations=텍스트 속 법령 조문·판례 인용('민법 제750조', '대법원 2013다61381' 등)이 실존하는지 법제처 DB 교차검증, LLM 환각 방지 — 판례는 실존불가/미확인 구분(text 필수) | cite_check=판례 생사 확인 — 사건번호로 후속 인용 역추적+변경·폐기 감지, 한국형 Citator(caseNumber 필수) | applicable_law=사건 시점에 시행되던 법령 버전+그 시점 조문+부칙 경과조치, 행위시법 판단(lawName+date 필수, jo 선택). 제명이 바뀐 법령은 옛 이름 시절 버전으로 특정. 법령이 아니면 행정규칙(고시·훈령 — 예: '스프링클러설비의 화",
+      "propCount": 14,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "mode",
+          "type": "string",
+          "required": true,
+          "desc": "분석 유형 (도구 설명의 mode 표 참조)"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "[verify_citations 필수] 검증할 법률 텍스트 (LLM 답변/계약서 등 조문 인용 포함 문자열)"
+        },
+        {
+          "name": "caseNumber",
+          "type": "string",
+          "required": false,
+          "desc": "[cite_check 필수] 사건번호 (예: '2013다61381', 문장 포함 가능)"
+        },
+        {
+          "name": "lawName",
+          "type": "string",
+          "required": false,
+          "desc": "[applicable_law·impact_map·amendment_table 필수] 법령명 (예: '민법', '도로교통법'). applicable_law는 약칭·옛 법령명과 행정규칙명(고시 — 예: '스프링클러설비의"
+        },
+        {
+          "name": "jo",
+          "type": "string",
+          "required": false,
+          "desc": "[impact_map 필수, applicable_law 선택] 조문 번호 — 자연어 표기('제103조', '제10조의2')와 6자리 JO 코드('010300', '001002') 모두 수용"
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "required": false,
+          "desc": "[applicable_law 필수] 기준일 — 행위·계약·처분 시점 (예: '2023-05-10', '20230510')"
+        },
+        {
+          "name": "maxCitations",
+          "type": "number",
+          "required": false,
+          "desc": "[verify_citations] 검증할 최대 인용 개수 (기본 15, 많을수록 느림)"
+        },
+        {
+          "name": "display",
+          "type": "number",
+          "required": false,
+          "desc": "[cite_check] 후속 인용 판례 최대 표시 수 (기본 20)"
+        },
+        {
+          "name": "deepScan",
+          "type": "boolean",
+          "required": false,
+          "desc": "[cite_check] 후속 인용 상위 판례 본문 정밀 스캔 (기본 true, false면 빠르지만 변경·폐기 감지 생략)"
+        },
+        {
+          "name": "includeOrdinances",
+          "type": "boolean",
+          "required": false,
+          "desc": "[impact_map] 자치법규 인용 검색 포함 (기본 true, false면 전국 조례 팬아웃 생략)"
+        },
+        {
+          "name": "includeMermaid",
+          "type": "boolean",
+          "required": false,
+          "desc": "[impact_map] mermaid 그래프 코드 출력 (기본 true)"
+        },
+        {
+          "name": "amendments",
+          "type": "array",
+          "required": false,
+          "desc": "[amendment_table 필수] 신구조문대비표를 만들 개정 조문 목록"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "desc": "[amendment_table] 대비표 제목 (예: '건축법 일부개정법률안'). 생략 시 법령명으로 만든다"
+        },
+        {
+          "name": "outputPath",
+          "type": "string",
+          "required": false,
+          "desc": "[amendment_table] 한글(.hwpx) 저장 경로 — 로컬 실행(STDIO·CLI)에서만"
+        }
+      ],
+      "tokens": 1489
+    },
+    {
+      "name": "discover_tools",
+      "description": "Korean-law-mcp — [메타] 전문도구(조세심판·관세·헌재·행심·공정위·개인정보위·노동위·학칙·조약·영문법령·용어 등 80+개) 카테고리 검색. 도구 이름과 설명을 돌려준다",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "intent",
+          "type": "string",
+          "required": true,
+          "desc": "찾고 싶은 도구의 의도 또는 카테고리 (예: '공정위', '조약', '용어', '헌재')"
+        }
+      ],
+      "tokens": 197
+    },
+    {
+      "name": "execute_tool",
+      "description": "Korean-law-mcp — [메타] 전문도구를 이름(tool_name)과 인자(params)로 실행",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "tool_name",
+          "type": "string",
+          "required": true,
+          "desc": "실행할 전문도구 이름"
+        },
+        {
+          "name": "params",
+          "type": "object",
+          "required": true,
+          "desc": "도구에 전달할 파라미터 객체"
+        }
+      ],
+      "tokens": 150
+    },
+    {
+      "name": "search_decisions",
+      "description": "Korean-law-mcp — [통합검색] 23개 도메인(판례·해석례·헌재·행심·조세심판·관세·국세청·고용노동부·행정안전부 해석·중앙부처 1차 해석·공정위·개인정보위·노동위·산재보험재심사·고용보험심사·권익위·소청심사·학칙·공사공단·공공기관·조약·영문법령) 통합 검색. domain으로 선택. 판례 본문까지 필요하면 domain='precedent', options.includeText=true, options.detailLimit=N. 판례 기본은 판례명 검색이라 법리·사실관계·유사판례 탐색은 options.search='both'(판례명+본문). 세무 관련 국세청 직접 회신 해석은 domain='nts', 고용노동부 행정해석(질의회시)은 domain='moel'(본문검색 options.search=2), 지",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": true,
+          "desc": "도메인 선택 (enum 값 참조)"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "검색 키워드"
+        },
+        {
+          "name": "display",
+          "type": "number",
+          "required": false,
+          "desc": "결과 수 (기본20)"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "desc": "페이지 (기본1)"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": "정렬: lasc/ldes/dasc/ddes/nasc/ndes"
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "required": false,
+          "desc": "도메인별 옵션. prec:{court,caseNumber,fromDate,toDate,search(1=판례명 기본·2=본문·\"both\"=판례명+본문)} tax_tribunal:{cls,gana,dpaYd,rslYd}"
+        }
+      ],
+      "tokens": 781
+    },
+    {
+      "name": "get_decision_text",
+      "description": "Korean-law-mcp — [통합조회] 23개 도메인 전문 조회. domain+id. full=false(기본) 시 본문 계단식 축약",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": true,
+          "desc": "도메인 선택 (enum 값 참조)"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": "일련번호/ID (search 결과에서 획득. nts·ministry=moef는 본문조회ID(ntstDcmId))"
+        },
+        {
+          "name": "full",
+          "type": "boolean",
+          "required": false,
+          "desc": "true=본문 전문 그대로. 미지정=이유/전문 섹션 계단식 축약 (판시·요지·주문은 항상 full)"
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "required": false,
+          "desc": "도메인별 옵션. treaty:{chrClsCd:'010202'(한)/'010203'(영)} english_law:{mst,lawName} ministry:{ministry(search 때와 같은 부처)} prec/c"
+        }
+      ],
+      "tokens": 385
+    }
+  ],
+  "schema_bytes": 21380,
+  "exact_tokens": 6065,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 4469,
+  "slug": "chrisryugj--korean-law-mcp",
+  "probed_at": "2026-12-09T06:39:28.145Z",
+  "first_probed_at": "2026-12-09T06:39:28.145Z",
+  "probe_count": 1,
+  "notes": "覆盖韩国法律条文、判例和条例。10 个工具里 search_law 和 get_law_text 是主入口，ordinance_radar 查地方条例。实测全部 10 个工具都返回了完整 schema，没有占位空壳。适合需要引用韩国法规的场景，中文/韩文查询都能命中。",
+  "notes_en": "Covers Korean statutes, case law and local ordinances. search_law and get_law_text are the main entry points, ordinance_radar handles municipal rules. All 10 tools returned complete schemas — no placeholder stubs.",
+  "approx_tokens": 6065
+}

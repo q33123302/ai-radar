@@ -1,0 +1,1170 @@
+{
+  "repo": "DeusData/codebase-memory-mcp",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 17,
+  "real_tool_names": [
+    "index_repository",
+    "search_graph",
+    "query_graph",
+    "trace_path",
+    "get_code_snippet",
+    "get_file_outline",
+    "get_graph_schema",
+    "compare_graphs",
+    "get_architecture",
+    "search_code",
+    "list_projects",
+    "delete_project",
+    "index_status",
+    "check_index_coverage",
+    "detect_changes",
+    "manage_adr",
+    "ingest_traces"
+  ],
+  "real_tool_details": [
+    {
+      "name": "index_repository",
+      "description": "Index a repository. full/moderate add semantics; fast omits them; cross-repo-intelligence links services. Reports coverage gaps. Waits for the whole index by default; a large repo can exceed a client's per-call deadline. async:true starts (or joins) the index in the daemon and returns at once; poll with status:true (same repo_path) until state is succeeded, failed or cancelled. async needs a daemo",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "repo_path",
+          "type": "string",
+          "required": true,
+          "desc": "Repository path"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "full: all+semantic; moderate: filtered+semantic; fast: filtered only; cross-repo-intelligence: link services."
+        },
+        {
+          "name": "target_projects",
+          "type": "array",
+          "required": false,
+          "desc": "Cross-repo targets; [\"*\"] means all."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Name override; Non-ASCII bytes are encoded; unsafe characters normalized."
+        },
+        {
+          "name": "persistence",
+          "type": "boolean",
+          "required": false,
+          "desc": "Write .codebase-memory/graph.db.zst."
+        },
+        {
+          "name": "index_worktree",
+          "type": "boolean",
+          "required": false,
+          "desc": "Index repo_path even when it is a linked git worktree and the ignore_worktrees config key is enabled. No effect otherwis"
+        },
+        {
+          "name": "doc_candidates",
+          "type": "boolean",
+          "required": false,
+          "desc": "Doc-code candidates; default: the doc_candidates setting, else on for full, off for moderate/fast."
+        },
+        {
+          "name": "async",
+          "type": "boolean",
+          "required": false,
+          "desc": "Start the index in the background and return immediately; it keeps running if this call is cancelled or times out. Not w"
+        },
+        {
+          "name": "status",
+          "type": "boolean",
+          "required": false,
+          "desc": "Report the running or last index job (queued/running/succeeded/failed/cancelled) instead of indexing. Pass the same repo"
+        }
+      ],
+      "tokens": 493
+    },
+    {
+      "name": "search_graph",
+      "description": "Find symbols via BM25 query, regex name/qn filters, or semantic_query. Rows keep qn/file/lines and in/out over CALLS/USAGE/CALL_REFERENCE/INHERITS/IMPLEMENTS.",
+      "propCount": 22,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name_pattern",
+          "type": "string",
+          "required": false,
+          "desc": "Symbol name regex."
+        },
+        {
+          "name": "qn_pattern",
+          "type": "string",
+          "required": false,
+          "desc": "Qualified name regex."
+        },
+        {
+          "name": "file_pattern",
+          "type": "string",
+          "required": false,
+          "desc": "Path glob: * and ? match across /; without wildcards, matches a path substring. ASCII case-insensitive."
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "desc": "Resource kind, e.g. Deployment."
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "desc": "Resource namespace."
+        },
+        {
+          "name": "relationship",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "min_degree",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_degree",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "exclude_entry_points",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "include_connected",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "semantic_query",
+          "type": "array",
+          "required": false,
+          "desc": "Keywords; [] ignored; else omit query."
+        },
+        {
+          "name": "semantic_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "semantic_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_output_tokens",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fields",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 425
+    },
+    {
+      "name": "query_graph",
+      "description": "Read-only Cypher for multi-hop, aggregation, complexity, or cross-service analysis. Default: 200 visible rows with exact/lower-bound totals and truncation; continue safely with next_cursor. graph=missed is a file tree of flagged coverage gaps; absence is not proof of completeness. Use get_graph_schema(diagnostics=full) for properties.",
+      "propCount": 8,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Cypher query"
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "graph",
+          "type": "string",
+          "required": false,
+          "desc": "code graph (default) or missed coverage-gap file tree."
+        },
+        {
+          "name": "max_rows",
+          "type": "integer",
+          "required": false,
+          "desc": "Visible rows (default 200; max 99998); 0 uses the legacy maximum. Evaluation is unchanged."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Live compatibility paging; cannot be combined with cursor."
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "desc": "Snapshot continuation; keep query/project/graph. Format, budget, and max_rows may change."
+        },
+        {
+          "name": "max_output_tokens",
+          "type": "integer",
+          "required": false,
+          "desc": "Sizing hint; hard ceiling is 4 UTF-8 bytes/token. Rows stay whole."
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "tree may use local @N+suffix prefix refs; json uses direct strings."
+        }
+      ],
+      "tokens": 346
+    },
+    {
+      "name": "trace_path",
+      "description": "Trace callers/callees, data flow, or cross-service paths. Defaults exclude tests and resolver evidence. Rows keep qn/hop with explicit totals, relations, and continuations.",
+      "propCount": 15,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "depth",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Rows/page; gte flags the 5000-node engine ceiling."
+        },
+        {
+          "name": "max_output_tokens",
+          "type": "integer",
+          "required": false,
+          "desc": "Sizing hint; hard ceiling is 4 UTF-8 bytes/token. Evidence/args yield before nearest graph rows."
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "desc": "Pass next/next_cursor with traversal args unchanged; budget may increase."
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "calls; argument-aware data_flow; service edges; topology: infra objects, routes, controllers (from a Resource/Route); de"
+        },
+        {
+          "name": "include_overrides",
+          "type": "boolean",
+          "required": false,
+          "desc": "For outbound calls, list OVERRIDE implementations separately as possible callees. Declared CALLS edges remain unchanged."
+        },
+        {
+          "name": "parameter_name",
+          "type": "string",
+          "required": false,
+          "desc": "data_flow parameter filter."
+        },
+        {
+          "name": "edge_types",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "risk_labels",
+          "type": "boolean",
+          "required": false,
+          "desc": "Add hop-risk labels."
+        },
+        {
+          "name": "include_tests",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "tree chooses smaller complete direct/grouped output; json uses stable grouped tables."
+        },
+        {
+          "name": "include_evidence",
+          "type": "boolean",
+          "required": false,
+          "desc": "Add resolver class and confidence."
+        }
+      ],
+      "tokens": 500
+    },
+    {
+      "name": "get_code_snippet",
+      "description": "Read a search_graph symbol. auto bounds source and outlines large containers; full restores up to 500 lines. Source/outline pages continue; coverage_note marks gaps.",
+      "propCount": 10,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "qualified_name",
+          "type": "string",
+          "required": true,
+          "desc": "search_graph qn, or short name."
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "include_neighbors",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "source_mode",
+          "type": "string",
+          "required": false,
+          "desc": "auto outlines 200+ line containers; full returns source; outline lists members."
+        },
+        {
+          "name": "member_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "member_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "start_line",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_lines",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_output_tokens",
+          "type": "integer",
+          "required": false,
+          "desc": "auto/outline sizing hint (default 2500), hard ceiling 4 UTF-8 bytes/token. Lines stay whole; explicit full is uncapped u"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 306
+    },
+    {
+      "name": "get_file_outline",
+      "description": "Declaration outline of one exact repository-relative file: optional exact label filter, source order, exact total/offset/limit paging; file/folder/container nodes excluded.",
+      "propCount": 6,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "desc": "Exact repository-relative file path"
+        },
+        {
+          "name": "labels",
+          "type": "array",
+          "required": false,
+          "desc": "Optional exact node-label filter"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 190
+    },
+    {
+      "name": "get_graph_schema",
+      "description": "Get node-label and edge-type counts. diagnostics=full also lists queryable properties.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "diagnostics",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 144
+    },
+    {
+      "name": "compare_graphs",
+      "description": "Compare two indexed snapshots: deterministic target-only additions and base-only removals of stable node/edge identities; each set capped by limit and a 512 KiB budget with exact totals and truncation reasons.",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "base_project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target_project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scan_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 167
+    },
+    {
+      "name": "get_architecture",
+      "description": "Bounded static architecture; poll pending jobs. include_behavior_evidence=true adds indexed call arguments, parameter declarations and return types; not full dataflow or runtime traces.",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Directory prefix."
+        },
+        {
+          "name": "aspects",
+          "type": "array",
+          "required": false,
+          "desc": "Default: languages/packages/entry_points. overview omits file_tree. cycles/system_structure opt-in; system_structure alo"
+        },
+        {
+          "name": "entry_node_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Start symbol."
+        },
+        {
+          "name": "target_node_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Requires entry_node_id."
+        },
+        {
+          "name": "expected_generation",
+          "type": "string",
+          "required": false,
+          "desc": "Optional stale guard."
+        },
+        {
+          "name": "include_behavior_evidence",
+          "type": "boolean",
+          "required": false,
+          "desc": "system_structure only."
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 278
+    },
+    {
+      "name": "search_code",
+      "description": "Graph-ranked text search: compact symbols, full bounded source, or file paths.",
+      "propCount": 20,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "file_pattern",
+          "type": "string",
+          "required": false,
+          "desc": "Glob on file name; with '/', on repo-relative path (** = any dirs)."
+        },
+        {
+          "name": "path_filter",
+          "type": "string",
+          "required": false,
+          "desc": "Regex on repo-relative path."
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "context",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "regex",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "debug",
+          "type": "boolean",
+          "required": false,
+          "desc": "Add scope_ms/scan_ms/enrich_ms phase timings."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "result_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "result_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "raw_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "raw_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "raw_content_offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Raw-line byte offset; omit for match-centered preview."
+        },
+        {
+          "name": "directory_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "directory_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "match_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "source_max_lines",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_output_tokens",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 418
+    },
+    {
+      "name": "list_projects",
+      "description": "List projects with stable paging. Identity is lean; stats adds graph sizes.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": false,
+          "desc": "stats adds node/edge/database-size counts."
+        },
+        {
+          "name": "include_details",
+          "type": "boolean",
+          "required": false,
+          "desc": "Alias for detail=stats: include branch, node/edge counts and database size. Slower."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "metadata_only",
+          "type": "boolean",
+          "required": false,
+          "desc": "Compatibility: omit counts, size, and branch."
+        }
+      ],
+      "tokens": 197
+    },
+    {
+      "name": "delete_project",
+      "description": "Delete a project from the index, including its ADR store",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 68
+    },
+    {
+      "name": "index_status",
+      "description": "Project readiness, counts, root, watch state, coverage gaps, and doc_links (doc-comment references: MENTIONS edges, unresolved by reason). diagnostics adds coverage rows; verbose adds Git paths. Best-effort only; verify cited paths with check_index_coverage.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "verbose",
+          "type": "boolean",
+          "required": false,
+          "desc": "Add worktree/shadow Git paths for index-location debugging."
+        },
+        {
+          "name": "diagnostics",
+          "type": "string",
+          "required": false,
+          "desc": "Coverage rows: counts, five samples, or up to 500."
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 190
+    },
+    {
+      "name": "check_index_coverage",
+      "description": "Best-effort exact-path/scope coverage and freshness; needs paths/scopes. full diagnostics adds raw detail. Clean is not proof of completeness.",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "path_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "path_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scopes",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scope_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scope_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "diagnostics",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 230
+    },
+    {
+      "name": "detect_changes",
+      "description": "Map a Git diff to files and impact. Page with snapshot cursors.",
+      "propCount": 26,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "desc": "inbound=callers; outbound=dependencies; both=union."
+        },
+        {
+          "name": "depth",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "edge_types",
+          "type": "array",
+          "required": false,
+          "desc": "Inbound walk; default CALLS."
+        },
+        {
+          "name": "fixpoint",
+          "type": "boolean",
+          "required": false,
+          "desc": "Walk to closure; no depth."
+        },
+        {
+          "name": "via",
+          "type": "boolean",
+          "required": false,
+          "desc": "Add via_qn, via_edge."
+        },
+        {
+          "name": "seeds",
+          "type": "string",
+          "required": false,
+          "desc": "List changed-symbol seeds with independent pagination."
+        },
+        {
+          "name": "seed_filter",
+          "type": "string",
+          "required": false,
+          "desc": "Product excludes indexed test metadata and configured test globs."
+        },
+        {
+          "name": "config_path",
+          "type": "string",
+          "required": false,
+          "desc": "Project config override; absolute or project-relative."
+        },
+        {
+          "name": "seed_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "seed_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "seed_cursor",
+          "type": "string",
+          "required": false,
+          "desc": "Continue seeds:list; excludes nonzero seed_offset."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "impact_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "impact_cursor",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "changed_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "changed_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "changed_cursor",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "module_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "module_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "module_cursor",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_output_tokens",
+          "type": "integer",
+          "required": false,
+          "desc": "Sizing hint; hard ceiling is 4 UTF-8 bytes/token."
+        },
+        {
+          "name": "base_branch",
+          "type": "string",
+          "required": false,
+          "desc": "Default: origin/HEAD, else main, else master, else the upstream."
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 547
+    },
+    {
+      "name": "manage_adr",
+      "description": "Outline an ADR by default; get reads it; update replaces it",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "outline pages headings; get reads; update replaces the whole document; set_sections rewrites only the named sections and"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": false,
+          "desc": "Whole document for update"
+        },
+        {
+          "name": "section_updates",
+          "type": "object",
+          "required": false,
+          "desc": "set_sections: section name -> new body. Any heading name works; names match exactly, including case."
+        },
+        {
+          "name": "section_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "section_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 254
+    },
+    {
+      "name": "ingest_traces",
+      "description": "Record observed runtime calls so the graph can distinguish observed from merely possible paths. Each trace is a call path (qualified names, adjacent = caller→callee) or a bare caller/callee pair. Stored per run label, keyed by qualified name (reindex-proof). Only pairs whose both endpoints are indexed symbols are stored; the response reports unresolved names (up to 10) so the producer can fix its ",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "traces",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "desc": "Run identity, e.g. 'pytest 2026-08-27' (default 'unlabeled'); counts accumulate per label and whole runs age out togethe"
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 276
+    }
+  ],
+  "schema_bytes": 21684,
+  "exact_tokens": 5031,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 547,
+  "slug": "deusdata--codebase-memory-mcp",
+  "probed_at": "2026-12-09T06:39:28.143Z",
+  "first_probed_at": "2026-12-09T06:39:28.143Z",
+  "probe_count": 1,
+  "notes": "它把整个代码库建成持久化知识图谱，之后查「谁调用了这个函数」「这个符号在哪定义」都不用重新扫。17 个工具里最值的是 index_project 和 query_graph：前者一次性建索引（大仓库要跑几分钟），后者才是日常查询入口。注意它有自己的 daemon 模式，常驻后每次 CLI 调用省掉冷启动。",
+  "notes_en": "Builds a persistent knowledge graph of your codebase, so \"who calls this function\" no longer requires a rescan. The 17 tools center on index_project (one-time indexing, minutes on a big repo) and query_graph (daily queries). It ships a daemon mode that removes per-call cold start.",
+  "approx_tokens": 5031
+}

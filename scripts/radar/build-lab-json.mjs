@@ -23,6 +23,17 @@ for (const f of fs.readdirSync(DIR)) {
   try {
     const s = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
     if (!s?.slug) continue;
+    /**
+     * 归一化 token 字段。
+     *
+     * exact_tokens 是 o200k_base 精确计数（新口径），approx_tokens 是旧字段名。
+     * 早期数据两个都有，12-09 之后探针只写 exact_tokens —— 下游 LabView
+     * 用 approx_tokens 算「单工具 token」，缺了就是 NaN，页面直接印出来。
+     * 这里统一补齐，避免每个消费方各写一次 `?? `。
+     */
+    if (s.exact_tokens != null && s.approx_tokens == null) {
+      s.approx_tokens = s.exact_tokens;
+    }
     samples.push(s);
   } catch {}
 }
