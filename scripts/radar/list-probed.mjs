@@ -1,3 +1,4 @@
+import path from 'node:path';
 /**
  * 已测项目清单：每天跑新实测前先查这个，避免重复。
  *
@@ -13,7 +14,7 @@
 
 import fs from 'node:fs';
 
-const lab = JSON.parse(fs.readFileSync('D:/dsh web/ai-radar/data/lab.json', 'utf8'));
+const lab = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../data/lab.json'), 'utf8'));
 
 const ok = lab.samples.filter((s) => s.ok && s.exact_tokens).sort((a, b) => b.exact_tokens - a.exact_tokens);
 const fail = lab.samples.filter((s) => !s.ok);

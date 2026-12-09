@@ -7,7 +7,7 @@ import path from 'node:path';
  *   英文 45–58 字符
  */
 
-const DIST = 'D:/dsh web/ai-radar/dist';
+const DIST = path.resolve(import.meta.dirname, '../../dist');
 
 const PAGES = [
   ['/for/cursor/', 'en'],

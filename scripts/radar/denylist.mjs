@@ -7,8 +7,9 @@
  */
 
 import fs from 'node:fs';
+import path from 'node:path';
 
-const ROOT = 'D:/dsh web/ai-radar';
+const ROOT = path.resolve(import.meta.dirname, '../..');
 
 /**
  * 永久拉黑。判定依据写在注释里，方便日后复核。

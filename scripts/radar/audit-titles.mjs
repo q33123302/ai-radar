@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DIST = 'D:/dsh web/ai-radar/dist';
+const DIST = path.resolve(import.meta.dirname, '../../dist');
 
 const ROUTES = [
   { name: '/p/*', glob: (d) => d.startsWith('p/') && d.split('/').length === 2, lang: 'zh' },

@@ -19,7 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const LAB = 'D:/dsh web/ai-radar/data/lab';
+const LAB = path.resolve(import.meta.dirname, '../../data/lab');
 const strict = process.argv.includes('--strict');
 
 if (!fs.existsSync(LAB)) {

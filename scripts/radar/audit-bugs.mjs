@@ -12,8 +12,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = 'D:/dsh web/ai-radar';
-const DIST = `${ROOT}/dist`;
+const ROOT = path.resolve(import.meta.dirname, '../..');
+const DIST = path.join(ROOT, 'dist');
 const STRICT = process.argv.includes('--strict');
 
 // 允许出现中文的英文页区块（tools/list 原样文本，翻译它就是篡改实测数据）
