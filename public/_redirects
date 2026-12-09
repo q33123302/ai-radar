@@ -1,6 +1,9 @@
 # Cloudflare Pages 308-redirects /xxx.html to /xxx by default.
 # Google Search Console HTML-file verification needs that URL to return 200,
 # so this uses rewrite (trailing 200 = internal rewrite, not a redirect).
+# Cloudflare Pages 308-redirects /xxx.html to /xxx by default.
+# Google Search Console HTML-file verification needs that URL to return 200,
+# so this uses rewrite (trailing 200 = internal rewrite, not a redirect).
 /google6e40e8d087666a4a.html  /google6e40e8d087666a4a  200
 # --- slug migration 301 (auto-generated) ---
 /p/n8n-io-n8n/  /p/n8n-io--n8n/  301
@@ -787,6 +790,8 @@
 /ja/p/olostep-olostep-mcp-server  /ja/p/olostep--olostep-mcp-server/  301
 /ko/p/olostep-olostep-mcp-server/  /ko/p/olostep--olostep-mcp-server/  301
 /ko/p/olostep-olostep-mcp-server  /ko/p/olostep--olostep-mcp-server/  301
+# /lab/<slug>/ merged into /p/<slug>/ (same probe data, two URLs fought each other)
+# auto-generated from data/lab/*.json — do not hand-edit
 
 # /lab/<slug>/ merged into /p/<slug>/ (same probe data, two URLs fought each other)
 # auto-generated from data/lab/*.json — do not hand-edit
@@ -822,10 +827,10 @@
 /en/lab/firecrawl--firecrawl-mcp-server/*  /en/p/firecrawl--firecrawl-mcp-server/  301
 /ja/lab/firecrawl--firecrawl-mcp-server/*  /ja/p/firecrawl--firecrawl-mcp-server/  301
 /ko/lab/firecrawl--firecrawl-mcp-server/*  /ko/p/firecrawl--firecrawl-mcp-server/  301
-/lab/getsentry--sentry-mcp/*  /p/getsentry--sentry-mcp/  301
-/en/lab/getsentry--sentry-mcp/*  /en/p/getsentry--sentry-mcp/  301
-/ja/lab/getsentry--sentry-mcp/*  /ja/p/getsentry--sentry-mcp/  301
-/ko/lab/getsentry--sentry-mcp/*  /ko/p/getsentry--sentry-mcp/  301
+/lab/getsentry--toolkit/*  /p/getsentry--toolkit/  301
+/en/lab/getsentry--toolkit/*  /en/p/getsentry--toolkit/  301
+/ja/lab/getsentry--toolkit/*  /ja/p/getsentry--toolkit/  301
+/ko/lab/getsentry--toolkit/*  /ko/p/getsentry--toolkit/  301
 /lab/haris-musa--excel-mcp-server/*  /p/haris-musa--excel-mcp-server/  301
 /en/lab/haris-musa--excel-mcp-server/*  /en/p/haris-musa--excel-mcp-server/  301
 /ja/lab/haris-musa--excel-mcp-server/*  /ja/p/haris-musa--excel-mcp-server/  301
@@ -834,10 +839,10 @@
 /en/lab/makenotion--notion-mcp-server/*  /en/p/makenotion--notion-mcp-server/  301
 /ja/lab/makenotion--notion-mcp-server/*  /ja/p/makenotion--notion-mcp-server/  301
 /ko/lab/makenotion--notion-mcp-server/*  /ko/p/makenotion--notion-mcp-server/  301
-/lab/markuspfundstein--mcp-obsidian/*  /p/markuspfundstein--mcp-obsidian/  301
-/en/lab/markuspfundstein--mcp-obsidian/*  /en/p/markuspfundstein--mcp-obsidian/  301
-/ja/lab/markuspfundstein--mcp-obsidian/*  /ja/p/markuspfundstein--mcp-obsidian/  301
-/ko/lab/markuspfundstein--mcp-obsidian/*  /ko/p/markuspfundstein--mcp-obsidian/  301
+/lab/MarkusPfundstein--mcp-obsidian/*  /p/MarkusPfundstein--mcp-obsidian/  301
+/en/lab/MarkusPfundstein--mcp-obsidian/*  /en/p/MarkusPfundstein--mcp-obsidian/  301
+/ja/lab/MarkusPfundstein--mcp-obsidian/*  /ja/p/MarkusPfundstein--mcp-obsidian/  301
+/ko/lab/MarkusPfundstein--mcp-obsidian/*  /ko/p/MarkusPfundstein--mcp-obsidian/  301
 /lab/microsoft--playwright-mcp/*  /p/microsoft--playwright-mcp/  301
 /en/lab/microsoft--playwright-mcp/*  /en/p/microsoft--playwright-mcp/  301
 /ja/lab/microsoft--playwright-mcp/*  /ja/p/microsoft--playwright-mcp/  301

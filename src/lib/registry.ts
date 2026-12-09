@@ -357,7 +357,18 @@ export function probedIndex(): Map<string, any> {
 
 /** 该项目是否有真机实测数据（按 repo.full_name 匹配） */
 export function isProbed(p: Project): boolean {
-  return probedIndex().has(p.repo.full_name.toLowerCase());
+  const idx = probedIndex();
+  const key = p.repo.full_name.toLowerCase();
+  /**
+   * 必须和 probeOf 一样走 REPO_ALIAS。
+   *
+   * 仓库改过名的项目（getsentry/toolkit ← sentry-mcp）在 lab 里存的是旧包名，
+   * 只查 key 会让 isProbed 返回 false —— 结果 /p/ 页标 noindex、
+   * 不进 sitemap，明明实测过却当没测过。
+   */
+  if (idx.has(key)) return true;
+  const alias = REPO_ALIAS[key];
+  return alias ? idx.has(alias) : false;
 }
 
 /**
