@@ -17,7 +17,7 @@ const t = ui(lang);
 const site = 'https://ai.dengwolai.com';
 
 const noindex = !indexable(p, lang) || thinContent(text);
-const seo = projectSeo(p.repo.full_name, lang, probeOf(p));
+const seo = projectSeo(p.repo.full_name, lang, probeOf(p), p.category);
 const title = `${seo.title} — ${t.siteName}`;
 const desc = seo.desc;
 

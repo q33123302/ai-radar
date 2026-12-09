@@ -100,6 +100,12 @@ for (const p of projects()) {
   }
 }
 
+/**
+ * 已实测数量必须从数据源算，不能写死。
+ * 原来写「12 个」，而首页和 /lab/ 早就涨到 28+ —— 四个语言版本全都在说谎。
+ */
+const PROBED_COUNT = [...loadLab().values()].filter((s) => s?.ok && s?.exact_tokens).length;
+
 const SAMPLE = JSON.stringify(
   {
     mcpServers: {
@@ -124,12 +130,12 @@ const SAMPLE = JSON.stringify(
   <p class="muted">
     <a href={`${langPrefix(lang)}/lab/`}>
       {lang === 'zh'
-        ? '不知道填什么？先看真机实测的 12 个热门 MCP Token 占用榜 →'
+        ? `不知道填什么？先看真机实测的 ${PROBED_COUNT} 个 MCP Token 占用榜 →`
         : lang === 'ja'
-          ? '何を入れればいい？実測 12 個の MCP Token 消費ランキングを見る →'
+          ? `何を入れればいい？実測 ${PROBED_COUNT} 個の MCP Token 消費ランキングを見る →`
           : lang === 'ko'
-            ? '무엇을 넣어야 할지 모르겠다면? 실측 12개 MCP Token 순위 보기 →'
-            : 'Not sure what to paste? See the measured token benchmark for 12 popular MCP servers →'}
+            ? `무엇을 넣어야 할지 모르겠다면? 실측 ${PROBED_COUNT}개 MCP Token 순위 보기 →`
+            : `Not sure what to paste? See the measured token benchmark for ${PROBED_COUNT} MCP servers →`}
     </a>
   </p>
 </section>

@@ -7,7 +7,7 @@
  *
  * 公式：核心搜索词 + 具体数量 / 代表工具 + 差异化钩子（可复制配置 / 免翻文档）。
  */
-import type { Lang } from '../i18n/site';
+import { CATEGORY_LABELS, type Lang } from '../i18n/site';
 
 /** 客户端的可读名（URL slug → 展示名） */
 export const CLIENT_LABEL: Record<string, string> = {
@@ -274,7 +274,12 @@ export function categorySeo(cat: string, total: number, withConfig: number, lang
 export function projectSeo(
   repoFullName: string,
   lang: Lang,
-  probe?: { real_tool_count?: number | null; exact_tokens?: number | null; ok?: boolean } | null
+  probe?: { real_tool_count?: number | null; exact_tokens?: number | null; ok?: boolean } | null,
+  /**
+   * 未实测页的差异化来源。不传就退回通用模板 —— 219 个未实测页共用同一句
+   * 「xxx MCP 配置与安装」在 SERP 里等于没有标题，加了分类词才有一点区分度。
+   */
+  category?: string | null
 ): { title: string; desc: string } {
   const probed = Boolean(probe?.ok && probe?.exact_tokens);
   const tools = probe?.real_tool_count ?? null;
@@ -285,6 +290,20 @@ export function projectSeo(
   const [, name] = repoFullName.split('/');
   const short = name && repoFullName.length > 20 ? name : repoFullName;
 
+  /**
+   * 名字本身已含 mcp 时不再追加，否则出现 `weather-mcp MCP 配置与安装`。
+   * 仓库名里 mcp 可能出现在任何位置（mcp-memory-service / weather-mcp），
+   * 所以用忽略大小写的包含判断，不是前缀判断。
+   */
+  const nameHasMcp = /mcp/i.test(short);
+
+  const catLabel = category ? (CATEGORY_LABELS[lang]?.[category] ?? '') : '';
+  // 分类后缀：有分类才加，没分类就是空串（不硬编「其他类」）
+  const catSuffixZh = catLabel ? `（${catLabel}）` : '';
+  const catSuffixJa = catLabel ? `（${catLabel}）` : '';
+  const catSuffixKo = catLabel ? ` (${catLabel})` : '';
+  const catSuffixEn = catLabel ? ` · ${catLabel}` : '';
+
   if (lang === 'zh') {
     return probed
       ? {
@@ -292,7 +311,7 @@ export function projectSeo(
           desc: `${short} 真机实测返回 ${tools} 个工具、常驻 ${tokStr} token（o200k_base）。附可复制 mcpServers JSON、Cursor / Claude Desktop / Codex 配置写法、完整工具清单与踩坑记录。`,
         }
       : {
-          title: `${short} MCP 配置与安装`,
+          title: `${short}${nameHasMcp ? '' : ' MCP'} 配置与安装${catSuffixZh}`,
           desc: `${short} 的 MCP 配置：mcpServers JSON、安装命令，支持 Cursor / Claude Desktop / VS Code / Codex，附替代方案。`,
         };
   }
@@ -304,7 +323,7 @@ export function projectSeo(
           desc: `実測で ${tools} ツール、常駐 ${tokStr} トークン（o200k_base）。コピー可能な mcpServers 設定、Cursor / Claude Desktop / Codex の書き方、ツール一覧付き。`,
         }
       : {
-          title: `${short} — MCP 設定と導入手順`,
+          title: `${short}${nameHasMcp ? '' : ' — MCP'} 設定と導入手順${catSuffixJa}`,
           desc: `${short} の MCP 設定 JSON、インストールコマンド、対応クライアント（Cursor / Claude Desktop / VS Code / Codex）。`,
         };
   }
@@ -316,7 +335,7 @@ export function projectSeo(
           desc: `실측 ${tools}개 도구, 상주 ${tokStr} 토큰(o200k_base). 복사 가능한 mcpServers 설정, Cursor / Claude Desktop / Codex 작성법, 도구 목록 포함.`,
         }
       : {
-          title: `${short} — MCP 서버 설정 및 설치`,
+          title: `${short}${nameHasMcp ? '' : ' MCP'} 설정 및 설치${catSuffixKo}`,
           desc: `${short} 의 MCP 설정 JSON, 설치 명령, 지원 클라이언트(Cursor / Claude Desktop / VS Code / Codex).`,
         };
   }
@@ -327,7 +346,7 @@ export function projectSeo(
         desc: `Measured live: ${short} exposes ${tools} ${tools === 1 ? 'tool' : 'tools'} and ${tokStr} resident tokens (o200k_base). Copy-ready mcpServers JSON with Cursor / Claude Desktop / Codex variants, full tool list, and gotchas.`,
       }
     : {
-        title: `${short} MCP Setup & Config`,
+        title: `${short}${nameHasMcp ? ':' : ' MCP:'} Setup & Config${catSuffixEn}`,
         desc: `${short} MCP configuration: mcpServers JSON, install command, Cursor / Claude Desktop / VS Code / Codex support, and alternatives.`,
       };
 }

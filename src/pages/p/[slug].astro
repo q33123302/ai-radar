@@ -18,7 +18,7 @@ const site = 'https://ai.dengwolai.com';
 
 // 防薄内容：tier B 的日韩页 + 正文过短的页一律 noindex
 const noindex = !indexable(p, lang) || thinContent(text);
-const seo = projectSeo(p.repo.full_name, 'zh', probeOf(p));
+const seo = projectSeo(p.repo.full_name, 'zh', probeOf(p), p.category);
 const title = `${seo.title} — ${t.siteName}`;
 const desc = seo.desc;
 

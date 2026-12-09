@@ -154,7 +154,7 @@ export const UI: Record<
     tagline: '每日开源 AI 雷达',
     nav: { home: '今日', daily: '每日汇总', all: '全部项目', clients: '按客户端', about: '关于' },
     home: {
-      title: '每日开源 AI 雷达 — MCP Server / Agent Skill / AI 工具每日更新',
+      title: 'AI 开源雷达：MCP 真机实测、配置互转与 Token 计算',
       desc: '每天自动发现新发布的 MCP Server、Agent Skill 与开源 AI 工具，附中文摘要、适用客户端标签、可复制的配置 JSON 与安全维护状态。',
       h1: '每日开源 AI 雷达',
       lead: '每天从 GitHub 公开数据里筛出新发布、真正能用的 MCP Server 与 AI 工具，配好配置 JSON 再发出来。',
@@ -224,7 +224,7 @@ export const UI: Record<
     tagline: 'Daily open-source AI radar',
     nav: { home: 'Today', daily: 'Daily digest', all: 'All projects', clients: 'By client', about: 'About' },
     home: {
-      title: 'Daily Open-Source AI Radar — New MCP Servers, Agent Skills & AI Tools',
+      title: 'AI Open-Source Radar: Verified MCP Servers & Config Tools',
       desc: 'New MCP servers, agent skills and open-source AI tools discovered daily, each with a one-line summary, client tags, copy-ready config JSON and maintenance status.',
       h1: 'Daily Open-Source AI Radar',
       lead: 'Every day we scan public GitHub data for newly released MCP servers and AI tools that actually work, then ship the config JSON with them.',
@@ -294,7 +294,7 @@ export const UI: Record<
     tagline: '毎日のオープンソース AI レーダー',
     nav: { home: '今日', daily: '日次まとめ', all: '全プロジェクト', clients: 'クライアント別', about: 'このサイトについて' },
     home: {
-      title: '毎日更新のオープンソース AI レーダー — 新着 MCP サーバー・Agent Skill・AI ツール',
+      title: 'AI オープンソースレーダー：MCP 実機検証・設定変換・Token計算',
       desc: '新着の MCP サーバー、Agent Skill、オープンソース AI ツールを毎日自動収集。日本語の要約、対応クライアント、コピー可能な設定 JSON、メンテナンス状況を掲載します。',
       h1: '毎日のオープンソース AI レーダー',
       lead: 'GitHub の公開データから、実際に使える新着 MCP サーバーと AI ツールを毎日選別し、設定 JSON と一緒に公開しています。',
@@ -364,7 +364,7 @@ export const UI: Record<
     tagline: '매일 업데이트되는 오픈소스 AI 레이더',
     nav: { home: '오늘', daily: '일일 요약', all: '전체 프로젝트', clients: '클라이언트별', about: '소개' },
     home: {
-      title: '매일 업데이트되는 오픈소스 AI 레이더 — 신규 MCP 서버 · Agent Skill · AI 도구',
+      title: 'AI 오픈소스 레이더: MCP 실측 검증·설정 변환·Token 계산기',
       desc: '새로 공개된 MCP 서버, Agent Skill, 오픈소스 AI 도구를 매일 자동 수집합니다. 한국어 요약, 지원 클라이언트, 복사 가능한 설정 JSON, 유지보수 상태를 함께 제공합니다.',
       h1: '매일 업데이트되는 오픈소스 AI 레이더',
       lead: 'GitHub 공개 데이터에서 실제로 쓸 수 있는 신규 MCP 서버와 AI 도구를 매일 선별해 설정 JSON과 함께 올립니다.',
