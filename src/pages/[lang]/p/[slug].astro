@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import ProjectView from '../../../components/ProjectView.astro';
 import { ui, langPrefix, LANGS, type Lang } from '../../../i18n/site';
-import { projects, projectBySlug, localized, indexable, thinContent, dailyDates , allProjects, probeOf } from '../../../lib/registry';
+import { projects, projectBySlug, localized, indexable, thinContent, dailyDates , allProjects, probeOf , isProbed } from '../../../lib/registry';
 import { projectSeo } from '../../../lib/seo';
 
 export function getStaticPaths() {
@@ -16,7 +16,8 @@ const text = localized(slug, lang);
 const t = ui(lang);
 const site = 'https://ai.dengwolai.com';
 
-const noindex = !indexable(p, lang) || thinContent(text);
+// 未真机实测的项目页一律 noindex,follow（站内仍可浏览），只有实测过的才放行索引
+const noindex = !isProbed(p);
 const seo = projectSeo(p.repo.full_name, lang, probeOf(p), p.category);
 const title = `${seo.title} — ${t.siteName}`;
 const desc = seo.desc;

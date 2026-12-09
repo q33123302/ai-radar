@@ -3,12 +3,12 @@ import Base from '../../layouts/Base.astro';
 import VsView from '../../components/VsView.astro';
 import { ui, langPrefix } from '../../i18n/site';
 import { VS_UI } from '../../i18n/vs';
-import { vsPairs } from '../../lib/vs';
+import { approvedVsPairs } from '../../lib/vs';
 import { localized, dailyDates } from '../../lib/registry';
 import { vsSeo } from '../../lib/seo';
 
 export function getStaticPaths() {
-  return vsPairs().map((pair) => ({ params: { pair: pair.slug } }));
+  return approvedVsPairs().map((pair) => ({ params: { pair: pair.slug } }));
 }
 
 const lang = 'zh' as const;

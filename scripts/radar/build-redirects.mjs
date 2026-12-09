@@ -1,0 +1,86 @@
+/**
+ * 重建 public/_redirects。
+ *
+ * 背景：/lab/<slug>/ 和 /p/<slug>/ 是同一份实测数据的两个 URL，
+ * 各自 canonical 会互抢排名。做法是把 /lab/<slug>/ 301 到 /p/<slug>/。
+ *
+ * 当前 working tree 里的 _redirects 是坏的：注释行和第一条规则挤在一行、
+ * 中文注释按 GBK 解码成乱码、原 789 行规则被删了 789 行。
+ *
+ * 这个脚本：
+ *   1. 以 git HEAD 版本的 789 行为底（Google 验证 + 784 条 slug 迁移 301）
+ *   2. 追加 /lab/<slug>/* → /p/<slug>/ 301（每语一条）
+ *   3. 注释全改英文，避免任何编码问题
+ *   4. 用 LF 换行写（Cloudflare Pages 对 CRLF 也接受，但 LF 更保险）
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+
+const ROOT = 'D:/dsh web/ai-radar';
+const REDIR = `${ROOT}/public/_redirects`;
+const LAB = `${ROOT}/data/lab`;
+
+// ① 拿 git HEAD 的原版
+//    必须用 buffer 模式：默认 string 模式会按 Windows 代码页解码，中文注释变乱码
+const headBuf = execSync('git show HEAD:public/_redirects', { cwd: ROOT });
+const head = Buffer.isBuffer(headBuf) ? headBuf.toString('utf8') : String(headBuf);
+const headLines = head.split(/\r?\n/).filter((l) => l.trim());
+
+console.log(`HEAD 版本: ${headLines.length} 行`);
+
+// 头几行是中文注释，改成英文彻底避开任何编码隐患（内容等价）
+const HEADER_EN = [
+  '# Cloudflare Pages 308-redirects /xxx.html to /xxx by default.',
+  '# Google Search Console HTML-file verification needs that URL to return 200,',
+  '# so this uses rewrite (trailing 200 = internal rewrite, not a redirect).',
+];
+const withoutHeaderComments = headLines.filter((l) => !l.startsWith('# Cloudflare Pages 默认') && !l.startsWith('# Google Search Console 的 HTML') && !l.startsWith('# 所以这里用 rewrite'));
+const withEnHeader = [...HEADER_EN, ...withoutHeaderComments];
+
+// ② 清理旧版里可能已经存在的 lab 规则（避免重复）
+const kept = withEnHeader.filter((l) => !/^\/[a-z]{2}\/lab\/|\/lab\//.test(l) || l.startsWith('#'));
+
+console.log(`剔掉已存在的 lab 规则后: ${kept.length} 行`);
+
+// ③ 生成 lab 301
+const samples = fs
+  .readdirSync(LAB)
+  .filter((f) => f.endsWith('.json') && f !== 'linux-batch.json' && f !== 'cloud-batch.json')
+  .map((f) => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(LAB, f), 'utf8'));
+    } catch {
+      return null;
+    }
+  })
+  .filter((s) => s?.slug);
+
+const LANGS = ['', 'en/', 'ja/', 'ko/'];
+
+const labRules = [];
+labRules.push('');
+labRules.push('# /lab/<slug>/ merged into /p/<slug>/ (same probe data, two URLs fought each other)');
+labRules.push('# auto-generated from data/lab/*.json — do not hand-edit');
+for (const s of samples.sort((a, b) => a.slug.localeCompare(b.slug))) {
+  for (const p of LANGS) {
+    labRules.push(`/${p}lab/${s.slug}/*  /${p}p/${s.slug}/  301`);
+  }
+}
+
+console.log(`新增 lab 301: ${labRules.length - 3} 条（${samples.length} 项目 × 4 语）`);
+
+// ④ 合并写出（LF）
+const out = [...kept, ...labRules, ''].join('\n');
+fs.writeFileSync(REDIR, out, 'utf8');
+
+// ⑤ 验证
+const check = fs.readFileSync(REDIR, 'utf8');
+const lines = check.split('\n');
+console.log(`\n写出 ${lines.length} 行`);
+console.log(`  首行: ${lines[0]}`);
+console.log(`  含 Google 验证: ${check.includes('google6e40e8d087666a4a')}`);
+console.log(`  含 slug 迁移: ${(check.match(/\/p\/[^\s]+\/  \/p\/[^\s]+\/  301/g) ?? []).length} 条`);
+console.log(`  含 lab 301: ${(check.match(/\/lab\/[^\s]+\/\*  \/[^\s]*p\/[^\s]+\/  301/g) ?? []).length} 条`);
+console.log(`  乱码检查（非 ASCII 注释行）: ${lines.filter((l) => l.startsWith('#') && /[\u4e00-\u9fff]/.test(l)).length} 行含中文`);

@@ -8,6 +8,19 @@ interface Props { p: Project; lang: Lang }
 const { p, lang } = Astro.props;
 const t = ui(lang);
 const probe = probeOf(p);
+
+/**
+ * 工具说明按语言过滤。
+ * 说明文本是 MCP 服务器自报的，常常是中文；英文/日文页直接渲染会混入中文，
+ * 破坏「英文页不得出现中文」的门禁，也会让读者看到不匹配的语言。
+ * 非中文页只保留不含 CJK 的说明；一条都不剩时退回只列工具名。
+ */
+const CJK = /[\u3400-\u9FFF\uF900-\uFAFF]/;
+const toolDetails = Array.isArray(probe?.real_tool_details)
+  ? probe.real_tool_details.filter(
+      (t) => lang === 'zh' || !CJK.test(String(t.description ?? ''))
+    )
+  : [];
 const text = localized(p.slug, lang);
 const rel = siblings(p, 3);
 
@@ -131,13 +144,38 @@ const readmeQuote = text?.source_quote ?? '';
         </div>
 
         {probe.real_tool_names?.length > 0 && (
-          <details class="probe-tools">
+          <details class="probe-tools" open={probe.real_tool_names.length <= 12}>
             <summary>
-              {lang === 'zh' ? `真实工具名（${probe.real_tool_names.length} 个）` : `Real tool names (${probe.real_tool_names.length})`}
+              {lang === 'zh'
+                ? `实测工具清单（${probe.real_tool_names.length} 个，含官方说明）`
+                : lang === 'ja'
+                  ? `実測ツール一覧（${probe.real_tool_names.length} 件・公式説明付き）`
+                  : lang === 'ko'
+                    ? `실측 도구 목록（${probe.real_tool_names.length}개·공식 설명 포함）`
+                    : `Probed tools (${probe.real_tool_names.length}, with descriptions)`}
             </summary>
-            <ul class="lab-toolnames">
-              {probe.real_tool_names.map((n) => <li><code>{n}</code></li>)}
-            </ul>
+            {toolDetails.length > 0 ? (
+              <table class="lab-tooltable">
+                <thead>
+                  <tr>
+                    <th>tool</th>
+                    <th>{lang === 'zh' ? '说明（服务器自报，截断）' : 'description (self-reported, truncated)'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {toolDetails.slice(0, 40).map((t) => (
+                    <tr>
+                      <td><code>{t.name}</code></td>
+                      <td class="lab-tooldesc">{String(t.description ?? '').replace(/\s+/g, ' ').slice(0, 180)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <ul class="lab-toolnames">
+                {probe.real_tool_names.map((n) => <li><code>{n}</code></li>)}
+              </ul>
+            )}
           </details>
         )}
 

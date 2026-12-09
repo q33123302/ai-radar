@@ -3,19 +3,19 @@ import Base from '../../../layouts/Base.astro';
 import VsView from '../../../components/VsView.astro';
 import { ui, langPrefix, LANGS, type Lang } from '../../../i18n/site';
 import { VS_UI } from '../../../i18n/vs';
-import { vsPairs } from '../../../lib/vs';
+import { approvedVsPairs } from '../../../lib/vs';
 import { localized, indexable, thinContent, dailyDates } from '../../../lib/registry';
 import { vsSeo } from '../../../lib/seo';
 
 export function getStaticPaths() {
   const langs: Lang[] = ['en', 'ja', 'ko'];
   return langs.flatMap((lang) =>
-    vsPairs().map((pair) => ({ params: { lang, pair: pair.slug } }))
+    approvedVsPairs().map((pair) => ({ params: { lang, pair: pair.slug } }))
   );
 }
 
 const { lang, pair: slug } = Astro.params as { lang: Lang; pair: string };
-const pair = vsPairs().find((p) => p.slug === slug)!;
+const pair = approvedVsPairs().find((p) => p.slug === slug)!;
 const t = ui(lang);
 const v = VS_UI[lang];
 const site = 'https://ai.dengwolai.com';

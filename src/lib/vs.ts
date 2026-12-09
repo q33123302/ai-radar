@@ -62,6 +62,27 @@ function worthComparing(a: Project, b: Project): boolean {
   return false;
 }
 
+/**
+ * 人工核准的对比页白名单。
+ *
+ * 自动两两配对会产出跨领域硬凑组合（dbhub-vs-korean-law-mcp、
+ * ghidra-mcp-vs-homebutler 之类），它们对用户没有比较价值，却各自占用
+ * 一个索引名额并拉低整站质量分。所以改成：只有这里列出的、真正属于
+ * 同一使用场景的同级竞品，才允许生成 /vs/ 页面。
+ *
+ * 新增对比页的流程：先在 SERP 确认这对产品真的有对比搜索意图，
+ * 再把这个 slug 加进白名单 —— 不要按分类自动生成。
+ */
+export const VS_WHITELIST = [
+  'playwright-mcp-vs-chrome-devtools-mcp',
+] as const;
+
+/** 只返回白名单内的配对（供页面与 sitemap 共用） */
+export function approvedVsPairs(): VsPair[] {
+  const allow = new Set<string>(VS_WHITELIST);
+  return vsPairs().filter((p) => allow.has(p.slug));
+}
+
 export function vsPairs(): VsPair[] {
   const byCat = new Map<string, Project[]>();
   for (const p of projects()) {

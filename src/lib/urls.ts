@@ -5,8 +5,8 @@
  * 避免出现 sitemap 提交了 noindex 页的自相矛盾。
  */
 import type { Lang } from '../i18n/site';
-import { projects, byCategory, byClient, byTag, localized, indexable, thinContent, dailyDates, projectsOfDaily, allClients } from './registry';
-import { vsPairs } from './vs';
+import { projects, byCategory, byClient, byTag, localized, indexable, thinContent, dailyDates, projectsOfDaily, allClients, isProbed, clientProjects } from './registry';
+import { approvedVsPairs } from './vs';
 import { loadLab } from './lab';
 
 export interface SiteUrl {
@@ -77,11 +77,27 @@ export function siteUrls(lang: Lang): SiteUrl[] {
    * 没人会搜「other AI tools」或「其他 MCP」。留着索引只会被 Google 认定
    * 为「批量生成的低质聚合页」。页面仍可访问（站内筛选入口），只是不索引。
    */
-  for (const cat of byCategory().keys()) {
+  // 列表页门槛：至少 3 个「已实测且可索引」的项目才进 sitemap，
+  // 否则是空壳/极薄列表页，只会稀释质量分
+  const MIN_LIST_PROJECTS = 3;
+  /**
+   * 分类页门槛看「可索引项目数」，不看「带四语文案的实测数」。
+   *
+   * 之前要求 isProbed + 非薄，结果手工导入的实测项目（excel / postgres /
+   * chrome-devtools 这些还没跑 i18n 的）全被 thinContent 判薄，
+   * /c/ 只剩 data 和 browser 两个分类能进 sitemap，另外 30 多个分类页白做。
+   */
+  const countIn = (list: any[]) => list.filter((x) => x.gate?.tier !== 'C' && indexable(x, lang)).length;
+
+  for (const [cat, list] of byCategory()) {
     if (cat === 'other') continue;
+    if (countIn(list) < MIN_LIST_PROJECTS) continue;
     urls.push({ path: `c/${cat}`, indexable: true });
   }
-  for (const client of allClients()) urls.push({ path: `for/${client}`, indexable: true });
+  for (const client of [...new Set(allClients())]) {
+    if (countIn(clientProjects(client)) < MIN_LIST_PROJECTS) continue;
+    urls.push({ path: `for/${client}`, indexable: true });
+  }
 
   /**
    * 标签页：**全部不进 sitemap**（2026-12 决策）。
@@ -94,13 +110,9 @@ export function siteUrls(lang: Lang): SiteUrl[] {
    */
 
   // 对比页：只有双方在该语言都可索引时才进 sitemap，否则是空壳
-  for (const vs of vsPairs()) {
-    const ok =
-      indexable(vs.a, lang) &&
-      indexable(vs.b, lang) &&
-      !thinContent(localized(vs.a.slug, lang)) &&
-      !thinContent(localized(vs.b.slug, lang));
-    urls.push({ path: `vs/${vs.slug}`, lastmod: vs.a.last_seen, indexable: ok });
+  // 对比页：只收白名单（人工核准过的同场景竞品），不做自动两两配对
+  for (const vs of approvedVsPairs()) {
+    urls.push({ path: `vs/${vs.slug}`, lastmod: vs.a.last_seen, indexable: true });
   }
 
   /**
@@ -119,7 +131,8 @@ export function siteUrls(lang: Lang): SiteUrl[] {
     urls.push({
       path: `p/${p.slug}`,
       lastmod: p.last_seen,
-      indexable: indexable(p, lang) && !thinContent(text),
+      // 只有真机实测过（data/lab 有 ok 数据）的项目页才进的来 —— 未实测的一律 noindex + 移出 sitemap
+      indexable: isProbed(p) && p.gate.tier !== 'C',
     });
   }
 
@@ -134,15 +147,9 @@ export function siteUrls(lang: Lang): SiteUrl[] {
    *
    * lastmod 用实际探测日期，不是构建日期。
    */
-  for (const [labSlug, sample] of loadLab()) {
-    if (!sample) continue;
-    const probedDay = String(sample.probed_at ?? '').slice(0, 10);
-    urls.push({
-      path: `lab/${labSlug}`,
-      lastmod: probedDay || undefined,
-      indexable: true,
-    });
-  }
+  // /lab/<slug> 已 301 到 /p/<slug>，不再单独进 sitemap（避免孪生页互抢）
+  // 保留 loadLab 导入供 /lab/ 总榜单页使用
+  void loadLab;
 
   /**
    * /daily/<date>/ 不登记。
