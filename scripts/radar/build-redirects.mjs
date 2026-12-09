@@ -103,7 +103,29 @@ const rulesOnly = rulesOnlyAll.slice(0, KEEP_MIGRATION);
 const googleLine = kept.find((l) => l.includes('google6e40e8d087666a4a'));
 
 const headBlock = [...FIXED_HEADER, ...(googleLine ? [googleLine] : [])];
-const out = [...headBlock, ...labRules, ...rulesOnly, ''].join('\n');
+
+/**
+ * 站点级固定规则：/sitemap.xml 必须 301 到 /sitemap-index.xml。
+ *
+ * 绝大多数爬虫、站长工具、AI agent 默认先试 /sitemap.xml。
+ * 之前它是纯 404 —— 提交入口在第一步就断了。
+ * robots.txt 的 Sitemap 行也指向 /sitemap.xml，所以这条重定向是必须的。
+ */
+const SITE_RULES = [
+  '/sitemap.xml  /sitemap-index.xml  301',
+  '',
+  '# Renamed upstream repos: the old slug is still linked from external',
+  '# references and SERPs. getsentry/sentry-mcp is the package name used at',
+  '# probe time; registry stores the current getsentry/toolkit.',
+  '/p/getsentry--sentry-mcp/  /p/getsentry--toolkit/  301',
+  '/p/getsentry--sentry-mcp  /p/getsentry--toolkit/  301',
+  '/en/p/getsentry--sentry-mcp/  /en/p/getsentry--toolkit/  301',
+  '/ja/p/getsentry--sentry-mcp/  /ja/p/getsentry--toolkit/  301',
+  '/ko/p/getsentry--sentry-mcp/  /ko/p/getsentry--toolkit/  301',
+  '',
+];
+
+const out = [...headBlock, ...SITE_RULES, ...labRules, ...rulesOnly, ''].join('\n');
 fs.writeFileSync(REDIR, out, 'utf8');
 
 // ⑤ 验证

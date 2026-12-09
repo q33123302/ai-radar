@@ -2,6 +2,17 @@
 # Google Search Console HTML-file verification needs that URL to return 200,
 # so this uses rewrite (trailing 200 = internal rewrite, not a redirect).
 /google6e40e8d087666a4a.html  /google6e40e8d087666a4a  200
+/sitemap.xml  /sitemap-index.xml  301
+
+# Renamed upstream repos: the old slug is still linked from external
+# references and SERPs. getsentry/sentry-mcp is the package name used at
+# probe time; registry stores the current getsentry/toolkit.
+/p/getsentry--sentry-mcp/  /p/getsentry--toolkit/  301
+/p/getsentry--sentry-mcp  /p/getsentry--toolkit/  301
+/en/p/getsentry--sentry-mcp/  /en/p/getsentry--toolkit/  301
+/ja/p/getsentry--sentry-mcp/  /ja/p/getsentry--toolkit/  301
+/ko/p/getsentry--sentry-mcp/  /ko/p/getsentry--toolkit/  301
+
 
 # /lab/<slug>/ merged into /p/<slug>/ (same probe data, two URLs fought each other)
 # auto-generated from data/lab/*.json - do not hand-edit
