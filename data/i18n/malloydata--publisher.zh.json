@@ -1,15 +1,15 @@
 {
   "slug": "malloydata--publisher",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:20:44.881Z",
+  "generated_at": "2026-12-10T19:25:02.714Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "7ebbaba69a3fbfde93b90004a5a53993197db2da",
-  "one_liner": "统一 Malloy 数据模型，经 MCP 与 REST 服务 AI 与应用",
-  "problem": "没有它，建模、查询引擎、物化、权限与 API 要从多个项目自行拼装，Agent 只能直接对原始表写 SQL，容易写错连接和字段，数字也不稳定。",
+  "readme_sha": "0744da81949213361598944c15851bc8a3cd74b6",
+  "one_liner": "一次定义 Malloy 数据模型，经 MCP 与 REST 服务 AI 与应用",
+  "problem": "没有它，建模、查询引擎、物化、访问控制与 API 需分别拼装，AI 代理只能从零编写 SQL，容易产生错误连接与重复计数。",
   "features": [
-    "Malloy 模型一次定义",
     "MCP 与 REST 双接口",
-    "建模查询权限一体"
+    "代理基于模型组合查询",
+    "内置报告与 HTML 数据应用"
   ],
   "source_quote": "One data model, served over MCP and REST to AI agents, applications, and BI tools.",
   "quality": {

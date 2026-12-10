@@ -1,15 +1,15 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "zh",
-  "generated_at": "2026-12-10T17:03:30.117Z",
+  "generated_at": "2026-12-10T19:25:17.715Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "bfff1ba91f8d4d9f75563d68496e355e9bfe653b",
-  "one_liner": "在工具执行前拦截危险命令、语法错误与密钥泄露的确定性策略引擎",
-  "problem": "没有它，智能体会把语法错误、破坏性命令和密钥外泄带到执行环境，只能靠多轮试错恢复，浪费提示词与时间。",
+  "readme_sha": "55ce25e97ab2cd13eb0fcf1de837631245e3de82",
+  "one_liner": "在工具执行前本地拦截危险命令与密钥泄漏",
+  "problem": "缺少它，语法错误、破坏性命令和密钥外泄只能在执行后暴露，浪费多轮错误恢复与提示词。",
   "features": [
     "多语言 AST 差异扫描",
-    "包装感知的 Shell 命令检查",
-    "亚毫秒级进程内策略判定"
+    "包装器感知的 shell 检查",
+    "本地 CPU 预检拦截"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {

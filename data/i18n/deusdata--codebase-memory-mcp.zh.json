@@ -1,15 +1,15 @@
 {
   "slug": "deusdata--codebase-memory-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-09T18:07:58.477Z",
+  "generated_at": "2026-12-10T19:24:20.919Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "510c61e328f0f3b4ac093246a8668cc9b48a0fce",
-  "one_liner": "本地知识图谱 MCP 服务器，连接代码、文档、配置与基础设施。",
-  "problem": "缺少它时，AI 代理查找陌生功能、追踪跨服务调用或评估改动影响只能靠反复读文件。",
+  "readme_sha": "8f5c8d2fc8a752e4cf3196c8e99d3d64a03a9631",
+  "one_liner": "把代码、文档、配置与基础设施连成本地知识图谱的 MCP 服务器",
+  "problem": "没有它，编码代理缺少仓库结构上下文，查找功能、跨服务追踪调用或评估变更影响都更依赖反复读文件。",
   "features": [
-    "持久本地知识图谱",
+    "本地持久知识图谱",
     "17 个 MCP 工具",
-    "CBM Lens 可视化"
+    "CBM Lens 图谱可视化"
   ],
   "source_quote": "codebase-memory-mcp is an MCP server that connects code, documentation, configuration, and infrastructure in a persistent local knowledge graph.",
   "quality": {

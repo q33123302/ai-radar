@@ -1,17 +1,17 @@
 {
   "slug": "idosal--agentpolyfill",
   "lang": "ja",
-  "generated_at": "2026-12-10T17:04:08.509Z",
+  "generated_at": "2026-12-10T19:25:29.788Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8a226c4e1463e2adb7188255d79b8e03d945a80a",
-  "one_liner": "コーディングエージェント向けMCP拡張",
-  "problem": "これがないと、ツール呼び出し内で対話アプリを開いたり、デプロイ失敗時に待機セッションを起こしたり、MCPサーバーからスキルを読み込めません。",
+  "readme_sha": "b4caba2f7440ffc65aa192d5ffae36d0de343f13",
+  "one_liner": "コーディングエージェントにMCP拡張を追加するポリフィル",
+  "problem": "これがないと、ツール呼び出し内でアプリを開いたり、デプロイ失敗時にアイドルセッションを起こしたりできない。",
   "features": [
-    "ツール呼び出し内でアプリ",
-    "失敗時にセッション起床",
-    "MCPからスキル読込"
+    "ツール呼び出し内でアプリを開く",
+    "デプロイ失敗でセッションを起こす",
+    "MCPサーバーからスキルを読み込む"
   ],
-  "source_quote": "MCP extensions for coding agents.",
+  "source_quote": "MCP extensions for coding agents. Open an interactive app inside a tool call,\nwake an idle session when a deployment fails, or load a skill directly from an\nMCP server.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

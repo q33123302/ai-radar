@@ -1,0 +1,19 @@
+{
+  "slug": "2captcha--2captcha-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-10T19:25:23.158Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3813b377639aef2eaf8405b088870b6abaaf64c7",
+  "one_liner": "AI 에이전트에 웹 검색, 스크래핑, 브라우저 자동화, CAPTCHA 해결을 제공하는 MCP 서버",
+  "problem": "일반 HTTP 클라이언트는 anti-bot과 CAPTCHA에 막혀 AI 에이전트가 데이터에 접근할 수 없다. 없으면 우회와 해결 파이프라인을 직접 구축해야 한다.",
+  "features": [
+    "웹 검색과 페이지 스크래핑",
+    "마켓플레이스 JSON 파싱",
+    "CAPTCHA 탐지 및 해결"
+  ],
+  "source_quote": "The 2Captcha MCP server gives AI agents real-time access to web data that blocks ordinary HTTP clients.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

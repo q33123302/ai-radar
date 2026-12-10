@@ -1,15 +1,15 @@
 {
   "slug": "malloydata--publisher",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:20:44.884Z",
+  "generated_at": "2026-12-10T19:25:02.714Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "7ebbaba69a3fbfde93b90004a5a53993197db2da",
-  "one_liner": "Malloy 모델을 한 번 정의해 MCP와 REST로 제공",
-  "problem": "이것이 없으면 모델링, 쿼리 엔진, 구체화, 접근 제어, API를 각기 다른 프로젝트에서 조립해야 하며, 에이전트가 원시 테이블에 SQL을 직접 작성하게 된다.",
+  "readme_sha": "0744da81949213361598944c15851bc8a3cd74b6",
+  "one_liner": "Malloy 데이터 모델을 한 번 정의해 MCP와 REST로 제공",
+  "problem": "이것이 없으면 모델링, 쿼리 엔진, 구체화, 접근 제어, API를 따로 조립해야 하고 에이전트가 직접 SQL을 작성해야 한다.",
   "features": [
-    "Malloy 모델 한 번 정의",
-    "MCP·REST로 제공",
-    "모델·쿼리·권한 통합"
+    "MCP와 REST로 모델 제공",
+    "모델 기반 쿼리 합성",
+    "리포트와 데이터 앱 내장"
   ],
   "source_quote": "One data model, served over MCP and REST to AI agents, applications, and BI tools.",
   "quality": {

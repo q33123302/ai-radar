@@ -1,15 +1,15 @@
 {
   "slug": "daredev256--fcp-mcp-server",
   "lang": "ko",
-  "generated_at": "2026-12-09T18:08:45.549Z",
+  "generated_at": "2026-12-10T19:25:05.015Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "441dae7c1ace4df9b38097b1eacceb4d34b55780",
-  "one_liner": "Claude가 FCPXML을 읽고 쓰며 FCP 타임라인을 편집",
-  "problem": "이것이 없으면 Claude는 Final Cut Pro 타임라인을 읽거나 바꿀 수 없어, 편집은 앱 안에서 수동으로 해야 한다.",
+  "readme_sha": "aa68fef01efbebbe5fa737b3f2197fb59ffc253d",
+  "one_liner": "Claude가 Final Cut Pro FCPXML 타임라인을 읽고 편집",
+  "problem": "이 서버가 없으면 Claude는 MCP를 통해 Final Cut Pro의 FCPXML 타임라인을 읽거나 쓸 수 없습니다.",
   "features": [
-    "FCPXML 읽기·쓰기, 플러그인 불필요",
-    "인라인 타임라인 보기",
-    "무음 컷·일괄 마커"
+    "FCPXML 읽기·쓰기",
+    "타임라인 인라인 보기",
+    "무음 컷·마커 일괄 추가"
   ],
   "source_quote": "Edit Final Cut Pro by talking to Claude, and watch the cut change.",
   "quality": {

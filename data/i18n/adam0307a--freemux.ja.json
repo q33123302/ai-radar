@@ -1,17 +1,17 @@
 {
   "slug": "adam0307a--freemux",
   "lang": "ja",
-  "generated_at": "2026-12-10T17:03:43.497Z",
+  "generated_at": "2026-12-10T19:25:16.188Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "342958b9f08f0807bf2927734a1c1a03bac985e6",
-  "one_liner": "10 のコーディング CLI を 1 つの Rust 製 TUI で統合し、IDE クレジットを節約",
-  "problem": "これがないと、単純な作業でも高価な IDE クレジットを消費し、CLI を切り替えるとコンテキストも失われます。",
+  "readme_sha": "57397912f84723b8978e5827c28b02a1084988b7",
+  "one_liner": "10 種のコーディング CLI を 1 つの Rust TUI で統合し、上位クレジットを節約",
+  "problem": "これが無いと、CLI と IDE を手動で行き来してコンテキストを移すことになり、簡単な作業でも上位クレジットを消費する。",
   "features": [
-    "1 つの TUI で 10 の CLI を編成",
-    "Ctrl+G で IDE 会話を 0 クレジット取得",
-    "worktree サンドボックスで diff 確認"
+    "10 の CLI を一元操作",
+    "Ctrl+G で IDE セッション取得",
+    "MCP は任意・設定不要"
   ],
-  "source_quote": "**The orchestration & shared-memory layer above your coding CLIs — not another coding agent.**",
+  "source_quote": "The orchestration & shared-memory layer above your coding CLIs — not another coding agent.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

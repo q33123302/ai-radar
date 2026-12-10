@@ -1,15 +1,15 @@
 {
   "slug": "sfrangulov--minirag-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-10T17:03:41.369Z",
+  "generated_at": "2026-12-10T19:25:21.614Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e3b4660a83b7b938fa2beb81b80b47631460a7ed",
-  "one_liner": "로컬 문서 폴더를 MCP 클라이언트용 하이브리드 검색으로 바꿔 주는 서버",
-  "problem": "이것이 없으면 MCP 클라이언트는 로컬 문서 폴더를 의미적 유사성과 정확한 키워드 양쪽으로 검색할 수 없어, 모델 자체 지식이나 외부 전송에 의존해야 합니다.",
+  "readme_sha": "884cc49a94e5970817bfb52772b4d81be15f7503",
+  "one_liner": "내 문서를 하이브리드 검색하는 로컬 우선 RAG MCP 서버",
+  "problem": "없으면 MCP 클라이언트가 보유 문서 폴더에 대해 의미+키워드 하이브리드 검색을 할 수 없습니다.",
   "features": [
-    "의미 검색＋BM25 키워드 검색",
-    "색인과 질의가 기기 안에서 완결",
-    "여러 색인을 한 서버에서 제공"
+    "시맨틱+BM25 하이브리드 검색",
+    "서버 하나로 여러 인덱스",
+    "로컬 실행, 외부 전송 없음"
   ],
   "source_quote": "A local-first RAG (retrieval-augmented generation) MCP server.",
   "quality": {

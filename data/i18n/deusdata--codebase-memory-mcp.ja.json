@@ -1,15 +1,15 @@
 {
   "slug": "deusdata--codebase-memory-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-09T18:07:58.477Z",
+  "generated_at": "2026-12-10T19:24:20.920Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "510c61e328f0f3b4ac093246a8668cc9b48a0fce",
-  "one_liner": "コード・文書・設定・インフラを結ぶローカル知識グラフ MCP サーバー。",
-  "problem": "これがないと、AI エージェントが未知の機能の探索、サービス間呼び出しの追跡、変更影響の評価にファイルの繰り返し読解が必要です。",
+  "readme_sha": "8f5c8d2fc8a752e4cf3196c8e99d3d64a03a9631",
+  "one_liner": "コード・文書・設定・インフラをローカル知識グラフで結ぶ MCP サーバー",
+  "problem": "これがないと、エージェントは構造的な文脈を欠き、機能探索やサービスをまたぐ呼び出し追跡、変更影響の評価が難しくなる。",
   "features": [
-    "永続ローカル知識グラフ",
-    "17 個の MCP ツール",
-    "CBM Lens 可視化"
+    "ローカル知識グラフ",
+    "17 の MCP ツール",
+    "CBM Lens で可視化"
   ],
   "source_quote": "codebase-memory-mcp is an MCP server that connects code, documentation, configuration, and infrastructure in a persistent local knowledge graph.",
   "quality": {

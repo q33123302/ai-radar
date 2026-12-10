@@ -1,17 +1,17 @@
 {
   "slug": "ffroliva--gflow-cli",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:34:01.625Z",
+  "generated_at": "2026-12-10T19:24:31.032Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "eedc07a2aeafeedc80ac40aea458cc04ac633262",
-  "one_liner": "用 MCP 服务器与命令行自动化 Google Flow 的视频和图片生成",
-  "problem": "没有它，代理与脚本只能手动在 Flow 网页界面里生成图片和视频，无法可预测地调用并沿可核算的路径花费额度。",
+  "readme_sha": "5217c912ae5fbecbef7ffd7b755a2c231c8b72af",
+  "one_liner": "在编码助手或终端里自动生成 Flow 视频与图像",
+  "problem": "没有它，智能体和脚本无法在自己的 Google Flow 账户上稳定生成视频与图像，只能手动操作网页界面，额度消耗也难以追踪。",
   "features": [
-    "MCP 服务器兼命令行工具",
-    "生成 Veo 3.1 与 Omni 视频",
-    "默认无头，仅取校验令牌"
+    "支持 Veo 3.1 与 Omni 视频",
+    "支持 Nano Banana 与 Imagen 图像",
+    "MCP 与命令行两种用法"
   ],
-  "source_quote": "gflow-cli is an open-source MCP server and command-line tool that automates [Google Flow](https://labs.google/fx/tools/flow).",
+  "source_quote": "It generates Veo 3.1 and Omni video and Nano Banana and Imagen images from Claude Code, Claude Desktop, Cursor, Codex, VS Code or your terminal, billed to your own Google account's Flow credits.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

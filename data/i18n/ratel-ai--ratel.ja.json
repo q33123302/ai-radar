@@ -1,17 +1,17 @@
 {
   "slug": "ratel-ai--ratel",
   "lang": "ja",
-  "generated_at": "2026-12-10T17:03:00.445Z",
+  "generated_at": "2026-12-10T19:24:47.101Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "97c5310333af7a5ac8330e37a120a7d8f9f7f9a2",
-  "one_liner": "AIエージェントの誤りと改善点が見えるセルフホスト基盤",
-  "problem": "これがないと、エージェントがどこで間違えるのか、利用者が何を求めているのかが分からず、そのデータを自分の環境に置いておくこともできない。",
+  "readme_sha": "1729986a58279cf856b5016d42fc80f322f052c3",
+  "one_liner": "エージェントの誤りと改善点を示す自己ホスト型基盤",
+  "problem": "なければ、エージェントが何を間違え、利用者が何を求めているかを把握できない。",
   "features": [
-    "トレースから誤りを提示",
-    "トピックと意図を整理",
-    "アプリ1つとPostgres1つ"
+    "トレースとツール目録を読み取り",
+    "誤りと意図を可視化",
+    "アプリ1つとPostgres 1つ"
   ],
-  "source_quote": "Ratel is a self-hosted platform for AI agents.",
+  "source_quote": "See what your AI agent gets wrong, and what to change. On your own infrastructure.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

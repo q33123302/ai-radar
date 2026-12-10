@@ -1,15 +1,15 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "en",
-  "generated_at": "2026-12-10T17:03:30.118Z",
+  "generated_at": "2026-12-10T19:25:17.715Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "bfff1ba91f8d4d9f75563d68496e355e9bfe653b",
-  "one_liner": "Deterministic pre-flight policy gate that blocks unsafe agent tool calls and shell commands before execution",
-  "problem": "Without it, syntax errors, destructive commands and secret exfiltration reach the execution environment, forcing expensive multi-turn retry loops and wasted prompt tokens.",
+  "readme_sha": "55ce25e97ab2cd13eb0fcf1de837631245e3de82",
+  "one_liner": "Gate agent tool calls before execution",
+  "problem": "Without it, syntax errors, destructive commands and secret exfiltration surface only at execution, wasting multi-turn error recovery and prompt tokens.",
   "features": [
     "Polyglot AST diff scanning",
     "Wrapper-aware shell inspection",
-    "Sub-ms warm policy evaluation"
+    "Local CPU interception"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {

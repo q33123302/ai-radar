@@ -1,15 +1,15 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "ja",
-  "generated_at": "2026-12-10T17:03:30.118Z",
+  "generated_at": "2026-12-10T19:25:17.716Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "bfff1ba91f8d4d9f75563d68496e355e9bfe653b",
-  "one_liner": "ツール実行前に危険なコマンドや秘密漏洩を阻止する決定論的ゲート",
-  "problem": "これがないと、構文エラーや破壊的コマンド、秘密情報の流出が実行環境に到達し、何度も再試行する無駄なトークンを消費する。",
+  "readme_sha": "55ce25e97ab2cd13eb0fcf1de837631245e3de82",
+  "one_liner": "実行前に危険なツール呼び出しを遮断",
+  "problem": "なければ、構文エラーや破壊的コマンド、秘密情報の漏洩は実行後にしか分からず、何度も再試行とプロンプトのトークンを浪費する。",
   "features": [
-    "多言語ASTの差分スキャン",
-    "ラッパー認識のシェル検査",
-    "サブミリ秒のウォーム判定"
+    "AST差分で構文エラー検出",
+    "シェル命令を事前検査",
+    "ローカルCPUで遮断"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {

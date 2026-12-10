@@ -1,15 +1,15 @@
 {
   "slug": "daredev256--fcp-mcp-server",
   "lang": "en",
-  "generated_at": "2026-12-09T18:08:45.549Z",
+  "generated_at": "2026-12-10T19:25:05.014Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "441dae7c1ace4df9b38097b1eacceb4d34b55780",
-  "one_liner": "MCP server letting Claude read, edit and generate Final Cut Pro timelines via FCPXML.",
-  "problem": "Without it, Claude cannot read or change a Final Cut Pro timeline, so edits stay manual inside the app.",
+  "readme_sha": "aa68fef01efbebbe5fa737b3f2197fb59ffc253d",
+  "one_liner": "Connect Claude to Final Cut Pro to read and edit FCPXML timelines.",
+  "problem": "Without it, Claude cannot read or write Final Cut Pro's FCPXML timelines through MCP.",
   "features": [
-    "Reads and writes FCPXML, no plugin",
-    "Inline timeline view with markers",
-    "Silence cuts, batch markers, B-roll"
+    "Reads and writes FCPXML",
+    "Inline timeline view",
+    "Silence cuts, batch markers"
   ],
   "source_quote": "Edit Final Cut Pro by talking to Claude, and watch the cut change.",
   "quality": {

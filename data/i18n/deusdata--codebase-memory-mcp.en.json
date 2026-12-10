@@ -1,15 +1,15 @@
 {
   "slug": "deusdata--codebase-memory-mcp",
   "lang": "en",
-  "generated_at": "2026-12-09T18:07:58.477Z",
+  "generated_at": "2026-12-10T19:24:20.920Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "510c61e328f0f3b4ac093246a8668cc9b48a0fce",
-  "one_liner": "Local MCP server linking code, docs, config, and infrastructure in a persistent knowledge graph.",
-  "problem": "Without it, AI agents must repeatedly read files to find features, follow cross-service calls, or assess change impact.",
+  "readme_sha": "8f5c8d2fc8a752e4cf3196c8e99d3d64a03a9631",
+  "one_liner": "MCP server linking code, docs, config and infrastructure in a local knowledge graph.",
+  "problem": "Without it, agents lack structural context, so finding features, tracing calls across services, or assessing change impact relies more on repeated file reads.",
   "features": [
-    "Persistent local graph",
+    "Local persistent graph",
     "17 MCP tools",
-    "Optional CBM Lens visualizer"
+    "CBM Lens visualization"
   ],
   "source_quote": "codebase-memory-mcp is an MCP server that connects code, documentation, configuration, and infrastructure in a persistent local knowledge graph.",
   "quality": {

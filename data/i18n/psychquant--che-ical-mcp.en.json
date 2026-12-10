@@ -1,14 +1,14 @@
 {
   "slug": "psychquant--che-ical-mcp",
   "lang": "en",
-  "generated_at": "2026-12-10T15:00:17.344Z",
+  "generated_at": "2026-12-10T19:25:22.582Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e8d63d1b0ea79507b932b88ed14fd701c9ecaaf8",
-  "one_liner": "MCP server giving Claude native control of macOS Calendar and Reminders.",
-  "problem": "Without it, Claude cannot read or write macOS calendar events and reminders directly, leaving manual copying or custom scripting as the only option.",
+  "readme_sha": "af850565b5dcb73fde8196bb9a52406fe282681c",
+  "one_liner": "Swift MCP server giving Claude native control of macOS Calendar and Reminders.",
+  "problem": "Without it, Claude cannot create, edit, or query macOS events and reminders directly — every change has to be made by hand.",
   "features": [
-    "29 tools for events and reminders",
-    "Conflict and duplicate detection",
+    "29 tools for events & reminders",
+    "Conflict & duplicate detection",
     "Batch ops, undo/redo, #tags"
   ],
   "source_quote": "Give Claude native control of macOS Calendar and Reminders.",

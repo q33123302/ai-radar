@@ -1,15 +1,15 @@
 {
   "slug": "firecrawl--firecrawl-mcp-server",
   "lang": "ko",
-  "generated_at": "2026-12-09T15:03:23.177Z",
+  "generated_at": "2026-12-10T19:24:27.016Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "2e6395fdc8f42b2fa9f6e72fb860b03245cd1d87",
-  "one_liner": "MCP 클라이언트에 Firecrawl의 웹 검색·스크래핑·상호작용 제공",
-  "problem": "이것이 없으면 에이전트가 MCP로 웹을 검색·읽기·조작할 통합 수단이 없다.",
+  "readme_sha": "48b3e5b84007eade229d53d8e6136a6e66350ee8",
+  "one_liner": "모든 MCP 클라이언트에 웹 검색·스크래핑·상호작용 제공",
+  "problem": "이것이 없으면 에이전트가 웹 페이지를 검색하고 읽고 조작할 방법이 없어, 수집과 파싱을 직접 구축해야 합니다.",
   "features": [
-    "웹 검색 및 스크래핑",
-    "PDF와 문서 파싱",
-    "브라우저 상호작용·변경 모니터링"
+    "웹 검색과 마크다운 추출",
+    "사이트 크롤링과 맵",
+    "실제 브라우저 상호작용"
   ],
   "source_quote": "This MCP server brings Firecrawl to any MCP client.",
   "quality": {

@@ -1,17 +1,17 @@
 {
   "slug": "ffroliva--gflow-cli",
   "lang": "en",
-  "generated_at": "2026-12-08T06:34:01.626Z",
+  "generated_at": "2026-12-10T19:24:31.033Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "eedc07a2aeafeedc80ac40aea458cc04ac633262",
-  "one_liner": "MCP server and CLI that automates Google Flow video and image generation for agents and scripts.",
-  "problem": "Without it, agents and scripts would have to drive Flow's web interface by hand, with no predictable way to generate media or spend the user's own Flow credits along an accountable path.",
+  "readme_sha": "5217c912ae5fbecbef7ffd7b755a2c231c8b72af",
+  "one_liner": "Automate Google Flow video and image generation from coding agents or the terminal",
+  "problem": "Without it, agents and scripts cannot predictably generate video and images on a user's own Google Flow account, and must work through the web interface by hand.",
   "features": [
-    "MCP server plus CLI",
     "Veo 3.1 and Omni video",
-    "Headless by default"
+    "Nano Banana and Imagen images",
+    "MCP server plus CLI"
   ],
-  "source_quote": "gflow-cli is an open-source MCP server and command-line tool that automates [Google Flow](https://labs.google/fx/tools/flow).",
+  "source_quote": "It generates Veo 3.1 and Omni video and Nano Banana and Imagen images from Claude Code, Claude Desktop, Cursor, Codex, VS Code or your terminal, billed to your own Google account's Flow credits.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

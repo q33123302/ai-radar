@@ -1,17 +1,17 @@
 {
   "slug": "ffroliva--gflow-cli",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:34:01.627Z",
+  "generated_at": "2026-12-10T19:24:31.033Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "eedc07a2aeafeedc80ac40aea458cc04ac633262",
-  "one_liner": "Google Flow の動画・画像生成を MCP サーバーと CLI で自動化する",
-  "problem": "これがないと、エージェントやスクリプトは Flow の Web インターフェースを手作業で操作するしかなく、予測可能に生成し、自分の Flow クレジットを正しい経路で消費できない。",
+  "readme_sha": "5217c912ae5fbecbef7ffd7b755a2c231c8b72af",
+  "one_liner": "コーディングエージェントやターミナルから Google Flow の動画・画像生成を自動化",
+  "problem": "これがないと、エージェントやスクリプトはユーザー自身の Google Flow アカウントで安定的に動画や画像を生成できず、Web 画面での手作業に頼ることになる。",
   "features": [
-    "MCP サーバーと CLI",
-    "Veo 3.1・Omni の動画",
-    "既定はヘッドレス実行"
+    "Veo 3.1 と Omni の動画",
+    "Nano Banana と Imagen の画像",
+    "MCP サーバーと CLI"
   ],
-  "source_quote": "gflow-cli is an open-source MCP server and command-line tool that automates [Google Flow](https://labs.google/fx/tools/flow).",
+  "source_quote": "It generates Veo 3.1 and Omni video and Nano Banana and Imagen images from Claude Code, Claude Desktop, Cursor, Codex, VS Code or your terminal, billed to your own Google account's Flow credits.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

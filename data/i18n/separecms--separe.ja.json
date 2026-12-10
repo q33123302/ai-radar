@@ -1,15 +1,15 @@
 {
   "slug": "separecms--separe",
   "lang": "ja",
-  "generated_at": "2026-12-10T17:04:23.522Z",
+  "generated_at": "2026-12-10T19:25:43.651Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "3dc5531ad6d1b841f415b7f08ec9b4049ce975b1",
-  "one_liner": "セルフホスト型ヘッドレスCMS。TypeScriptスキーマ、Studio、MCP内蔵。",
-  "problem": "これがないと、ホスト型CMSアカウントに依存するか、コンテンツモデル・編集UI・エージェント接続を自前で組み合わせることになる。",
+  "readme_sha": "601dd5c822ed8f9c6fd0fd8cddfa1d3b63e052eb",
+  "one_liner": "自ホスト型ヘッドレスCMS：コードでスキーマ、Studioで編集、AIエージェントはMCP経由",
+  "problem": "なければ、ホスト型CMSに依存するか、スキーマ定義・編集UI・エージェント接続を自前で組み合わせる必要がある。",
   "features": [
     "TypeScriptでスキーマ定義",
-    "編集用Studioを内蔵",
-    "MCPサーバーを内蔵"
+    "Studioで編集",
+    "MCPサーバー内蔵"
   ],
   "source_quote": "Separe is a self-hosted headless CMS that works like Sanity.",
   "quality": {

@@ -1,17 +1,17 @@
 {
   "slug": "idosal--agentpolyfill",
   "lang": "en",
-  "generated_at": "2026-12-10T17:04:08.509Z",
+  "generated_at": "2026-12-10T19:25:29.788Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8a226c4e1463e2adb7188255d79b8e03d945a80a",
-  "one_liner": "MCP extensions for coding agents.",
-  "problem": "Without it, coding agents cannot open an interactive app inside a tool call, wake an idle session when a deployment fails, or load a skill directly from an MCP server.",
+  "readme_sha": "b4caba2f7440ffc65aa192d5ffae36d0de343f13",
+  "one_liner": "MCP polyfills that add apps, events and skills to coding agents",
+  "problem": "Without it, coding agents cannot open an interactive app inside a tool call or wake an idle session when a deployment fails.",
   "features": [
-    "Interactive apps in tool calls",
-    "Wake idle sessions on failures",
-    "Load skills from MCP servers"
+    "Open an interactive app inside a tool call",
+    "Wake an idle session when a deployment fails",
+    "Load a skill directly from an MCP server"
   ],
-  "source_quote": "MCP extensions for coding agents.",
+  "source_quote": "MCP extensions for coding agents. Open an interactive app inside a tool call,\nwake an idle session when a deployment fails, or load a skill directly from an\nMCP server.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

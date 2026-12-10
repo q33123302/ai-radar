@@ -1,17 +1,17 @@
 {
   "slug": "ratel-ai--ratel",
   "lang": "en",
-  "generated_at": "2026-12-10T17:03:00.445Z",
+  "generated_at": "2026-12-10T19:24:47.101Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "97c5310333af7a5ac8330e37a120a7d8f9f7f9a2",
-  "one_liner": "Self-hosted platform showing what your AI agent gets wrong and what to change",
-  "problem": "Without it, you can't see what your agent gets wrong or what people ask it for, and that behavioral data doesn't stay on your own machines.",
+  "readme_sha": "1729986a58279cf856b5016d42fc80f322f052c3",
+  "one_liner": "Self-hosted platform that reads agent traces to show what it gets wrong",
+  "problem": "Without it, you cannot see what your agent gets wrong or what people ask it for.",
   "features": [
-    "Reads traces to surface errors",
-    "Topics and intent clusters",
-    "One app, one Postgres"
+    "Reads traces and tool catalog",
+    "Shows errors and user intents",
+    "One app and one Postgres"
   ],
-  "source_quote": "Ratel is a self-hosted platform for AI agents.",
+  "source_quote": "See what your AI agent gets wrong, and what to change. On your own infrastructure.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

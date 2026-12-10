@@ -1,15 +1,15 @@
 {
   "slug": "sfrangulov--minirag-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-10T17:03:41.369Z",
+  "generated_at": "2026-12-10T19:25:21.614Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e3b4660a83b7b938fa2beb81b80b47631460a7ed",
-  "one_liner": "ローカル文書フォルダをMCPクライアント向けのハイブリッド検索にする",
-  "problem": "これがないと、MCPクライアントは手元の文書フォルダを意味的な類似検索とキーワードの完全一致検索の両方で検索できず、モデル自身の知識か外部への送信に頼ることになります。",
+  "readme_sha": "884cc49a94e5970817bfb52772b4d81be15f7503",
+  "one_liner": "手持ち文書をハイブリッド検索するローカル優先RAG MCPサーバー",
+  "problem": "ないと、MCPクライアントから自分の文書フォルダを意味検索とキーワードで横断検索できません。",
   "features": [
-    "意味検索＋BM25キーワード検索",
-    "索引も検索も端末内で完結",
-    "複数索引を1サーバーで提供"
+    "セマンティック+BM25検索",
+    "1サーバーで複数索引",
+    "ローカル完結で外部送信なし"
   ],
   "source_quote": "A local-first RAG (retrieval-augmented generation) MCP server.",
   "quality": {

@@ -1,17 +1,17 @@
 {
   "slug": "ratel-ai--ratel",
   "lang": "zh",
-  "generated_at": "2026-12-10T17:03:00.445Z",
+  "generated_at": "2026-12-10T19:24:47.101Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "97c5310333af7a5ac8330e37a120a7d8f9f7f9a2",
-  "one_liner": "自托管平台：看清 AI agent 错在哪、该改什么",
-  "problem": "没有它，你只能靠猜判断 agent 哪里出错、用户在问什么；运行数据也难以留在自己的机器上。",
+  "readme_sha": "1729986a58279cf856b5016d42fc80f322f052c3",
+  "one_liner": "自托管平台：读取智能体追踪，指出错误与改进方向",
+  "problem": "没有它，你只能靠猜来判断智能体哪里出错、用户到底在要什么。",
   "features": [
-    "分析 trace，指出错误与改法",
-    "汇总主题、意图与工具浏览",
-    "一个应用一个 Postgres"
+    "读取追踪与工具目录",
+    "定位出错与用户意图",
+    "单应用加一个 Postgres"
   ],
-  "source_quote": "Ratel is a self-hosted platform for AI agents.",
+  "source_quote": "See what your AI agent gets wrong, and what to change. On your own infrastructure.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

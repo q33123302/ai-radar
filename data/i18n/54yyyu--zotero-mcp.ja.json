@@ -1,17 +1,17 @@
 {
   "slug": "54yyyu--zotero-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-09T18:30:23.796Z",
+  "generated_at": "2026-12-10T19:24:29.525Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "15c09c739d1851f6479630ef9f833602924b79b7",
-  "one_liner": "Zotero の文献ライブラリを MCP 経由で Claude や ChatGPT などの AI アシスタントに接続する。",
-  "problem": "これがないと AI アシスタントは Zotero の文献を参照できず、論文情報を手作業でコピーして質問するしかない。",
+  "readme_sha": "4aefa40c8709a197d089675f809210063faab209",
+  "one_liner": "Zotero の文献ライブラリを Claude や ChatGPT などの AI アシスタントに接続",
+  "problem": "これがないと、AI アシスタントから Zotero の文献を検索・閲覧できず、資料を手作業でコピーする必要がある。",
   "features": [
-    "文献ライブラリを検索",
-    "論文を読んで注釈",
+    "タイトル・著者・タグで検索",
+    "論文の閲覧と注釈",
     "意味で研究を検索"
   ],
-  "source_quote": "Search, read, cite and annotate your papers from Claude, ChatGPT, Codex, Cursor, or a chat panel inside Zotero.",
+  "source_quote": "Search your library, read and annotate papers, add and organize items, and find research by meaning.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

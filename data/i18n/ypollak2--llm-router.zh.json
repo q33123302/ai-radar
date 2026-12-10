@@ -1,17 +1,17 @@
 {
   "slug": "ypollak2--llm-router",
   "lang": "zh",
-  "generated_at": "2026-12-10T05:38:00.697Z",
+  "generated_at": "2026-12-10T19:24:55.415Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "9b708066e0b0db83495ecb59a2c6338b3f08be13",
-  "one_liner": "在编码工具中先让免费或本地模型起草回答，减少高级模型配额消耗。",
-  "problem": "没有它，每个提示词都会直接消耗 Claude Pro/Max 配额，简单问题也会占掉五小时限额。",
+  "readme_sha": "22524c4c25f8195230412681143fc79725f2ae71",
+  "one_liner": "在模型前拦截提示，先用免费或本地模型起草答案，省下订阅配额",
+  "problem": "没有它，每条提示都直接交给高价模型，连简单问题也照样消耗五小时配额。",
   "features": [
-    "免费或本地模型先起草",
-    "接入编码工具生命周期",
-    "订阅下无需 API 密钥"
+    "提示先由免费或本地模型起草",
+    "订阅使用无需API密钥",
+    "默认只给建议，可开零Claude模式"
   ],
-  "source_quote": "Stop spending your Claude Pro/Max quota on questions a free model can answer.",
+  "source_quote": "llm-router hooks into your coding tool's own lifecycle, reads each prompt before the model does, and drafts an answer on a free or local model first.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

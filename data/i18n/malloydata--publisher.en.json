@@ -1,15 +1,15 @@
 {
   "slug": "malloydata--publisher",
   "lang": "en",
-  "generated_at": "2026-12-06T06:20:44.882Z",
+  "generated_at": "2026-12-10T19:25:02.714Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "7ebbaba69a3fbfde93b90004a5a53993197db2da",
-  "one_liner": "Define a Malloy model once, serve it over MCP and REST",
-  "problem": "Without it, modeling, a query engine, materialization, access control and an API must be assembled from separate projects, and agents write SQL against raw tables — risking wrong joins and invented columns.",
+  "readme_sha": "0744da81949213361598944c15851bc8a3cd74b6",
+  "one_liner": "Define a Malloy data model once, serve it everywhere over MCP and REST.",
+  "problem": "Without it, modeling, the query engine, materialization, access control and an API must be assembled separately, and agents write SQL from scratch with wrong joins and fan-out risk.",
   "features": [
-    "One Malloy data model",
-    "MCP and REST serving",
-    "Modeling, query, governance"
+    "Served over MCP and REST",
+    "Agents query against the model",
+    "Reports and HTML data apps included"
   ],
   "source_quote": "One data model, served over MCP and REST to AI agents, applications, and BI tools.",
   "quality": {

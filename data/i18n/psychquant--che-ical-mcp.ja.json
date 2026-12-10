@@ -1,15 +1,15 @@
 {
   "slug": "psychquant--che-ical-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-10T15:00:17.344Z",
+  "generated_at": "2026-12-10T19:25:22.582Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e8d63d1b0ea79507b932b88ed14fd701c9ecaaf8",
-  "one_liner": "Claude が macOS のカレンダーとリマインダーを直接操作する MCP サーバー",
-  "problem": "これがないと、Claude は macOS の予定やリマインダーを直接読み書きできず、手作業での転記や独自スクリプトが必要になる。",
+  "readme_sha": "af850565b5dcb73fde8196bb9a52406fe282681c",
+  "one_liner": "Claude が macOS のカレンダーとリマインダーを直接操作できる Swift 製 MCP サーバー",
+  "problem": "これがないと、Claude は macOS の予定やリマインダーを直接作成・更新・検索できず、すべて手作業になる。",
   "features": [
-    "イベントとリマインダーに29ツール",
+    "予定とリマインダーに 29 ツール",
     "競合・重複を検出",
-    "一括操作とアンドゥ/リドゥ"
+    "一括操作と取り消し/やり直し"
   ],
   "source_quote": "Give Claude native control of macOS Calendar and Reminders.",
   "quality": {

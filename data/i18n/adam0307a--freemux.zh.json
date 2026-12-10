@@ -1,17 +1,17 @@
 {
   "slug": "adam0307a--freemux",
   "lang": "zh",
-  "generated_at": "2026-12-10T17:03:43.495Z",
+  "generated_at": "2026-12-10T19:25:16.188Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "342958b9f08f0807bf2927734a1c1a03bac985e6",
-  "one_liner": "Rust 终端 UI 统一编排 10 个编码 CLI，省下高级 IDE 额度",
-  "problem": "没有它，简单任务也要消耗高级 IDE 额度，跨 CLI 的上下文还会丢失。",
+  "readme_sha": "57397912f84723b8978e5827c28b02a1084988b7",
+  "one_liner": "用一个 Rust 终端统一调度 10 个编码 CLI，省高级额度",
+  "problem": "没有它，你只能在多个 CLI 与 IDE 之间手动切换、搬运上下文，简单任务也会消耗高级额度。",
   "features": [
-    "一个 TUI 编排 10 个 CLI",
-    "Ctrl+G 零额度拉 IDE 会话",
-    "沙箱内改码，F6 审阅 diff"
+    "统一调度 10 个编码 CLI",
+    "Ctrl+G 本地拉取 IDE 会话",
+    "MCP 可选，零配置启动"
   ],
-  "source_quote": "**The orchestration & shared-memory layer above your coding CLIs — not another coding agent.**",
+  "source_quote": "The orchestration & shared-memory layer above your coding CLIs — not another coding agent.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

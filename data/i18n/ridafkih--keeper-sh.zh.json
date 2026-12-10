@@ -1,0 +1,19 @@
+{
+  "slug": "ridafkih--keeper-sh",
+  "lang": "zh",
+  "generated_at": "2026-12-10T19:24:40.694Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a8fdf2f9fd0a2d7232701b28d5fe880306ff8d8a",
+  "one_liner": "聚合多个日历并双向同步，统一时间安排",
+  "problem": "没有它，各日历平台的事件需要手动搬运，跨平台的时间冲突难以对齐。",
+  "features": [
+    "多家日历可作源或目标",
+    "iCal/ICS 链接只读拉取",
+    "内置 REST API 与 MCP 服务"
+  ],
+  "source_quote": "Keeper.sh is a simple & open-source calendar syncing tool. It allows you to pull events from your Google Calendar, Outlook, iCloud, Fastmail, CalDAV server, or remotely hosted iCal and ICS links, and push them to one or many calendars so the time slots can align across them all.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

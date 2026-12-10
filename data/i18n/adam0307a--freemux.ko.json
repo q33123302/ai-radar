@@ -1,17 +1,17 @@
 {
   "slug": "adam0307a--freemux",
   "lang": "ko",
-  "generated_at": "2026-12-10T17:03:43.497Z",
+  "generated_at": "2026-12-10T19:25:16.188Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "342958b9f08f0807bf2927734a1c1a03bac985e6",
-  "one_liner": "10개 코딩 CLI를 하나의 Rust TUI로 오케스트레이션해 IDE 크레딧 절약",
-  "problem": "이것이 없으면 단순한 작업에도 고급 IDE 크레딧이 소모되고, CLI를 전환하면 컨텍스트가 끊깁니다.",
+  "readme_sha": "57397912f84723b8978e5827c28b02a1084988b7",
+  "one_liner": "10개 코딩 CLI를 하나의 Rust TUI로 통합해 프리미엄 크레딧 절약",
+  "problem": "없으면 CLI와 IDE를 수동으로 오가며 컨텍스트를 옮겨야 하고, 단순한 작업에도 프리미엄 크레딧을 쓰게 된다.",
   "features": [
-    "하나의 TUI로 10개 CLI 오케스트레이션",
-    "Ctrl+G로 IDE 세션 0크레딧에 가져오기",
-    "worktree 샌드박스에서 diff 검토"
+    "10개 CLI 통합 제어",
+    "Ctrl+G로 IDE 세션 가져오기",
+    "MCP 선택 사항, 설정 불필요"
   ],
-  "source_quote": "**The orchestration & shared-memory layer above your coding CLIs — not another coding agent.**",
+  "source_quote": "The orchestration & shared-memory layer above your coding CLIs — not another coding agent.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "2captcha--2captcha-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-10T19:25:23.158Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3813b377639aef2eaf8405b088870b6abaaf64c7",
+  "one_liner": "AIエージェントにWeb検索・スクレイピング・ブラウザ自動化・CAPTCHA解決を提供するMCPサーバー",
+  "problem": "通常のHTTPクライアントはanti-botやCAPTCHAで遮断され、AIエージェントはデータに到達できない。なければ、回避と解決の仕組みを自前で構築する必要がある。",
+  "features": [
+    "Web検索とページ取得",
+    "市場ページをJSON化",
+    "CAPTCHA検出と解決"
+  ],
+  "source_quote": "The 2Captcha MCP server gives AI agents real-time access to web data that blocks ordinary HTTP clients.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

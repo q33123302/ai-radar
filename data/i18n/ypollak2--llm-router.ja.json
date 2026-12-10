@@ -1,17 +1,17 @@
 {
   "slug": "ypollak2--llm-router",
   "lang": "ja",
-  "generated_at": "2026-12-10T05:38:00.697Z",
+  "generated_at": "2026-12-10T19:24:55.416Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "9b708066e0b0db83495ecb59a2c6338b3f08be13",
-  "one_liner": "無料・ローカルモデルで先に起草し、上位モデルの枠消費を抑える。",
-  "problem": "ない場合、すべてのプロンプトが上位モデルに送られ、簡単な質問でも Claude Pro/Max の5時間制限を消費します。",
+  "readme_sha": "22524c4c25f8195230412681143fc79725f2ae71",
+  "one_liner": "プロンプトを先に読み、無料・ローカルモデルで下書きして有料枠を節約",
+  "problem": "導入しないと、些細な質問もすべて高価なモデルに送られ、同じ5時間枠を消費します。",
   "features": [
-    "無料・ローカルで先に起草",
-    "プロンプトを先に読む",
-    "サブスクなら API キー不要"
+    "無料・ローカルモデルが先に下書き",
+    "Claude購読ならAPIキー不要",
+    "既定は助言、ゼロClaudeも選択可"
   ],
-  "source_quote": "Stop spending your Claude Pro/Max quota on questions a free model can answer.",
+  "source_quote": "llm-router hooks into your coding tool's own lifecycle, reads each prompt before the model does, and drafts an answer on a free or local model first.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
