@@ -1,0 +1,19 @@
+{
+  "slug": "mintfull-agency--mintymcpserver",
+  "lang": "zh",
+  "generated_at": "2026-12-10T14:41:22.192Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ede0b2859d8dd3d5e813196e46a960d40ce8e05a",
+  "one_liner": "把PrestaShop店铺变成MCP服务器，AI按员工权限读写",
+  "problem": "没有它，AI 助手无法安全接入后台：需要手工复制密钥，权限没有边界，改动既无法审计也无法撤销。",
+  "features": [
+    "OAuth 2.1 免密钥连接",
+    "三层权限逐次校验",
+    "审计日志与写入撤销"
+  ],
+  "source_quote": "A PrestaShop 8.1+ and 9 module that turns your shop into an MCP server: AI assistants (Claude, ChatGPT, Codex, or any other MCP client) read and update the shop on behalf of a back-office employee, never beyond that employee's PrestaShop permissions.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

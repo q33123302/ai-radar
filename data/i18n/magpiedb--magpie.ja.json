@@ -1,0 +1,19 @@
+{
+  "slug": "magpiedb--magpie",
+  "lang": "ja",
+  "generated_at": "2026-12-10T14:41:30.914Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5cec14bb2e0c4d7940646967567556854f975413",
+  "one_liner": "AIエージェントのトレースを全文検索とトレース全体のクエリで扱うRust製ストア。",
+  "problem": "これがないと、エージェントのプロンプトと応答を語句で検索できず、同じ実行の異なるステップにまたがる条件でまとめて問い合わせることもできず、モデル別のトークン数とコストの合計も一箇所で得られない。",
+  "features": [
+    "プロンプトと応答の全文検索",
+    "ステップをまたぐトレース全体のクエリ",
+    "モデル別のトークンとコスト合計"
+  ],
+  "source_quote": "Full-text search over prompts and replies, whole-trace queries and token/cost sums, in one Rust engine built on [Tantivy](https://github.com/quickwit-oss/tantivy).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

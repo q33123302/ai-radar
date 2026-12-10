@@ -1,0 +1,19 @@
+{
+  "slug": "mintfull-agency--mintymcpserver",
+  "lang": "en",
+  "generated_at": "2026-12-10T14:41:22.192Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ede0b2859d8dd3d5e813196e46a960d40ce8e05a",
+  "one_liner": "Turns a PrestaShop shop into an MCP server scoped to employee rights.",
+  "problem": "Without it, AI assistants cannot reach the back office safely: keys get copied by hand, rights are unbounded, and changes are neither audited nor undoable.",
+  "features": [
+    "OAuth 2.1, no key copying",
+    "Three-layer rights checks",
+    "Audit log and undo"
+  ],
+  "source_quote": "A PrestaShop 8.1+ and 9 module that turns your shop into an MCP server: AI assistants (Claude, ChatGPT, Codex, or any other MCP client) read and update the shop on behalf of a back-office employee, never beyond that employee's PrestaShop permissions.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

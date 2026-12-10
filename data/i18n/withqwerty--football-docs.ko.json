@@ -1,17 +1,17 @@
 {
   "slug": "withqwerty--football-docs",
   "lang": "ko",
-  "generated_at": "2026-12-09T18:08:37.513Z",
+  "generated_at": "2026-12-10T14:41:14.408Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a698931d1912cd45e64f008306778ac185c77831",
+  "readme_sha": "09e4fb666465f130a1de7bcacc6319db6d0db5c0",
   "one_liner": "AI 코딩 에이전트를 위한 검색 가능한 축구 데이터 문서 색인",
-  "problem": "없으면 AI가 Opta 한정자 ID, StatsBomb 좌표 범위, API 엔드포인트, 메서드 시그니처를 추측하다 자주 틀린다.",
+  "problem": "없으면 LLM이 학습 데이터로 Opta 한정자 ID, StatsBomb 좌표 범위, API 엔드포인트를 추측하다 틀리기 쉽습니다.",
   "features": [
-    "39개 제공자·도구 수록",
-    "MCP 지원 도구면 모두 사용",
-    "출처 추적 가능한 문서"
+    "39개 제공자 색인",
+    "이벤트 유형·좌표계",
+    "출처 추적 제공"
   ],
-  "source_quote": "Gives your AI agent a searchable index of documentation for 39 football data providers and tools",
+  "source_quote": "Searchable football data provider and tooling documentation for AI coding agents.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

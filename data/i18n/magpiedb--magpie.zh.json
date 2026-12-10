@@ -1,0 +1,19 @@
+{
+  "slug": "magpiedb--magpie",
+  "lang": "zh",
+  "generated_at": "2026-12-10T14:41:30.913Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5cec14bb2e0c4d7940646967567556854f975413",
+  "one_liner": "用Rust引擎存储AI智能体追踪，支持全文检索与整条追踪查询",
+  "problem": "没有它，智能体的提示词和回复分散各处，难以按词检索，也难以对同一次运行的不同步骤做联合查询，更无法按模型汇总token与成本。",
+  "features": [
+    "提示词与回复全文检索",
+    "跨步骤整条追踪查询",
+    "按模型汇总token与成本"
+  ],
+  "source_quote": "Full-text search over prompts and replies, whole-trace queries and token/cost sums, in one Rust engine built on [Tantivy](https://github.com/quickwit-oss/tantivy).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

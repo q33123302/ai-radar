@@ -1,17 +1,17 @@
 {
   "slug": "ibrahim-bayer--claude-code-token-optimization-by-tool-call",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:42:02.912Z",
+  "generated_at": "2026-12-10T14:41:23.400Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a52fc541318f6eead42620499a923a68305ff261",
-  "one_liner": "把 shell 输出挡在上下文窗口外，少花 token",
-  "problem": "AI 编码代理每次 API 调用都会重读整个上下文，冗长的测试、构建、lint 输出会被反复计费；没有它，这类 Bash 输出会占用大量输入 token。",
+  "readme_sha": "0fb226d91158e2a489535c3f6c64173d2f5fe352",
+  "one_liner": "把 shell 输出挡在 AI 代理上下文之外",
+  "problem": "没有它，代理必须把整份 shell 输出读进上下文：一次失败测试就可能带入数百行日志噪声，占用大量 token。",
   "features": [
-    "成功只返回一行",
-    "失败返回确定性错误摘要",
-    "提供 Hook、MCP 与 CLI"
+    "通过的命令只回一行",
+    "失败只返回关键错误",
+    "无依赖且不调用 LLM"
   ],
-  "source_quote": "It uses no LLM summary, so there is no extra model call and no invented error text.",
+  "source_quote": "A passing test, build or install comes back as one line.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

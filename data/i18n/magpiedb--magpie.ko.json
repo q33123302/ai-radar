@@ -1,0 +1,19 @@
+{
+  "slug": "magpiedb--magpie",
+  "lang": "ko",
+  "generated_at": "2026-12-10T14:41:30.914Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5cec14bb2e0c4d7940646967567556854f975413",
+  "one_liner": "AI 에이전트 추적을 전체 텍스트 검색과 전체 추적 쿼리로 다루는 Rust 엔진.",
+  "problem": "이것이 없으면 에이전트의 프롬프트와 응답을 단어로 검색하기 어렵고, 같은 실행의 서로 다른 단계에 걸친 조건을 함께 질의할 수 없으며, 모델별 토큰과 비용 합계를 한곳에서 얻을 수 없다.",
+  "features": [
+    "프롬프트와 응답 전체 텍스트 검색",
+    "단계를 넘는 전체 추적 쿼리",
+    "모델별 토큰과 비용 합계"
+  ],
+  "source_quote": "Full-text search over prompts and replies, whole-trace queries and token/cost sums, in one Rust engine built on [Tantivy](https://github.com/quickwit-oss/tantivy).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

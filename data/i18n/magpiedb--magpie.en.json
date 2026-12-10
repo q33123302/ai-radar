@@ -1,0 +1,19 @@
+{
+  "slug": "magpiedb--magpie",
+  "lang": "en",
+  "generated_at": "2026-12-10T14:41:30.914Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5cec14bb2e0c4d7940646967567556854f975413",
+  "one_liner": "A Rust trace store for AI agents with full-text search and whole-trace queries.",
+  "problem": "Without it, an agent's prompts and replies are hard to search by word, conditions across different steps of one run cannot be queried together, and token and cost sums per model are not available in one place.",
+  "features": [
+    "Full-text search on prompts and replies",
+    "Whole-trace queries across steps",
+    "Token and cost sums per model"
+  ],
+  "source_quote": "Full-text search over prompts and replies, whole-trace queries and token/cost sums, in one Rust engine built on [Tantivy](https://github.com/quickwit-oss/tantivy).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
