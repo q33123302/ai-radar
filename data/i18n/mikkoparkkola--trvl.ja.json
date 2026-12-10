@@ -1,0 +1,19 @@
+{
+  "slug": "mikkoparkkola--trvl",
+  "lang": "ja",
+  "generated_at": "2026-12-10T04:43:17.350Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "43e46b7067378d7b0c7a3808e374201a01634513",
+  "one_liner": "AIアシスタントにリアルタイム旅行検索を提供するMCPサーバー",
+  "problem": "これがないと、AIアシスタントは旅程を推測するしかなく、実際の航空券・ホテル・交通を検索して結果を統合・最適化できない。",
+  "features": [
+    "travelルーター1つ",
+    "航空券・ホテル・レンタカー・鉄道・フェリー",
+    "既定検索はAPIキー不要"
+  ],
+  "source_quote": "trvl gives Claude, Cursor, Windsurf, Codex, or any MCP-compatible client one smart tool — the `travel` router — with live access to flights, hotels, rental cars, trains, buses, ferries, price alerts, award sweet spots, weather, and destination intel.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

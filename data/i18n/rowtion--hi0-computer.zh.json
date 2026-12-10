@@ -1,0 +1,19 @@
+{
+  "slug": "rowtion--hi0-computer",
+  "lang": "zh",
+  "generated_at": "2026-12-10T04:43:27.882Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "551482248c312e325430f298ad8ec023792e0702",
+  "one_liner": "为 AI 代理提供隔离的 Linux 桌面沙箱",
+  "problem": "没有它，代理只能抢占宿主鼠标、在无头脚本里盲跑，或逐像素点击消耗大量 LLM 轮次。",
+  "features": [
+    "逐窗口 Wayland 最高 120 FPS",
+    "Code Mode MCP 四个工具",
+    "一键人类锁定并接管"
+  ],
+  "source_quote": "An isolated Linux desktop sandbox for AI agents — streamed per-window over pure Wayland at up to 120 FPS and driven through Code Mode MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

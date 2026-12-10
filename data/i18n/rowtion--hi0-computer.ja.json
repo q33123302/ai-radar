@@ -1,0 +1,19 @@
+{
+  "slug": "rowtion--hi0-computer",
+  "lang": "ja",
+  "generated_at": "2026-12-10T04:43:27.882Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "551482248c312e325430f298ad8ec023792e0702",
+  "one_liner": "AIエージェント用の隔離Linuxデスクトップ",
+  "problem": "なければ、エージェントがホストのマウスを奪い、ヘッドレススクリプトで盲目的に動くか、ピクセル単位のクリックで多数のLLMターンを消費してしまいます。",
+  "features": [
+    "ウィンドウ単位Wayland 120FPS",
+    "Code Mode MCP 4ツール",
+    "ワンクリックで人間がロック"
+  ],
+  "source_quote": "An isolated Linux desktop sandbox for AI agents — streamed per-window over pure Wayland at up to 120 FPS and driven through Code Mode MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
