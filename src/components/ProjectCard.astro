@@ -65,7 +65,7 @@ const fmtTok = (n: number | null | undefined) =>
       )}
       <span
         class={`badge tier-${p.gate.tier.toLowerCase()}`}
-        title={`${p.gate.tier === 'A' ? t.card.legendA : t.card.legendB}（score ${p.gate.score}）`}
+        title={`${p.gate.tier === 'A' ? t.card.legendA : t.card.legendB}${lang === 'en' || lang === 'ko' ? ` (score ${p.gate.score})` : `（score ${p.gate.score}）`}`}
       >{p.gate.tier}</span>
     </span>
   </header>
@@ -89,11 +89,11 @@ const fmtTok = (n: number | null | undefined) =>
         >
           {probe?.real_tool_count} {probe?.real_tool_count === 1 ? 'tool' : 'tools'} · {fmtTok(probe?.approx_tokens)} tok
         </span>
-        <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>
+        {p.metrics.stars > 0 && <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>}
       </>
     ) : (
       <>
-        <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>
+        {p.metrics.stars > 0 && <span class={`metric ${freshness}`}>★ {p.metrics.stars.toLocaleString()}</span>}
         {p.repo.license && p.repo.license !== 'NOASSERTION' && <span class="metric">{p.repo.license}</span>}
         <span class="metric">{t.card.updated} {days}d</span>
       </>

@@ -299,7 +299,7 @@ const readmeQuote = text?.source_quote ?? '';
     <tr>
       <th>{t.detail.lastUpdate}</th>
       <td>
-        {new Date(p.metrics.pushed_at).toISOString().slice(0, 10)}{lang === 'en' || lang === 'ko' ? `(${days}d)` : `（${days}d）`}
+        {new Date(p.metrics.pushed_at).toISOString().slice(0, 10)}{lang === 'en' || lang === 'ko' ? ` (${days}d)` : `（${days}d）`}
       </td>
     </tr>
     <tr><th>{t.detail.stars}</th><td>{p.metrics.stars > 0 ? p.metrics.stars.toLocaleString() : '—'}</td></tr>

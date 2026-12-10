@@ -119,7 +119,7 @@ const L = {
                       </span>
                     </td>
                     <td class="col-desc">{text?.one_liner ?? '—'}</td>
-                    <td class="col-num">{fmtStars(p.metrics.stars)}</td>
+                    <td class="col-num">{p.metrics.stars > 0 ? fmtStars(p.metrics.stars) : '—'}</td>
                     <td class="col-clients">
                       {clients.length ? clients.map((c) => <span class="chip-mini">{c}</span>) : '—'}
                     </td>

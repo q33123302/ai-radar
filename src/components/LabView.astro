@@ -272,11 +272,23 @@ const combo = comboItems.length
       )}
       <p class="muted">
         <a href={`${langPrefix(lang)}/token/`}>
-          {lang === 'zh' ? '算你自己的 mcp.json 吃多少 →' : 'Measure your own mcp.json →'}
+          {lang === 'zh'
+            ? '算你自己的 mcp.json 吃多少 →'
+            : lang === 'ja'
+              ? '自分の mcp.json の消費量を計算 →'
+              : lang === 'ko'
+                ? '내 mcp.json 토큰 소모량 계산 →'
+                : 'Measure your own mcp.json →'}
         </a>
         {' · '}
         <a href={`${langPrefix(lang)}/builder/`}>
-          {lang === 'zh' ? '挑不超预算的组合 →' : 'Build a stack that fits →'}
+          {lang === 'zh'
+            ? '挑不超预算的组合 →'
+            : lang === 'ja'
+              ? '予算内に収まる構成を選ぶ →'
+              : lang === 'ko'
+                ? '예산에 맞는 조합 고르기 →'
+                : 'Build a stack that fits →'}
         </a>
       </p>
     </div>
