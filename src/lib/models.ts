@@ -86,3 +86,14 @@ export function modelIndexable(m: ModelEntry, lang: Lang): boolean {
   if (!m.params || !m.vram) return false;
   return true;
 }
+
+/**
+ * 模型频道整体是否够格被索引。
+ *
+ * 与列表页 `MIN_LIST_PROJECTS = 3` 同一条纪律：只有 1-2 个模型时，
+ * /models/ 正文不到 200 字符，是典型薄页。此阶段列表页与详情页统一 noindex，
+ * 等数据攒够 3 条再放开 —— 否则会出现「HTML 说 index、sitemap 却不收」的自相矛盾。
+ */
+export function modelsIndexable(): boolean {
+  return modelsEnabled() && modelsFile().models.length >= 3;
+}

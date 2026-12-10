@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import ProjectView from '../../../components/ProjectView.astro';
 import { ui, langPrefix, LANGS, type Lang } from '../../../i18n/site';
 import { projects, projectBySlug, localized, indexable, thinContent, dailyDates , allProjects, probeOf , isProbed } from '../../../lib/registry';
+import { isRedirectedAlias } from '../../../lib/urls';
 import { projectSeo } from '../../../lib/seo';
 
 export function getStaticPaths() {
@@ -17,7 +18,12 @@ const t = ui(lang);
 const site = 'https://ai.dengwolai.com';
 
 // 未真机实测的项目页一律 noindex,follow（站内仍可浏览），只有实测过的才放行索引
-const noindex = !isProbed(p);
+/**
+ * 未真机实测 → noindex；实测了但 indexable() 判否（如 tier C）同样 noindex。
+ * 只判 isProbed 会漏掉 C 档：页面 index,follow 却被 sitemap 排除，
+ * 而且 hreflang 只声明自己，四语互不成组。
+ */
+const noindex = !isProbed(p) || !indexable(p, lang) || isRedirectedAlias(p.slug);
 const seo = projectSeo(p.repo.full_name, lang, probeOf(p), p.category);
 const title = `${seo.title} — ${t.siteName}`;
 const desc = seo.desc;

@@ -31,6 +31,24 @@
 /ko/lab/getsentry--sentry-mcp/  /ko/p/getsentry--toolkit/  301
 /ko/lab/getsentry--sentry-mcp/*  /ko/p/getsentry--toolkit/  301
 
+# 同一 Server 的两个 slug：modelcontextprotocol/server-github 是 github/github-mcp-server
+# 在 servers monorepo 里的旧路径，实测工具数 26 / 3,548 token 与正式页完全一致。
+# 两个 slug 各有四语共 8 页同时 index，等于自己跟自己抢同一批词；统一 301 到正式页。
+# 别在 registry 里删条目 —— lab 实测数据挂在旧 slug 上。
+/p/modelcontextprotocol--server-github/  /p/github--github-mcp-server/  301
+/p/modelcontextprotocol--server-github  /p/github--github-mcp-server/  301
+/en/p/modelcontextprotocol--server-github/  /en/p/github--github-mcp-server/  301
+/en/p/modelcontextprotocol--server-github  /en/p/github--github-mcp-server/  301
+/ja/p/modelcontextprotocol--server-github/  /ja/p/github--github-mcp-server/  301
+/ja/p/modelcontextprotocol--server-github  /ja/p/github--github-mcp-server/  301
+/ko/p/modelcontextprotocol--server-github/  /ko/p/github--github-mcp-server/  301
+/ko/p/modelcontextprotocol--server-github  /ko/p/github--github-mcp-server/  301
+/lab/modelcontextprotocol--server-github/  /p/github--github-mcp-server/  301
+/lab/modelcontextprotocol--server-github/*  /p/github--github-mcp-server/  301
+/en/lab/modelcontextprotocol--server-github/*  /en/p/github--github-mcp-server/  301
+/ja/lab/modelcontextprotocol--server-github/*  /ja/p/github--github-mcp-server/  301
+/ko/lab/modelcontextprotocol--server-github/*  /ko/p/github--github-mcp-server/  301
+
 
 # /lab/<slug>/ merged into /p/<slug>/ (same probe data, two URLs fought each other)
 # auto-generated from data/lab/*.json - do not hand-edit
@@ -283,4 +301,3 @@
 /ko/p/alexgaoth-awesome-reverse-engineered/  /ko/p/alexgaoth--awesome-reverse-engineered/  301
 /ko/p/alexgaoth-awesome-reverse-engineered  /ko/p/alexgaoth--awesome-reverse-engineered/  301
 /p/mxsm-rocketmq-rust/  /p/mxsm--rocketmq-rust/  301
-/p/mxsm-rocketmq-rust  /p/mxsm--rocketmq-rust/  301

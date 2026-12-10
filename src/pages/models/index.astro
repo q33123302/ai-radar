@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import { ui } from '../../i18n/site';
 import { MODEL_UI } from '../../i18n/models';
-import { modelsEnabled, models } from '../../lib/models';
+import { modelsEnabled, models, modelsIndexable } from '../../lib/models';
 import { dailyDates } from '../../lib/registry';
 
 const lang = 'zh' as const;
@@ -12,7 +12,7 @@ const m = MODEL_UI[lang];
 const on = modelsEnabled();
 const list = models();
 ---
-<Base lang={lang} path="models" title={`${m.title} — ${t.siteName}`} desc={m.desc} noindex={!on} latestDaily={dailyDates()[0] ?? null}>
+<Base lang={lang} path="models" title={`${m.title} — ${t.siteName}`} desc={m.desc} noindex={!on || !modelsIndexable()} latestDaily={dailyDates()[0] ?? null}>
   {on ? (
     <>
       <section class="hero">

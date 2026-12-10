@@ -59,6 +59,19 @@ export function tagPages(): string[] {
     .sort();
 }
 
+/** 见 siteUrls 内的别名说明：与 public/_redirects 的 301 规则必须保持一致 */
+const REDIRECTED_ALIASES = new Set(['modelcontextprotocol--server-github']);
+
+/**
+ * 该 slug 是否已 301 到正式页。
+ *
+ * 页面模板据此也标 noindex：_redirects 有规则条数上限，一旦别名规则被挤出上限，
+ * 页面就会以 200 复活成重复页；noindex 是第二道保险。
+ */
+export function isRedirectedAlias(slug: string): boolean {
+  return REDIRECTED_ALIASES.has(slug);
+}
+
 export function siteUrls(lang: Lang): SiteUrl[] {
   const urls: SiteUrl[] = [
     { path: '', indexable: true },
@@ -126,7 +139,16 @@ export function siteUrls(lang: Lang): SiteUrl[] {
     urls.push({ path: 'vs/playwright-mcp-vs-chrome-devtools-mcp', indexable: true });
   }
 
+  /**
+   * 已 301 到正式 slug 的历史别名：不进 sitemap，也不参与 hreflang 组。
+   *
+   * modelcontextprotocol/server-github 是 github/github-mcp-server 在 servers
+   * monorepo 里的旧路径（实测 26 工具 / 3,548 token 与正式页一致）。
+   * 规则写在 public/_redirects，这里同步排除 —— 否则 sitemap 会提交一组 301 URL，
+   * 而 301 目标又出现在同一张表里，属于典型的 sitemap 卫生问题。
+   */
   for (const p of projects()) {
+    if (REDIRECTED_ALIASES.has(p.slug)) continue;
     const text = localized(p.slug, lang);
     urls.push({
       path: `p/${p.slug}`,
