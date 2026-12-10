@@ -36,12 +36,18 @@ const ordered = [...groups.entries()].sort((a, b) => {
 const fmtStars = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 
 /**
- * 前后一天必须从「实际存在的日期列表」里取，不能算日期 ±1 天。
+ * 前后一天必须从「实际生成了页面的日期」里取。
  *
- * 爬虫停过（12-07 没跑、12-04 不存在），算出来的日期会 404 ——
- * 实测有 18 个死链就是这么来的（每语 6 个 × 3 语）。
+ * 两层过滤缺一不可：
+ *   1. 不算日期 ±1 天 —— 爬虫停过（12-07 没跑、12-04 不存在），算出来的会 404
+ *   2. 不用 dailyDates() 全量 —— /daily/[date].astro 的 getStaticPaths 会把
+ *      「当日新增 < 3 个」的日期丢掉（薄页兜底），12-09 只有 1 个新增就没生成，
+ *      但 12-08 的 next 仍指向它 → 每语一个死链
+ *
+ * 所以这里要和 getStaticPaths 用完全相同的判定：projectsOfDaily(date).length >= 3。
  */
-const allDates = dailyDates(); // 已是倒序
+const MIN_DAILY_PROJECTS = 3;
+const allDates = dailyDates().filter((d) => projectsOfDaily(d).length >= MIN_DAILY_PROJECTS); // 已是倒序
 const idx = allDates.indexOf(date);
 const prev = idx >= 0 && idx + 1 < allDates.length ? allDates[idx + 1] : null;
 const next = idx > 0 ? allDates[idx - 1] : null;

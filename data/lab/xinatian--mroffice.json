@@ -1,0 +1,261 @@
+{
+  "repo": "XinaTian/MROffice",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 11,
+  "real_tool_names": [
+    "create_document",
+    "open_document",
+    "update_document",
+    "get_document",
+    "render_page",
+    "export_document",
+    "list_documents",
+    "sign_in",
+    "sign_out",
+    "widget_load",
+    "widget_save"
+  ],
+  "real_tool_details": [
+    {
+      "name": "create_document",
+      "description": "Create a new document or spreadsheet and open it in the MR Office editor for the person to see and edit. A document's content is Markdown (headings, lists, tables, emphasis); a spreadsheet's is CSV. `format` is the file it is exported as by default (docx or md for documents, csv for spreadsheets).",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "desc": "The document's title"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "desc": "Markdown for a document, CSV for a spreadsheet"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "Default export format"
+        }
+      ],
+      "tokens": 269
+    },
+    {
+      "name": "open_document",
+      "description": "Open a file in the MR Office editor for the person to see and edit: Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PDF, Markdown, HTML, text, CSV. Give the file's bytes as base64 (`content_base64`), its text (`text`, for text formats), or an https `url` to fetch it from.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "The file name, with its extension (it says which editor opens it)"
+        },
+        {
+          "name": "content_base64",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 250
+    },
+    {
+      "name": "update_document",
+      "description": "Replace the content of a document created or opened here with new Markdown (documents) or CSV (spreadsheets), as a new revision, and show it. Read it with get_document first: the person may have edited it.",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": "The document's id"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "integer",
+          "required": false,
+          "desc": "The revision you read; the change is refused if the document moved on"
+        }
+      ],
+      "tokens": 230
+    },
+    {
+      "name": "get_document",
+      "description": "Read a document's current content, including the person's edits in the editor: Markdown for documents, CSV per sheet for spreadsheets. Set include_file to also get the editor's file.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "include_file",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 126
+    },
+    {
+      "name": "render_page",
+      "description": "A picture (PNG) of one page of a document as the MR Office editor draws it, to check the layout of your work.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 129
+    },
+    {
+      "name": "export_document",
+      "description": "The document as a file: docx (Word), md, html or mrdoc for documents; xlsx (Excel), csv or mrsheet for spreadsheets; pptx (PowerPoint) or mrslides for presentations. Word, Excel and PowerPoint files are written by MR Office's engine and need the person signed in (sign_in). Returns the file and a download link for the person.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 195
+    },
+    {
+      "name": "list_documents",
+      "description": "The documents created or opened with this server, newest first.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 79
+    },
+    {
+      "name": "sign_in",
+      "description": "Sign the person in to their MR Office account, which opening and saving Word, Excel and PowerPoint files needs. Opens MR Office's sign-in page in the person's browser and returns its link; the person signs in and allows it there, then the Office tools work. Says who is signed in when that is already done.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 144
+    },
+    {
+      "name": "sign_out",
+      "description": "Sign this app out of the person's MR Office account and revoke its access.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 94
+    },
+    {
+      "name": "widget_load",
+      "description": "The editor view reads the document it shows.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 111
+    },
+    {
+      "name": "widget_save",
+      "description": "The editor view saves what the person changed, as a new revision.",
+      "propCount": 4,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "base64",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "baseRev",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 172
+    }
+  ],
+  "schema_bytes": 7415,
+  "exact_tokens": 1801,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 2674,
+  "slug": "xinatian--mroffice",
+  "probed_at": "2026-12-10T04:17:47.345Z",
+  "first_probed_at": "2026-12-10T04:17:47.345Z",
+  "probe_count": 1,
+  "notes": "Office 文档读写 MCP（Word / Excel / PPT）。11 个工具、1,801 token，比 excel-mcp-server（46 工具 / 17,075 token）小一个数量级 —— 代价是它只做文档级操作，不支持单元格级精细控制。",
+  "notes_en": "Office document read/write over MCP (Word / Excel / PPT). 11 tools at 1,801 tokens, an order of magnitude lighter than excel-mcp-server (46 tools / 17,075 tokens) — the tradeoff is document-level operations only, no cell-level control.",
+  "approx_tokens": 1801
+}

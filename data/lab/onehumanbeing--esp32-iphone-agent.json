@@ -1,0 +1,399 @@
+{
+  "repo": "onehumanbeing/esp32-iphone-agent",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 15,
+  "real_tool_names": [
+    "screenshot",
+    "tap",
+    "longpress",
+    "swipe",
+    "type_text",
+    "press_key",
+    "press_button",
+    "device_info",
+    "phone_audio",
+    "history",
+    "intent_list",
+    "intent_show",
+    "intent_save",
+    "memory_recall",
+    "memory_add"
+  ],
+  "real_tool_details": [
+    {
+      "name": "screenshot",
+      "description": "The iPhone's screen now (after the last action has settled). Coordinates for the other tools are pixels of this image.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "device",
+          "type": "string",
+          "required": false,
+          "desc": "board id; only needed with several boards"
+        }
+      ],
+      "tokens": 63
+    },
+    {
+      "name": "tap",
+      "description": "Tap at x, y (screenshot pixels). The reply says verified false unless aim checked the pointer's position first.",
+      "propCount": 6,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "aim",
+          "type": "boolean",
+          "required": false,
+          "desc": "find the pointer on screen and put it on the target before tapping (slower; use after a missed tap). If it is not seen, "
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "required": false,
+          "desc": "taps in a row at the point; 2 is a double tap (default 1)"
+        },
+        {
+          "name": "device",
+          "type": "string",
+          "required": false,
+          "desc": "board id; only needed with several boards"
+        },
+        {
+          "name": "strict",
+          "type": "boolean",
+          "required": false,
+          "desc": "with aim: don't tap when the pointer is not seen (an error instead)"
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 184
+    },
+    {
+      "name": "longpress",
+      "description": "Press and hold at x, y.",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "device",
+          "type": "string",
+          "required": false,
+          "desc": "board id; only needed with several boards"
+        },
+        {
+          "name": "duration_ms",
+          "type": "integer",
+          "required": false,
+          "desc": "default 1000"
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 79
+    },
+    {
+      "name": "swipe",
+      "description": "Swipe from x1, y1 to x2, y2 (rests at the end, so lists stop there; flick lets go while moving). To go Home use press_button HOME.",
+      "propCount": 6,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "device",
+          "type": "string",
+          "required": false,
+          "desc": "board id; only needed with several boards"
+        },
+        {
+          "name": "flick",
+          "type": "boolean",
+          "required": false,
+          "desc": "let go while still moving, like a quick finger flick (system gestures; default false: rest at the end)"
+        },
+        {
+          "name": "x1",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "x2",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "y1",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "y2",
+          "type": "number",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 154
+    },
+    {
+      "name": "type_text",
+      "description": "Type text into the focused field. ASCII only: Chinese is typed as pinyin (then commit a candidate with press_key space or a tap).",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "device",
+          "type": "string",
+          "required": false,
+          "desc": "board id; only needed with several boards"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 77
+    },
+    {
+      "name": "press_key",
+      "description": "Press a key or combo: enter, esc, tab, backspace, space, up, down, left, right, cmd+a, shift+tab ...",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "device",
+          "type": "string",
+          "required": false,
+          "desc": "board id; only needed with several boards"
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 80
+    },
+    {
+      "name": "press_button",
+      "description": "Press a hardware button. Only HOME (go to the Home Screen).",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "button",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "device",
+          "type": "string",
+          "required": false,
+          "desc": "board id; only needed with several boards"
+        }
+      ],
+      "tokens": 67
+    },
+    {
+      "name": "device_info",
+      "description": "Board status: mirroring (ap), video frozen (fz), app busy (busy), USB, BLE link.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "device",
+          "type": "string",
+          "required": false,
+          "desc": "board id; only needed with several boards"
+        }
+      ],
+      "tokens": 61
+    },
+    {
+      "name": "phone_audio",
+      "description": "What the iPhone played in the last 30 s (a video, a call, an app's voice) as words, or why it can't be heard (listening off, the app not sharing, no Wi-Fi). The words can be partial or misheard.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "device",
+          "type": "string",
+          "required": false,
+          "desc": "board id; only needed with several boards"
+        }
+      ],
+      "tokens": 93
+    },
+    {
+      "name": "history",
+      "description": "What was done on the phone: action list (the newest runs) or show (one run's steps, in 0-1000 screen units, each with the screenshot it was done on). A run ends after 10 minutes idle.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "run",
+          "type": "string",
+          "required": false,
+          "desc": "run id from list; default the newest"
+        }
+      ],
+      "tokens": 102
+    },
+    {
+      "name": "intent_list",
+      "description": "Saved intents: id, name, prompt, number of hints and steps.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 37
+    },
+    {
+      "name": "intent_show",
+      "description": "One saved intent: prompt, hints and its recorded steps (0-1000 screen units) with their reference screens.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "name or id"
+        }
+      ],
+      "tokens": 59
+    },
+    {
+      "name": "intent_save",
+      "description": "Save what worked as an intent: a short prompt, up to 6 hints, and the replayable steps of a run (from history). Same name replaces.",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "from_run",
+          "type": "string",
+          "required": false,
+          "desc": "run id; its replayable steps become the intent's"
+        },
+        {
+          "name": "hints",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "steps",
+          "type": "array",
+          "required": false,
+          "desc": "step numbers of that run (default: every replayable one)"
+        }
+      ],
+      "tokens": 143
+    },
+    {
+      "name": "memory_recall",
+      "description": "What the user told the agent before (preferences, facts, how an app works), most related to the query first. The same MEMORY.md as the iOS app.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "default 5"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 77
+    },
+    {
+      "name": "memory_add",
+      "description": "Remember one line the user said (a preference, a fact, or how an app works). Passwords, codes and card or ID numbers are refused.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "required": false,
+          "desc": "app or subject, e.g. wechat"
+        }
+      ],
+      "tokens": 96
+    }
+  ],
+  "schema_bytes": 5709,
+  "exact_tokens": 1374,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 1291,
+  "slug": "onehumanbeing--esp32-iphone-agent",
+  "probed_at": "2026-12-10T04:17:47.343Z",
+  "first_probed_at": "2026-12-10T04:17:47.343Z",
+  "probe_count": 1,
+  "notes": "把 ESP32 当 MCP 工具使的中转层：手机侧跑自动化脚本，agent 通过 stdio 调用。15 个工具覆盖设备连接、HID 输入、屏幕截取。实测 1,374 token 属于轻量档，适合长期常驻。",
+  "notes_en": "Bridges an ESP32 into MCP: the device runs automation scripts, the agent talks to it over stdio. 15 tools cover connection, HID input and screen capture. At 1,374 tokens it is firmly in the light tier and safe to keep resident.",
+  "approx_tokens": 1374
+}
