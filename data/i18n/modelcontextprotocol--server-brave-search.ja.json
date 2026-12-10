@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-brave-search",
+  "lang": "ja",
+  "generated_at": "2026-12-10T08:42:11.175Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f47c8351eb58",
+  "one_liner": "Brave Search APIを統合し、Web検索とローカル検索を提供するMCPサーバー",
+  "problem": "これがないと、MCPクライアントはBraveのWeb検索とローカル検索を直接利用できず、API連携やページネーション、フィルタリング、フォールバックを自前で実装する必要がある。",
+  "features": [
+    "ページネーション付きWeb検索",
+    "ローカル事業者・サービス検索",
+    "結果なし時はWeb検索へ回退"
+  ],
+  "source_quote": "An MCP server implementation that integrates the Brave Search API, providing both web and local search capabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "makenotion--notion-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-10T08:42:16.197Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d21612966c3b",
+  "one_liner": "自托管的 Notion API MCP 服务器，供 AI 代理访问 Notion",
+  "problem": "没有它，AI 代理无法通过 MCP 协议直接查询和编辑 Notion 内容，只能自行对接 Notion API。该仓库已不再积极维护，官方建议改用 Remote Notion MCP。",
+  "features": [
+    "实现 Notion API 的 MCP 服务器",
+    "提供数据源查询与更新工具",
+    "需手动配置令牌，已停止维护"
+  ],
+  "source_quote": "This project implements an [MCP server](https://spec.modelcontextprotocol.io/) for the [Notion API](https://developers.notion.com/reference/intro).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

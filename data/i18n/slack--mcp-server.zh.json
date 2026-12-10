@@ -1,0 +1,19 @@
+{
+  "slug": "slack--mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-10T08:42:32.044Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "02bbdb94a640",
+  "one_liner": "让 Claude 通过 MCP 读写 Slack 频道、消息、表情与用户信息",
+  "problem": "没有它，Claude 无法直接访问 Slack 工作区，只能靠人工复制粘贴消息和用户资料。",
+  "features": [
+    "列出频道并支持分页",
+    "发消息、回帖、加表情",
+    "读取频道历史与用户资料"
+  ],
+  "source_quote": "MCP Server for the Slack API, enabling Claude to interact with Slack workspaces.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

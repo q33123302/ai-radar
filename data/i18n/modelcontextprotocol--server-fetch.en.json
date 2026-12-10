@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-fetch",
+  "lang": "en",
+  "generated_at": "2026-12-10T08:42:20.614Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "df1357281c9d",
+  "one_liner": "MCP server that fetches web pages and converts HTML to markdown",
+  "problem": "Without it, LLMs cannot retrieve web page content and would have to deal with raw HTML instead of readable markdown.",
+  "features": [
+    "Fetches URLs as markdown",
+    "Chunk pages with start_index",
+    "Refuses private IPs by default"
+  ],
+  "source_quote": "This server enables LLMs to retrieve and process content from web pages, converting HTML to markdown for easier consumption.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

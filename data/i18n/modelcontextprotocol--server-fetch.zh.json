@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-fetch",
+  "lang": "zh",
+  "generated_at": "2026-12-10T08:42:20.613Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "df1357281c9d",
+  "one_liner": "让 LLM 抓取网页并把 HTML 转成 Markdown 的 MCP 服务器",
+  "problem": "没有它，LLM 无法直接获取网页内容，只能面对原始 HTML，难以阅读和使用。",
+  "features": [
+    "抓取网页并转 Markdown",
+    "用 start_index 分块读取",
+    "默认拒绝私有 IP 地址"
+  ],
+  "source_quote": "This server enables LLMs to retrieve and process content from web pages, converting HTML to markdown for easier consumption.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

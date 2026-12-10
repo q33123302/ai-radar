@@ -1,0 +1,19 @@
+{
+  "slug": "makenotion--notion-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-10T08:42:16.200Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d21612966c3b",
+  "one_liner": "Notion API를 AI 에이전트에 노출하는 자체 호스팅 MCP 서버",
+  "problem": "이것이 없으면 AI 에이전트가 MCP 프로토콜로 Notion 콘텐츠를 조회하거나 편집할 수 없어 Notion API를 직접 연동해야 합니다. 이 저장소는 더 이상 적극적으로 유지·지원되지 않습니다.",
+  "features": [
+    "Notion API용 MCP 서버",
+    "데이터 소스 조회·업데이트 도구",
+    "수동 토큰 설정, 유지보수 중단"
+  ],
+  "source_quote": "This project implements an [MCP server](https://spec.modelcontextprotocol.io/) for the [Notion API](https://developers.notion.com/reference/intro).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

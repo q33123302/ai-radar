@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--servers-time",
+  "lang": "ko",
+  "generated_at": "2026-12-10T08:42:33.911Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e9080d16571a",
+  "one_liner": "LLM에 현재 시각과 IANA 시간대 변환을 제공하는 MCP 서버",
+  "problem": "이것이 없으면 모델은 현재 시각을 알 수 없고 시간대 간 변환도 할 수 없다.",
+  "features": [
+    "시간대별 현재 시각 조회",
+    "시간대 간 시각 변환",
+    "지정 시간 전 시각 조회"
+  ],
+  "source_quote": "A Model Context Protocol server that provides time and timezone conversion capabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

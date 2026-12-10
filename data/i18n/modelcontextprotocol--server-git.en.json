@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-git",
+  "lang": "en",
+  "generated_at": "2026-12-10T08:42:20.425Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e9c19ccd45e4",
+  "one_liner": "Lets LLMs read, search, and manipulate Git repos via MCP tools",
+  "problem": "Without it, an LLM cannot read, search, or change a Git repository and must rely on someone pasting Git output.",
+  "features": [
+    "Show working tree status",
+    "Diff staged and unstaged changes",
+    "Stage files and commit"
+  ],
+  "source_quote": "A Model Context Protocol server for Git repository interaction and automation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

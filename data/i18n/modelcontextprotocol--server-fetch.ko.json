@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-fetch",
+  "lang": "ko",
+  "generated_at": "2026-12-10T08:42:20.616Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "df1357281c9d",
+  "one_liner": "웹 페이지를 가져와 HTML을 마크다운으로 변환하는 MCP 서버",
+  "problem": "이것이 없으면 LLM이 웹 페이지 내용을 가져올 수 없고, 읽기 어려운 원본 HTML을 다뤄야 합니다.",
+  "features": [
+    "웹 페이지를 마크다운으로 변환",
+    "start_index로 나눠 읽기",
+    "기본적으로 사설 IP 차단"
+  ],
+  "source_quote": "This server enables LLMs to retrieve and process content from web pages, converting HTML to markdown for easier consumption.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

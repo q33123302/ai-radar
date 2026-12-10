@@ -1,0 +1,19 @@
+{
+  "slug": "getsentry--toolkit",
+  "lang": "en",
+  "generated_at": "2026-12-10T08:42:12.099Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "adaa637256ed",
+  "one_liner": "MCP server and CLI connecting coding agents to Sentry debugging",
+  "problem": "Without it, coding assistants cannot query Sentry errors, traces, or logs, so developers must investigate manually in the Sentry UI.",
+  "features": [
+    "Remote MCP middleware",
+    "stdio for self-hosted Sentry",
+    "Claude Code plugin subagent"
+  ],
+  "source_quote": "This remote MCP server acts as middleware to the upstream Sentry API, optimized for coding assistants like Claude Code, Codex, Grok Build (formerly Cursor), and similar development tools.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

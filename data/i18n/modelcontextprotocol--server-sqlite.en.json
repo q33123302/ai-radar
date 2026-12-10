@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-sqlite",
+  "lang": "en",
+  "generated_at": "2026-12-10T08:42:29.842Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5020f718e782",
+  "one_liner": "MCP server for SQLite queries and business insights",
+  "problem": "Without it, an MCP client cannot run SQL against SQLite, inspect schemas, or accumulate analysis insights.",
+  "features": [
+    "Run SELECT and write queries",
+    "Create tables; list and describe them",
+    "Append insights to an updating memo"
+  ],
+  "source_quote": "A Model Context Protocol (MCP) server implementation that provides database interaction and business intelligence capabilities through SQLite.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

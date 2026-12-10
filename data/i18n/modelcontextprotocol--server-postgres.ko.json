@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-postgres",
+  "lang": "ko",
+  "generated_at": "2026-12-10T08:42:27.698Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "86e565afa2a8",
+  "one_liner": "LLM에 PostgreSQL 읽기 전용 접근 제공",
+  "problem": "이것이 없으면 LLM이 PostgreSQL 스키마를 확인하거나 읽기 전용 SQL을 실행할 수 없습니다.",
+  "features": [
+    "읽기 전용 SQL 실행",
+    "테이블 스키마 제공",
+    "메타데이터에서 자동 발견"
+  ],
+  "source_quote": "A Model Context Protocol server that provides read-only access to PostgreSQL databases.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

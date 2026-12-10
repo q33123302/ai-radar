@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-postgres",
+  "lang": "en",
+  "generated_at": "2026-12-10T08:42:27.694Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "86e565afa2a8",
+  "one_liner": "MCP server: read-only PostgreSQL access",
+  "problem": "Without it, LLMs cannot inspect PostgreSQL schemas or run read-only SQL queries.",
+  "features": [
+    "Run read-only SQL queries",
+    "Provide table schemas",
+    "Discover schemas automatically"
+  ],
+  "source_quote": "A Model Context Protocol server that provides read-only access to PostgreSQL databases.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

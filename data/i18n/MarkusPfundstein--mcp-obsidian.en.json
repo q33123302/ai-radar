@@ -1,0 +1,19 @@
+{
+  "slug": "MarkusPfundstein--mcp-obsidian",
+  "lang": "en",
+  "generated_at": "2026-12-10T08:42:08.958Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bf218cce02df",
+  "one_liner": "MCP server that reads and writes an Obsidian vault via the Local REST API",
+  "problem": "Without it, an MCP client cannot reach your Obsidian vault and you have to copy notes in and out by hand.",
+  "features": [
+    "List vault files and directories",
+    "Get file contents and search",
+    "Patch, append, delete content"
+  ],
+  "source_quote": "MCP server to interact with Obsidian via the Local REST API community plugin.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

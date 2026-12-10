@@ -1,0 +1,19 @@
+{
+  "slug": "getsentry--toolkit",
+  "lang": "zh",
+  "generated_at": "2026-12-10T08:42:12.098Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "adaa637256ed",
+  "one_liner": "让编码助手经 MCP 查询 Sentry 错误并调试",
+  "problem": "没有它，编码助手无法直接访问 Sentry 的错误、追踪与日志，开发者只能手动在 Sentry 界面排查。",
+  "features": [
+    "远程 MCP 中间件",
+    "stdio 连自托管 Sentry",
+    "Claude Code 插件委派"
+  ],
+  "source_quote": "This remote MCP server acts as middleware to the upstream Sentry API, optimized for coding assistants like Claude Code, Codex, Grok Build (formerly Cursor), and similar development tools.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-git",
+  "lang": "zh",
+  "generated_at": "2026-12-10T08:42:20.424Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e9c19ccd45e4",
+  "one_liner": "让大模型通过 MCP 工具读取、搜索和操作 Git 仓库",
+  "problem": "没有它，大模型无法直接读取、搜索或改动 Git 仓库，只能依赖人工转述 Git 输出。",
+  "features": [
+    "查看工作区状态",
+    "对比暂存与未暂存差异",
+    "暂存文件并创建提交"
+  ],
+  "source_quote": "A Model Context Protocol server for Git repository interaction and automation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

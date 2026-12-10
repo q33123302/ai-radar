@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--servers-time",
+  "lang": "en",
+  "generated_at": "2026-12-10T08:42:33.907Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e9080d16571a",
+  "one_liner": "An MCP server giving LLMs current time and IANA timezone conversion",
+  "problem": "Without it, a model has no reliable way to read the current time or convert times between timezones.",
+  "features": [
+    "Current time by timezone",
+    "Convert between timezones",
+    "Time a given offset ago"
+  ],
+  "source_quote": "A Model Context Protocol server that provides time and timezone conversion capabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

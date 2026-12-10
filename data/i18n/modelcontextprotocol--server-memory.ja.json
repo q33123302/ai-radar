@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-memory",
+  "lang": "ja",
+  "generated_at": "2026-12-10T08:42:20.225Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bda8377b02b9",
+  "one_liner": "ローカル知識グラフでClaudeに会話をまたぐ永続記憶を提供",
+  "problem": "これがないと、Claudeはチャットをまたいでユーザーの情報を覚えていられない。",
+  "features": [
+    "実体・関係・観察でグラフを構成",
+    "実体や関係を作るツールを提供",
+    "npmパッケージとして公開"
+  ],
+  "source_quote": "A basic implementation of persistent memory using a local knowledge graph.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

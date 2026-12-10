@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-puppeteer",
+  "lang": "zh",
+  "generated_at": "2026-12-10T08:42:23.102Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e87bc1f89283",
+  "one_liner": "基于 Puppeteer 的 MCP 服务器，让 LLM 操作浏览器",
+  "problem": "没有它，LLM 无法在真实浏览器中访问网页、截图或执行 JavaScript，只能凭空作答。",
+  "features": [
+    "支持导航到任意 URL",
+    "整页或元素截图",
+    "执行浏览器端 JavaScript"
+  ],
+  "source_quote": "A Model Context Protocol server that provides browser automation capabilities using Puppeteer.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

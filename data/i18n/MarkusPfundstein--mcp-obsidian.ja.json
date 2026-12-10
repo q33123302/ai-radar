@@ -1,0 +1,19 @@
+{
+  "slug": "MarkusPfundstein--mcp-obsidian",
+  "lang": "ja",
+  "generated_at": "2026-12-10T08:42:08.959Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bf218cce02df",
+  "one_liner": "ローカル REST API 経由で Obsidian を操作する MCP サーバー",
+  "problem": "これがないと MCP クライアントから Obsidian 保管庫に直接アクセスできず、ノートを手作業でコピーする必要がある。",
+  "features": [
+    "保管庫のファイル一覧を取得",
+    "ノート内容の取得と検索",
+    "内容の挿入・追記・削除"
+  ],
+  "source_quote": "MCP server to interact with Obsidian via the Local REST API community plugin.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

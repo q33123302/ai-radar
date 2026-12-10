@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-everything",
+  "lang": "en",
+  "generated_at": "2026-12-10T08:42:13.377Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "14f9f28ded97",
+  "one_liner": "A test server exercising all MCP protocol features for client builders",
+  "problem": "Without it, MCP client builders would lack a server to validate each protocol feature against.",
+  "features": [
+    "Prompts, tools, resources, sampling",
+    "Serves both protocol eras",
+    "Icons and multi-content reads"
+  ],
+  "source_quote": "This MCP server attempts to exercise all the features of the MCP protocol.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

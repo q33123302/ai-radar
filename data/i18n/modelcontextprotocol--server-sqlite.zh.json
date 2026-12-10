@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-sqlite",
+  "lang": "zh",
+  "generated_at": "2026-12-10T08:42:29.839Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5020f718e782",
+  "one_liner": "通过 SQLite 提供数据库查询与业务洞察的 MCP 服务器",
+  "problem": "没有它，用户无法让 MCP 客户端直接对 SQLite 执行查询、查看表结构并累积分析洞察。",
+  "features": [
+    "执行 SELECT 与增删改查询",
+    "创建表并列出表与字段",
+    "追加洞察并更新备忘录"
+  ],
+  "source_quote": "A Model Context Protocol (MCP) server implementation that provides database interaction and business intelligence capabilities through SQLite.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

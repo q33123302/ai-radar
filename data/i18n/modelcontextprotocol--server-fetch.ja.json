@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-fetch",
+  "lang": "ja",
+  "generated_at": "2026-12-10T08:42:20.615Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "df1357281c9d",
+  "one_liner": "Webページを取得しHTMLをMarkdownに変換するMCPサーバー",
+  "problem": "これがないと、LLMはWebページの内容を取得できず、生のHTMLをそのまま扱う必要があります。",
+  "features": [
+    "WebページをMarkdownで取得",
+    "start_indexで分割読み取り",
+    "既定でプライベートIPを拒否"
+  ],
+  "source_quote": "This server enables LLMs to retrieve and process content from web pages, converting HTML to markdown for easier consumption.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

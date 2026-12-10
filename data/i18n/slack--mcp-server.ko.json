@@ -1,0 +1,19 @@
+{
+  "slug": "slack--mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-10T08:42:32.052Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "02bbdb94a640",
+  "one_liner": "Claude가 Slack 워크스페이스를 다룰 수 있게 하는 MCP 서버",
+  "problem": "이것이 없으면 Claude가 Slack에 직접 접근할 수 없어 메시지와 사용자 정보를 수동으로 전달해야 한다.",
+  "features": [
+    "채널 목록 조회와 페이지네이션",
+    "메시지 게시와 스레드 답글",
+    "채널 기록·사용자 프로필 조회"
+  ],
+  "source_quote": "MCP Server for the Slack API, enabling Claude to interact with Slack workspaces.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

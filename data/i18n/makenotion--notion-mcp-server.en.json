@@ -1,0 +1,19 @@
+{
+  "slug": "makenotion--notion-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-10T08:42:16.198Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d21612966c3b",
+  "one_liner": "Self-hosted MCP server exposing the Notion API to AI agents",
+  "problem": "Without it, AI agents cannot query or edit Notion content through the MCP protocol and must integrate with the Notion API themselves. This repository is no longer actively maintained or supported.",
+  "features": [
+    "MCP server for the Notion API",
+    "Data source query and update tools",
+    "Manual token setup, unmaintained"
+  ],
+  "source_quote": "This project implements an [MCP server](https://spec.modelcontextprotocol.io/) for the [Notion API](https://developers.notion.com/reference/intro).",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

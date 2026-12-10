@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-memory",
+  "lang": "zh",
+  "generated_at": "2026-12-10T08:42:20.222Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bda8377b02b9",
+  "one_liner": "用本地知识图谱为 Claude 提供跨对话的持久记忆",
+  "problem": "没有它，Claude 无法在不同对话之间记住用户的任何信息。",
+  "features": [
+    "以实体、关系、观察构建图谱",
+    "提供创建实体与关系等工具",
+    "以 npm 包形式发布"
+  ],
+  "source_quote": "A basic implementation of persistent memory using a local knowledge graph.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

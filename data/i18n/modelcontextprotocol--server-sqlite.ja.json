@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-sqlite",
+  "lang": "ja",
+  "generated_at": "2026-12-10T08:42:29.845Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "5020f718e782",
+  "one_liner": "SQLite でクエリとビジネス洞察を提供する MCP サーバー",
+  "problem": "これがないと、MCP クライアントから SQLite への SQL 実行やスキーマ確認、洞察の蓄積ができない。",
+  "features": [
+    "SELECT と書き込みクエリを実行",
+    "テーブル作成・一覧・構造表示",
+    "洞察を追記しメモを更新"
+  ],
+  "source_quote": "A Model Context Protocol (MCP) server implementation that provides database interaction and business intelligence capabilities through SQLite.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--servers-time",
+  "lang": "ja",
+  "generated_at": "2026-12-10T08:42:33.910Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e9080d16571a",
+  "one_liner": "LLM に現在時刻と IANA タイムゾーン変換を提供する MCP サーバー",
+  "problem": "これがないと、モデルは現在時刻を取得できず、タイムゾーン間の時刻変換もできない。",
+  "features": [
+    "指定時間帯の現在時刻",
+    "タイムゾーン間の時刻変換",
+    "指定時間前の時刻を取得"
+  ],
+  "source_quote": "A Model Context Protocol server that provides time and timezone conversion capabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

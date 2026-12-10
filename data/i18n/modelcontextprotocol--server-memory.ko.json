@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-memory",
+  "lang": "ko",
+  "generated_at": "2026-12-10T08:42:20.226Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bda8377b02b9",
+  "one_liner": "로컬 지식 그래프로 Claude에 대화 간 지속 기억을 제공",
+  "problem": "이것이 없으면 Claude는 대화가 바뀔 때마다 사용자 정보를 기억하지 못한다.",
+  "features": [
+    "엔티티·관계·관찰로 그래프 구성",
+    "엔티티·관계 생성 도구 제공",
+    "npm 패키지로 배포"
+  ],
+  "source_quote": "A basic implementation of persistent memory using a local knowledge graph.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

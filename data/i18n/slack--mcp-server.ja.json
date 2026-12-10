@@ -1,0 +1,19 @@
+{
+  "slug": "slack--mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-10T08:42:32.050Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "02bbdb94a640",
+  "one_liner": "Claude が Slack ワークスペースを操作できるようにする MCP サーバー",
+  "problem": "これがないと Claude は Slack に直接アクセスできず、メッセージやユーザー情報を手作業で渡す必要がある。",
+  "features": [
+    "チャンネル一覧をページング取得",
+    "メッセージ投稿とスレッド返信",
+    "チャンネル履歴とユーザー情報取得"
+  ],
+  "source_quote": "MCP Server for the Slack API, enabling Claude to interact with Slack workspaces.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

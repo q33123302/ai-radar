@@ -16,7 +16,12 @@ import fs from 'node:fs';
 import { readJson, writeJson, DATA } from './lib.mjs';
 import { quoteIsGrounded } from './gates.mjs';
 
-const GATED = path.join(DATA, 'gated.json');
+/**
+ * 数据源默认是 gated.json。
+ * 补历史缺口时（monorepo 子项目是 import-probed-monorepo.mjs 直接写进 registry 的，
+ * 不经过 gate 也就不在 gated.json 里），用 GATED_FILE 指向临时清单即可复用整套 prompt 与校验。
+ */
+const GATED = process.env.GATED_FILE ? path.resolve(process.env.GATED_FILE) : path.join(DATA, 'gated.json');
 const I18N_DIR = path.join(DATA, 'i18n');
 
 /**
@@ -165,13 +170,23 @@ function validLang(v) {
     }
   });
 
-  console.log(`目标 ${targets.length} 个，需要生成 ${need.length} 个，预算 ${BUDGET}`);
+  /**
+   * 定向补齐：I18N_ONLY=slug1,slug2 只处理指定项目。
+   * 日常全量跑不受影响；补历史缺口时用它，避免为了 17 个页面重跑全部 133 个。
+   */
+  const only = (process.env.I18N_ONLY ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const scope = only.length ? need.filter((x) => only.includes(x.slug)) : need;
+
+  console.log(`目标 ${targets.length} 个，需要生成 ${need.length} 个，本次处理 ${scope.length} 个，预算 ${BUDGET}`);
 
   if (!API_KEY) {
     console.warn('! 未配置 LLM_API_KEY：只生成中文机械摘要，日/韩/英不生成（页面自动 noindex）。');
   }
 
-  const queue = need.slice(0, BUDGET);
+  const queue = scope.slice(0, BUDGET);
   const total = queue.length; // queue 会被 shift 光，进度必须用快照长度
   let ok = 0;
   let hallucinated = 0;
@@ -228,6 +243,6 @@ function validLang(v) {
   await Promise.all(workers);
 
   console.log(`\n完成 ${ok} · 幻觉拦截 ${hallucinated} · 失败 ${failed}`);
-  const skipped = need.length - total;
+  const skipped = scope.length - total;
   if (skipped > 0) console.log(`超预算跳过 ${skipped} 个，明日继续`);
 })();

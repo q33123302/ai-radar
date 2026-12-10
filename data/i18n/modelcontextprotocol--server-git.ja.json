@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-git",
+  "lang": "ja",
+  "generated_at": "2026-12-10T08:42:20.426Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e9c19ccd45e4",
+  "one_liner": "LLMがMCPツールでGitリポジトリを読み取り・検索・操作できる",
+  "problem": "これがないと、LLMはGitリポジトリを直接読み取り・検索・変更できず、人がGit出力を貼り付ける必要がある。",
+  "features": [
+    "作業ツリーの状態を表示",
+    "ステージ済み・未ステージの差分",
+    "ファイルをステージしてコミット"
+  ],
+  "source_quote": "A Model Context Protocol server for Git repository interaction and automation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

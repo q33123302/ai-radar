@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-puppeteer",
+  "lang": "ja",
+  "generated_at": "2026-12-10T08:42:23.104Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e87bc1f89283",
+  "one_liner": "Puppeteer で LLM にブラウザ操作を提供する MCP サーバー",
+  "problem": "これがないと、LLM は実際のブラウザでページを開いたり、スクリーンショットを撮ったり、JavaScript を実行できない。",
+  "features": [
+    "任意の URL へ移動",
+    "ページ全体や要素のスクリーンショット",
+    "ブラウザ上で JavaScript を実行"
+  ],
+  "source_quote": "A Model Context Protocol server that provides browser automation capabilities using Puppeteer.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

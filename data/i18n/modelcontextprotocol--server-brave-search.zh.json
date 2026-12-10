@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-brave-search",
+  "lang": "zh",
+  "generated_at": "2026-12-10T08:42:11.172Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f47c8351eb58",
+  "one_liner": "集成 Brave Search API 的 MCP 服务器，提供网络与本地搜索",
+  "problem": "没有它，MCP 客户端无法直接调用 Brave 的网络与本地搜索能力，只能自行对接 API 并处理分页、过滤与结果回退。",
+  "features": [
+    "支持网络搜索与分页",
+    "支持本地商户与服务搜索",
+    "本地无结果时回退网络"
+  ],
+  "source_quote": "An MCP server implementation that integrates the Brave Search API, providing both web and local search capabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

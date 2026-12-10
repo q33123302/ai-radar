@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-memory",
+  "lang": "en",
+  "generated_at": "2026-12-10T08:42:20.224Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "bda8377b02b9",
+  "one_liner": "Persistent memory for Claude across chats via a local knowledge graph",
+  "problem": "Without it, Claude cannot retain information about the user between separate chats.",
+  "features": [
+    "Entities, relations, and observations",
+    "Tools to create entities and relations",
+    "Published on npm as a server package"
+  ],
+  "source_quote": "A basic implementation of persistent memory using a local knowledge graph.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

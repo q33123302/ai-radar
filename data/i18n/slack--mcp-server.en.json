@@ -1,0 +1,19 @@
+{
+  "slug": "slack--mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-10T08:42:32.046Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "02bbdb94a640",
+  "one_liner": "MCP server that lets Claude interact with Slack channels, messages, reactions and users",
+  "problem": "Without it, Claude has no direct access to Slack workspaces, so messages and profiles must be copied over by hand.",
+  "features": [
+    "List channels with pagination",
+    "Post messages, replies, reactions",
+    "Read channel history and user profiles"
+  ],
+  "source_quote": "MCP Server for the Slack API, enabling Claude to interact with Slack workspaces.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

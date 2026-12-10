@@ -1,0 +1,19 @@
+{
+  "slug": "modelcontextprotocol--server-git",
+  "lang": "ko",
+  "generated_at": "2026-12-10T08:42:20.428Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e9c19ccd45e4",
+  "one_liner": "LLM이 MCP 도구로 Git 저장소를 읽고 검색하고 조작하게 함",
+  "problem": "이것이 없으면 LLM은 Git 저장소를 직접 읽거나 검색하거나 변경할 수 없어, 사람이 Git 출력을 옮겨 적어야 한다.",
+  "features": [
+    "작업 트리 상태 표시",
+    "스테이징/미스테이징 차이 비교",
+    "파일 스테이징 후 커밋"
+  ],
+  "source_quote": "A Model Context Protocol server for Git repository interaction and automation.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
