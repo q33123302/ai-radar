@@ -1,17 +1,17 @@
 {
   "slug": "sattyamjjain--agent-airlock",
   "lang": "en",
-  "generated_at": "2026-12-09T06:31:14.607Z",
+  "generated_at": "2026-12-10T15:00:40.189Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "afc2672c0c7d014210d25b31baee998718955836",
-  "one_liner": "In-process contract layer for AI agent tool calls",
-  "problem": "An LLM decides which tool to call and what to pass it, and nothing checks the arguments before they reach your code. Wrong types get coerced and invented arguments land in **kwargs, silently changing behaviour.",
+  "readme_sha": "e1d958589d0e9929d9a1cc2315edd242fd963649",
+  "one_liner": "In-process contract validation for AI agent tool calls",
+  "problem": "An LLM chooses tools and arguments, but nothing checks them before they reach your code. Wrong types and invented parameters can silently change behavior.",
   "features": [
-    "Pydantic V2 strict validation",
+    "Strict argument validation",
     "Ghost-argument stripping",
-    "Self-healing fix_hints retries"
+    "Self-healing retry hints"
   ],
-  "source_quote": "An in-process contract layer for AI agent tool calls",
+  "source_quote": "Strict argument validation, ghost-argument stripping, and self-healing retries — one decorator, any agent or MCP server.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

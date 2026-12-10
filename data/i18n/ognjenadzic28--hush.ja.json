@@ -1,15 +1,15 @@
 {
   "slug": "ognjenadzic28--hush",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:22:12.007Z",
+  "generated_at": "2026-12-10T15:00:37.023Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0dcc26c1cbdb28cdc558a8f15f8675403ffe8065",
-  "one_liner": "AIエージェントがデスクトップアプリをバックグラウンドで操作",
-  "problem": "なければ、作業を妨げずにエージェントがアプリを読み取り・操作できない。",
+  "readme_sha": "ce7232a76351d9845e3c4ae85ef022e7e2f0082e",
+  "one_liner": "AIエージェントがバックグラウンドでアプリを見て操作",
+  "problem": "これがなければ、エージェントのデスクトップ操作はより遅く、ウィンドウが前面に出て作業を妨げる。",
   "features": [
-    "バックグラウンド操作",
-    "1ラウンド178 ms",
-    "ツール一覧972トークン"
+    "背面のままアプリを操作",
+    "読み・クリック・入力・読みで178ms",
+    "変更分だけを返す"
   ],
   "source_quote": "Hush lets any agent see and drive the apps on your computer, in the background, while you keep working.",
   "quality": {

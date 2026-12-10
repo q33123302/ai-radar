@@ -1,17 +1,17 @@
 {
   "slug": "sattyamjjain--agent-airlock",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:31:14.607Z",
+  "generated_at": "2026-12-10T15:00:40.190Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "afc2672c0c7d014210d25b31baee998718955836",
-  "one_liner": "AI エージェントのツール呼び出しに契約層を提供",
-  "problem": "LLM がツールと引数を決めるが、コードに届く前の検証はない。型変換や署名にない引数が挙動を静かに変えてしまう。",
+  "readme_sha": "e1d958589d0e9929d9a1cc2315edd242fd963649",
+  "one_liner": "AIエージェントのツール呼び出しを契約検証",
+  "problem": "LLMがツールと引数を決めても、コードに届く前に検証されません。誤った型や捏造された引数が動作を静かに変えます。",
   "features": [
-    "Pydantic 厳格モード検証",
-    "幽霊引数の除去",
-    "fix_hints による自己修復"
+    "厳格な引数検証",
+    "幽霊引数を除去",
+    "自己修復の修正ヒント"
   ],
-  "source_quote": "An in-process contract layer for AI agent tool calls",
+  "source_quote": "Strict argument validation, ghost-argument stripping, and self-healing retries — one decorator, any agent or MCP server.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

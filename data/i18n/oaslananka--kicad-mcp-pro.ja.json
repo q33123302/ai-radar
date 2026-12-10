@@ -1,15 +1,15 @@
 {
   "slug": "oaslananka--kicad-mcp-pro",
   "lang": "ja",
-  "generated_at": "2026-12-09T18:08:34.114Z",
+  "generated_at": "2026-12-10T15:00:30.845Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "17aef8b98b188c6289d2a775d02d13203359babe",
-  "one_liner": "AIエージェントをKiCadの回路図・PCB作業に接続するMCPサーバー",
-  "problem": "これがないと、AIエージェントはKiCadの回路図、PCB、ERC/DRC検証、DFMチェック、製造エクスポートの作業をMCP経由で実行できない。",
+  "readme_sha": "11f970dcaa425e34fa88a8eeb04d6ec8824c9d8d",
+  "one_liner": "AIエージェントをKiCadの設計・検証・製造に接続するMCPサーバー",
+  "problem": "これがないと、AIエージェントはKiCadの回路図・PCB・検証・DFM・製造レビューに接続できない。",
   "features": [
-    "回路図・PCBツール",
+    "回路図・PCB操作",
     "ERC/DRC・DFM検査",
-    "BOM・製造エクスポート"
+    "制御編集と人承認"
   ],
   "source_quote": "KiCad MCP Pro is a Model Context Protocol server for KiCad EDA workflows.",
   "quality": {

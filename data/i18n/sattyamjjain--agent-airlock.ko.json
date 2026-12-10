@@ -1,17 +1,17 @@
 {
   "slug": "sattyamjjain--agent-airlock",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:31:14.607Z",
+  "generated_at": "2026-12-10T15:00:40.190Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "afc2672c0c7d014210d25b31baee998718955836",
-  "one_liner": "AI 에이전트 도구 호출을 위한 인프로세스 계약 계층",
-  "problem": "LLM이 도구와 인자를 결정하지만 코드에 도달하기 전 검증이 없다. 타입 강제 변환과 서명에 없는 인자가 동작을 조용히 바꾼다.",
+  "readme_sha": "e1d958589d0e9929d9a1cc2315edd242fd963649",
+  "one_liner": "AI 에이전트 도구 호출의 인프로세스 계약 검증",
+  "problem": "LLM이 도구와 인자를 정하지만 코드 도달 전 검증이 없습니다. 잘못된 타입과 꾸며낸 인자가 동작을 조용히 바꿉니다.",
   "features": [
-    "Pydantic 엄격 모드 검증",
+    "엄격한 인자 검증",
     "유령 인자 제거",
-    "fix_hints 자가 치유 재시도"
+    "자기 치유 수정 힌트"
   ],
-  "source_quote": "An in-process contract layer for AI agent tool calls",
+  "source_quote": "Strict argument validation, ghost-argument stripping, and self-healing retries — one decorator, any agent or MCP server.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

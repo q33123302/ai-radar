@@ -1,15 +1,15 @@
 {
   "slug": "qybaihe--bla",
   "lang": "en",
-  "generated_at": "2026-12-10T05:48:49.114Z",
+  "generated_at": "2026-12-10T15:00:21.607Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e1f7509eef136a2a8960dbd7c16873d23860ec74",
-  "one_liner": "Blue Defense MCP/CLI vs AI RE agents",
-  "problem": "Without it, AI reverse-engineering agents can analyze your software release artifacts.",
+  "readme_sha": "66c5714ced336f5dc23e269a905c06058ec6cba9",
+  "one_liner": "Open-source MCP/CLI defense against AI reverse-engineering agents.",
+  "problem": "Without it, AI reverse-engineering agents can unpack ASAR archives, recover SourceMaps, trace IPC bridges, and inspect WASM/SQLite/Safetensors artifacts.",
   "features": [
-    "AI RE defense",
-    "MCP/CLI",
-    "Defense only"
+    "Defends against AI reverse-engineering agents",
+    "Protects ASAR, WASM, SQLite artifacts",
+    "Available as MCP server and CLI"
   ],
   "source_quote": "The open-source Counter-REA Blue Defense MCP & CLI that protects your own software releases against AI reverse-engineering agents (`morluto/rea`, autonomous decompilers, and LLM recon pipelines) — benchmarked across 16 showcase benchmark targets.",
   "quality": {

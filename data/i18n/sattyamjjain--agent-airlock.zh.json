@@ -1,17 +1,17 @@
 {
   "slug": "sattyamjjain--agent-airlock",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:31:14.607Z",
+  "generated_at": "2026-12-10T15:00:40.189Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "afc2672c0c7d014210d25b31baee998718955836",
-  "one_liner": "为 AI Agent 工具调用提供进程内参数校验契约层",
-  "problem": "LLM 自己决定调用哪个工具、传什么参数，但参数到达代码前没有任何校验。类型被强转、签名里没有的参数混进 **kwargs，行为被静默改变。",
+  "readme_sha": "e1d958589d0e9929d9a1cc2315edd242fd963649",
+  "one_liner": "为 AI 代理工具调用提供进程内参数契约校验",
+  "problem": "LLM 决定调用哪个工具并传入参数，但参数到达代码前没有校验；错误类型和臆造参数会静默改变行为。",
   "features": [
-    "Pydantic 严格模式校验",
+    "严格参数校验，不做类型转换",
     "剥离签名外的幽灵参数",
-    "返回 fix_hints 供重试"
+    "返回可重试的结构化修复提示"
   ],
-  "source_quote": "An in-process contract layer for AI agent tool calls",
+  "source_quote": "Strict argument validation, ghost-argument stripping, and self-healing retries — one decorator, any agent or MCP server.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

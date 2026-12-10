@@ -1,15 +1,15 @@
 {
   "slug": "ognjenadzic28--hush",
   "lang": "zh",
-  "generated_at": "2026-12-08T07:22:12.006Z",
+  "generated_at": "2026-12-10T15:00:37.023Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0dcc26c1cbdb28cdc558a8f15f8675403ffe8065",
-  "one_liner": "让 AI 代理在后台看见并操作桌面应用",
-  "problem": "没有它，代理难以在不打断你工作的情况下读取和操作桌面应用。",
+  "readme_sha": "ce7232a76351d9845e3c4ae85ef022e7e2f0082e",
+  "one_liner": "让 AI 代理在后台看见并操控桌面应用",
+  "problem": "没有它，代理操控桌面应用更慢，还可能把窗口切到前台打断你手头的工作。",
   "features": [
-    "后台操作不抢前台",
-    "单轮操作 178 ms",
-    "工具列表 972 tokens"
+    "后台驱动应用，不切前台",
+    "一轮读点打读 178 毫秒",
+    "只回传变化，按事件等待"
   ],
   "source_quote": "Hush lets any agent see and drive the apps on your computer, in the background, while you keep working.",
   "quality": {

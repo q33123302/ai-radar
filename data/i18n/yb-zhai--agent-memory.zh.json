@@ -1,17 +1,17 @@
 {
   "slug": "yb-zhai--agent-memory",
   "lang": "zh",
-  "generated_at": "2026-12-09T15:04:47.272Z",
+  "generated_at": "2026-12-10T15:00:12.277Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "f0f58bcedf8d67ccc96e2ce5c4492718c22c4814",
-  "one_liner": "给 AI Agent 用的零依赖纯本地记忆引擎，断网可用",
-  "problem": "没有它，跨会话的架构决策和踩过的坑无法召回，只能翻聊天记录重来。",
+  "readme_sha": "869983a56a0fd53cf21d8664db0102cb721cc83a",
+  "one_liner": "零依赖本地 Agent 记忆，四臂召回与星云可视化。",
+  "problem": "没有它，跨会话记忆只能手动复制或依赖云端服务，离线内网环境难以快速检索历史对话、纪要与代码片段。",
   "features": [
     "本地 JSONL 四臂召回",
-    "记忆星云可视化面板",
-    "写入前自动脱敏"
+    "星云面板可视化",
+    "零依赖断网可用"
   ],
-  "source_quote": "> **零依赖 · 纯本地 · 可视化的 Agent 记忆系统。装完即用，不花钱，不上云。**",
+  "source_quote": "Nebula Memory 是 **AI Agent 的本地语义记忆** —— 解决「非结构化文本（对话、纪要、研报、代码片段）的快速检索」。",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

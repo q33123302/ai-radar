@@ -1,17 +1,17 @@
 {
   "slug": "yb-zhai--agent-memory",
   "lang": "en",
-  "generated_at": "2026-12-09T15:04:47.272Z",
+  "generated_at": "2026-12-10T15:00:12.278Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "f0f58bcedf8d67ccc96e2ce5c4492718c22c4814",
-  "one_liner": "Zero-dependency, fully local memory engine for AI agents",
-  "problem": "Without it, decisions and pitfalls from past sessions cannot be recalled and must be re-read from chat logs.",
+  "readme_sha": "869983a56a0fd53cf21d8664db0102cb721cc83a",
+  "one_liner": "Local zero-dependency memory for agents.",
+  "problem": "Without it, cross-session memory depends on manual copying or cloud services, and past conversations, notes and code are hard to retrieve offline.",
   "features": [
-    "Four-arm recall on local JSONL",
+    "Local JSONL four-arm recall",
     "Interactive nebula panel",
-    "Auto-redaction before write"
+    "Offline, no LLM or DB"
   ],
-  "source_quote": "> **零依赖 · 纯本地 · 可视化的 Agent 记忆系统。装完即用，不花钱，不上云。**",
+  "source_quote": "Nebula Memory 是 **AI Agent 的本地语义记忆** —— 解决「非结构化文本（对话、纪要、研报、代码片段）的快速检索」。",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
