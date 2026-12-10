@@ -44,6 +44,12 @@ const withConfigCount = all.filter((p) => p.install.configs.length > 0).length;
  * 全站最独有的内容（真机实测）反而在首页看不见。
  */
 const labAll = loadLab();
+
+/**
+ * 实测总数。必须和 /lab/、/llms.txt 用同一个口径
+ * （ok 且拿到 exact_tokens），否则首页写 28、/lab/ 写 33，同一站两套数字。
+ */
+const probedCount = [...labAll.values()].filter((s) => s?.ok && s?.exact_tokens).length;
 const latestProbes = [...labAll.entries()]
   .filter(([, s]) => s?.ok && s?.exact_tokens)
   .sort((a, b) => String(b[1].probed_at).localeCompare(String(a[1].probed_at)))
@@ -93,7 +99,7 @@ const top = (today.length ? today : all)
             ? '최신 실측'
             : 'Latest real-machine probes'}
       <a class="sec-more" href={`${langPrefix(lang)}/lab/`}>
-        {lang === 'zh' ? '全部 28 个 →' : lang === 'ja' ? '全 28 件 →' : lang === 'ko' ? '전체 28개 →' : 'all 28 →'}
+        {lang === 'zh' ? `全部 ${probedCount} 个 →` : lang === 'ja' ? `全 ${probedCount} 件 →` : lang === 'ko' ? `전체 ${probedCount}개 →` : `all ${probedCount} →`}
       </a>
     </h2>
     <div class="probe-grid">

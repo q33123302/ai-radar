@@ -13,6 +13,18 @@
 /ja/p/getsentry--sentry-mcp/  /ja/p/getsentry--toolkit/  301
 /ko/p/getsentry--sentry-mcp/  /ko/p/getsentry--toolkit/  301
 
+# Same rename on the retired /lab/ path. The generated lab 301s only cover
+# the current slug (getsentry--toolkit), so the old one would 404 and keep
+# duplicating /p/getsentry--toolkit/ from any stale external link.
+/lab/getsentry--sentry-mcp/  /p/getsentry--toolkit/  301
+/lab/getsentry--sentry-mcp/*  /p/getsentry--toolkit/  301
+/en/lab/getsentry--sentry-mcp/  /en/p/getsentry--toolkit/  301
+/en/lab/getsentry--sentry-mcp/*  /en/p/getsentry--toolkit/  301
+/ja/lab/getsentry--sentry-mcp/  /ja/p/getsentry--toolkit/  301
+/ja/lab/getsentry--sentry-mcp/*  /ja/p/getsentry--toolkit/  301
+/ko/lab/getsentry--sentry-mcp/  /ko/p/getsentry--toolkit/  301
+/ko/lab/getsentry--sentry-mcp/*  /ko/p/getsentry--toolkit/  301
+
 
 # /lab/<slug>/ merged into /p/<slug>/ (same probe data, two URLs fought each other)
 # auto-generated from data/lab/*.json - do not hand-edit
@@ -56,6 +68,10 @@
 /en/lab/haris-musa--excel-mcp-server/*  /en/p/haris-musa--excel-mcp-server/  301
 /ja/lab/haris-musa--excel-mcp-server/*  /ja/p/haris-musa--excel-mcp-server/  301
 /ko/lab/haris-musa--excel-mcp-server/*  /ko/p/haris-musa--excel-mcp-server/  301
+/lab/insane0777--awwwards-mcp/*  /p/insane0777--awwwards-mcp/  301
+/en/lab/insane0777--awwwards-mcp/*  /en/p/insane0777--awwwards-mcp/  301
+/ja/lab/insane0777--awwwards-mcp/*  /ja/p/insane0777--awwwards-mcp/  301
+/ko/lab/insane0777--awwwards-mcp/*  /ko/p/insane0777--awwwards-mcp/  301
 /lab/makenotion--notion-mcp-server/*  /p/makenotion--notion-mcp-server/  301
 /en/lab/makenotion--notion-mcp-server/*  /en/p/makenotion--notion-mcp-server/  301
 /ja/lab/makenotion--notion-mcp-server/*  /ja/p/makenotion--notion-mcp-server/  301
@@ -120,6 +136,10 @@
 /en/lab/mongodb-js--mongodb-mcp-server/*  /en/p/mongodb-js--mongodb-mcp-server/  301
 /ja/lab/mongodb-js--mongodb-mcp-server/*  /ja/p/mongodb-js--mongodb-mcp-server/  301
 /ko/lab/mongodb-js--mongodb-mcp-server/*  /ko/p/mongodb-js--mongodb-mcp-server/  301
+/lab/onehumanbeing--esp32-iphone-agent/*  /p/onehumanbeing--esp32-iphone-agent/  301
+/en/lab/onehumanbeing--esp32-iphone-agent/*  /en/p/onehumanbeing--esp32-iphone-agent/  301
+/ja/lab/onehumanbeing--esp32-iphone-agent/*  /ja/p/onehumanbeing--esp32-iphone-agent/  301
+/ko/lab/onehumanbeing--esp32-iphone-agent/*  /ko/p/onehumanbeing--esp32-iphone-agent/  301
 /lab/slack--mcp-server/*  /p/slack--mcp-server/  301
 /en/lab/slack--mcp-server/*  /en/p/slack--mcp-server/  301
 /ja/lab/slack--mcp-server/*  /ja/p/slack--mcp-server/  301
@@ -136,6 +156,10 @@
 /en/lab/upstash--context7/*  /en/p/upstash--context7/  301
 /ja/lab/upstash--context7/*  /ja/p/upstash--context7/  301
 /ko/lab/upstash--context7/*  /ko/p/upstash--context7/  301
+/lab/xinatian--mroffice/*  /p/xinatian--mroffice/  301
+/en/lab/xinatian--mroffice/*  /en/p/xinatian--mroffice/  301
+/ja/lab/xinatian--mroffice/*  /ja/p/xinatian--mroffice/  301
+/ko/lab/xinatian--mroffice/*  /ko/p/xinatian--mroffice/  301
 /lab/zhouxiaoka--autoclip/*  /p/zhouxiaoka--autoclip/  301
 /en/lab/zhouxiaoka--autoclip/*  /en/p/zhouxiaoka--autoclip/  301
 /ja/lab/zhouxiaoka--autoclip/*  /ja/p/zhouxiaoka--autoclip/  301
@@ -254,9 +278,3 @@
 /ko/p/alexgaoth-awesome-reverse-engineered  /ko/p/alexgaoth--awesome-reverse-engineered/  301
 /p/mxsm-rocketmq-rust/  /p/mxsm--rocketmq-rust/  301
 /p/mxsm-rocketmq-rust  /p/mxsm--rocketmq-rust/  301
-/en/p/mxsm-rocketmq-rust/  /en/p/mxsm--rocketmq-rust/  301
-/en/p/mxsm-rocketmq-rust  /en/p/mxsm--rocketmq-rust/  301
-/ja/p/mxsm-rocketmq-rust/  /ja/p/mxsm--rocketmq-rust/  301
-/ja/p/mxsm-rocketmq-rust  /ja/p/mxsm--rocketmq-rust/  301
-/ko/p/mxsm-rocketmq-rust/  /ko/p/mxsm--rocketmq-rust/  301
-/ko/p/mxsm-rocketmq-rust  /ko/p/mxsm--rocketmq-rust/  301

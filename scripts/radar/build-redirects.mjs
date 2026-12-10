@@ -123,9 +123,35 @@ const SITE_RULES = [
   '/ja/p/getsentry--sentry-mcp/  /ja/p/getsentry--toolkit/  301',
   '/ko/p/getsentry--sentry-mcp/  /ko/p/getsentry--toolkit/  301',
   '',
+  '# Same rename on the retired /lab/ path. The generated lab 301s only cover',
+  '# the current slug (getsentry--toolkit), so the old one would 404 and keep',
+  '# duplicating /p/getsentry--toolkit/ from any stale external link.',
+  '/lab/getsentry--sentry-mcp/  /p/getsentry--toolkit/  301',
+  '/lab/getsentry--sentry-mcp/*  /p/getsentry--toolkit/  301',
+  '/en/lab/getsentry--sentry-mcp/  /en/p/getsentry--toolkit/  301',
+  '/en/lab/getsentry--sentry-mcp/*  /en/p/getsentry--toolkit/  301',
+  '/ja/lab/getsentry--sentry-mcp/  /ja/p/getsentry--toolkit/  301',
+  '/ja/lab/getsentry--sentry-mcp/*  /ja/p/getsentry--toolkit/  301',
+  '/ko/lab/getsentry--sentry-mcp/  /ko/p/getsentry--toolkit/  301',
+  '/ko/lab/getsentry--sentry-mcp/*  /ko/p/getsentry--toolkit/  301',
+  '',
 ];
 
-const out = [...headBlock, ...SITE_RULES, ...labRules, ...rulesOnly, ''].join('\n');
+/**
+ * 去重：SITE_RULES 里的规则可能已经存在于上一版 _redirects（从 HEAD 读进来），
+ * 不清掉会出现同一条 301 写两遍。按「首次出现为准」保留，注释行放行。
+ */
+const seen = new Set();
+const dedupe = (lines) =>
+  lines.filter((l) => {
+    const t = l.trim();
+    if (!t || t.startsWith('#')) return true;
+    if (seen.has(t)) return false;
+    seen.add(t);
+    return true;
+  });
+
+const out = dedupe([...headBlock, ...SITE_RULES, ...labRules, ...rulesOnly, '']).join('\n');
 fs.writeFileSync(REDIR, out, 'utf8');
 
 // ⑤ 验证

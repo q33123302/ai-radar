@@ -43,7 +43,12 @@ const readmeQuote = text?.source_quote ?? '';
   {text?.one_liner && <p class="one-liner">{text.one_liner}</p>}
   {!text && <p class="muted">{t.detail.missing}</p>}
   <div class="meta-row">
-    <span>★ {p.metrics.stars.toLocaleString()}</span>
+    {/*
+      stars === 0 时不显示「★ 0」。
+      官方 monorepo 拆出来的子项目（如 modelcontextprotocol/servers 那 9 个）
+      本身不聚星，显示 0 会让读者误判成「没人用」。
+    */}
+    {p.metrics.stars > 0 && <span>★ {p.metrics.stars.toLocaleString()}</span>}
     {p.repo.license && p.repo.license !== 'NOASSERTION' && <span>{t.detail.license}: {p.repo.license}</span>}
     <span>{t.detail.lastUpdate}: {days}d</span>
     <span>{t.detail.transport}: {p.transport.join(' / ') || '—'}</span>
@@ -285,8 +290,19 @@ const readmeQuote = text?.source_quote ?? '';
 <section class="block">
   <h2>{t.detail.status}</h2>
   <table class="kv">
-    <tr><th>{t.detail.lastUpdate}</th><td>{new Date(p.metrics.pushed_at).toISOString().slice(0, 10)}（{days}d）</td></tr>
-    <tr><th>{t.detail.stars}</th><td>{p.metrics.stars.toLocaleString()}</td></tr>
+    {/*
+      日期后的「(Nd)」括号：中文和日文用全角（），英文和韩文用半角 ()。
+      拉丁/韩文字体下全角括号会撑出一个突兀的空隙。
+      stars 同理：0 星不显示「0」，改破折号，避免被读成「没人用」——
+      官方 monorepo 拆出的子项目不聚星，这是结构事实不是质量信号。
+    */}
+    <tr>
+      <th>{t.detail.lastUpdate}</th>
+      <td>
+        {new Date(p.metrics.pushed_at).toISOString().slice(0, 10)}{lang === 'en' || lang === 'ko' ? `(${days}d)` : `（${days}d）`}
+      </td>
+    </tr>
+    <tr><th>{t.detail.stars}</th><td>{p.metrics.stars > 0 ? p.metrics.stars.toLocaleString() : '—'}</td></tr>
     <tr><th>{t.detail.openIssues}</th><td>{p.metrics.open_issues.toLocaleString()}</td></tr>
     <tr><th>{t.detail.license}</th><td>{p.repo.license ?? '—'}</td></tr>
     <tr><th>{t.detail.archived}</th><td>{p.metrics.archived ? t.detail.yes : t.detail.no}</td></tr>
