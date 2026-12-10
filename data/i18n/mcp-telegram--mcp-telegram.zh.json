@@ -1,0 +1,19 @@
+{
+  "slug": "mcp-telegram--mcp-telegram",
+  "lang": "zh",
+  "generated_at": "2026-12-10T05:06:05.187Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "da08194913f6b28ba1e266c106d108457a51b75a",
+  "one_liner": "让 AI 助手以个人 Telegram 账号身份通过 MTProto 接入",
+  "problem": "没有它，AI 助手只能用受限的 Bot API，无法访问个人账号的聊天、联系人和消息历史。",
+  "features": [
+    "以个人账号运行，非机器人",
+    "覆盖消息、贴纸、话题等",
+    "支持 npx 或 Docker 自托管"
+  ],
+  "source_quote": "a Model Context Protocol server that connects AI assistants like Claude and ChatGPT to Telegram via the MTProto protocol.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

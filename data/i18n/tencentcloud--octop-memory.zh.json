@@ -1,0 +1,19 @@
+{
+  "slug": "tencentcloud--octop-memory",
+  "lang": "zh",
+  "generated_at": "2026-12-10T05:06:10.325Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "274d03d1ad18d7032fbb52538f60c34e110c2567",
+  "one_liner": "为 LLM agent 提供本地可审计、可移植的持久记忆引擎",
+  "problem": "没有它，agent 只能把原始聊天记录丢进黑盒向量库，偏好和项目决策难以跨会话保留，过时结论也无法追溯更新。",
+  "features": [
+    "跨工具共享记忆空间",
+    "零核心依赖，SQLite",
+    "可审计事实与冲突替换"
+  ],
+  "source_quote": "Local-first, auditable, portable memory for LLM agents — share context across Claude Code, Cursor, Codex, OpenClaw, Hermes, and your own Python apps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

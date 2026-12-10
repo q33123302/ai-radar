@@ -1,0 +1,19 @@
+{
+  "slug": "tencentcloud--octop-memory",
+  "lang": "ko",
+  "generated_at": "2026-12-10T05:06:10.325Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "274d03d1ad18d7032fbb52538f60c34e110c2567",
+  "one_liner": "LLM 에이전트를 위한 영구적이고 감사 가능한 휴대용 메모리 엔진",
+  "problem": "이것이 없으면 에이전트는 원시 채팅 기록을 블랙박스 벡터 저장소에 던져 넣을 뿐이라, 선호와 프로젝트 결정이 세션을 넘어 유지되지 않고 오래된 결론을 추적할 수 없습니다.",
+  "features": [
+    "코딩 도구 간 메모리 공유",
+    "핵심 의존성 제로, SQLite/FTS5",
+    "감사 가능한 사실과 저널"
+  ],
+  "source_quote": "Local-first, auditable, portable memory for LLM agents — share context across Claude Code, Cursor, Codex, OpenClaw, Hermes, and your own Python apps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

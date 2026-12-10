@@ -1,17 +1,17 @@
 {
   "slug": "igun997--otake",
   "lang": "ja",
-  "generated_at": "2026-12-10T04:43:32.894Z",
+  "generated_at": "2026-12-10T05:06:50.146Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d1d7a7f1fb9950a39502316b7a823d28d78d3383",
-  "one_liner": "Markdownノートのフォルダを、編集・検索・エージェント付きの知識基盤に変える。",
-  "problem": "なければ、ノートはリンクもグラフも検索もない散在したファイルのままで、録音も議事録にならない。",
+  "readme_sha": "a774094f039ac9a8f7ea971e25f5fa8d5f56d8ca",
+  "one_liner": "Rust製知識基盤：Markdownノートと意味検索、エージェント。",
+  "problem": "ない場合、Markdownフォルダに編集・リンク・グラフ・意味検索・エージェントがなく、会議の文字起こしやサーバー同期も別ツールが必要になる。",
   "features": [
-    "デスクトップとサーバーで同一アプリ",
-    "意味で検索・類似ノート",
-    "録音をローカルで文字起こし"
+    "Markdownノートとリンク",
+    "意味検索とファイル索引",
+    "録音の文字起こしと議事録"
   ],
-  "source_quote": "A knowledge base in Rust: plain Markdown files underneath, a calm app on top, as a native desktop app and as a server with the same app in the browser and on a phone.",
+  "source_quote": "A knowledge base in Rust: plain Markdown files underneath, a calm app on top, as a native\ndesktop app and as a server with the same app in the browser and on a phone.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

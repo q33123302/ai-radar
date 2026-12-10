@@ -1,0 +1,19 @@
+{
+  "slug": "shuttle-browser--shuttle",
+  "lang": "ja",
+  "generated_at": "2026-12-10T05:05:59.035Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d259bb109794b6b9cb3cd39665f82b9e462443c7",
+  "one_liner": "AIエージェント向けChromiumフォーク、MCPサーバー内蔵",
+  "problem": "人間向けブラウザにMCPを後付けすると、エージェントはログインを使えず、複数エージェントがタブを奪い合い、別途サーバーの導入も必要になる。",
+  "features": [
+    "MCPサーバーを内蔵",
+    "エージェント別の身元",
+    "セッションはタブグループ"
+  ],
+  "source_quote": "The browser built for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

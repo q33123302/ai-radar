@@ -1,15 +1,15 @@
 {
   "slug": "adam0307a--agentmux",
   "lang": "en",
-  "generated_at": "2026-12-10T04:35:11.565Z",
+  "generated_at": "2026-12-10T05:06:19.186Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "56194c4f7ab94982466d660c05699ef3c42e5db0",
-  "one_liner": "A Rust terminal layer that orchestrates coding CLIs and shares memory to save premium IDE credits.",
-  "problem": "Without it, you switch coding CLIs manually, lose context between them, and spend premium IDE credits on simple tasks.",
+  "readme_sha": "99532221c530de38320925c7e97d56b8febb8297",
+  "one_liner": "A Rust TUI/CLI/MCP server that orchestrates coding CLIs to save premium IDE credits.",
+  "problem": "Without it, you switch between coding CLIs manually and spend premium IDE credits on simple and medium tasks.",
   "features": [
     "Orchestrate 10 coding CLIs",
-    "Shared cross-CLI memory",
-    "Git worktree sandbox review"
+    "Pull IDE chats via Ctrl+G",
+    "Optional MCP, zero config"
   ],
   "source_quote": "**The orchestration & shared-memory layer above your coding CLIs — not another coding agent.**",
   "quality": {

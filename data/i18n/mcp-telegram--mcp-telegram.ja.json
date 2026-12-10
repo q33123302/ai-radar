@@ -1,0 +1,19 @@
+{
+  "slug": "mcp-telegram--mcp-telegram",
+  "lang": "ja",
+  "generated_at": "2026-12-10T05:06:05.187Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "da08194913f6b28ba1e266c106d108457a51b75a",
+  "one_liner": "AI アシスタントを個人の Telegram アカウントとして接続する MCP サーバー",
+  "problem": "これがないと、AI アシスタントは制限された Bot API しか使えず、個人アカウントのチャットや連絡先、メッセージ履歴にアクセスできません。",
+  "features": [
+    "個人アカウントとして動作",
+    "MTProto で直接 API に接続",
+    "npx や Docker で自ホスト"
+  ],
+  "source_quote": "a Model Context Protocol server that connects AI assistants like Claude and ChatGPT to Telegram via the MTProto protocol.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

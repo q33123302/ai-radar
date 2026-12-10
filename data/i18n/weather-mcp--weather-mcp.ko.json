@@ -1,15 +1,15 @@
 {
   "slug": "weather-mcp--weather-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-09T15:04:50.237Z",
+  "generated_at": "2026-12-10T05:06:21.655Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "3fc10b66fcc6030cc2674d6601b0f8c3c18bcb88",
-  "one_liner": "AI 어시스턴트에 날씨 데이터를 주는 MCP 서버, 21개 도구, 키 불필요",
-  "problem": "이것이 없으면 AI가 예보·경보·대기질을 직접 가져오지 못해 사용자가 여러 사이트를 찾아야 한다.",
+  "readme_sha": "d160328373e858c924e9b6da4621207887dbec7b",
+  "one_liner": "AI 비서에 실시간 날씨 데이터를 제공하는 MCP 서버",
+  "problem": "이것이 없으면 AI 비서가 예보, 경보, 대기질 같은 날씨 데이터를 직접 가져올 수 없습니다.",
   "features": [
-    "예보·현황·기상 경보",
-    "대기질·해양·낙뢰",
-    "1940년부터의 과거 날씨"
+    "API 키와 가입 불필요",
+    "예보·경보·대기질",
+    "도시명 또는 좌표로 조회"
   ],
   "source_quote": "Weather MCP is a [Model Context Protocol](https://modelcontextprotocol.io) server that connects AI assistants (Claude, Cursor, Cline, Zed, and any other MCP client) to live weather data: forecasts, current conditions, alerts, air quality, marine conditions, lightning, radar, rivers, wildfires, aviation weather, and 85+ years of historical weather.",
   "quality": {

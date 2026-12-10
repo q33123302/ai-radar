@@ -1,0 +1,19 @@
+{
+  "slug": "mcp-telegram--mcp-telegram",
+  "lang": "en",
+  "generated_at": "2026-12-10T05:06:05.187Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "da08194913f6b28ba1e266c106d108457a51b75a",
+  "one_liner": "MCP server that connects AI assistants to Telegram as your personal account",
+  "problem": "Without it, AI assistants are limited to the Bot API and cannot reach your personal account's chats, contacts, or message history.",
+  "features": [
+    "Runs as your personal userbot",
+    "MTProto, not the Bot API",
+    "Self-host via npx or Docker"
+  ],
+  "source_quote": "a Model Context Protocol server that connects AI assistants like Claude and ChatGPT to Telegram via the MTProto protocol.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

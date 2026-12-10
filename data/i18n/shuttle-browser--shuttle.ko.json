@@ -1,0 +1,19 @@
+{
+  "slug": "shuttle-browser--shuttle",
+  "lang": "ko",
+  "generated_at": "2026-12-10T05:05:59.035Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d259bb109794b6b9cb3cd39665f82b9e462443c7",
+  "one_liner": "MCP 서버를 내장한 AI 에이전트용 Chromium 포크",
+  "problem": "사람용 브라우저에 MCP를 덧붙이면 에이전트가 로그인을 쓸 수 없고, 여러 에이전트가 탭을 두고 충돌하며, 별도 서버 설치도 필요하다.",
+  "features": [
+    "MCP 서버 내장",
+    "에이전트별 독립 신원",
+    "세션은 탭 그룹"
+  ],
+  "source_quote": "The browser built for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

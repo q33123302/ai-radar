@@ -1,0 +1,19 @@
+{
+  "slug": "tencentcloud--octop-memory",
+  "lang": "en",
+  "generated_at": "2026-12-10T05:06:10.325Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "274d03d1ad18d7032fbb52538f60c34e110c2567",
+  "one_liner": "A persistent, auditable, portable memory engine for LLM agents.",
+  "problem": "Without it, agents dump raw chat history into a black-box vector store, so preferences and project decisions do not carry across sessions and stale conclusions cannot be traced back.",
+  "features": [
+    "Share memory across coding tools",
+    "Zero core deps, SQLite/FTS5",
+    "Auditable facts with journals"
+  ],
+  "source_quote": "Local-first, auditable, portable memory for LLM agents — share context across Claude Code, Cursor, Codex, OpenClaw, Hermes, and your own Python apps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

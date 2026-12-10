@@ -1,15 +1,15 @@
 {
   "slug": "adam0307a--agentmux",
   "lang": "ko",
-  "generated_at": "2026-12-10T04:35:11.565Z",
+  "generated_at": "2026-12-10T05:06:19.186Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "56194c4f7ab94982466d660c05699ef3c42e5db0",
-  "one_liner": "여러 코딩 CLI를 통합하고 기억을 공유해 고급 IDE 크레딧을 절약하는 Rust 터미널 계층.",
-  "problem": "없으면 코딩 CLI를 수동으로 전환하며 맥락을 잃고, 간단한 작업에도 고급 IDE 크레딧을 쓰게 된다.",
+  "readme_sha": "99532221c530de38320925c7e97d56b8febb8297",
+  "one_liner": "코딩 CLI들을 하나로 묶어 프리미엄 IDE 크레딧을 아끼는 Rust TUI.",
+  "problem": "없으면 CLI를 일일이 전환하며 간단한 작업에도 프리미엄 IDE 크레딧을 쓰게 됩니다.",
   "features": [
     "10개 코딩 CLI 통합",
-    "CLI 간 기억 공유",
-    "worktree 샌드박스 검토"
+    "Ctrl+G로 IDE 대화 가져오기",
+    "MCP 선택, 설정 불필요"
   ],
   "source_quote": "**The orchestration & shared-memory layer above your coding CLIs — not another coding agent.**",
   "quality": {

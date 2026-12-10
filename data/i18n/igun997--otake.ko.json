@@ -1,17 +1,17 @@
 {
   "slug": "igun997--otake",
   "lang": "ko",
-  "generated_at": "2026-12-10T04:43:32.894Z",
+  "generated_at": "2026-12-10T05:06:50.146Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d1d7a7f1fb9950a39502316b7a823d28d78d3383",
-  "one_liner": "Markdown 노트 폴더를 편집기·의미 검색·에이전트가 있는 지식 베이스로 만든다.",
-  "problem": "없으면 노트는 링크도 그래프도 검색도 없는 흩어진 파일로 남고, 녹음은 회의록이 되지 않는다.",
+  "readme_sha": "a774094f039ac9a8f7ea971e25f5fa8d5f56d8ca",
+  "one_liner": "Rust 지식 베이스: Markdown 노트와 의미 검색, 에이전트.",
+  "problem": "없으면 Markdown 폴더에 편집, 링크, 그래프, 의미 검색, 에이전트가 없고 회의 전사와 서버 동기화도 별도 도구가 필요합니다.",
   "features": [
-    "데스크톱과 서버가 같은 앱",
-    "의미 기반 검색",
-    "녹음 로컬 전사"
+    "노트와 위키링크",
+    "의미 검색과 파일 색인",
+    "녹음 전사와 회의록"
   ],
-  "source_quote": "A knowledge base in Rust: plain Markdown files underneath, a calm app on top, as a native desktop app and as a server with the same app in the browser and on a phone.",
+  "source_quote": "A knowledge base in Rust: plain Markdown files underneath, a calm app on top, as a native\ndesktop app and as a server with the same app in the browser and on a phone.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "tencentcloud--octop-memory",
+  "lang": "ja",
+  "generated_at": "2026-12-10T05:06:10.325Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "274d03d1ad18d7032fbb52538f60c34e110c2567",
+  "one_liner": "LLMエージェント向けの永続・監査可能・可搬なメモリエンジン",
+  "problem": "これがなければ、エージェントは生のチャット履歴をブラックボックスのベクトルストアに流し込むだけになり、好みやプロジェクトの決定がセッションをまたげず、古い結論の追跡もできません。",
+  "features": [
+    "コーディングツール間で記憶共有",
+    "コア依存ゼロ、SQLite/FTS5",
+    "監査可能な事実とジャーナル"
+  ],
+  "source_quote": "Local-first, auditable, portable memory for LLM agents — share context across Claude Code, Cursor, Codex, OpenClaw, Hermes, and your own Python apps.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

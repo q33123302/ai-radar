@@ -1,17 +1,17 @@
 {
   "slug": "igun997--otake",
   "lang": "en",
-  "generated_at": "2026-12-10T04:43:32.894Z",
+  "generated_at": "2026-12-10T05:06:50.146Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d1d7a7f1fb9950a39502316b7a823d28d78d3383",
-  "one_liner": "Turns a folder of Markdown notes into a knowledge base with an editor, semantic search and an agent.",
-  "problem": "Without it, notes stay scattered Markdown files with no links, graph or search, and recordings never become minutes.",
+  "readme_sha": "a774094f039ac9a8f7ea971e25f5fa8d5f56d8ca",
+  "one_liner": "Rust knowledge base that gives a Markdown folder an app, semantic search, and an agent.",
+  "problem": "Without it, a folder of Markdown notes lacks an editor, links, graph, semantic search, and a workspace agent; meeting transcripts and server sync need separate tools.",
   "features": [
-    "Same app on desktop and server",
-    "Search by meaning",
-    "Recordings transcribed locally"
+    "Markdown notes, wikilinks, graph",
+    "Semantic search and file indexing",
+    "Meeting transcription and minutes"
   ],
-  "source_quote": "A knowledge base in Rust: plain Markdown files underneath, a calm app on top, as a native desktop app and as a server with the same app in the browser and on a phone.",
+  "source_quote": "A knowledge base in Rust: plain Markdown files underneath, a calm app on top, as a native\ndesktop app and as a server with the same app in the browser and on a phone.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
