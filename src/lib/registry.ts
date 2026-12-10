@@ -313,7 +313,13 @@ const CLIENT_PRIORITY = [
 ];
 
 export function allClients(): string[] {
-  const all = [...byClient().keys(), ...VIRTUAL_CLIENTS];
+  /**
+   * 必须去重：VIRTUAL_CLIENTS 里有 claude-code / codex，
+   * 而 byClient() 的 keys 也会包含它们（有项目标了这两个客户端）。
+   * 之前直接 `[...keys, ...VIRTUAL]`，结果首页客户端筛选条渲染出 11 个按钮，
+   * Claude Code 和 Codex 各出现两次。
+   */
+  const all = [...new Set([...byClient().keys(), ...VIRTUAL_CLIENTS])];
   const rank = (c: string) => {
     const i = CLIENT_PRIORITY.indexOf(c);
     return i < 0 ? CLIENT_PRIORITY.length : i;

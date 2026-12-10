@@ -98,6 +98,14 @@ const fmtTok = (n: number | null | undefined) =>
         <span class="metric">{t.card.updated} {days}d</span>
       </>
     )}
-    <a class="card-cta" href={projectHref(p.slug, lang)}>{p.install.configs.length ? t.card.view : t.card.noConfig} →</a>
+    <a class="card-cta" href={projectHref(p.slug, lang)}>
+      {/*
+        只要「有可复制配置」或「真机实测跑通过」，都算有东西可看。
+        原来只判断 install.configs.length —— 实测项目是从 README 里解析不出来的
+        那批（探针直接跑出 tools/list），configs 为空就显示「配置待补 →」，
+        等于把整站最核心的资产标成了缺失，非常劝退。
+      */}
+      {p.install.configs.length || probedOk ? t.card.view : t.card.noConfig} →
+    </a>
   </footer>
 </article>
