@@ -106,20 +106,28 @@ const top = (today.length ? today : all)
       {latestProbes.map(([slug, s]) => (
         <a class="probe-card" href={`${langPrefix(lang)}/p/${slug}/`}>
           {/*
-            「已实测」徽章：区块标题虽然写了「最新真机实测」，
-            但卡片被单独截图/转发时就看不出这是什么数据了。
-            这个标记是整个站最核心的信任信号 —— 真跑过 initialize + tools/list。
+            标题与徽章同一行（.probe-head 是 flex）。
+            原来徽章绝对定位在右上角，逼得标题必须永久留 56px 右侧边距，
+            codebase-memory-mcp / esp32-iphone-agent 这类长名字就被挤成
+            「...-mc / p」两行。改成 flex 后标题按需占宽，只在必要时断词。
           */}
-          <span class="probe-badge">
-            {lang === 'zh'
-              ? '已实测'
-              : lang === 'ja'
-                ? '実測済'
-                : lang === 'ko'
-                  ? '실측 완료'
-                  : 'Probed'}
-          </span>
-          <b>{probeName(s.repo)}</b>
+          <div class="probe-head">
+            <b>{probeName(s.repo)}</b>
+            {/*
+              「已实测」徽章：区块标题虽然写了「最新真机实测」，
+              但卡片被单独截图/转发时就看不出这是什么数据了。
+              这个标记是整个站最核心的信任信号 —— 真跑过 initialize + tools/list。
+            */}
+            <span class="probe-badge">
+              {lang === 'zh'
+                ? '已实测'
+                : lang === 'ja'
+                  ? '実測済'
+                  : lang === 'ko'
+                    ? '실측 완료'
+                    : 'Probed'}
+            </span>
+          </div>
           <span class="probe-cat">{s.repo.split('/')[0]}</span>
           <span class="probe-metrics">
             {s.real_tool_count} {s.real_tool_count === 1 ? 'tool' : 'tools'} ·{' '}
