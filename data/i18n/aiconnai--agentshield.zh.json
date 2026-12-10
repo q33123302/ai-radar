@@ -1,0 +1,19 @@
+{
+  "slug": "aiconnai--agentshield",
+  "lang": "zh",
+  "generated_at": "2026-12-10T17:04:06.633Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "04ea380fe9c13c5b50635c06ef7d762d3b138e3f",
+  "one_liner": "离线扫描 MCP 与 AI 代理工具的风险行为",
+  "problem": "没有它，代理调用工具前的命令注入、凭据外泄与 SSRF 等风险难以被发现。",
+  "features": [
+    "检测命令注入与凭据外泄",
+    "跨函数污点追踪",
+    "全离线，支持 SARIF 输出"
+  ],
+  "source_quote": "Find risky behavior in MCP and AI agent extensions before they ship.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

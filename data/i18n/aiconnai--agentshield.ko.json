@@ -1,0 +1,19 @@
+{
+  "slug": "aiconnai--agentshield",
+  "lang": "ko",
+  "generated_at": "2026-12-10T17:04:06.633Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "04ea380fe9c13c5b50635c06ef7d762d3b138e3f",
+  "one_liner": "MCP와 AI 에이전트 도구의 위험한 동작을 출시 전에 찾는 오프라인 스캐너",
+  "problem": "없으면 명령 주입, 자격 증명 유출, SSRF가 도구 호출 전에 발견되지 않습니다.",
+  "features": [
+    "명령 주입·자격 증명 유출 탐지",
+    "함수 간 테인트 분석",
+    "완전 오프라인, SARIF 출력"
+  ],
+  "source_quote": "Find risky behavior in MCP and AI agent extensions before they ship.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

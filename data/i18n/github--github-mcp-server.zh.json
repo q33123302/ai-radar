@@ -1,19 +1,19 @@
 {
   "slug": "github--github-mcp-server",
   "lang": "zh",
-  "generated_at": "2026-12-05T16:33:46.761Z",
-  "model": "seed",
-  "readme_sha": null,
-  "one_liner": "GitHub 官方 MCP，让模型直接读仓库、查 issue、提 PR、搜代码。",
-  "problem": "没有它，模型只能靠你复制粘贴代码和报错，来回切换窗口。",
+  "generated_at": "2026-12-10T17:02:11.875Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "eb2aaf7f41efa8ff8739384f074a072a6f07cb52",
+  "one_liner": "把 AI 工具连接到 GitHub，用自然语言读写代码、管理 Issue 与 PR",
+  "problem": "没有它，AI 助手无法直接访问 GitHub 仓库、Issue 和 PR，只能靠人工搬运上下文。",
   "features": [
-    "仓库与文件读取",
-    "issue 与 PR 操作",
-    "代码搜索"
+    "读取仓库与代码文件",
+    "创建管理 Issue 与 PR",
+    "监控 Actions 工作流"
   ],
-  "source_quote": "GitHub official MCP server: repositories, issues, pull requests and code search for AI tools.",
+  "source_quote": "The GitHub MCP Server connects AI tools directly to GitHub's platform.",
   "quality": {
-    "grounded": false,
-    "review": "seed"
+    "grounded": true,
+    "review": "auto_pass"
   }
 }

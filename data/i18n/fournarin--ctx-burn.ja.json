@@ -1,0 +1,19 @@
+{
+  "slug": "fournarin--ctx-burn",
+  "lang": "ja",
+  "generated_at": "2026-12-10T17:04:15.701Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7c81ab8cc5253097ea2805cdf68e6c03189a5173",
+  "one_liner": "AIコーディングエージェントとMCPサーバーのターン0のコンテキスト消費を監査",
+  "problem": "これがないと、ルールファイルやMCPツールスキーマが最初のプロンプト前に25k-45k+トークンを静かに消費し、把握しにくい。",
+  "features": [
+    "1コマンドでトークン税を表示",
+    "複数エージェントとMCP実測に対応",
+    "CIで--budgetの予算ゲート"
+  ],
+  "source_quote": "`ctx-burn` audits that cost fast, offline, and across multiple agents in one command.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

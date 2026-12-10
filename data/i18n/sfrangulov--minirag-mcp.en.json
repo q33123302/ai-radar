@@ -1,0 +1,19 @@
+{
+  "slug": "sfrangulov--minirag-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-10T17:03:41.369Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e3b4660a83b7b938fa2beb81b80b47631460a7ed",
+  "one_liner": "Local-first RAG MCP server for hybrid search over your own document folders.",
+  "problem": "Without it, an MCP client cannot search your local document folders by both semantic similarity and exact keywords, and you would have to rely on the model's own knowledge or send the content elsewhere.",
+  "features": [
+    "Semantic plus BM25 keyword search",
+    "Indexing and queries stay local",
+    "Several indexes, one server"
+  ],
+  "source_quote": "A local-first RAG (retrieval-augmented generation) MCP server.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,17 +1,17 @@
 {
   "slug": "novaspivack--eos",
   "lang": "ko",
-  "generated_at": "2026-12-10T14:27:13.907Z",
+  "generated_at": "2026-12-10T17:03:19.219Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "207ec1e68eef7e642ef81b08b9cd4d05b86e36ef",
+  "readme_sha": "0040fec1afeaff47c8c1dd9152f7829c54340ce9",
   "one_liner": "여러 AI 코딩 에이전트를 한 저장소에서 충돌 없이 병렬 실행",
-  "problem": "없으면 병렬 에이전트가 충돌하고, 완료 검증과 채팅을 넘는 기억 유지가 어렵다.",
+  "problem": "없으면 같은 저장소에서 작업하는 에이전트들이 서로의 변경을 덮어쓰고, 완료 여부가 검증되지 않으며, 대화나 에이전트를 바꾸면 맥락이 사라진다.",
   "features": [
-    "원자적 클레임과 경로 잠금",
-    "검증 영수증으로 완료 판정",
-    "Git에 남는 영구 메모리"
+    "원자적 클레임·파일 잠금",
+    "완료는 검증 영수증",
+    "Git 기반 영구 메모리"
   ],
-  "source_quote": "**100% free, open-source (AGPL-3.0), Git-native multi-agent OS across chats, IDEs & repos — run daily coding, autonomous swarms, Metaswarms, software/knowledge factories, or a whole business.",
+  "source_quote": "100% free, open-source (AGPL-3.0), Git-native multi-agent OS across chats, IDEs & repos — run daily coding, autonomous swarms, Metaswarms, software/knowledge factories, or a whole business.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,17 +1,17 @@
 {
   "slug": "adam0307a--freemux",
   "lang": "en",
-  "generated_at": "2026-12-10T14:27:18.171Z",
+  "generated_at": "2026-12-10T17:03:43.496Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e96061b3b1e0d2970828d26f9bb3b38225fbade5",
-  "one_liner": "A Rust control plane that orchestrates 10 coding CLI agents and saves premium IDE credits.",
-  "problem": "Without it, you switch between coding CLIs by hand and burn premium IDE quota even on simple tasks.",
+  "readme_sha": "342958b9f08f0807bf2927734a1c1a03bac985e6",
+  "one_liner": "A Rust TUI orchestrating 10 coding CLIs to save premium IDE credits",
+  "problem": "Without it, simple and medium tasks burn premium IDE quota, and context is lost when you switch between CLIs.",
   "features": [
-    "One TUI, 10 coding CLIs",
-    "Ctrl+G pulls IDE chats free",
-    "git worktree sandboxed edits"
+    "Orchestrate 10 CLIs in one TUI",
+    "Ctrl+G pulls IDE chats at 0 credits",
+    "Sandboxed worktree edits, F6 diff review"
   ],
-  "source_quote": "The orchestration & shared-memory layer above your coding CLIs — not another coding agent.",
+  "source_quote": "**The orchestration & shared-memory layer above your coding CLIs — not another coding agent.**",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

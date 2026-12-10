@@ -1,15 +1,15 @@
 {
   "slug": "tthanh2k6--turbo-browser-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-10T14:26:06.774Z",
+  "generated_at": "2026-12-10T17:03:13.016Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "75c92c331fae509b3b2eaeb6af757135771b5d46",
-  "one_liner": "コーディングエージェントが実Chromeを少ない手数で操作",
-  "problem": "これがないと、フォーム入力に多くの呼び出しが必要で、最後の送信も自分に残らない。",
+  "readme_sha": "074fa27a50119ddf8480bae568fd85c64d2f3c77",
+  "one_liner": "AIコーディングエージェントが実Chromeを少ない手数で操作するMCPサーバー",
+  "problem": "これがないと、エージェントはフォームを項目ごとに何度も呼び出して入力し、タブやブラウザの管理も煩雑になる。",
   "features": [
     "1回の呼び出しでフォーム入力",
-    "最後の送信は人に残す",
-    "タブを人に渡して再開"
+    "送信は人に委ねる",
+    "タブを人に引き継げる"
   ],
   "source_quote": "Lets your AI coding agent (Claude Code, Cursor, VS Code, Gemini CLI) use a real Chrome with fewer steps: one call fills a whole form, and the final Submit is left for you.",
   "quality": {

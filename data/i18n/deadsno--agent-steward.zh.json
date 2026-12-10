@@ -1,0 +1,19 @@
+{
+  "slug": "deadsno--agent-steward",
+  "lang": "zh",
+  "generated_at": "2026-12-10T17:04:15.344Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "81723c7060794d12d99a7ddae3ed110410b28cbd",
+  "one_liner": "本地优先的编码代理编排与调度框架",
+  "problem": "没有它，编码代理的定时运行、依赖链、质量门和运行历史需要自己拼接脚本与调度器。",
+  "features": [
+    "cron、DAG、矩阵调度",
+    "质量门与运行历史",
+    "MCP/CLI/仪表盘接口"
+  ],
+  "source_quote": "Local-first agent orchestration framework — a local-first supervisor for coding agents — with an OpenCode V1 (≥ 1.18.29)/V2 plugin as its current entry point — cron, one-shot runs, DAG pipelines, matrix builds, quality gates, SQLite history and one local web dashboard.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

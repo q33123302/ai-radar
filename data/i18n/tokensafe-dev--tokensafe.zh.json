@@ -1,15 +1,15 @@
 {
   "slug": "tokensafe-dev--tokensafe",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:22:39.744Z",
+  "generated_at": "2026-12-10T17:03:52.287Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0c243b890604cc807d21ede018cd89c954ea38be",
-  "one_liner": "削减代理读取、密钥留本机，Sextant核验运行应用",
-  "problem": "没有它，代理会读取更多内容，密钥不再只留在本机，也无法先核验运行中的应用。",
+  "readme_sha": "31e64a5fa33b0b9e2fbdfb058021ca8b38ed0a2c",
+  "one_liner": "本地安装，削减代理读取的上下文并保护密钥",
+  "problem": "没有它，代理会重复读取冗余内容、浪费上下文窗口，密钥也可能离开本机。",
   "features": [
-    "削减代理读取内容",
-    "密钥留在本机",
-    "Sextant核验运行应用"
+    "SQLite 全文索引替代 grep",
+    "超大图片降采样省视觉 token",
+    "记录失败假设防反复试错"
   ],
   "source_quote": "TokenSafe cuts what your agent reads and keeps your keys on your machine.",
   "quality": {

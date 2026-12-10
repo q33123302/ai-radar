@@ -1,17 +1,17 @@
 {
   "slug": "jgravelle--jcodemunch-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:28:46.687Z",
+  "generated_at": "2026-12-10T17:02:38.427Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "4253ca2dec5362028ec83e44c89da68ff813e158",
-  "one_liner": "ファイル単位ではなくシンボル単位でコードを取得するMCPサーバー",
-  "problem": "これがないと、AIエージェントはファイル全体を開いて無関係な行を読み続け、コンテキストウィンドウを無駄に消費します。",
+  "readme_sha": "71a7055dca5e4b00f8959d9c9cdf8fd5baa7e0b1",
+  "one_liner": "AIエージェントがファイル全体ではなくシンボル単位でコードを取得",
+  "problem": "これがないと、エージェントはファイル全体を開いて無関係な行を大量に読み、コンテキストを無駄に消費する。",
   "features": [
-    "tree-sitterでAST索引を作成",
-    "シンボル単位で正確に取得",
-    "任意のMCPクライアントに対応"
+    "シンボル単位で取得",
+    "tree-sitterで索引化",
+    "影響範囲を照会"
   ],
-  "source_quote": "An MCP server that retrieves source code by symbol, not by file, using tree-sitter AST parsing.",
+  "source_quote": "It parses source with tree-sitter, stores structured symbol metadata (signature, kind, qualified name, summary, byte offsets) alongside raw file content in a local index, and fetches exact implementations on demand instead of re-reading files over and over.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

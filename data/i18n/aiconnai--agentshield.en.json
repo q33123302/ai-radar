@@ -1,0 +1,19 @@
+{
+  "slug": "aiconnai--agentshield",
+  "lang": "en",
+  "generated_at": "2026-12-10T17:04:06.633Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "04ea380fe9c13c5b50635c06ef7d762d3b138e3f",
+  "one_liner": "Offline Rust scanner finding risky behavior in MCP and AI agent tools before they ship.",
+  "problem": "Without it, command injection, credential exfiltration and SSRF in agent tools can go unnoticed before an agent calls them.",
+  "features": [
+    "Command injection detection",
+    "Interprocedural taint analysis",
+    "100% offline, SARIF output"
+  ],
+  "source_quote": "Find risky behavior in MCP and AI agent extensions before they ship.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

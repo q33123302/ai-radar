@@ -1,0 +1,19 @@
+{
+  "slug": "avids2--memorix",
+  "lang": "ja",
+  "generated_at": "2026-12-10T17:02:55.140Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "0904228fe395acf3799556b85d114065ca9e785a",
+  "one_liner": "AIコーディングエージェント間で共有するプロジェクト記憶層",
+  "problem": "これがないと、新しいセッションごとに同じプロジェクトを説明し直し、別のIDEは前回の学びを見られず、設計判断は古いチャットに埋もれます。",
+  "features": [
+    "エージェント間で記憶共有",
+    "Git履歴を検索可能な事実に",
+    "設計判断の理由を保存"
+  ],
+  "source_quote": "Memorix gives the AI coding agents you already use a shared, searchable project memory that survives new chats, IDE switches, terminal sessions, and handoffs.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

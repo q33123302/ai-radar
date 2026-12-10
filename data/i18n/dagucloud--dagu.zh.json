@@ -1,17 +1,17 @@
 {
   "slug": "dagucloud--dagu",
   "lang": "zh",
-  "generated_at": "2026-12-09T15:03:27.526Z",
+  "generated_at": "2026-12-10T17:02:29.369Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "3f5013313f11eaa725d6c00918d5d9321e92fad8",
-  "one_liner": "用 YAML 把现有脚本变成带调度与重试的工作流引擎，单二进制无数据库",
-  "problem": "没有它，脚本只能用 cron 跑，缺少依赖关系、重试和运行历史；改用 Airflow 又要额外运维一套平台。",
+  "readme_sha": "52a9aa378afd93190619bad294ebbb662f0ad643",
+  "one_liner": "单二进制、无数据库的自托管工作流引擎，用 YAML 编排现有脚本",
+  "problem": "没有它，cron 只能跑命令，缺少依赖、重试和运行历史；用 Airflow 又得额外运维一套平台并重写脚本。",
   "features": [
     "YAML 声明式定义 DAG",
     "单二进制，无需外部数据库",
-    "cron 调度与重试历史"
+    "cron 调度、重试与运行历史"
   ],
-  "source_quote": "Dagu is a local-first workflow engine for operations and internal automation.",
+  "source_quote": "Dagu turns existing scripts and runbooks into production workflows with scheduling, retries, human tasks, and run history.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

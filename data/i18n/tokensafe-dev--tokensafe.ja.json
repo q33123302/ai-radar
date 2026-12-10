@@ -1,15 +1,15 @@
 {
   "slug": "tokensafe-dev--tokensafe",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:22:39.746Z",
+  "generated_at": "2026-12-10T17:03:52.287Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0c243b890604cc807d21ede018cd89c954ea38be",
-  "one_liner": "エージェントの読み取りを削減し、鍵をローカルに保持。Sextantが実行中アプリを確認。",
-  "problem": "なければ、エージェントの読み取りが増え、鍵がローカルに残らず、完了前に実行中アプリを確認できない。",
+  "readme_sha": "31e64a5fa33b0b9e2fbdfb058021ca8b38ed0a2c",
+  "one_liner": "エージェントの読み取りを削減し、鍵をローカルに保つ",
+  "problem": "なければ、エージェントは冗長な出力を読み続けてコンテキストを浪費し、鍵がマシン外に出る恐れがある。",
   "features": [
-    "読み取りを削減",
-    "鍵をローカルに保持",
-    "Sextantが実行アプリを確認"
+    "grep を置き換える BM25 検索",
+    "大きな画像を縮小",
+    "失敗した仮説を記録"
   ],
   "source_quote": "TokenSafe cuts what your agent reads and keeps your keys on your machine.",
   "quality": {

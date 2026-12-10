@@ -1,17 +1,17 @@
 {
   "slug": "withabdul--eling",
   "lang": "en",
-  "generated_at": "2026-12-10T14:26:41.690Z",
+  "generated_at": "2026-12-10T17:03:29.326Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "171f01846cee7788ea149c46ab22999f8afea0cf",
-  "one_liner": "Local-first, high-recall long-term memory engine for AI coding agents",
-  "problem": "Without it, agents either dump raw chat logs into prompts and burn tokens, or call an LLM on every message to summarize — slow, expensive and lossy.",
+  "readme_sha": "e91f7806b73b2fb7ca0ae53d29a2551772c2c5e2",
+  "one_liner": "Local-first, high-recall long-term memory engine for AI coding agents.",
+  "problem": "Without it, agents either dump raw chat logs into prompts, burning tokens and burying rules, or call an LLM on every message — slow, expensive, and lossy.",
   "features": [
-    "Zero-LLM-call verbatim writes",
-    "BM25 + embeddings + entity graph recall",
-    "Idle-time consolidation and true forget"
+    "Verbatim writes with zero LLM calls",
+    "BM25, embeddings, and graph recall",
+    "Idle-time background consolidation"
   ],
-  "source_quote": "Local-first, high-recall long-term memory engine for AI coding agents (Antigravity, Codex CLI, Cursor, OpenCode, and any MCP client) — built in Rust as a single SQLite-backed binary.",
+  "source_quote": "**Local-first, high-recall long-term memory engine for AI coding agents (Antigravity, Codex CLI, Cursor, OpenCode, and any MCP client) — built in Rust as a single SQLite-backed binary.**",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "fournarin--ctx-burn",
+  "lang": "ko",
+  "generated_at": "2026-12-10T17:04:15.701Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7c81ab8cc5253097ea2805cdf68e6c03189a5173",
+  "one_liner": "AI 코딩 에이전트와 MCP 서버의 턴0 컨텍스트 토큰 비용을 감사",
+  "problem": "없으면 규칙 파일과 MCP 도구 스키마가 첫 프롬프트 전에 25k-45k+ 토큰을 조용히 소모해 파악하기 어렵다.",
+  "features": [
+    "한 명령으로 턴0 토큰 세금 확인",
+    "다중 에이전트·MCP 실시간 프로브",
+    "CI에서 --budget 예산 게이트"
+  ],
+  "source_quote": "`ctx-burn` audits that cost fast, offline, and across multiple agents in one command.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

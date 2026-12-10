@@ -1,15 +1,15 @@
 {
   "slug": "tokensafe-dev--tokensafe",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:22:39.746Z",
+  "generated_at": "2026-12-10T17:03:52.288Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0c243b890604cc807d21ede018cd89c954ea38be",
-  "one_liner": "에이전트 읽기를 줄이고 키를 로컬에 보관하며 Sextant가 실행 앱을 확인",
-  "problem": "없으면 에이전트가 더 많이 읽고, 키가 로컬에만 남지 않으며, 완료 전 실행 앱을 확인하지 못합니다.",
+  "readme_sha": "31e64a5fa33b0b9e2fbdfb058021ca8b38ed0a2c",
+  "one_liner": "에이전트가 읽는 양을 줄이고 키를 로컬에 보관",
+  "problem": "없으면 에이전트가 중복 출력을 다시 읽어 컨텍스트를 낭비하고 키가 기기 밖으로 나갈 수 있다.",
   "features": [
-    "에이전트 읽기 절감",
-    "키를 로컬에 보관",
-    "Sextant가 실행 앱 확인"
+    "grep 대신 BM25 검색",
+    "큰 이미지 축소",
+    "실패 가설 기록"
   ],
   "source_quote": "TokenSafe cuts what your agent reads and keeps your keys on your machine.",
   "quality": {

@@ -1,0 +1,19 @@
+{
+  "slug": "deadsno--agent-steward",
+  "lang": "ko",
+  "generated_at": "2026-12-10T17:04:15.344Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "81723c7060794d12d99a7ddae3ed110410b28cbd",
+  "one_liner": "코딩 에이전트를 위한 로컬 우선 오케스트레이션·스케줄러",
+  "problem": "없다면 정기 실행, DAG, 품질 게이트, 실행 기록을 개별 스크립트와 스케줄러로 직접 조합해야 한다.",
+  "features": [
+    "cron·DAG·매트릭스 빌드",
+    "품질 게이트와 훅",
+    "SQLite 기록과 대시보드"
+  ],
+  "source_quote": "Local-first agent orchestration framework — a local-first supervisor for coding agents — with an OpenCode V1 (≥ 1.18.29)/V2 plugin as its current entry point — cron, one-shot runs, DAG pipelines, matrix builds, quality gates, SQLite history and one local web dashboard.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

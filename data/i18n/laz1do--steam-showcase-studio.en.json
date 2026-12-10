@@ -1,17 +1,17 @@
 {
   "slug": "laz1do--steam-showcase-studio",
   "lang": "en",
-  "generated_at": "2026-12-10T04:35:49.975Z",
+  "generated_at": "2026-12-10T17:03:45.207Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a3e094517a04227073ac7bc61e9bcbc162c17b2a",
-  "one_liner": "Build Steam showcase media; auto-upload.",
-  "problem": "Without it, you must slice each showcase type, control size and loop, then upload via F12.",
+  "readme_sha": "5a92448fea86e06f4804066c8d511d53a384f85c",
+  "one_liner": "Turns local videos or images into Steam-spec animated and static showcases",
+  "problem": "Without it you slice frames, guess Steam's showcase dimensions and patch GIFs by hand, then upload through F12.",
   "features": [
-    "Preset slicing",
-    "AI anime cutout",
-    "Zero-F12 upload"
+    "Auto slicing for five showcase specs",
+    "AI anime cutout plus 3D parallax",
+    "Zero-F12 automated upload"
   ],
-  "source_quote": "# Steam Showcase Studio",
+  "source_quote": "一站式 **Steam 个人资料动态 / 静态展柜定制工具**（支持 4 国语言极简本地网页工作台、Windows 免安装单文件 `.exe`、`pipx` / Scoop 一键安装，以及零 F12 自动上传装柜）。",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

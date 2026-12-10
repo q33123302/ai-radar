@@ -1,15 +1,15 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "ko",
-  "generated_at": "2026-12-10T14:26:52.393Z",
+  "generated_at": "2026-12-10T17:03:30.118Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "31469789e1964b8b37e5909cda369d80b05e70db",
-  "one_liner": "AI 코딩 에이전트의 도구 실행 전 결정론적 정책 게이트",
-  "problem": "이것이 없으면 에이전트가 파괴적 명령이나 비밀 유출을 실행해 값비싼 재시도 루프가 발생한다.",
+  "readme_sha": "bfff1ba91f8d4d9f75563d68496e355e9bfe653b",
+  "one_liner": "도구 실행 전 위험한 명령과 비밀 유출을 차단하는 결정론적 게이트",
+  "problem": "이것이 없으면 구문 오류, 파괴적 명령, 비밀 유출이 실행 환경까지 도달해 여러 차례 재시도로 토큰을 낭비한다.",
   "features": [
-    "실행 전 로컬에서 차단",
-    "다국어 AST 검사",
-    "모호한 작업은 사람에게 확인"
+    "다국어 AST 차이 스캔",
+    "래퍼 인식 셸 검사",
+    "서브밀리초 웜 정책 평가"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {

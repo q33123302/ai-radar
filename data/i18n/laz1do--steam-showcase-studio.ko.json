@@ -1,17 +1,17 @@
 {
   "slug": "laz1do--steam-showcase-studio",
   "lang": "ko",
-  "generated_at": "2026-12-10T04:35:49.975Z",
+  "generated_at": "2026-12-10T17:03:45.207Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a3e094517a04227073ac7bc61e9bcbc162c17b2a",
-  "one_liner": "Steam 쇼케이스 미디어를 제작하고 자동 업로드",
-  "problem": "없으면 쇼케이스별 규격에 맞춰 자르고 용량·루프를 조정한 뒤 F12로 직접 업로드해야 합니다.",
+  "readme_sha": "5a92448fea86e06f4804066c8d511d53a384f85c",
+  "one_liner": "로컬 영상·이미지를 Steam 규격 동적·정적 쇼케이스로 변환",
+  "problem": "없으면 직접 잘라내고 규격을 맞추고 GIF를 보정한 뒤 F12로 수동 업로드해야 합니다.",
   "features": [
-    "5종 쇼케이스 슬라이싱",
-    "AI 애니 컷아웃",
+    "5종 쇼케이스 규격 자동 분할",
+    "AI 애니 누끼와 3D 시차",
     "F12 없는 자동 업로드"
   ],
-  "source_quote": "# Steam Showcase Studio",
+  "source_quote": "一站式 **Steam 个人资料动态 / 静态展柜定制工具**（支持 4 国语言极简本地网页工作台、Windows 免安装单文件 `.exe`、`pipx` / Scoop 一键安装，以及零 F12 自动上传装柜）。",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

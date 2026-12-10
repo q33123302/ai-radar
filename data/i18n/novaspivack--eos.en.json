@@ -1,17 +1,17 @@
 {
   "slug": "novaspivack--eos",
   "lang": "en",
-  "generated_at": "2026-12-10T14:27:13.907Z",
+  "generated_at": "2026-12-10T17:03:19.217Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "207ec1e68eef7e642ef81b08b9cd4d05b86e36ef",
-  "one_liner": "Run parallel AI coding agents on one repo without collisions.",
-  "problem": "Without it, parallel agents collide, done work lacks verification, and memory is lost when the chat ends.",
+  "readme_sha": "0040fec1afeaff47c8c1dd9152f7829c54340ce9",
+  "one_liner": "Run parallel AI coding agents on one repo with no collisions.",
+  "problem": "Without it, agents working in the same repo overwrite each other's edits, completion is not verified, and context is lost when you switch chats or agents.",
   "features": [
-    "Atomic claims and path locks",
-    "Verified done receipts",
-    "Git-persistent memory"
+    "Atomic claims & file locks",
+    "Verify receipts for done",
+    "Git-backed persistent memory"
   ],
-  "source_quote": "**100% free, open-source (AGPL-3.0), Git-native multi-agent OS across chats, IDEs & repos — run daily coding, autonomous swarms, Metaswarms, software/knowledge factories, or a whole business.",
+  "source_quote": "100% free, open-source (AGPL-3.0), Git-native multi-agent OS across chats, IDEs & repos — run daily coding, autonomous swarms, Metaswarms, software/knowledge factories, or a whole business.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "juancf--scrcpy-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-10T17:03:11.676Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "6772c816d0d9940fb753eee04f2629c8d6f8496f",
+  "one_liner": "Gives AI agents vision and control of Android devices via ADB and scrcpy",
+  "problem": "Without it, an AI assistant cannot see the Android screen or tap, swipe, and type on the device, so a human must describe and operate it manually.",
+  "features": [
+    "44 tools for screenshots and input",
+    "scrcpy-first, ~33ms screenshots",
+    "ADB fallback keeps interaction working"
+  ],
+  "source_quote": "MCP server that gives AI agents full vision and control over Android devices via ADB and scrcpy.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

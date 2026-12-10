@@ -1,15 +1,15 @@
 {
   "slug": "tokensafe-dev--tokensafe",
   "lang": "en",
-  "generated_at": "2026-12-06T06:22:39.745Z",
+  "generated_at": "2026-12-10T17:03:52.287Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0c243b890604cc807d21ede018cd89c954ea38be",
-  "one_liner": "Cuts agent reads, keeps keys local; Sextant checks the running app.",
-  "problem": "Without it, your agent reads more, keys may not stay on your machine, and the running app is not checked before done.",
+  "readme_sha": "31e64a5fa33b0b9e2fbdfb058021ca8b38ed0a2c",
+  "one_liner": "Local install that trims what your agent reads and keeps keys local",
+  "problem": "Without it, agents re-read redundant output and waste context window, and keys may leave your machine.",
   "features": [
-    "Cuts agent reads",
-    "Keeps keys local",
-    "Sextant checks running app"
+    "BM25 code search instead of grep",
+    "Downscales oversized images",
+    "Ledger of failed attempts"
   ],
   "source_quote": "TokenSafe cuts what your agent reads and keeps your keys on your machine.",
   "quality": {

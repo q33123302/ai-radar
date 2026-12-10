@@ -1,17 +1,17 @@
 {
   "slug": "novaspivack--eos",
   "lang": "ja",
-  "generated_at": "2026-12-10T14:27:13.907Z",
+  "generated_at": "2026-12-10T17:03:19.217Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "207ec1e68eef7e642ef81b08b9cd4d05b86e36ef",
+  "readme_sha": "0040fec1afeaff47c8c1dd9152f7829c54340ce9",
   "one_liner": "複数のAIコーディングエージェントを同一リポジトリで衝突なく並行実行",
-  "problem": "なければ、並行エージェント同士が衝突し、完了の検証やチャットを越えた記憶の維持ができない。",
+  "problem": "なければ、同じリポジトリで動くエージェント同士が変更を上書きし合い、完了は検証されず、チャットをまたぐと文脈が失われる。",
   "features": [
     "原子的クレームとパスロック",
-    "検証レシートで完了判定",
-    "Gitに残る永続メモリ"
+    "完了は検証レシート必須",
+    "Gitに永続メモリ"
   ],
-  "source_quote": "**100% free, open-source (AGPL-3.0), Git-native multi-agent OS across chats, IDEs & repos — run daily coding, autonomous swarms, Metaswarms, software/knowledge factories, or a whole business.",
+  "source_quote": "100% free, open-source (AGPL-3.0), Git-native multi-agent OS across chats, IDEs & repos — run daily coding, autonomous swarms, Metaswarms, software/knowledge factories, or a whole business.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

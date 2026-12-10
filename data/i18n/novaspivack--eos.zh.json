@@ -1,17 +1,17 @@
 {
   "slug": "novaspivack--eos",
   "lang": "zh",
-  "generated_at": "2026-12-10T14:27:13.906Z",
+  "generated_at": "2026-12-10T17:03:19.215Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "207ec1e68eef7e642ef81b08b9cd4d05b86e36ef",
-  "one_liner": "让多个AI编码代理在同一仓库零冲突并行",
-  "problem": "没有它，多代理并行会互相碰撞、任务完成难以验证，聊天结束后记忆也会丢失。",
+  "readme_sha": "0040fec1afeaff47c8c1dd9152f7829c54340ce9",
+  "one_liner": "让多个 AI 编码代理在同一仓库并行工作而不冲突",
+  "problem": "没有它，多个编码代理在同一仓库里会互相覆盖改动，任务是否完成为无从验证，换个会话或代理就丢失上下文。",
   "features": [
-    "原子领取与路径锁",
-    "验证回执才算完成",
-    "Git 持久记忆"
+    "原子认领与文件锁",
+    "完成需验证收据",
+    "Git 内持久记忆"
   ],
-  "source_quote": "**100% free, open-source (AGPL-3.0), Git-native multi-agent OS across chats, IDEs & repos — run daily coding, autonomous swarms, Metaswarms, software/knowledge factories, or a whole business.",
+  "source_quote": "100% free, open-source (AGPL-3.0), Git-native multi-agent OS across chats, IDEs & repos — run daily coding, autonomous swarms, Metaswarms, software/knowledge factories, or a whole business.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,15 +1,15 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "ja",
-  "generated_at": "2026-12-10T14:26:52.393Z",
+  "generated_at": "2026-12-10T17:03:30.118Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "31469789e1964b8b37e5909cda369d80b05e70db",
-  "one_liner": "AIコーディングエージェントのツール実行前に介在する決定論的ゲート",
-  "problem": "これがなければ、エージェントが破壊的コマンドや秘密情報の漏洩を実行し、高コストな再試行ループを招く。",
+  "readme_sha": "bfff1ba91f8d4d9f75563d68496e355e9bfe653b",
+  "one_liner": "ツール実行前に危険なコマンドや秘密漏洩を阻止する決定論的ゲート",
+  "problem": "これがないと、構文エラーや破壊的コマンド、秘密情報の流出が実行環境に到達し、何度も再試行する無駄なトークンを消費する。",
   "features": [
-    "実行前にローカルで遮断",
-    "多言語ASTで差分を解析",
-    "曖昧な操作は人に確認"
+    "多言語ASTの差分スキャン",
+    "ラッパー認識のシェル検査",
+    "サブミリ秒のウォーム判定"
   ],
   "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {

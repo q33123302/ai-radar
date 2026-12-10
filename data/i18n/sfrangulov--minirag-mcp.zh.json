@@ -1,0 +1,19 @@
+{
+  "slug": "sfrangulov--minirag-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-10T17:03:41.369Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e3b4660a83b7b938fa2beb81b80b47631460a7ed",
+  "one_liner": "把本地文档文件夹变成 MCP 客户端的混合检索库，数据不出本机",
+  "problem": "没有它，MCP 客户端无法在自己文件夹里的文档上同时做语义相似与关键词精确检索，只能依赖模型自身知识或把内容发到外部。",
+  "features": [
+    "语义向量＋BM25 关键词混合检索",
+    "本地索引，内容不出机器",
+    "多个索引共用一个服务"
+  ],
+  "source_quote": "A local-first RAG (retrieval-augmented generation) MCP server.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

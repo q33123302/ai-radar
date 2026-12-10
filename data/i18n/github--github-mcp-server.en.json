@@ -1,19 +1,19 @@
 {
   "slug": "github--github-mcp-server",
   "lang": "en",
-  "generated_at": "2026-12-05T20:45:43.651Z",
-  "model": "deepseek-v4.1-flash (translated from zh)",
-  "readme_sha": null,
-  "one_liner": "GitHub official MCP, letting models directly read repositories, check issues, submit PRs, and search code.",
-  "problem": "Without it, the model can only rely on you copying and pasting code and error messages and switching windows back and forth.",
+  "generated_at": "2026-12-10T17:02:11.876Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "eb2aaf7f41efa8ff8739384f074a072a6f07cb52",
+  "one_liner": "Connects AI tools to GitHub so agents can read code and manage issues and PRs",
+  "problem": "Without it, AI assistants cannot reach GitHub repositories, issues or PRs and must rely on manually supplied context.",
   "features": [
-    "Repository and file reading",
-    "Issue and PR operations",
-    "Code search"
+    "Read repositories and code files",
+    "Manage issues and pull requests",
+    "Monitor Actions workflow runs"
   ],
-  "source_quote": "GitHub official MCP server: repositories, issues, pull requests and code search for AI tools.",
+  "source_quote": "The GitHub MCP Server connects AI tools directly to GitHub's platform.",
   "quality": {
-    "grounded": false,
-    "review": "translated"
+    "grounded": true,
+    "review": "auto_pass"
   }
 }

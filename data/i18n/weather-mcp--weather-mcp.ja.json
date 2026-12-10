@@ -1,17 +1,17 @@
 {
   "slug": "weather-mcp--weather-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-10T14:41:14.923Z",
+  "generated_at": "2026-12-10T17:03:24.267Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8b0f328f08a5f3be763fec985ac9148380331a57",
-  "one_liner": "AIアシスタントに天気データを渡す無料MCPサーバー",
-  "problem": "これがないと、AIアシスタントは学習データから天気を推測するしかなく、予報・警報・大気質を取得できない。",
+  "readme_sha": "7af68faf2d20a10862b3990ff88193b2b938e712",
+  "one_liner": "AIアシスタントにリアルタイム天気データを渡すMCPサーバー",
+  "problem": "これがないと、AIアシスタントは天気を推測するしかなく、予報・警報・大気質などを調べられない。",
   "features": [
-    "21の天気ツール",
-    "APIキー・登録不要",
-    "都市名や座標で検索"
+    "予報・警報・大気質",
+    "海洋・雷・山火事",
+    "APIキー不要の無料データ"
   ],
-  "source_quote": "Weather MCP is a [Model Context Protocol](https://modelcontextprotocol.io) server that connects AI assistants (Claude, Cursor, Cline, Zed, and any other MCP client) to live weather data: forecasts, current conditions, alerts, air quality, marine conditions, lightning, radar, rivers, wildfires, aviation weather, and 85+ years of historical weather.",
+  "source_quote": "Give your AI assistant real weather data — 21 tools, zero API keys, zero signup, zero cost.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

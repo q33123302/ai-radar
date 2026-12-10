@@ -1,0 +1,19 @@
+{
+  "slug": "aiconnai--agentshield",
+  "lang": "ja",
+  "generated_at": "2026-12-10T17:04:06.633Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "04ea380fe9c13c5b50635c06ef7d762d3b138e3f",
+  "one_liner": "MCP・AI エージェントツールの危険な挙動を出荷前に検出するオフラインスキャナ",
+  "problem": "これがないと、コマンドインジェクションや認証情報の漏えい、SSRF がツール呼び出し前に見逃されます。",
+  "features": [
+    "コマンドインジェクション検出",
+    "関数間テイント解析",
+    "完全オフライン・SARIF 出力"
+  ],
+  "source_quote": "Find risky behavior in MCP and AI agent extensions before they ship.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

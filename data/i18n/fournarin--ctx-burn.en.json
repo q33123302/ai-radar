@@ -1,0 +1,19 @@
+{
+  "slug": "fournarin--ctx-burn",
+  "lang": "en",
+  "generated_at": "2026-12-10T17:04:15.701Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "7c81ab8cc5253097ea2805cdf68e6c03189a5173",
+  "one_liner": "Audit the turn-0 context token cost of AI coding agents and MCP servers",
+  "problem": "Without it, rule files and MCP tool schemas silently burn 25k-45k+ tokens before your first prompt, and that bloat is hard to see.",
+  "features": [
+    "One command shows turn-0 token tax",
+    "Multi-agent and live MCP probing",
+    "CI budget gate via --budget"
+  ],
+  "source_quote": "`ctx-burn` audits that cost fast, offline, and across multiple agents in one command.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

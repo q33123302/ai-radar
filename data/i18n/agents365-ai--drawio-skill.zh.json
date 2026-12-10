@@ -1,0 +1,19 @@
+{
+  "slug": "agents365-ai--drawio-skill",
+  "lang": "zh",
+  "generated_at": "2026-12-10T17:02:23.499Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "df48fa5573f886224fd50fa966f242731debb28e",
+  "one_liner": "把自然语言与真实系统源转成可编辑的 draw.io 架构图",
+  "problem": "手工从代码、IaC 和 schema 画架构图费时费力，重新生成还会丢掉已调整好的布局。",
+  "features": [
+    "增量同步保留手工布局",
+    "一份模型投影多视图",
+    "架构契约与 CI 测试"
+  ],
+  "source_quote": "A skill that turns natural language and real system sources into maintainable `.drawio` architecture models.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
