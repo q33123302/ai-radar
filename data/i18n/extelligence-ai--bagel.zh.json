@@ -1,15 +1,15 @@
 {
   "slug": "extelligence-ai--bagel",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:34:40.011Z",
+  "generated_at": "2026-12-10T04:33:45.489Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "08fe8a252281ee5e1bcfbe231c85035157aff46c",
+  "readme_sha": "645bd7ec650a378e9ad3a35fed82b69843bd1f99",
   "one_liner": "用自然语言查询机器人、无人机与IoT数据",
-  "problem": "没有它，分析机器人日志只能靠一次性解析脚本，模型算出的结果也无法审计。",
+  "problem": "没有它，分析机器人日志要先写解析脚本，还得自己拼SQL，费力又难复核。",
   "features": [
-    "自然语言直接提问",
-    "DuckDB SQL 可审计",
-    "边缘数据缩减管道"
+    "自然语言提问查数据",
+    "计算由DuckDB SQL执行",
+    "边缘端只保留关键数据"
   ],
   "source_quote": "Bagel by Extelligence lets you ask questions about robotics, drone, and IoT data in plain English.",
   "quality": {

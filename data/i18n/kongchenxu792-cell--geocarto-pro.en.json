@@ -1,17 +1,17 @@
 {
   "slug": "kongchenxu792-cell--geocarto-pro",
   "lang": "en",
-  "generated_at": "2026-12-08T07:23:08.933Z",
+  "generated_at": "2026-12-10T04:36:01.675Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "915b5a0b1600cb52dae815fa3713e07295bb7918",
-  "one_liner": "AI agents drive live ArcGIS Pro/QGIS UI via MCP for academic cartography.",
-  "problem": "Without it, AI cartography tends to be headless dead-map export; changing a font or scale means rerunning, and unified access across ArcGIS Pro and QGIS is hard.",
+  "readme_sha": "5598dc3604357831f4942ceac01c305733dab9ad",
+  "one_liner": "AI agents drive live ArcGIS Pro/QGIS UIs for academic cartography.",
+  "problem": "Without it, AI agents cannot directly operate running ArcGIS Pro/QGIS, and layout edits often require redrawing the map.",
   "features": [
-    "Live Pro/QGIS UI control",
-    "MCP and HTTP access",
+    "Live dual-host control",
+    "In-place batch layout tweaks",
     "300 DPI publication output"
   ],
-  "source_quote": "AI Agent × ArcGIS Pro / QGIS",
+  "source_quote": "MCP (JSON-RPC 2.0)",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

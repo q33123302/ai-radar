@@ -1,0 +1,19 @@
+{
+  "slug": "artjack--verdict",
+  "lang": "en",
+  "generated_at": "2026-12-10T04:35:15.905Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "482b50303ffff4265eb646fa983d05a9df616a9e",
+  "one_liner": "A memory-bearing Claude Code QA agent that measures before judging and never edits your code.",
+  "problem": "Most QA agents audit from scratch every run, re-report the same findings, and call flaky or stale tests failures. Without it, defects stay hidden and regressions never rank first.",
+  "features": [
+    "Delta runs with stable finding IDs",
+    "Failure classes, flaky quarantine with expiry",
+    "Read-only: it never fixes your code"
+  ],
+  "source_quote": "Verdict is a QA agent that does not fix, does not flatter, and does not forget.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

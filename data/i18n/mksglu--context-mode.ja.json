@@ -1,17 +1,17 @@
 {
   "slug": "mksglu--context-mode",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:28:34.032Z",
+  "generated_at": "2026-12-10T04:33:03.460Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "eba4e62f1c1240156790558ffa814233b3066307",
-  "one_liner": "ツール出力をコーディング agent のコンテキスト窓の外に保つ",
-  "problem": "これがないと、ファイル読み取り・コマンド実行・ページ取得の結果がすべてコンテキスト窓に入ります。ローカルサンドボックスで実行し、完全な出力はマシン上の SQLite 索引に置き、agent が求めた部分だけを返します。",
+  "readme_sha": "6acebb7a998bc9d2f4259aa9c6152ee1127237f1",
+  "one_liner": "ツール出力をエージェントのコンテキストから排除",
+  "problem": "なしでは、ファイル読み込みやコマンド実行、取得したページの結果がすべてコンテキストウィンドウに入り、作業領域を圧迫する。",
   "features": [
     "ローカルサンドボックスで実行",
-    "SQLite FTS5 で検索",
-    "返信サイズを大幅削減"
+    "SQLite に全文を索引化",
+    "テレメトリゼロ、端末内に保存"
   ],
-  "source_quote": "The Context Mode plugin runs that work in a local sandbox, keeps the full output in a SQLite index on your machine, and gives the agent the part it asks for.",
+  "source_quote": "It keeps tool output out of your agent's context window and keeps all usage data on your machine.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,15 +1,15 @@
 {
-  "slug": "xerj-org-xerj",
+  "slug": "xerj-org--xerj",
   "lang": "en",
-  "generated_at": "2026-12-06T06:17:30.183Z",
+  "generated_at": "2026-12-10T04:33:03.988Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5e119d13d2822e08eda0920df6616896cf982556",
-  "one_liner": "AI-native search engine in one Rust binary",
-  "problem": "Conventional AI search finds text and then has an LLM write the answer, adding seconds and per-question cost.",
+  "readme_sha": "8b63b1b01adda1caa0eb273176f7571aa4bf69c3",
+  "one_liner": "An AI-native search engine in one Rust binary that turns questions into small programs over stored facts",
+  "problem": "The usual AI search finds text in milliseconds, then asks a language model to write the answer — that model is where the seconds and the per-question cost come from. XERJ runs a small program over facts you stored instead.",
   "features": [
-    "Rust one binary",
-    "Q to short program",
-    "Offline 4-core"
+    "One Rust binary",
+    "Question becomes a small program",
+    "Offline on four cores, no GPU"
   ],
   "source_quote": "An AI-native search engine in one Rust binary.",
   "quality": {

@@ -1,17 +1,17 @@
 {
   "slug": "seekskyworld--open-browser",
   "lang": "zh",
-  "generated_at": "2026-12-09T19:18:55.012Z",
+  "generated_at": "2026-12-10T04:34:48.378Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "184e49c4e461fd3cfc3afa7f47ad13cf75158589",
-  "one_liner": "为 AI 代理提供本地 Chromium 浏览器，支持并行标签和人工接管。",
-  "problem": "没有它，代理任务难以在独立后台标签中并行运行，也不方便在任务中途人工接管页面。",
+  "readme_sha": "3afcee87530385aa72ac6bc98706cf7ae92cdbb6",
+  "one_liner": "本地 Chromium 浏览器，让多个 AI 代理并行执行网页任务，可随时接管",
+  "problem": "没有它，多个代理的并行任务、登录态复用和人工接管需要自己搭建浏览器控制与交接机制。",
   "features": [
     "并行标签运行任务",
-    "任务中途人工接管",
-    "按任务限定访问权限"
+    "复用已登录页面",
+    "人工接管并交还"
   ],
-  "source_quote": "open-browser is an open-source desktop browser for agents.",
+  "source_quote": "Run several agents in background tabs and take over the exact page when a task needs you.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,17 +1,17 @@
 {
   "slug": "ysunyang4--nexus",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:43:31.841Z",
+  "generated_at": "2026-12-10T04:33:42.973Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ab8c477e6683467b053ef138fc8c3539bab03704",
-  "one_liner": "AIエージェントのローカル実行基盤",
-  "problem": "なければ、タスク状態や記憶、ロールバックが会話内に閉じ、継続実行できません。",
+  "readme_sha": "f59f3e9905b7a7c061cad6b4d2705e46183a7a63",
+  "one_liner": "AI の推論とローカルツール実行を分離するローカルランタイム",
+  "problem": "なければ、タスクや記憶、ロールバック状態はチャット内に留まり、モデルはローカルツールを安定して操作できない。",
   "features": [
-    "永続タスクと記憶",
-    "チェックポイント復元",
-    "Web AIとMCP接続"
+    "チェックポイントとロールバック",
+    "タスクと記憶の永続化",
+    "3つのメタツール"
   ],
-  "source_quote": "Nexus is a local runtime that keeps tasks, memory and rollback state outside the chat window.",
+  "source_quote": "Persistent execution with checkpoints and rollback for web AI, local LLMs, and MCP agents, on your own machine.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

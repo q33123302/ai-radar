@@ -1,15 +1,15 @@
 {
-  "slug": "xerj-org-xerj",
+  "slug": "xerj-org--xerj",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:17:30.182Z",
+  "generated_at": "2026-12-10T04:33:03.987Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5e119d13d2822e08eda0920df6616896cf982556",
-  "one_liner": "Rust 单二进制实现的 AI 原生搜索引擎",
-  "problem": "常规 AI 搜索找到文本后仍要让大模型写答案，耗时且按问题产生成本。",
+  "readme_sha": "8b63b1b01adda1caa0eb273176f7571aa4bf69c3",
+  "one_liner": "单二进制 Rust AI 搜索引擎，把问题变成查询已存事实的小程序",
+  "problem": "常规 AI 搜索只负责毫秒级找文本，答案要交给语言模型撰写，耗时与按问计费都来自这里。XERJ 让引擎直接在已存事实上执行程序化查询。",
   "features": [
-    "Rust 单二进制",
-    "问题转短程序",
-    "四核离线运行"
+    "单个 Rust 二进制运行",
+    "问题编译为小查询程序",
+    "四核离线，无需嵌入与 GPU"
   ],
   "source_quote": "An AI-native search engine in one Rust binary.",
   "quality": {

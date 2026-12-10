@@ -1,0 +1,19 @@
+{
+  "slug": "adam0307a--agentmux",
+  "lang": "zh",
+  "generated_at": "2026-12-10T04:35:11.565Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "56194c4f7ab94982466d660c05699ef3c42e5db0",
+  "one_liner": "统一调度多个编码 CLI 的 Rust 终端层，共享记忆以节省高级 IDE 额度",
+  "problem": "没有它，你只能在各个编码 CLI 间手动切换，上下文无法共享，简单任务也会消耗高级 IDE 额度。",
+  "features": [
+    "统一调度 10 个编码 CLI",
+    "跨 CLI 共享持久记忆",
+    "git worktree 沙箱审查"
+  ],
+  "source_quote": "**The orchestration & shared-memory layer above your coding CLIs — not another coding agent.**",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

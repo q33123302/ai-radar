@@ -1,15 +1,15 @@
 {
-  "slug": "xerj-org-xerj",
+  "slug": "xerj-org--xerj",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:17:30.184Z",
+  "generated_at": "2026-12-10T04:33:03.989Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5e119d13d2822e08eda0920df6616896cf982556",
-  "one_liner": "Rust 단일 바이너리 AI 네이티브 검색 엔진",
-  "problem": "일반 AI 검색은 텍스트를 찾은 뒤 LLM이 답을 작성하므로 초 단위 시간과 질문당 비용이 듭니다.",
+  "readme_sha": "8b63b1b01adda1caa0eb273176f7571aa4bf69c3",
+  "one_liner": "단일 Rust 바이너리로 동작하는 AI 네이티브 검색 엔진, 질문을 저장된 사실 위의 작은 프로그램으로 바꾼다",
+  "problem": "일반적인 AI 검색은 텍스트를 밀리초 만에 찾은 뒤 언어 모델에 답변 작성을 맡기고, 그 지연과 질문당 비용은 모델에서 발생한다. XERJ는 저장한 사실 위에서 프로그램을 실행한다.",
   "features": [
-    "Rust 단일 바이너리",
-    "질문을 짧은 프로그램으로",
-    "4코어 오프라인"
+    "Rust 단일 바이너리로 실행",
+    "질문을 작은 프로그램으로 변환",
+    "4코어 오프라인, GPU 불필요"
   ],
   "source_quote": "An AI-native search engine in one Rust binary.",
   "quality": {

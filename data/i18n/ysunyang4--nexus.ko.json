@@ -1,17 +1,17 @@
 {
   "slug": "ysunyang4--nexus",
   "lang": "ko",
-  "generated_at": "2026-12-08T07:43:31.841Z",
+  "generated_at": "2026-12-10T04:33:42.973Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ab8c477e6683467b053ef138fc8c3539bab03704",
-  "one_liner": "AI 에이전트용 로컬 영속 실행 런타임",
-  "problem": "없으면 작업 상태와 메모리, 롤백이 대화 안에만 남아 지속 실행이 어렵습니다.",
+  "readme_sha": "f59f3e9905b7a7c061cad6b4d2705e46183a7a63",
+  "one_liner": "AI 추론과 로컬 도구 실행을 분리하는 로컬 런타임",
+  "problem": "없으면 작업·기억·롤백 상태가 채팅창에 갇히고, 모델이 로컬 도구를 안정적으로 다루지 못한다.",
   "features": [
-    "영속 작업과 메모리",
-    "체크포인트 롤백",
-    "Web AI·MCP 연결"
+    "체크포인트와 롤백",
+    "작업·기억 영구 저장",
+    "메타 도구 3종"
   ],
-  "source_quote": "Nexus is a local runtime that keeps tasks, memory and rollback state outside the chat window.",
+  "source_quote": "Persistent execution with checkpoints and rollback for web AI, local LLMs, and MCP agents, on your own machine.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

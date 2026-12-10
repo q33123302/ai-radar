@@ -1,17 +1,17 @@
 {
   "slug": "gongzhang9396-ui--windows-computer-use",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:32:07.146Z",
+  "generated_at": "2026-12-10T04:35:48.737Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "853e81f89d497f137fd901015bb6fd220a3be318",
-  "one_liner": "轻量精准的 Windows 桌面自动化 MCP 引擎，减少截图与坐标猜测",
-  "problem": "没有它，代理每次点击都发送全分辨率截图并猜像素坐标，在重型桌面应用上很快耗尽上下文，还会出现 DPI 缩放漂移和 CJK 文本乱码。",
+  "readme_sha": "692045564a331192314643b49862ee939e63463a",
+  "one_liner": "轻量 Windows 桌面自动化 MCP 引擎，用语义定位替代盲猜像素",
+  "problem": "没有它时，agent 每次点击都要把全分辨率截图发给 LLM 并猜测像素坐标，约 10 步就耗尽上下文，在 125%/150% 缩放下还会坐标漂移、中文乱码。",
   "features": [
-    "UIA 语义+视觉定位",
-    "原生 WinRT OCR",
-    "零 OpenCV 图标匹配"
+    "语义加视觉混合定位",
+    "DPI 感知坐标空间",
+    "原生 WinRT OCR 图标匹配"
   ],
-  "source_quote": "Pure desktop control with zero overhead by default — and when you need tutorials or SOP manuals, opt into human-paced video capture, annotated screenshots, voiceover, and Word export on demand.",
+  "source_quote": "Typical computer-use agents send a full-resolution screenshot to an LLM on every click and guess raw pixel coordinates.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

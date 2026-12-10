@@ -1,17 +1,17 @@
 {
   "slug": "seekskyworld--open-browser",
   "lang": "en",
-  "generated_at": "2026-12-09T19:18:55.013Z",
+  "generated_at": "2026-12-10T04:34:48.379Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "184e49c4e461fd3cfc3afa7f47ad13cf75158589",
-  "one_liner": "A local Chromium browser for AI agents with parallel tabs and human handoff.",
-  "problem": "Without it, agents cannot easily run tasks in independent background tabs or hand a live page back and forth mid-task.",
+  "readme_sha": "3afcee87530385aa72ac6bc98706cf7ae92cdbb6",
+  "one_liner": "Local Chromium browser for AI agents",
+  "problem": "Without it, parallel agent tasks, signed-in page reuse, and mid-task human handoff require custom browser control.",
   "features": [
-    "Parallel background tabs",
-    "Mid-task human takeover",
-    "Task-scoped access grants"
+    "Parallel tabs",
+    "Reuse sign-in",
+    "Human takeover"
   ],
-  "source_quote": "open-browser is an open-source desktop browser for agents.",
+  "source_quote": "Run several agents in background tabs and take over the exact page when a task needs you.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

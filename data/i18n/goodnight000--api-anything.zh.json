@@ -1,17 +1,17 @@
 {
   "slug": "goodnight000--api-anything",
   "lang": "zh",
-  "generated_at": "2026-12-09T19:44:43.005Z",
+  "generated_at": "2026-12-10T04:33:09.349Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8de94ef97ea29772009acd57304f25c98e235a42",
-  "one_liner": "为没有 API 的网站生成可被 agent 调用的 JSON API",
-  "problem": "没有它，每次读取网页都要驱动浏览器，agent 也无法以 JSON 直接调用站点数据。",
+  "readme_sha": "6ecfefa6723319c8d4ee50429b77a225ac67f6fc",
+  "one_liner": "把没有 API 的网站变成智能体可调用的 JSON 接口",
+  "problem": "没有它，每次读取网页都要驱动浏览器，既慢又容易失效；网站一改版，自动化脚本就随之损坏。",
   "features": [
-    "从站点自身流量学习读取",
-    "优先纯 HTTP，必要时用浏览器",
-    "站点变更后可自动修复"
+    "从站点自身流量学习一次读取",
+    "以 JSON 从 MCP、CLI 或代码调用",
+    "站点变更后可修复对应操作"
   ],
-  "source_quote": "Give your agent an API for websites that don't have one.",
+  "source_quote": "Learn a read once from the site's own traffic. Call it as JSON from MCP, the CLI, or your code.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

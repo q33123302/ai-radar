@@ -1,14 +1,14 @@
 {
   "slug": "samuelgursky--davinci-resolve-mcp",
   "lang": "zh",
-  "generated_at": "2026-12-09T15:03:32.521Z",
+  "generated_at": "2026-12-10T04:33:26.007Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "913eeddda1c270dec90f7bfb8748c2d9e4bab454",
+  "readme_sha": "fa6bad02f0da8ea7046841d70302e2b6d990d236",
   "one_liner": "让 AI 助手通过官方脚本 API 控制 DaVinci Resolve Studio",
-  "problem": "没有它，AI 助手无法直接操作 Resolve 的剪辑、媒体池整理与渲染设置，只能靠人工逐项操作。",
+  "problem": "没有它，AI 助手无法通过官方 Scripting API 控制 DaVinci Resolve Studio，编辑、渲染等工作流辅助功能也无法直接使用。",
   "features": [
-    "覆盖官方脚本 API",
-    "带防护的工作流助手",
+    "AI 控制 Resolve",
+    "官方脚本 API 全覆盖",
     "本地浏览器控制面板"
   ],
   "source_quote": "A Model Context Protocol (MCP) server that lets AI assistants control DaVinci Resolve Studio through the official Scripting API.",

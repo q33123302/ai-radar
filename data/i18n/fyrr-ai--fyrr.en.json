@@ -1,15 +1,15 @@
 {
   "slug": "fyrr-ai--fyrr",
   "lang": "en",
-  "generated_at": "2026-12-06T06:25:34.169Z",
+  "generated_at": "2026-12-10T04:35:41.545Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "59fb3b7edba7643e7f0d9c4daa6ecb0f90236231",
-  "one_liner": "Serverless context layer for software factories and AI agents",
-  "problem": "Without it, coding agents only see the repository and miss the tickets, chats and prior attempts behind the work.",
+  "readme_sha": "d74916167056b89d84f17a3ea3366fcc01299ab9",
+  "one_liner": "Serverless S3 context layer for AI agents, no database",
+  "problem": "Without it, a coding agent sees only the repository and never learns why the ticket exists or what the team already tried.",
   "features": [
-    "Search tickets, chats, PRs, docs",
-    "Permission checks inside search",
-    "No database, just an S3 bucket"
+    "Search tickets, chats, docs",
+    "Per-agent permission filtering",
+    "Reads straight from S3"
   ],
   "source_quote": "Coding agents know your code. fyrr gives them everything else.",
   "quality": {

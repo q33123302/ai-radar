@@ -1,15 +1,15 @@
 {
   "slug": "jpicklyk--task-orchestrator",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:35:15.242Z",
+  "generated_at": "2026-12-10T04:33:48.069Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e9b0064c271693c683bcf8b406542a556eeeb8c8",
-  "one_liner": "AIエージェント向け、サーバー側で強制するワークフローと品質ゲート",
-  "problem": "マルチエージェント・マルチセッションの作業では、必要ドキュメントの存在や依存順序、変更者をプロンプトだけでは保証できない。こうした構造的課題はサーバー側に置くべきものだ。",
+  "readme_sha": "ee74810ae58ee7d63c67eb2a8154b50d2bede3fd",
+  "one_liner": "AIエージェントのワークフロー規律をサーバー側で強制するMCPサーバー",
+  "problem": "プロンプトベースの枠組みは、モデルが指示に従うことを期待するだけです。サーバー側の強制がなければ、必須ノートや依存順序、変更者の記録を保証できません。",
   "features": [
     "永続的な作業項目グラフ",
-    "サーバーがゲートを遮断",
-    "変更ごとに実行者を記録"
+    "サーバー強制の品質ゲート",
+    "変更者の帰属を記録"
   ],
   "source_quote": "Task Orchestrator is an [MCP server](https://modelcontextprotocol.io) that gives AI coding agents a persistent work item graph with quality gates enforced by the server, not the prompt.",
   "quality": {

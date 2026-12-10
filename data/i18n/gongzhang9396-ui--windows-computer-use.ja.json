@@ -1,17 +1,17 @@
 {
   "slug": "gongzhang9396-ui--windows-computer-use",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:32:07.147Z",
+  "generated_at": "2026-12-10T04:35:48.737Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "853e81f89d497f137fd901015bb6fd220a3be318",
-  "one_liner": "軽量で高精度な Windows デスクトップ自動化 MCP エンジン",
-  "problem": "これがないと、computer-use エージェントはクリックごとに全解像度スクリーンショットを送ってピクセル座標を推測し、重いデスクトップアプリでコンテキストを消費し、DPI ずれや CJK 文字化け、速度低下を招きます。",
+  "readme_sha": "692045564a331192314643b49862ee939e63463a",
+  "one_liner": "ピクセル推測ではなくセマンティック定位で動く軽量Windows自動化MCPエンジン",
+  "problem": "これがないと、クリックごとに全解像度スクショをLLMへ送って生のピクセル座標を推測することになり、10ステップでコンテキストが枯渇し、125%/150%のDPI拡大で座標がずれる。",
   "features": [
-    "UIA＋視覚のハイブリッド定位",
-    "ネイティブ WinRT OCR",
-    "DPI 対応座標空間"
+    "意味＋視覚のハイブリッド定位",
+    "Per-Monitor DPI対応の座標空間",
+    "WinRT OCRとOpenCV不要の照合"
   ],
-  "source_quote": "Pure desktop control with zero overhead by default — and when you need tutorials or SOP manuals, opt into human-paced video capture, annotated screenshots, voiceover, and Word export on demand.",
+  "source_quote": "Typical computer-use agents send a full-resolution screenshot to an LLM on every click and guess raw pixel coordinates.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

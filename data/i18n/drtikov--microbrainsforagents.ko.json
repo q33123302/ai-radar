@@ -1,17 +1,17 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "ko",
-  "generated_at": "2026-12-09T15:05:02.375Z",
+  "generated_at": "2026-12-10T04:35:08.749Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a6dfb50db415ee846a73a10095a9f946d0520657",
-  "one_liner": "LLM 코딩 에이전트용 결정론적 사전 정책 게이트 및 캐시 인식 도구 라우터.",
-  "problem": "없으면 에이전트가 파괴적 명령을 실행하거나 비밀을 유출해 값비싼 재시도 루프와 프롬프트 토큰을 낭비할 수 있다.",
+  "readme_sha": "b29e86bbc962d00f9800d25a0b3cc7fef9ff1e27",
+  "one_liner": "LLM 코딩 에이전트용 실행 전 정책 게이트 및 도구 라우터",
+  "problem": "없으면 에이전트가 파괴적 명령, 비밀 유출, 구문 오류 재시도를 실행해 토큰과 턴을 낭비할 수 있습니다.",
   "features": [
-    "위험한 도구 호출 차단",
-    "AST와 셸 명령 검사",
-    "거부·에스컬레이션·허용"
+    "다국어 AST 스캔",
+    "Shell 명령 검사",
+    "로컬 위험 작업 차단"
   ],
-  "source_quote": "It sits directly in front of tool execution and shell invocation.",
+  "source_quote": "By analyzing diffs via polyglot AST and structural scanners (Python, JS/TS, Go, Rust, SQL, Terraform, Dockerfile), checking supply-chain deferred execution targets, and tokenizing shell commands via wrapper-aware inspection before execution, it intercepts syntax errors, destructive commands, and secret exfiltration locally on CPU—saving expensive multi-turn error recovery loops and prompt tokens.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

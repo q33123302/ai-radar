@@ -1,0 +1,19 @@
+{
+  "slug": "artjack--verdict",
+  "lang": "ko",
+  "generated_at": "2026-12-10T04:35:15.905Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "482b50303ffff4265eb646fa983d05a9df616a9e",
+  "one_liner": "측정 후 판정하는 기억을 가진 Claude Code QA 에이전트, 코드는 고치지 않음",
+  "problem": "일반 QA 에이전트는 매번 처음부터 감사하고 같은 지적을 반복하며 불안정한 테스트를 실패로 부릅니다. 이것이 없으면 결함은 오래 숨고 회귀는 우선순위에 오르지 않습니다.",
+  "features": [
+    "실행 간 델타로 발견 추적",
+    "실패 분류, flaky는 만료와 격리",
+    "읽기 전용, 코드를 고치지 않음"
+  ],
+  "source_quote": "Verdict is a QA agent that does not fix, does not flatter, and does not forget.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

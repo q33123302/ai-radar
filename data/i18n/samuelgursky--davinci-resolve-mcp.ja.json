@@ -1,14 +1,14 @@
 {
   "slug": "samuelgursky--davinci-resolve-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-09T15:03:32.521Z",
+  "generated_at": "2026-12-10T04:33:26.007Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "913eeddda1c270dec90f7bfb8748c2d9e4bab454",
-  "one_liner": "AIアシスタントが公式Scripting API経由でDaVinci Resolve Studioを操作するMCPサーバー",
-  "problem": "これがなければ、AIアシスタントはResolveの編集・メディアプール整理・レンダー設定を直接操作できず、すべて手作業になる。",
+  "readme_sha": "fa6bad02f0da8ea7046841d70302e2b6d990d236",
+  "one_liner": "AIがDaVinci Resolve Studioを公式APIで操作するMCP",
+  "problem": "これがないと、AIアシスタントは公式Scripting APIを通じてDaVinci Resolve Studioを操作できず、ワークフロー支援も利用できません。",
   "features": [
-    "公式Scripting APIを網羅",
-    "ガード付きワークフロー補助",
+    "AIによるResolve操作",
+    "公式APIを広くカバー",
     "ローカル制御パネル"
   ],
   "source_quote": "A Model Context Protocol (MCP) server that lets AI assistants control DaVinci Resolve Studio through the official Scripting API.",

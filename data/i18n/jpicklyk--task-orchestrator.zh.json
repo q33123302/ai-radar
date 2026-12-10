@@ -1,15 +1,15 @@
 {
   "slug": "jpicklyk--task-orchestrator",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:35:15.241Z",
+  "generated_at": "2026-12-10T04:33:48.068Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e9b0064c271693c683bcf8b406542a556eeeb8c8",
-  "one_liner": "为 AI 代理提供服务器强制的任务工作流与质量门禁",
-  "problem": "多代理、多会话协作时，提示词无法保证文档齐备、依赖顺序与操作归属。缺少服务器层约束，这些结构性问题只能靠模型自觉。",
+  "readme_sha": "ee74810ae58ee7d63c67eb2a8154b50d2bede3fd",
+  "one_liner": "为AI编码代理提供服务器强制的持久工作项图与质量门",
+  "problem": "多代理、多会话协作时，文档要求、依赖顺序和变更归属只能靠提示词，模型不遵守就无法约束。没有它，新会话还得重放对话才能恢复状态。",
   "features": [
-    "持久化工作项与依赖图",
-    "服务器端拦截质量门禁",
-    "记录每次变更操作者"
+    "持久工作项依赖图",
+    "服务器端强制质量门",
+    "变更操作者归属可追溯"
   ],
   "source_quote": "Task Orchestrator is an [MCP server](https://modelcontextprotocol.io) that gives AI coding agents a persistent work item graph with quality gates enforced by the server, not the prompt.",
   "quality": {

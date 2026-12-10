@@ -1,17 +1,17 @@
 {
   "slug": "gongzhang9396-ui--windows-computer-use",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:32:07.147Z",
+  "generated_at": "2026-12-10T04:35:48.738Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "853e81f89d497f137fd901015bb6fd220a3be318",
-  "one_liner": "경량·정밀 Windows 데스크톱 자동화 MCP 엔진",
-  "problem": "이것이 없으면 computer-use 에이전트가 클릭마다 전체 해상도 스크린샷을 보내고 픽셀 좌표를 추측해, 무거운 데스크톱 앱에서 컨텍스트가 폭증하고 DPI 드리프트·CJK 깨짐·속도 저하가 발생합니다.",
+  "readme_sha": "692045564a331192314643b49862ee939e63463a",
+  "one_liner": "픽셀 추측 대신 시맨틱 그라운딩을 쓰는 경량 Windows 자동화 MCP 엔진",
+  "problem": "이것이 없으면 클릭마다 전체 해상도 스크린샷을 LLM에 보내 원시 픽셀 좌표를 추측해야 하며, 10단계 만에 컨텍스트가 고갈되고 125%/150% DPI 배율에서 좌표가 어긋난다.",
   "features": [
-    "UIA+시각 하이브리드 그라운딩",
-    "네이티브 WinRT OCR",
-    "DPI 인식 좌표 공간"
+    "시맨틱+비주얼 하이브리드 그라운딩",
+    "Per-Monitor DPI 인식 좌표 공간",
+    "네이티브 WinRT OCR·OpenCV 불필요"
   ],
-  "source_quote": "Pure desktop control with zero overhead by default — and when you need tutorials or SOP manuals, opt into human-paced video capture, annotated screenshots, voiceover, and Word export on demand.",
+  "source_quote": "Typical computer-use agents send a full-resolution screenshot to an LLM on every click and guess raw pixel coordinates.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

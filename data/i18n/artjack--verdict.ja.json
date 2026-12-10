@@ -1,0 +1,19 @@
+{
+  "slug": "artjack--verdict",
+  "lang": "ja",
+  "generated_at": "2026-12-10T04:35:15.905Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "482b50303ffff4265eb646fa983d05a9df616a9e",
+  "one_liner": "測定してから判定する、記憶を持つ Claude Code 向け QA エージェント。コードは修正しない",
+  "problem": "一般的な QA エージェントは毎回ゼロから監査し、同じ指摘を繰り返し、不安定なテストを失敗とみなす。それがなければ欠陥は潜伏し、回帰は上位に来ない。",
+  "features": [
+    "実行間の差分で指摘を追跡",
+    "失敗を分類し flaky を期限付き隔離",
+    "読み取り専用でコードを直さない"
+  ],
+  "source_quote": "Verdict is a QA agent that does not fix, does not flatter, and does not forget.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

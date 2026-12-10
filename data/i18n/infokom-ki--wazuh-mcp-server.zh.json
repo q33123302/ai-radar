@@ -1,17 +1,17 @@
 {
   "slug": "infokom-ki--wazuh-mcp-server",
   "lang": "zh",
-  "generated_at": "2026-12-09T19:18:53.536Z",
+  "generated_at": "2026-12-10T04:34:12.377Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e4e5232ffc58bad58d15e6082e0bacaf02e7b504",
-  "one_liner": "为 MCP 客户端提供 Wazuh 蓝队防御与调查工具",
-  "problem": "没有它，蓝队需在 Wazuh 与多个威胁情报源之间手工切换查询，告警调查难以串联。",
+  "readme_sha": "7e782820b3ed81858c55ee3ea4676044d35beeb5",
+  "one_liner": "为 MCP 客户端提供 Wazuh SIEM 防御运营工具的服务器",
+  "problem": "没有它，AI 客户端无法直接对接 Wazuh 的 Indexer 与 Manager API，告警调查和威胁情报查询只能手工串联。",
   "features": [
-    "174 个工具 + 4 个资源",
-    "Wazuh 索引器与管理器接入",
-    "多源情报与 MITRE 关联"
+    "174 个工具、4 个资源",
+    "审计脱敏截断管线",
+    "熔断机制与只读作用域"
   ],
-  "source_quote": "A defensive MCP server for Claude Desktop / any MCP client, the blue-team counterpart to\noffensive tooling.",
+  "source_quote": "A defensive MCP server for Claude Desktop / any MCP client, the blue-team counterpart to offensive tooling.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

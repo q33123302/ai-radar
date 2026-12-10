@@ -1,17 +1,17 @@
 {
   "slug": "sumonrh--openseesstudio",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:31:57.150Z",
+  "generated_at": "2026-12-10T04:36:04.772Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "70c29236cb5c2f879ec675f6a11a80921d022833",
-  "one_liner": "OpenSees 的 3D 建模与有限元分析桌面 GUI",
-  "problem": "没有它，用户只能靠 OpenSeesPy 脚本逐行建模，缺少可视化建模、分析设置与结果查看。",
+  "readme_sha": "29fed260f33b68b3e394ada4a7a812483efee7e7",
+  "one_liner": "OpenSeesPy 的 3D 建模、结构分析与 MCP 图形界面",
+  "problem": "没有它，OpenSees 有限元工作流缺少统一界面，3D 建模、分析设置与结果查看被拆成多套操作。",
   "features": [
     "3D 建模向导与截面库",
-    "静力、模态、推覆、时程分析",
-    "104 工具 MCP 服务器"
+    "静力、模态与推覆分析",
+    "113 工具 MCP 服务器"
   ],
-  "source_quote": "Modern 3D graphical modeler, structural analysis GUI, and AI-ready MCP server for OpenSees",
+  "source_quote": "**OpenSees Studio** wraps **OpenSeesPy** in a fast, desktop-native engineering workspace built with Python and PySide6.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

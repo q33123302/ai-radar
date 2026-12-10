@@ -1,15 +1,15 @@
 {
   "slug": "gyoonus--deoptfuscator",
   "lang": "ja",
-  "generated_at": "2026-12-09T18:08:30.150Z",
+  "generated_at": "2026-12-10T04:33:50.482Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "80c8fcff75b701a2eaf924784e6530828253a3c7",
-  "one_liner": "Android アプリのカウンタ由来の不透明述語を、除去ごとの証明付きで除去",
-  "problem": "カウンタで制御される不透明述語は Android アプリの制御フローを覆い隠し、静的解析やコード理解を難しくします。",
+  "readme_sha": "0b94bdc8c68eaaae489fc929dde2f43bae5408c5",
+  "one_liner": "Android アプリのカウンタ型不透明述語を証明付きで除去",
+  "problem": "これがないと、静的カウンタフィールドで駆動される分岐を人手で推論する必要があり、どの分岐を安全に単純化できるか判断できない。",
   "features": [
-    "カウンタ不透明述語を除去",
-    "除去ごとに証明を提示",
-    "エージェント向け MCP サーバー"
+    "静的に不透明述語を除去",
+    "除去ごとに証明を付与",
+    "CLI と MCP サーバー"
   ],
   "source_quote": "**Sound deobfuscation for AI agents.**",
   "quality": {

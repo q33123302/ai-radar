@@ -1,15 +1,15 @@
 {
-  "slug": "xerj-org-xerj",
+  "slug": "xerj-org--xerj",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:17:30.183Z",
+  "generated_at": "2026-12-10T04:33:03.988Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5e119d13d2822e08eda0920df6616896cf982556",
-  "one_liner": "Rust単一バイナリのAIネイティブ検索エンジン",
-  "problem": "通常のAI検索はテキストを見つけた後、LLMに回答を書かせるため、秒単位の時間と質問ごとのコストがかかります。",
+  "readme_sha": "8b63b1b01adda1caa0eb273176f7571aa4bf69c3",
+  "one_liner": "単一のRustバイナリで動くAIネイティブ検索エンジン。質問を保存済み事実への小さなプログラムに変える",
+  "problem": "一般的なAI検索はテキストをミリ秒で見つけた後、言語モデルに回答を書かせる。その待ち時間と質問ごとのコストはモデル由来だ。XERJは保存した事実の上でプログラムを実行する。",
   "features": [
-    "Rust単一バイナリ",
-    "質問を短いプログラムに",
-    "4コアでオフライン"
+    "Rust単一バイナリで動作",
+    "質問を小さなプログラムに変換",
+    "4コアでオフライン、GPU不要"
   ],
   "source_quote": "An AI-native search engine in one Rust binary.",
   "quality": {

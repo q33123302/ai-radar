@@ -1,17 +1,17 @@
 {
   "slug": "zereight--gitlab-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-08T07:19:54.938Z",
+  "generated_at": "2026-12-10T04:33:25.954Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "61bbf8bd50d6192223d9fba64e595b195b9b5e9f",
-  "one_liner": "AI 클라이언트가 GitLab API로 프로젝트·MR·이슈·파이프라인을 다루는 MCP 서버",
-  "problem": "없으면 MR URL과 diff를 채팅에 붙여넣고, GitLab UI에서 작업 로그를 찾고, 매번 프로젝트 경로를 다시 설명해야 한다.",
+  "readme_sha": "ad10caab42f817a75ccf86582a000c991a5db1ea",
+  "one_liner": "GitLab 프로젝트·MR·이슈·파이프라인을 AI 클라이언트에서 다루는 MCP 서버",
+  "problem": "없으면 MR URL과 diff, job 로그를 매번 채팅에 붙여넣고 프로젝트 경로도 매턴 다시 설명해야 합니다.",
   "features": [
-    "기본 40개 도구, 필요시 확장",
-    "MR 변경 파일·diff 조회",
-    "파이프라인 작업 로그 조회"
+    "기본 40개 도구, 필요 시 확장",
+    "MR 변경 파일 diff 일괄 조회",
+    "파이프라인 job 로그 페이지 조회"
   ],
-  "source_quote": "`list_merge_request_changed_files` → batched `get_merge_request_file_diff`",
+  "source_quote": "| Paste MR URLs and diffs into chat | `list_merge_request_changed_files` → batched `get_merge_request_file_diff` |",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

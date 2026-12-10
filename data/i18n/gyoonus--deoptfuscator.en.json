@@ -1,15 +1,15 @@
 {
   "slug": "gyoonus--deoptfuscator",
   "lang": "en",
-  "generated_at": "2026-12-09T18:08:30.150Z",
+  "generated_at": "2026-12-10T04:33:50.482Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "80c8fcff75b701a2eaf924784e6530828253a3c7",
-  "one_liner": "Removes counter-based opaque predicates from Android apps, with a proof for each removal",
-  "problem": "Counter-driven opaque predicates obscure Android control flow, making static analysis and code understanding harder.",
+  "readme_sha": "0b94bdc8c68eaaae489fc929dde2f43bae5408c5",
+  "one_liner": "Removes counter-based opaque predicates from Android apps, with proofs",
+  "problem": "Without it, analysts must reason manually about branches driven by static counter fields and cannot tell which ones are provably safe to simplify.",
   "features": [
-    "Removes counter predicates",
-    "Proof for each removal",
-    "MCP server for coding agents"
+    "Static opaque-predicate removal",
+    "A proof for each removal",
+    "CLI and MCP server"
   ],
   "source_quote": "**Sound deobfuscation for AI agents.**",
   "quality": {

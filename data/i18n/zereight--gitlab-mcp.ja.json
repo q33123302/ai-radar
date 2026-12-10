@@ -1,17 +1,17 @@
 {
   "slug": "zereight--gitlab-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:19:54.938Z",
+  "generated_at": "2026-12-10T04:33:25.953Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "61bbf8bd50d6192223d9fba64e595b195b9b5e9f",
-  "one_liner": "AI クライアントが GitLab API を呼び出し、プロジェクトや MR を操作できる MCP サーバー",
-  "problem": "これがないと、MR の URL と diff をチャットに貼り、GitLab UI でジョブログを探し、毎回プロジェクトパスを説明し直すことになる。",
+  "readme_sha": "ad10caab42f817a75ccf86582a000c991a5db1ea",
+  "one_liner": "GitLab のプロジェクト・MR・Issue・パイプラインを AI から扱う MCP サーバー",
+  "problem": "これがないと MR の URL や diff、ジョブログを毎回チャットに貼り付け、プロジェクトパスも毎ターン説明することになります。",
   "features": [
-    "既定40ツール、必要時に拡張",
-    "MRの変更ファイルとdiffを取得",
-    "パイプラインジョブログを取得"
+    "既定 40 ツール、必要時に追加",
+    "MR 変更ファイルをまとめて取得",
+    "ジョブログをページ送りで取得"
   ],
-  "source_quote": "`list_merge_request_changed_files` → batched `get_merge_request_file_diff`",
+  "source_quote": "| Paste MR URLs and diffs into chat | `list_merge_request_changed_files` → batched `get_merge_request_file_diff` |",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

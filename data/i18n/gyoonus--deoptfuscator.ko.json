@@ -1,15 +1,15 @@
 {
   "slug": "gyoonus--deoptfuscator",
   "lang": "ko",
-  "generated_at": "2026-12-09T18:08:30.150Z",
+  "generated_at": "2026-12-10T04:33:50.483Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "80c8fcff75b701a2eaf924784e6530828253a3c7",
-  "one_liner": "Android 앱의 카운터 기반 불투명 술어를 제거하고 제거마다 증명 제공",
-  "problem": "카운터 기반 불투명 술어는 Android 앱의 제어 흐름을 가려 정적 분석과 코드 이해를 어렵게 합니다.",
+  "readme_sha": "0b94bdc8c68eaaae489fc929dde2f43bae5408c5",
+  "one_liner": "안드로이드 앱의 카운터 기반 불투명 조건자를 증명과 함께 제거",
+  "problem": "이 도구가 없으면 정적 카운터 필드로 구동되는 분기를 수작업으로 추론해야 하며, 어떤 분기를 안전하게 단순화할 수 있는지 알 수 없다.",
   "features": [
-    "카운터 불투명 술어 제거",
+    "정적 불투명 조건자 제거",
     "제거마다 증명 제공",
-    "에이전트용 MCP 서버"
+    "CLI 및 MCP 서버"
   ],
   "source_quote": "**Sound deobfuscation for AI agents.**",
   "quality": {

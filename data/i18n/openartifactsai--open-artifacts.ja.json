@@ -1,15 +1,15 @@
 {
   "slug": "openartifactsai--open-artifacts",
   "lang": "ja",
-  "generated_at": "2026-12-09T18:39:23.037Z",
+  "generated_at": "2026-12-10T04:33:41.023Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d631a147186381e01dfe4cfe07c0f6d34f206bd0",
-  "one_liner": "任意のコーディング agent が編集・コメントできるローカル成果物を作る",
-  "problem": "これがないと agent はファイルを渡すだけで、編集やコメントがしにくく、意見も agent のセッションに戻らない。",
+  "readme_sha": "0cd44f873b3b6acf9958386c10b9ecd0786761a0",
+  "one_liner": "エージェントが編集・コメント・書き出し可能なローカル成果物を作る",
+  "problem": "これがないと、エージェントは静的ファイルしか渡せず、編集・コメント・書き出しが難しい。",
   "features": [
-    "ローカルの素のファイル",
+    "ローカルの平文ファイル",
     "編集・コメント・書き出し",
-    "コメントを agent に送返"
+    "コメントをエージェントへ送信"
   ],
   "source_quote": "Open Artifacts lets any coding agent make things people can open, edit and comment on, not just files.",
   "quality": {

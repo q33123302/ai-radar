@@ -1,15 +1,15 @@
 {
   "slug": "extelligence-ai--bagel",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:34:40.013Z",
+  "generated_at": "2026-12-10T04:33:45.490Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "08fe8a252281ee5e1bcfbe231c85035157aff46c",
+  "readme_sha": "645bd7ec650a378e9ad3a35fed82b69843bd1f99",
   "one_liner": "ロボット・ドローン・IoTデータを自然言語で照会",
-  "problem": "これがなければ、ログ解析は使い捨てのパーススクリプトと監査できないモデルの推測に頼ることになる。",
+  "problem": "これが無いと、ロボットのログを見るために解析スクリプトとSQLを手作業で用意する必要があり、手間も監査も大変です。",
   "features": [
-    "自然言語で質問",
-    "DuckDB SQLで監査可能",
-    "エッジでのデータ削減"
+    "自然言語で質問できる",
+    "計算はDuckDB SQLで実行",
+    "エッジで重要データのみ保持"
   ],
   "source_quote": "Bagel by Extelligence lets you ask questions about robotics, drone, and IoT data in plain English.",
   "quality": {

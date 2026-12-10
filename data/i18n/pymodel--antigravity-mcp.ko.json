@@ -1,15 +1,15 @@
 {
   "slug": "pymodel--antigravity-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:30:38.096Z",
+  "generated_at": "2026-12-10T04:35:26.128Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a2a2dbae12005f278b9f199276cf54ffafa32d23",
-  "one_liner": "코딩 에이전트가 agy CLI로 Antigravity 모델에 작업을 위임",
-  "problem": "이것이 없으면 호스트 에이전트가 조사·코드 리뷰·구현을 Antigravity 모델에 위임할 수 없고 세션 연속성과 사용량 보고도 잃는다.",
+  "readme_sha": "6b9492c4c911fb4bfd7b7608591a36829a2f3429",
+  "one_liner": "코딩 에이전트를 MCP로 Antigravity 모델에 연결",
+  "problem": "없으면 호스트 에이전트가 조사, 코드 리뷰, 구현을 Antigravity 모델에 위임할 수 없고 모델 ID와 세션을 직접 처리해야 한다.",
   "features": [
-    "로컬 MCP stdio 서버",
-    "모델 ID 해석 및 라우팅",
-    "세션 보존과 사용량 보고"
+    "로컬 MCP 서버",
+    "모델 라우팅·세션 재개",
+    "사용량·부분 실패 보고"
   ],
   "source_quote": "Connect your coding agent to Antigravity models for research, code review, and implementation.",
   "quality": {

@@ -1,17 +1,17 @@
 {
   "slug": "kongchenxu792-cell--geocarto-pro",
   "lang": "ko",
-  "generated_at": "2026-12-08T07:23:08.933Z",
+  "generated_at": "2026-12-10T04:36:01.675Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "915b5a0b1600cb52dae815fa3713e07295bb7918",
-  "one_liner": "AI Agent가 MCP로 ArcGIS Pro/QGIS 라이브 UI를 구동해 학술 지도 제작",
-  "problem": "없으면 AI 지도 제작은 헤드리스 정적 출력에 치우치고, 글꼴·축척 변경 시 처음부터 다시 실행해야 하며, ArcGIS Pro와 QGIS 통합 접속이 어렵습니다.",
+  "readme_sha": "5598dc3604357831f4942ceac01c305733dab9ad",
+  "one_liner": "AI Agent가 실행 중인 ArcGIS Pro/QGIS UI를 직접 제어해 학술 지도를 제작합니다.",
+  "problem": "이것이 없으면 AI Agent가 실행 중인 ArcGIS Pro/QGIS를 직접 조작할 수 없고, 레이아웃 수정 때마다 지도를 다시 그려야 합니다.",
   "features": [
-    "Pro/QGIS 라이브 UI 제어",
-    "MCP/HTTP 표준 접속",
+    "듀얼 호스트 UI 제어",
+    "제자리 일괄 레이아웃 수정",
     "300 DPI 출판 출력"
   ],
-  "source_quote": "AI Agent × ArcGIS Pro / QGIS",
+  "source_quote": "MCP (JSON-RPC 2.0)",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

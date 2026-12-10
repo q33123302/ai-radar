@@ -1,17 +1,17 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "en",
-  "generated_at": "2026-12-09T15:05:02.374Z",
+  "generated_at": "2026-12-10T04:35:08.748Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a6dfb50db415ee846a73a10095a9f946d0520657",
-  "one_liner": "Deterministic pre-flight policy gate and cache-aware tool router for LLM coding agents.",
-  "problem": "Without it, agents may run destructive commands or leak secrets, wasting expensive retry loops and prompt tokens.",
+  "readme_sha": "b29e86bbc962d00f9800d25a0b3cc7fef9ff1e27",
+  "one_liner": "Pre-flight policy gate and tool router for LLM coding agents",
+  "problem": "Without it, agents may run destructive commands, leak secrets, or waste retry tokens on syntax errors.",
   "features": [
-    "Blocks unsafe tool calls",
-    "Inspects ASTs and shell commands",
-    "Deny, escalate or allow by policy"
+    "Polyglot AST scanning",
+    "Wrapper-aware shell inspection",
+    "Local hard-deny and escalation"
   ],
-  "source_quote": "It sits directly in front of tool execution and shell invocation.",
+  "source_quote": "By analyzing diffs via polyglot AST and structural scanners (Python, JS/TS, Go, Rust, SQL, Terraform, Dockerfile), checking supply-chain deferred execution targets, and tokenizing shell commands via wrapper-aware inspection before execution, it intercepts syntax errors, destructive commands, and secret exfiltration locally on CPU—saving expensive multi-turn error recovery loops and prompt tokens.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

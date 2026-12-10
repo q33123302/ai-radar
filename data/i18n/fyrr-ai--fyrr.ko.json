@@ -1,15 +1,15 @@
 {
   "slug": "fyrr-ai--fyrr",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:25:34.171Z",
+  "generated_at": "2026-12-10T04:35:41.546Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "59fb3b7edba7643e7f0d9c4daa6ecb0f90236231",
-  "one_liner": "AI 에이전트를 위한 서버리스 컨텍스트 계층",
-  "problem": "없으면 코딩 에이전트는 저장소만 보고, 티켓과 논의, 이미 시도한 방안을 알지 못한다.",
+  "readme_sha": "d74916167056b89d84f17a3ea3366fcc01299ab9",
+  "one_liner": "DB 없이 S3만 쓰는 AI 에이전트 문맥 계층",
+  "problem": "없으면 코딩 에이전트가 저장소만 보고, 티켓의 배경과 팀 논의를 모른 채 코드를 쓴다.",
   "features": [
-    "티켓·채팅·PR·문서 검색",
-    "권한 내 문서만 검색",
-    "DB 없이 S3 버킷만 사용"
+    "티켓·채팅·문서 검색",
+    "에이전트별 권한 제어",
+    "S3에서 직접 조회"
   ],
   "source_quote": "Coding agents know your code. fyrr gives them everything else.",
   "quality": {

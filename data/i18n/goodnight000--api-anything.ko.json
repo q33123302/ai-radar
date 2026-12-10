@@ -1,17 +1,17 @@
 {
   "slug": "goodnight000--api-anything",
   "lang": "ko",
-  "generated_at": "2026-12-09T19:44:43.006Z",
+  "generated_at": "2026-12-10T04:33:09.350Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8de94ef97ea29772009acd57304f25c98e235a42",
-  "one_liner": "API 없는 웹사이트를 에이전트가 호출할 JSON API로 변환",
-  "problem": "없으면 읽을 때마다 브라우저를 띄워야 하고, 에이전트가 사이트 데이터를 JSON으로 호출할 수 없다.",
+  "readme_sha": "6ecfefa6723319c8d4ee50429b77a225ac67f6fc",
+  "one_liner": "API가 없는 웹사이트를 에이전트가 호출할 JSON API로 변환",
+  "problem": "이것이 없으면 읽을 때마다 브라우저를 구동해야 하고, 사이트가 바뀌면 자동화가 깨진다.",
   "features": [
     "사이트 트래픽에서 읽기 학습",
-    "HTTP 우선, 필요시 브라우저",
-    "사이트 변경 시 자동 복구"
+    "MCP·CLI에서 JSON으로 호출",
+    "사이트 변경 시 작업 복구"
   ],
-  "source_quote": "Give your agent an API for websites that don't have one.",
+  "source_quote": "Learn a read once from the site's own traffic. Call it as JSON from MCP, the CLI, or your code.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

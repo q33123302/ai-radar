@@ -1,17 +1,17 @@
 {
   "slug": "gongzhang9396-ui--windows-computer-use",
   "lang": "en",
-  "generated_at": "2026-12-09T06:32:07.147Z",
+  "generated_at": "2026-12-10T04:35:48.737Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "853e81f89d497f137fd901015bb6fd220a3be318",
-  "one_liner": "Lightweight, context-efficient Windows desktop automation MCP engine",
-  "problem": "Without it, computer-use agents send full-resolution screenshots and guess raw pixels, blowing out context on heavy desktop apps, drifting under DPI scaling, garbling CJK text, and slowing down.",
+  "readme_sha": "692045564a331192314643b49862ee939e63463a",
+  "one_liner": "Lightweight Windows desktop automation MCP engine that grounds semantically instead of guessing pixels",
+  "problem": "Without it, agents send a full-resolution screenshot to the LLM on every click and guess raw pixel coordinates, blowing out context within 10 steps and drifting under 125%/150% DPI scaling.",
   "features": [
     "Hybrid semantic + visual grounding",
-    "Native WinRT OCR",
-    "Zero-OpenCV icon matching"
+    "Per-monitor DPI-aware spaces",
+    "Native WinRT OCR, zero-OpenCV icons"
   ],
-  "source_quote": "Pure desktop control with zero overhead by default — and when you need tutorials or SOP manuals, opt into human-paced video capture, annotated screenshots, voiceover, and Word export on demand.",
+  "source_quote": "Typical computer-use agents send a full-resolution screenshot to an LLM on every click and guess raw pixel coordinates.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

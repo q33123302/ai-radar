@@ -1,0 +1,19 @@
+{
+  "slug": "novaspivack--eos",
+  "lang": "zh",
+  "generated_at": "2026-12-10T04:34:16.252Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "8c560657c36276637b9157bca7ebceac54c27862",
+  "one_liner": "协调多个AI编码代理并行开发的Git控制面",
+  "problem": "没有它，多个AI编码代理并行工作时容易互相覆盖文件，任务是否完成也缺少可验证凭据。",
+  "features": [
+    "原子卡片认领与文件锁",
+    "验证凭据才算完成",
+    "Git持久记忆"
+  ],
+  "source_quote": "EOS turns plain Git-versioned Markdown and YAML in your repo into one shared control plane for AI coding agents and humans — combining a live multi-repo Dashboard, atomic card claims, file locks, persistent memory, verify receipts, PR Proof gates, opt-in Autopilot with a <= 5s kill-switch, and formally verified guardrails — natively connected to Claude Code, Codex, Antigravity, Cursor, OpenClaw, Gemini CLI, Zed, and your stack over MCP, ACP, GitHub, email, and issue trackers so agents can plan, build, verify, and ship in parallel without colliding.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "jmrplens--gitlab-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-10T04:34:57.083Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "a559bdaba2ccbbc6675a7e8e8f4bbcc8f7cb3831",
+  "one_liner": "让 AI 助手用自然语言直接操作 GitLab",
+  "problem": "没有它，AI 助手无法访问 GitLab；若把每个动作都注册成独立工具，启动上下文会膨胀到数十万 token。",
+  "features": [
+    "两个工具覆盖全部动作",
+    "支持只读与安全模式",
+    "stdio 与 HTTP 双传输"
+  ],
+  "source_quote": "You ask in plain language; it does the GitLab work.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

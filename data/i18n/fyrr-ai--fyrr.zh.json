@@ -1,15 +1,15 @@
 {
   "slug": "fyrr-ai--fyrr",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:25:34.169Z",
+  "generated_at": "2026-12-10T04:35:41.545Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "59fb3b7edba7643e7f0d9c4daa6ecb0f90236231",
-  "one_liner": "为AI代理提供无数据库的S3上下文检索层",
-  "problem": "没有它，编码代理只看得到代码仓库，不知道工单为何存在、团队聊过什么、哪些方案已经试过。",
+  "readme_sha": "d74916167056b89d84f17a3ea3366fcc01299ab9",
+  "one_liner": "为 AI 代理提供无数据库的 S3 上下文层",
+  "problem": "没有它，编码代理只看得到代码仓库，不知道工单背景、团队讨论和已经试过的方案；权限也只能靠人盯。",
   "features": [
-    "检索工单、聊天、PR与文档",
-    "按权限过滤，越权即无结果",
-    "无服务器，代理直读S3桶"
+    "跨工单、聊天、文档检索",
+    "按人按代理过滤权限",
+    "直读 S3，无需服务器"
   ],
   "source_quote": "Coding agents know your code. fyrr gives them everything else.",
   "quality": {

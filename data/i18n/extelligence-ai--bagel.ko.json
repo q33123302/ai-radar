@@ -1,15 +1,15 @@
 {
   "slug": "extelligence-ai--bagel",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:34:40.016Z",
+  "generated_at": "2026-12-10T04:33:45.490Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "08fe8a252281ee5e1bcfbe231c85035157aff46c",
+  "readme_sha": "645bd7ec650a378e9ad3a35fed82b69843bd1f99",
   "one_liner": "로봇·드론·IoT 데이터를 자연어로 질의",
-  "problem": "이것이 없으면 로그 분석은 일회용 파싱 스크립트와 검증할 수 없는 모델 추측에 의존하게 된다.",
+  "problem": "이것이 없으면 로봇 로그를 보려고 파싱 스크립트와 SQL을 직접 작성해야 해 느리고 감사하기도 어렵습니다.",
   "features": [
-    "자연어로 질문",
-    "DuckDB SQL 감사 가능",
-    "엣지 데이터 축소"
+    "자연어로 질문 가능",
+    "계산은 DuckDB SQL 실행",
+    "엣지에서 핵심 데이터만 유지"
   ],
   "source_quote": "Bagel by Extelligence lets you ask questions about robotics, drone, and IoT data in plain English.",
   "quality": {

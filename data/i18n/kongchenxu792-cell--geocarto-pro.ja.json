@@ -1,17 +1,17 @@
 {
   "slug": "kongchenxu792-cell--geocarto-pro",
   "lang": "ja",
-  "generated_at": "2026-12-08T07:23:08.933Z",
+  "generated_at": "2026-12-10T04:36:01.675Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "915b5a0b1600cb52dae815fa3713e07295bb7918",
-  "one_liner": "AI AgentがMCPでArcGIS Pro/QGISの活UIを操作し学術地図を作成",
-  "problem": "なければ、AI地図作成はヘッドレス出力した静止図が中心で、フォントや縮尺の変更に再実行が必要となり、ArcGIS ProとQGISの統一接続も困難です。",
+  "readme_sha": "5598dc3604357831f4942ceac01c305733dab9ad",
+  "one_liner": "AI Agent が ArcGIS Pro/QGIS の稼働中 UI を直接操作し、学術地図を作成。",
+  "problem": "これがないと、AI Agent は稼働中の ArcGIS Pro/QGIS を直接操作できず、レイアウト修正のたびに地図をやり直す必要がある。",
   "features": [
-    "Pro/QGIS活UI操作",
-    "MCP/HTTP標準接続",
-    "300 DPI出版出力"
+    "デュアルホスト UI 操作",
+    "その場で一括レイアウト修正",
+    "300 DPI 出版出力"
   ],
-  "source_quote": "AI Agent × ArcGIS Pro / QGIS",
+  "source_quote": "MCP (JSON-RPC 2.0)",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

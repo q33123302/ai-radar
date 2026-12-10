@@ -1,17 +1,17 @@
 {
   "slug": "infokom-ki--wazuh-mcp-server",
   "lang": "ja",
-  "generated_at": "2026-12-09T19:18:53.536Z",
+  "generated_at": "2026-12-10T04:34:12.377Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e4e5232ffc58bad58d15e6082e0bacaf02e7b504",
-  "one_liner": "MCP クライアント向けの Wazuh ブルーチーム防御サーバー",
-  "problem": "これがないと、ブルーチームは Wazuh と複数の脅威情報源を手作業で行き来する必要があり、アラート調査をつなげにくい。",
+  "readme_sha": "7e782820b3ed81858c55ee3ea4676044d35beeb5",
+  "one_liner": "Wazuh SIEM の防御運用ツールを MCP クライアントに提供するサーバー",
+  "problem": "これがないと、AI クライアントは Wazuh の Indexer や Manager API を直接扱えず、アラート調査や脅威インテリジェンス照会を手作業でつなぐ必要がある。",
   "features": [
-    "174 ツール + 4 リソース",
-    "Wazuh Indexer と Manager に接続",
-    "複数情報源と MITRE 相関"
+    "174 ツール・4 リソース",
+    "監査・秘匿化・切り詰め",
+    "サーキットブレーカー内蔵"
   ],
-  "source_quote": "A defensive MCP server for Claude Desktop / any MCP client, the blue-team counterpart to\noffensive tooling.",
+  "source_quote": "A defensive MCP server for Claude Desktop / any MCP client, the blue-team counterpart to offensive tooling.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

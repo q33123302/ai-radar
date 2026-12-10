@@ -1,15 +1,15 @@
 {
   "slug": "fyrr-ai--fyrr",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:25:34.170Z",
+  "generated_at": "2026-12-10T04:35:41.546Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "59fb3b7edba7643e7f0d9c4daa6ecb0f90236231",
-  "one_liner": "AIエージェント向けのサーバーレス文脈レイヤー",
-  "problem": "これがないと、コーディングエージェントはリポジトリしか見えず、チケットや議論、試行済みの案を知らない。",
+  "readme_sha": "d74916167056b89d84f17a3ea3366fcc01299ab9",
+  "one_liner": "DB不要、S3だけで動くAIエージェント向け文脈層",
+  "problem": "これがないと、コーディングエージェントはリポジトリしか見えず、チケットの背景やチームの議論を知らないままコードを書く。",
   "features": [
-    "チケットやチャットを検索",
-    "権限で検索結果を制限",
-    "DB不要、S3バケットのみ"
+    "チケット・チャットを横断検索",
+    "エージェント毎に権限を制御",
+    "S3から直接読み取り"
   ],
   "source_quote": "Coding agents know your code. fyrr gives them everything else.",
   "quality": {
