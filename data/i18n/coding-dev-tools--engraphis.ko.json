@@ -1,15 +1,15 @@
 {
   "slug": "coding-dev-tools--engraphis",
   "lang": "ko",
-  "generated_at": "2026-12-09T06:29:40.840Z",
+  "generated_at": "2026-12-10T05:38:02.101Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "7ee64e3e16fadf7514bffb046244b8a88b62cc3d",
+  "readme_sha": "365ebb1b1aa53b3c01b906a33663066a634d3216",
   "one_liner": "코딩 에이전트에 인용 가능한 로컬 프로젝트 기억 제공",
-  "problem": "없으면 새 세션의 에이전트는 근거 없이 자신 있게 답하며, 기억이 아니라 즉흥적으로 설명합니다.",
+  "problem": "이것이 없으면 새 세션의 에이전트가 출처 없이 아키텍처 결정을 지어내고, 근거가 약할 때 답변을 보류하지 못한다.",
   "features": [
     "로컬 SQLite에 지식 저장",
-    "이중 시간 이력 유지",
-    "인용 포함 제한된 컨텍스트"
+    "이중 시간축 이력 보존",
+    "인용 포함 경계 컨텍스트"
   ],
   "source_quote": "Engraphis stores scoped project knowledge in local SQLite, keeps bi-temporal history instead of silently overwriting it, and returns bounded context with citations, or abstains when the evidence is weak.",
   "quality": {

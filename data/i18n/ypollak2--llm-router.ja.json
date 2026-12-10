@@ -1,0 +1,19 @@
+{
+  "slug": "ypollak2--llm-router",
+  "lang": "ja",
+  "generated_at": "2026-12-10T05:38:00.697Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9b708066e0b0db83495ecb59a2c6338b3f08be13",
+  "one_liner": "無料・ローカルモデルで先に起草し、上位モデルの枠消費を抑える。",
+  "problem": "ない場合、すべてのプロンプトが上位モデルに送られ、簡単な質問でも Claude Pro/Max の5時間制限を消費します。",
+  "features": [
+    "無料・ローカルで先に起草",
+    "プロンプトを先に読む",
+    "サブスクなら API キー不要"
+  ],
+  "source_quote": "Stop spending your Claude Pro/Max quota on questions a free model can answer.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

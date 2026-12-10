@@ -1,15 +1,15 @@
 {
   "slug": "coding-dev-tools--engraphis",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:29:40.840Z",
+  "generated_at": "2026-12-10T05:38:02.100Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "7ee64e3e16fadf7514bffb046244b8a88b62cc3d",
-  "one_liner": "为编程 agent 提供本地持久、带引用的项目记忆",
-  "problem": "没有它，新会话里的 agent 只能凭印象解释架构决策，给不出引用，也无法在证据不足时弃答。",
+  "readme_sha": "365ebb1b1aa53b3c01b906a33663066a634d3216",
+  "one_liner": "为编程智能体提供本地可查、带引用的项目记忆",
+  "problem": "没有它，新会话中的智能体会在没有引用的情况下自信地编造架构决策，也无法在证据不足时拒绝作答。",
   "features": [
-    "本地 SQLite 存项目知识",
-    "双时间历史不覆盖旧记录",
-    "返回有界上下文与引用"
+    "本地 SQLite 存储项目知识",
+    "双时态历史不静默覆盖",
+    "返回带引用的有界上下文"
   ],
   "source_quote": "Engraphis stores scoped project knowledge in local SQLite, keeps bi-temporal history instead of silently overwriting it, and returns bounded context with citations, or abstains when the evidence is weak.",
   "quality": {

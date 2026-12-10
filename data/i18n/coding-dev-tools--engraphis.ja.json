@@ -1,14 +1,14 @@
 {
   "slug": "coding-dev-tools--engraphis",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:29:40.840Z",
+  "generated_at": "2026-12-10T05:38:02.101Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "7ee64e3e16fadf7514bffb046244b8a88b62cc3d",
+  "readme_sha": "365ebb1b1aa53b3c01b906a33663066a634d3216",
   "one_liner": "コーディングエージェントに引用付きのローカル記憶を提供",
-  "problem": "なければ、新しいセッションのエージェントは根拠を示せず、記憶ではなく推測で自信を持って答えてしまいます。",
+  "problem": "これがなければ、新しいセッションのエージェントは引用なしに設計判断をでっち上げ、証拠が弱いときにも回答を控えられない。",
   "features": [
     "ローカル SQLite に知識を保存",
-    "双時間履歴で上書きしない",
+    "双時間軸の履歴を保持",
     "引用付きの有界コンテキスト"
   ],
   "source_quote": "Engraphis stores scoped project knowledge in local SQLite, keeps bi-temporal history instead of silently overwriting it, and returns bounded context with citations, or abstains when the evidence is weak.",

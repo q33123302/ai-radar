@@ -1,0 +1,19 @@
+{
+  "slug": "ypollak2--llm-router",
+  "lang": "ko",
+  "generated_at": "2026-12-10T05:38:00.697Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9b708066e0b0db83495ecb59a2c6338b3f08be13",
+  "one_liner": "무료·로컬 모델이 먼저 답변을 초안해 프리미엄 모델 할당량 소모를 줄입니다.",
+  "problem": "없으면 모든 프롬프트가 프리미엄 모델로 가서 간단한 질문도 Claude Pro/Max의 5시간 한도를 소모합니다.",
+  "features": [
+    "무료·로컬 모델 먼저 초안",
+    "프롬프트를 먼저 읽음",
+    "구독은 API 키 불필요"
+  ],
+  "source_quote": "Stop spending your Claude Pro/Max quota on questions a free model can answer.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

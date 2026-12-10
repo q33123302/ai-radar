@@ -1,0 +1,19 @@
+{
+  "slug": "ypollak2--llm-router",
+  "lang": "en",
+  "generated_at": "2026-12-10T05:38:00.697Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9b708066e0b0db83495ecb59a2c6338b3f08be13",
+  "one_liner": "Routes coding-tool prompts to a free or local model first to cut premium quota use.",
+  "problem": "Without it, every prompt goes to the premium model, so simple questions consume the same Claude Pro/Max quota and five-hour limit.",
+  "features": [
+    "Free/local model drafts first",
+    "Reads prompts before model",
+    "No API keys on subscription"
+  ],
+  "source_quote": "Stop spending your Claude Pro/Max quota on questions a free model can answer.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

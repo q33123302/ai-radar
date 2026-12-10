@@ -1,17 +1,17 @@
 {
   "slug": "hproxy-com--free-proxy-list",
   "lang": "ja",
-  "generated_at": "2026-12-10T04:34:22.773Z",
+  "generated_at": "2026-12-10T05:38:14.619Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e0608763724d2844e1b40cd1eb711d2a1ea8e752",
-  "one_liner": "検証済み無料プロキシ一覧",
-  "problem": "なければ、プロキシを自分で収集・検証する必要があり、可用性や品質を判断しにくい。",
+  "readme_sha": "64312baa0febdde83474657d668bbe863851d341",
+  "one_liner": "常時検証された無料プロキシリストを提供",
+  "problem": "無料プロキシを自分で集めると、1件ずつ疎通を確認する必要があり、切れた項目にリクエストを無駄にする。なければ手作業で選別と検証を続けるしかない。",
   "features": [
-    "常時検証済み",
-    "HTTP/SOCKS 対応",
-    "国・匿名性・遅延・稼働率"
+    "HTTP・HTTPS・SOCKS4・SOCKS5",
+    "各行に国と匿名性を表示",
+    "遅延と稼働率も各行に記載"
   ],
-  "source_quote": "3,118 free proxies live right now, 19,148 working in the last 48 hours, every one of them tested and labelled.",
+  "source_quote": "Free proxy list, verified around the clock",
   "quality": {
     "grounded": true,
     "review": "auto_pass"
