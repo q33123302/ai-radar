@@ -78,7 +78,7 @@ const canonical = cleanPath
         set:html={JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd]).replace(/<\//g, '<\\/')}
       />
     )}
-    <!-- pvuv.ai 访问统计：defer 加载，不阻塞渲染；与主站同一套，站点独立 -->
+    <!-- pvuv.ai 访问统计：defer 加载，不阻塞渲染；与 dengwolai.com 同一套，站点独立 -->
     <script defer src="https://www.pvuv.ai/f.js" data-site="FJcw7NFV" data-api="https://in.pvuv.ai"></script>
   </head>
   <body>
@@ -143,12 +143,12 @@ const canonical = cleanPath
           <a href={`mailto:q77683209@gmail.com`}>{t.footer.feedback}</a>
           <span aria-hidden="true"> · </span>
           <a href="https://dengwolai.com">{lang === 'zh'
-              ? '主站'
+              ? '本地工具箱'
               : lang === 'ja'
-                ? 'メインサイト'
+                ? 'ローカルツール'
                 : lang === 'ko'
-                  ? '메인 사이트'
-                  : 'Main site'}</a>
+                  ? '로컬 도구'
+                  : 'Local tools'}</a>
         </p>
       </div>
     </footer>
