@@ -1,19 +1,18 @@
 # Cloudflare Pages response headers.
 #
-# Matching: the most specific path pattern wins, so /_astro/* keeps its
-# immutable policy instead of being overridden by /*.
+# Matching: the most specific path pattern wins for single-value headers, but
+# Cache-Control is a MULTI-VALUE header -- when several rules match, their
+# values are CONCATENATED, not overridden. So Cache-Control may appear in
+# exactly one rule per path, or you get
+# "public, max-age=3600, public, max-age=600, s-maxage=3600".
+# That is why only /_astro/* and /* carry it below.
+#
 # Only trailing * and :placeholder are supported -- no mid-path wildcards.
 
 # Hashed build assets: URL changes when content changes, safe to cache forever.
+# More specific than /*, so this value wins outright.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
-
-# Data-driven files, regenerated daily. One hour is enough.
-/sitemap-*.xml
-  Cache-Control: public, max-age=3600
-
-/robots.txt
-  Cache-Control: public, max-age=3600
 
 /*
   X-Content-Type-Options: nosniff
@@ -30,10 +29,10 @@
   # The site uses none of these APIs; deny them explicitly.
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
 
-  # HTML edge caching. Browsers keep it 10 minutes (content changes daily,
-  # longer would show stale data to returning readers). The edge keeps it
-  # an hour plus a day of stale-while-revalidate: after expiry the stale
-  # copy is served while revalidating in the background, so no visitor waits.
+  # Browsers keep HTML 10 minutes (content changes daily, longer would show
+  # stale data to returning readers). Edge gets 1 hour plus a day of
+  # stale-while-revalidate: after expiry the stale copy is served while
+  # revalidating in the background, so no visitor waits.
   # Cloudflare Pages replaces deployments atomically and purges on its own,
   # so nothing stale lingers.
   Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
