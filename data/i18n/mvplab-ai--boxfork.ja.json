@@ -1,0 +1,19 @@
+{
+  "slug": "mvplab-ai--boxfork",
+  "lang": "ja",
+  "generated_at": "2026-12-10T05:49:12.384Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "cc90f7194bd93ced2290d0678b151e2129be8f98",
+  "one_liner": "自分のマシンで動く、スナップショットとフォークができるAIエージェント用サンドボックス",
+  "problem": "なければ、エージェントのコードは自分のノートPCか外部のホスト型サンドボックスサービスで実行することになる。",
+  "features": [
+    "実行中のサンドボックスをフォーク",
+    "gVisor による強力な分離",
+    "gpu=1 で GPU を割り当て"
+  ],
+  "source_quote": "With boxfork, the agent gets an isolated Linux sandbox for that code, on a machine that you own.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

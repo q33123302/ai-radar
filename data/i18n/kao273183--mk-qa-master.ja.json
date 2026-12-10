@@ -1,0 +1,19 @@
+{
+  "slug": "kao273183--mk-qa-master",
+  "lang": "ja",
+  "generated_at": "2026-12-10T05:49:08.236Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b622ecd4eaa83e5e1dd60e170f39e809075467eb",
+  "one_liner": "複数フレームワークのテスト実行と改善提案を担うMCPサーバー",
+  "problem": "これがないと、pytest・Jest・Cypress・Go のCLIを手作業で切り替え、失敗の証拠と次の施策を自分でまとめる必要がある。",
+  "features": [
+    "pytest/Jest/Cypress/Goを一括実行",
+    "失敗時のスクリーンショットと動画",
+    "ライブURL解析でテストケース作成"
+  ],
+  "source_quote": "Universal MCP server for running tests across pytest / Jest / Cypress / Go",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

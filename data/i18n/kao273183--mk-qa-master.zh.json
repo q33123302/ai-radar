@@ -1,0 +1,19 @@
+{
+  "slug": "kao273183--mk-qa-master",
+  "lang": "zh",
+  "generated_at": "2026-12-10T05:49:08.236Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b622ecd4eaa83e5e1dd60e170f39e809075467eb",
+  "one_liner": "MCP 服务器统一运行多框架测试并给出修复建议",
+  "problem": "没有它，就得在 pytest、Jest、Cypress、Go 等命令行之间手动切换，还要自己整理失败证据和下一步计划。",
+  "features": [
+    "统一运行多框架测试",
+    "失败附截图视频与追踪",
+    "分析线上页面草拟用例"
+  ],
+  "source_quote": "Universal MCP server for running tests across pytest / Jest / Cypress / Go",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

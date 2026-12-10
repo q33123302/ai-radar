@@ -1,0 +1,19 @@
+{
+  "slug": "xiaour--yolo-data",
+  "lang": "zh",
+  "generated_at": "2026-12-10T05:48:54.409Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "59785e5ff38bea081cb9c4c9e375dd213fff7f1e",
+  "one_liner": "自然语言问数，口径可治理、数字可审计",
+  "problem": "直接让模型写 SQL，即使写对了也无法证明口径正确，会话一关就无从回溯；越权也只能靠提示词约束。",
+  "features": [
+    "查询契约先校验后执行",
+    "指标定义带版本登记",
+    "行列权限服务端执行"
+  ],
+  "source_quote": "让业务人员用自然语言问数，但每一个数字都能被审计。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

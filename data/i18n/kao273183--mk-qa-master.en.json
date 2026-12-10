@@ -1,0 +1,19 @@
+{
+  "slug": "kao273183--mk-qa-master",
+  "lang": "en",
+  "generated_at": "2026-12-10T05:49:08.236Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "b622ecd4eaa83e5e1dd60e170f39e809075467eb",
+  "one_liner": "MCP server that runs multi-framework tests and advises next fixes",
+  "problem": "Without it, you switch between pytest, Jest, Cypress and Go CLIs by hand and assemble failure evidence and next steps yourself.",
+  "features": [
+    "Run pytest/Jest/Cypress/Go via one MCP surface",
+    "Screenshot, video and trace on failure",
+    "Analyze a live URL to draft test cases"
+  ],
+  "source_quote": "Universal MCP server for running tests across pytest / Jest / Cypress / Go",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,15 +1,15 @@
 {
   "slug": "qybaihe--bla",
   "lang": "zh",
-  "generated_at": "2026-12-09T15:03:10.647Z",
+  "generated_at": "2026-12-10T05:48:49.113Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e741a394b5837791608742b362be51f8cf7b7205",
-  "one_liner": "开源 MCP/CLI，保护自研软件发布不被 AI 逆向工程代理分析",
-  "problem": "没有它，AI 逆向工程代理可用默认分析器设置解包 .asar、恢复 SourceMap、追踪 IPC 桥并检查 .wasm/.sqlite/.safetensors 产物。",
+  "readme_sha": "e1f7509eef136a2a8960dbd7c16873d23860ec74",
+  "one_liner": "保护自有软件发布，抵御AI逆向工程代理",
+  "problem": "没有它，AI逆向工程代理可分析你的软件发布产物。",
   "features": [
-    "MCP 服务器与 CLI",
-    "防御自有软件发布",
-    "对抗 AI 逆向代理"
+    "抵御AI逆向代理",
+    "提供MCP与CLI",
+    "仅限防御性使用"
   ],
   "source_quote": "The open-source Counter-REA Blue Defense MCP & CLI that protects your own software releases against AI reverse-engineering agents (`morluto/rea`, autonomous decompilers, and LLM recon pipelines) — benchmarked across 16 showcase benchmark targets.",
   "quality": {

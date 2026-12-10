@@ -1,0 +1,19 @@
+{
+  "slug": "xiaour--yolo-data",
+  "lang": "en",
+  "generated_at": "2026-12-10T05:48:54.410Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "59785e5ff38bea081cb9c4c9e375dd213fff7f1e",
+  "one_liner": "Natural-language querying with auditable, governed metrics",
+  "problem": "Letting the model write SQL means you cannot prove the numbers were right, and nothing survives the session; prompt-level rules cannot stop over-reach.",
+  "features": [
+    "Contract checked before data access",
+    "Versioned metric definitions",
+    "Server-side row/column permissions"
+  ],
+  "source_quote": "让业务人员用自然语言问数，但每一个数字都能被审计。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

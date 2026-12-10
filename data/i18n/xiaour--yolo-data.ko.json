@@ -1,0 +1,19 @@
+{
+  "slug": "xiaour--yolo-data",
+  "lang": "ko",
+  "generated_at": "2026-12-10T05:48:54.410Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "59785e5ff38bea081cb9c4c9e375dd213fff7f1e",
+  "one_liner": "자연어 질의와 감사 가능한 수치를 제공하는 데이터 에이전트",
+  "problem": "모델이 SQL을 직접 작성하면 결과가 맞아도 근거를 증명할 수 없고 세션이 끝나면 아무것도 남지 않으며, 권한도 프롬프트로는 막을 수 없습니다.",
+  "features": [
+    "계약 검증 후 실행",
+    "지표 정의 버전 관리",
+    "행·열 권한 서버 실행"
+  ],
+  "source_quote": "让业务人员用自然语言问数，但每一个数字都能被审计。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

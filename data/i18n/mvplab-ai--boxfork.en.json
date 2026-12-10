@@ -1,0 +1,19 @@
+{
+  "slug": "mvplab-ai--boxfork",
+  "lang": "en",
+  "generated_at": "2026-12-10T05:49:12.384Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "cc90f7194bd93ced2290d0678b151e2129be8f98",
+  "one_liner": "Self-hosted CPU and GPU sandboxes for AI agents that you can snapshot and fork.",
+  "problem": "Without it, agent code runs on your laptop or on a hosted sandbox service you do not own.",
+  "features": [
+    "Fork a running sandbox",
+    "gVisor isolation per sandbox",
+    "GPU via gpu=1"
+  ],
+  "source_quote": "With boxfork, the agent gets an isolated Linux sandbox for that code, on a machine that you own.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "mvplab-ai--boxfork",
+  "lang": "zh",
+  "generated_at": "2026-12-10T05:49:12.384Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "cc90f7194bd93ced2290d0678b151e2129be8f98",
+  "one_liner": "在自有机器上为 AI agent 提供可快照、可 fork 的隔离沙箱",
+  "problem": "否则 agent 写的代码只能跑在你的笔记本或第三方托管沙箱服务上，无法在自己的机器上安全隔离执行。",
+  "features": [
+    "快照并 fork 运行中的沙箱",
+    "gVisor 提供强隔离",
+    "gpu=1 分配 GPU"
+  ],
+  "source_quote": "With boxfork, the agent gets an isolated Linux sandbox for that code, on a machine that you own.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

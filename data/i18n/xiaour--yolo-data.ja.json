@@ -1,0 +1,19 @@
+{
+  "slug": "xiaour--yolo-data",
+  "lang": "ja",
+  "generated_at": "2026-12-10T05:48:54.410Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "59785e5ff38bea081cb9c4c9e375dd213fff7f1e",
+  "one_liner": "自然言語で問い、数字を監査できるデータエージェント",
+  "problem": "モデルに SQL を書かせると、正しくても根拠を証明できず、会話が終われば何も残らない。権限もプロンプトだけでは防げない。",
+  "features": [
+    "契約を検証してから実行",
+    "指標定義をバージョン管理",
+    "行列権限はサーバー側で実行"
+  ],
+  "source_quote": "让业务人员用自然语言问数，但每一个数字都能被审计。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "mvplab-ai--boxfork",
+  "lang": "ko",
+  "generated_at": "2026-12-10T05:49:12.384Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "cc90f7194bd93ced2290d0678b151e2129be8f98",
+  "one_liner": "내 머신에서 스냅샷과 포크가 가능한 AI 에이전트용 샌드박스",
+  "problem": "없으면 에이전트 코드를 노트북이나 직접 소유하지 않은 호스팅 샌드박스 서비스에서 실행해야 한다.",
+  "features": [
+    "실행 중 샌드박스 포크",
+    "gVisor 기반 강한 격리",
+    "gpu=1로 GPU 할당"
+  ],
+  "source_quote": "With boxfork, the agent gets an isolated Linux sandbox for that code, on a machine that you own.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
