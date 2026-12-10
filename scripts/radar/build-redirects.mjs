@@ -114,6 +114,12 @@ const headBlock = [...FIXED_HEADER, ...(googleLine ? [googleLine] : [])];
 const SITE_RULES = [
   '/sitemap.xml  /sitemap-index.xml  301',
   '',
+  '# Baidu Search Resource Platform ownership verification.',
+  '# Cloudflare Pages 308-redirects /xxx.html to /xxx by default, so the',
+  '# verifier would follow a redirect and fail. Trailing 200 = internal rewrite,',
+  '# same trick as the Google verification file above. Never delete this file.',
+  '/baidu_verify_codeva-z1MtAVIjvs.html  /baidu_verify_codeva-z1MtAVIjvs  200',
+  '',
   '# Renamed upstream repos: the old slug is still linked from external',
   '# references and SERPs. getsentry/sentry-mcp is the package name used at',
   '# probe time; registry stores the current getsentry/toolkit.',
