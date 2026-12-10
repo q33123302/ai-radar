@@ -1,0 +1,19 @@
+{
+ "slug": "fancyduck010--sing-mcp",
+ "lang": "ko",
+ "generated_at": "2026-12-10T09:15:46.685580+00:00",
+ "model": "manual-grounded",
+ "readme_sha": "554fe388d2b5",
+ "one_liner": "AI가 자기 목소리로 어떤 곡이든 커버하게 하는 MCP. 곡명을 말하면 노래하고 후렴을 먼저 보낸다",
+ "problem": "이게 없으면 AI는 음악 이야기는 해도 노래는 못 한다. 직접 하려면 곡 받기, 보이스 체인지, 후렴 편집을 거쳐야 한다.",
+ "features": [
+  "곡명이나 링크로 바로 노래",
+  "후렴 음성 먼저 전송",
+  "전체 MP3 저장 후 재생"
+ ],
+ "source_quote": "你在聊天里丢一个网易云链接，或者说「唱首晴天」，它自己去取歌、换声",
+ "quality": {
+  "grounded": true,
+  "review": "manual_after_llm_quote_miss"
+ }
+}

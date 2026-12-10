@@ -1,0 +1,19 @@
+{
+  "slug": "w1ccc--sap-data-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-10T09:15:34.488Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ae8b6001e9c6",
+  "one_liner": "AIアシスタントがSAP S/4HANAを読み取り専用で照会するMCPサーバー",
+  "problem": "これがなければ、1つの質問に答えるためにSAP GUIで何度もトランザクションコードを切り替えたり、認証とページングを自前で処理するRFC/ODataスクリプトを書いたりすることになる。",
+  "features": [
+    "読み取り専用ホワイトリスト",
+    "認証情報はローカルのみ",
+    "全呼び出しを監査ログに記録"
+  ],
+  "source_quote": "让 Claude 等 AI 助手只读查询 SAP S/4HANA 的 MCP 服务，RFC/BAPI、私有云 OData、公有云 API 都能接",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

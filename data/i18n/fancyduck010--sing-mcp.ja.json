@@ -1,0 +1,19 @@
+{
+ "slug": "fancyduck010--sing-mcp",
+ "lang": "ja",
+ "generated_at": "2026-12-10T09:15:46.685163+00:00",
+ "model": "manual-grounded",
+ "readme_sha": "554fe388d2b5",
+ "one_liner": "AI が自分の声でどんな曲もカバーできる MCP。曲名を言えば歌い、まずサビを返す",
+ "problem": "これがないと AI は曲の話はできても歌えない。手作業なら曲の取得・ボイスチェンジ・サビの切り出しが要る。",
+ "features": [
+  "曲名かリンクで即歌唱",
+  "先にサビの音声を返す",
+  "フル MP3 を保存して再生"
+ ],
+ "source_quote": "你在聊天里丢一个网易云链接，或者说「唱首晴天」，它自己去取歌、换声",
+ "quality": {
+  "grounded": true,
+  "review": "manual_after_llm_quote_miss"
+ }
+}

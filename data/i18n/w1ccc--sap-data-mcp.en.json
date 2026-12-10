@@ -1,0 +1,19 @@
+{
+  "slug": "w1ccc--sap-data-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-10T09:15:34.486Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ae8b6001e9c6",
+  "one_liner": "Read-only MCP servers that let AI assistants query SAP S/4HANA",
+  "problem": "Without it, answering one question means hopping across SAP GUI transaction codes, or writing your own RFC/OData scripts that handle auth and paging while carrying passwords.",
+  "features": [
+    "Read-only whitelist, no writes",
+    "Credentials stay in local .env",
+    "Every call logged for audit"
+  ],
+  "source_quote": "让 Claude 等 AI 助手只读查询 SAP S/4HANA 的 MCP 服务，RFC/BAPI、私有云 OData、公有云 API 都能接",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

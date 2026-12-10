@@ -1,0 +1,19 @@
+{
+ "slug": "fancyduck010--sing-mcp",
+ "lang": "en",
+ "generated_at": "2026-12-10T09:15:46.684769+00:00",
+ "model": "manual-grounded",
+ "readme_sha": "554fe388d2b5",
+ "one_liner": "MCP that makes your AI cover any song in its own voice, chorus first",
+ "problem": "Without it your AI can discuss music but never sing; covering by hand means sourcing the track, running a voice changer and cutting a chorus.",
+ "features": [
+  "Song by name or NetEase link",
+  "Chorus clip sent first",
+  "Full MP3 saved for replay"
+ ],
+ "source_quote": "你在聊天里丢一个网易云链接，或者说「唱首晴天」，它自己去取歌、换声",
+ "quality": {
+  "grounded": true,
+  "review": "manual_after_llm_quote_miss"
+ }
+}

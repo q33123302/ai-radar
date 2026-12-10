@@ -1,0 +1,19 @@
+{
+  "slug": "huangziyuan-general--dsh-novel-forge",
+  "lang": "ja",
+  "generated_at": "2026-12-10T09:14:01.543Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "30d3a11d31b4",
+  "one_liner": "AI長編小説の設定崩れをコードで防ぐガードレール。",
+  "problem": "60章まで書くと主人公の兄が存在しなくなり、三版直したどれが正しいか誰も覚えていない。モデルは混同を認めず、書くほど亀裂が広がる。",
+  "features": [
+    "細綱未承認なら執筆不可",
+    "同章の値変更を拒否",
+    "ゼロtokenの全書監査"
+  ],
+  "source_quote": "让 AI 写长篇，代码替你把关。",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

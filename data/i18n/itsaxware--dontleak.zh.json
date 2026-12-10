@@ -1,0 +1,19 @@
+{
+  "slug": "itsaxware--dontleak",
+  "lang": "zh",
+  "generated_at": "2026-12-10T09:14:23.041Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3fb445d993da",
+  "one_liner": "在提示词和本地文件到达云模型前拦截敏感数据。",
+  "problem": "没有它，个人数据、凭据和受限词可能随提示词或本地文件发送给云模型，造成泄露。",
+  "features": [
+    "检测并脱敏个人数据",
+    "屏蔽凭据与受限词",
+    "MCP 服务与自动钩子"
+  ],
+  "source_quote": "It detects, redacts, masks, or blocks personal data (PII), credentials, custom RE2 regex patterns, and restricted words before prompts or local files reach a cloud model.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

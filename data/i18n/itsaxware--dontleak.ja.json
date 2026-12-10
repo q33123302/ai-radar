@@ -1,0 +1,19 @@
+{
+  "slug": "itsaxware--dontleak",
+  "lang": "ja",
+  "generated_at": "2026-12-10T09:14:23.043Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3fb445d993da",
+  "one_liner": "クラウドモデルに機密データが届く前に止めるローカル優先フィルター。",
+  "problem": "これがないと、PII、認証情報、制限語がプロンプトやローカルファイル経由でクラウドモデルに送られる可能性があります。",
+  "features": [
+    "個人データを検出・秘匿",
+    "認証情報をマスク/遮断",
+    "MCP サーバーと自動フック"
+  ],
+  "source_quote": "It detects, redacts, masks, or blocks personal data (PII), credentials, custom RE2 regex patterns, and restricted words before prompts or local files reach a cloud model.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

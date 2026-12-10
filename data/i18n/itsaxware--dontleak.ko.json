@@ -1,0 +1,19 @@
+{
+  "slug": "itsaxware--dontleak",
+  "lang": "ko",
+  "generated_at": "2026-12-10T09:14:23.045Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3fb445d993da",
+  "one_liner": "클라우드 모델에 민감 데이터가 도달하기 전 차단하는 로컬 우선 필터.",
+  "problem": "이것이 없으면 PII, 자격 증명, 제한 단어가 프롬프트나 로컬 파일을 통해 클라우드 모델로 전송될 수 있습니다.",
+  "features": [
+    "PII 탐지 및 마스킹",
+    "자격 증명 마스킹/차단",
+    "MCP 서버와 자동 훅"
+  ],
+  "source_quote": "It detects, redacts, masks, or blocks personal data (PII), credentials, custom RE2 regex patterns, and restricted words before prompts or local files reach a cloud model.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

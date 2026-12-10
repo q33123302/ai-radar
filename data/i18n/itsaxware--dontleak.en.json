@@ -1,0 +1,19 @@
+{
+  "slug": "itsaxware--dontleak",
+  "lang": "en",
+  "generated_at": "2026-12-10T09:14:23.042Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "3fb445d993da",
+  "one_liner": "Local-first filter that keeps sensitive data out of cloud model prompts.",
+  "problem": "Without it, PII, credentials, custom RE2 patterns, and restricted words can reach cloud models through prompts or local files.",
+  "features": [
+    "Detects and redacts PII",
+    "Masks or blocks credentials",
+    "MCP server and agent hooks"
+  ],
+  "source_quote": "It detects, redacts, masks, or blocks personal data (PII), credentials, custom RE2 regex patterns, and restricted words before prompts or local files reach a cloud model.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

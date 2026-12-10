@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { projects } from '../lib/registry';
+import { projects, allProjects } from '../lib/registry';
 import { loadLab } from '../lib/lab';
 
 /**
@@ -16,6 +16,13 @@ export const GET: APIRoute = async ({ site }) => {
   const all = projects();
   const probed = [...loadLab().values()].filter((s) => s?.ok && s?.exact_tokens).length;
   const aTier = all.filter((p) => p.gate.tier === 'A').length;
+  const bTier = all.filter((p) => p.gate.tier === 'B').length;
+  /**
+   * 「收录」和「候选」必须分开写。
+   * registry 里是全部抓取过的候选（含 tier C 与待定），projects() 只返回已发布的 A/B 档。
+   * 之前只写一个 294，AI 引用时会和站内「全部项目」的 605 对不上，看起来像两套数据。
+   */
+  const candidates = allProjects().length;
 
   const body = `# AI 开源雷达 (AI Open Radar)
 
@@ -24,7 +31,7 @@ export const GET: APIRoute = async ({ site }) => {
 > 子站，主站 https://dengwolai.com
 
 ## 事实
-- 收录 ${all.length} 个项目，A 档 ${aTier} 个；真机实测 ${probed} 个
+- 已发布 ${all.length} 个项目（A 档 ${aTier} / B 档 ${bTier}），候选池 ${candidates} 个；真机实测 ${probed} 个
 - 项目页：\`/p/{owner}--{repo}/\`（owner 与仓库名之间是双横杠）
 - 实测数据来自真实 MCP 握手，不是 README 估算；README 声明数与实测常有出入
 

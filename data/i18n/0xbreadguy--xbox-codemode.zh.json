@@ -1,0 +1,19 @@
+{
+  "slug": "0xbreadguy--xbox-codemode",
+  "lang": "zh",
+  "generated_at": "2026-12-10T09:13:46.577Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f0adff55e06a",
+  "one_liner": "面向 Xbox/GDK 开发的 Code Mode MCP 服务器，仅两个工具。",
+  "problem": "没有它，763 个 PlayFab REST 接口只能逐个注册成工具，AI 代理还没写代码上下文就被占满。",
+  "features": [
+    "只暴露两个 MCP 工具",
+    "内置 763 个 PlayFab API",
+    "桥接 xbox CLI 与本地 GDK"
+  ],
+  "source_quote": "A local-first **Code Mode** MCP server (plus a bring-your-own Cloudflare Worker) that gives AI coding agents one compact interface to everything you need for Xbox and GDK development.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

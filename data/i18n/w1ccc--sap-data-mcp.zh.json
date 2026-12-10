@@ -1,0 +1,19 @@
+{
+  "slug": "w1ccc--sap-data-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-10T09:15:34.485Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "ae8b6001e9c6",
+  "one_liner": "给 AI 助手只读查询 SAP S/4HANA 的 MCP 服务",
+  "problem": "没有它，查一张订单要在 SAP GUI 里反复切换事务码；自己写脚本调 RFC 或 OData 还要处理认证和分页，脚本里常带着密码。",
+  "features": [
+    "只读白名单，改不了数据",
+    "凭证只留在本机 .env",
+    "每次调用写入审计日志"
+  ],
+  "source_quote": "让 Claude 等 AI 助手只读查询 SAP S/4HANA 的 MCP 服务，RFC/BAPI、私有云 OData、公有云 API 都能接",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

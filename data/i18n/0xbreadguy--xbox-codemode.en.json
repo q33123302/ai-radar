@@ -1,0 +1,19 @@
+{
+  "slug": "0xbreadguy--xbox-codemode",
+  "lang": "en",
+  "generated_at": "2026-12-10T09:13:46.578Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "f0adff55e06a",
+  "one_liner": "Code Mode MCP server giving AI agents one compact interface for Xbox/GDK dev.",
+  "problem": "Without it, all 763 PlayFab REST endpoints would have to be registered as separate tools, blowing past most context windows before the agent writes a line of code.",
+  "features": [
+    "Only two tools: search and execute",
+    "763 PlayFab REST APIs built in",
+    "xbox CLI and local GDK bridge"
+  ],
+  "source_quote": "A local-first **Code Mode** MCP server (plus a bring-your-own Cloudflare Worker) that gives AI coding agents one compact interface to everything you need for Xbox and GDK development.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}
