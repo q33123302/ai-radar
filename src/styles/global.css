@@ -22,6 +22,16 @@
   --bad: #C92A20;
   --ok: #127B60;
 
+  /* 语义别名：早期样式里引用了下面这些旧名字，而 :root 只定义了新名字，
+     导致 var() 落空 —— hover 背景变透明、.probe-card b 与 .site-foot 掉回继承色。
+     这里补成别名，让两套命名都能解析。
+     --ink / --ink2 就是 --fg / --muted 的旧称（见上面两行的注释）。 */
+  --ink: var(--fg);
+  --ink2: var(--muted);
+  --pink2: var(--accent-soft);
+  --mint2: #E3F5EF;        /* 浅绿底：.tier-b / .tk-hit / .budget.is-ok */
+  --mint-deep: var(--ok);  /* 深绿字，与 --mint2 同族 */
+
   --radius: 22px;
   --radius-sm: 14px;
   --shadow-card: 0 12px 30px -16px rgba(76, 46, 110, 0.22);
@@ -192,10 +202,14 @@ h2.sec { font-size: 18px; margin: 40px 0 16px; letter-spacing: -0.01em; }
 .card-head { display: flex; align-items: baseline; gap: 8px; }
 .card-title { font-weight: 600; font-size: 15px; word-break: break-word; }
 .card-owner { margin: -6px 0 0; font-size: 11px; color: var(--muted); }
-.card-sum { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+/* 卡片纵向撑满：
+   .card-sum 原来带 flex: 1，会把多余高度全吃进描述区 —— 同排里没有客户端标签
+   的卡片因此显得底部空洞。改成 footer 用 margin-top: auto 贴底，
+   描述区随内容高度，多余的空白均摊到标签与 footer 之间，同排视觉基线一致。 */
+.card-sum { margin: 0; font-size: 14px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; min-height: 22px; }
 .tags li { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
-.card-foot { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; flex-wrap: wrap; }
+.card-foot { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; flex-wrap: wrap; margin-top: auto; }
 .card-cta { margin-left: auto; color: var(--accent); }
 .metric.fresh { color: var(--accent); }
 .metric.warm { color: var(--warn); }
@@ -905,14 +919,31 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 }
 
 
-/* ── 移动端：单行横滑 + 整齐网格 ──
-   问题：.nav(7) + .clients-row(9) + .cats(8) 三个都 flex-wrap: wrap，
-   375px 屏上 .clients-row 折 4-5 行、.cats 折 3-4 行，整屏全是参差不齐的胶囊。
-   解法：前两个改单行横滑（不折行、加右缘渐隐提示可滑），
-        .cats 改 2 列等宽网格（8 个正好 4 行×2 列，左右对齐）。
+/* ── 移动端：导航换行 + 客户端胶囊横滑 + 整齐网格 ──
+   375px 实测过的两个问题：
+     1) .nav 原来和 .clients-row 一起 nowrap + overflow-x + 右缘渐隐，
+        结果「Token 计算器」被截成「Token 计」，最后一格「实测」整个在屏幕外，
+        用户看不出还能横滑 —— 导航是主入口，不能靠隐藏来省空间。改为换行，
+        6 个入口一次全可见。触控热区补到 34px 高。
+     2) .clients-row(9) 和 .cats(8) 若也 wrap，会折 4-5 行参差胶囊。
+        这两个保留「单行横滑 + 右缘渐隐」，.cats 改 2 列等宽网格。
    纯 CSS，不改 DOM 结构，所有 <a> 仍在 HTML 里 → 内链抓取不受影响。 */
 @media (max-width: 640px) {
-  .nav,
+  /* 导航：换行，去掉渐隐遮罩 */
+  .nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: 6px;
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .nav a {
+    padding: 7px 11px;
+    font-size: 0.85rem;
+  }
+
+  /* 客户端胶囊：保持单行横滑 */
   .clients-row {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -924,16 +955,12 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
     -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
     mask-image: linear-gradient(to right, #000 88%, transparent);
   }
-  .nav::-webkit-scrollbar,
   .clients-row::-webkit-scrollbar {
     display: none;
   }
-  .nav a,
   .client-pill {
     flex: 0 0 auto;
     white-space: nowrap;
-  }
-  .client-pill {
     padding: 6px 12px;
     font-size: 0.84rem;
   }
@@ -961,7 +988,13 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 /* ── 首页「最新真机实测」 ──
    全站最独有的内容（真实 initialize + tools/list），必须能在首页直接看到。 */
 .sec-more { font-size: 0.82rem; font-weight: 750; margin-left: 10px; color: var(--accent); white-space: nowrap; }
-.probe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+/* 固定 3 列，与下方「今日新收录」的 3 列网格对齐。
+   原来用 auto-fill + minmax(210px)，1280px 下变成 4~5 列，
+   6 张卡片的第 2 行只剩 1-2 张，右侧留半屏空白。 */
+.probe-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) {
+  .probe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .probe-card {
   display: flex;
   flex-direction: column;
@@ -974,13 +1007,45 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   transition: border-color .15s, transform .15s;
 }
 .probe-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-.probe-card b { font-size: 0.94rem; color: var(--ink); font-weight: 850; word-break: break-all; }
+/* 标题行：名字与「已实测」徽章同行，徽章不再绝对定位压住标题。
+   overflow-wrap: anywhere 让长仓库名只在必要时断，且优先在连字符处断
+   —— 原来的 word-break: break-all 会把 codebase-memory-mcp 拆成 ...-mc / p。 */
+.probe-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.probe-card b {
+  font-size: 0.94rem;
+  color: var(--ink);
+  font-weight: 850;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
 .probe-cat { font-size: 0.72rem; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; }
 .probe-metrics { font-size: 0.8rem; color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 640px) {
   .probe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .probe-card { padding: 10px 12px; }
+  .probe-card { padding: 9px 10px; gap: 2px; }
+  .probe-card b { font-size: 0.84rem; line-height: 1.3; }
+  .probe-badge { font-size: 0.62rem; padding: 1px 6px; }
+  .probe-cat { font-size: 0.66rem; }
+  .probe-metrics { font-size: 0.74rem; }
+}
+
+/* 375px 双列时每列标题可用宽度只剩约 80px —— 右侧「已实测」徽章 flex-shrink: 0
+   固定占位，esp32-iphone-agent / codebase-memory-mcp 会被压成 3 行。
+   缩字号解决不了（实测从 3 行降到 3 行），改为单列：宽度翻倍，长名字回到 1 行。 */
+@media (max-width: 480px) {
+  .probe-grid { grid-template-columns: minmax(0, 1fr); }
+  .probe-card { padding: 11px 13px; gap: 3px; }
+  .probe-card b { font-size: 0.92rem; line-height: 1.35; }
+  .probe-badge { font-size: 0.66rem; padding: 1px 7px; }
+  .probe-cat { font-size: 0.7rem; }
+  .probe-metrics { font-size: 0.78rem; }
 }
 
 
@@ -1046,14 +1111,11 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 
 
 /* ── 「已实测」徽章 ──
-   卡片单独被截图/转发时也能看出这是真机实测数据，不是估算。 */
-.probe-card {
-  position: relative;
-}
+   卡片单独被截图/转发时也能看出这是真机实测数据，不是估算。
+   改成 .probe-head 里的 flex 子项，不再绝对定位 —— 绝对定位要求标题右侧
+   永久留 56px，桌面端因此把 codebase-memory-mcp 挤成 ...-mc / p 两行。 */
 .probe-badge {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+  flex-shrink: 0;
   padding: 2px 8px;
   border-radius: 999px;
   background: #E8F5E9;
@@ -1063,9 +1125,6 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   letter-spacing: 0.02em;
   white-space: nowrap;
   border: 1px solid #C8E6C9;
-}
-.probe-card b {
-  padding-right: 56px; /* 给右上角徽章让位，长名字不压到它 */
 }
 
 
@@ -1162,5 +1221,23 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
 }
 
 /* 首页客户端药丸脚注：claude-code / codex / gemini-cli 的计数是推断值 */
-.client-pill .inferred { font-size: 0.7em; color: var(--pink-line); margin-left: 1px; }
+.client-pill .inferred { font-size: 0.7em; color: var(--muted); margin-left: 1px; }
 .clients-note { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--faint); }
+
+
+/* Lab page: external link to the GitHub benchmark repo.
+   Deliberately quiet -- it is a corroborating source, not the main CTA. */
+.lab-source {
+  margin: 14px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+.lab-source a {
+  color: #7b5ea7;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+.lab-source a:hover {
+  text-decoration-style: solid;
+}
