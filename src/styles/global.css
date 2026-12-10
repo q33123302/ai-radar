@@ -1160,3 +1160,7 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   line-height: 1.72;
   color: #5c5268;
 }
+
+/* 首页客户端药丸脚注：claude-code / codex / gemini-cli 的计数是推断值 */
+.client-pill .inferred { font-size: 0.7em; color: var(--pink-line); margin-left: 1px; }
+.clients-note { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--faint); }

@@ -100,10 +100,14 @@ export const UI: Record<
       desc: string;
       h1: string;
       lead: string;
-      todayFmt: (n: number, total: number, configs: number) => string;
+      todayFmt: (n: number, total: number, configs: number, probed: number) => string;
       topTitle: string;
       catTitle: string;
-    clientTitle: string;
+      clientTitle: string;
+      /** 虚拟客户端（claude-code / codex / gemini-cli）的计数是推断值，脚注必须说明 */
+      inferredNote: string;
+      /** 首页隐藏 other 分类，必须交代被隐藏的数量，否则分类合计对不上总数 */
+      otherNote: string;
       whyTitle: string;
       whyParas: string[];
       latestDaily: string;
@@ -167,9 +171,11 @@ export const UI: Record<
       desc: '每天自动发现新发布的 MCP Server、Agent Skill 与开源 AI 工具，附中文摘要、适用客户端标签、可复制的配置 JSON 与安全维护状态。',
       h1: '每日开源 AI 雷达',
       lead: '每天从 GitHub 公开数据里筛出新发布、真正能用的 MCP Server 与 AI 工具，配好配置 JSON 再发出来。',
-      todayFmt: (n, total, configs) => `今日新增 ${n} 个通过质量门槛，累计收录 ${total} 个（其中 ${configs} 个可直接复制配置）`,
+      todayFmt: (n, total, configs, probed) => `今日新增 ${n} 个通过质量门槛，已真机实测 ${probed} 个；累计收录 ${total} 个（其中 ${configs} 个可直接复制配置）`,
       topTitle: '今日新收录',
       catTitle: '按分类浏览', clientTitle: '按客户端找 MCP Server',
+      inferredNote: '* 按能力推断（能跑该客户端的配置格式），不是仓库自报标签',
+      otherNote: '另 {n} 个暂未归类，未在首页展示',
       whyTitle: '为什么这不是又一个 GitHub 列表',
       whyParas: [
         '大多数 MCP 目录站直接搬 GitHub 英文简介，你点进去还得自己翻 README 找配置。这里每条都经过四道门槛：README 完整、近期有提交、有可解析的配置块或安装命令、简介不是空壳——过不了的不会出现在列表里。',
@@ -237,9 +243,11 @@ export const UI: Record<
       desc: 'New MCP servers, agent skills and open-source AI tools discovered daily, each with a one-line summary, client tags, copy-ready config JSON and maintenance status.',
       h1: 'Daily Open-Source AI Radar',
       lead: 'Every day we scan public GitHub data for newly released MCP servers and AI tools that actually work, then ship the config JSON with them.',
-      todayFmt: (n, total, configs) => `${n} passed the quality gate today · ${total} curated (${configs} with a paste-ready config)`,
+      todayFmt: (n, total, configs, probed) => `${n} passed the quality gate today, ${probed} machine-probed · ${total} curated (${configs} with a paste-ready config)`,
       topTitle: 'Newly added today',
       catTitle: 'Browse by category', clientTitle: 'Find MCP Servers by client',
+      inferredNote: "* inferred from capability (can consume that client's config), not a repo-declared tag",
+      otherNote: '{n} more are uncategorized and not shown here',
       whyTitle: 'Why this is not another GitHub list',
       whyParas: [
         'Most MCP directories copy the English GitHub blurb and leave you to dig through the README for config. Every entry here passes four gates: complete README, recent commits, a parseable config block **or** install command, and a description that is not an empty shell. Fail any and it never reaches the list.',
@@ -307,9 +315,11 @@ export const UI: Record<
       desc: '新着の MCP サーバー、Agent Skill、オープンソース AI ツールを毎日自動収集。日本語の要約、対応クライアント、コピー可能な設定 JSON、メンテナンス状況を掲載します。',
       h1: '毎日のオープンソース AI レーダー',
       lead: 'GitHub の公開データから、実際に使える新着 MCP サーバーと AI ツールを毎日選別し、設定 JSON と一緒に公開しています。',
-      todayFmt: (n, total, configs) => `本日 ${n} 件が品質基準を通過・累計 ${total} 件（うち ${configs} 件は設定をそのまま貼れます）`,
+      todayFmt: (n, total, configs, probed) => `本日 ${n} 件が品質基準を通過（${probed} 件は実機検証済み）・累計 ${total} 件（うち ${configs} 件は設定をそのまま貼れます）`,
       topTitle: '本日の新規追加',
       catTitle: 'カテゴリから探す', clientTitle: 'クライアント別に MCP Server を探す',
+      inferredNote: '* は能力からの推定（そのクライアントの設定形式に対応）で、リポジトリの自己申告タグではない',
+      otherNote: '残り {n} 件は未分類のためトップには表示していません',
       whyTitle: 'よくある GitHub リストとの違い',
       whyParas: [
         '多くの MCP ディレクトリは英語の GitHub 説明文をそのまま載せるだけで、設定は README を自分で探す必要があります。当サイトは 4 つの基準（README が十分、最近のコミットあり、設定ブロックまたはインストールコマンドを抽出可能、説明が空でない）をすべて満たしたものだけを掲載します。',
@@ -377,9 +387,11 @@ export const UI: Record<
       desc: '새로 공개된 MCP 서버, Agent Skill, 오픈소스 AI 도구를 매일 자동 수집합니다. 한국어 요약, 지원 클라이언트, 복사 가능한 설정 JSON, 유지보수 상태를 함께 제공합니다.',
       h1: '매일 업데이트되는 오픈소스 AI 레이더',
       lead: 'GitHub 공개 데이터에서 실제로 쓸 수 있는 신규 MCP 서버와 AI 도구를 매일 선별해 설정 JSON과 함께 올립니다.',
-      todayFmt: (n, total, configs) => `오늘 ${n}개가 품질 기준을 통과 · 누적 ${total}개 (${configs}개는 설정 바로 붙여넣기 가능)`,
+      todayFmt: (n, total, configs, probed) => `오늘 ${n}개가 품질 기준 통과(${probed}개 실측 완료) · 누적 ${total}개 (${configs}개는 설정 바로 붙여넣기 가능)`,
       topTitle: '오늘 새로 추가',
       catTitle: '카테고리별 보기', clientTitle: '클라이언트별 MCP Server 찾기',
+      inferredNote: '* 는 능력 기반 추정(해당 클라이언트 설정 형식을 지원)이며 저장소가 직접 표기한 태그가 아님',
+      otherNote: '나머지 {n}개는 미분류로 홈에 표시하지 않습니다',
       whyTitle: '또 하나의 GitHub 목록이 아닌 이유',
       whyParas: [
         '대부분의 MCP 디렉터리는 영어 GitHub 소개문만 그대로 옮겨 두고, 설정은 README에서 직접 찾아야 합니다. 이 사이트는 네 가지 기준(README 충실, 최근 커밋 존재, 설정 블록 또는 설치 명령 추출 가능, 설명이 빈 껍데기가 아님)을 모두 통과한 항목만 게재합니다.',

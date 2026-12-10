@@ -2,8 +2,8 @@
 /** 首页视图：四语共用，靠 lang 决定文案与链接。 */
 import { ui, langPrefix, catHref, dailyHref, clientHref, categoryLabel, type Lang } from '../i18n/site';
 import { clientLabel } from '../lib/seo';
-import { projects, byCategory, dailyDates, daily, localized, rankScore, isTrueMcp, hasConfig, allClients, clientProjects } from '../lib/registry';
-import { loadLab } from '../lib/lab';
+import { projects, byCategory, dailyDates, daily, localized, rankScore, isTrueMcp, hasConfig, allClients, clientProjects, VIRTUAL_CLIENTS } from '../lib/registry';
+import { loadLab, todayProbedCount } from '../lib/lab';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props { lang: Lang }
@@ -80,7 +80,7 @@ const top = (today.length ? today : all)
 <section class="hero">
   <h1>{t.home.h1}</h1>
   <p class="lead">{t.home.lead}</p>
-  <p class="counter">{t.home.todayFmt(todayAdded, all.length, withConfigCount)}</p>
+  <p class="counter">{t.home.todayFmt(todayAdded, all.length, withConfigCount, todayProbedCount())}</p>
 </section>
 
 {/*
@@ -147,14 +147,21 @@ const top = (today.length ? today : all)
   <div class="clients-row">
     {allClients().map((client) => {
       const n = clientProjects(client).length;
+      /**
+       * 三个虚拟客户端的数字是按能力推断的（union / 传输方式），
+       * 与 cursor、claude-desktop 这些自报标签不同口径。
+       * 并排显示时读者会拿 282 和 204 比大小，所以必须打星并给脚注。
+       */
+      const inferred = (VIRTUAL_CLIENTS as readonly string[]).includes(client);
       return (
         <a class="client-pill" href={clientHref(client, lang)}>
-          <b>{clientLabel(client)}</b>
+          <b>{clientLabel(client)}{inferred && <sup class="inferred">*</sup>}</b>
           <span class="n">{n}</span>
         </a>
       );
     })}
   </div>
+  <p class="clients-note">{t.home.inferredNote}</p>
 </section>
 
 <section>
@@ -173,6 +180,10 @@ const top = (today.length ? today : all)
         </a>
       ))}
   </div>
+  {/* other 被隐藏，这里交代数量：否则读者把分类相加，会发现比总数少一截 */}
+  {(cats.get('other')?.length ?? 0) > 0 && (
+    <p class="clients-note">{t.home.otherNote.replace('{n}', String(cats.get('other')!.length))}</p>
+  )}
 </section>
 
 {/*

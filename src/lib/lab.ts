@@ -78,3 +78,18 @@ export function loadLab(): Map<string, LabSample> {
 export function hasProbe(slug: string): boolean {
   return fs.existsSync(path.join(process.cwd(), 'data', 'lab', `${slug}.json`));
 }
+
+/**
+ * 今日完成真机握手的项目数。
+ *
+ * 与 /lab/ 页面的「今日新测」同源（data/lab.json 的 todayProbed），
+ * 首页统计行直接引用它 —— 两个页面各算一套必然对不上，这正是读者误读的来源。
+ */
+export function todayProbedCount(): number {
+  try {
+    const f = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'lab.json'), 'utf8'));
+    return Array.isArray(f?.todayProbed) ? f.todayProbed.length : 0;
+  } catch {
+    return 0;
+  }
+}
