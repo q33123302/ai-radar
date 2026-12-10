@@ -1,6 +1,14 @@
+# Cloudflare Pages response headers.
+#
+# Matching: the most specific path pattern wins, so /_astro/* keeps its
+# immutable policy instead of being overridden by /*.
+# Only trailing * and :placeholder are supported -- no mid-path wildcards.
+
+# Hashed build assets: URL changes when content changes, safe to cache forever.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Data-driven files, regenerated daily. One hour is enough.
 /sitemap-*.xml
   Cache-Control: public, max-age=3600
 
@@ -10,3 +18,30 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+  # HSTS: one year, include subdomains. The site is HTTPS-only behind
+  # Cloudflare, so this is safe. No preload -- joining the browser preload
+  # list is effectively irreversible for months; revisit after stability.
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+  # Block third-party framing (clickjacking).
+  X-Frame-Options: SAMEORIGIN
+
+  # The site uses none of these APIs; deny them explicitly.
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+
+  # HTML edge caching. Browsers keep it 10 minutes (content changes daily,
+  # longer would show stale data to returning readers). The edge keeps it
+  # an hour plus a day of stale-while-revalidate: after expiry the stale
+  # copy is served while revalidating in the background, so no visitor waits.
+  # Cloudflare Pages replaces deployments atomically and purges on its own,
+  # so nothing stale lingers.
+  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+
+  # CSP starts as Report-Only: observe for a week, then promote to enforcing.
+  # Three deliberate relaxations, each a real usage in the build output:
+  #   'unsafe-inline'        - Astro inlines JSON-LD (FAQPage / SoftwareSourceCode)
+  #                            and a small anti-FOUC style block
+  #   cloudflareinsights.com - the Web Analytics beacon Cloudflare injects
+  #   data:                  - inline icons and fonts
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
