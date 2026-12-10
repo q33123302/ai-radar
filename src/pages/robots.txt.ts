@@ -22,7 +22,13 @@ export const GET: APIRoute = async ({ site }) => {
 # 检索型 AI 爬虫放行；纯训练爬虫禁止（不影响搜索收录）
 # llms.txt: ${origin}/llms.txt
 
+# Google / Bing 读索引型；百度不认索引型（"索引型不予处理"），
+# 必须把 4 个具体 sitemap 也列出来，否则百度拿不到任何 URL 清单。
 Sitemap: ${origin}/sitemap-index.xml
+Sitemap: ${origin}/sitemap-zh.xml
+Sitemap: ${origin}/sitemap-en.xml
+Sitemap: ${origin}/sitemap-ja.xml
+Sitemap: ${origin}/sitemap-ko.xml
 
 User-agent: *
 Allow: /
