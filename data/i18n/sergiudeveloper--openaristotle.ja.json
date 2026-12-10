@@ -1,0 +1,19 @@
+{
+  "slug": "sergiudeveloper--openaristotle",
+  "lang": "ja",
+  "generated_at": "2026-12-10T14:28:06.829Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "744f448d2609fe29867a725e6b436085057cd474",
+  "one_liner": "論理エンジンが記号化した事実から検証可能な答えを導出",
+  "problem": "検索は断片を返し、言語モデルは推測を返すだけ。それがなければ、AIの答えを検証も出典追跡もできない。",
+  "features": [
+    "論理エンジンで推論",
+    "記事をまたぐ多段推論",
+    "根拠の事実を提示"
+  ],
+  "source_quote": "This returns what follows from the facts, every time, or nothing.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

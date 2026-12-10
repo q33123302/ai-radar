@@ -1,15 +1,15 @@
 {
   "slug": "jayspiffy--gameassetstudio",
   "lang": "zh",
-  "generated_at": "2026-12-09T06:29:30.325Z",
+  "generated_at": "2026-12-10T14:25:36.299Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "03a2532c790c42299cd39d3a68d5ffd7cb8b631c",
-  "one_liner": "在本地 GPU 上生成 2D 精灵、动画与瓦片并导出到引擎的资产工作室",
-  "problem": "没有它，AI 生成的美术只停留在原始方形 PNG，动画、切图、瓦片与引擎导出都得手工拼接。",
+  "readme_sha": "9485acda96aa548473e724ed903f18e77e2b24b2",
+  "one_liner": "本地GPU生成2D角色精灵与动画并直出游戏引擎",
+  "problem": "多数AI游戏美术脚本只停留在生成方形PNG，切片、动画制作与引擎导出仍需大量手工处理。",
   "features": [
-    "文生精灵与 4/8 向转身",
-    "Wan 2.2 动画与 2D 骨骼绑定",
-    "47 格自动瓦片与法线光照"
+    "本地生成角色与精灵动画",
+    "4/8向动画与47格自动瓦片",
+    "Godot 4实时同步与MCP工具"
   ],
   "source_quote": "Generate a character, turn it into animated sprites, and export it straight to Godot 4 or Unity — 100% locally on your own GPU (MIT license, zero subscriptions).",
   "quality": {

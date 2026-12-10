@@ -1,15 +1,15 @@
 {
   "slug": "mobile-next--mobile-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-09T15:03:03.432Z",
+  "generated_at": "2026-12-10T14:24:36.680Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "2212a07deded512318e199c8c7816fa2142f1bdf",
-  "one_liner": "AI 에이전트가 iOS·Android 앱과 기기를 조작하는 MCP 서버",
-  "problem": "이것이 없으면 iOS와 Android 각각의 자동화 지식이 필요하며, 시뮬레이터·에뮬레이터·실기기의 네이티브 앱을 에이전트가 직접 다루기 어렵다.",
+  "readme_sha": "69fb46c0fd1d090335851c334cba90834d30dd38",
+  "one_liner": "AI 에이전트가 iOS/Android 앱과 기기를 제어하는 MCP 서버",
+  "problem": "이것이 없으면 AI 에이전트가 iOS와 Android 네이티브 앱을 시뮬레이터, 에뮬레이터, 실제 기기에서 하나의 플랫폼 독립 인터페이스로 자동화하기 어렵고 플랫폼별 지식이 필요하다.",
   "features": [
-    "접근성 트리 스냅샷 우선",
-    "iOS·Android 단일 API",
-    "플랫폼 전문 지식 불필요"
+    "접근성 트리 기반 구동",
+    "두 플랫폼 공통 API",
+    "시뮬레이터·실기기 지원"
   ],
   "source_quote": "This server allows Agents and LLMs to interact with native iOS/Android applications and devices through structured accessibility snapshots or coordinate-based taps based on screenshots.",
   "quality": {

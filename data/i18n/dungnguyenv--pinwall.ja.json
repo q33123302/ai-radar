@@ -1,15 +1,15 @@
 {
   "slug": "dungnguyenv--pinwall",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:27:05.016Z",
+  "generated_at": "2026-12-10T14:28:01.754Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a2c9df773b4ee5a7add8b456af145022dae59699",
-  "one_liner": "AI エージェントが作るページの自前運用レビューウォール",
-  "problem": "これがないと、エージェントが作ったページはチャットやアカウントに散らばり、フィードバックはスクリーンショットと長文になり、どのバージョンへの指摘か分からない。",
+  "readme_sha": "e45b5d9011e5beddbe75e517c83dff956a8e5e04",
+  "one_liner": "AIエージェントが作るページの自ホスト型レビューウォール",
+  "problem": "エージェントが作ったページはチャットに散らばり、フィードバックはスクショと長文に。どの版への指摘かも分からない。",
   "features": [
-    "コメントを位置に固定",
-    "番号付きで不変のバージョン",
-    "MCP でエージェントが読む"
+    "ページ上の位置にコメント固定",
+    "公開ごとに番号付きバージョン",
+    "バージョン比較とライブ更新"
   ],
   "source_quote": "The self-hosted review wall for the pages your AI agents build.",
   "quality": {

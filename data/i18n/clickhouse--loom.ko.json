@@ -1,15 +1,15 @@
 {
   "slug": "clickhouse--loom",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:35:01.139Z",
+  "generated_at": "2026-12-10T14:25:27.268Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "88e56591d6257e2f61690e21daa05876a4393965",
-  "one_liner": "코드에 연결된 코딩 에이전트용 장기 기억.",
-  "problem": "에이전트는 세션의 교훈을 다음으로 가져가지 못하고, 코드와 분리된 메모는 이름 변경이나 재작성 후에도 낡은 채 남습니다.",
+  "readme_sha": "360a7feefd0389b3270a3bc98877848fb0e6563c",
+  "one_liner": "코드에 연결된 장기 기억을 코딩 에이전트에 제공.",
+  "problem": "없으면 코딩 에이전트가 한 세션의 교훈을 다음으로 이어가지 못하고, 코드와 분리된 메모는 함수 이름 변경이나 재작성 시 낡는다.",
   "features": [
-    "코드 인덱스",
-    "기억을 코드에 연결",
-    "편집 전 교훈 표시"
+    "코드 인덱스와 변경 영향",
+    "교훈을 파일·심볼에 연결",
+    "셀프 호스팅 MCP 서버"
   ],
   "source_quote": "Memory linked to your code, for coding agents.",
   "quality": {

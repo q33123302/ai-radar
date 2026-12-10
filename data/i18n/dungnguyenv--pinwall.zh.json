@@ -1,15 +1,15 @@
 {
   "slug": "dungnguyenv--pinwall",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:27:05.014Z",
+  "generated_at": "2026-12-10T14:28:01.753Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a2c9df773b4ee5a7add8b456af145022dae59699",
-  "one_liner": "为 AI 代理生成的网页提供自托管评审墙",
-  "problem": "没有它，代理产出的页面散落在聊天和账号里，反馈只能靠截图与长消息，也分不清评论对应哪个版本。",
+  "readme_sha": "e45b5d9011e5beddbe75e517c83dff956a8e5e04",
+  "one_liner": "为 AI 智能体生成的页面提供自托管评审墙",
+  "problem": "智能体做的页面散落在各个对话里，反馈只能靠截图和长消息，也没人说得清意见对应哪一版。",
   "features": [
     "评论钉在页面具体位置",
-    "每次发布生成固定版本",
-    "代理经 MCP 读取反馈"
+    "每次发布都是编号版本",
+    "对比版本并实时更新"
   ],
   "source_quote": "The self-hosted review wall for the pages your AI agents build.",
   "quality": {

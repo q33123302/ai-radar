@@ -1,15 +1,15 @@
 {
   "slug": "neumyor--openswarm",
   "lang": "ko",
-  "generated_at": "2026-12-08T07:21:26.507Z",
+  "generated_at": "2026-12-10T14:26:34.760Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ab1c981349c9b21ab5887f6f077342311e03b4cb",
-  "one_liner": "서로 다른 harness의 AI 에이전트를 한 팀으로 묶는 협업 레이어",
-  "problem": "없으면 각 harness의 에이전트 팀이 자기 harness 안에만 머물러, Claude Code와 DeepSeek Harness 에이전트가 같은 팀에서 일할 수 없다.",
+  "readme_sha": "aa014142fbb683b8d9eabddbc672cba750f5fb7c",
+  "one_liner": "여러 하네스의 AI 에이전트를 한 팀으로 묶는 협업 레이어",
+  "problem": "각 하네스가 자체 스웜을 따로 만들기 때문에 팀이 해당 하네스 안에 갇힌다. Claude Code 에이전트와 DeepSeek Harness 에이전트는 같은 팀에서 일할 수 없다.",
   "features": [
-    "하나의 팀 규칙",
+    "하나의 팀 규칙 세트",
     "네 가지 공유 도구",
-    "모든 MCP 클라이언트 지원"
+    "모든 MCP 클라이언트 참여"
   ],
   "source_quote": "so agents from Claude Code, Codex, DeepSeek Harness, the Antigravity CLI and any MCP client can work as one team.",
   "quality": {

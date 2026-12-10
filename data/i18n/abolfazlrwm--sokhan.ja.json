@@ -1,17 +1,17 @@
 {
   "slug": "abolfazlrwm--sokhan",
   "lang": "ja",
-  "generated_at": "2026-12-10T04:35:20.706Z",
+  "generated_at": "2026-12-10T14:27:42.814Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ae0463bea53b5a25775afd0dd6a2e67c7e2fe1e7",
-  "one_liner": "ペルシャ語音声をブラウザまたは自前サーバーで文字起こし",
-  "problem": "これがないと、ペルシャ語の音声メッセージは手作業で書き起こすしかなく、長い録音を検索したり字幕にしたりできない。",
+  "readme_sha": "896762e26b68a85d47ab86df87750502d8708001",
+  "one_liner": "ペルシア語音声をブラウザまたはセルフホストで文字起こし。",
+  "problem": "なければ、ペルシア語の音声メッセージを手作業で文字起こしし、検索や字幕作成が困難になる。",
   "features": [
-    "ブラウザ内で変換、音声は送信なし",
-    "自前サーバーで検索可能な記録と API",
-    "TXT/SRT 字幕を書き出し"
+    "ブラウザ内で文字起こし",
+    "検索可能な自前保管",
+    "字幕出力とAPI"
   ],
-  "source_quote": "Turn Persian speech into text on your own device.",
+  "source_quote": "Try a voice message in the browser without sending the recording to a server, or self-host a searchable archive with subtitles and an API.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

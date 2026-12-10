@@ -1,15 +1,15 @@
 {
   "slug": "wasabihu--sessfork",
   "lang": "en",
-  "generated_at": "2026-12-10T04:35:02.221Z",
+  "generated_at": "2026-12-10T14:27:31.289Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "22761a5ee06327a9bb8786a79ca9b80f9c065681",
-  "one_liner": "Fork live Chrome auth into headless AI agent browsers",
-  "problem": "When AI agents connect directly to your main Chrome to reuse logged-in sessions, they hijack the active window, switch tabs, and break your flow.",
+  "readme_sha": "6eda2b78c305f65510d4b31046aaa64bb884d8f8",
+  "one_liner": "Fork live Chrome auth into headless AI browsers without focus theft",
+  "problem": "AI coding agents that connect directly to main Chrome hijack the active window, switch tabs, and break your flow.",
   "features": [
-    "Zero window focus theft",
-    "Zero runtime dependencies",
-    "Wires a silent Playwright MCP server"
+    "Snapshot Cookies + LocalStorage",
+    "Write Playwright storageState file",
+    "Wire Playwright MCP into AI agents"
   ],
   "source_quote": "Fork live Chrome auth sessions (Cookies + LocalStorage) into headless AI agent browsers — zero window focus theft, zero runtime dependencies.",
   "quality": {

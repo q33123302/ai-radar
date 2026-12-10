@@ -1,15 +1,15 @@
 {
   "slug": "neumyor--openswarm",
   "lang": "zh",
-  "generated_at": "2026-12-08T07:21:26.507Z",
+  "generated_at": "2026-12-10T14:26:34.759Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ab1c981349c9b21ab5887f6f077342311e03b4cb",
-  "one_liner": "为不同 harness 的 AI 编码代理提供协作层，让它们组成一个团队",
-  "problem": "没有它，每个 harness 的代理团队只能困在自己家里，Claude Code 的代理与 DeepSeek Harness 的代理无法同队协作。",
+  "readme_sha": "aa014142fbb683b8d9eabddbc672cba750f5fb7c",
+  "one_liner": "为不同 AI 编码代理提供统一协作层，让它们像一支团队工作",
+  "problem": "每个 harness 各自实现团队协作，团队被困在自己的 harness 内。Claude Code 的代理与 DeepSeek Harness 的代理无法进入同一支团队。",
   "features": [
-    "一套团队规则",
-    "四个共享工具",
-    "任意 MCP 客户端可接入"
+    "一套团队规则加四个共享工具",
+    "任意 MCP 客户端均可接入",
+    "协调者拆分任务、评审者检查"
   ],
   "source_quote": "so agents from Claude Code, Codex, DeepSeek Harness, the Antigravity CLI and any MCP client can work as one team.",
   "quality": {

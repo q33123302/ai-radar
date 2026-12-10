@@ -1,17 +1,17 @@
 {
   "slug": "flymuxdotdev--suno2api-go",
   "lang": "en",
-  "generated_at": "2026-12-09T15:04:13.287Z",
+  "generated_at": "2026-12-10T14:26:11.253Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0637d5a3d5b117ceeae41ca50868d8d52e8c121a",
-  "one_liner": "Self-hosted multi-account Suno API gateway with one unified endpoint",
-  "problem": "Without it, you would have to manage session refresh, credit tracking, and failover across many Suno accounts and adapt to upstream APIs yourself.",
+  "readme_sha": "fa2334bcf148b7364f3e73f3319a4dac75a56286",
+  "one_liner": "Self-hosted multi-account Suno API gateway with a unified /v0/ async API",
+  "problem": "Without it, clients must manage multiple Suno accounts, session refresh and scheduling themselves instead of calling one stable API.",
   "features": [
-    "Multi-account pool & JWT refresh",
-    "Proxy binding & failover",
+    "Upstream account pool",
+    "Scheduling & failover",
     "Unified /v0/ async REST API"
   ],
-  "source_quote": "Suno2API is a self-hosted, multi-replica API gateway for Suno.",
+  "source_quote": "Clients call a single stable, `/v0/`-style unified async REST API using gateway-issued API keys, while the server centrally manages upstream Suno accounts, session refresh, credit tracking, account scheduling, failover, asynchronous media ingestion to object storage, and voice cloning portability.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

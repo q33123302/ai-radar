@@ -1,15 +1,15 @@
 {
   "slug": "mobile-next--mobile-mcp",
   "lang": "en",
-  "generated_at": "2026-12-09T15:03:03.432Z",
+  "generated_at": "2026-12-10T14:24:36.679Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "2212a07deded512318e199c8c7816fa2142f1bdf",
-  "one_liner": "MCP server that lets AI agents drive native iOS and Android apps and devices",
-  "problem": "Without it, agents need separate iOS and Android automation knowledge and cannot easily drive native apps on simulators, emulators, or real devices.",
+  "readme_sha": "69fb46c0fd1d090335851c334cba90834d30dd38",
+  "one_liner": "MCP server that lets AI agents drive iOS and Android apps and devices",
+  "problem": "Without it, AI agents cannot automate native iOS and Android apps across simulators, emulators and real devices through one platform-agnostic interface without per-platform expertise.",
   "features": [
-    "Accessibility-snapshot-first interaction",
+    "Accessibility-tree driven",
     "One API for iOS and Android",
-    "No platform-specific expertise"
+    "Simulators, emulators, real devices"
   ],
   "source_quote": "This server allows Agents and LLMs to interact with native iOS/Android applications and devices through structured accessibility snapshots or coordinate-based taps based on screenshots.",
   "quality": {

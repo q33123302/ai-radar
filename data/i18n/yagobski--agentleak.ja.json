@@ -1,0 +1,19 @@
+{
+  "slug": "yagobski--agentleak",
+  "lang": "ja",
+  "generated_at": "2026-12-10T14:26:00.625Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d86da9ce24bf2c74cdb4d528076e61b5a8502573",
+  "one_liner": "LLM エージェントの実行全体から個人データや秘密の漏えいを検出する",
+  "problem": "最終回答だけを検査すると、共有メモリやログ行、エージェント間メッセージに漏れたデータを出力フィルターは見逃す。",
+  "features": [
+    "実行トレース全体をチャネル別に監査",
+    "決定的な AgentRisk リスク指数",
+    "ローカル実行と CI ゲート"
+  ],
+  "source_quote": "Privacy testing for LLM agents and multi-agent systems",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

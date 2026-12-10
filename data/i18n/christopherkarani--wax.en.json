@@ -1,0 +1,19 @@
+{
+  "slug": "christopherkarani--wax",
+  "lang": "en",
+  "generated_at": "2026-12-10T14:25:07.900Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d1a2e02e6d58788c4e69242a9df62bc4126ece26",
+  "one_liner": "Local shared memory file for multiple AI agents.",
+  "problem": "Chat memory dies with the session, and different agents cannot share the same context. Wax keeps a searchable memory file on disk instead of a hosted vector DB.",
+  "features": [
+    "One .wax memory file",
+    "Shared by multiple agents",
+    "Searchable memory on disk"
+  ],
+  "source_quote": "Wax is a **shared memory file** for agents and on-device models.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

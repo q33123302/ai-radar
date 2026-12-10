@@ -1,17 +1,17 @@
 {
   "slug": "abolfazlrwm--sokhan",
   "lang": "ko",
-  "generated_at": "2026-12-10T04:35:20.706Z",
+  "generated_at": "2026-12-10T14:27:42.814Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ae0463bea53b5a25775afd0dd6a2e67c7e2fe1e7",
-  "one_liner": "페르시아어 음성을 브라우저나 자체 서버에서 텍스트로 변환",
-  "problem": "이것이 없으면 페르시아어 음성 메시지를 직접 받아써야 하고, 긴 녹음을 검색하거나 자막으로 만들 수 없다.",
+  "readme_sha": "896762e26b68a85d47ab86df87750502d8708001",
+  "one_liner": "페르시아어 음성을 브라우저나 셀프 호스팅 서버에서 텍스트로 변환.",
+  "problem": "없으면 페르시아어 음성 메시지를 수작업으로 받아써야 하고, 검색이나 자막 생성이 어렵다.",
   "features": [
-    "브라우저에서 변환, 오디오 미전송",
-    "자체 서버에서 검색 가능한 기록과 API",
-    "TXT/SRT 자막 내보내기"
+    "브라우저 내 텍스트 변환",
+    "검색 가능한 자체 보관",
+    "자막 내보내기와 API"
   ],
-  "source_quote": "Turn Persian speech into text on your own device.",
+  "source_quote": "Try a voice message in the browser without sending the recording to a server, or self-host a searchable archive with subtitles and an API.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

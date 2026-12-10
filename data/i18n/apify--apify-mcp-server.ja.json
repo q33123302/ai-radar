@@ -1,15 +1,15 @@
 {
   "slug": "apify--apify-mcp-server",
   "lang": "ja",
-  "generated_at": "2026-12-09T15:03:05.406Z",
+  "generated_at": "2026-12-10T14:24:23.788Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "a68aa3ee54523ac9c6deeb90e9d36236c6af26c3",
-  "one_liner": "AIエージェントをApify Storeの多数ツールにMCPで接続",
-  "problem": "ない場合、サイトごとに別のMCPサーバーが必要で、Actorの検索・実行・結果読み取りを一つの接続で行えません。",
+  "readme_sha": "59fc2e7408d183a3bce5addf3e76d53d6699d5ad",
+  "one_liner": "AIエージェントに数千の既製Actor経由でWebスクレイピングとデータ抽出を提供",
+  "problem": "これがないと、エージェントはサイトごとに個別のMCPサーバーが必要になり、既製のスクレーパーや自動化ツールを使えない。",
   "features": [
-    "数千の既製Actorを利用",
-    "Web取得とブラウザ自動化",
-    "OAuthとstdioに対応"
+    "Apify Storeの数千のActor",
+    "検索・料金確認・実行・読取",
+    "OAuthかstdioで接続"
   ],
   "source_quote": "One connection to the Apify MCP server gives your agent thousands of tools to choose from, for jobs like web fetch, SERP monitoring, lead generation and enrichment, and pulling data from e-commerce sites and social media.",
   "quality": {

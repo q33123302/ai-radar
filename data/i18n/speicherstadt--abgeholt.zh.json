@@ -1,17 +1,17 @@
 {
   "slug": "speicherstadt--abgeholt",
   "lang": "zh",
-  "generated_at": "2026-12-09T15:06:00.023Z",
+  "generated_at": "2026-12-10T14:27:49.571Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "070e3a91f9e34c07f3b879e068a0c8cce8989d3d",
-  "one_liner": "自动从各在线门户抓取发票并转发到记账或归档",
-  "problem": "每月要在二十个不同门户分别登录，逐个找到并下载发票。没有它，只能手动跑完这场门户马拉松。",
+  "readme_sha": "a93e93ab9abc7f25e9e4989d838f297934835b61",
+  "one_liner": "自动从各在线门户抓取发票，并转发到记账或归档工具",
+  "problem": "每月要登录二十个门户，在各自的账单菜单里手动下载发票。没有它，凭证只能靠人工奔波收集，还散落各处。",
   "features": [
-    "API 或无头浏览器抓取",
-    "凭据本地加密保存",
-    "Webhook 转发到归档"
+    "API 或浏览器配方抓取发票",
+    "凭据加密存于本地数据目录",
+    "REST API、MCP 与文件 webhook 转发"
   ],
-  "source_quote": "Abgeholt fetches your invoices from online portals, from Amazon to your mobile provider, and hands them on,",
+  "source_quote": "No more portal marathon at the end of the month.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

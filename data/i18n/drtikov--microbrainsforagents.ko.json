@@ -1,17 +1,17 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "ko",
-  "generated_at": "2026-12-10T04:35:08.749Z",
+  "generated_at": "2026-12-10T14:26:52.393Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b29e86bbc962d00f9800d25a0b3cc7fef9ff1e27",
-  "one_liner": "LLM 코딩 에이전트용 실행 전 정책 게이트 및 도구 라우터",
-  "problem": "없으면 에이전트가 파괴적 명령, 비밀 유출, 구문 오류 재시도를 실행해 토큰과 턴을 낭비할 수 있습니다.",
+  "readme_sha": "31469789e1964b8b37e5909cda369d80b05e70db",
+  "one_liner": "AI 코딩 에이전트의 도구 실행 전 결정론적 정책 게이트",
+  "problem": "이것이 없으면 에이전트가 파괴적 명령이나 비밀 유출을 실행해 값비싼 재시도 루프가 발생한다.",
   "features": [
-    "다국어 AST 스캔",
-    "Shell 명령 검사",
-    "로컬 위험 작업 차단"
+    "실행 전 로컬에서 차단",
+    "다국어 AST 검사",
+    "모호한 작업은 사람에게 확인"
   ],
-  "source_quote": "By analyzing diffs via polyglot AST and structural scanners (Python, JS/TS, Go, Rust, SQL, Terraform, Dockerfile), checking supply-chain deferred execution targets, and tokenizing shell commands via wrapper-aware inspection before execution, it intercepts syntax errors, destructive commands, and secret exfiltration locally on CPU—saving expensive multi-turn error recovery loops and prompt tokens.",
+  "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

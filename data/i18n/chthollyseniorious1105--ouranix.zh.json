@@ -1,17 +1,17 @@
 {
   "slug": "chthollyseniorious1105--ouranix",
   "lang": "zh",
-  "generated_at": "2026-12-10T05:49:06.094Z",
+  "generated_at": "2026-12-10T14:28:10.794Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "48eb3cf8936e69303cf092da5f5182fc0a423eb8",
-  "one_liner": "面向 AI 智能体的本地 Rust 体素引擎，编译并验证可建造的 Minecraft 建筑",
-  "problem": "没有它，AI 生成的体素建筑无法确定性编译、结构审计与闭环修复，导出的建筑文件也缺少独立验证。",
+  "readme_sha": "e0ec966e0785de263fcf1e4704d39fe913f18603",
+  "one_liner": "本地 Rust 体素引擎，让 AI 生成的 Minecraft 建筑可审计、可导出",
+  "problem": "没有它，AI 生成的建筑难以独立检查与修复；哪怕 2–3% 的体素噪声也会破坏楼梯朝向、屋脊和可行走的内部结构。",
   "features": [
     "确定性体素编译",
-    "结构审计与闭环修复",
-    "独立校验导出文件"
+    "结构审计与自动修复",
+    "51 工具 MCP 服务器"
   ],
-  "source_quote": "A local Rust voxel engine for verifiable Minecraft architecture — built for AI agents and technical builders.",
+  "source_quote": "A local Rust voxel engine for verifiable Minecraft architecture, built for AI agents and technical builders.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

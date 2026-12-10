@@ -1,0 +1,19 @@
+{
+  "slug": "repowise-dev--repowise",
+  "lang": "zh",
+  "generated_at": "2026-12-10T14:24:35.362Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "e31b1472ec074ac4db861c8a5ad9209f663d6abf",
+  "one_liner": "为编码智能体提供代码索引，大幅减少打开文件与 token 消耗",
+  "problem": "没有它，智能体只能逐个读文件，难以知道函数被谁调用、由什么测试、为何这样写、运行多快以及在生产哪里出错。",
+  "features": [
+    "最多减少 99% 打开文件",
+    "覆盖 31 种语言",
+    "无需 API key，零 LLM 调用"
+  ],
+  "source_quote": "It gives them one index of your code that knows who calls each function, what tests it, why it was built that way, how fast it runs and where it fails in production.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

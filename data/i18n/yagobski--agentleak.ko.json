@@ -1,0 +1,19 @@
+{
+  "slug": "yagobski--agentleak",
+  "lang": "ko",
+  "generated_at": "2026-12-10T14:26:00.625Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d86da9ce24bf2c74cdb4d528076e61b5a8502573",
+  "one_liner": "LLM 에이전트 실행 전반에서 개인정보와 비밀 유출을 탐지",
+  "problem": "최종 답변만 검사하면 공유 메모리, 로그 한 줄, 에이전트 간 메시지로 새어 나간 데이터를 출력 필터가 보지 못한다.",
+  "features": [
+    "전체 실행 트레이스를 채널별로 감사",
+    "결정적 AgentRisk 위험 지수",
+    "로컬 실행과 CI 게이트"
+  ],
+  "source_quote": "Privacy testing for LLM agents and multi-agent systems",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

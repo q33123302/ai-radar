@@ -1,0 +1,19 @@
+{
+  "slug": "lumeyore--zevan",
+  "lang": "zh",
+  "generated_at": "2026-12-10T14:28:06.797Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9e42c4e304a7049ca417f36dbae3a84043c1944a",
+  "one_liner": "本地 MCP 网关，为多个 AI 客户端统一路由与隔离工具服务。",
+  "problem": "没有它，各客户端配置路径与格式分散需手工同步，项目专属服务会暴露给无关工作区，工具模式膨胀且本地进程常驻占用内存。",
+  "features": [
+    "多客户端统一网关入口",
+    "项目级服务隔离",
+    "按需加载与空闲休眠"
+  ],
+  "source_quote": "A local MCP gateway for multiple AI clients.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

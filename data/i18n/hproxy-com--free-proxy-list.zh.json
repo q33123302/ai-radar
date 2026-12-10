@@ -1,17 +1,17 @@
 {
   "slug": "hproxy-com--free-proxy-list",
   "lang": "zh",
-  "generated_at": "2026-12-10T05:38:14.618Z",
+  "generated_at": "2026-12-10T14:26:23.529Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "64312baa0febdde83474657d668bbe863851d341",
-  "one_liner": "提供全天候验证的免费代理列表，每行标注协议与质量指标",
-  "problem": "自己搜集免费代理要逐个测试能否连通，失效条目还会白白消耗请求。没有它，只能手动筛选和验证每一条。",
+  "readme_sha": "611d31112456e46d7334a2dd746a0667d0899b6a",
+  "one_liner": "提供持续验证的免费代理列表，每行标注协议、国家、匿名度、延迟与在线率",
+  "problem": "自己搜集代理池要反复测试可用性，失效代理会悄悄拖垮抓取任务。",
   "features": [
     "覆盖四种代理协议",
-    "每行标注国家与匿名度",
-    "全天候验证并频繁更新"
+    "每行标注国家匿名度",
+    "附延迟与在线率"
   ],
-  "source_quote": "Free proxy list, verified around the clock",
+  "source_quote": "3,317 free proxies live right now, 19,507 working in the last 48 hours, every one of them tested and labelled.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

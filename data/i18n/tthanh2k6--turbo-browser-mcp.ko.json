@@ -1,17 +1,17 @@
 {
   "slug": "tthanh2k6--turbo-browser-mcp",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:20:35.610Z",
+  "generated_at": "2026-12-10T14:26:06.774Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "222baf017802da47912ebefb110dd52a80243510",
-  "one_liner": "에이전트 턴과 토큰을 줄이는 Playwright MCP 서버",
-  "problem": "단계별 브라우저 자동화는 턴과 토큰을 많이 소비하며 최종 Submit 클릭이 그대로 실행됩니다. 한 번의 폼 작성과 델타 스냅샷으로 줄이고 Submit을 기본으로 차단합니다.",
+  "readme_sha": "75c92c331fae509b3b2eaeb6af757135771b5d46",
+  "one_liner": "코딩 에이전트가 실제 Chrome을 더 적은 단계로 사용",
+  "problem": "이것이 없으면 에이전트가 양식을 채우는 데 더 많은 호출이 필요하고, 최종 제출이 사용자에게 남지 않는다.",
   "features": [
-    "한 번에 폼 작성",
-    "델타 스냅샷",
-    "제출 가드"
+    "한 번 호출로 양식 작성",
+    "최종 제출은 사용자에게",
+    "탭을 사람에게 넘김"
   ],
-  "source_quote": "One call fills a whole form, runs an action list, extracts structured JSON-LD / `__NEXT_DATA__` payloads, or returns only the DOM nodes that changed since the last snapshot, and final Submit clicks are blocked by default.",
+  "source_quote": "Lets your AI coding agent (Claude Code, Cursor, VS Code, Gemini CLI) use a real Chrome with fewer steps: one call fills a whole form, and the final Submit is left for you.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

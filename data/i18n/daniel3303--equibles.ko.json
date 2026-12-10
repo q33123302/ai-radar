@@ -1,15 +1,15 @@
 {
   "slug": "daniel3303--equibles",
   "lang": "ko",
-  "generated_at": "2026-12-06T06:20:16.297Z",
+  "generated_at": "2026-12-10T14:25:43.356Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ac41c317d0a646c7912ce6ac21c9ba8096731ca4",
-  "one_liner": "AI 에이전트가 금융 데이터를 직접 조회하는 자체 호스팅 MCP 서버",
-  "problem": "이것이 없으면 SEC 공시, 보유·거래 데이터를 직접 수집·정리한 뒤에야 에이전트가 금융 질문에 답할 수 있다.",
+  "readme_sha": "b0a24dcbe2e64167f655ab9d9f5c4a10ef950d06",
+  "one_liner": "AI 에이전트를 위한 자체 호스팅 금융 데이터 MCP 서버",
+  "problem": "이것이 없으면 에이전트가 SEC 공시와 보유·시장 데이터를 구조화된 형태로 직접 조회할 수 없어 수작업 조사에 의존하게 된다.",
   "features": [
-    "SEC 공시·XBRL 재무제표",
-    "13F 보유·내부자 거래",
-    "Docker 자체 호스팅, 무료"
+    "SEC 공시와 XBRL 재무제표",
+    "13F 보유와 내부자 거래",
+    "FRED·CFTC·CBOE 데이터"
   ],
   "source_quote": "It scrapes, stores, and serves SEC filings and XBRL financials, 13F institutional holdings, insider and congressional trades, FINRA/SEC short data, FRED economic indicators, CFTC and CBOE positioning, fund filings, government contracts, and daily stock prices, and exposes them over the Model Context Protocol, so Claude, ChatGPT, Cursor, or any agent can query them directly.",
   "quality": {

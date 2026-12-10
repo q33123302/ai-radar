@@ -1,17 +1,17 @@
 {
   "slug": "hproxy-com--free-proxy-list",
   "lang": "ko",
-  "generated_at": "2026-12-10T05:38:14.619Z",
+  "generated_at": "2026-12-10T14:26:23.530Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "64312baa0febdde83474657d668bbe863851d341",
-  "one_liner": "상시 검증된 무료 프록시 목록을 제공",
-  "problem": "무료 프록시를 직접 모으면 하나씩 연결 여부를 확인해야 하고, 죽은 항목에 요청을 낭비하게 된다. 없으면 모든 항목을 손으로 걸러내고 검증해야 한다.",
+  "readme_sha": "611d31112456e46d7334a2dd746a0667d0899b6a",
+  "one_liner": "상시 검증되는 무료 프록시 목록, 각 행에 국가·익명성·지연·가동률을 표기.",
+  "problem": "프록시를 직접 모으면 계속 재검증해야 하고, 죽은 프록시가 스크래핑 작업을 조용히 망가뜨립니다.",
   "features": [
-    "HTTP·HTTPS·SOCKS4·SOCKS5",
-    "행마다 국가·익명성 표기",
-    "지연·가동률도 함께 표시"
+    "HTTP/HTTPS/SOCKS4/5",
+    "국가·익명성 표기",
+    "지연·가동률 제공"
   ],
-  "source_quote": "Free proxy list, verified around the clock",
+  "source_quote": "3,317 free proxies live right now, 19,507 working in the last 48 hours, every one of them tested and labelled.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

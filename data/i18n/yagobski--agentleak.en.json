@@ -1,0 +1,19 @@
+{
+  "slug": "yagobski--agentleak",
+  "lang": "en",
+  "generated_at": "2026-12-10T14:26:00.624Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d86da9ce24bf2c74cdb4d528076e61b5a8502573",
+  "one_liner": "Privacy testing that finds personal data and secrets leaked across LLM agent execution",
+  "problem": "Output filters and answer-level evals only see the final answer, while a record slips into shared memory, a card number into a log line and an address into an inter-agent message.",
+  "features": [
+    "Audits the whole execution trace, channel by channel",
+    "Deterministic AgentRisk index in [0, 1]",
+    "Runs locally, gates releases in CI"
+  ],
+  "source_quote": "Privacy testing for LLM agents and multi-agent systems",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

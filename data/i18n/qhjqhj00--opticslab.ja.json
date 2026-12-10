@@ -1,0 +1,19 @@
+{
+  "slug": "qhjqhj00--opticslab",
+  "lang": "ja",
+  "generated_at": "2026-12-10T14:27:44.660Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4edead593699dee58d2cfd089db7a9b08915faa7",
+  "one_liner": "実験型AIエージェントを評価する光学物理ベンチマークとMCP環境",
+  "problem": "これがないと、LLMエージェントが光学実験を実行できるかを検証しにくい。",
+  "features": [
+    "20の光学実験室",
+    "eval200とtrain800",
+    "単一バイナリで実行"
+  ],
+  "source_quote": "**OpticsLab** is an interactive, verifiable physics benchmark and **Model Context Protocol (MCP)** environment comprising **20 distinct optical physics laboratories** (`T1`–`T20`): 4 full 2D optical-table ray/field simulators and 16 precision instrument laboratories with coupled hidden systematics, calibration offsets, phase/order ambiguities, and irreversible damage thresholds under strict lab-time budgets.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

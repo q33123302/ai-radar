@@ -1,0 +1,19 @@
+{
+  "slug": "christopherkarani--wax",
+  "lang": "ja",
+  "generated_at": "2026-12-10T14:25:07.900Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d1a2e02e6d58788c4e69242a9df62bc4126ece26",
+  "one_liner": "複数AIエージェント向けの単一ファイル共有メモリ",
+  "problem": "チャットが終わると記憶は失われ、エージェント間で同じ文脈を共有できない。Wax は検索可能な記憶をローカルファイルに保存する。",
+  "features": [
+    "単一の .wax ファイル",
+    "複数エージェントで共有",
+    "ディスク上で検索可能"
+  ],
+  "source_quote": "Wax is a **shared memory file** for agents and on-device models.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

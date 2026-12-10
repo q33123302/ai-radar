@@ -1,14 +1,14 @@
 {
   "slug": "bitq-m--awesome-antigravity-plugins",
   "lang": "ja",
-  "generated_at": "2026-12-10T04:34:00.235Z",
+  "generated_at": "2026-12-10T14:25:53.979Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1a3e21ab0fa1dd3a48002879ccd9dc3d745cf042",
-  "one_liner": "Google Antigravity プラグインの安全監査済み厳選ディレクトリ",
-  "problem": "なければ、Antigravity プラグインを一元的に見つけにくく、権限範囲と安全リスクも判断しづらい。",
+  "readme_sha": "f74d9e2cc03456f311fefd83c22eaabd5d8365d6",
+  "one_liner": "Google Antigravity 向けプラグインを5段階権限で分類する厳選ディレクトリ",
+  "problem": "これがないと、散在するプラグインを自分で選別するしかなく、hooks や MCP 設定、インストールスクリプトの権限範囲とリスクを判断しにくい。",
   "features": [
-    "5段階の権限境界ラベル",
-    "毎時のPRセキュリティ審査",
+    "5段階の権限境界で項目を分類",
+    "毎時の PR セキュリティ自動トリアージ",
     "毎日のコミット差分静的監査"
   ],
   "source_quote": "A curated, **security-audited** directory of open-source plugins, Auxiliary Pane UI sidecars, interactive MCP Apps, macOS/Desktop HUDs, CLI statuslines, multi-agent workflows, and official Marketplace extensions for **Google Antigravity (`agy` CLI & Antigravity 2.0 Desktop/IDE)**—every entry labeled with a **5-tier permission boundary** (`🛡️` `🟢` `🔵` `🟡` `🔴`) and continuously verified via **hourly PR security triage & daily commit-diff static audits**.",

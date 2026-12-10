@@ -1,17 +1,17 @@
 {
   "slug": "komako-workshop--stringers",
   "lang": "ja",
-  "generated_at": "2026-12-05T17:02:54.496Z",
+  "generated_at": "2026-12-10T14:24:59.204Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "e787b9d616e35e5547112afeab67996e1646d4d5",
-  "one_liner": "個人iOS開発者向けAIスキル＆MCP。UI設計システム、モーション、ペイウォール、審査前チェック",
-  "problem": "個人でアプリを作る際、UIデザインやモーション、オンボーディングとペイウォールの流れ、審査ルールを自力で調べる必要がある。これがないとAIの出力は当て推量になり、リジェクト規則にぶつかる。",
+  "readme_sha": "dadf1157817e7fd3156b54b2145aba6a87012d99",
+  "one_liner": "AIコーディングエージェントにiOS UI・モーション・ペイウォール・ストア素材を渡すOSSスタック",
+  "problem": "これがないと、AIは汎用的なモバイルUIを推測し、ペイウォール価格をでっち上げ、App Store却下につながる恐れがある。",
   "features": [
-    "300以上のiOS UI設計",
-    "100の60fpsモーション",
-    "26項目のリジェクト検査"
+    "300以上のiOS UIスタイル",
+    "100種の60fpsモーション",
+    "166のペイウォールと事前検査"
   ],
-  "source_quote": "Stringers — Indie Mobile App Builder's AI Skill & MCP",
+  "source_quote": "Stop letting your AI guess generic mobile UI, invent paywall pricing, or ship straight into an App Store rejection.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

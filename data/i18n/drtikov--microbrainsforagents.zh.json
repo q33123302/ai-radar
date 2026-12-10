@@ -1,17 +1,17 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "zh",
-  "generated_at": "2026-12-10T04:35:08.748Z",
+  "generated_at": "2026-12-10T14:26:52.392Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b29e86bbc962d00f9800d25a0b3cc7fef9ff1e27",
-  "one_liner": "LLM 编码代理的执行前策略门禁与工具路由",
-  "problem": "没有它，代理可能执行破坏性命令、泄露密钥，或带着语法错误反复重试，浪费轮次与提示词。",
+  "readme_sha": "31469789e1964b8b37e5909cda369d80b05e70db",
+  "one_liner": "为 AI 编码代理提供工具执行前的确定性策略拦截",
+  "problem": "没有它，代理可能执行破坏性命令或泄露密钥，只能靠多轮错误恢复浪费 token 与时间。",
   "features": [
-    "多语言 AST 预检",
-    "包装感知 Shell 检查",
-    "本地拦截危险操作"
+    "执行前本地拦截危险操作",
+    "多语言 AST 与结构扫描",
+    "可疑操作升级人工确认"
   ],
-  "source_quote": "By analyzing diffs via polyglot AST and structural scanners (Python, JS/TS, Go, Rust, SQL, Terraform, Dockerfile), checking supply-chain deferred execution targets, and tokenizing shell commands via wrapper-aware inspection before execution, it intercepts syntax errors, destructive commands, and secret exfiltration locally on CPU—saving expensive multi-turn error recovery loops and prompt tokens.",
+  "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

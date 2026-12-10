@@ -1,17 +1,17 @@
 {
   "slug": "daugf2527--maiyulao-cad",
   "lang": "ko",
-  "generated_at": "2026-12-09T18:09:18.561Z",
+  "generated_at": "2026-12-10T14:27:45.373Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d2c8ef201559b2fe16c7207f11ad1ef20294cbca",
-  "one_liner": "AutoCAD 없이 동작하는 순수 Rust DWG/DXF 엔진·MCP 서버로 AI 에이전트에 도면 판독과 수량 산출을 제공.",
-  "problem": "없다면 AI는 스크린샷에서 수치를 추측하거나 값비싼 상용 DWG SDK와 무거운 런타임에 의존해야 한다.",
+  "readme_sha": "0f6d41eae9c704f82ee4331a7503ff1c9442bb82",
+  "one_liner": "AutoCAD 없이 순수 Rust로 DWG/DXF를 읽는 AI 에이전트용 엔진·MCP 서버",
+  "problem": "없으면 AI는 값비싼 상용 DWG SDK나 스크린샷에 의존해 면적을 잘못 읽고 중첩 블록을 놓친다.",
   "features": [
-    "AutoCAD 없이 DWG/DXF 판독",
-    "BOM 수량 산출·면적 루프",
-    "벡터 PDF/SVG·GIS 타일 내보내기"
+    "순수 Rust DWG/DXF 직독",
+    "BOM 산출·면적 루프",
+    "PDF/SVG·diff·GIS 타일"
   ],
-  "source_quote": "**Zero-AutoCAD · Zero-ODA · Pure-Rust CAD (`.dwg` / `.dxf`) Engine & MCP Server for AI Agents**",
+  "source_quote": "Zero-AutoCAD · Zero-ODA · Pure-Rust CAD (`.dwg` / `.dxf`) Engine & MCP Server for AI Agents",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

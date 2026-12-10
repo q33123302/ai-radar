@@ -1,15 +1,15 @@
 {
   "slug": "clickhouse--loom",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:35:01.137Z",
+  "generated_at": "2026-12-10T14:25:27.268Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "88e56591d6257e2f61690e21daa05876a4393965",
-  "one_liner": "让编码代理的长期记忆与代码关联，变更时提示。",
-  "problem": "代理不会把一次会话的经验带到下一次；脱离代码的笔记在函数改名或重写后仍停留在旧内容。",
+  "readme_sha": "360a7feefd0389b3270a3bc98877848fb0e6563c",
+  "one_liner": "为编码智能体提供与代码关联的长期记忆，代码变动时自动提示。",
+  "problem": "没有它，编码智能体的经验无法跨会话保留；脱离代码的笔记在函数被重命名或重写后就会过时。",
   "features": [
-    "索引代码定义与调用",
-    "记忆关联文件与符号",
-    "编辑前显示相关经验"
+    "代码索引与变更影响",
+    "经验绑定文件与符号",
+    "自托管 MCP 服务"
   ],
   "source_quote": "Memory linked to your code, for coding agents.",
   "quality": {

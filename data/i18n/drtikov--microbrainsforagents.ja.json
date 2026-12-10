@@ -1,17 +1,17 @@
 {
   "slug": "drtikov--microbrainsforagents",
   "lang": "ja",
-  "generated_at": "2026-12-10T04:35:08.749Z",
+  "generated_at": "2026-12-10T14:26:52.393Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "b29e86bbc962d00f9800d25a0b3cc7fef9ff1e27",
-  "one_liner": "LLMコーディングエージェント向け実行前ポリシーゲートとツールルーター",
-  "problem": "なければ、破壊的コマンドや秘密漏えい、構文エラーによる再試行を防げず、トークンを浪費します。",
+  "readme_sha": "31469789e1964b8b37e5909cda369d80b05e70db",
+  "one_liner": "AIコーディングエージェントのツール実行前に介在する決定論的ゲート",
+  "problem": "これがなければ、エージェントが破壊的コマンドや秘密情報の漏洩を実行し、高コストな再試行ループを招く。",
   "features": [
-    "多言語ASTスキャン",
-    "Shell検査の包装対応",
-    "ローカルで危険操作を遮断"
+    "実行前にローカルで遮断",
+    "多言語ASTで差分を解析",
+    "曖昧な操作は人に確認"
   ],
-  "source_quote": "By analyzing diffs via polyglot AST and structural scanners (Python, JS/TS, Go, Rust, SQL, Terraform, Dockerfile), checking supply-chain deferred execution targets, and tokenizing shell commands via wrapper-aware inspection before execution, it intercepts syntax errors, destructive commands, and secret exfiltration locally on CPU—saving expensive multi-turn error recovery loops and prompt tokens.",
+  "source_quote": "It sits directly in front of tool execution and shell invocation.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

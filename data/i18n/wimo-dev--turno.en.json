@@ -1,17 +1,17 @@
 {
   "slug": "wimo-dev--turno",
   "lang": "en",
-  "generated_at": "2026-12-09T18:09:31.173Z",
+  "generated_at": "2026-12-10T14:27:55.869Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "714e80f8d646d6dafbad97ff37004969f61d125d",
-  "one_liner": "Switch accounts in coding agents while keeping the conversation, MCP sign-ins and browser session.",
-  "problem": "Without it, moving between a work and a personal account means starting a new session and signing in to MCP servers and the browser again.",
+  "readme_sha": "8d44f2403e2e087ff68b3fb9540853517202762b",
+  "one_liner": "Switch coding-agent accounts while keeping conversation, MCP sign-ins and browser session",
+  "problem": "Without it, moving to another account means starting over: lost context, MCP servers to sign in again, and a browser profile without its sign-ins.",
   "features": [
-    "Session handoff or fork",
-    "One MCP login per account",
-    "Per-project account"
+    "Continue or fork a session",
+    "MCP gateway signs in once",
+    "Each project gets its account"
   ],
-  "source_quote": "Switch accounts. Keep everything else.",
+  "source_quote": "The same session continues on your other account, with its whole context, its MCP servers already signed in and a browser profile that keeps its sign-ins.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

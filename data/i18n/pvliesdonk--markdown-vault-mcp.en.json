@@ -1,17 +1,17 @@
 {
   "slug": "pvliesdonk--markdown-vault-mcp",
   "lang": "en",
-  "generated_at": "2026-12-06T06:22:38.722Z",
+  "generated_at": "2026-12-10T14:27:30.474Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5f9478f20240682a3b5099c03afc1f5c919c0975",
-  "one_liner": "MCP server to search and edit a Markdown vault",
-  "problem": "Without it, MCP clients cannot search, read or write a folder of Markdown notes.",
+  "readme_sha": "fa76d9fee1041c98cd93b488d6f77a908f951770",
+  "one_liner": "MCP server to search, read and write a Markdown vault",
+  "problem": "Without it, MCP clients cannot directly search, read and write a folder of Markdown notes, and hybrid keyword/semantic search must be built separately.",
   "features": [
-    "Hybrid FTS5 + semantic search",
-    "CLI reads from a running vault",
-    "Exact query, count, aggregate"
+    "Hybrid search",
+    "Obsidian-ready",
+    "Read & write tools"
   ],
-  "source_quote": "Give Claude, or any MCP client, a folder of Markdown notes to search, read and write.",
+  "source_quote": "Give Claude, or any MCP client, a folder of Markdown notes to search, read and write. An Obsidian vault works as it is.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

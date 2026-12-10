@@ -1,15 +1,15 @@
 {
   "slug": "mobile-next--mobile-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-09T15:03:03.432Z",
+  "generated_at": "2026-12-10T14:24:36.680Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "2212a07deded512318e199c8c7816fa2142f1bdf",
-  "one_liner": "AIエージェントがiOS/Androidのアプリと実機・シミュレータを操作できるMCPサーバー",
-  "problem": "これがないと、iOSとAndroidで別々の自動化知識が必要になり、シミュレータ・エミュレータ・実機上のネイティブアプリをエージェントが直接操作できない。",
+  "readme_sha": "69fb46c0fd1d090335851c334cba90834d30dd38",
+  "one_liner": "AIエージェントがiOS/Androidアプリと実機を操作できるMCPサーバー",
+  "problem": "これがないと、AIエージェントはiOSとAndroidのネイティブアプリをシミュレータ・エミュレータ・実機で統一インターフェースから自動操作できず、プラットフォームごとの知識が必要になる。",
   "features": [
-    "アクセシビリティツリーで操作",
-    "iOS/Androidを単一APIで",
-    "プラットフォーム知識は不要"
+    "アクセシビリティツリー駆動",
+    "iOS/Android共通API",
+    "シミュレータ・実機に対応"
   ],
   "source_quote": "This server allows Agents and LLMs to interact with native iOS/Android applications and devices through structured accessibility snapshots or coordinate-based taps based on screenshots.",
   "quality": {

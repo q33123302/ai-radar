@@ -1,17 +1,17 @@
 {
   "slug": "novaspivack--eos",
   "lang": "ja",
-  "generated_at": "2026-12-10T04:34:16.253Z",
+  "generated_at": "2026-12-10T14:27:13.907Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "8c560657c36276637b9157bca7ebceac54c27862",
-  "one_liner": "並行AIコーディングエージェントのGit制御プレーン",
-  "problem": "ないと、複数のAIエージェントがファイルを巡って衝突し、完了した作業の検証もできません。",
+  "readme_sha": "207ec1e68eef7e642ef81b08b9cd4d05b86e36ef",
+  "one_liner": "複数のAIコーディングエージェントを同一リポジトリで衝突なく並行実行",
+  "problem": "なければ、並行エージェント同士が衝突し、完了の検証やチャットを越えた記憶の維持ができない。",
   "features": [
-    "原子的確保とファイルロック",
-    "検証レシートで完了確認",
+    "原子的クレームとパスロック",
+    "検証レシートで完了判定",
     "Gitに残る永続メモリ"
   ],
-  "source_quote": "EOS turns plain Git-versioned Markdown and YAML in your repo into one shared control plane for AI coding agents and humans — combining a live multi-repo Dashboard, atomic card claims, file locks, persistent memory, verify receipts, PR Proof gates, opt-in Autopilot with a <= 5s kill-switch, and formally verified guardrails — natively connected to Claude Code, Codex, Antigravity, Cursor, OpenClaw, Gemini CLI, Zed, and your stack over MCP, ACP, GitHub, email, and issue trackers so agents can plan, build, verify, and ship in parallel without colliding.",
+  "source_quote": "**100% free, open-source (AGPL-3.0), Git-native multi-agent OS across chats, IDEs & repos — run daily coding, autonomous swarms, Metaswarms, software/knowledge factories, or a whole business.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

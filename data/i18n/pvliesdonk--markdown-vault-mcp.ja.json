@@ -1,17 +1,17 @@
 {
   "slug": "pvliesdonk--markdown-vault-mcp",
   "lang": "ja",
-  "generated_at": "2026-12-06T06:22:38.722Z",
+  "generated_at": "2026-12-10T14:27:30.474Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "5f9478f20240682a3b5099c03afc1f5c919c0975",
-  "one_liner": "MCP クライアントに Markdown ノート庫の検索と読み書きを提供",
-  "problem": "これがないと、MCP クライアントは Markdown ノートのフォルダを検索・読取・書込できない。",
+  "readme_sha": "fa76d9fee1041c98cd93b488d6f77a908f951770",
+  "one_liner": "MCP クライアントに Markdown 保管庫の検索・読取・書込を提供",
+  "problem": "ない場合、MCP クライアントは Markdown ノートのフォルダを直接検索・読取・書込できず、キーワードと意味のハイブリッド検索も別途実装が必要です。",
   "features": [
-    "FTS5 と意味検索のハイブリッド",
-    "稼働中の庫を CLI で検索",
-    "完全一致の照会・件数・集計"
+    "キーワードと意味の検索",
+    "Obsidian 保管庫に対応",
+    "検索・読取・書込"
   ],
-  "source_quote": "Give Claude, or any MCP client, a folder of Markdown notes to search, read and write.",
+  "source_quote": "Give Claude, or any MCP client, a folder of Markdown notes to search, read and write. An Obsidian vault works as it is.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

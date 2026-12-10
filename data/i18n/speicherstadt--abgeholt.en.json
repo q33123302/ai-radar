@@ -1,17 +1,17 @@
 {
   "slug": "speicherstadt--abgeholt",
   "lang": "en",
-  "generated_at": "2026-12-09T15:06:00.024Z",
+  "generated_at": "2026-12-10T14:27:49.571Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "070e3a91f9e34c07f3b879e068a0c8cce8989d3d",
+  "readme_sha": "a93e93ab9abc7f25e9e4989d838f297934835b61",
   "one_liner": "Automatically fetch invoices from online portals and forward them to bookkeeping or an archive",
-  "problem": "Every month you log in to twenty different portals and hunt down each invoice by hand. Without it, that portal marathon is manual.",
+  "problem": "Without it you log in to twenty portals every month and download each receipt by hand. Credentials and documents end up scattered across services.",
   "features": [
-    "API or headless browser recipes",
-    "Credentials stored encrypted locally",
-    "Webhook forwarding to your archive"
+    "API or headless-browser recipes",
+    "Credentials encrypted in your data folder",
+    "REST API, MCP server, file webhook"
   ],
-  "source_quote": "Abgeholt fetches your invoices from online portals, from Amazon to your mobile provider, and hands them on,",
+  "source_quote": "No more portal marathon at the end of the month.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

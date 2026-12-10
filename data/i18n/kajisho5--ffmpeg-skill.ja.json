@@ -1,0 +1,19 @@
+{
+  "slug": "kajisho5--ffmpeg-skill",
+  "lang": "ja",
+  "generated_at": "2026-12-10T14:24:21.179Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "28739f847cc98c79eb21a978c53029ffbc696445",
+  "one_liner": "コーディングエージェントにローカル FFmpeg の映像編集を",
+  "problem": "これがなければ、エージェントはローカルで素材を編集できず、自分の出力も確認できない。",
+  "features": [
+    "ローカル FFmpeg で編集",
+    "出力を自分で検証",
+    "ローカル HTML レビュー"
+  ],
+  "source_quote": "Claude Code, Cursor, Codex or any MCP client edits your footage with local FFmpeg, then checks its own output.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

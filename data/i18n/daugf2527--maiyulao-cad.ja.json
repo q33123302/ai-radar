@@ -1,17 +1,17 @@
 {
   "slug": "daugf2527--maiyulao-cad",
   "lang": "ja",
-  "generated_at": "2026-12-09T18:09:18.561Z",
+  "generated_at": "2026-12-10T14:27:45.373Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d2c8ef201559b2fe16c7207f11ad1ef20294cbca",
-  "one_liner": "AutoCAD不要の純Rust製DWG/DXFエンジンとMCPサーバーで、AIエージェントに図面読解と数量算出を提供。",
-  "problem": "なければ、AIはスクリーンショットから数値を推測するか、高価な商用DWG SDKと重い実行環境に頼るしかない。",
+  "readme_sha": "0f6d41eae9c704f82ee4331a7503ff1c9442bb82",
+  "one_liner": "AutoCAD不要の純Rust DWG/DXFエンジン＆MCPサーバーで、AIエージェントにCAD読図・算量を提供",
+  "problem": "なければ、AIは高価な商用DWG SDKやスクリーンショット頼みになり、面積の誤読やネストしたブロックの見落としが起きる。",
   "features": [
-    "AutoCAD不要でDWG/DXF読取",
-    "BOM算量と面積ループ計算",
-    "ベクターPDF/SVGとGISタイル出力"
+    "純RustでDWG/DXF直読",
+    "BOM算量と面積ループ",
+    "PDF/SVG・差分・GISタイル"
   ],
-  "source_quote": "**Zero-AutoCAD · Zero-ODA · Pure-Rust CAD (`.dwg` / `.dxf`) Engine & MCP Server for AI Agents**",
+  "source_quote": "Zero-AutoCAD · Zero-ODA · Pure-Rust CAD (`.dwg` / `.dxf`) Engine & MCP Server for AI Agents",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

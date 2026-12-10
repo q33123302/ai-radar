@@ -1,17 +1,17 @@
 {
   "slug": "chthollyseniorious1105--ouranix",
   "lang": "ja",
-  "generated_at": "2026-12-10T05:49:06.095Z",
+  "generated_at": "2026-12-10T14:28:10.795Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "48eb3cf8936e69303cf092da5f5182fc0a423eb8",
-  "one_liner": "AI エージェント向け、検証可能な Minecraft 建築を生むローカル Rust ボクセルエンジン",
-  "problem": "これがないと、AI が生成した建築を決定論的にコンパイル・構造監査・自動修復できず、書き出し物の独立検証もできない。",
+  "readme_sha": "e0ec966e0785de263fcf1e4704d39fe913f18603",
+  "one_liner": "AI生成のMinecraft建築を検証可能にするローカルRustボクセルエンジン",
+  "problem": "これがないと、AIが生成した建築を独立して検査・修復できません。2〜3%のボクセルノイズでも階段の向き、屋根の棟、歩行可能な内部が壊れます。",
   "features": [
     "決定論的ボクセルコンパイル",
     "構造監査と自動修復",
-    "書き出し物の独立検証"
+    "51ツールのMCPサーバー"
   ],
-  "source_quote": "A local Rust voxel engine for verifiable Minecraft architecture — built for AI agents and technical builders.",
+  "source_quote": "A local Rust voxel engine for verifiable Minecraft architecture, built for AI agents and technical builders.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

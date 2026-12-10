@@ -1,15 +1,15 @@
 {
   "slug": "daniel3303--equibles",
   "lang": "zh",
-  "generated_at": "2026-12-06T06:20:16.292Z",
+  "generated_at": "2026-12-10T14:25:43.355Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "ac41c317d0a646c7912ce6ac21c9ba8096731ca4",
+  "readme_sha": "b0a24dcbe2e64167f655ab9d9f5c4a10ef950d06",
   "one_liner": "自托管开源金融数据 MCP 服务器，供 AI 代理直接查询",
-  "problem": "没有它，AI 代理只能先靠人工抓取和整理 SEC 文件、持仓与交易数据，无法直接查询这些金融信息。",
+  "problem": "没有它，AI 代理无法直接取得结构化的 SEC 文件、持仓与市场数据，只能靠人工逐项翻查。",
   "features": [
     "SEC 文件与 XBRL 财报",
     "13F 持仓与内部人交易",
-    "Docker 自托管且免费"
+    "FRED、CFTC/CBOE 数据"
   ],
   "source_quote": "It scrapes, stores, and serves SEC filings and XBRL financials, 13F institutional holdings, insider and congressional trades, FINRA/SEC short data, FRED economic indicators, CFTC and CBOE positioning, fund filings, government contracts, and daily stock prices, and exposes them over the Model Context Protocol, so Claude, ChatGPT, Cursor, or any agent can query them directly.",
   "quality": {

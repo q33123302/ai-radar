@@ -1,17 +1,17 @@
 {
   "slug": "chthollyseniorious1105--ouranix",
   "lang": "ko",
-  "generated_at": "2026-12-10T05:49:06.095Z",
+  "generated_at": "2026-12-10T14:28:10.795Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "48eb3cf8936e69303cf092da5f5182fc0a423eb8",
-  "one_liner": "AI 에이전트를 위한, 검증 가능한 Minecraft 건축용 로컬 Rust 복셀 엔진",
-  "problem": "이것이 없으면 AI가 만든 복셀 건축을 결정론적으로 컴파일·구조 감사·자동 수정할 수 없고, 내보낸 파일을 독립 검증할 수도 없다.",
+  "readme_sha": "e0ec966e0785de263fcf1e4704d39fe913f18603",
+  "one_liner": "AI가 만든 Minecraft 건축물을 검증 가능하게 하는 로컬 Rust 복셀 엔진",
+  "problem": "이것이 없으면 AI 생성 건축물을 독립적으로 검사·수리하기 어렵고, 복셀당 2~3%의 노이즈만으로도 계단 방향, 지붕 능선, 보행 가능한 내부가 깨진다.",
   "features": [
     "결정론적 복셀 컴파일",
-    "구조 감사와 자동 수정",
-    "내보내기 독립 검증"
+    "구조 감사 및 자동 수리",
+    "51개 도구 MCP 서버"
   ],
-  "source_quote": "A local Rust voxel engine for verifiable Minecraft architecture — built for AI agents and technical builders.",
+  "source_quote": "A local Rust voxel engine for verifiable Minecraft architecture, built for AI agents and technical builders.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,17 +1,17 @@
 {
   "slug": "wimo-dev--turno",
   "lang": "ja",
-  "generated_at": "2026-12-09T18:09:31.174Z",
+  "generated_at": "2026-12-10T14:27:55.869Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "714e80f8d646d6dafbad97ff37004969f61d125d",
-  "one_liner": "コーディングエージェントのアカウントを切り替えても、会話・MCP ログイン・ブラウザセッションを保持",
-  "problem": "これがないと、仕事用と個人用のアカウントを切り替えるたびにセッションをやり直し、MCP サーバーやブラウザにも再ログインすることになる。",
+  "readme_sha": "8d44f2403e2e087ff68b3fb9540853517202762b",
+  "one_liner": "コーディングエージェントのアカウントを切り替え、会話・MCP ログイン・ブラウザセッションを保つ",
+  "problem": "これがないと、別アカウントに移るたびに会話の文脈が失われ、MCP サーバーやブラウザに再ログインが必要になる。",
   "features": [
-    "会話を引き継ぎ／分岐",
-    "MCP ログインを共有",
-    "プロジェクト毎にアカウント"
+    "セッションを継続または分岐",
+    "MCP ゲートウェイで一度だけログイン",
+    "プロジェクトごとにアカウントを割当"
   ],
-  "source_quote": "Switch accounts. Keep everything else.",
+  "source_quote": "The same session continues on your other account, with its whole context, its MCP servers already signed in and a browser profile that keeps its sign-ins.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

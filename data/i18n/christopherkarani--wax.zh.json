@@ -1,0 +1,19 @@
+{
+  "slug": "christopherkarani--wax",
+  "lang": "zh",
+  "generated_at": "2026-12-10T14:25:07.899Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d1a2e02e6d58788c4e69242a9df62bc4126ece26",
+  "one_liner": "为多个 AI agent 提供单文件本地共享记忆",
+  "problem": "聊天结束记忆就消失，各 agent 也无法共享同一份上下文；Wax 将记忆保存在本地文件中供之后检索。",
+  "features": [
+    "单一 .wax 文件",
+    "多 agent 共享记忆",
+    "磁盘上可搜索记忆"
+  ],
+  "source_quote": "Wax is a **shared memory file** for agents and on-device models.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

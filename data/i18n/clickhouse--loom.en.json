@@ -1,15 +1,15 @@
 {
   "slug": "clickhouse--loom",
   "lang": "en",
-  "generated_at": "2026-12-08T06:35:01.138Z",
+  "generated_at": "2026-12-10T14:25:27.268Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "88e56591d6257e2f61690e21daa05876a4393965",
-  "one_liner": "Code-linked memory for coding agents.",
-  "problem": "A coding agent does not carry one session's lessons into the next unless stored; notes kept apart from code go stale after renames or rewrites.",
+  "readme_sha": "360a7feefd0389b3270a3bc98877848fb0e6563c",
+  "one_liner": "Long-term memory for coding agents that stays linked to the code it describes.",
+  "problem": "Without it, a coding agent does not carry one session's lessons into the next, and notes kept apart from the code go stale when functions are renamed or rewritten.",
   "features": [
-    "Code index",
-    "Linked memories",
-    "Edit-time lessons"
+    "Code index with callers and impact",
+    "Lessons tied to files and symbols",
+    "Self-hosted MCP server on ClickHouse"
   ],
   "source_quote": "Memory linked to your code, for coding agents.",
   "quality": {

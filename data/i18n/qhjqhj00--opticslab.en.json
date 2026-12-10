@@ -1,0 +1,19 @@
+{
+  "slug": "qhjqhj00--opticslab",
+  "lang": "en",
+  "generated_at": "2026-12-10T14:27:44.660Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "4edead593699dee58d2cfd089db7a9b08915faa7",
+  "one_liner": "Interactive optical physics benchmark and MCP environment for evaluating experimental AI agents.",
+  "problem": "Without it, it is hard to evaluate whether LLM agents can run laboratory experiments with verifiable, calibrated results.",
+  "features": [
+    "20 optical labs",
+    "eval200 & train800",
+    "Zero-setup binary"
+  ],
+  "source_quote": "**OpticsLab** is an interactive, verifiable physics benchmark and **Model Context Protocol (MCP)** environment comprising **20 distinct optical physics laboratories** (`T1`–`T20`): 4 full 2D optical-table ray/field simulators and 16 precision instrument laboratories with coupled hidden systematics, calibration offsets, phase/order ambiguities, and irreversible damage thresholds under strict lab-time budgets.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

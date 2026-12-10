@@ -1,0 +1,19 @@
+{
+  "slug": "sergiudeveloper--openaristotle",
+  "lang": "zh",
+  "generated_at": "2026-12-10T14:28:06.829Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "744f448d2609fe29867a725e6b436085057cd474",
+  "one_liner": "用逻辑引擎从符号化事实推导可验证、可溯源的AI答案",
+  "problem": "搜索只返回段落，语言模型只给出猜测；没有它，AI的答案既无法验证，也无法追溯到依据的事实。",
+  "features": [
+    "逻辑引擎推导答案",
+    "跨文章多跳串联事实",
+    "答案可追溯至来源"
+  ],
+  "source_quote": "This returns what follows from the facts, every time, or nothing.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

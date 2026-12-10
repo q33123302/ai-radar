@@ -1,17 +1,17 @@
 {
   "slug": "footballmanagermcp--footballmanagermcp",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:37:07.607Z",
+  "generated_at": "2026-12-10T14:26:46.533Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "618c0fae421c505a4c345c1ffb98a85c0176cb5e",
-  "one_liner": "AI アシスタントが Football Manager 27 のセーブを読み、ゲーム内で操作できる",
-  "problem": "これがないと、AI はゲーム内の squad・戦術・試合・スカウトのデータに触れられず、戦術の設定やスカウトの派遣も代行できず、すべて手作業になる。",
+  "readme_sha": "99bb15de420c6973674903a8164385d3e95b880b",
+  "one_liner": "AI が FM27 セーブを読み、ゲーム内で操作",
+  "problem": "これがないと、編成や戦術、スカウト報告を画面で手作業で確認するしかない。AI はセーブを読めず、戦術設定やスカウト派遣も代行できない。",
   "features": [
-    "squad・戦術・試合をリアルタイム読取",
-    "戦術設定・スカウト派遣・ショートリスト",
-    "すべてローカル、localhost のみ"
+    "編成・戦術データを即時取得",
+    "戦術設定・スカウト・候補リスト",
+    "MCP 対応 AI クライアントで動作"
   ],
-  "source_quote": "It reads the game's own data live (squad, tactics, matches, opponents, scouting, inbox, the whole player database) and can act in the game the way you would: set up a tactic, send a scout, shortlist a player, run a player search.",
+  "source_quote": "MCPFM lets an AI assistant work inside your **Football Manager 27** save.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,15 +1,15 @@
 {
   "slug": "clickhouse--loom",
   "lang": "ja",
-  "generated_at": "2026-12-08T06:35:01.139Z",
+  "generated_at": "2026-12-10T14:25:27.268Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "88e56591d6257e2f61690e21daa05876a4393965",
-  "one_liner": "コードに紐づくコーディングエージェント向け長期記憶。",
-  "problem": "エージェントは前回の学びを次に持ち越せず、コードから離れたメモは改名や書き換え後も古いまま残る。",
+  "readme_sha": "360a7feefd0389b3270a3bc98877848fb0e6563c",
+  "one_liner": "コードに紐づく長期記憶をコーディングエージェントに提供。",
+  "problem": "なければ、コーディングエージェントは前セッションの学びを次に持ち越せず、コードから切り離されたメモは関数の改名や書き換えで古くなる。",
   "features": [
-    "コード索引",
-    "記憶をコードに紐付け",
-    "編集前に教訓を提示"
+    "コード索引と呼び出し影響",
+    "学びをファイルとシンボルに紐づけ",
+    "セルフホスト型 MCP サーバー"
   ],
   "source_quote": "Memory linked to your code, for coding agents.",
   "quality": {

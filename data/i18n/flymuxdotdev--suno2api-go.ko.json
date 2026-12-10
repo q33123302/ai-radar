@@ -1,17 +1,17 @@
 {
   "slug": "flymuxdotdev--suno2api-go",
   "lang": "ko",
-  "generated_at": "2026-12-09T15:04:13.287Z",
+  "generated_at": "2026-12-10T14:26:11.254Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "0637d5a3d5b117ceeae41ca50868d8d52e8c121a",
+  "readme_sha": "fa2334bcf148b7364f3e73f3319a4dac75a56286",
   "one_liner": "셀프 호스팅 다중 계정 Suno API 게이트웨이",
-  "problem": "없다면 여러 Suno 계정의 세션 갱신, 크레딧 추적, 장애 시 전환을 직접 구현해야 한다.",
+  "problem": "없으면 클라이언트가 여러 Suno 계정과 세션 갱신, 스케줄링을 직접 관리해야 한다.",
   "features": [
-    "다중 계정 풀과 JWT 갱신",
-    "프록시 바인딩과 페일오버",
-    "통합 /v0/ 비동기 REST API"
+    "업스트림 계정 풀 관리",
+    "스케줄링·장애 조치",
+    "통합 /v0/ 비동기 API"
   ],
-  "source_quote": "Suno2API is a self-hosted, multi-replica API gateway for Suno.",
+  "source_quote": "Clients call a single stable, `/v0/`-style unified async REST API using gateway-issued API keys, while the server centrally manages upstream Suno accounts, session refresh, credit tracking, account scheduling, failover, asynchronous media ingestion to object storage, and voice cloning portability.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

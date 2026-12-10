@@ -1,0 +1,19 @@
+{
+  "slug": "yagobski--agentleak",
+  "lang": "zh",
+  "generated_at": "2026-12-10T14:26:00.624Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "d86da9ce24bf2c74cdb4d528076e61b5a8502573",
+  "one_liner": "检测 LLM 智能体执行链路中泄露的个人数据与密钥",
+  "problem": "只检查最终回答时，健康记录可能已进入共享内存、卡号进入日志、客户地址进入智能体间消息，而输出过滤器根本看不到。",
+  "features": [
+    "逐通道审查完整执行链路",
+    "确定性 AgentRisk 风险评分",
+    "本地运行并可作 CI 门禁"
+  ],
+  "source_quote": "Privacy testing for LLM agents and multi-agent systems",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

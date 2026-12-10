@@ -1,17 +1,17 @@
 {
   "slug": "daugf2527--maiyulao-cad",
   "lang": "en",
-  "generated_at": "2026-12-09T18:09:18.561Z",
+  "generated_at": "2026-12-10T14:27:45.373Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d2c8ef201559b2fe16c7207f11ad1ef20294cbca",
-  "one_liner": "Pure-Rust DWG/DXF engine and MCP server giving AI agents deterministic CAD reading, takeoff and export.",
-  "problem": "Without it, AI agents guess numbers from VLM screenshots or depend on costly commercial DWG SDKs and heavy runtimes.",
+  "readme_sha": "0f6d41eae9c704f82ee4331a7503ff1c9442bb82",
+  "one_liner": "Pure-Rust DWG/DXF engine and MCP server that lets AI agents read CAD without AutoCAD.",
+  "problem": "Without it, AI must rely on costly commercial DWG SDKs or vision screenshots that hallucinate areas, miss nested blocks, and cannot verify dimensions.",
   "features": [
-    "Reads DWG/DXF without AutoCAD",
+    "Pure-Rust DWG/DXF reading",
     "BOM takeoff and area loops",
-    "Vector PDF/SVG and GIS tiles"
+    "PDF/SVG, diff and GIS tiles"
   ],
-  "source_quote": "**Zero-AutoCAD · Zero-ODA · Pure-Rust CAD (`.dwg` / `.dxf`) Engine & MCP Server for AI Agents**",
+  "source_quote": "Zero-AutoCAD · Zero-ODA · Pure-Rust CAD (`.dwg` / `.dxf`) Engine & MCP Server for AI Agents",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

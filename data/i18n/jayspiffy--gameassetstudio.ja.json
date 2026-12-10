@@ -1,15 +1,15 @@
 {
   "slug": "jayspiffy--gameassetstudio",
   "lang": "ja",
-  "generated_at": "2026-12-09T06:29:30.325Z",
+  "generated_at": "2026-12-10T14:25:36.300Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "03a2532c790c42299cd39d3a68d5ffd7cb8b631c",
-  "one_liner": "ローカル GPU で 2D スプライトとアニメを作りエンジンへ書き出すスタジオ",
-  "problem": "これがなければ AI 生成アートは正方形 PNG のままで、アニメ化・切り抜き・タイル・エクスポートを手作業で繋ぐ必要がある。",
+  "readme_sha": "9485acda96aa548473e724ed903f18e77e2b24b2",
+  "one_liner": "ローカルGPUで2Dスプライトとアニメを作りエンジンへ出力",
+  "problem": "多くのAIゲーム美術スクリプトは正方形PNGの生成で止まり、加工やエンジン出力は手作業になる。",
   "features": [
-    "テキストからスプライトと4/8方向",
-    "Wan 2.2 アニメと2Dボーンリグ",
-    "47タイル自動タイルと法線照明"
+    "キャラとスプライトをローカル生成",
+    "4/8方向アニメと47タイル自動化",
+    "Godot 4同期とMCPツール"
   ],
   "source_quote": "Generate a character, turn it into animated sprites, and export it straight to Godot 4 or Unity — 100% locally on your own GPU (MIT license, zero subscriptions).",
   "quality": {

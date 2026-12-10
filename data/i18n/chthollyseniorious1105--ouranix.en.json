@@ -1,17 +1,17 @@
 {
   "slug": "chthollyseniorious1105--ouranix",
   "lang": "en",
-  "generated_at": "2026-12-10T05:49:06.095Z",
+  "generated_at": "2026-12-10T14:28:10.794Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "48eb3cf8936e69303cf092da5f5182fc0a423eb8",
-  "one_liner": "Local Rust voxel engine for verifiable Minecraft builds made by AI agents",
-  "problem": "Without it, AI-generated voxel builds are not deterministically compiled, structurally audited, auto-repaired, or independently verified on export.",
+  "readme_sha": "e0ec966e0785de263fcf1e4704d39fe913f18603",
+  "one_liner": "Local Rust voxel engine that makes AI-built Minecraft architecture auditable",
+  "problem": "Without it, AI-generated builds are hard to inspect or repair independently; even 2–3% per-voxel noise breaks stair facings, roof ridges and walkable interiors.",
   "features": [
     "Deterministic voxel compilation",
-    "Structural audits, auto-repair",
-    "Independent export verification"
+    "Structural audit & auto-repair",
+    "51-tool MCP server"
   ],
-  "source_quote": "A local Rust voxel engine for verifiable Minecraft architecture — built for AI agents and technical builders.",
+  "source_quote": "A local Rust voxel engine for verifiable Minecraft architecture, built for AI agents and technical builders.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

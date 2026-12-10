@@ -1,0 +1,19 @@
+{
+  "slug": "lumeyore--zevan",
+  "lang": "ja",
+  "generated_at": "2026-12-10T14:28:06.798Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9e42c4e304a7049ca417f36dbae3a84043c1944a",
+  "one_liner": "複数の AI クライアントの MCP ツールを集約・分離するローカルゲートウェイ。",
+  "problem": "これがないと、クライアントごとに設定パスと形式が分かれて手動同期が必要になり、プロジェクト固有のサービスが無関係なワークスペースに露出し、ツール定義の肥大化と常駐プロセスが続く。",
+  "features": [
+    "クライアント設定を一本化",
+    "プロジェクト単位で隔離",
+    "オンデマンド読込と休眠"
+  ],
+  "source_quote": "A local MCP gateway for multiple AI clients.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

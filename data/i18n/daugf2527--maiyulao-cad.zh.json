@@ -1,17 +1,17 @@
 {
   "slug": "daugf2527--maiyulao-cad",
   "lang": "zh",
-  "generated_at": "2026-12-09T18:09:18.561Z",
+  "generated_at": "2026-12-10T14:27:45.372Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "d2c8ef201559b2fe16c7207f11ad1ef20294cbca",
-  "one_liner": "纯Rust免AutoCAD/ODA读DWG/DXF，给AI代理提供算量与审图能力",
-  "problem": "没有它，AI只能靠截图猜图纸数字，或依赖昂贵的商业DWG SDK与笨重运行时。",
+  "readme_sha": "0f6d41eae9c704f82ee4331a7503ff1c9442bb82",
+  "one_liner": "纯Rust直读DWG/DXF，让AI Agent免AutoCAD看图算量",
+  "problem": "没有它，AI只能依赖昂贵的商业DWG SDK或纯视觉截图，容易猜错面积、漏读嵌套块，也无法校验尺寸。",
   "features": [
-    "免AutoCAD/ODA读DWG/DXF",
-    "BOM算量与面积环路计算",
-    "导出矢量PDF/SVG与GIS瓦片"
+    "纯Rust直读DWG/DXF",
+    "BOM算量与面积闭合",
+    "导出PDF/SVG与GIS瓦片"
   ],
-  "source_quote": "**Zero-AutoCAD · Zero-ODA · Pure-Rust CAD (`.dwg` / `.dxf`) Engine & MCP Server for AI Agents**",
+  "source_quote": "Zero-AutoCAD · Zero-ODA · Pure-Rust CAD (`.dwg` / `.dxf`) Engine & MCP Server for AI Agents",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

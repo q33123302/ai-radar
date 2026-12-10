@@ -1,17 +1,17 @@
 {
   "slug": "yanstd888--9routerx",
   "lang": "zh",
-  "generated_at": "2026-12-08T06:34:59.462Z",
+  "generated_at": "2026-12-10T14:25:13.590Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6061f1da596be88c04c9bb0b548284c6f78f69b9",
-  "one_liner": "单二进制自托管 LLM 网关，聚合多供应商并节省令牌",
-  "problem": "没有它，需自行拼装多家模型接入与故障切换，工具输出更耗令牌。",
+  "readme_sha": "13414d3ab67e1e4e70213825ae199c5906ffe493",
+  "one_liner": "单二进制自托管 LLM 网关，统一路由 398 家提供商",
+  "problem": "没有它，就得自己搭建多提供商路由与故障切换，工具输出 token 消耗高，也缺少按密钥的预算治理和语义缓存。",
   "features": [
-    "单 Go 二进制部署",
-    "多供应商自动故障切换",
-    "工具输出省 20–40% 令牌"
+    "单个 Go 二进制本地运行",
+    "订阅→低价→免费多级切换",
+    "工具输出省 20–40% token"
   ],
-  "source_quote": "It exposes Chat Completions, Anthropic Messages, Responses, embeddings, model catalogs, Ollama-compatible chat, MCP, and A2A routes.",
+  "source_quote": "High-performance local AI gateway and OpenAI/Anthropic-compatible LLM router compiled into a single Go binary.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

@@ -1,0 +1,19 @@
+{
+  "slug": "lumeyore--zevan",
+  "lang": "en",
+  "generated_at": "2026-12-10T14:28:06.797Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "9e42c4e304a7049ca417f36dbae3a84043c1944a",
+  "one_liner": "A local MCP gateway that centralizes and isolates tools for multiple AI clients.",
+  "problem": "Without it, each client keeps its own config path and format to sync by hand, project-specific services leak into unrelated workspaces, and tool schemas plus idle processes keep consuming context and memory.",
+  "features": [
+    "One gateway entry per client",
+    "Project-level isolation",
+    "On-demand loading, idle sleep"
+  ],
+  "source_quote": "A local MCP gateway for multiple AI clients.",
+  "quality": {
+    "grounded": true,
+    "review": "auto_pass"
+  }
+}

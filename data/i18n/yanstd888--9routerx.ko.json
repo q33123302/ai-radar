@@ -1,17 +1,17 @@
 {
   "slug": "yanstd888--9routerx",
   "lang": "ko",
-  "generated_at": "2026-12-08T06:34:59.465Z",
+  "generated_at": "2026-12-10T14:25:13.591Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "6061f1da596be88c04c9bb0b548284c6f78f69b9",
-  "one_liner": "단일 바이너리 LLM 게이트웨이로 다중 공급자 라우팅과 토큰 절약",
-  "problem": "없으면 여러 공급자 연결과 장애 조치를 직접 구성해야 하고, 도구 출력 토큰 소비가 커진다.",
+  "readme_sha": "13414d3ab67e1e4e70213825ae199c5906ffe493",
+  "one_liner": "단일 Go 바이너리 자체 호스팅 LLM 게이트웨이",
+  "problem": "없으면 여러 공급자 라우팅과 페일오버를 직접 구축해야 하고, 도구 출력 토큰 낭비와 키별 예산 관리 부재를 감수해야 한다.",
   "features": [
-    "Go 단일 바이너리 배포",
-    "다단계 자동 장애 조치",
-    "도구 출력 20–40% 절약"
+    "단일 Go 바이너리",
+    "다단계 페일오버",
+    "도구 출력 토큰 20~40% 절감"
   ],
-  "source_quote": "It exposes Chat Completions, Anthropic Messages, Responses, embeddings, model catalogs, Ollama-compatible chat, MCP, and A2A routes.",
+  "source_quote": "High-performance local AI gateway and OpenAI/Anthropic-compatible LLM router compiled into a single Go binary.",
   "quality": {
     "grounded": true,
     "review": "auto_pass"

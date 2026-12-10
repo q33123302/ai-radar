@@ -1,14 +1,14 @@
 {
   "slug": "bitq-m--awesome-antigravity-plugins",
   "lang": "zh",
-  "generated_at": "2026-12-10T04:34:00.234Z",
+  "generated_at": "2026-12-10T14:25:53.978Z",
   "model": "deepseek-v4.1-flash",
-  "readme_sha": "1a3e21ab0fa1dd3a48002879ccd9dc3d745cf042",
-  "one_liner": "精选 Google Antigravity 插件，按安全等级审计",
-  "problem": "没有它，Antigravity 插件难以集中查找，权限边界与安全风险也不易判断。",
+  "readme_sha": "f74d9e2cc03456f311fefd83c22eaabd5d8365d6",
+  "one_liner": "为 Google Antigravity 精选插件目录，按五级权限边界标注并审计",
+  "problem": "没有它，用户只能在零散插件中自行筛选，难以判断 hooks、MCP 配置与安装脚本的权限边界和风险。",
   "features": [
-    "按 5 级权限边界标注",
-    "每小时 PR 安全筛查",
+    "按五级权限边界标注条目",
+    "每小时自动 PR 安全分诊",
     "每日提交差异静态审计"
   ],
   "source_quote": "A curated, **security-audited** directory of open-source plugins, Auxiliary Pane UI sidecars, interactive MCP Apps, macOS/Desktop HUDs, CLI statuslines, multi-agent workflows, and official Marketplace extensions for **Google Antigravity (`agy` CLI & Antigravity 2.0 Desktop/IDE)**—every entry labeled with a **5-tier permission boundary** (`🛡️` `🟢` `🔵` `🟡` `🔴`) and continuously verified via **hourly PR security triage & daily commit-diff static audits**.",
