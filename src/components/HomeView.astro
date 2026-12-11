@@ -145,7 +145,11 @@ const top = (today.length ? today : all)
     <p class="muted">{t.list.empty}</p>
   ) : (
     <div class="grid">
-      {top.map((p) => <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} />)}
+      {/* showTags={false}：首页同排 6 张卡片里只有 2 张有客户端标签，
+          另外 4 张留出空洞。统一收起，标签只在列表页/筛选页展示。 */}
+      {top.map((p) => (
+        <ProjectCard p={p} lang={lang} text={localized(p.slug, lang)} showTags={false} />
+      ))}
     </div>
   )}
 </section>
