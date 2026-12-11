@@ -111,6 +111,23 @@ const combo = comboItems.length
   <h1>{l.h1}</h1>
   <p class="lead" set:html={mdInline(l.lead)}></p>
   {generated && <p class="counter">{l.generatedFmt(generated)}</p>}
+  {/*
+    外链到 GitHub 基准仓。第三方中立数据源比自说自话更有说服力，
+    而且 AI 检索器引 GitHub 的权重远高于普通站点。数据集 CC0，任何人可复核。
+    数量用 samples.filter(ok).length，与 README 表格行数一致 ——
+    samples 里还有跑不通的，不能算进「实测成功」。
+  */}
+  <p class="lab-source">
+    <a href="https://github.com/q33123302/mcp-token-benchmark" rel="noopener" target="_blank">
+      {lang === 'zh'
+        ? `完整实测数据也在 GitHub：${samples.filter((s) => s.ok).length} 个 MCP Server 的 token 成本对比表（o200k_base 精确计数）→`
+        : lang === 'ja'
+          ? `実測データは GitHub にも公開：${samples.filter((s) => s.ok).length} 個の MCP サーバーのトークン比較表（o200k_base 実測）→`
+          : lang === 'ko'
+            ? `전체 실측 데이터는 GitHub에도：${samples.filter((s) => s.ok).length}개 MCP 서버 토큰 비교표(o200k_base 정밀 측정) →`
+            : `The full dataset is also on GitHub: token cost for ${samples.filter((s) => s.ok).length} MCP servers, counted with o200k_base →`}
+    </a>
+  </p>
 </section>
 
 {samples.length === 0 ? (
