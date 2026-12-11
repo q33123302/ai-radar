@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T05:17:09.244Z",
+  "generated_at": "2026-12-11T05:25:43.958Z",
   "counts": {
-    "total": 658,
-    "tier_a": 153,
-    "tier_b": 158,
-    "pending": 347
+    "total": 659,
+    "tier_a": 129,
+    "tier_b": 139,
+    "pending": 391
   },
   "projects": [
     {
@@ -26,7 +26,7 @@
         "forks": 61808,
         "open_issues": 1163,
         "created_at": "2019-06-22T09:24:21Z",
-        "pushed_at": "2026-12-11T04:50:50Z",
+        "pushed_at": "2026-12-11T05:20:22Z",
         "archived": false,
         "fork": false
       },
@@ -203,7 +203,7 @@
         "size_kb": 15584
       },
       "metrics": {
-        "stars": 63315,
+        "stars": 63317,
         "forks": 5318,
         "open_issues": 0,
         "created_at": "2025-09-11T10:39:55Z",
@@ -493,8 +493,8 @@
         "size_kb": 66568
       },
       "metrics": {
-        "stars": 35952,
-        "forks": 2454,
+        "stars": 35956,
+        "forks": 2455,
         "open_issues": 13,
         "created_at": "2026-02-23T05:56:28Z",
         "pushed_at": "2026-12-11T03:32:43Z",
@@ -502,14 +502,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 88,
-        "tier": "A",
+        "passed": false,
+        "score": 60,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "dev-tools",
@@ -523,31 +521,18 @@
         "codex",
         "codex-cli"
       ],
-      "clients": [
-        "claude-desktop",
-        "vscode",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npm",
-            "cmd": "npm i -g context-mode"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx @context-mode/cli"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -693,7 +678,7 @@
         "size_kb": 631006
       },
       "metrics": {
-        "stars": 26878,
+        "stars": 26879,
         "forks": 1400,
         "open_issues": 145,
         "created_at": "2026-06-30T04:32:45Z",
@@ -702,14 +687,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 94,
-        "tier": "A",
+        "passed": false,
+        "score": 60,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -723,46 +706,19 @@
         "cursor",
         "database"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http …"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"xerj\": {\n      \"command\": \"/home/you/.local/bin/xerj\",\n      \"args\": [\n        \"mcp\"\n      ],\n      \"env\": {\n        \"XERJ_URL\": \"http://localhost:9200\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"servers\": {\n    \"xerj\": {\n      \"type\": \"stdio\",\n      \"command\": \"/abs/path/to/xerj\",\n      \"args\": [\n        \"mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -843,23 +799,21 @@
         "size_kb": 123067
       },
       "metrics": {
-        "stars": 23766,
+        "stars": 23767,
         "forks": 3052,
-        "open_issues": 38,
+        "open_issues": 37,
         "created_at": "2025-07-08T04:51:15Z",
-        "pushed_at": "2026-12-11T05:08:30Z",
+        "pushed_at": "2026-12-11T05:21:41Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
-        "score": 88,
+        "score": 60,
         "tier": "A",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -873,38 +827,18 @@
         "instagram-reels",
         "local-first"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "uvx",
-            "cmd": "uvx autoclip-mcp"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install autoclip-mcp"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add zhouxiaoka/autoclip"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose up -d --build"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -935,14 +869,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 75,
+        "passed": false,
+        "score": 55,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -956,25 +888,18 @@
         "maxkb",
         "mcp-server"
       ],
-      "clients": [
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run -d --name=maxkb --restart=always -p 8080:8080 -v ~/.maxkb:/opt/maxkb 1panel/maxkb"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -1055,21 +980,19 @@
       "metrics": {
         "stars": 19892,
         "forks": 8588,
-        "open_issues": 739,
+        "open_issues": 738,
         "created_at": "2026-02-11T17:02:53Z",
-        "pushed_at": "2026-12-11T04:54:52Z",
+        "pushed_at": "2026-12-11T05:19:39Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 86,
-        "tier": "A",
+        "passed": false,
+        "score": 58,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -1083,39 +1006,18 @@
         "cpp",
         "document-processing"
       ],
-      "clients": [
-        "cursor",
-        "vscode",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http rocketride --scope user https://api.rocketride.ai/mcp"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install rocketride"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -d --name rocketride-engine --platform linux/amd64  -p 127.0.0.1:5565:5565  -v rocketride-data:/opt/data  -e ROCKETRIDE_APIKEY=rr_local  -e ROCKETRIDE_URI=ws://127.0.0.1:5565  ghcr.io/rocketride-org/rocketride-engine:latest"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install rocketride   # Python 3.10 or newer; older Pythons get an outdated 1.0 release"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -1214,7 +1116,7 @@
         "size_kb": 21566
       },
       "metrics": {
-        "stars": 17650,
+        "stars": 17657,
         "forks": 1412,
         "open_issues": 242,
         "created_at": "2026-12-02T18:09:07Z",
@@ -1989,21 +1891,19 @@
       "metrics": {
         "stars": 7909,
         "forks": 1451,
-        "open_issues": 63,
+        "open_issues": 28,
         "created_at": "2025-04-03T00:38:51Z",
         "pushed_at": "2026-12-11T04:29:52Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 80,
-        "tier": "A",
+        "passed": false,
+        "score": 52,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -2017,44 +1917,18 @@
         "mcp-host",
         "mcp-server"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "stdio",
-        "sse",
-        "http"
+        "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx flujo-ai"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install cuga"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx @deepseek-ai/dsh web"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx --from 'browser-use[cli]' browser-use --mcp"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -2208,14 +2082,14 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "TypeScript",
-        "size_kb": 1801330
+        "size_kb": 1801819
       },
       "metrics": {
         "stars": 6631,
         "forks": 997,
         "open_issues": 166,
         "created_at": "2026-11-25T10:35:45Z",
-        "pushed_at": "2026-12-11T05:04:17Z",
+        "pushed_at": "2026-12-11T05:15:35Z",
         "archived": false,
         "fork": false
       },
@@ -2727,7 +2601,7 @@
         "size_kb": 4176
       },
       "metrics": {
-        "stars": 5306,
+        "stars": 5307,
         "forks": 259,
         "open_issues": 9,
         "created_at": "2026-11-19T04:58:46Z",
@@ -3367,7 +3241,7 @@
         "forks": 1229,
         "open_issues": 62,
         "created_at": "2025-07-15T12:07:55Z",
-        "pushed_at": "2026-12-11T05:00:28Z",
+        "pushed_at": "2026-12-11T05:19:54Z",
         "archived": false,
         "fork": false
       },
@@ -3777,6 +3651,67 @@
       "last_seen": "2026-12-09"
     },
     {
+      "id": 1448515937,
+      "slug": "diygod--pinky",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "DIYgod/pinky",
+        "html_url": "https://github.com/DIYgod/pinky",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "Go",
+        "size_kb": 59618
+      },
+      "metrics": {
+        "stars": 3356,
+        "forks": 361,
+        "open_issues": 20,
+        "created_at": "2026-11-06T16:53:14Z",
+        "pushed_at": "2026-12-11T02:44:48Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": false,
+        "score": 54,
+        "tier": "C",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "agent",
+      "tags": [
+        "ai-agent",
+        "android",
+        "claude-code",
+        "ios",
+        "iphone",
+        "mcp",
+        "mcp-server",
+        "phone-automation"
+      ],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-11"
+    },
+    {
       "id": 1164885639,
       "slug": "software-mansion--argent",
       "kind": "mcp-server",
@@ -3836,67 +3771,6 @@
       "i18n_status": {},
       "first_seen": "2026-12-10",
       "last_seen": "2026-12-10"
-    },
-    {
-      "id": 1448515937,
-      "slug": "diygod--pinky",
-      "kind": "mcp-server",
-      "repo": {
-        "full_name": "DIYgod/pinky",
-        "html_url": "https://github.com/DIYgod/pinky",
-        "homepage": "",
-        "default_branch": "main",
-        "license": "Apache-2.0",
-        "language": "Go",
-        "size_kb": 59618
-      },
-      "metrics": {
-        "stars": 3354,
-        "forks": 361,
-        "open_issues": 20,
-        "created_at": "2026-11-06T16:53:14Z",
-        "pushed_at": "2026-12-11T02:44:48Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 54,
-        "tier": "C",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "agent",
-      "tags": [
-        "ai-agent",
-        "android",
-        "claude-code",
-        "ios",
-        "iphone",
-        "mcp",
-        "mcp-server",
-        "phone-automation"
-      ],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-05",
-      "last_seen": "2026-12-11"
     },
     {
       "id": 1194353632,
@@ -5264,14 +5138,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 82,
-        "tier": "A",
+        "passed": false,
+        "score": 54,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -5285,34 +5157,18 @@
         "llm-security",
         "mcp-server"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "http"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx skills add wuyoscar/AISafetyHot"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills update"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills remove aisafety-hot aisafety-brief aisafety-paper-scout aisafety-watch"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -5807,14 +5663,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 89,
-        "tier": "A",
+        "passed": false,
+        "score": 55,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -5828,45 +5682,19 @@
         "marketing",
         "mcp"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx reverse-engineer-marketing <url>"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx reverse-engineer-marketing demo"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx reverse-engineer-marketing linear.app"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx reverse-engineer-marketing calai.app"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"reverse-engineer-marketing\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"reverse-engineer-marketing\",\n        \"mcp\"\n      ],\n      \"env\": {\n        \"SCRAPECREATORS_API_KEY\": \"...\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -6426,14 +6254,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 78,
-        "tier": "A",
+        "passed": false,
+        "score": 50,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -6447,29 +6273,18 @@
         "mcp-servers",
         "model-context-protocol"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "stdio",
-        "sse"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx your-package"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -6552,7 +6367,7 @@
         "size_kb": 6023
       },
       "metrics": {
-        "stars": 1226,
+        "stars": 1227,
         "forks": 91,
         "open_issues": 2,
         "created_at": "2026-12-03T19:33:16Z",
@@ -6794,7 +6609,7 @@
       "metrics": {
         "stars": 1118,
         "forks": 143,
-        "open_issues": 22,
+        "open_issues": 26,
         "created_at": "2026-11-22T16:44:10Z",
         "pushed_at": "2026-12-09T14:42:28Z",
         "archived": false,
@@ -6947,7 +6762,7 @@
         "default_branch": "dev",
         "license": "MIT",
         "language": "C++",
-        "size_kb": 201253
+        "size_kb": 201799
       },
       "metrics": {
         "stars": 1088,
@@ -6959,14 +6774,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 87,
-        "tier": "A",
+        "passed": false,
+        "score": 53,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "dev-tools",
@@ -6976,54 +6789,19 @@
         "unreal-engine",
         "unreal-engine-5"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "http",
         "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http unreal-engine http://127.0.0.1:3000/mcp --header \"X-MCP-Capability-Token: <token>\""
-          },
-          {
-            "label": "docker",
-            "cmd": "docker build -t unreal-mcp ."
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -i --rm --network host -e MCP_AUTOMATION_CAPABILITY_TOKEN=<token> unreal-mcp"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx unreal-engine-mcp-server@beta doctor"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"unreal-engine\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:3000/mcp\",\n      \"headers\": {\n        \"X-MCP-Capability-Token\": \"${UNREAL_MCP_TOKEN}\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"unreal-engine\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"unreal-engine-mcp-server\"\n      ],\n      \"env\": {\n        \"UE_PROJECT_PATH\": \"C:/Path/To/YourProject\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -7167,20 +6945,18 @@
       "metrics": {
         "stars": 1002,
         "forks": 134,
-        "open_issues": 31,
+        "open_issues": 32,
         "created_at": "2026-10-27T03:50:28Z",
-        "pushed_at": "2026-12-11T04:58:35Z",
+        "pushed_at": "2026-12-11T05:16:38Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": false,
-        "score": 78,
+        "score": 50,
         "tier": "C",
         "reasons": [
-          "readme",
-          "active",
-          "config"
+          "active"
         ]
       },
       "category": "data",
@@ -7194,25 +6970,18 @@
         "golang",
         "headless-cms"
       ],
-      "clients": [
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker compose up"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -7668,14 +7437,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 87,
-        "tier": "A",
+        "passed": false,
+        "score": 53,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -7689,44 +7456,19 @@
         "mcp",
         "mcp-server"
       ],
-      "clients": [
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx fauxnix-cli@latest \"ls -la src | head -3\""
-          },
-          {
-            "label": "npx",
-            "cmd": "npx fauxnix-cli@latest translate \"find . -name '*.log' -mtime +7 -delete\""
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add fauxnix -- fauxnix mcp"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx tsx scratch/run.mjs \"any bash command\"   # quick live check"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"fauxnix\": {\n      \"command\": \"C:\\\\Program Files\\\\nodejs\\\\node.exe\",\n      \"args\": [\n        \"C:\\\\Users\\\\<you>\\\\AppData\\\\Roaming\\\\npm\\\\node_modules\\\\fauxnix-cli\\\\dist\\\\index.js\",\n        \"mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -7804,7 +7546,7 @@
         "size_kb": 2851
       },
       "metrics": {
-        "stars": 849,
+        "stars": 850,
         "forks": 71,
         "open_issues": 1,
         "created_at": "2026-11-04T11:48:14Z",
@@ -7813,14 +7555,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 80,
+        "passed": false,
+        "score": 52,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -7834,27 +7574,18 @@
         "design-md",
         "developer-tools"
       ],
-      "clients": [
-        "cursor",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx skills add komako-workshop/stringers"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -9002,14 +8733,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 81,
-        "tier": "A",
+        "passed": false,
+        "score": 53,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "agent",
@@ -9023,27 +8752,18 @@
         "mcp-server",
         "osint"
       ],
-      "clients": [
-        "cursor",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "pip3",
-            "cmd": "pip3 install -r \"$env:USERPROFILE\\.claude\\skills\\cti-expert\\scripts\\requirements.txt\""
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -9201,7 +8921,7 @@
         "size_kb": 16892
       },
       "metrics": {
-        "stars": 616,
+        "stars": 617,
         "forks": 52,
         "open_issues": 0,
         "created_at": "2026-11-12T07:16:02Z",
@@ -9537,14 +9257,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 84,
-        "tier": "A",
+        "passed": false,
+        "score": 50,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "search",
@@ -9558,58 +9276,19 @@
         "semantic-layer",
         "text-to-sql"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "uvx",
-            "cmd": "uvx --from git+https://github.com/gogoymh/auto-ontology-mcp auto-ontology-mcp demo"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add auto-ontology -- uvx --from git+https://github.com/gogoymh/auto-ontology-mcp auto-ontology-mcp"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx --from git+https://github.com/gogoymh/auto-ontology-mcp auto-ontology-mcp  serve --transport http --port 8765 --token \"$(openssl rand -hex 24)\""
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx --from git+https://github.com/gogoymh/auto-ontology-mcp --with \"psycopg[binary]\" auto-ontology-mcp  add shop \"postgresql+psycopg://readonly_user:pass@host:5432/db\" --schemas sales,geo"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"auto-ontology\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--from\",\n        \"git+https://github.com/gogoymh/auto-ontology-mcp\",\n        \"auto-ontology-mcp\"\n      ]\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"servers\": {\n    \"auto-ontology\": {\n      \"type\": \"stdio\",\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--from\",\n        \"git+https://github.com/gogoymh/auto-ontology-mcp\",\n        \"auto-ontology-mcp\"\n      ]\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"auto-ontology\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--from\",\n        \"git+https://github.com/gogoymh/auto-ontology-mcp\",\n        \"auto-ontology-mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -9690,9 +9369,9 @@
       "metrics": {
         "stars": 570,
         "forks": 237,
-        "open_issues": 673,
+        "open_issues": 674,
         "created_at": "2026-04-29T15:16:22Z",
-        "pushed_at": "2026-12-11T05:12:38Z",
+        "pushed_at": "2026-12-11T05:21:44Z",
         "archived": false,
         "fork": false
       },
@@ -10002,12 +9681,10 @@
       },
       "gate": {
         "passed": false,
-        "score": 77,
+        "score": 49,
         "tier": "C",
         "reasons": [
-          "readme",
-          "active",
-          "config"
+          "active"
         ]
       },
       "category": "other",
@@ -10021,34 +9698,18 @@
         "mcp",
         "mcp-server"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker compose --env-file deploy/.env.local  -f deploy/docker-compose.yml -f deploy/docker-compose.local.yml  up -d --build --wait --wait-timeout 180"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http corvo http://localhost:3000/mcp"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install corvo-nfse"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -10358,7 +10019,7 @@
         "forks": 7,
         "open_issues": 16,
         "created_at": "2026-04-19T22:07:06Z",
-        "pushed_at": "2026-12-11T05:08:32Z",
+        "pushed_at": "2026-12-11T05:21:07Z",
         "archived": false,
         "fork": false
       },
@@ -10685,14 +10346,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 77,
+        "passed": false,
+        "score": 49,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "productivity",
@@ -10706,39 +10365,18 @@
         "mcp",
         "mcp-server"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "stdio",
-        "sse"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker compose up -d      # then open http://<your-server-ip>:3100"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose logs -f                          # follow logs"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose restart                          # restart"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose pull && docker compose up -d     # update to the latest image"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -10978,19 +10616,17 @@
         "forks": 135,
         "open_issues": 89,
         "created_at": "2016-10-13T13:29:22Z",
-        "pushed_at": "2026-12-11T05:09:38Z",
+        "pushed_at": "2026-12-11T05:17:16Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 79,
-        "tier": "A",
+        "passed": false,
+        "score": 51,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -11004,27 +10640,18 @@
         "docker",
         "enterprise-ai"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "sse"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run -d -p 27017:27017 mongo:7"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -11618,14 +11245,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 82,
-        "tier": "A",
+        "passed": false,
+        "score": 48,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "agent",
@@ -11639,37 +11264,19 @@
         "cli",
         "geo"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "sse"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx squirrelscan audit nutshop.squirrelscan.com"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http squirrelscan https://mcp.squirrelscan.com/mcp"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"squirrelscan\": {\n      \"url\": \"https://mcp.squirrelscan.com/mcp\"\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -11782,14 +11389,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 79,
-        "tier": "A",
+        "passed": false,
+        "score": 51,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -11803,33 +11408,18 @@
         "codex",
         "cursor"
       ],
-      "clients": [
-        "cursor",
-        "vscode",
-        "cline",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "stdio",
-        "sse"
+        "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run -p 20128:20128 ghcr.io/yanstd888/9routerx:latest"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run -d  --name 9routerx  --restart unless-stopped  -p 20128:20128  -v ~/.9router:/data  -e DATA_DIR=/data  -e HOST=0.0.0.0  -e INITIAL_PASSWORD=your-secure-password  ghcr.io/yanstd888/9routerx:latest"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -12105,11 +11695,11 @@
         "size_kb": 128492
       },
       "metrics": {
-        "stars": 328,
+        "stars": 329,
         "forks": 36,
-        "open_issues": 2,
+        "open_issues": 3,
         "created_at": "2026-12-03T08:39:35Z",
-        "pushed_at": "2026-12-10T16:32:14Z",
+        "pushed_at": "2026-12-11T05:18:46Z",
         "archived": false,
         "fork": false
       },
@@ -12427,14 +12017,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 79,
+        "passed": false,
+        "score": 51,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -12448,34 +12036,18 @@
         "game-audio",
         "local-ai"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http mirli http://127.0.0.1:17494/mcp"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose up -d"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose -f docker-compose.yml -f docker-compose.cuda.yml up -d"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -12506,14 +12078,11 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 83,
-        "tier": "A",
+        "passed": false,
+        "score": 49,
+        "tier": "C",
         "reasons": [
-          "readme",
-          "active",
-          "substance",
-          "config"
+          "active"
         ]
       },
       "category": "media",
@@ -12527,37 +12096,19 @@
         "model-context-protocol",
         "pixel-art"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker compose up -d --build"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose -f docker-compose.yml -f docker-compose.lite.yml up -d --build"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"game-asset-studio\": {\n      \"command\": \"python\",\n      \"args\": [\n        \"/path/to/GameAssetStudio/studio_mcp/server.py\"\n      ],\n      \"env\": {\n        \"GAME_ASSET_STUDIO_URL\": \"http://127.0.0.1:8190\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -12582,19 +12133,17 @@
         "forks": 70,
         "open_issues": 189,
         "created_at": "2026-10-08T12:50:03Z",
-        "pushed_at": "2026-12-11T05:05:52Z",
+        "pushed_at": "2026-12-11T05:18:39Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 79,
-        "tier": "A",
+        "passed": false,
+        "score": 51,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -12608,27 +12157,18 @@
         "code-intelligence",
         "code-search"
       ],
-      "clients": [
-        "cursor",
-        "vscode",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker compose --project-directory \"$HOME/.loom\" up -d --force-recreate loom"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -12659,14 +12199,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 81,
-        "tier": "A",
+        "passed": false,
+        "score": 47,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -12680,60 +12218,19 @@
         "avatar-generator",
         "claude-code-plugin"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "sse",
-        "http"
+        "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http three-ws-studio https://three.ws/api/mcp-studio"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx gltf-transform draco input.glb output.glb"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add three-ws -- npx -y @three-ws/mcp-server"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx vitest run tests/api/agents.test.js # Single Vitest file"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"three-ws-studio\": {\n      \"url\": \"https://three.ws/api/mcp-studio\"\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"servers\": {\n    \"three-ws-studio\": {\n      \"type\": \"http\",\n      \"url\": \"https://three.ws/api/mcp-studio\"\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"three-ws-studio\": {\n      \"httpUrl\": \"https://three.ws/api/mcp-studio\"\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -14183,14 +13680,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 81,
-        "tier": "A",
+        "passed": false,
+        "score": 47,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -14204,27 +13699,19 @@
         "bim-editor",
         "cad"
       ],
-      "clients": [
-        "claude-desktop"
-      ],
+      "clients": [],
       "transport": [
-        "http"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
         "runs_local": null,
-        "network_access": true,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
         "commands": [],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"ddc-editor\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:47621/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <token>\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -14538,9 +14025,9 @@
       "metrics": {
         "stars": 200,
         "forks": 32,
-        "open_issues": 29,
+        "open_issues": 30,
         "created_at": "2026-01-21T11:27:27Z",
-        "pushed_at": "2026-12-11T05:11:30Z",
+        "pushed_at": "2026-12-11T05:16:57Z",
         "archived": false,
         "fork": false
       },
@@ -14597,7 +14084,7 @@
         "size_kb": 32362
       },
       "metrics": {
-        "stars": 191,
+        "stars": 192,
         "forks": 19,
         "open_issues": 0,
         "created_at": "2026-11-26T06:30:05Z",
@@ -14888,7 +14375,7 @@
       "metrics": {
         "stars": 186,
         "forks": 73,
-        "open_issues": 7,
+        "open_issues": 8,
         "created_at": "2026-11-23T01:47:25Z",
         "pushed_at": "2026-12-10T12:27:57Z",
         "archived": false,
@@ -15441,14 +14928,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 81,
-        "tier": "A",
+        "passed": false,
+        "score": 47,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "agent",
@@ -15462,48 +14947,21 @@
         "gamedev",
         "gemini-cli-extension"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx -y pixelbolt@latest skill install"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add skulitom/Pixelbolt"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y pixelbolt@latest skill install --dir \"$HOME/.agents/skills\""
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"pixelbolt\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"pixelbolt@latest\",\n        \"mcp\",\n        \"--out\",\n        \"/absolute/path/to/pixelbolt-output\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
-      "tool_count": 4,
+      "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-11",
       "last_seen": "2026-12-11"
@@ -15714,14 +15172,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 83,
-        "tier": "A",
+        "passed": false,
+        "score": 49,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "agent",
@@ -15735,49 +15191,19 @@
         "ai-software-factory",
         "antigravity"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "uvx",
-            "cmd": "uvx epic-operating-system init --dry-run"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install epic-operating-system"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx epic-operating-system init"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add novaspivack/eos"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"eos\": {\n      \"command\": \"~/.eos/bin/eos\",\n      \"args\": [\n        \"--repo\",\n        \"/path/to/repo\",\n        \"mcp\",\n        \"serve\",\n        \"--profile\",\n        \"cos\",\n        \"--agent\",\n        \"cos-agent\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -15948,14 +15374,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 83,
-        "tier": "A",
+        "passed": false,
+        "score": 49,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -15969,56 +15393,19 @@
         "dba",
         "fastmcp"
       ],
-      "clients": [
-        "claude-desktop",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "stdio",
-        "http"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker compose up -d"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose ps --all  # wait for mcp-server to be healthy and init to exit 0"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose -f docker-compose.custom-db.yml up -d"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx --python 3.12 mcp-postgresql-ops --type stdio"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"mcp-postgresql-ops\": {\n      \"command\": \"uv\",\n      \"args\": [\n        \"run\",\n        \"python\",\n        \"-m\",\n        \"mcp_postgresql_ops\"\n      ],\n      \"env\": {\n        \"POSTGRES_HOST\": \"127.0.0.1\",\n        \"POSTGRES_PORT\": \"15432\",\n        \"POSTGRES_USER\": \"postgres\",\n        \"POSTGRES_PASSWORD\": \"changeme\",\n        \"POSTGRES_DB\": \"ecommerce\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"Postgresql-A\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--python\",\n        \"3.12\",\n        \"mcp-postgresql-ops\"\n      ],\n      \"env\": {\n        \"POSTGRES_HOST\": \"a.foo.com\",\n        \"POSTGRES_PORT\": \"5432\",\n        \"POSTGRES_USER\": \"postgres\",\n        \"POSTGRES_PASSWORD\": \"postgres\",\n        \"POSTGRES_DB\": \"postgres\"\n      }\n    },\n    \"Postgresql-B\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--python\",\n        \"3.12\",\n        \"mcp-postgresql-ops\"\n      ],\n      \"env\": {\n        \"POSTGRES_HOST\": \"b.bar.com\",\n        \"POSTGRES_PORT\": \"5432\",\n        \"POSTGRES_USER\": \"postgres\",\n        \"POSTGRES_PASSWORD\": \"postgres\",\n        \"POSTGRES_DB\": \"postgres\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"mcp-postgresql-ops\": {\n      \"type\": \"streamable-http\",\n      \"url\": \"http://your-server:8000/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer replace-with-a-strong-random-secret\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -16249,12 +15636,10 @@
       },
       "gate": {
         "passed": false,
-        "score": 74,
+        "score": 46,
         "tier": "C",
         "reasons": [
-          "readme",
-          "active",
-          "config"
+          "active"
         ]
       },
       "category": "other",
@@ -16268,27 +15653,18 @@
         "mcp",
         "quickjs"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "stdio",
-        "http"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx skills add tiwe0/runidbg"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -16604,7 +15980,7 @@
         "forks": 25,
         "open_issues": 1,
         "created_at": "2026-02-20T01:32:19Z",
-        "pushed_at": "2026-12-11T05:07:25Z",
+        "pushed_at": "2026-12-11T05:20:53Z",
         "archived": false,
         "fork": false
       },
@@ -16760,14 +16136,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 70,
+        "passed": false,
+        "score": 42,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -16781,38 +16155,18 @@
         "cursor",
         "health-check"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx pgai skills"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx pgai skills --include-hacking"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add postgres-ai/postgresai"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx pgai skills --dry-run"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -16988,14 +16342,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 72,
-        "tier": "A",
+        "passed": false,
+        "score": 44,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "productivity",
@@ -17009,30 +16361,18 @@
         "contact-enrichment",
         "email-outreach"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "http"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
         "runs_local": null,
-        "network_access": true,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http --scope user graviola https://mcp.graviola.dev/api/mcp"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -17064,12 +16404,10 @@
       },
       "gate": {
         "passed": false,
-        "score": 72,
+        "score": 44,
         "tier": "C",
         "reasons": [
-          "readme",
-          "active",
-          "config"
+          "active"
         ]
       },
       "category": "cloud",
@@ -17083,39 +16421,18 @@
         "homelab",
         "ios"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "stdio",
-        "sse"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker compose -f example/grand-tour/docker-compose.yml up --build"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run --rm -p 8080:8080  -v \"$PWD/cronstable.yaml:/etc/cronstable.d/cronstable.yaml:ro\"  ghcr.io/ptweezy/cronstable:latest"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install cronstable"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose up"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -17464,7 +16781,7 @@
         "forks": 32,
         "open_issues": 119,
         "created_at": "2024-09-16T18:29:09Z",
-        "pushed_at": "2026-12-11T04:52:20Z",
+        "pushed_at": "2026-12-11T05:14:02Z",
         "archived": false,
         "fork": false
       },
@@ -17726,14 +17043,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 73,
+        "passed": false,
+        "score": 45,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -17747,30 +17062,18 @@
         "korean",
         "mcp"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "pip",
-            "cmd": "pip install -r requirements.txt                    # Pillow, lxml, resvg-py, qrcode, numpy, olefile, pypdf, xlrd, python-hwpx"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add yoorrard/hangeul-gosu"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -18433,7 +17736,7 @@
         "size_kb": 1326
       },
       "metrics": {
-        "stars": 123,
+        "stars": 124,
         "forks": 49,
         "open_issues": 10,
         "created_at": "2026-11-12T13:05:27Z",
@@ -18442,14 +17745,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 76,
-        "tier": "A",
+        "passed": false,
+        "score": 48,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "browser",
@@ -18463,34 +17764,18 @@
         "chatgpt",
         "claude"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "http"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx @tensorpass/aiconnect site-key shop.example"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add tensorpass/aiconnect"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add https://tensorpass.app"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -18514,7 +17799,7 @@
       "metrics": {
         "stars": 123,
         "forks": 15,
-        "open_issues": 1,
+        "open_issues": 2,
         "created_at": "2026-12-03T04:12:36Z",
         "pushed_at": "2026-12-11T05:11:14Z",
         "archived": false,
@@ -18522,26 +17807,23 @@
       },
       "gate": {
         "passed": false,
-        "score": 64,
+        "score": 44,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
           "substance"
         ]
       },
       "category": "agent",
       "tags": [],
-      "clients": [
-        "cursor"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
         "runs_local": null,
-        "network_access": true,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
@@ -19021,19 +18303,17 @@
         "forks": 9,
         "open_issues": 1,
         "created_at": "2026-06-16T18:04:40Z",
-        "pushed_at": "2026-12-11T05:12:40Z",
+        "pushed_at": "2026-12-11T05:20:38Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 76,
-        "tier": "A",
+        "passed": false,
+        "score": 48,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "browser",
@@ -19047,28 +18327,18 @@
         "http-proxy",
         "https-proxy"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
+        "needs_api_key": null,
         "runs_local": null,
-        "network_access": true,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http hproxy https://mcp.hproxy.com/mcp"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -19230,14 +18500,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 74,
+        "passed": false,
+        "score": 40,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -19251,34 +18519,19 @@
         "security-operations-center",
         "security-tools"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "pip",
-            "cmd": "pip install \"markitdown[pdf,docx,pptx,xlsx,xls,outlook]\""
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"blue-team-mcp\": {\n      \"command\": \"ssh\",\n      \"args\": [\n        \"-i\",\n        \"~/.ssh/id_ed25519\",\n        \"user@DEFENDER_HOST\",\n        \"mcp-server-blueteam\"\n      ],\n      \"transport\": \"stdio\"\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -19667,6 +18920,57 @@
       "last_seen": "2026-12-08"
     },
     {
+      "id": 1469089285,
+      "slug": "slavingia--mote",
+      "kind": "ai-tool",
+      "repo": {
+        "full_name": "slavingia/mote",
+        "html_url": "https://github.com/slavingia/mote",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "Python",
+        "size_kb": 3155
+      },
+      "metrics": {
+        "stars": 106,
+        "forks": 9,
+        "open_issues": 0,
+        "created_at": "2026-11-23T17:31:39Z",
+        "pushed_at": "2026-12-10T21:10:03Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": false,
+        "score": 42,
+        "tier": "C",
+        "reasons": [
+          "active"
+        ]
+      },
+      "category": "data",
+      "tags": [],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11"
+    },
+    {
       "id": 1470715112,
       "slug": "michaelzhao9--cms-harness",
       "kind": "mcp-server",
@@ -19789,68 +19093,6 @@
       "last_seen": "2026-12-10"
     },
     {
-      "id": 1469089285,
-      "slug": "slavingia--mote",
-      "kind": "ai-tool",
-      "repo": {
-        "full_name": "slavingia/mote",
-        "html_url": "https://github.com/slavingia/mote",
-        "homepage": "",
-        "default_branch": "main",
-        "license": "MIT",
-        "language": "Python",
-        "size_kb": 3155
-      },
-      "metrics": {
-        "stars": 105,
-        "forks": 9,
-        "open_issues": 0,
-        "created_at": "2026-11-23T17:31:39Z",
-        "pushed_at": "2026-12-10T21:10:03Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": true,
-        "score": 76,
-        "tier": "A",
-        "reasons": [
-          "readme",
-          "active",
-          "substance",
-          "config"
-        ]
-      },
-      "category": "data",
-      "tags": [],
-      "clients": [
-        "claude-desktop"
-      ],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": true,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"days\": 7,\n  \"sessions\": 412,\n  \"turns\": 430,\n  \"model_calls\": 9120,\n  \"seconds_with_the_model\": 51800,\n  \"tokens\": {\n    \"in\": 310000,\n    \"read\": 880000000,\n    \"write\": 41000000,\n    \"out\": 5200000\n  },\n  \"tools\": {\n    \"bash\": 7900,\n    \"read\": 610,\n    \"edit\": 380,\n    \"mcp\": 95\n  },\n  \"commands\": {\n    \"fetch\": 140,\n    \"recall\": 62,\n    \"see\": 9,\n    \"state\": 31\n  },\n  \"servers\": {\n    \"browser\": 95\n  },\n  \"sessions_by_model\": {\n    \"claude-opus-5-5\": 60,\n    \"deepseek\": 352\n  }\n}"
-          }
-        ]
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11"
-    },
-    {
       "id": 1309158860,
       "slug": "backenly--backenly",
       "kind": "mcp-server",
@@ -19958,14 +19200,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 77,
+        "passed": false,
+        "score": 43,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -19979,49 +19219,19 @@
         "eda",
         "electronics"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "pip",
-            "cmd": "pip install ltspice-mcp        # or: uv add ltspice-mcp"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add -s project spice -- ltspice-mcp"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add -s project spice -- uvx --from git+https://github.com/cognitohazard/ltspice-mcp@master ltspice-mcp"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"spice\": {\n      \"command\": \"ltspice-mcp\",\n      \"args\": []\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"spice\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--from\",\n        \"git+https://github.com/cognitohazard/ltspice-mcp@master\",\n        \"ltspice-mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -21011,14 +20221,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 72,
-        "tier": "B",
+        "passed": false,
+        "score": 44,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -21032,41 +20240,18 @@
         "filesystem",
         "knowledge-base"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker compose -f compose.quickstart.yml exec engine node dist/starter/main.js demo"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose -f compose.quickstart.yml up -d --wait"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http --scope user mirabase \"$MIRABASE_API_URL/mcp\"  --header \"Authorization: Bearer $AGENT_KEY\""
-          },
-          {
-            "label": "npx",
-            "cmd": "npx @mirabase/mcp install"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -21866,14 +21051,11 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 77,
+        "passed": false,
+        "score": 43,
         "tier": "C",
         "reasons": [
-          "readme",
-          "active",
-          "substance",
-          "config"
+          "active"
         ]
       },
       "category": "data",
@@ -21887,45 +21069,19 @@
         "langchain",
         "llamaindex"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "pip",
-            "cmd": "pip install opendockit                # conversion only — never touches the network"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install \"opendockit[openai]\"      # + image description with a vision model (OpenAI)"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install \"opendockit[anthropic]\"   # + the same with Anthropic's Claude"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install \"opendockit[gemini]\"      # + the same with Google's Gemini"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"opendockit\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--no-build-package\",\n        \"cryptography\",\n        \"opendockit-mcp\",\n        \"--root\",\n        \"/path/to/documents\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -22516,16 +21672,16 @@
       "metrics": {
         "stars": 75,
         "forks": 8,
-        "open_issues": 2,
+        "open_issues": 1,
         "created_at": "2026-12-03T03:53:33Z",
-        "pushed_at": "2026-12-11T05:10:22Z",
+        "pushed_at": "2026-12-11T05:19:10Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
         "score": 71,
-        "tier": "B",
+        "tier": "A",
         "reasons": [
           "readme",
           "active",
@@ -22777,14 +21933,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 81,
-        "tier": "A",
+        "passed": false,
+        "score": 47,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -22798,53 +21952,19 @@
         "pcap",
         "python"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "pip",
-            "cmd": "pip install mcp-wireshark"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport stdio --scope user mcp-wireshark -- mcp-wireshark"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx mcp-wireshark"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install -e \".[dev]\""
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"wireshark\": {\n      \"command\": \"mcp-wireshark\"\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"servers\": {\n    \"wireshark\": {\n      \"command\": \"mcp-wireshark\"\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -23038,12 +22158,10 @@
       },
       "gate": {
         "passed": false,
-        "score": 77,
+        "score": 43,
         "tier": "C",
         "reasons": [
-          "active",
-          "substance",
-          "config"
+          "active"
         ]
       },
       "category": "media",
@@ -23057,29 +22175,19 @@
         "mesh-processing",
         "mesh-repair"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
         "commands": [],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"meshwright\": {\n      \"command\": \"C:\\\\Users\\\\YOU\\\\AppData\\\\Local\\\\Programs\\\\Meshwright\\\\Meshwright.exe\",\n      \"args\": [\n        \"--mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -23292,14 +22400,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 78,
-        "tier": "B",
+        "passed": false,
+        "score": 44,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "dev-tools",
@@ -23313,42 +22419,19 @@
         "jmeter",
         "jmeter-agent"
       ],
-      "clients": [
-        "cursor",
-        "cline",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "sse"
+        "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker run --rm -v \"$PWD:/jmeter\" qainsights/jmeter:5.6.3 -n -t test-plan.jmx -l results.jtl -e -o report"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http feather-wand http://127.0.0.1:7397/mcp --header \"Authorization: Bearer <token>\""
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y @playwright/mcp@latest"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"feather-wand\": {\n      \"url\": \"http://127.0.0.1:7397/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <token>\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -23558,21 +22641,19 @@
       "metrics": {
         "stars": 65,
         "forks": 13,
-        "open_issues": 55,
+        "open_issues": 56,
         "created_at": "2025-04-06T01:52:12Z",
-        "pushed_at": "2026-12-11T04:50:37Z",
+        "pushed_at": "2026-12-11T05:19:53Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 80,
+        "passed": false,
+        "score": 46,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -23581,38 +22662,19 @@
         "mcp",
         "mcp-server"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add mcp-v8 -- mcp-v8 --heap-store dir --heap-dir /tmp/mcp-v8-heaps   # stateful"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add mcp-v8 -- mcp-v8 --heap-store none                          # stateless"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"js\": {\n      \"command\": \"mcp-v8\",\n      \"args\": [\n        \"--heap-store\",\n        \"none\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -23779,14 +22841,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 80,
-        "tier": "A",
+        "passed": false,
+        "score": 46,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "dev-tools",
@@ -23800,35 +22860,19 @@
         "mcp-server",
         "opencode"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cline",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add freemux -- /path/to/freemux serve"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"freemux\": {\n      \"command\": \"/path/to/freemux\",\n      \"args\": [\n        \"serve\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -23858,14 +22902,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 80,
-        "tier": "A",
+        "passed": false,
+        "score": 46,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -23879,46 +22921,19 @@
         "marine-weather",
         "mcp"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add weather -- npx -y @dangahagan/weather-mcp@latest"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"weather\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@dangahagan/weather-mcp@latest\"\n      ]\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"weather\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@dangahagan/weather-mcp@latest\"\n      ]\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"weather\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@dangahagan/weather-mcp@latest\"\n      ],\n      \"env\": {\n        \"ENABLED_TOOLS\": \"all\",\n        \"CACHE_MAX_SIZE\": \"2000\",\n        \"LOG_LEVEL\": \"1\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -24352,14 +23367,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 76,
-        "tier": "B",
+        "passed": false,
+        "score": 42,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "cloud",
@@ -24373,58 +23386,19 @@
         "claude",
         "cloudflare-workers"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport stdio digestseo -s user --env GEMINI_API_KEY=your_key_here -- npx -y @digestseo/mcp-geo"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx wrangler login"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx wrangler kv namespace create OAUTH_KV"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx wrangler d1 create mcp-geo-db"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"digestseo\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@digestseo/mcp-geo\"\n      ],\n      \"env\": {\n        \"OPENAI_API_KEY\": \"sk-...\",\n        \"GEMINI_API_KEY\": \"your_key_here\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"digestseo\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@digestseo/mcp-geo\"\n      ]\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"digestseo\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@digestseo/mcp-geo\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -24454,14 +23428,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 72,
+        "passed": false,
+        "score": 44,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -24475,38 +23447,18 @@
         "community",
         "cursor"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx @subclip/community-skills install earshot          # one skill"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx @subclip/community-skills install --all --yes      # every skill, for Claude Code"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx @subclip/community-skills list                     # browse in the terminal"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx @subclip/community-skills update                   # move to the latest release"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -24598,14 +23550,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 80,
-        "tier": "B",
+        "passed": false,
+        "score": 46,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "browser",
@@ -24619,29 +23569,19 @@
         "model-context-protocol",
         "multi-agent"
       ],
-      "clients": [
-        "cursor",
-        "cline",
-        "windsurf"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
         "commands": [],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"open-browser\": {\n      \"command\": \"/Applications/open-browser.app/Contents/Resources/node/bin/node\",\n      \"args\": [\n        \"/Applications/open-browser.app/Contents/Resources/app/mcp.mjs\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -25018,14 +23958,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 80,
-        "tier": "A",
+        "passed": false,
+        "score": 46,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -25039,47 +23977,19 @@
         "llm-orchestration",
         "micro-transformer"
       ],
-      "clients": [
-        "cursor",
-        "vscode",
-        "cline",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "pip",
-            "cmd": "pip install -e ."
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install -e \".[router]\"         # Optional NumPy ToolRoutingMoE + conformal router"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install -e \".[mcp,ast]\"        # MCP tools + tree-sitter polyglot AST grammars"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install -e \".[server,guard-ml]\" # FastAPI worker + ONNX semantic guard"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"microbrains\": {\n      \"command\": \"aetheris-mcp\",\n      \"deferred\": true,\n      \"enabledTools\": [\n        \"microbrain_health\",\n        \"microbrain_preflight_check\",\n        \"microbrain_scrub_and_scan\",\n        \"microbrain_scan_mcp_tools\",\n        \"microbrain_narrow_tools\",\n        \"microbrain_audit_explain\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -25812,14 +24722,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 74,
+        "passed": false,
+        "score": 40,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -25833,29 +24741,19 @@
         "claude-code",
         "llm"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
         "commands": [],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"arabic-ai-atlas\": {\n      \"command\": \"uv\",\n      \"args\": [\n        \"run\",\n        \"--frozen\",\n        \"--no-dev\",\n        \"--directory\",\n        \"/path/to/arabic-ai-atlas\",\n        \"python\",\n        \"mcp/server.py\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -26500,14 +25398,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 80,
-        "tier": "B",
+        "passed": false,
+        "score": 46,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "productivity",
@@ -26521,35 +25417,19 @@
         "claude-code",
         "claude-desktop"
       ],
-      "clients": [
-        "claude-desktop",
-        "vscode",
-        "cline",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --scope user --transport stdio che-ical-mcp -- ~/bin/CheICalMCP"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"che-ical-mcp\": {\n      \"command\": \"/usr/local/bin/che-ical-mcp\"\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -26888,14 +25768,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 71,
-        "tier": "B",
+        "passed": false,
+        "score": 43,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "browser",
@@ -26909,36 +25787,18 @@
         "claude-code",
         "cookies"
       ],
-      "clients": [
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "uvx",
-            "cmd": "uvx --from git+https://github.com/wasabihu/sessfork sessfork github.com"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y playwright-core install chromium-headless-shell"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -26969,14 +25829,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 79,
-        "tier": "B",
+        "passed": false,
+        "score": 45,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -26990,48 +25848,19 @@
         "golang",
         "helixdb"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "http"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker compose up -d --wait        # the published image; nothing is built"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose cp site/example/. capsa:/tmp/guide"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose exec capsa /capsa import --dir /tmp/guide --slug guide"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose exec capsa /capsa token create --name guide-agent --scopes read,write --bundles guide --client claude-code"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"capsa\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:8116/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer mem_…\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -27122,14 +25951,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 79,
+        "passed": false,
+        "score": 45,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -27143,60 +25970,19 @@
         "codex",
         "cursor"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "sse",
-        "http"
+        "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx skills add https://vibefather.ai"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http vibefather https://mcp.vibefather.ai"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx vibefather add interactive-science-explainer"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx skills add https://vibefather.ai                      # pick your agents interactively"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"vibefather\": {\n      \"url\": \"https://mcp.vibefather.ai\"\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"servers\": {\n    \"vibefather\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.vibefather.ai\"\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"vibefather\": {\n      \"serverUrl\": \"https://mcp.vibefather.ai\"\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -27776,14 +26562,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 76,
-        "tier": "B",
+        "passed": false,
+        "score": 42,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "browser",
@@ -27797,59 +26581,19 @@
         "data-collection",
         "data-extraction"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": true,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http 2captcha https://mcp.2captcha.com/mcp  --header \"Authorization: Bearer YOUR_API_TOKEN\""
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add 2captcha -e API_TOKEN=YOUR_API_TOKEN -- npx @2captcha/mcp"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run --rm -i -e API_TOKEN=YOUR_API_TOKEN ghcr.io/2captcha/2captcha-mcp:latest"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx @2captcha/mcp --version"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"2captcha\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"@2captcha/mcp\"\n      ],\n      \"env\": {\n        \"API_TOKEN\": \"<your-api-token-here>\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"2captcha\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"@2captcha/mcp\"\n      ],\n      \"env\": {\n        \"API_TOKEN\": \"YOUR_API_TOKEN\"\n      }\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"2captcha\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"@2captcha/mcp\"\n      ],\n      \"env\": {\n        \"API_TOKEN\": \"YOUR_API_TOKEN\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -27879,14 +26623,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 79,
-        "tier": "B",
+        "passed": false,
+        "score": 45,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -27900,48 +26642,19 @@
         "cursor",
         "dwg"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx github:daugf2527/maiyulao-cad doctor"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install \"git+https://github.com/daugf2527/maiyulao-cad.git\""
-          },
-          {
-            "label": "docker",
-            "cmd": "docker build -t maiyulao-cad ."
-          },
-          {
-            "label": "docker",
-            "cmd": "docker run --rm -v \"$PWD:/work\" maiyulao-cad inspect /work/drawing.dwg --json"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"maiyulao-cad\": {\n      \"command\": \"maiyulao-cad\",\n      \"args\": [\n        \"mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -28297,14 +27010,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 73,
-        "tier": "B",
+        "passed": false,
+        "score": 45,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -28318,26 +27029,18 @@
         "claude-code-plugin",
         "claude-plugin"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx skills add romene-dev/echo"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -28656,7 +27359,7 @@
       "metrics": {
         "stars": 43,
         "forks": 18,
-        "open_issues": 211,
+        "open_issues": 212,
         "created_at": "2026-02-12T09:19:41Z",
         "pushed_at": "2026-12-11T04:44:09Z",
         "archived": false,
@@ -28942,14 +27645,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 77,
-        "tier": "B",
+        "passed": false,
+        "score": 43,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -28963,51 +27664,21 @@
         "law",
         "legal"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "uvx",
-            "cmd": "uvx fontes-mcp                 # from PyPI"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx --from git+https://github.com/ykarapazar/fontes fontes   # straight from GitHub"
-          },
-          {
-            "label": "uvx",
-            "cmd": "uvx fontes-mcp --only nl,gb    # expose only some jurisdictions"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add fontes -- uvx fontes-mcp"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"fontes\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"fontes-mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
-      "tool_count": 2,
+      "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-05",
       "last_seen": "2026-12-11"
@@ -30431,19 +29102,17 @@
         "forks": 0,
         "open_issues": 2,
         "created_at": "2025-09-19T16:46:22Z",
-        "pushed_at": "2026-12-11T04:46:19Z",
+        "pushed_at": "2026-12-11T05:22:05Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 58,
+        "passed": false,
+        "score": 40,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -30457,38 +29126,18 @@
         "claude",
         "cli"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add darkgrade -- npx -y darkgrade mcp"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx darkgrade doctor                     # is this computer and camera ready?"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx darkgrade camera set-iso 'ISO 800'   # prints the value the camera read back"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx darkgrade camera take-photo --destination computer --output photo.jpg"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -32818,7 +31467,7 @@
         "default_branch": "master",
         "license": "MIT",
         "language": "Go",
-        "size_kb": 19205
+        "size_kb": 19252
       },
       "metrics": {
         "stars": 31,
@@ -33201,12 +31850,10 @@
       },
       "gate": {
         "passed": false,
-        "score": 70,
+        "score": 42,
         "tier": "C",
         "reasons": [
-          "readme",
-          "active",
-          "config"
+          "active"
         ]
       },
       "category": "agent",
@@ -33220,29 +31867,18 @@
         "aria",
         "aria-automation"
       ],
-      "clients": [
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "uvx",
-            "cmd": "uvx --from a11y-toolkit achander pair \"#767676\" \"#ffffff\""
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y -p @kinti/a11y-toolkit a11y-toolkit-mcp"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -33451,14 +32087,14 @@
         "forks": 1,
         "open_issues": 8,
         "created_at": "2026-11-10T17:37:16Z",
-        "pushed_at": "2026-12-11T05:10:01Z",
+        "pushed_at": "2026-12-11T05:21:02Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
         "score": 72,
-        "tier": "C",
+        "tier": "A",
         "reasons": [
           "readme",
           "active",
@@ -33846,7 +32482,7 @@
         "default_branch": "master",
         "license": "MIT",
         "language": "C#",
-        "size_kb": 1257
+        "size_kb": 1541
       },
       "metrics": {
         "stars": 29,
@@ -33858,14 +32494,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 78,
+        "passed": false,
+        "score": 44,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -33879,43 +32513,19 @@
         "mcp",
         "mcp-server"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "vscode",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add-json splash -s user '{\"command\":\"npx\",\"args\":[\"-y\",\"splashshell@latest\"]}'"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add-json splash -s user '{\"command\":\"npx\",\"args\":[\"-y\",\"splashshell@latest\",\"--console-launch\",\"minimized\"]}'"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add-json splash -s user '{\"command\":\"npx\",\"args\":[\"-y\",\"splashshell@latest\",\"--tools\",\"shell\"]}'"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"splash\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"splashshell@latest\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -36571,14 +35181,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 75,
+        "passed": false,
+        "score": 41,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -36591,44 +35199,19 @@
         "rust",
         "webassembly"
       ],
-      "clients": [
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx claykit mcp"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx claykit ..."
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install cadquery-ocp"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install mcp"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"claykit\": {\n      \"command\": \"claykit\",\n      \"args\": [\n        \"mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -36902,14 +35485,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 71,
-        "tier": "B",
+        "passed": false,
+        "score": 43,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "agent",
@@ -36923,29 +35504,18 @@
         "mcp-server",
         "openai"
       ],
-      "clients": [
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "pip",
-            "cmd": "pip install \"agent-airlock>=0.10.3\""
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install -e \".[dev]\""
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -37783,14 +36353,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 74,
-        "tier": "B",
+        "passed": false,
+        "score": 40,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -37804,41 +36372,19 @@
         "eurostat",
         "gemini"
       ],
-      "clients": [
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "sse",
-        "http"
+        "stdio"
       ],
       "security": {
-        "needs_api_key": false,
+        "needs_api_key": null,
         "runs_local": null,
-        "network_access": true,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add --transport http como-va-espana https://comovaespana.es/mcp"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"como-va-espana\": {\n      \"url\": \"https://comovaespana.es/mcp\"\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"servers\": {\n    \"como-va-espana\": {\n      \"type\": \"http\",\n      \"url\": \"https://comovaespana.es/mcp\"\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -40224,58 +38770,29 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 76,
-        "tier": "B",
+        "passed": false,
+        "score": 42,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "browser",
       "tags": [],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": false,
-        "runs_local": true,
-        "network_access": true,
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx -y agent-customs check https://sunny.example/.well-known/agent.json https://shady.example/mcp.json ./saved-network"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y agent-customs check $(cat urls.txt)"
-          },
-          {
-            "label": "claude",
-            "cmd": "claude mcp add agent-customs -- npx -y agent-customs mcp"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx agent-customs check"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"agent-customs\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"agent-customs\",\n        \"mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -40285,7 +38802,7 @@
     {
       "id": 1460181598,
       "slug": "wimo-dev--turno",
-      "kind": "ai-tool",
+      "kind": "mcp-server",
       "repo": {
         "full_name": "wimo-dev/turno",
         "html_url": "https://github.com/wimo-dev/turno",
@@ -40293,14 +38810,14 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "TypeScript",
-        "size_kb": 16198
+        "size_kb": 15771
       },
       "metrics": {
         "stars": 13,
         "forks": 1,
-        "open_issues": 25,
+        "open_issues": 24,
         "created_at": "2026-11-16T15:10:25Z",
-        "pushed_at": "2026-12-11T05:12:45Z",
+        "pushed_at": "2026-12-11T05:14:43Z",
         "archived": false,
         "fork": false
       },
@@ -40511,14 +39028,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 76,
-        "tier": "B",
+        "passed": false,
+        "score": 42,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "dev-tools",
@@ -40532,53 +39047,19 @@
         "llm-security",
         "llm-watermark"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cline",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "pip",
-            "cmd": "pip install aegis-integrity"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install \"aegis-integrity[ml]\""
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install \"aegis-integrity[mcp,ml]\""
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install -e ."
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"aegis\": {\n      \"command\": \"aegis-mcp\"\n    }\n  }\n}"
-          },
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"aegis\": {\n      \"command\": \"C:\\\\path\\\\to\\\\.venv\\\\Scripts\\\\python.exe\",\n      \"args\": [\n        \"-m\",\n        \"aegis.mcp_server\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -41649,14 +40130,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 72,
-        "tier": "B",
+        "passed": false,
+        "score": 38,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -41670,27 +40149,19 @@
         "procedural-generation",
         "rust"
       ],
-      "clients": [
-        "claude-desktop"
-      ],
+      "clients": [],
       "transport": [
-        "sse"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
         "runs_local": null,
-        "network_access": true,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
         "commands": [],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"ouranix\": {\n      \"url\": \"http://127.0.0.1:7860/mcp\"\n    }\n  }\n}"
-          }
-        ]
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -41713,21 +40184,19 @@
       "metrics": {
         "stars": 11,
         "forks": 11,
-        "open_issues": 35,
+        "open_issues": 34,
         "created_at": "2026-12-08T13:39:33Z",
-        "pushed_at": "2026-12-11T05:12:54Z",
+        "pushed_at": "2026-12-11T05:21:09Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 70,
-        "tier": "B",
+        "passed": false,
+        "score": 36,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "other",
@@ -41741,46 +40210,19 @@
         "mcp",
         "model-context-protocol"
       ],
-      "clients": [
-        "claude-desktop",
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "pip",
-            "cmd": "pip install \"anyface-py[all]\""
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install anyface-py             # CLI and web form, no dependencies"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install \"anyface-py[api]\"      # adds the REST API (FastAPI and Uvicorn)"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install \"anyface-py[mcp]\"      # adds the MCP server"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"image-tools\": {\n      \"command\": \"anyface\",\n      \"args\": [\n        \"/path/to/tools.py\",\n        \"--mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -42793,14 +41235,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 71,
-        "tier": "B",
+        "passed": false,
+        "score": 37,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -42814,33 +41254,19 @@
         "devsecops",
         "edr"
       ],
-      "clients": [
-        "cursor",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "docker",
-            "cmd": "docker compose up -d --wait"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"wallfacer\": {\n      \"command\": \"python3\",\n      \"args\": [\n        \"-m\",\n        \"wallfacer.cli\",\n        \"mcp\",\n        \"--allow-root\",\n        \"/path/to/your/workspace\"\n      ],\n      \"env\": {\n        \"PYTHONPATH\": \"/path/to/cyber-wallfacer/src\"\n      }\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -43277,24 +41703,26 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Rust",
-        "size_kb": 19233
+        "size_kb": 17492
       },
       "metrics": {
         "stars": 7,
         "forks": 1,
         "open_issues": 1,
         "created_at": "2026-12-05T08:57:30Z",
-        "pushed_at": "2026-12-10T05:44:17Z",
+        "pushed_at": "2026-12-11T05:15:51Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": false,
-        "score": 38,
-        "tier": "C",
+        "passed": true,
+        "score": 66,
+        "tier": "A",
         "reasons": [
+          "readme",
           "active",
-          "substance"
+          "substance",
+          "config"
         ]
       },
       "category": "productivity",
@@ -43306,24 +41734,32 @@
         "rust",
         "self-hosted"
       ],
-      "clients": [],
+      "clients": [
+        "cursor",
+        "cli"
+      ],
       "transport": [
         "stdio"
       ],
       "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
+        "needs_api_key": true,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": true
       },
       "install": {
-        "commands": [],
+        "commands": [
+          {
+            "label": "docker",
+            "cmd": "docker run -d --name otake -p 7878:7878  -e OTAKE_TOKEN='a-long-random-admin-token'  -v otake-config:/config -v otake-data:/data -v otake-workspaces:/workspaces  ghcr.io/igun997/otake:latest"
+          }
+        ],
         "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-10",
-      "last_seen": "2026-12-10"
+      "last_seen": "2026-12-11"
     },
     {
       "id": 1488356625,
@@ -43929,14 +42365,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 68,
+        "passed": false,
+        "score": 34,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "agent",
@@ -43950,35 +42384,19 @@
         "mcp",
         "mcp-server"
       ],
-      "clients": [
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
-        "sse"
+        "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx skills add Rowtion/hi0-computer"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"hi0\": {\n      \"url\": \"http://127.0.0.1:17700/mcp\"\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
@@ -44650,14 +43068,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 67,
+        "passed": false,
+        "score": 39,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -44671,40 +43087,18 @@
         "cursor",
         "deepseek-harness"
       ],
-      "clients": [
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx -y bothpage@latest init"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y bothpage-mcp@latest install --claude"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx bothpage \"Switched warmup steps from 500 to 2000; loss spike disappeared\""
-          },
-          {
-            "label": "npx",
-            "cmd": "npx bothpage app --open"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -44966,21 +43360,21 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
-        "size_kb": 701
+        "size_kb": 1260
       },
       "metrics": {
         "stars": 5,
         "forks": 0,
         "open_issues": 0,
         "created_at": "2026-12-08T17:40:35Z",
-        "pushed_at": "2026-12-11T05:04:49Z",
+        "pushed_at": "2026-12-11T05:18:11Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
-        "score": 63,
-        "tier": "C",
+        "score": 66,
+        "tier": "A",
         "reasons": [
           "readme",
           "active",
@@ -45065,14 +43459,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 73,
+        "passed": false,
+        "score": 39,
         "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "data",
@@ -45086,51 +43478,84 @@
         "context",
         "cursor"
       ],
-      "clients": [
-        "cursor",
-        "vscode",
-        "windsurf",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx -y warmpass-mcp@latest install --hosts claude-code"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y warmpass-mcp@latest install --hosts codex"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y warmpass-mcp@latest install --hosts cursor"
-          },
-          {
-            "label": "npx",
-            "cmd": "npx -y warmpass-mcp@latest install --hosts antigravity"
-          }
-        ],
-        "configs": [
-          {
-            "client": "generic",
-            "format": "json",
-            "snippet": "{\n  \"mcpServers\": {\n    \"warmpass\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"warmpass-mcp@latest\",\n        \"mcp\"\n      ]\n    }\n  }\n}"
-          }
-        ]
+        "commands": [],
+        "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-09",
+      "last_seen": "2026-12-11"
+    },
+    {
+      "id": 1478236232,
+      "slug": "claudiopi--thermi",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "claudiopi/thermi",
+        "html_url": "https://github.com/claudiopi/thermi",
+        "homepage": "https://thermi.app",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "C#",
+        "size_kb": 12263
+      },
+      "metrics": {
+        "stars": 5,
+        "forks": 0,
+        "open_issues": 2,
+        "created_at": "2026-11-30T17:57:17Z",
+        "pushed_at": "2026-12-11T05:13:07Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": false,
+        "score": 36,
+        "tier": "C",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "other",
+      "tags": [
+        "ai-agents",
+        "cpu",
+        "dotnet",
+        "fps",
+        "gnome",
+        "gpu",
+        "hardware-monitor",
+        "kde"
+      ],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-06",
       "last_seen": "2026-12-11"
     },
     {
@@ -45411,66 +43836,6 @@
       "last_seen": "2026-12-11"
     },
     {
-      "id": 1478236232,
-      "slug": "claudiopi--thermi",
-      "kind": "mcp-server",
-      "repo": {
-        "full_name": "claudiopi/thermi",
-        "html_url": "https://github.com/claudiopi/thermi",
-        "homepage": "https://thermi.app",
-        "default_branch": "main",
-        "license": "MIT",
-        "language": "C#",
-        "size_kb": 11983
-      },
-      "metrics": {
-        "stars": 4,
-        "forks": 0,
-        "open_issues": 2,
-        "created_at": "2026-11-30T17:57:17Z",
-        "pushed_at": "2026-12-10T14:38:59Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 36,
-        "tier": "C",
-        "reasons": [
-          "substance"
-        ]
-      },
-      "category": "other",
-      "tags": [
-        "ai-agents",
-        "cpu",
-        "dotnet",
-        "fps",
-        "gnome",
-        "gpu",
-        "hardware-monitor",
-        "kde"
-      ],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-06",
-      "last_seen": "2026-12-10"
-    },
-    {
       "id": 1479012946,
       "slug": "blackowl242--uxui-studio",
       "kind": "mcp-server",
@@ -45585,12 +43950,10 @@
       },
       "gate": {
         "passed": false,
-        "score": 66,
+        "score": 38,
         "tier": "C",
         "reasons": [
-          "readme",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -45604,29 +43967,18 @@
         "clipping",
         "grok"
       ],
-      "clients": [
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
-        "needs_root": true
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "npx",
-            "cmd": "npx skills add pbe-creative-ventures/gta6-skill-pack"
-          },
-          {
-            "label": "pip",
-            "cmd": "pip install -r requirements.txt"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -46566,6 +44918,84 @@
       "i18n_status": {},
       "first_seen": "2026-12-10",
       "last_seen": "2026-12-10"
+    },
+    {
+      "id": 1491397622,
+      "slug": "waiyanwh--beacon",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "waiyanwh/beacon",
+        "html_url": "https://github.com/waiyanwh/beacon",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "AGPL-3.0",
+        "language": "Rust",
+        "size_kb": 14808
+      },
+      "metrics": {
+        "stars": 3,
+        "forks": 1,
+        "open_issues": 0,
+        "created_at": "2026-12-10T14:13:18Z",
+        "pushed_at": "2026-12-11T05:15:45Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 64,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "data",
+      "tags": [
+        "ai-agents",
+        "facebook",
+        "mcp",
+        "mcp-server",
+        "postiz-alternative",
+        "rust",
+        "scheduler",
+        "self-hosted"
+      ],
+      "clients": [
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "docker",
+            "cmd": "docker compose up -d"
+          },
+          {
+            "label": "claude",
+            "cmd": "claude mcp add --transport http --scope user beacon https://beacon.example.com/mcp  --header \"Authorization: Bearer YOUR_KEY\""
+          },
+          {
+            "label": "docker",
+            "cmd": "docker run --rm -p 4010:4010 -e BEACON_INITIAL_PASSWORD=change-me-please ghcr.io/waiyanwh/beacon"
+          }
+        ],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11"
     },
     {
       "id": 57092836330,
