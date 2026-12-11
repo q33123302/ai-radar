@@ -8,7 +8,7 @@
   --inset: #FDF5F9;       /* 内嵌块（代码、日志） */
   --fg: #2D2445;          /* ink 墨色正文 */
   --muted: #625A78;       /* ink2 次要文字 */
-  --faint: #8D85A4;
+  --faint: #6E6686;
   --line: #EFE6F4;
   --line-strong: #DFCFE9;
 
@@ -637,7 +637,9 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   /* 移动端 header 原本换行成 4 行 189px 且 sticky，滚动时吃掉近 1/4 屏幕。
      断点从 720 提到 820：768 宽的平板竖屏也要吃这套规则，否则照样折成多行。 */
   .site-head { position: static; }
-  .head-row { min-height: 50px; gap: 8px; padding: 8px 0; flex-wrap: wrap; }
+  /* padding 简写会覆盖 .wrap 的左右 20px —— 写成 8px 0 时导航左缘贴到 x:0，
+     比 .brand 和正文都偏左一截。保留左右 20px。 */
+  .head-row { min-height: 50px; gap: 8px; padding: 8px 20px; flex-wrap: wrap; }
   .brand { font-size: 0.95rem; gap: 7px; }
   .brand-mark { width: 24px; height: 24px; border-radius: 6px; }
   /* 导航横向可滚，绝不换行堆叠 */
