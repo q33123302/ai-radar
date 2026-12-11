@@ -14,9 +14,12 @@ interface Props {
   p: Project;
   lang: Lang;
   text: LocalizedText | null;
+  /** 是否渲染客户端标签胶囊。首页同排卡片 clients 覆盖率不一致（4/4/0/0/0/0），
+      会留下空洞，所以首页传 false 统一收起；列表页/筛选页保持 true。 */
+  showTags?: boolean;
 }
 
-const { p, lang, text } = Astro.props;
+const { p, lang, text, showTags = true } = Astro.props;
 const t = ui(lang);
 const days = Math.floor((Date.now() - new Date(p.metrics.pushed_at).getTime()) / 86400000);
 const freshness = days <= 7 ? 'fresh' : days <= 60 ? 'warm' : 'cold';
@@ -71,9 +74,11 @@ const fmtTok = (n: number | null | undefined) =>
   </header>
   <p class="card-owner">{owner}</p>
   <p class="card-sum">{summary}</p>
-  <ul class="tags">
-    {p.clients.slice(0, 4).map((c) => <li>{c}</li>)}
-  </ul>
+  {showTags && p.clients.length > 0 && (
+    <ul class="tags">
+      {p.clients.slice(0, 4).map((c) => <li>{c}</li>)}
+    </ul>
+  )}
   <footer class="card-foot">
     {probedOk ? (
       <>
