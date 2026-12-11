@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-10T04:17:47.572Z",
+  "generated_at": "2026-12-11T05:04:15.017Z",
   "summary": {
-    "total": 34,
-    "ok": 33,
+    "total": 37,
+    "ok": 36,
     "failed": 1,
-    "exact": 33
+    "exact": 36
   },
   "todayProbed": [
-    "insane0777--awwwards-mcp",
-    "xinatian--mroffice",
-    "onehumanbeing--esp32-iphone-agent"
+    "yusong652--itasca-mcp",
+    "jgravelle--jcodemunch-mcp",
+    "mifsopo1--mifblender"
   ],
   "changes": [],
   "samples": [
@@ -17915,6 +17915,224 @@
       ]
     },
     {
+      "repo": "yusong652/itasca-mcp",
+      "ok": true,
+      "phase": "done",
+      "real_tool_count": 7,
+      "real_tool_names": [
+        "itasca_browse_doc",
+        "itasca_query_doc",
+        "itasca_execute_task",
+        "itasca_check_task_status",
+        "itasca_list_tasks",
+        "itasca_interrupt_task",
+        "itasca_execute_code"
+      ],
+      "real_tool_details": [
+        {
+          "name": "itasca_browse_doc",
+          "description": "Browse ITASCA documentation by path, like ls + cat over one documentation tree. source picks the tree: commands (Itasca command syntax and keywords), python_api (the itasca Python SDK), fish (FISH intrinsic functions: name, signature, which versions have it, whether it is 2D or 3D only), reference (contact/constitutive/joint model properties, range elements, plot items). Each level lists what is b",
+          "propCount": 4,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "software",
+              "type": "string",
+              "required": true,
+              "desc": "ITASCA engine to query: 'pfc', 'flac', '3dec', 'mpoint', or 'massflow'. Required — there is no default engine."
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "required": true,
+              "desc": "Documentation tree: 'commands' (Itasca command syntax), 'python_api' (itasca Python SDK), 'fish' (FISH intrinsic functio"
+            },
+            {
+              "name": "path",
+              "type": "anyOf",
+              "required": false,
+              "desc": "Path inside the selected tree; omit for the top level.\n- commands: the command as the engine spells it ('ball' lists bal"
+            },
+            {
+              "name": "version",
+              "type": "string",
+              "required": false,
+              "desc": "Documentation version. Defaults to 9.0 (the current 9.x release); PFC also has 6.0 and 7.0, FLAC and 3DEC have 7.0; 9.0-"
+            }
+          ],
+          "tokens": 668
+        },
+        {
+          "name": "itasca_query_doc",
+          "description": "Search ITASCA documentation by keywords, like grep; every hit carries a path for itasca_browse_doc. Without source it searches commands, python_api, fish and reference together, so 'ball pos' shows the FISH intrinsic and the Python method side by side. With source it searches one tree and adds that tree's hints (available categories or namespaces, SDK fallback hints) when nothing matches.",
+          "propCount": 5,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "software",
+              "type": "string",
+              "required": true,
+              "desc": "ITASCA engine to query: 'pfc', 'flac', '3dec', 'mpoint', or 'massflow'. Required — there is no default engine."
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "Search keywords or a name fragment. Examples: 'ball create', 'contact force', 'ball.pos', 'mohr-coulomb', 'zone pore pre"
+            },
+            {
+              "name": "source",
+              "type": "anyOf",
+              "required": false,
+              "desc": "Documentation tree to search: 'commands', 'python_api', 'fish' or 'reference'. Omit to search all four at once; each hit"
+            },
+            {
+              "name": "version",
+              "type": "string",
+              "required": false,
+              "desc": "Documentation version. Defaults to 9.0 (the current 9.x release); PFC also has 6.0 and 7.0, FLAC and 3DEC have 7.0; 9.0-"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": "Maximum number of results (1-20)."
+            }
+          ],
+          "tokens": 503
+        },
+        {
+          "name": "itasca_execute_task",
+          "description": "Submit a Python script file for asynchronous execution in the Itasca engine. Returns a task_id immediately; the script runs in the background whether or not it is checked, and its output stays readable after it ends. However the task ends (completed, failed or interrupted), the engine state stays as the script left it. Companion tools manage the lifecycle: - itasca_check_task_status: read output, ",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "entry_script",
+              "type": "string",
+              "required": true,
+              "desc": "Absolute path to entry Python script in the Itasca engine workspace"
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": true,
+              "desc": "Brief task purpose; itasca_list_tasks shows it, so a later session can tell what the task was"
+            }
+          ],
+          "tokens": 582
+        },
+        {
+          "name": "itasca_check_task_status",
+          "description": "Check status and paginated output for a submitted Itasca task. Output combines Python prints and Itasca console output from itasca.command() calls (table dumps, list output, command summaries) interleaved in execution order. Use skip_newest / limit to paginate, or filter to keep only matching lines.",
+          "propCount": 5,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "task_id",
+              "type": "string",
+              "required": true,
+              "desc": "Task ID returned by itasca_execute_task or listed by itasca_list_tasks"
+            },
+            {
+              "name": "skip_newest",
+              "type": "integer",
+              "required": false,
+              "desc": "Skip N newest output lines before pagination"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": "Output lines per page"
+            },
+            {
+              "name": "filter",
+              "type": "anyOf",
+              "required": false,
+              "desc": "Only keep output lines containing this text"
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "A short pause before reporting, at most 20 s; ends sooner if the task changes state."
+            }
+          ],
+          "tokens": 281
+        },
+        {
+          "name": "itasca_list_tasks",
+          "description": "List tasks tracked by the bridge, newest first. Read-only. Each entry carries task_id, status (pending / running / completed / failed / interrupted), description, entry_script, start_time, end_time and elapsed_time; total_count gives the size of the full history for paging via skip_newest + limit. Task history is persisted in the engine working directory and survives GUI restarts. Use this to reco",
+          "propCount": 2,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "skip_newest",
+              "type": "integer",
+              "required": false,
+              "desc": "Skip N most recent tasks before listing"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": "Max tasks to return"
+            }
+          ],
+          "tokens": 254
+        },
+        {
+          "name": "itasca_interrupt_task",
+          "description": "Request interruption of a pending or running Itasca task. Returns as soon as the request is accepted; it does not wait for the task to stop. Confirm the stop and read the output produced so far with itasca_check_task_status. Only the script stops; the engine state is preserved, so you can inspect it with itasca_execute_code or continue from it with a new itasca_execute_task. Tasks already complete",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "task_id",
+              "type": "string",
+              "required": true,
+              "desc": "Task ID returned by itasca_execute_task or listed by itasca_list_tasks"
+            }
+          ],
+          "tokens": 203
+        },
+        {
+          "name": "itasca_execute_code",
+          "description": "Execute Python code synchronously in the running Itasca engine process. Synchronous semantics: the request blocks until the code finishes or hits the timeout (default 10s, max 20s), and output is returned in full. The call is not tracked by itasca_list_tasks and cannot be interrupted mid-execution. For cancellable, pollable, or background work, submit via itasca_execute_task instead. Returns what ",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "code",
+              "type": "string",
+              "required": true,
+              "desc": "Python code to execute in the Itasca engine user console"
+            },
+            {
+              "name": "timeout",
+              "type": "integer",
+              "required": false,
+              "desc": "Seconds before the bridge aborts the snippet; longer work belongs in itasca_execute_task."
+            }
+          ],
+          "tokens": 727
+        }
+      ],
+      "schema_bytes": 13525,
+      "exact_tokens": 3214,
+      "tokenizer": "o200k_base",
+      "server_info": null,
+      "elapsed_ms": 1737,
+      "slug": "yusong652--itasca-mcp",
+      "probed_at": "2026-12-11T05:04:14.779Z",
+      "first_probed_at": "2026-12-11T05:04:14.779Z",
+      "probe_count": 1,
+      "approx_tokens": 3214,
+      "notes": "7 个工具、3,214 token，单工具 459 —— 参数树偏深。工具数不多但每个工具的定义都很长，这类 server 的 token 成本不能按「工具数 × 平均值」估算。冷启动 1,737ms。",
+      "notes_en": "7 tools at 3,214 tokens, 459 each — the parameter trees run deep. Few tools but long definitions, which is exactly the case where \"tool count × average\" estimates fall apart. Cold start 1,737ms."
+    },
+    {
       "slug": "modelcontextprotocol--servers",
       "repo": "modelcontextprotocol/servers",
       "first_probed_at": "2026-12-06T17:32:31.743Z",
@@ -21114,6 +21332,153 @@
       ]
     },
     {
+      "repo": "jgravelle/jcodemunch-mcp",
+      "ok": true,
+      "phase": "done",
+      "real_tool_count": 6,
+      "real_tool_names": [
+        "set_tool_tier",
+        "announce_model",
+        "jcodemunch_guide",
+        "order",
+        "menu",
+        "route"
+      ],
+      "real_tool_details": [
+        {
+          "name": "set_tool_tier",
+          "description": "Explicit tier override for the current session. Narrows or widens the exposed tool list to 'core' / 'standard' / 'full'. Prefer plan_turn(model=...) for routine per-task use; use set_tool_tier only for an explicit override (e.g. escalate to 'full' after a capability-gated failure). A narrowing that costs more than it saves is refused.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "tier",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 132
+        },
+        {
+          "name": "announce_model",
+          "description": "Agent self-reports its active model identifier. Server resolves to a tier via model_tier_map (fuzzy: normalize → exact → glob → substring → '*' → 'full') and narrows the exposed tool list accordingly. Idempotent: a second call with the same model is a cheap no-op. Prefer calling plan_turn(model=...) for routine per-task use; use announce_model as a fallback when plan_turn is not appropriate for th",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "model",
+              "type": "string",
+              "required": true,
+              "desc": "Your active model identifier, e.g. 'claude-haiku-4-5'."
+            }
+          ],
+          "tokens": 157
+        },
+        {
+          "name": "jcodemunch_guide",
+          "description": "Return the version-current CLAUDE.md / AGENT.md policy snippet for jcodemunch-mcp — the same text produced by `jcodemunch-mcp claude-md --generate`. Lets an agent keep a one-line CLAUDE.md (e.g. \"Call jcodemunch_guide and strictly follow its instructions.\") instead of pasting a static snippet that drifts from the installed version. Idempotent, no repo context required. Matches the active tool surf",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 159
+        },
+        {
+          "name": "order",
+          "description": "Dispatch any jcodemunch action by name: order(action, args). The single-verb front door to the full tool catalog. Read-only by default — actions that change index/session state require allow_state_change=true, and execution/file-write verbs are refused. For exploration questions ('how does X work'), order('get_ranked_context', {repo, query, token_budget}) answers in ONE call — prefer it over chain",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "action",
+              "type": "string",
+              "required": true,
+              "desc": "Name of the catalog action to run (e.g. 'search_symbols')."
+            },
+            {
+              "name": "args",
+              "type": "object",
+              "required": false,
+              "desc": "Arguments for that action, exactly as you'd pass them directly."
+            },
+            {
+              "name": "allow_state_change",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt in to dispatching an index/session state-changing action (e.g. index_repo)."
+            }
+          ],
+          "tokens": 252
+        },
+        {
+          "name": "menu",
+          "description": "Discover catalog actions without keeping the full tool catalog resident: menu(query?). Returns compact rows (action, summary, required args, state_changing). With no query, lists the catalog. Pair with 'order' to dispatch the chosen action.",
+          "propCount": 2,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": false,
+              "desc": "Optional. Keywords describing what you want to do; ranks matching actions."
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": "Max actions to return."
+            }
+          ],
+          "tokens": 130
+        },
+        {
+          "name": "route",
+          "description": "Map a natural-language task to the best catalog action(s): route(task, repo?, execute?). Returns ranked recommendations with ready-to-run argument templates. With execute=true, dispatches the top recommendation and returns its result in the same call, collapsing discover-then-call into one round-trip. Recommends assemble_task_context / plan_turn for context-gathering intents.",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "task",
+              "type": "string",
+              "required": true,
+              "desc": "What you're trying to do, in plain language."
+            },
+            {
+              "name": "repo",
+              "type": "string",
+              "required": false,
+              "desc": "Repository identifier (required to execute repo-scoped actions)."
+            },
+            {
+              "name": "execute",
+              "type": "boolean",
+              "required": false,
+              "desc": "If true, dispatch the top recommended action and return its result."
+            },
+            {
+              "name": "model",
+              "type": "string",
+              "required": false,
+              "desc": "Optional active model id; piggybacks tier-switch like plan_turn(model=...)."
+            }
+          ],
+          "tokens": 210
+        }
+      ],
+      "schema_bytes": 4655,
+      "exact_tokens": 1042,
+      "tokenizer": "o200k_base",
+      "server_info": null,
+      "elapsed_ms": 1482,
+      "slug": "jgravelle--jcodemunch-mcp",
+      "probed_at": "2026-12-11T05:04:14.777Z",
+      "first_probed_at": "2026-12-11T05:04:14.777Z",
+      "probe_count": 1,
+      "approx_tokens": 1042,
+      "notes": "按符号（函数/类/方法）检索代码库，而不是整文件塞进上下文。6 个工具、1,042 token —— 属于轻量档，可以常驻。相比全文检索类 MCP，它把「找到哪个符号」和「读那段代码」拆成两步，省掉大量无关行。冷启动 1,482ms，是今天最快的一个。",
+      "notes_en": "Searches a codebase by symbol (function / class / method) instead of stuffing whole files into context. 6 tools at 1,042 tokens — light enough to keep resident. Compared with full-text MCP servers it separates \"which symbol\" from \"read those lines\", which cuts a lot of irrelevant context. Cold start 1,482ms, the fastest of today."
+    },
+    {
       "slug": "modelcontextprotocol--server-sequential-thinking",
       "repo": "modelcontextprotocol/server-sequential-thinking",
       "first_probed_at": "2026-12-06T08:22:15.975Z",
@@ -22053,6 +22418,112 @@
           "error": null
         }
       ]
+    },
+    {
+      "repo": "mifsopo1/MifBlender",
+      "ok": true,
+      "phase": "done",
+      "real_tool_count": 3,
+      "real_tool_names": [
+        "find_tools",
+        "run_python",
+        "mif_call"
+      ],
+      "real_tool_details": [
+        {
+          "name": "find_tools",
+          "description": "Search every MifBridge tool, loaded or not, by a keyword or a few words: each row gives its summary, parameters and, if unloaded, its pack. query: keyword's alias; keyword wins.",
+          "propCount": 3,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "keyword",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 97
+        },
+        {
+          "name": "run_python",
+          "description": "Run Python in Blender (bpy, bmesh, math imported): code or a .py file; stdout, stderr and any `result` you assign come back.",
+          "propCount": 4,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "app",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "code",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "file",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "return_locals",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 102
+        },
+        {
+          "name": "mif_call",
+          "description": "Call any MifBridge tool by name, loaded or not, with no client refresh; args is an object of its own parameters.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "tool",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "args",
+              "type": "object",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 76
+        }
+      ],
+      "schema_bytes": 1093,
+      "exact_tokens": 277,
+      "tokenizer": "o200k_base",
+      "server_info": null,
+      "elapsed_ms": 2169,
+      "slug": "mifsopo1--mifblender",
+      "probed_at": "2026-12-11T05:04:14.780Z",
+      "first_probed_at": "2026-12-11T05:04:14.780Z",
+      "probe_count": 1,
+      "approx_tokens": 277,
+      "notes": "3 个工具、277 token —— 实测下来最轻的几个之一。README 写的启动方式带 setup 子命令，但直接 uvx 就能握手成功，不需要额外准备步骤。适合当「几乎不占上下文的小工具」用。",
+      "notes_en": "3 tools at 277 tokens — among the lightest measured so far. The README suggests a setup subcommand, but a plain uvx handshake works without it. Good as an almost-free utility that barely touches the context budget."
     },
     {
       "slug": "modelcontextprotocol--server-postgres",

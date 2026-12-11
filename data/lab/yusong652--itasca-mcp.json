@@ -1,0 +1,218 @@
+{
+  "repo": "yusong652/itasca-mcp",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 7,
+  "real_tool_names": [
+    "itasca_browse_doc",
+    "itasca_query_doc",
+    "itasca_execute_task",
+    "itasca_check_task_status",
+    "itasca_list_tasks",
+    "itasca_interrupt_task",
+    "itasca_execute_code"
+  ],
+  "real_tool_details": [
+    {
+      "name": "itasca_browse_doc",
+      "description": "Browse ITASCA documentation by path, like ls + cat over one documentation tree. source picks the tree: commands (Itasca command syntax and keywords), python_api (the itasca Python SDK), fish (FISH intrinsic functions: name, signature, which versions have it, whether it is 2D or 3D only), reference (contact/constitutive/joint model properties, range elements, plot items). Each level lists what is b",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "software",
+          "type": "string",
+          "required": true,
+          "desc": "ITASCA engine to query: 'pfc', 'flac', '3dec', 'mpoint', or 'massflow'. Required — there is no default engine."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "desc": "Documentation tree: 'commands' (Itasca command syntax), 'python_api' (itasca Python SDK), 'fish' (FISH intrinsic functio"
+        },
+        {
+          "name": "path",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Path inside the selected tree; omit for the top level.\n- commands: the command as the engine spells it ('ball' lists bal"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": false,
+          "desc": "Documentation version. Defaults to 9.0 (the current 9.x release); PFC also has 6.0 and 7.0, FLAC and 3DEC have 7.0; 9.0-"
+        }
+      ],
+      "tokens": 668
+    },
+    {
+      "name": "itasca_query_doc",
+      "description": "Search ITASCA documentation by keywords, like grep; every hit carries a path for itasca_browse_doc. Without source it searches commands, python_api, fish and reference together, so 'ball pos' shows the FISH intrinsic and the Python method side by side. With source it searches one tree and adds that tree's hints (available categories or namespaces, SDK fallback hints) when nothing matches.",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "software",
+          "type": "string",
+          "required": true,
+          "desc": "ITASCA engine to query: 'pfc', 'flac', '3dec', 'mpoint', or 'massflow'. Required — there is no default engine."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Search keywords or a name fragment. Examples: 'ball create', 'contact force', 'ball.pos', 'mohr-coulomb', 'zone pore pre"
+        },
+        {
+          "name": "source",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Documentation tree to search: 'commands', 'python_api', 'fish' or 'reference'. Omit to search all four at once; each hit"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": false,
+          "desc": "Documentation version. Defaults to 9.0 (the current 9.x release); PFC also has 6.0 and 7.0, FLAC and 3DEC have 7.0; 9.0-"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum number of results (1-20)."
+        }
+      ],
+      "tokens": 503
+    },
+    {
+      "name": "itasca_execute_task",
+      "description": "Submit a Python script file for asynchronous execution in the Itasca engine. Returns a task_id immediately; the script runs in the background whether or not it is checked, and its output stays readable after it ends. However the task ends (completed, failed or interrupted), the engine state stays as the script left it. Companion tools manage the lifecycle: - itasca_check_task_status: read output, ",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "entry_script",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute path to entry Python script in the Itasca engine workspace"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "desc": "Brief task purpose; itasca_list_tasks shows it, so a later session can tell what the task was"
+        }
+      ],
+      "tokens": 582
+    },
+    {
+      "name": "itasca_check_task_status",
+      "description": "Check status and paginated output for a submitted Itasca task. Output combines Python prints and Itasca console output from itasca.command() calls (table dumps, list output, command summaries) interleaved in execution order. Use skip_newest / limit to paginate, or filter to keep only matching lines.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "desc": "Task ID returned by itasca_execute_task or listed by itasca_list_tasks"
+        },
+        {
+          "name": "skip_newest",
+          "type": "integer",
+          "required": false,
+          "desc": "Skip N newest output lines before pagination"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Output lines per page"
+        },
+        {
+          "name": "filter",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Only keep output lines containing this text"
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "A short pause before reporting, at most 20 s; ends sooner if the task changes state."
+        }
+      ],
+      "tokens": 281
+    },
+    {
+      "name": "itasca_list_tasks",
+      "description": "List tasks tracked by the bridge, newest first. Read-only. Each entry carries task_id, status (pending / running / completed / failed / interrupted), description, entry_script, start_time, end_time and elapsed_time; total_count gives the size of the full history for paging via skip_newest + limit. Task history is persisted in the engine working directory and survives GUI restarts. Use this to reco",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "skip_newest",
+          "type": "integer",
+          "required": false,
+          "desc": "Skip N most recent tasks before listing"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Max tasks to return"
+        }
+      ],
+      "tokens": 254
+    },
+    {
+      "name": "itasca_interrupt_task",
+      "description": "Request interruption of a pending or running Itasca task. Returns as soon as the request is accepted; it does not wait for the task to stop. Confirm the stop and read the output produced so far with itasca_check_task_status. Only the script stops; the engine state is preserved, so you can inspect it with itasca_execute_code or continue from it with a new itasca_execute_task. Tasks already complete",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "desc": "Task ID returned by itasca_execute_task or listed by itasca_list_tasks"
+        }
+      ],
+      "tokens": 203
+    },
+    {
+      "name": "itasca_execute_code",
+      "description": "Execute Python code synchronously in the running Itasca engine process. Synchronous semantics: the request blocks until the code finishes or hits the timeout (default 10s, max 20s), and output is returned in full. The call is not tracked by itasca_list_tasks and cannot be interrupted mid-execution. For cancellable, pollable, or background work, submit via itasca_execute_task instead. Returns what ",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "desc": "Python code to execute in the Itasca engine user console"
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "desc": "Seconds before the bridge aborts the snippet; longer work belongs in itasca_execute_task."
+        }
+      ],
+      "tokens": 727
+    }
+  ],
+  "schema_bytes": 13525,
+  "exact_tokens": 3214,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 1737,
+  "slug": "yusong652--itasca-mcp",
+  "probed_at": "2026-12-11T05:04:14.779Z",
+  "first_probed_at": "2026-12-11T05:04:14.779Z",
+  "probe_count": 1,
+  "approx_tokens": 3214,
+  "notes": "7 个工具、3,214 token，单工具 459 —— 参数树偏深。工具数不多但每个工具的定义都很长，这类 server 的 token 成本不能按「工具数 × 平均值」估算。冷启动 1,737ms。",
+  "notes_en": "7 tools at 3,214 tokens, 459 each — the parameter trees run deep. Few tools but long definitions, which is exactly the case where \"tool count × average\" estimates fall apart. Cold start 1,737ms."
+}

@@ -1,0 +1,147 @@
+{
+  "repo": "jgravelle/jcodemunch-mcp",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 6,
+  "real_tool_names": [
+    "set_tool_tier",
+    "announce_model",
+    "jcodemunch_guide",
+    "order",
+    "menu",
+    "route"
+  ],
+  "real_tool_details": [
+    {
+      "name": "set_tool_tier",
+      "description": "Explicit tier override for the current session. Narrows or widens the exposed tool list to 'core' / 'standard' / 'full'. Prefer plan_turn(model=...) for routine per-task use; use set_tool_tier only for an explicit override (e.g. escalate to 'full' after a capability-gated failure). A narrowing that costs more than it saves is refused.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "tier",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 132
+    },
+    {
+      "name": "announce_model",
+      "description": "Agent self-reports its active model identifier. Server resolves to a tier via model_tier_map (fuzzy: normalize → exact → glob → substring → '*' → 'full') and narrows the exposed tool list accordingly. Idempotent: a second call with the same model is a cheap no-op. Prefer calling plan_turn(model=...) for routine per-task use; use announce_model as a fallback when plan_turn is not appropriate for th",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "desc": "Your active model identifier, e.g. 'claude-haiku-4-5'."
+        }
+      ],
+      "tokens": 157
+    },
+    {
+      "name": "jcodemunch_guide",
+      "description": "Return the version-current CLAUDE.md / AGENT.md policy snippet for jcodemunch-mcp — the same text produced by `jcodemunch-mcp claude-md --generate`. Lets an agent keep a one-line CLAUDE.md (e.g. \"Call jcodemunch_guide and strictly follow its instructions.\") instead of pasting a static snippet that drifts from the installed version. Idempotent, no repo context required. Matches the active tool surf",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 159
+    },
+    {
+      "name": "order",
+      "description": "Dispatch any jcodemunch action by name: order(action, args). The single-verb front door to the full tool catalog. Read-only by default — actions that change index/session state require allow_state_change=true, and execution/file-write verbs are refused. For exploration questions ('how does X work'), order('get_ranked_context', {repo, query, token_budget}) answers in ONE call — prefer it over chain",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the catalog action to run (e.g. 'search_symbols')."
+        },
+        {
+          "name": "args",
+          "type": "object",
+          "required": false,
+          "desc": "Arguments for that action, exactly as you'd pass them directly."
+        },
+        {
+          "name": "allow_state_change",
+          "type": "boolean",
+          "required": false,
+          "desc": "Opt in to dispatching an index/session state-changing action (e.g. index_repo)."
+        }
+      ],
+      "tokens": 252
+    },
+    {
+      "name": "menu",
+      "description": "Discover catalog actions without keeping the full tool catalog resident: menu(query?). Returns compact rows (action, summary, required args, state_changing). With no query, lists the catalog. Pair with 'order' to dispatch the chosen action.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Optional. Keywords describing what you want to do; ranks matching actions."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Max actions to return."
+        }
+      ],
+      "tokens": 130
+    },
+    {
+      "name": "route",
+      "description": "Map a natural-language task to the best catalog action(s): route(task, repo?, execute?). Returns ranked recommendations with ready-to-run argument templates. With execute=true, dispatches the top recommendation and returns its result in the same call, collapsing discover-then-call into one round-trip. Recommends assemble_task_context / plan_turn for context-gathering intents.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "task",
+          "type": "string",
+          "required": true,
+          "desc": "What you're trying to do, in plain language."
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": false,
+          "desc": "Repository identifier (required to execute repo-scoped actions)."
+        },
+        {
+          "name": "execute",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, dispatch the top recommended action and return its result."
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "desc": "Optional active model id; piggybacks tier-switch like plan_turn(model=...)."
+        }
+      ],
+      "tokens": 210
+    }
+  ],
+  "schema_bytes": 4655,
+  "exact_tokens": 1042,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 1482,
+  "slug": "jgravelle--jcodemunch-mcp",
+  "probed_at": "2026-12-11T05:04:14.777Z",
+  "first_probed_at": "2026-12-11T05:04:14.777Z",
+  "probe_count": 1,
+  "approx_tokens": 1042,
+  "notes": "按符号（函数/类/方法）检索代码库，而不是整文件塞进上下文。6 个工具、1,042 token —— 属于轻量档，可以常驻。相比全文检索类 MCP，它把「找到哪个符号」和「读那段代码」拆成两步，省掉大量无关行。冷启动 1,482ms，是今天最快的一个。",
+  "notes_en": "Searches a codebase by symbol (function / class / method) instead of stuffing whole files into context. 6 tools at 1,042 tokens — light enough to keep resident. Compared with full-text MCP servers it separates \"which symbol\" from \"read those lines\", which cuts a lot of irrelevant context. Cold start 1,482ms, the fastest of today."
+}

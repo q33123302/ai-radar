@@ -1,0 +1,106 @@
+{
+  "repo": "mifsopo1/MifBlender",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 3,
+  "real_tool_names": [
+    "find_tools",
+    "run_python",
+    "mif_call"
+  ],
+  "real_tool_details": [
+    {
+      "name": "find_tools",
+      "description": "Search every MifBridge tool, loaded or not, by a keyword or a few words: each row gives its summary, parameters and, if unloaded, its pack. query: keyword's alias; keyword wins.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "keyword",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 97
+    },
+    {
+      "name": "run_python",
+      "description": "Run Python in Blender (bpy, bmesh, math imported): code or a .py file; stdout, stderr and any `result` you assign come back.",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "app",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "file",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "return_locals",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 102
+    },
+    {
+      "name": "mif_call",
+      "description": "Call any MifBridge tool by name, loaded or not, with no client refresh; args is an object of its own parameters.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "tool",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "args",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 76
+    }
+  ],
+  "schema_bytes": 1093,
+  "exact_tokens": 277,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 2169,
+  "slug": "mifsopo1--mifblender",
+  "probed_at": "2026-12-11T05:04:14.780Z",
+  "first_probed_at": "2026-12-11T05:04:14.780Z",
+  "probe_count": 1,
+  "approx_tokens": 277,
+  "notes": "3 个工具、277 token —— 实测下来最轻的几个之一。README 写的启动方式带 setup 子命令，但直接 uvx 就能握手成功，不需要额外准备步骤。适合当「几乎不占上下文的小工具」用。",
+  "notes_en": "3 tools at 277 tokens — among the lightest measured so far. The README suggests a setup subcommand, but a plain uvx handshake works without it. Good as an almost-free utility that barely touches the context budget."
+}
