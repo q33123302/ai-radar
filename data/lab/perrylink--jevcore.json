@@ -1,0 +1,94 @@
+{
+  "repo": "PerryLink/jevcore",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 3,
+  "real_tool_names": [
+    "jev_ask",
+    "jev_rank",
+    "jev_check"
+  ],
+  "real_tool_details": [
+    {
+      "name": "jev_ask",
+      "description": "Ask TypeSafe Jev one or more typed questions about a single piece of state. Jev does not generate text: it returns a selected option and calibrated probabilities. Use it for judgments the rest of the work branches on — routing, classifying, scoring, triaging. Do NOT use it to write prose, explain, summarize, or generate code. Question types: \"noul\" is yes/no and returns the probability of true; \"c",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "state",
+          "type": "unknown",
+          "required": false,
+          "desc": "The evidence to judge. This is transmitted to TypeSafe when a live key is configured."
+        },
+        {
+          "name": "questions",
+          "type": "object",
+          "required": true,
+          "desc": "Map of question id to question. Ids are the keys of the response."
+        }
+      ],
+      "tokens": 768
+    },
+    {
+      "name": "jev_rank",
+      "description": "Rank a list of candidates by how well each satisfies one stated criterion. Returns every candidate with an independent relevance probability, sorted. Use it to order search hits, triage a backlog, or find the one item that answers a question. The probabilities are independent per-candidate judgments, NOT a distribution that sums to 1. A flat set of scores means \"none of these stands out\", not a fi",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "The task or question the candidates are ranked against."
+        },
+        {
+          "name": "candidates",
+          "type": "array",
+          "required": true,
+          "desc": "One string per candidate. The serialized list is truncated at 16,000 characters, and the reply reports `truncated: true`"
+        },
+        {
+          "name": "criterion",
+          "type": "string",
+          "required": false,
+          "desc": "What \"relevant\" means, as a yes/no question about one candidate."
+        }
+      ],
+      "tokens": 419
+    },
+    {
+      "name": "jev_check",
+      "description": "Check whether a piece of evidence supports a specific claim. Returns \"supported\", \"contradicted\", \"conflicted\", \"insufficient\", or \"unknown\", with the underlying probabilities. The distinction between \"not supported\" and \"contradicted\" is the reason to use this rather than reading the evidence yourself. It judges one claim against the evidence you give it. It does not search for evidence, and it c",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "claim",
+          "type": "string",
+          "required": true,
+          "desc": "The single claim to check."
+        },
+        {
+          "name": "evidence",
+          "type": "string",
+          "required": true,
+          "desc": "The evidence to judge it against. Quote rather than paraphrase."
+        }
+      ],
+      "tokens": 195
+    }
+  ],
+  "schema_bytes": 6473,
+  "exact_tokens": 1384,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 2386,
+  "slug": "perrylink--jevcore",
+  "probed_at": "2026-12-12T10:11:18.311Z",
+  "first_probed_at": "2026-12-12T10:11:18.311Z",
+  "probe_count": 1,
+  "approx_tokens": 1384,
+  "notes": "3 个工具、1,384 token（单工具 461），轻量档。工具少但每个参数树不算浅，所以单工具单价偏高。",
+  "notes_en": "3 tools at 1,384 tokens (461 each), light tier. Few tools, but each has a reasonably deep parameter tree, so the per-tool price sits high."
+}
