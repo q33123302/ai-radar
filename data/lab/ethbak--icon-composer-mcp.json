@@ -1,0 +1,772 @@
+{
+  "repo": "ethbak/icon-composer-mcp",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 12,
+  "real_tool_names": [
+    "create_icon",
+    "add_layer_to_icon",
+    "remove_layer",
+    "set_glass_effects",
+    "set_appearances",
+    "export_preview",
+    "read_icon",
+    "set_fill",
+    "set_layer_position",
+    "toggle_fx",
+    "render_liquid_glass",
+    "export_marketing"
+  ],
+  "real_tool_details": [
+    {
+      "name": "create_icon",
+      "description": "Create an Apple Icon Composer .icon bundle from a foreground image and background color. Outputs a ready-to-use .icon bundle for Xcode 26.",
+      "propCount": 13,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "foreground_path",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute path to foreground image (PNG or SVG)"
+        },
+        {
+          "name": "output_dir",
+          "type": "string",
+          "required": true,
+          "desc": "Directory to write the .icon bundle to"
+        },
+        {
+          "name": "bundle_name",
+          "type": "string",
+          "required": false,
+          "desc": "Name for the .icon bundle (without extension)"
+        },
+        {
+          "name": "bg_color",
+          "type": "string",
+          "required": true,
+          "desc": "Background color as hex (e.g. #0A66C2)"
+        },
+        {
+          "name": "dark_bg_color",
+          "type": "string",
+          "required": false,
+          "desc": "Dark mode background color as hex"
+        },
+        {
+          "name": "glyph_scale",
+          "type": "number",
+          "required": false,
+          "desc": "Scale of foreground glyph (0.1-2.0, default 1.0 fills ~65% of icon area in Icon Composer)"
+        },
+        {
+          "name": "specular",
+          "type": "boolean",
+          "required": false,
+          "desc": "Enable specular highlights (Liquid Glass)"
+        },
+        {
+          "name": "shadow_kind",
+          "type": "string",
+          "required": false,
+          "desc": "Shadow type"
+        },
+        {
+          "name": "shadow_opacity",
+          "type": "number",
+          "required": false,
+          "desc": "Shadow opacity"
+        },
+        {
+          "name": "blur_material",
+          "type": "number",
+          "required": false,
+          "desc": "Liquid Glass blur amount (0-1, omit to disable)"
+        },
+        {
+          "name": "translucency_enabled",
+          "type": "boolean",
+          "required": false,
+          "desc": "Enable translucency gradient"
+        },
+        {
+          "name": "translucency_value",
+          "type": "number",
+          "required": false,
+          "desc": "Translucency amount (0-1)"
+        },
+        {
+          "name": "split_layers",
+          "type": "boolean",
+          "required": false,
+          "desc": "Split multi-shape SVGs into separate glass layers (each shape gets independent glass effects)"
+        }
+      ],
+      "tokens": 444
+    },
+    {
+      "name": "add_layer_to_icon",
+      "description": "Add a new layer to an existing .icon bundle. Creates a new group or adds to an existing one.",
+      "propCount": 11,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "bundle_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to existing .icon bundle"
+        },
+        {
+          "name": "image_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to image file to add as layer"
+        },
+        {
+          "name": "layer_name",
+          "type": "string",
+          "required": true,
+          "desc": "Name for the layer"
+        },
+        {
+          "name": "group_index",
+          "type": "number",
+          "required": false,
+          "desc": "Group index to add to (0-based, default 0)"
+        },
+        {
+          "name": "create_group",
+          "type": "boolean",
+          "required": false,
+          "desc": "Create a new group for this layer"
+        },
+        {
+          "name": "opacity",
+          "type": "number",
+          "required": false,
+          "desc": "Layer opacity"
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "required": false,
+          "desc": "Layer scale"
+        },
+        {
+          "name": "offset_x",
+          "type": "number",
+          "required": false,
+          "desc": "X offset in points"
+        },
+        {
+          "name": "offset_y",
+          "type": "number",
+          "required": false,
+          "desc": "Y offset in points"
+        },
+        {
+          "name": "blend_mode",
+          "type": "string",
+          "required": false,
+          "desc": "Blend mode"
+        },
+        {
+          "name": "glass",
+          "type": "boolean",
+          "required": false,
+          "desc": "Participate in Liquid Glass effects"
+        }
+      ],
+      "tokens": 343
+    },
+    {
+      "name": "remove_layer",
+      "description": "Remove a layer or entire group from an .icon bundle. Optionally cleans up orphaned asset files.",
+      "propCount": 5,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "bundle_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to .icon bundle"
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": "Whether to remove a single layer or an entire group"
+        },
+        {
+          "name": "group_index",
+          "type": "number",
+          "required": true,
+          "desc": "Group index (0-based)"
+        },
+        {
+          "name": "layer_index",
+          "type": "number",
+          "required": false,
+          "desc": "Layer index within the group (0-based, required when target=layer)"
+        },
+        {
+          "name": "cleanup_assets",
+          "type": "boolean",
+          "required": false,
+          "desc": "Delete orphaned asset files from the Assets directory"
+        }
+      ],
+      "tokens": 182
+    },
+    {
+      "name": "set_glass_effects",
+      "description": "Configure Liquid Glass effects (specular, blur, shadow, translucency) on a layer group in an existing .icon bundle.",
+      "propCount": 11,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "bundle_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to .icon bundle"
+        },
+        {
+          "name": "group_index",
+          "type": "number",
+          "required": false,
+          "desc": "Group index to modify (0-based)"
+        },
+        {
+          "name": "specular",
+          "type": "boolean",
+          "required": false,
+          "desc": "Enable/disable specular highlights"
+        },
+        {
+          "name": "blur_material",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Blur amount (0-1, null to disable)"
+        },
+        {
+          "name": "shadow_kind",
+          "type": "string",
+          "required": false,
+          "desc": "Shadow type"
+        },
+        {
+          "name": "shadow_opacity",
+          "type": "number",
+          "required": false,
+          "desc": "Shadow opacity"
+        },
+        {
+          "name": "translucency_enabled",
+          "type": "boolean",
+          "required": false,
+          "desc": "Enable translucency"
+        },
+        {
+          "name": "translucency_value",
+          "type": "number",
+          "required": false,
+          "desc": "Translucency amount"
+        },
+        {
+          "name": "opacity",
+          "type": "number",
+          "required": false,
+          "desc": "Group opacity"
+        },
+        {
+          "name": "blend_mode",
+          "type": "string",
+          "required": false,
+          "desc": "Blend mode"
+        },
+        {
+          "name": "lighting",
+          "type": "string",
+          "required": false,
+          "desc": "Lighting mode"
+        }
+      ],
+      "tokens": 347
+    },
+    {
+      "name": "set_appearances",
+      "description": "Set dark mode or tinted mode appearance overrides for the icon background fill, layer group, or individual layer properties.",
+      "propCount": 19,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "bundle_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to .icon bundle"
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": "What to set appearance on"
+        },
+        {
+          "name": "group_index",
+          "type": "number",
+          "required": false,
+          "desc": "Group index (for target=group or target=layer)"
+        },
+        {
+          "name": "appearance",
+          "type": "string",
+          "required": true,
+          "desc": "Appearance mode"
+        },
+        {
+          "name": "layer_index",
+          "type": "number",
+          "required": false,
+          "desc": "Layer index within the group (required when target=layer)"
+        },
+        {
+          "name": "bg_color",
+          "type": "string",
+          "required": false,
+          "desc": "Background color hex for this appearance (target=fill)"
+        },
+        {
+          "name": "specular",
+          "type": "boolean",
+          "required": false,
+          "desc": "Specular for this appearance (target=group)"
+        },
+        {
+          "name": "shadow_kind",
+          "type": "string",
+          "required": false,
+          "desc": "Shadow kind (target=group)"
+        },
+        {
+          "name": "shadow_opacity",
+          "type": "number",
+          "required": false,
+          "desc": "Shadow opacity (target=group)"
+        },
+        {
+          "name": "opacity",
+          "type": "number",
+          "required": false,
+          "desc": "Opacity for this appearance (target=group or target=layer)"
+        },
+        {
+          "name": "blur_material",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Blur material for this appearance (target=group)"
+        },
+        {
+          "name": "translucency_enabled",
+          "type": "boolean",
+          "required": false,
+          "desc": "Enable translucency for this appearance (target=group)"
+        },
+        {
+          "name": "translucency_value",
+          "type": "number",
+          "required": false,
+          "desc": "Translucency amount for this appearance (target=group)"
+        },
+        {
+          "name": "hidden",
+          "type": "boolean",
+          "required": false,
+          "desc": "Hidden state for this appearance (target=group or target=layer)"
+        },
+        {
+          "name": "blend_mode",
+          "type": "string",
+          "required": false,
+          "desc": "Blend mode for this appearance (target=layer)"
+        },
+        {
+          "name": "fill_color",
+          "type": "string",
+          "required": false,
+          "desc": "Fill color hex for this appearance (target=layer)"
+        },
+        {
+          "name": "position_scale",
+          "type": "number",
+          "required": false,
+          "desc": "Position scale for this appearance"
+        },
+        {
+          "name": "position_offset_x",
+          "type": "number",
+          "required": false,
+          "desc": "Position X offset for this appearance"
+        },
+        {
+          "name": "position_offset_y",
+          "type": "number",
+          "required": false,
+          "desc": "Position Y offset for this appearance"
+        }
+      ],
+      "tokens": 575
+    },
+    {
+      "name": "export_preview",
+      "description": "Render a preview of an .icon bundle. Uses Apple's ictool for Liquid Glass rendering by default (falls back to flat composite if Icon Composer is not installed). Supports canvas backgrounds and zoom.",
+      "propCount": 11,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "bundle_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to .icon bundle"
+        },
+        {
+          "name": "output_path",
+          "type": "string",
+          "required": true,
+          "desc": "Output path for the PNG file"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "desc": "Output size in pixels"
+        },
+        {
+          "name": "appearance",
+          "type": "string",
+          "required": false,
+          "desc": "Appearance mode to preview (omit for default/light)"
+        },
+        {
+          "name": "flat",
+          "type": "boolean",
+          "required": false,
+          "desc": "Force flat composite rendering (skip ictool/Liquid Glass)"
+        },
+        {
+          "name": "canvas_bg",
+          "type": "string",
+          "required": false,
+          "desc": "Simple preset canvas background"
+        },
+        {
+          "name": "apple_preset",
+          "type": "string",
+          "required": false,
+          "desc": "Apple Icon Composer preset background (overrides canvas_bg)"
+        },
+        {
+          "name": "canvas_bg_color",
+          "type": "string",
+          "required": false,
+          "desc": "Custom hex color for canvas background"
+        },
+        {
+          "name": "canvas_bg_image",
+          "type": "string",
+          "required": false,
+          "desc": "Path to custom background image"
+        },
+        {
+          "name": "zoom",
+          "type": "number",
+          "required": false,
+          "desc": "Zoom level — icon size relative to canvas (1.0 = full canvas, 0.5 = half size)"
+        },
+        {
+          "name": "return_image",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return the rendered image inline as base64 (default true)"
+        }
+      ],
+      "tokens": 400
+    },
+    {
+      "name": "read_icon",
+      "description": "Read and inspect an existing .icon bundle. Returns the manifest JSON and list of assets.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "bundle_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to .icon bundle"
+        }
+      ],
+      "tokens": 80
+    },
+    {
+      "name": "set_fill",
+      "description": "Set the background fill of an .icon bundle. Supports solid colors and gradients.",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "bundle_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to .icon bundle"
+        },
+        {
+          "name": "fill_type",
+          "type": "string",
+          "required": true,
+          "desc": "Fill type"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "desc": "Hex color for solid fill or gradient bottom"
+        },
+        {
+          "name": "color2",
+          "type": "string",
+          "required": false,
+          "desc": "Second hex color for gradient top"
+        },
+        {
+          "name": "gradient_angle",
+          "type": "number",
+          "required": false,
+          "desc": "Gradient angle in degrees (0 = bottom to top)"
+        }
+      ],
+      "tokens": 166
+    },
+    {
+      "name": "set_layer_position",
+      "description": "Set the scale (zoom) and offset of a layer or group within the .icon bundle. Use to zoom the glyph in/out or reposition it.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "bundle_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to .icon bundle"
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": "Whether to set position on a layer or group"
+        },
+        {
+          "name": "group_index",
+          "type": "number",
+          "required": false,
+          "desc": "Group index (0-based)"
+        },
+        {
+          "name": "layer_index",
+          "type": "number",
+          "required": false,
+          "desc": "Layer index within the group (0-based, required for target=layer)"
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "required": false,
+          "desc": "Scale factor (0.05-3.0, where 1.0 = full size, 0.5 = half, 2.0 = double)"
+        },
+        {
+          "name": "offset_x",
+          "type": "number",
+          "required": false,
+          "desc": "X offset in points"
+        },
+        {
+          "name": "offset_y",
+          "type": "number",
+          "required": false,
+          "desc": "Y offset in points"
+        }
+      ],
+      "tokens": 252
+    },
+    {
+      "name": "toggle_fx",
+      "description": "Enable or disable all Liquid Glass effects (specular, shadow, blur, translucency) on every group in the .icon bundle at once.",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "bundle_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to .icon bundle"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "required": true,
+          "desc": "true to enable all FX, false to disable"
+        }
+      ],
+      "tokens": 112
+    },
+    {
+      "name": "render_liquid_glass",
+      "description": "Render a pixel-perfect Liquid Glass preview using Apple's ictool. Produces the exact same rendering as iOS 26. Requires Icon Composer.app installed.",
+      "propCount": 16,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "bundle_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to .icon bundle"
+        },
+        {
+          "name": "output_path",
+          "type": "string",
+          "required": true,
+          "desc": "Output path for the PNG file"
+        },
+        {
+          "name": "platform",
+          "type": "string",
+          "required": false,
+          "desc": "Target platform"
+        },
+        {
+          "name": "rendition",
+          "type": "string",
+          "required": false,
+          "desc": "Appearance rendition"
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": false,
+          "desc": "Output width in pixels"
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "desc": "Output height in pixels"
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "required": false,
+          "desc": "Scale factor (1x, 2x, 3x)"
+        },
+        {
+          "name": "light_angle",
+          "type": "number",
+          "required": false,
+          "desc": "Light angle in degrees (0-360). Controls direction of specular highlights and shadows."
+        },
+        {
+          "name": "tint_color",
+          "type": "number",
+          "required": false,
+          "desc": "Tint hue (0-1) for tinted renditions"
+        },
+        {
+          "name": "tint_strength",
+          "type": "number",
+          "required": false,
+          "desc": "Tint strength (0-1) for tinted renditions"
+        },
+        {
+          "name": "canvas_bg",
+          "type": "string",
+          "required": false,
+          "desc": "Simple preset canvas background"
+        },
+        {
+          "name": "apple_preset",
+          "type": "string",
+          "required": false,
+          "desc": "Apple Icon Composer preset background (overrides canvas_bg)"
+        },
+        {
+          "name": "canvas_bg_color",
+          "type": "string",
+          "required": false,
+          "desc": "Custom hex color for canvas background"
+        },
+        {
+          "name": "canvas_bg_image",
+          "type": "string",
+          "required": false,
+          "desc": "Path to custom background image"
+        },
+        {
+          "name": "zoom",
+          "type": "number",
+          "required": false,
+          "desc": "Zoom level — icon size relative to canvas (1.0 = full canvas, 0.5 = half size)"
+        },
+        {
+          "name": "return_image",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return the rendered image inline as base64 (default true)"
+        }
+      ],
+      "tokens": 564
+    },
+    {
+      "name": "export_marketing",
+      "description": "Export a flat marketing PNG for App Store Connect. No Liquid Glass effects, no alpha channel. Produces a 1024x1024 (default) opaque PNG ready for upload.",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "bundle_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to .icon bundle"
+        },
+        {
+          "name": "output_path",
+          "type": "string",
+          "required": true,
+          "desc": "Output path for the PNG file"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "desc": "Output size in pixels (default 1024)"
+        },
+        {
+          "name": "return_image",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return the rendered image inline as base64 (default true)"
+        }
+      ],
+      "tokens": 180
+    }
+  ],
+  "schema_bytes": 15600,
+  "exact_tokens": 3647,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 2026,
+  "slug": "ethbak--icon-composer-mcp",
+  "probed_at": "2026-12-12T10:11:18.310Z",
+  "first_probed_at": "2026-12-12T10:11:18.310Z",
+  "probe_count": 1,
+  "approx_tokens": 3647,
+  "notes": "12 个工具、3,647 token（单工具 304），中等偏轻。冷启动 2,026ms。",
+  "notes_en": "12 tools at 3,647 tokens (304 each), mid-to-light. Cold start 2,026ms."
+}
