@@ -1,0 +1,3610 @@
+{
+  "repo": "hope1026/weppy-roblox-mcp",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 27,
+  "real_tool_names": [
+    "query_instances",
+    "mutate_instances",
+    "manage_properties",
+    "manage_scripts",
+    "manage_ui",
+    "manage_lighting",
+    "manage_selection",
+    "manage_camera",
+    "manage_tween",
+    "manage_audio",
+    "manage_animation",
+    "manage_physics",
+    "manage_effects",
+    "manage_terrain",
+    "spatial_query",
+    "manage_assets",
+    "manage_open_cloud_assets",
+    "manage_sync",
+    "workspace_state",
+    "manage_logs",
+    "manage_settings",
+    "manage_community",
+    "manage_documents",
+    "system_info",
+    "manage_studio",
+    "batch_execute",
+    "execute_luau"
+  ],
+  "real_tool_details": [
+    {
+      "name": "query_instances",
+      "description": "Query Roblox instances: get, children, find child/descendant, wait for child, class info, search by name/class. [PRO] file_tree, project_structure, descendants, ancestors, search by property/tag.",
+      "propCount": 25,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Query action to perform. Basic: get, children, find_child, find_descendant, wait_for_child, class_info, search_name, sea"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Instance path to query (e.g., \"game.Workspace.Part\"). Used by: get, children, find_child, find_descendant, wait_for_chil"
+        },
+        {
+          "name": "sessionDebugId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional same Studio/plugin session debug identity for resolving duplicate-named path targets. Used by: get, children, d"
+        },
+        {
+          "name": "siblingIndex",
+          "type": "number",
+          "required": false,
+          "desc": "Optional 1-based same-name sibling index fallback for resolving duplicate-named path targets. Used by: get, children, de"
+        },
+        {
+          "name": "childName",
+          "type": "string",
+          "required": false,
+          "desc": "Name of the child instance to find. Used by: find_child, wait_for_child."
+        },
+        {
+          "name": "descendantName",
+          "type": "string",
+          "required": false,
+          "desc": "Name of the descendant instance to find. Used by: find_descendant."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "desc": "Roblox class name. Used by: find_child/find_descendant (optional filter), class_info (required), search_class (required)"
+        },
+        {
+          "name": "propertyNames",
+          "type": "array",
+          "required": false,
+          "desc": "Optional property names to inspect for type and documented access. Used by: class_info."
+        },
+        {
+          "name": "usageContext",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Roblox usage context for compatibility guidance. Used by: class_info."
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, returns all descendants instead of just immediate children. Used by: children. Default: false."
+        },
+        {
+          "name": "maxDepth",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum depth for recursive traversal. Used by: children (default: 10), file_tree (default: 5)."
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum time to wait in seconds. Used by: wait_for_child. Default: 5. Maximum: 30."
+        },
+        {
+          "name": "root",
+          "type": "string",
+          "required": false,
+          "desc": "Root path to search/scan from. Used by: search_name, search_class, search_property, search_tag, file_tree, project_struc"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Search pattern for name search (supports * and ? wildcards). Used by: search_name."
+        },
+        {
+          "name": "propertyName",
+          "type": "string",
+          "required": false,
+          "desc": "[PRO] Property name to search by. Used by: search_property."
+        },
+        {
+          "name": "propertyValue",
+          "type": "unknown",
+          "required": false,
+          "desc": "[PRO] Property value to match. Used by: search_property."
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "required": false,
+          "desc": "[PRO] Tag string to search by (case-sensitive). Used by: search_tag."
+        },
+        {
+          "name": "includeServices",
+          "type": "boolean",
+          "required": false,
+          "desc": "[PRO] Include Roblox services when root is \"game\". Used by: file_tree. Default: true."
+        },
+        {
+          "name": "includeSubclasses",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include subclasses in class search (e.g., BasePart finds Part, MeshPart). Used by: search_class. Default: true."
+        },
+        {
+          "name": "caseSensitive",
+          "type": "boolean",
+          "required": false,
+          "desc": "Case-sensitive name search. Used by: search_name. Default: false."
+        },
+        {
+          "name": "maxResults",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum results to return. Used by: search_name, search_class, search_property, search_tag, descendants. Default: 100."
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "required": false,
+          "desc": "[PRO] Maximum depth for project structure traversal. Used by: project_structure. Default: 3."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 1004
+    },
+    {
+      "name": "mutate_instances",
+      "description": "Create, delete, clone, move, rename, or pivot instances. [PRO] create_tree, mass_create, mass_delete, mass_duplicate, smart_duplicate, scatter.",
+      "propCount": 34,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Mutation action. Basic: create, create_with_props, delete, clone, move, rename, pivot. [PRO]: create_tree, mass_create, "
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "desc": "Roblox class name (e.g., Part, Script, Folder). Used by: create, create_with_props."
+        },
+        {
+          "name": "parent",
+          "type": "string",
+          "required": false,
+          "desc": "Parent path for new instance. Used by: create, create_with_props."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Name for the instance. Used by: create (optional), create_with_props (required)."
+        },
+        {
+          "name": "properties",
+          "type": "object",
+          "required": false,
+          "desc": "Properties to set on the instance. Supports Vector3, Color3, CFrame, UDim2, Enum types. Used by: create (optional), crea"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Instance path to operate on. Used by: delete, clone (as sourcePath), move, rename, pivot, smart_duplicate."
+        },
+        {
+          "name": "sessionDebugId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional same Studio/plugin session debug identity for verifying a duplicate-named target. Used by: delete, clone, move,"
+        },
+        {
+          "name": "siblingIndex",
+          "type": "number",
+          "required": false,
+          "desc": "Optional 1-based same-name sibling index fallback for verifying a duplicate-named target. Used by: delete, clone, move, "
+        },
+        {
+          "name": "sourcePath",
+          "type": "string",
+          "required": false,
+          "desc": "Source instance path to clone from. Used by: clone. Alternative to path."
+        },
+        {
+          "name": "targetParent",
+          "type": "string",
+          "required": false,
+          "desc": "Target parent for cloned/duplicated instances. Used by: clone, mass_duplicate, smart_duplicate."
+        },
+        {
+          "name": "newName",
+          "type": "string",
+          "required": false,
+          "desc": "New name for instance. Used by: rename (required), clone (optional)."
+        },
+        {
+          "name": "newParent",
+          "type": "string",
+          "required": false,
+          "desc": "New parent path to move instance to. Used by: move."
+        },
+        {
+          "name": "position",
+          "type": "object",
+          "required": false,
+          "desc": "Target position as Vector3 {x, y, z}. Used by: pivot."
+        },
+        {
+          "name": "cframe",
+          "type": "array",
+          "required": false,
+          "desc": "Target CFrame as 12-number array [x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22]. Used by: pivot."
+        },
+        {
+          "name": "offset",
+          "type": "object",
+          "required": false,
+          "desc": "Relative offset to move by (ignores position/cframe). Used by: pivot, smart_duplicate."
+        },
+        {
+          "name": "tree",
+          "type": "object",
+          "required": false,
+          "desc": "[PRO] Instance tree specification for hierarchical creation. Used by: create_tree."
+        },
+        {
+          "name": "instances",
+          "type": "array",
+          "required": false,
+          "desc": "[PRO] Array of instance specifications for batch creation. Used by: mass_create. Each item: {className, name, parentPath"
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "desc": "[PRO] Array of instance paths. Used by: mass_delete, mass_duplicate."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "desc": "[PRO] Number of copies to create. Used by: smart_duplicate, scatter."
+        },
+        {
+          "name": "templatePaths",
+          "type": "array",
+          "required": false,
+          "desc": "Template instance paths to clone. Used by: scatter. Multiple templates are picked uniformly at random."
+        },
+        {
+          "name": "region",
+          "type": "object",
+          "required": false,
+          "desc": "Placement region {min, max} in world studs (XZ used for sampling, Y bounds the ground raycast). Used by: scatter."
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "required": false,
+          "desc": "Deterministic placement seed. Used by: scatter."
+        },
+        {
+          "name": "maxSlope",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum ground slope in degrees for placement. Used by: scatter. Default: 30."
+        },
+        {
+          "name": "avoidWater",
+          "type": "boolean",
+          "required": false,
+          "desc": "Skip points whose ground is Water. Used by: scatter. Default: true."
+        },
+        {
+          "name": "alignToNormal",
+          "type": "boolean",
+          "required": false,
+          "desc": "Align instances to the surface normal (yaw jitter always applies). Used by: scatter. Default: false."
+        },
+        {
+          "name": "scaleJitter",
+          "type": "object",
+          "required": false,
+          "desc": "Uniform scale jitter range. Used by: scatter. Default: {min: 0.85, max: 1.25}."
+        },
+        {
+          "name": "minSpacing",
+          "type": "number",
+          "required": false,
+          "desc": "Minimum distance between placements in studs. Used by: scatter."
+        },
+        {
+          "name": "parentName",
+          "type": "string",
+          "required": false,
+          "desc": "Folder name that groups the results. Used by: scatter. Default: WeppyScatter_<seed>."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 1635
+    },
+    {
+      "name": "manage_properties",
+      "description": "Get/set properties, attributes, and tags on instances. [PRO] set_calculated, set_relative, mass_set, mass_get, modify_children.",
+      "propCount": 28,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Property action. Basic: get, set, get_all, set_multiple, get_attr, set_attr, get_all_attrs, delete_attr, add_tag, remove"
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Instance path. Used by: get, set, get_all, set_multiple, get_attr, set_attr, get_all_attrs, delete_attr, add_tag, remove"
+        },
+        {
+          "name": "property",
+          "type": "string",
+          "required": false,
+          "desc": "Property name (e.g., \"Size\", \"Position\", \"Anchored\"). Used by: get, set."
+        },
+        {
+          "name": "value",
+          "type": "unknown",
+          "required": false,
+          "desc": "Value to set. Supports primitives, Vector3 {x,y,z}, Color3 {r,g,b} (0-255), CFrame (12-number array), UDim2 {xScale,xOff"
+        },
+        {
+          "name": "properties",
+          "type": "object",
+          "required": false,
+          "desc": "Dictionary of property names to values. Used by: set_multiple."
+        },
+        {
+          "name": "attribute",
+          "type": "string",
+          "required": false,
+          "desc": "Attribute name. Used by: get_attr, set_attr, delete_attr."
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "required": false,
+          "desc": "Tag string (case-sensitive). Used by: add_tag, remove_tag, check_tag."
+        },
+        {
+          "name": "tagName",
+          "type": "string",
+          "required": false,
+          "desc": "Tag to search for. Used by: get_tagged."
+        },
+        {
+          "name": "root",
+          "type": "string",
+          "required": false,
+          "desc": "Root path to filter get_tagged results. Used by: get_tagged."
+        },
+        {
+          "name": "maxResults",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum results for get_tagged. Default: 100."
+        },
+        {
+          "name": "expression",
+          "type": "string",
+          "required": false,
+          "desc": "[PRO] Mathematical expression to evaluate. Used by: set_calculated. Example: \"baseValue * multiplier\"."
+        },
+        {
+          "name": "variables",
+          "type": "object",
+          "required": false,
+          "desc": "[PRO] Variable name to value/path mapping. Used by: set_calculated. Example: {\"baseValue\": \"workspace.Config.BaseValue\","
+        },
+        {
+          "name": "operation",
+          "type": "string",
+          "required": false,
+          "desc": "[PRO] Mathematical operation for relative property change. Used by: set_relative."
+        },
+        {
+          "name": "amount",
+          "type": "unknown",
+          "required": false,
+          "desc": "[PRO] Value for relative operation. Can be number, Vector3, etc. Used by: set_relative. Alias for value in set_relative "
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "desc": "[PRO] Array of instance paths for bulk operations. Used by: mass_set, mass_get."
+        },
+        {
+          "name": "parentPath",
+          "type": "string",
+          "required": false,
+          "desc": "[PRO] Parent path whose children will be modified. Used by: modify_children."
+        },
+        {
+          "name": "modifications",
+          "type": "object",
+          "required": false,
+          "desc": "[PRO] Properties to set on children. Used by: modify_children. Contains propertyName, propertyValue, filter, recursive."
+        },
+        {
+          "name": "propertyName",
+          "type": "string",
+          "required": false,
+          "desc": "[PRO] Property name for mass operations or set_calculated/set_relative. Used by: mass_set, mass_get, set_calculated, set"
+        },
+        {
+          "name": "propertyValue",
+          "type": "unknown",
+          "required": false,
+          "desc": "[PRO] Property value for mass_set and modify_children."
+        },
+        {
+          "name": "filter",
+          "type": "string",
+          "required": false,
+          "desc": "[PRO] Class name filter for modify_children."
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "required": false,
+          "desc": "[PRO] Modify all descendants, not just immediate children. Used by: modify_children. Default: false."
+        },
+        {
+          "name": "includeReadOnly",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include read-only properties. Used by: get_all. Default: false."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 1329
+    },
+    {
+      "name": "manage_scripts",
+      "description": "Manage script source code: read, write, create, delete, edit lines, search, and validate Luau syntax. [PRO] replace across scripts.",
+      "propCount": 27,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Script action. Basic: get_source, set_source, create, delete, edit_replace, edit_insert, edit_delete, search, get_depend"
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Path to the script instance. Used by: get_source, set_source, delete, edit_replace, edit_insert, edit_delete, search, ge"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "desc": "Script source code. Used by: set_source (required), create (optional initial source), validate (one of source or path is"
+        },
+        {
+          "name": "validate",
+          "type": "boolean",
+          "required": false,
+          "desc": "Requests full validation details when Dashboard script write validation is enabled. Used by: set_source, edit_replace, e"
+        },
+        {
+          "name": "usageContext",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Roblox usage context for guidance alongside syntax diagnostics. Used by: validate."
+        },
+        {
+          "name": "scriptType",
+          "type": "string",
+          "required": false,
+          "desc": "Type of script to create. Used by: create."
+        },
+        {
+          "name": "parent",
+          "type": "string",
+          "required": false,
+          "desc": "Parent path for new script. Used by: create."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Name for new script. Used by: create."
+        },
+        {
+          "name": "startLine",
+          "type": "number",
+          "required": false,
+          "desc": "Starting line number, 1-based inclusive. Used by: get_source (paired with endLine), edit_replace, edit_delete. get_sourc"
+        },
+        {
+          "name": "endLine",
+          "type": "number",
+          "required": false,
+          "desc": "Ending line number, 1-based inclusive. Used by: get_source (paired with startLine), edit_replace, edit_delete. get_sourc"
+        },
+        {
+          "name": "newLines",
+          "type": "string",
+          "required": false,
+          "desc": "New content to replace specified lines. Used by: edit_replace. Can be multi-line."
+        },
+        {
+          "name": "lines",
+          "type": "string",
+          "required": false,
+          "desc": "Content to insert after afterLine. Used by: edit_insert. Can be multi-line. Alias for content."
+        },
+        {
+          "name": "afterLine",
+          "type": "number",
+          "required": false,
+          "desc": "Line number after which to insert. Used by: edit_insert. Use 0 to insert at beginning."
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": false,
+          "desc": "Content to insert. Used by: edit_insert. Can be multi-line."
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": false,
+          "desc": "Search pattern (plain text or Lua pattern). Used by: search, replace."
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "required": false,
+          "desc": "[PRO] Replacement text. Used by: replace."
+        },
+        {
+          "name": "caseSensitive",
+          "type": "boolean",
+          "required": false,
+          "desc": "Case-sensitive search. Used by: search. Default: false."
+        },
+        {
+          "name": "wholeWord",
+          "type": "boolean",
+          "required": false,
+          "desc": "Match whole words only. Used by: search. Default: false."
+        },
+        {
+          "name": "usePattern",
+          "type": "boolean",
+          "required": false,
+          "desc": "Treat pattern as Lua pattern instead of plain text. Used by: search, replace. Default: false."
+        },
+        {
+          "name": "dryRun",
+          "type": "boolean",
+          "required": false,
+          "desc": "[PRO] Show what would be replaced without making changes. Used by: replace. Default: false."
+        },
+        {
+          "name": "maxResults",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum results to return. Used by: search. Default: 100."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 1118
+    },
+    {
+      "name": "manage_ui",
+      "description": "Create, refine, inspect and verify editable Roblox in-game UI. Read `weppy://ui-studio/guide` for the Build game UI workflow and supported evidence; `weppy://ui-studio/tokens` offers optional visual examples and `weppy://ui-studio/functional-rules` defines advisory checks and official platform guidance. Distinguish first creation, quality improvement, narrow editing and review-only, then choose pr",
+      "propCount": 32,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "UI action. [PRO]: design_brief, create_tree, update, delete, preview, check, design_list, design_get, design_save, desig"
+        },
+        {
+          "name": "releaseId",
+          "type": "string",
+          "required": false,
+          "desc": "Pinned WEPPY Asset Store release ID returned by store_list."
+        },
+        {
+          "name": "itemId",
+          "type": "string",
+          "required": false,
+          "desc": "Item ID in the selected Asset Store release."
+        },
+        {
+          "name": "itemIds",
+          "type": "array",
+          "required": false,
+          "desc": "One or more distinct item IDs from the selected release to resolve together."
+        },
+        {
+          "name": "overrides",
+          "type": "array",
+          "required": false,
+          "desc": "Optional slot choices. Supply exactly one of catalogItemId or projectImage=true per owner itemId and slotId."
+        },
+        {
+          "name": "preview",
+          "type": "boolean",
+          "required": false,
+          "desc": "store_download: return the preview PNG as an MCP image. Omit or set false to import the original into the selected Place"
+        },
+        {
+          "name": "designId",
+          "type": "string",
+          "required": false,
+          "desc": "Saved design ID in this Place. Required by design_get/design_delete; optional by design_save for an explicit revision up"
+        },
+        {
+          "name": "expectedRevision",
+          "type": "number",
+          "required": false,
+          "desc": "Positive expected current revision. Required for updating/deleting an existing saved design; optional for design_get. Ol"
+        },
+        {
+          "name": "saveRequestId",
+          "type": "string",
+          "required": false,
+          "desc": "Stable unique request ID for one design_save intent. Reuse only when retrying the same content; do not generate a new ID"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "design_list page size, 1–100 (default 50)."
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": "design_list non-negative page offset (default 0)."
+        },
+        {
+          "name": "designRef",
+          "type": "object",
+          "required": false,
+          "desc": "Optional saved appearance reference for design_brief. Reads this exact current revision without saving; explicit project"
+        },
+        {
+          "name": "design",
+          "type": "object",
+          "required": false,
+          "desc": "Reusable appearance evidence to save only when the user requests remembering a design or updating the shared design. Do "
+        },
+        {
+          "name": "editGuard",
+          "type": "object",
+          "required": false,
+          "desc": "Optional properties-only update guard. Read current target identity and values first. expectedProperties must include ev"
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "brief",
+          "type": "object",
+          "required": false,
+          "desc": "Complete or partial design_brief object. Used by: design_brief (optional; partial allowed)."
+        },
+        {
+          "name": "projectContext",
+          "type": "object",
+          "required": false,
+          "desc": "Optional project-specific design evidence used by design_brief. Explicit user and experience evidence determines recomme"
+        },
+        {
+          "name": "agentCapabilities",
+          "type": "object",
+          "required": false,
+          "desc": "Optional provider-neutral capability declaration from the calling agent after it inspects callable tools and output chan"
+        },
+        {
+          "name": "briefId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional saved brief identifier returned by design_brief. Used by: create_tree/update/preview/check. Omit when unnecessa"
+        },
+        {
+          "name": "runtimeEvidenceRef",
+          "type": "object",
+          "required": false,
+          "desc": "Reference to one saved structured Playtest snapshot_gui step. The Bridge validates its Place, Studio target, client, and"
+        },
+        {
+          "name": "observationMode",
+          "type": "string",
+          "required": false,
+          "desc": "Selects Edit StarterGui or validated Play Client runtime evidence. runtime requires runtimeEvidenceRef. Used by: check."
+        },
+        {
+          "name": "viewportMode",
+          "type": "string",
+          "required": false,
+          "desc": "Viewport review mode. selected_profiles uses profileIds from the accepted Design Contract. Used by: preview, check."
+        },
+        {
+          "name": "profileIds",
+          "type": "array",
+          "required": false,
+          "desc": "Selected Design Contract target profile IDs. Used by: preview, check."
+        },
+        {
+          "name": "tree",
+          "type": "object",
+          "required": false,
+          "desc": "Declarative UI tree JSON. The root must be ScreenGui.\nSchema: {className: string, name?: string, parent?: string, proper"
+        },
+        {
+          "name": "targetPath",
+          "type": "string",
+          "required": false,
+          "desc": "Path to existing UI instance. Both `StarterGui.MyGui` and `game.StarterGui.MyGui` are accepted. Used by: update, delete "
+        },
+        {
+          "name": "changes",
+          "type": "object",
+          "required": false,
+          "desc": "Partial update specification: {properties?: {...}, addChildren?: Tree[], removeChildren?: [string], viewportPreview?: {."
+        },
+        {
+          "name": "visualReview",
+          "type": "object",
+          "required": false,
+          "desc": "Optional provider-neutral visual review written by the calling agent after it inspects one saved manage_ui.preview scree"
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 5474
+    },
+    {
+      "name": "manage_lighting",
+      "description": "[PRO] Configure environment: lighting, atmosphere, sky, terrain properties, time of day.",
+      "propCount": 13,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] Environment action. lighting: set Lighting service properties. atmosphere: set Atmosphere properties. sky: set Sky"
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "properties",
+          "type": "object",
+          "required": false,
+          "desc": "Dictionary of properties to set. Used by: lighting, atmosphere, sky, terrain_props. Supports Color3 {r,g,b} (0-255), num"
+        },
+        {
+          "name": "createIfMissing",
+          "type": "boolean",
+          "required": false,
+          "desc": "Create Atmosphere/Sky instance if missing. Used by: atmosphere, sky. Default: true."
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "required": false,
+          "desc": "Time string in \"HH:MM:SS\" format (e.g., \"14:30:00\"). Used by: time. Provide this OR clockTime."
+        },
+        {
+          "name": "clockTime",
+          "type": "number",
+          "required": false,
+          "desc": "Numeric time in 24-hour format (e.g., 14.5 for 2:30 PM). Used by: time. Provide this OR time."
+        },
+        {
+          "name": "preset",
+          "type": "string",
+          "required": false,
+          "desc": "Environment mood preset. Used by: mood. Applies Lighting + Atmosphere + Sky + post effects + Terrain water appearance in"
+        },
+        {
+          "name": "overrides",
+          "type": "object",
+          "required": false,
+          "desc": "Per-section property overrides applied on top of the preset. Used by: mood. Sections: lighting, atmosphere, sky, effects"
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 858
+    },
+    {
+      "name": "manage_selection",
+      "description": "Get, set, or clear selection. [PRO] context, details, add/remove items, watch changes.",
+      "propCount": 11,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Selection action. Basic: get (current selection), set (replace selection), clear (deselect all), cached (from cache with"
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "desc": "Array of instance paths. Used by: set (required), add (required), remove (required)."
+        },
+        {
+          "name": "maxAge",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum age of cached data in milliseconds. Used by: cached. Default: 30000. Set to 0 for any age."
+        },
+        {
+          "name": "maxDepth",
+          "type": "number",
+          "required": false,
+          "desc": "[PRO] Maximum depth for descendant tree traversal. Used by: details. Default: 1."
+        },
+        {
+          "name": "includeSource",
+          "type": "boolean",
+          "required": false,
+          "desc": "[PRO] Include script source code. Used by: context. Default: true."
+        },
+        {
+          "name": "includeProperties",
+          "type": "boolean",
+          "required": false,
+          "desc": "[PRO] Include all readable properties. Used by: context. Default: true."
+        },
+        {
+          "name": "includeChildren",
+          "type": "boolean",
+          "required": false,
+          "desc": "[PRO] Include immediate children. Used by: context. Default: false."
+        },
+        {
+          "name": "includeAncestors",
+          "type": "boolean",
+          "required": false,
+          "desc": "[PRO] Include full ancestor chain. Used by: details. Default: false."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 490
+    },
+    {
+      "name": "manage_camera",
+      "description": "Camera operations: get info, focus on instance/position, suggest view, capture Edit-mode viewport screenshot (Edit mode only; not usable during playtest).",
+      "propCount": 11,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Camera action. info: get current camera position, rotation, FOV, viewport size. focus_path: move camera to focus on inst"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Instance path to focus on. Used by: focus_path (if not provided, focuses on selection), suggest (if not provided, uses s"
+        },
+        {
+          "name": "position",
+          "type": "object",
+          "required": false,
+          "desc": "World position to focus on as Vector3. Used by: focus_position (required)."
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "required": false,
+          "desc": "Distance from target in studs. Used by: focus_path, focus_position. Auto-calculated if not provided."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "desc": "Animation duration in seconds. Used by: focus_path, focus_position. Default: 0.5."
+        },
+        {
+          "name": "offset",
+          "type": "object",
+          "required": false,
+          "desc": "Camera offset direction from target (normalized and scaled by distance). Used by: focus_path, focus_position. Default: {"
+        },
+        {
+          "name": "lookAt",
+          "type": "object",
+          "required": false,
+          "desc": "Point for camera to look at. Used by: focus_position."
+        },
+        {
+          "name": "respectAutoFocusSetting",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, only focus when plugin Auto Focus setting is enabled. Used by: focus_path, focus_position. Default: false."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 753
+    },
+    {
+      "name": "manage_tween",
+      "description": "[PRO] Tween service: create, play, pause, cancel tweens for smooth animations.",
+      "propCount": 11,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] Tween action. create: create a new tween with target properties. play: play a created tween. pause: pause a runnin"
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Instance path to tween. Used by: create (required)."
+        },
+        {
+          "name": "tweenInfo",
+          "type": "object",
+          "required": false,
+          "desc": "Tween configuration. Used by: create."
+        },
+        {
+          "name": "properties",
+          "type": "object",
+          "required": false,
+          "desc": "Target property values to tween to. Used by: create. Supports Vector3, Color3, numbers, etc."
+        },
+        {
+          "name": "tweenId",
+          "type": "string",
+          "required": false,
+          "desc": "Tween identifier returned by create. Used by: play, pause, cancel."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 754
+    },
+    {
+      "name": "manage_audio",
+      "description": "[PRO] Audio management: play, stop, pause, resume sounds. Set audio listener.",
+      "propCount": 14,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] Audio action. play: play a sound (creates Sound if needed). stop: stop a playing sound. pause: pause a playing sou"
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Path to the Sound instance or parent to create Sound in. Used by: play, stop, pause, resume."
+        },
+        {
+          "name": "soundId",
+          "type": "string",
+          "required": false,
+          "desc": "Roblox sound asset ID (e.g., \"rbxassetid://1234567\"). Used by: play (if creating a new Sound)."
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "required": false,
+          "desc": "Sound volume (0-10). Used by: play. Default: 0.5."
+        },
+        {
+          "name": "looped",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether the sound loops. Used by: play. Default: false."
+        },
+        {
+          "name": "playbackSpeed",
+          "type": "number",
+          "required": false,
+          "desc": "Playback speed multiplier. Used by: play. Default: 1."
+        },
+        {
+          "name": "listenerType",
+          "type": "string",
+          "required": false,
+          "desc": "Listener type for SoundService. Used by: set_listener."
+        },
+        {
+          "name": "listenerPath",
+          "type": "string",
+          "required": false,
+          "desc": "Instance path for ObjectPosition/ObjectCFrame listener type. Used by: set_listener."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 713
+    },
+    {
+      "name": "manage_animation",
+      "description": "[PRO] Animation: load, play, stop animations. Get animation tracks from humanoid/controller.",
+      "propCount": 14,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] Animation action. load: load an animation on a Humanoid/AnimationController. play: play a loaded animation track. "
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Path to the Humanoid, AnimationController, or Model containing one. Used by: load, play, stop, get_tracks."
+        },
+        {
+          "name": "animationId",
+          "type": "string",
+          "required": false,
+          "desc": "Roblox animation asset ID (e.g., \"rbxassetid://1234567\"). Used by: load."
+        },
+        {
+          "name": "trackId",
+          "type": "string",
+          "required": false,
+          "desc": "Animation track identifier returned by load. Used by: play (required), stop (required)."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "desc": "Playback speed multiplier. Used by: play. Default: 1."
+        },
+        {
+          "name": "fadeTime",
+          "type": "number",
+          "required": false,
+          "desc": "Fade time in seconds when starting/stopping. Used by: play, stop. Default: 0.1."
+        },
+        {
+          "name": "weight",
+          "type": "number",
+          "required": false,
+          "desc": "Animation weight (0-1) for blending. Used by: play. Default: 1."
+        },
+        {
+          "name": "priority",
+          "type": "string",
+          "required": false,
+          "desc": "Animation priority. Used by: play."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 712
+    },
+    {
+      "name": "manage_physics",
+      "description": "[PRO] Physics collision groups: register, set collidable between groups, list groups.",
+      "propCount": 11,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] Physics action. register_group: register a new collision group with PhysicsService. set_collidable: set whether tw"
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "groupName",
+          "type": "string",
+          "required": false,
+          "desc": "Collision group name. Used by: register_group (required)."
+        },
+        {
+          "name": "group1",
+          "type": "string",
+          "required": false,
+          "desc": "First collision group name. Used by: set_collidable (required)."
+        },
+        {
+          "name": "group2",
+          "type": "string",
+          "required": false,
+          "desc": "Second collision group name. Used by: set_collidable (required)."
+        },
+        {
+          "name": "collidable",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether the two groups can collide. Used by: set_collidable (required)."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 587
+    },
+    {
+      "name": "manage_effects",
+      "description": "[PRO] Particle effects: emit particles, clear all particles, toggle effect enabled state.",
+      "propCount": 10,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] Effects action. emit: emit a burst of particles from a ParticleEmitter. clear: clear all particles from a Particle"
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Path to the effect instance (ParticleEmitter, Beam, Trail) or parent containing effects. Used by: emit, clear, toggle."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "desc": "Number of particles to emit in a burst. Used by: emit. Default: 16."
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "required": false,
+          "desc": "Enable or disable the effect. Used by: toggle."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 581
+    },
+    {
+      "name": "manage_terrain",
+      "description": "[PRO] Terrain operations: fill shapes, clear regions, replace materials, manage colors, read/write voxels, generate procedural terrain, smooth terrain.",
+      "propCount": 35,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] Terrain action. fill_block/fill_ball/fill_cylinder/fill_wedge: fill shapes with material. clear_region/clear_bound"
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "material",
+          "type": "string",
+          "required": false,
+          "desc": "Terrain material name (e.g., Grass, Rock, Water, Sand, Slate, Concrete). Used by: fill_*, replace_material, colors_get, "
+        },
+        {
+          "name": "center",
+          "type": "object",
+          "required": false,
+          "desc": "Center position as Vector3. Used by: fill_ball."
+        },
+        {
+          "name": "position",
+          "type": "object",
+          "required": false,
+          "desc": "Position as Vector3. Used by: read_voxel."
+        },
+        {
+          "name": "cframe",
+          "type": "object",
+          "required": false,
+          "desc": "Position and rotation for fill shapes. Used by: fill_block, fill_cylinder, fill_wedge."
+        },
+        {
+          "name": "size",
+          "type": "object",
+          "required": false,
+          "desc": "Size in studs. Used by: fill_block, fill_wedge."
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "required": false,
+          "desc": "Radius in studs. Used by: fill_ball, fill_cylinder."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "desc": "Height in studs. Used by: fill_cylinder."
+        },
+        {
+          "name": "region",
+          "type": "object",
+          "required": false,
+          "desc": "Rectangular region with min/max corners. Used by: clear_region, replace_material, read_voxels, write_voxels, generate, s"
+        },
+        {
+          "name": "min",
+          "type": "object",
+          "required": false,
+          "desc": "Minimum corner for bounds-based clear. Used by: clear_bounds."
+        },
+        {
+          "name": "max",
+          "type": "object",
+          "required": false,
+          "desc": "Maximum corner for bounds-based clear. Used by: clear_bounds."
+        },
+        {
+          "name": "sourceMaterial",
+          "type": "string",
+          "required": false,
+          "desc": "Material to replace. Used by: replace_material."
+        },
+        {
+          "name": "targetMaterial",
+          "type": "string",
+          "required": false,
+          "desc": "Replacement material. Used by: replace_material."
+        },
+        {
+          "name": "color",
+          "type": "object",
+          "required": false,
+          "desc": "RGB color (0-255). Used by: colors_set."
+        },
+        {
+          "name": "resolution",
+          "type": "number",
+          "required": false,
+          "desc": "Voxel resolution (studs per voxel). Used by: read_voxels, write_voxels. Default: 4."
+        },
+        {
+          "name": "materials",
+          "type": "array",
+          "required": false,
+          "desc": "3D array of material names [x][y][z]. Used by: write_voxels."
+        },
+        {
+          "name": "occupancy",
+          "type": "array",
+          "required": false,
+          "desc": "3D array of occupancy values [x][y][z] (0-1). Used by: write_voxels."
+        },
+        {
+          "name": "baseHeight",
+          "type": "number",
+          "required": false,
+          "desc": "Base terrain height in studs. Used by: generate. Default: 32."
+        },
+        {
+          "name": "amplitude",
+          "type": "number",
+          "required": false,
+          "desc": "Height variation amplitude in studs. Used by: generate. Default: 24."
+        },
+        {
+          "name": "frequency",
+          "type": "number",
+          "required": false,
+          "desc": "Noise frequency (0.001-0.1). Used by: generate. Default: 0.01."
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "required": false,
+          "desc": "Random seed for terrain generation. Used by: generate."
+        },
+        {
+          "name": "layers",
+          "type": "array",
+          "required": false,
+          "desc": "Material layers by height. Used by: generate. Each: {material, maxHeight}."
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "required": false,
+          "desc": "Smoothing intensity (0-1). Used by: smooth. Default: 0.5."
+        },
+        {
+          "name": "preset",
+          "type": "string",
+          "required": false,
+          "desc": "Biome preset for natural terrain. Used by: generate. Explicit parameters override preset values."
+        },
+        {
+          "name": "octaves",
+          "type": "number",
+          "required": false,
+          "desc": "fBm noise octave count (1-8). Used by: generate. Default: 4."
+        },
+        {
+          "name": "persistence",
+          "type": "number",
+          "required": false,
+          "desc": "Amplitude decay between octaves (0-1). Used by: generate. Default: 0.5."
+        },
+        {
+          "name": "waterLevel",
+          "type": "number",
+          "required": false,
+          "desc": "Absolute water surface height in studs. Used by: generate. Empty space below this level is filled with Water."
+        },
+        {
+          "name": "edgeBlend",
+          "type": "object",
+          "required": false,
+          "desc": "Blend generated heights into existing terrain at region borders. Used by: generate."
+        },
+        {
+          "name": "materialPalette",
+          "type": "object",
+          "required": false,
+          "desc": "Material palette override {surface, cliff, shore, underwater}. Used by: generate."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 1910
+    },
+    {
+      "name": "spatial_query",
+      "description": "[PRO] Spatial queries: raycast, find ground, check placement, multi-raycast, scan area, find flat areas, find spawn positions, analyze walkable, spatial map, find empty space, get bounds, snap to grid, check collision.",
+      "propCount": 40,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] Spatial action. raycast: single ray. find_ground: ground below point. check_placement: collision-free placement ch"
+        },
+        {
+          "name": "origin",
+          "type": "object",
+          "required": false,
+          "desc": "Ray origin as Vector3. Used by: raycast."
+        },
+        {
+          "name": "direction",
+          "type": "object",
+          "required": false,
+          "desc": "Ray direction and length as Vector3. Used by: raycast."
+        },
+        {
+          "name": "maxDistance",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum distance for ground search. Used by: find_ground. Default: 1000."
+        },
+        {
+          "name": "position",
+          "type": "object",
+          "required": false,
+          "desc": "Position as Vector3. Used by: find_ground (cast from here), check_placement (center), collision (hypothetical position)."
+        },
+        {
+          "name": "size",
+          "type": "object",
+          "required": false,
+          "desc": "Size as Vector3. Used by: check_placement (object size), find_space (required space size), scan_area (area X/Z dimension"
+        },
+        {
+          "name": "filterType",
+          "type": "string",
+          "required": false,
+          "desc": "Raycast filter type. Used by: raycast, multi_raycast. Default: \"Exclude\"."
+        },
+        {
+          "name": "filterList",
+          "type": "array",
+          "required": false,
+          "desc": "Instance paths to filter. Used by: raycast, multi_raycast, find_ground, check_placement, scan_area. Alias: filterInstanc"
+        },
+        {
+          "name": "filterInstances",
+          "type": "array",
+          "required": false,
+          "desc": "Instance paths to filter (alias for filterList). Used by: raycast, multi_raycast, find_ground, check_placement, scan_are"
+        },
+        {
+          "name": "ignoreWater",
+          "type": "boolean",
+          "required": false,
+          "desc": "Ignore terrain water. Used by: raycast, multi_raycast. Default: false."
+        },
+        {
+          "name": "rays",
+          "type": "array",
+          "required": false,
+          "desc": "Array of ray specifications. Used by: multi_raycast. Max 50 rays."
+        },
+        {
+          "name": "center",
+          "type": "object",
+          "required": false,
+          "desc": "Center point for area scan. Used by: scan_area."
+        },
+        {
+          "name": "area",
+          "type": "object",
+          "required": false,
+          "desc": "Bounding box for analysis. Used by: analyze_walkable. Contains min/max."
+        },
+        {
+          "name": "searchArea",
+          "type": "object",
+          "required": false,
+          "desc": "Bounding box for search. Used by: find_flat, find_spawn, find_space."
+        },
+        {
+          "name": "minSize",
+          "type": "object",
+          "required": false,
+          "desc": "Minimum flat area size. Used by: find_flat."
+        },
+        {
+          "name": "maxSlope",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum slope in degrees. Used by: find_flat (default: 10), analyze_walkable (default: 45)."
+        },
+        {
+          "name": "resolution",
+          "type": "number",
+          "required": false,
+          "desc": "Grid resolution in studs. Used by: scan_area, analyze_walkable. Default: 4."
+        },
+        {
+          "name": "gridSize",
+          "type": "number",
+          "required": false,
+          "desc": "Grid snap size in studs. Used by: snap_grid (default: 4), find_space (default: 4)."
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Instance path. Used by: bounds (optional), snap_grid (required), collision (required), spatial_map (rootPath alias)."
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "desc": "Multiple instance paths for batch bounds. Used by: bounds."
+        },
+        {
+          "name": "tolerance",
+          "type": "number",
+          "required": false,
+          "desc": "Height variation tolerance in studs. Used by: find_flat."
+        },
+        {
+          "name": "gridSnap",
+          "type": "number",
+          "required": false,
+          "desc": "Grid snap size. Alias for gridSize."
+        },
+        {
+          "name": "axes",
+          "type": "array",
+          "required": false,
+          "desc": "Axes to snap. Used by: snap_grid. Default: [\"x\",\"y\",\"z\"]. Use [\"x\",\"z\"] for horizontal only."
+        },
+        {
+          "name": "ignorePaths",
+          "type": "array",
+          "required": false,
+          "desc": "Instance paths to ignore in collision check. Used by: collision."
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": "Vertical offset for ground position. Used by: find_ground. Default: 0."
+        },
+        {
+          "name": "rotation",
+          "type": "object",
+          "required": false,
+          "desc": "Rotation in degrees. Used by: check_placement."
+        },
+        {
+          "name": "checkGround",
+          "type": "boolean",
+          "required": false,
+          "desc": "Verify ground support for placement. Used by: check_placement. Default: true."
+        },
+        {
+          "name": "spawnSize",
+          "type": "object",
+          "required": false,
+          "desc": "Size of spawning entity. Used by: find_spawn. Default: {x:4, y:5, z:4}."
+        },
+        {
+          "name": "minSpacing",
+          "type": "number",
+          "required": false,
+          "desc": "Minimum distance between spawn positions. Used by: find_spawn. Default: 10."
+        },
+        {
+          "name": "preferOutdoor",
+          "type": "boolean",
+          "required": false,
+          "desc": "Prefer open sky positions. Used by: find_spawn. Default: false."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "desc": "Number of results to find. Used by: find_spawn. Default: 10."
+        },
+        {
+          "name": "characterHeight",
+          "type": "number",
+          "required": false,
+          "desc": "Character height for clearance checks. Used by: analyze_walkable. Default: 5."
+        },
+        {
+          "name": "maxStepHeight",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum step height. Used by: analyze_walkable. Default: 2."
+        },
+        {
+          "name": "rootPath",
+          "type": "string",
+          "required": false,
+          "desc": "Root path for spatial map scan. Used by: spatial_map. Default: \"game.Workspace\"."
+        },
+        {
+          "name": "includeModels",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include Model bounding boxes. Used by: spatial_map. Default: true."
+        },
+        {
+          "name": "maxResults",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum results. Used by: spatial_map (default: 500), scan_area (default: 500), find_flat (default: 10)."
+        },
+        {
+          "name": "padding",
+          "type": "number",
+          "required": false,
+          "desc": "Minimum distance from other objects. Used by: find_space. Default: 1."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 1927
+    },
+    {
+      "name": "manage_assets",
+      "description": "[PRO] Asset management: insert models by ID, get asset info, search creator store, insert free models/packages, export selection JSON, generate/review Roblox models, round-trip .rbxm files through Asset Library, and generate local thumbnails.",
+      "propCount": 48,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] Asset action. insert: insert model by asset ID. info: get asset metadata. search: find free models, Creator Store "
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "assetId",
+          "type": "number",
+          "required": false,
+          "desc": "Roblox asset ID. Used by: insert (required), info (required), insert_free (required), insert_package (required)."
+        },
+        {
+          "name": "parent",
+          "type": "string",
+          "required": false,
+          "desc": "Parent path for inserted asset. Used by: insert, search_insert, insert_free, insert_package. Default: \"game.Workspace\"."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Optional name for inserted instance."
+        },
+        {
+          "name": "position",
+          "type": "object",
+          "required": false,
+          "desc": "Position to place the model. Used by: insert, insert_free."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Search keyword. Used by: search (required), search_insert (required). E.g., \"monster\", \"tree\", \"car\"."
+        },
+        {
+          "name": "maxResults",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum search results for search. Default: 10. Image/decal searches require a positive integer and return at most 50 re"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "desc": "For search, use model (default), decal (Creator Store listing), or image (the backing image of a matching decal). Also u"
+        },
+        {
+          "name": "sortType",
+          "type": "string",
+          "required": false,
+          "desc": "Custom sorting is unsupported for search. Omit sortType to use the source order."
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "Export format. Used by: export_selection_json."
+        },
+        {
+          "name": "includeProperties",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include all properties in export. Used by: export_selection_json. Default: false."
+        },
+        {
+          "name": "includeChildren",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include children in export. Used by: export_selection_json. Default: false."
+        },
+        {
+          "name": "maxDepth",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum depth for recursive child export. Used by: export_selection_json. Default: 5."
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "desc": "Asset Library scope. Used by: export_selection_rbxm, export_path_rbxm, review_model, import_rbxm, generate_thumbnail. De"
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Place ID for place-scoped Asset Library .rbxm round-trip operations. For other manage_assets Studio/plugin actions, this"
+        },
+        {
+          "name": "assetLibraryAssetId",
+          "type": "string",
+          "required": false,
+          "desc": "Asset Library asset ID. Used by: import_rbxm, generate_thumbnail."
+        },
+        {
+          "name": "targetParent",
+          "type": "string",
+          "required": false,
+          "desc": "Studio parent path for imported/generated instances. Used by: import_rbxm, generate_model. Default: game.Workspace."
+        },
+        {
+          "name": "sourcePath",
+          "type": "string",
+          "required": false,
+          "desc": "Studio instance path to export, review, or upload. Used by: export_path_rbxm, review_model, upload_asset."
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "required": false,
+          "desc": "Asset Library display name or Studio upload display name. Used by: export_selection_rbxm, export_path_rbxm, review_model"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "desc": "Asset Library description or Studio upload description. Used by: export_selection_rbxm, export_path_rbxm, review_model, "
+        },
+        {
+          "name": "assetType",
+          "type": "string",
+          "required": false,
+          "desc": "Roblox Studio-local upload asset type. Used by: upload_asset. Default: auto, which selects Model/Mesh/Image from the sel"
+        },
+        {
+          "name": "thumbnailMode",
+          "type": "string",
+          "required": false,
+          "desc": "Optional preview policy for export_selection_rbxm, export_path_rbxm, and review_model. Omit or use auto to follow the As"
+        },
+        {
+          "name": "uploadMode",
+          "type": "string",
+          "required": false,
+          "desc": "Studio-local upload behavior for .rbxm registration actions. auto uploads the selected object as a Roblox Model asset fi"
+        },
+        {
+          "name": "uploadTemporaryAssets",
+          "type": "boolean",
+          "required": false,
+          "desc": "Explicit user approval for Studio-local CreateAssetAsync uploads before .rbxm registration. Used by: export_selection_rb"
+        },
+        {
+          "name": "creatorType",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Roblox creator type for Studio-local temporary asset upload. Used with uploadTemporaryAssets by .rbxm registrat"
+        },
+        {
+          "name": "creatorId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Roblox user or group ID for Studio-local temporary asset upload. Used with uploadTemporaryAssets by .rbxm regis"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "desc": "Text prompt for Roblox GenerationService model generation. Used by: generate_model."
+        },
+        {
+          "name": "referenceImageAssetId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Roblox Image asset ID for generate_model, as a positive decimal string. Use an image accessible to this Studio "
+        },
+        {
+          "name": "schemaMode",
+          "type": "string",
+          "required": false,
+          "desc": "Generation schema mode. Used by: generate_model. Default: predefined."
+        },
+        {
+          "name": "predefinedSchema",
+          "type": "string",
+          "required": false,
+          "desc": "Roblox predefined model schema. Used by: generate_model when schemaMode=predefined. Default: Body1."
+        },
+        {
+          "name": "schemaGroups",
+          "type": "array",
+          "required": false,
+          "desc": "Custom schema group names for generated model segmentation. Used by: generate_model when schemaMode=custom."
+        },
+        {
+          "name": "size",
+          "type": "object",
+          "required": false,
+          "desc": "Requested approximate generated model bounds in studs. Used by: generate_model."
+        },
+        {
+          "name": "maxTriangles",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum triangle budget requested from Roblox GenerationService. Used by: generate_model."
+        },
+        {
+          "name": "generateTextures",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether Roblox GenerationService should generate textures. Used by: generate_model. Default: true."
+        },
+        {
+          "name": "review",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to run post-generation/review QA. Used by: generate_model. Default: true."
+        },
+        {
+          "name": "exportToLibrary",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to register the reviewed model as an Asset Library .rbxm asset. Used by: review_model. Default: false."
+        },
+        {
+          "name": "expectedUse",
+          "type": "string",
+          "required": false,
+          "desc": "Expected model use for QA heuristics. Used by: review_model, generate_model. Default: unknown."
+        },
+        {
+          "name": "visualReview",
+          "type": "object",
+          "required": false,
+          "desc": "Plan one revision from the current Studio view. Supply a visible goal, any observation from the actual capture, exact pa"
+        },
+        {
+          "name": "modelExpectations",
+          "type": "object",
+          "required": false,
+          "desc": "Optional checks for review_model. An empty object requests observed appearance only. Supply target values from the user,"
+        },
+        {
+          "name": "expectedGroups",
+          "type": "array",
+          "required": false,
+          "desc": "Expected child/group names for generated or reviewed model QA. Used by: review_model, generate_model."
+        },
+        {
+          "name": "maxDescendants",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum descendants to inspect during model QA. Used by: review_model, generate_model. Default: 500."
+        },
+        {
+          "name": "readiness",
+          "type": "string",
+          "required": false,
+          "desc": "Optional readiness gate for Asset Library registration decisions. Used by: review_model, generate_model."
+        },
+        {
+          "name": "anchorMode",
+          "type": "string",
+          "required": false,
+          "desc": "How to anchor generated BaseParts before review/export. Used by: generate_model. Default: all."
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 2688
+    },
+    {
+      "name": "manage_open_cloud_assets",
+      "description": "[PRO] Roblox Open Cloud asset upload: preflight diagnostics, credential status, category capabilities, Asset Library-backed API key and official Studio MCP uploads, existing asset linking, updates, metadata reads, and operation polling. Does not expose delete/archive/restore actions.",
+      "propCount": 23,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] Open Cloud asset action. preflight: check API key credentials, Assets permissions, Creator, category, and the loca"
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "assetId",
+          "type": "string",
+          "required": false,
+          "desc": "Roblox asset ID. Used by: link (required), update (required), info (required)."
+        },
+        {
+          "name": "continueDecal",
+          "type": "boolean",
+          "required": false,
+          "desc": "Confirm continuing an existing Studio Decal upload with the same original file after its Decal ID is available. Does not"
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "required": false,
+          "desc": "Upload method. studio uses the game open in Roblox Studio. If setup is missing, direct the user to the MCP menu at the b"
+        },
+        {
+          "name": "libraryAssetId",
+          "type": "string",
+          "required": false,
+          "desc": "Asset Library item ID returned by upload. Use with category and scope to resume the same managed upload in operation_sta"
+        },
+        {
+          "name": "operationId",
+          "type": "string",
+          "required": false,
+          "desc": "Roblox Open Cloud operation ID or operations/{id} path. Used by: operation_status."
+        },
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": false,
+          "desc": "Local file path on the MCP server machine. Used by: upload, link, update."
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "desc": "WEPPY asset category. Used by: upload, link, update. The link action does not support decal because it requires the back"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "desc": "Asset Library scope. Used by: upload, link. Defaults to place."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Asset Library Place ID. Used by upload, link and library operation status for Place scope. Studio uploads in shared scop"
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "required": false,
+          "desc": "Roblox asset display name. Used by: upload, link, update."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "desc": "Roblox asset description. Used by: upload, link, update."
+        },
+        {
+          "name": "creatorType",
+          "type": "string",
+          "required": false,
+          "desc": "Asset creator owner type. Used by: upload, update. Defaults to saved credential metadata when available."
+        },
+        {
+          "name": "creatorId",
+          "type": "string",
+          "required": false,
+          "desc": "User ID or group ID for the asset creator. Used by: upload, update. Defaults to saved credential metadata when available"
+        },
+        {
+          "name": "expectedPrice",
+          "type": "number",
+          "required": false,
+          "desc": "Expected upload fee in Robux. For video, show the file, Creator, and 2,000 Robux fee to the user and pass 2000 only afte"
+        },
+        {
+          "name": "readMask",
+          "type": "array",
+          "required": false,
+          "desc": "Asset metadata fields to retrieve. Used by: info."
+        },
+        {
+          "name": "updateMask",
+          "type": "array",
+          "required": false,
+          "desc": "Metadata fields to update. Used by: update."
+        },
+        {
+          "name": "waitForOperation",
+          "type": "boolean",
+          "required": false,
+          "desc": "When true, poll the returned Open Cloud operation until done or timeout. Used by: upload, update."
+        },
+        {
+          "name": "operationPollTimeoutMs",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum operation polling time in milliseconds. Used by: upload, update when waitForOperation is true."
+        },
+        {
+          "name": "operationPollIntervalMs",
+          "type": "number",
+          "required": false,
+          "desc": "Operation polling interval in milliseconds. Used by: upload, update when waitForOperation is true."
+        }
+      ],
+      "tokens": 1128
+    },
+    {
+      "name": "manage_sync",
+      "description": "[PRO] Project sync management: status, history, effective policy, and synced file access.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] Sync action. status_current_place: get sync status for the current connected place. history: get change history. p"
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Place ID for sync operations. Used by: history, policy, read_file, write_file."
+        },
+        {
+          "name": "instancePath",
+          "type": "string",
+          "required": false,
+          "desc": "Instance path for file read/write. Used by: read_file, write_file."
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": false,
+          "desc": "File content to write. Used by: write_file."
+        },
+        {
+          "name": "artifact",
+          "type": "string",
+          "required": false,
+          "desc": "Select the existing ValueBase .value.json instead of the default artifact."
+        },
+        {
+          "name": "resolutionIntent",
+          "type": "object",
+          "required": false,
+          "desc": "For an explicit simple Value edit, bind the requested value in content to the observed Studio value and local version. R"
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "required": false,
+          "desc": "Query parameters for history. Used by: history."
+        }
+      ],
+      "tokens": 443
+    },
+    {
+      "name": "workspace_state",
+      "description": "[PRO] Workspace state: full sync, snapshot, recent changes, viewport info, clear history, metadata, scripts, selection info, clear cache.",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "[PRO] State action. sync: fetch current Workspace state (hierarchy, history, stats). snapshot: get full instance tree st"
+        },
+        {
+          "name": "includeMetadata",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include metadata (instance counts, timestamps). Used by: sync. Default: true."
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum number of changes to return. Used by: changes. Default: 20."
+        },
+        {
+          "name": "includeCameraInfo",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include camera position and settings. Used by: viewport. Default: true."
+        },
+        {
+          "name": "includeSelectionBounds",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include current selection bounds info. Used by: viewport. Default: true."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 414
+    },
+    {
+      "name": "manage_logs",
+      "description": "Output logs: get filtered logs, poll incrementally with sinceSeq cursor, clear buffer, get recent errors.",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Log action. get: retrieve logs with optional level/limit/since/sinceSeq filters. clear: clear internal log buffer withou"
+        },
+        {
+          "name": "level",
+          "type": "string",
+          "required": false,
+          "desc": "Log level filter. Used by: get. Default: \"all\"."
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum entries to return. Used by: get (default: 100, max: 500), errors (default: 20, max: 100)."
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": false,
+          "desc": "Text pattern to filter log messages. Used by: get."
+        },
+        {
+          "name": "since",
+          "type": "number",
+          "required": false,
+          "desc": "Unix timestamp in milliseconds. Only logs after this time. Used by: get."
+        },
+        {
+          "name": "sinceSeq",
+          "type": "number",
+          "required": false,
+          "desc": "Return only logs after this sequence number. Cursor mode returns logs oldest-to-newest and includes lastSeq/oldestSeq/ha"
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 404
+    },
+    {
+      "name": "manage_settings",
+      "description": "WEPPY settings management. Read or change whether Dashboard opens automatically when the MCP Server starts.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Settings action. get_dashboard_auto_open: read the saved Dashboard auto-open preference. set_dashboard_auto_open: enable"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether Dashboard should open automatically when WEPPY MCP Server starts. Used by: set_dashboard_auto_open."
+        }
+      ],
+      "tokens": 128
+    },
+    {
+      "name": "manage_community",
+      "description": "WEPPY community account, posts, game reward codes, comments and requested play participation.",
+      "propCount": 43,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Community action. For issues, infer request type and area from the existing conversation and observed errors; ask only w"
+        },
+        {
+          "name": "board",
+          "type": "string",
+          "required": false,
+          "desc": "board"
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "required": false,
+          "desc": "Optional compatibility hint. Omit for login_start so the user chooses Google or Roblox on the WEPPY website."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "desc": "locale"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "query"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "desc": "category"
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": false,
+          "desc": "state"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": "sort"
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "desc": "language"
+        },
+        {
+          "name": "postId",
+          "type": "string",
+          "required": false,
+          "desc": "postId"
+        },
+        {
+          "name": "commandId",
+          "type": "string",
+          "required": false,
+          "desc": "commandId"
+        },
+        {
+          "name": "gameUrl",
+          "type": "string",
+          "required": false,
+          "desc": "Public Roblox /games/{PlaceId} URL, inferred from known conversation or read-only Studio context when possible. Ask the "
+        },
+        {
+          "name": "candidateId",
+          "type": "string",
+          "required": false,
+          "desc": "candidateId"
+        },
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": false,
+          "desc": "filePath"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "desc": "title"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "desc": "body"
+        },
+        {
+          "name": "sourceLanguage",
+          "type": "string",
+          "required": false,
+          "desc": "sourceLanguage"
+        },
+        {
+          "name": "quoteAction",
+          "type": "string",
+          "required": false,
+          "desc": "quoteAction"
+        },
+        {
+          "name": "commentId",
+          "type": "string",
+          "required": false,
+          "desc": "commentId"
+        },
+        {
+          "name": "parentId",
+          "type": "string",
+          "required": false,
+          "desc": "parentId"
+        },
+        {
+          "name": "replyToId",
+          "type": "string",
+          "required": false,
+          "desc": "replyToId"
+        },
+        {
+          "name": "activityKind",
+          "type": "string",
+          "required": false,
+          "desc": "activityKind"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "desc": "page"
+        },
+        {
+          "name": "cursor",
+          "type": "integer",
+          "required": false,
+          "desc": "cursor"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "limit"
+        },
+        {
+          "name": "revision",
+          "type": "integer",
+          "required": false,
+          "desc": "revision"
+        },
+        {
+          "name": "expectedCost",
+          "type": "integer",
+          "required": false,
+          "desc": "expectedCost"
+        },
+        {
+          "name": "imageIds",
+          "type": "array",
+          "required": false,
+          "desc": "Image IDs"
+        },
+        {
+          "name": "expectedEvent",
+          "type": "object",
+          "required": false,
+          "desc": "Event ID and revision from the current quote. Omit when the quote has no event; the server receives explicit null."
+        },
+        {
+          "name": "attachmentId",
+          "type": "string",
+          "required": false,
+          "desc": "Issue attachment ID returned by attachment_upload."
+        },
+        {
+          "name": "attachmentIds",
+          "type": "array",
+          "required": false,
+          "desc": "Reviewed issue attachment IDs. Omit to preserve existing links; [] removes links. Feedback posts only."
+        },
+        {
+          "name": "support",
+          "type": "object",
+          "required": false,
+          "desc": "Reviewed issue fields matching category: bug uses steps/expected/actual; feature problem/desired; question install_metho"
+        },
+        {
+          "name": "clearSupport",
+          "type": "boolean",
+          "required": false,
+          "desc": "Explicitly remove structured issue metadata. Feedback only; cannot combine with support. Omit to preserve metadata."
+        },
+        {
+          "name": "openBrowser",
+          "type": "boolean",
+          "required": false,
+          "desc": "For login_start only: open the verified sign-in URL in the default browser (default true). Set false for manual or headl"
+        },
+        {
+          "name": "issuanceMethod",
+          "type": "string",
+          "required": false,
+          "desc": "Choose this only after asking the developer. Omit to show both methods, even if a developer menu already exists."
+        },
+        {
+          "name": "rewardMethod",
+          "type": "string",
+          "required": false,
+          "desc": "Reward redemption method. Use link for an official Roblox Share Link or code as a fallback. Conditional requirements: \"c"
+        },
+        {
+          "name": "rewardValue",
+          "type": "string",
+          "required": false,
+          "desc": "The Roblox Share Link or exact in-game code supplied by the developer. Never invent a value."
+        },
+        {
+          "name": "benefits",
+          "type": "array",
+          "required": false,
+          "desc": "Reward items, in display order. Each item may include a quantity."
+        },
+        {
+          "name": "conditions",
+          "type": "string",
+          "required": false,
+          "desc": "Optional redemption requirements, such as once per account."
+        },
+        {
+          "name": "codeLocation",
+          "type": "string",
+          "required": false,
+          "desc": "Actual in-game location where the player enters the code. Required for rewardMethod=code."
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "required": false,
+          "desc": "Optional end date as YYYY-MM-DD in Korea Standard Time."
+        },
+        {
+          "name": "rewardPreviewId",
+          "type": "string",
+          "required": false,
+          "desc": "The review ID returned by reward_preview for the identical post, command ID, account and confirmed Spark cost."
+        },
+        {
+          "name": "translations",
+          "type": "object",
+          "required": false,
+          "desc": "Optional author-reviewed translations keyed by locale. Supply sourceLanguage. Each regular post translation has title an"
+        }
+      ],
+      "tokens": 2623
+    },
+    {
+      "name": "manage_documents",
+      "description": "Read and save project-local Markdown documents, save optional HTML views, and link them in the WEPPY Dashboard. Works without Roblox Studio.",
+      "propCount": 14,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "list_documents: list project Markdown and HTML paths and return the current Dashboard link revision. HTML contents are n"
+        },
+        {
+          "name": "projectRoot",
+          "type": "string",
+          "required": false,
+          "desc": "Exact current project root returned by list_documents. Required as a project guard for writes and optional for reads."
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Project-relative Markdown path. Required by save_document. Omit in read_document to use the currently linked Markdown."
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "Which part of the Markdown to read. Defaults to full. Conditional requirements: \"section\" requires `heading`."
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "required": false,
+          "desc": "Outline heading ID or exact unique heading title. Required when mode is section."
+        },
+        {
+          "name": "markdown",
+          "type": "string",
+          "required": false,
+          "desc": "Complete Markdown source to save."
+        },
+        {
+          "name": "sourcePath",
+          "type": "string",
+          "required": false,
+          "desc": "Project-relative path to the Markdown source for the view."
+        },
+        {
+          "name": "sourceSha256",
+          "type": "string",
+          "required": false,
+          "desc": "SHA-256 of the Markdown bytes used to author the HTML view, returned by read_document."
+        },
+        {
+          "name": "htmlPath",
+          "type": "string",
+          "required": false,
+          "desc": "Project-relative HTML path. With list_documents, also returns the SHA-256 of this view. Omit for a Markdown-only link."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": false,
+          "desc": "Complete HTML view to save. The server records the source SHA-256 in the view."
+        },
+        {
+          "name": "expectedSha256",
+          "type": "string",
+          "required": false,
+          "desc": "Current file SHA-256, or \"new\" when creating a file. The save fails if the file has changed."
+        },
+        {
+          "name": "revision",
+          "type": "string",
+          "required": false,
+          "desc": "Current Dashboard document link revision returned by list_documents."
+        },
+        {
+          "name": "requestId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional save_document retry identifier. Reuse only for a retry of the same save with identical inputs."
+        },
+        {
+          "name": "relatedGameChange",
+          "type": "object",
+          "required": false,
+          "desc": "Link an explicitly identified related game session only. Do not infer a session from time or the active Place."
+        }
+      ],
+      "tokens": 705
+    },
+    {
+      "name": "system_info",
+      "description": "System info: ping, connection status, usage tier, and read-only Studio preflight diagnostics. [PRO] place info and services list.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "System action. Basic: ping (test connection, returns pong), connection (server/plugin connection info with session IDs),"
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "desc": "Optional message to echo back. Used by: ping."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 318
+    },
+    {
+      "name": "manage_studio",
+      "description": "Prepare Playtest values on Basic, and control Roblox Studio playtest lifecycle, automated test runs, runtime values, and editor view/rendering QA workflows on Pro.",
+      "propCount": 66,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Studio editor action. [BASIC]: playtest_prepare (read Place-scoped readiness, profiles, and last verified catalog), play"
+        },
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "required": false,
+          "desc": "Boolean value to set. Omit to toggle the current value.\nUsed by: toggle_ui_preview (optional).\n"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "Playtest mode. \"play\" = Play mode (F5, default), \"run\" = Run mode (F8). Used by: play_start, run_test."
+        },
+        {
+          "name": "script",
+          "type": "string",
+          "required": false,
+          "desc": "Luau test body for the explicit legacy opt-in executionKind=\"raw_luau\" path. It is injected into ServerScriptService.__M"
+        },
+        {
+          "name": "test_name",
+          "type": "string",
+          "required": false,
+          "desc": "Optional report display name for the automated playtest run. Used by: run_test."
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "desc": "Timeout in seconds for the automated playtest run. Default: 60. Maximum: 300. Used by: run_test."
+        },
+        {
+          "name": "testProfile",
+          "type": "object",
+          "required": false,
+          "desc": "Optional Player Emulator test profile patch. Used by: test_profile_set, play_start, test_session_start, run_test."
+        },
+        {
+          "name": "restoreAfterTest",
+          "type": "boolean",
+          "required": false,
+          "desc": "Restore the profile snapshot after the play session or automated test finishes. Defaults to true when testProfile is pro"
+        },
+        {
+          "name": "scenario",
+          "type": "object",
+          "required": false,
+          "desc": "Structured protocol v1 scenario. Defaults to one Play client. Set visualCapture.screenshot or visualCapture.video only w"
+        },
+        {
+          "name": "idempotencyKey",
+          "type": "string",
+          "required": false,
+          "desc": "Optional idempotency key scoped to the pinned Studio target and normalized scenario. Used by: test_session_start."
+        },
+        {
+          "name": "sessionId",
+          "type": "string",
+          "required": false,
+          "desc": "Structured test session identifier returned by test_session_start. Used by: test_session_status, test_session_stop."
+        },
+        {
+          "name": "controlProfileId",
+          "type": "string",
+          "required": false,
+          "desc": "Place-scoped Playtest Control Profile ID. Used by: play_start, test_session_start, playtest_prepare, playtest_profile_sa"
+        },
+        {
+          "name": "controlProfile",
+          "type": "object",
+          "required": false,
+          "desc": "Validated local Playtest value profile draft. New v3 controls use applyOnStart=false without a placeholder value until t"
+        },
+        {
+          "name": "profileOperation",
+          "type": "string",
+          "required": false,
+          "desc": "Local profile operation. create/update use controlProfile, delete uses controlProfileId, and copy uses source/destinatio"
+        },
+        {
+          "name": "sourceProfileId",
+          "type": "string",
+          "required": false,
+          "desc": "Source profile ID for an explicit copy. Used by: playtest_profile_save."
+        },
+        {
+          "name": "sourceRevision",
+          "type": "integer",
+          "required": false,
+          "desc": "Expected source profile revision for an explicit copy. Used by: playtest_profile_save."
+        },
+        {
+          "name": "sourcePlaceId",
+          "type": "number",
+          "required": false,
+          "desc": "Published source Place ID for an explicit profile copy. Used by: playtest_profile_save."
+        },
+        {
+          "name": "sourcePlaceName",
+          "type": "string",
+          "required": false,
+          "desc": "Unpublished source Place name in the current project for an explicit profile copy. Used by: playtest_profile_save."
+        },
+        {
+          "name": "destinationProfileId",
+          "type": "string",
+          "required": false,
+          "desc": "New destination profile ID for an explicit copy. Used by: playtest_profile_save."
+        },
+        {
+          "name": "destinationProfileName",
+          "type": "string",
+          "required": false,
+          "desc": "New destination profile name for an explicit copy. Used by: playtest_profile_save."
+        },
+        {
+          "name": "candidateSource",
+          "type": "string",
+          "required": false,
+          "desc": "Read candidates from the current Edit selection or a bounded Play runtime path. Used by: playtest_binding_candidates."
+        },
+        {
+          "name": "candidateTarget",
+          "type": "object",
+          "required": false,
+          "desc": "Server or client runtime role for a Play-only candidate query. Used by: playtest_binding_candidates."
+        },
+        {
+          "name": "candidatePath",
+          "type": "object",
+          "required": false,
+          "desc": "Bounded Play runtime path to inspect. Used by: playtest_binding_candidates."
+        },
+        {
+          "name": "maxResults",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum candidate fields to return. Used by: playtest_binding_candidates."
+        },
+        {
+          "name": "adapterOperation",
+          "type": "string",
+          "required": false,
+          "desc": "Reviewed managed adapter operation. Used by: playtest_adapter_plan."
+        },
+        {
+          "name": "adapterId",
+          "type": "string",
+          "required": false,
+          "desc": "Stable managed Test Adapter ID and ModuleScript name. Used by: playtest_adapter_plan."
+        },
+        {
+          "name": "adapterRegistrationId",
+          "type": "string",
+          "required": false,
+          "desc": "Stable Dashboard entry ID. Used by create, update, and remove_entry adapter plans."
+        },
+        {
+          "name": "adapterRegistrationLabel",
+          "type": "string",
+          "required": false,
+          "desc": "User-facing adapter value label. Used by create and update adapter plans."
+        },
+        {
+          "name": "adapterRegistrationGroup",
+          "type": "string",
+          "required": false,
+          "desc": "Dashboard group for the adapter value. Used by create and update adapter plans."
+        },
+        {
+          "name": "adapterRegistrationKind",
+          "type": "string",
+          "required": false,
+          "desc": "Observation or reversible control intent. Used by create and update adapter plans."
+        },
+        {
+          "name": "adapterValueType",
+          "type": "string",
+          "required": false,
+          "desc": "JSON-compatible adapter value type. Used by create and update adapter plans."
+        },
+        {
+          "name": "adapterModulePath",
+          "type": "object",
+          "required": false,
+          "desc": "Existing server-visible ModuleScript that owns the internal value. Used by create and update adapter plans."
+        },
+        {
+          "name": "adapterReadMethod",
+          "type": "string",
+          "required": false,
+          "desc": "Existing module getter name. Used by create and update adapter plans."
+        },
+        {
+          "name": "adapterWriteMethod",
+          "type": "string",
+          "required": false,
+          "desc": "Existing module setter name for a reversible control. Used by create and update adapter plans."
+        },
+        {
+          "name": "adapterMethodStyle",
+          "type": "string",
+          "required": false,
+          "desc": "Explicit dot or colon calling convention for the existing module API. Used by create and update adapter plans."
+        },
+        {
+          "name": "adapterStudioOnly",
+          "type": "boolean",
+          "required": false,
+          "desc": "Keep the managed Test Adapter unavailable outside Roblox Studio. Defaults to true and may be false only when the user ex"
+        },
+        {
+          "name": "adapterConstraints",
+          "type": "object",
+          "required": false,
+          "desc": "Optional numeric editor constraints. Used by create and update adapter plans."
+        },
+        {
+          "name": "adapterEnumValues",
+          "type": "array",
+          "required": false,
+          "desc": "Allowed enum values. Used by create and update adapter plans."
+        },
+        {
+          "name": "productionExclusionStrategy",
+          "type": "string",
+          "required": false,
+          "desc": "Optional artifact-hygiene strategy for excluding the adapter source even when studioOnly protection is enabled. Used by:"
+        },
+        {
+          "name": "productionExclusionReference",
+          "type": "string",
+          "required": false,
+          "desc": "Optional production project file or configured test Place reference for the exclusion strategy. Used by: playtest_adapte"
+        },
+        {
+          "name": "planToken",
+          "type": "string",
+          "required": false,
+          "desc": "Unexpired reviewed adapter plan token. Used by: playtest_adapter_apply."
+        },
+        {
+          "name": "expectedSourceHash",
+          "type": "string",
+          "required": false,
+          "desc": "Reviewed current source SHA-256 or absent sentinel. Used by: playtest_adapter_apply."
+        },
+        {
+          "name": "leaseId",
+          "type": "string",
+          "required": false,
+          "desc": "Active runtime control lease ID. Used by: playtest_control_get, playtest_control_apply, playtest_control_reset."
+        },
+        {
+          "name": "expectedRevision",
+          "type": "integer",
+          "required": false,
+          "desc": "Optimistic revision. For playtest_profile_save update/delete, pass the current stored profile revision. For playtest_con"
+        },
+        {
+          "name": "controlValues",
+          "type": "object",
+          "required": false,
+          "desc": "Binding ID to JSON-compatible requested value. Used by: playtest_control_apply."
+        },
+        {
+          "name": "actionId",
+          "type": "string",
+          "required": false,
+          "desc": "Stable Action ID from the active Playtest profile. Used by: playtest_action_execute."
+        },
+        {
+          "name": "actionArguments",
+          "type": "object",
+          "required": false,
+          "desc": "Complete JSON-compatible arguments for this execution, including values from fixed Profile inputs. The Test Agent valida"
+        },
+        {
+          "name": "expectedProfileRevision",
+          "type": "integer",
+          "required": false,
+          "desc": "Expected stored profile revision. Used by: playtest_action_execute."
+        },
+        {
+          "name": "requestId",
+          "type": "string",
+          "required": false,
+          "desc": "Semantic idempotency identity for one Action click. Reusing it with the same input returns the same result; different in"
+        },
+        {
+          "name": "stepId",
+          "type": "string",
+          "required": false,
+          "desc": "ID of the active client await_input step."
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "required": false,
+          "desc": "Read-only Play query for the client pinned to the active await_input step. query_instance reads properties and attribute"
+        },
+        {
+          "name": "frameId",
+          "type": "string",
+          "required": false,
+          "desc": "Latest frame returned by test_session_frame, required for mouse input."
+        },
+        {
+          "name": "inputKind",
+          "type": "string",
+          "required": false,
+          "desc": "Virtual input sent to the active Play client."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": false,
+          "desc": "Horizontal pixel in the referenced image, measured from its left edge."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": false,
+          "desc": "Vertical pixel in the referenced image, measured from its top edge."
+        },
+        {
+          "name": "keyCode",
+          "type": "string",
+          "required": false,
+          "desc": "Roblox KeyCode name, for example W or Space."
+        },
+        {
+          "name": "inputText",
+          "type": "string",
+          "required": false,
+          "desc": "Text for the focused game TextBox."
+        },
+        {
+          "name": "stepCursor",
+          "type": "string",
+          "required": false,
+          "desc": "Optional opaque cursor returned by a previous status page. Used by: test_session_status."
+        },
+        {
+          "name": "stepLimit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum step evidence entries in one status page. Defaults to 20 and cannot exceed 50. Used by: test_session_status."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "desc": "Normalized locale identifier requested for the active Experience Language. Used by: experience_language_set."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this call to the active client for th"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 4078
+    },
+    {
+      "name": "batch_execute",
+      "description": "[PRO] Execute multiple commands in a single batch. Each command is an object with \"tool\" name and \"args\". Commands execute sequentially; optionally continue on error.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "commands",
+          "type": "array",
+          "required": true,
+          "desc": "Array of commands to execute sequentially. Each command specifies a tool name and its arguments."
+        },
+        {
+          "name": "stopOnError",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, stop executing remaining commands when one fails. Default: true."
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector for the entire batch. Per-item selectors inside commands[].args are rejected."
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector for the entire batch. Takes precedence over targetAlias and placeId."
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 284
+    },
+    {
+      "name": "execute_luau",
+      "description": "[PRO] Execute arbitrary Luau code in Roblox Studio sandbox. Blocked services: HttpService, DataStoreService, MessagingService. Cannot access CoreGui/CorePackages.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "contextId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional execution context identifier. Used to continue an existing context for mutating actions."
+        },
+        {
+          "name": "contextSummary",
+          "type": "object",
+          "required": false,
+          "desc": "Optional structured execution context attached to this tool call."
+        },
+        {
+          "name": "replayMetadata",
+          "type": "object",
+          "required": false,
+          "desc": "Optional replay-ready metadata attached to this tool call."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "desc": "Luau source code to execute. The code runs in a sandboxed environment with access to game services (except blocked ones)"
+        },
+        {
+          "name": "placeId",
+          "type": "number",
+          "required": false,
+          "desc": "Optional Studio target selector. When multiple Studio clients are connected, route this Luau execution to the active cli"
+        },
+        {
+          "name": "clientId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the exact connected WEPPY Plugin client. Takes precedence over targ"
+        },
+        {
+          "name": "targetAlias",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Studio target selector. Routes this call to the connected WEPPY Studio target alias shown in Dashboard/Plugin, "
+        }
+      ],
+      "tokens": 492
+    }
+  ],
+  "schema_bytes": 153151,
+  "exact_tokens": 33552,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 605,
+  "slug": "hope1026--weppy-roblox-mcp",
+  "probed_at": "2026-12-12T10:11:18.309Z",
+  "first_probed_at": "2026-12-12T10:11:18.309Z",
+  "probe_count": 1,
+  "approx_tokens": 33552,
+  "notes": "27 个工具、33,552 token（单工具 1,243）—— 今天 token 最贵的一个，也是全站单工具单价最高的几个之一。和 agent-passport-system 正好相反：工具数只有它的 1/6，token 却更多。21 个工具就吃掉 200K 的 16.8%，装在常驻配置里要慎重。",
+  "notes_en": "27 tools at 33,552 tokens (1,243 each) — the priciest of today and among the highest per-tool costs on the site. The exact inverse of agent-passport-system: a sixth of the tools but more tokens. 27 tools eat 16.8% of a 200K window, so think twice before keeping it resident."
+}
