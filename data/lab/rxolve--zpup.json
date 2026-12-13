@@ -1,0 +1,236 @@
+{
+  "repo": "rxolve/zpup",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 6,
+  "real_tool_names": [
+    "get_reference",
+    "check_scene",
+    "get_scene",
+    "render_scene",
+    "render_spin",
+    "render_sprites"
+  ],
+  "real_tool_details": [
+    {
+      "name": "get_reference",
+      "description": "Returns the reference for writing a Zpup scene: the scene format, every shape and its options, conventions for axes and angles, and common mistakes. Read it once before writing a scene.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 96
+    },
+    {
+      "name": "check_scene",
+      "description": "Checks a scene without drawing it. Returns every error with its path and how to fix it, and warnings for things that are valid but probably not intended (angles in radians, shapes outside the image, shapes of different colors passing through each other).",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "scene",
+          "type": "anyOf",
+          "required": false,
+          "desc": "The scene: an object with width, height and children (JSON text of the same is accepted). Call get_reference for the ful"
+        }
+      ],
+      "tokens": 193
+    },
+    {
+      "name": "get_scene",
+      "description": "Returns the scene the server remembers, as JSON: the last valid scene sent, with every change applied since. Use it to see the current indexes after several edits, or to keep the scene.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 98
+    },
+    {
+      "name": "render_scene",
+      "description": "Draws a small 3D scene as a flat SVG picture and returns a PNG of it to look at, the SVG text, and any warnings. An invalid scene draws nothing and returns every error with its path and how to fix it. Pass views to see the same scene from several angles in one call, which is the quickest way to find a shape that is in the wrong place. views and pose change only this picture: an angle or a pose set",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "scene",
+          "type": "anyOf",
+          "required": false,
+          "desc": "The scene: an object with width, height and children (JSON text of the same is accepted). Call get_reference for the ful"
+        },
+        {
+          "name": "changes",
+          "type": "array",
+          "required": false,
+          "desc": "Edits to the remembered scene (or to scene, when both are passed), applied in order, so that a small fix does not need t"
+        },
+        {
+          "name": "pose",
+          "type": "array",
+          "required": false,
+          "desc": "Changes to draw with but not to keep, in the form of changes: the picture shows the scene in this pose, and the remember"
+        },
+        {
+          "name": "views",
+          "type": "array",
+          "required": false,
+          "desc": "View angles to draw, each used in place of the scene's own rotate. Omit to draw the scene as written."
+        },
+        {
+          "name": "svg",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to send the SVG text back. Default true. Set false while iterating on the look to save space."
+        },
+        {
+          "name": "preview_size",
+          "type": "number",
+          "required": false,
+          "desc": "Longer side of the PNG in pixels. Default 512."
+        },
+        {
+          "name": "save_to",
+          "type": "string",
+          "required": false,
+          "desc": "Absolute path ending in .svg or .png to write the picture to. With several views, -1, -2 and so on are added to the name"
+        }
+      ],
+      "tokens": 1140
+    },
+    {
+      "name": "render_spin",
+      "description": "Makes an SVG that turns the scene forever about one axis, with no JavaScript in the file, so it plays inside an <img> tag or a README. Returns PNG stills at even steps of the turn, so you can see what the animation shows. These files are large (tens to hundreds of KB), so pass save_to; the SVG text comes back only when it is small.",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "scene",
+          "type": "anyOf",
+          "required": false,
+          "desc": "The scene: an object with width, height and children (JSON text of the same is accepted). Call get_reference for the ful"
+        },
+        {
+          "name": "changes",
+          "type": "array",
+          "required": false,
+          "desc": "Edits to the remembered scene (or to scene, when both are passed), applied in order and remembered. They are written as "
+        },
+        {
+          "name": "axis",
+          "type": "string",
+          "required": false,
+          "desc": "Which view angle turns. Default \"y\", a turntable."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds for one full turn. Default 8."
+        },
+        {
+          "name": "keyframes",
+          "type": "number",
+          "required": false,
+          "desc": "Angles computed exactly, 4 to 720. More is smoother and larger. Default 36."
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "preview_frames",
+          "type": "integer",
+          "required": false,
+          "desc": "How many stills to send back, at even steps of the turn. Default 4 (0, 90, 180 and 270 degrees). Their default size is 2"
+        },
+        {
+          "name": "preview_size",
+          "type": "number",
+          "required": false,
+          "desc": "Longer side of the PNG in pixels. Default 512."
+        },
+        {
+          "name": "save_to",
+          "type": "string",
+          "required": false,
+          "desc": "Absolute path ending in .svg to write the file to."
+        }
+      ],
+      "tokens": 565
+    },
+    {
+      "name": "render_sprites",
+      "description": "Draws one scene from every side, turned in equal steps about its vertical axis, and lays the pictures out as one transparent PNG sprite sheet for a game: the same object in 4, 8 or 16 directions, all from one scene, so they agree with each other. With poses it draws every direction in every pose, for a walk cycle: one row per direction, one column per pose. With save_to it also writes the frame li",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "scene",
+          "type": "anyOf",
+          "required": false,
+          "desc": "The scene: an object with width, height and children (JSON text of the same is accepted). Call get_reference for the ful"
+        },
+        {
+          "name": "changes",
+          "type": "array",
+          "required": false,
+          "desc": "Edits to the remembered scene (or to scene, when both are passed), applied in order and remembered. They are written as "
+        },
+        {
+          "name": "directions",
+          "type": "integer",
+          "required": false,
+          "desc": "How many directions to draw, at even steps of a full turn. Default 8."
+        },
+        {
+          "name": "cell_size",
+          "type": "number",
+          "required": false,
+          "desc": "Longer side of each cell in pixels. Default 128."
+        },
+        {
+          "name": "columns",
+          "type": "integer",
+          "required": false,
+          "desc": "Cells per row. Default: all directions in one row, up to 8. Not used with poses, where a row is one direction."
+        },
+        {
+          "name": "poses",
+          "type": "array",
+          "required": false,
+          "desc": "Poses of the scene, for a walk or any other motion: each pose is a list of changes, in the form of changes, applied to t"
+        },
+        {
+          "name": "fit",
+          "type": "boolean",
+          "required": false,
+          "desc": "Set to true to have the frame set for you: every cell shows the same part of the scene, enlarged so that the drawing fil"
+        },
+        {
+          "name": "preview_direction",
+          "type": "integer",
+          "required": false,
+          "desc": "A direction, counted from 0, to send back on its own as a second, larger picture: its poses in a row, to judge the motio"
+        },
+        {
+          "name": "save_to",
+          "type": "string",
+          "required": false,
+          "desc": "Absolute path ending in .png to write the sheet to. The frame list is written next to it with the same name ending in .j"
+        }
+      ],
+      "tokens": 1072
+    }
+  ],
+  "schema_bytes": 12981,
+  "exact_tokens": 3166,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 2452,
+  "slug": "rxolve--zpup",
+  "probed_at": "2026-12-13T10:09:12.203Z",
+  "first_probed_at": "2026-12-13T10:09:12.203Z",
+  "probe_count": 1,
+  "approx_tokens": 3166,
+  "notes": "6 个工具、3,166 token（单工具 528），中等价位的轻量档。冷启动 2,452ms。",
+  "notes_en": "6 tools at 3,166 tokens (528 each), mid-priced light tier. Cold start 2,452ms."
+}
