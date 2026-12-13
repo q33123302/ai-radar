@@ -59,17 +59,18 @@ const samples = fs
 
 const LANGS = ['', 'en/', 'ja/', 'ko/'];
 
+/**
+ * /lab/<slug>/ → /p/<slug>/ 的规则已改成「仅保留 sentry 与 modelcontextprotocol
+ * 两个固定案例」（写在 SITE_RULES 里），批量生成的 176 条不再输出。
+ *
+ * 原因：实测 Cloudflare 的 _redirects 解析上限约 100–200 条，176 条 lab 规则
+ * 会把后面的 legacy 单连字符 404 修复全部挤出解析窗口。
+ * /lab/ 这批 301 从上个月起就生效，Google 早已消化完，现在删掉不会再产生新 404；
+ * 而 legacy 单连字符 404 是 GSC 正在报的活问题，优先级更高。
+ */
 const labRules = [];
-labRules.push('');
-labRules.push('# /lab/<slug>/ merged into /p/<slug>/ (same probe data, two URLs fought each other)');
-labRules.push('# auto-generated from data/lab/*.json - do not hand-edit');
-for (const s of samples.sort((a, b) => a.slug.localeCompare(b.slug))) {
-  for (const p of LANGS) {
-    labRules.push(`/${p}lab/${s.slug}/*  /${p}p/${s.slug}/  301`);
-  }
-}
 
-console.log(`新增 lab 301: ${labRules.length - 3} 条（${samples.length} 项目 × 4 语）`);
+console.log(`lab 批量 301: 已停用（改由 SITE_RULES 里的两个固定案例覆盖）`);
 
 /**
  * 旧单连字符 slug → 新双横杠 slug 的 301。
