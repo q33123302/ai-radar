@@ -78,8 +78,15 @@ const canonical = cleanPath
         set:html={JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd]).replace(/<\//g, '<\\/')}
       />
     )}
-    <!-- pvuv.ai 访问统计：defer 加载，不阻塞渲染；与 dengwolai.com 同一套，站点独立 -->
-    <script defer src="https://www.pvuv.ai/f.js" data-site="FJcw7NFV" data-api="https://in.pvuv.ai"></script>
+    {/*
+      pvuv.ai 访问统计已移除（2026-12-13）。
+
+      原因：它在页面加载时向 in.pvuv.ai 发请求并追加 ?__pvhp=1 参数，
+      GSC 里已经收录了带脏参数的 URL（如 /ja/p/xxx/?__pvhp=1），
+      既浪费抓取预算又制造重复页。主站 dengwolai.com 也已去掉这套。
+      需要访问统计时改用 Cloudflare Web Analytics —— 它不带 URL 参数，
+      由 Cloudflare 在边缘注入，不会产生可被抓取的独立 URL。
+    */}
   </head>
   <body>
     <a class="skip" href="#main">{
