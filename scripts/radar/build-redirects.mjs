@@ -222,7 +222,25 @@ const dedupe = (lines) =>
     return true;
   });
 
-const out = dedupe([...headBlock, ...SITE_RULES, ...labRules, ...goneRules, ...legacyRules, ...rulesOnly, '']).join('\n');
+/**
+ * 顺序决定生死：Cloudflare 在约 300–400 行处就停止解析（实测 /lab/ 在 240
+ * 行的规则生效、/t/* 在 420 行的失效），所以越急的越靠前。
+ *
+ * 优先级：
+ *   1. 验证文件 + sitemap（必须 200，否则 GSC/百度直接报错）
+ *   2. legacy 单连字符 404（GSC 正在报的 22 个主要就是这类）
+ *   3. /t/* 已删路由
+ *   4. /lab/ → /p/ 合并（这些从上个月起就已生效，Google 早已消化）
+ */
+const out = dedupe([
+  ...headBlock,
+  ...SITE_RULES,
+  ...legacyRules,
+  ...goneRules,
+  ...labRules,
+  ...rulesOnly,
+  '',
+]).join('\n');
 fs.writeFileSync(REDIR, out, 'utf8');
 
 // ⑤ 验证
