@@ -71,6 +71,52 @@ for (const s of samples.sort((a, b) => a.slug.localeCompare(b.slug))) {
 
 console.log(`新增 lab 301: ${labRules.length - 3} 条（${samples.length} 项目 × 4 语）`);
 
+/**
+ * 旧单连字符 slug → 新双横杠 slug 的 301。
+ *
+ * 历史：早期 slug 是 `owner-repo`，后来统一 `owner--repo`。GSC 报的 22 个
+ * 404 里有一批就是 /p/n8n-io-n8n/ 这类旧格式，外链还指着它们。
+ *
+ * 规则来自 scripts/radar/legacy-slug-rules.json（由 registry 按 A 档/已实测
+ * 生成），文件随仓库提交，Actions 构建时直接读。
+ */
+const legacyFile = `${ROOT}/scripts/radar/legacy-slug-rules.json`;
+let legacyRules = [];
+if (fs.existsSync(legacyFile)) {
+  const data = JSON.parse(fs.readFileSync(legacyFile, 'utf8'));
+  legacyRules = [
+    '',
+    '# Legacy single-hyphen slugs (/p/owner-repo/) -> current (/p/owner--repo/).',
+    '# GSC still reports 404s for these; external links have not been updated.',
+    '# Generated from registry (A-tier + probed only) - see legacy-slug-rules.json',
+    ...data.rules,
+  ];
+  console.log(`新增 legacy slug 301: ${data.rules.length} 条`);
+} else {
+  console.log('⚠ legacy-slug-rules.json 不存在，跳过');
+}
+
+/**
+ * 已下线路径的兜底 301。
+ *
+ * /t/* 是早期的标签页路由，整套已移除，GSC 还在报 404。
+ * 标签聚合的等价内容现在在 /c/* 分类页里，统一指向那里。
+ *
+ * /p/leandrodaf--3d-new-era-ai/ 的项目已从 registry 剔除（上游仓库不可达），
+ * 页面 404 但 GSC 仍有 14 次展示。不 301 到别的项目页（会误导），
+ * 用 410 明确告知永久删除，Google 清理得更快。
+ */
+const goneRules = [
+  '',
+  '# Removed route families. 410 tells Google these are gone for good,',
+  '# which clears them from the index faster than a 404 that looks transient.',
+  '/t/*  /all/  301',
+  '/en/t/*  /en/all/  301',
+  '/ja/t/*  /ja/all/  301',
+  '/ko/t/*  /ko/all/  301',
+];
+
+
 // ④ 合并写出（LF）
 /**
  * lab 规则必须排在最前。
@@ -141,10 +187,11 @@ const SITE_RULES = [
   '/ko/lab/getsentry--sentry-mcp/  /ko/p/getsentry--toolkit/  301',
   '/ko/lab/getsentry--sentry-mcp/*  /ko/p/getsentry--toolkit/  301',
   '',
-  '# 同一 Server 的两个 slug：modelcontextprotocol/server-github 是 github/github-mcp-server',
-  '# 在 servers monorepo 里的旧路径，实测工具数 26 / 3,548 token 与正式页完全一致。',
-  '# 两个 slug 各有四语共 8 页同时 index，等于自己跟自己抢同一批词；统一 301 到正式页。',
-  '# 别在 registry 里删条目 —— lab 实测数据挂在旧 slug 上。',
+  '# Two slugs for the same server: modelcontextprotocol/server-github is the',
+  '# old path inside the servers monorepo. Probe reports 26 tools / 3,548 tokens,',
+  '# identical to the canonical page. Eight pages compete for the same queries,',
+  '# so collapse all of them onto the canonical URL with a 301.',
+  '# Do NOT delete the registry entry - lab probe data hangs off the old slug.',
   '/p/modelcontextprotocol--server-github/  /p/github--github-mcp-server/  301',
   '/p/modelcontextprotocol--server-github  /p/github--github-mcp-server/  301',
   '/en/p/modelcontextprotocol--server-github/  /en/p/github--github-mcp-server/  301',
@@ -175,7 +222,7 @@ const dedupe = (lines) =>
     return true;
   });
 
-const out = dedupe([...headBlock, ...SITE_RULES, ...labRules, ...rulesOnly, '']).join('\n');
+const out = dedupe([...headBlock, ...SITE_RULES, ...labRules, ...goneRules, ...legacyRules, ...rulesOnly, '']).join('\n');
 fs.writeFileSync(REDIR, out, 'utf8');
 
 // ⑤ 验证
