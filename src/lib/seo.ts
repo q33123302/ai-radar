@@ -308,7 +308,13 @@ export function projectSeo(
     return probed
       ? {
           title: `${short} 实测：${tools} 工具 / ${tokStr} Token`,
-          desc: `${short} 真机实测返回 ${tools} 个工具、常驻 ${tokStr} token（o200k_base）。附可复制 mcpServers JSON、Cursor / Claude Desktop / Codex 配置写法、完整工具清单与踩坑记录。`,
+          /*
+           * SERP 只显示约 155–160 个半角单位，超出的部分永远看不到。
+           * 原来这句 163 单位，尾巴「与踩坑记录」被 Google 截掉，等于白写。
+           * 现在压到约 145：「可复制 mcpServers JSON」+ 三个客户端名保留，
+           * 「完整工具清单」保留，删掉重复的「真机实测返回」和「配置写法」措辞。
+           */
+          desc: `${short} 实测 ${tools} 工具 / ${tokStr} token（o200k_base）。附 mcpServers JSON、Cursor / Claude / Codex 配置与完整工具清单。`,
         }
       : {
           title: `${short}${nameHasMcp ? '' : ' MCP'} 配置与安装${catSuffixZh}`,
@@ -320,7 +326,7 @@ export function projectSeo(
     return probed
       ? {
           title: `${short} 実測：${tools} ツール / ${tokStr} トークン`,
-          desc: `実測で ${tools} ツール、常駐 ${tokStr} トークン（o200k_base）。コピー可能な mcpServers 設定、Cursor / Claude Desktop / Codex の書き方、ツール一覧付き。`,
+          desc: `実測 ${tools} ツール / 常駐 ${tokStr} トークン（o200k_base）。mcpServers 設定、Cursor / Claude / Codex 対応、ツール一覧付き。`,
         }
       : {
           title: `${short}${nameHasMcp ? '' : ' — MCP'} 設定と導入手順${catSuffixJa}`,
@@ -332,7 +338,7 @@ export function projectSeo(
     return probed
       ? {
           title: `${short} 실측: ${tools}개 도구 / ${tokStr} 토큰`,
-          desc: `실측 ${tools}개 도구, 상주 ${tokStr} 토큰(o200k_base). 복사 가능한 mcpServers 설정, Cursor / Claude Desktop / Codex 작성법, 도구 목록 포함.`,
+          desc: `실측 ${tools}개 도구 / 상주 ${tokStr} 토큰(o200k_base). mcpServers 설정, Cursor / Claude / Codex 대응, 도구 목록 포함.`,
         }
       : {
           title: `${short}${nameHasMcp ? '' : ' MCP'} 설정 및 설치${catSuffixKo}`,
@@ -343,7 +349,7 @@ export function projectSeo(
   return probed
     ? {
         title: `${short} MCP: ${tools} ${tools === 1 ? 'Tool' : 'Tools'}, ${tokStr} Tokens`,
-        desc: `Measured live: ${short} exposes ${tools} ${tools === 1 ? 'tool' : 'tools'} and ${tokStr} resident tokens (o200k_base). Copy-ready mcpServers JSON with Cursor / Claude Desktop / Codex variants, full tool list, and gotchas.`,
+        desc: `Measured live: ${tools} ${tools === 1 ? 'tool' : 'tools'}, ${tokStr} tokens (o200k_base). Copy-ready mcpServers JSON for Cursor / Claude / Codex, plus the full tool list.`,
       }
     : {
         title: `${short}${nameHasMcp ? ':' : ' MCP:'} Setup & Config${catSuffixEn}`,
