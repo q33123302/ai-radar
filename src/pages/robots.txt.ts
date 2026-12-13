@@ -63,6 +63,12 @@ Disallow: /
 
 User-agent: CCBot
 Disallow: /
+
+# ── 脏参数 ──
+# 旧 pvuv.ai 统计脚本会给页面追加 ?__pvhp=1，GSC 已收录过这类 URL。
+# 脚本已删除，这条规则拦住历史残留与外部误链。
+Disallow: /*?__pvhp=
+Disallow: /*&__pvhp=
 `;
 
   return new Response(body, {
