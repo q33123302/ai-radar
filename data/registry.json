@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-13T15:18:41.028Z",
+  "generated_at": "2026-12-13T15:25:52.343Z",
   "counts": {
-    "total": 683,
-    "tier_a": 127,
+    "total": 685,
+    "tier_a": 130,
     "tier_b": 127,
-    "pending": 429
+    "pending": 428
   },
   "projects": [
     {
@@ -26,7 +26,7 @@
         "forks": 61844,
         "open_issues": 1199,
         "created_at": "2019-06-22T09:24:21Z",
-        "pushed_at": "2026-12-13T15:15:21Z",
+        "pushed_at": "2026-12-13T15:16:25Z",
         "archived": false,
         "fork": false
       },
@@ -432,7 +432,7 @@
         "size_kb": 68090
       },
       "metrics": {
-        "stars": 38589,
+        "stars": 38595,
         "forks": 2753,
         "open_issues": 18,
         "created_at": "2026-02-23T05:56:28Z",
@@ -680,9 +680,9 @@
       "metrics": {
         "stars": 27092,
         "forks": 1406,
-        "open_issues": 114,
+        "open_issues": 108,
         "created_at": "2026-06-30T04:32:45Z",
-        "pushed_at": "2026-12-13T15:10:56Z",
+        "pushed_at": "2026-12-13T15:18:44Z",
         "archived": false,
         "fork": false
       },
@@ -921,8 +921,8 @@
         "size_kb": 30819
       },
       "metrics": {
-        "stars": 22501,
-        "forks": 1751,
+        "stars": 22520,
+        "forks": 1752,
         "open_issues": 194,
         "created_at": "2026-12-02T18:09:07Z",
         "pushed_at": "2026-12-13T12:46:48Z",
@@ -1177,7 +1177,7 @@
         "size_kb": 381767
       },
       "metrics": {
-        "stars": 16468,
+        "stars": 16472,
         "forks": 1404,
         "open_issues": 51,
         "created_at": "2026-11-16T12:10:36Z",
@@ -1966,7 +1966,7 @@
         "size_kb": 113446
       },
       "metrics": {
-        "stars": 6841,
+        "stars": 6843,
         "forks": 594,
         "open_issues": 163,
         "created_at": "2024-01-10T12:25:00Z",
@@ -2614,14 +2614,14 @@
         "default_branch": "main",
         "license": null,
         "language": "TypeScript",
-        "size_kb": 45370
+        "size_kb": 45410
       },
       "metrics": {
         "stars": 5616,
         "forks": 484,
-        "open_issues": 51,
+        "open_issues": 49,
         "created_at": "2026-04-12T15:04:11Z",
-        "pushed_at": "2026-12-13T15:12:34Z",
+        "pushed_at": "2026-12-13T15:19:20Z",
         "archived": false,
         "fork": false
       },
@@ -2739,7 +2739,7 @@
         "size_kb": 833
       },
       "metrics": {
-        "stars": 5547,
+        "stars": 5549,
         "forks": 508,
         "open_issues": 22,
         "created_at": "2026-11-26T17:53:07Z",
@@ -3010,9 +3010,9 @@
       "metrics": {
         "stars": 5050,
         "forks": 236,
-        "open_issues": 238,
+        "open_issues": 239,
         "created_at": "2026-04-03T20:56:07Z",
-        "pushed_at": "2026-12-13T15:15:03Z",
+        "pushed_at": "2026-12-13T15:15:46Z",
         "archived": false,
         "fork": false
       },
@@ -3071,9 +3071,9 @@
       "metrics": {
         "stars": 4818,
         "forks": 458,
-        "open_issues": 254,
+        "open_issues": 256,
         "created_at": "2022-04-22T13:00:42Z",
-        "pushed_at": "2026-12-13T15:15:29Z",
+        "pushed_at": "2026-12-13T15:21:55Z",
         "archived": false,
         "fork": false
       },
@@ -5112,9 +5112,9 @@
       "metrics": {
         "stars": 2195,
         "forks": 280,
-        "open_issues": 90,
+        "open_issues": 88,
         "created_at": "2026-05-09T15:05:54Z",
-        "pushed_at": "2026-12-13T15:13:23Z",
+        "pushed_at": "2026-12-13T15:16:47Z",
         "archived": false,
         "fork": false
       },
@@ -5297,17 +5297,19 @@
         "forks": 38,
         "open_issues": 1,
         "created_at": "2026-10-01T11:33:59Z",
-        "pushed_at": "2026-12-13T14:55:02Z",
+        "pushed_at": "2026-12-13T15:22:04Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": false,
-        "score": 54,
-        "tier": "C",
+        "passed": true,
+        "score": 82,
+        "tier": "A",
         "reasons": [
+          "readme",
           "active",
-          "substance"
+          "substance",
+          "config"
         ]
       },
       "category": "other",
@@ -5321,18 +5323,34 @@
         "llm-security",
         "mcp-server"
       ],
-      "clients": [],
+      "clients": [
+        "cursor",
+        "cli"
+      ],
       "transport": [
-        "stdio"
+        "http"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
+        "runs_local": true,
+        "network_access": true,
         "needs_root": false
       },
       "install": {
-        "commands": [],
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx skills add wuyoscar/AISafetyHot"
+          },
+          {
+            "label": "npx",
+            "cmd": "npx skills update"
+          },
+          {
+            "label": "npx",
+            "cmd": "npx skills remove aisafety-hot aisafety-brief aisafety-paper-scout aisafety-watch"
+          }
+        ],
         "configs": []
       },
       "tool_count": null,
@@ -5453,9 +5471,9 @@
       "metrics": {
         "stars": 1845,
         "forks": 136,
-        "open_issues": 4,
+        "open_issues": 3,
         "created_at": "2026-03-28T08:08:49Z",
-        "pushed_at": "2026-12-13T15:03:45Z",
+        "pushed_at": "2026-12-13T15:21:42Z",
         "archived": false,
         "fork": false
       },
@@ -5678,14 +5696,14 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "Rust",
-        "size_kb": 166508
+        "size_kb": 166691
       },
       "metrics": {
         "stars": 1563,
         "forks": 372,
-        "open_issues": 38,
+        "open_issues": 29,
         "created_at": "2023-12-13T09:39:05Z",
-        "pushed_at": "2026-12-13T15:14:21Z",
+        "pushed_at": "2026-12-13T15:21:56Z",
         "archived": false,
         "fork": false
       },
@@ -6944,7 +6962,7 @@
         "forks": 226,
         "open_issues": 122,
         "created_at": "2026-07-31T09:53:01Z",
-        "pushed_at": "2026-12-13T14:57:10Z",
+        "pushed_at": "2026-12-13T15:20:21Z",
         "archived": false,
         "fork": false
       },
@@ -9045,9 +9063,9 @@
       "metrics": {
         "stars": 592,
         "forks": 36,
-        "open_issues": 19,
+        "open_issues": 20,
         "created_at": "2025-11-12T15:09:11Z",
-        "pushed_at": "2026-12-13T14:54:07Z",
+        "pushed_at": "2026-12-13T15:17:09Z",
         "archived": false,
         "fork": false
       },
@@ -9366,7 +9384,7 @@
         "size_kb": 46412
       },
       "metrics": {
-        "stars": 567,
+        "stars": 568,
         "forks": 248,
         "open_issues": 51,
         "created_at": "2026-11-21T15:59:34Z",
@@ -9411,6 +9429,67 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-05",
+      "last_seen": "2026-12-13"
+    },
+    {
+      "id": 1485631751,
+      "slug": "mingzi206-gh--gembridge",
+      "kind": "ai-tool",
+      "repo": {
+        "full_name": "mingzi206-gh/GemBridge",
+        "html_url": "https://github.com/mingzi206-gh/GemBridge",
+        "homepage": "https://pypi.org/project/gembridge/",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "Python",
+        "size_kb": 8650
+      },
+      "metrics": {
+        "stars": 567,
+        "forks": 60,
+        "open_issues": 3,
+        "created_at": "2026-12-06T10:15:39Z",
+        "pushed_at": "2026-12-13T10:29:32Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": false,
+        "score": 52,
+        "tier": "C",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "data",
+      "tags": [
+        "ai-agents",
+        "antigravity",
+        "developer-tools",
+        "gemini",
+        "mcp",
+        "oauth2",
+        "sqlite",
+        "tailscale"
+      ],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-09",
       "last_seen": "2026-12-13"
     },
     {
@@ -9471,67 +9550,6 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-13"
-    },
-    {
-      "id": 1485631751,
-      "slug": "mingzi206-gh--gembridge",
-      "kind": "ai-tool",
-      "repo": {
-        "full_name": "mingzi206-gh/GemBridge",
-        "html_url": "https://github.com/mingzi206-gh/GemBridge",
-        "homepage": "https://pypi.org/project/gembridge/",
-        "default_branch": "main",
-        "license": "MIT",
-        "language": "Python",
-        "size_kb": 8650
-      },
-      "metrics": {
-        "stars": 566,
-        "forks": 60,
-        "open_issues": 3,
-        "created_at": "2026-12-06T10:15:39Z",
-        "pushed_at": "2026-12-13T10:29:32Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 52,
-        "tier": "C",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "data",
-      "tags": [
-        "ai-agents",
-        "antigravity",
-        "developer-tools",
-        "gemini",
-        "mcp",
-        "oauth2",
-        "sqlite",
-        "tailscale"
-      ],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-09",
       "last_seen": "2026-12-13"
     },
     {
@@ -10358,9 +10376,9 @@
       "metrics": {
         "stars": 458,
         "forks": 59,
-        "open_issues": 39,
+        "open_issues": 38,
         "created_at": "2026-06-04T07:45:17Z",
-        "pushed_at": "2026-12-13T14:56:24Z",
+        "pushed_at": "2026-12-13T15:21:19Z",
         "archived": false,
         "fork": false
       },
@@ -10696,7 +10714,7 @@
         "forks": 135,
         "open_issues": 94,
         "created_at": "2016-10-13T13:29:22Z",
-        "pushed_at": "2026-12-13T15:14:06Z",
+        "pushed_at": "2026-12-13T15:18:02Z",
         "archived": false,
         "fork": false
       },
@@ -11308,9 +11326,9 @@
       "metrics": {
         "stars": 361,
         "forks": 198,
-        "open_issues": 2,
+        "open_issues": 3,
         "created_at": "2026-11-07T11:54:33Z",
-        "pushed_at": "2026-12-13T15:03:07Z",
+        "pushed_at": "2026-12-13T15:21:13Z",
         "archived": false,
         "fork": false
       },
@@ -12078,11 +12096,11 @@
         "size_kb": 235821
       },
       "metrics": {
-        "stars": 318,
+        "stars": 319,
         "forks": 74,
-        "open_issues": 176,
+        "open_issues": 177,
         "created_at": "2026-10-08T12:50:03Z",
-        "pushed_at": "2026-12-13T15:14:19Z",
+        "pushed_at": "2026-12-13T15:22:07Z",
         "archived": false,
         "fork": false
       },
@@ -12369,7 +12387,7 @@
         "forks": 36,
         "open_issues": 1,
         "created_at": "2026-02-02T08:11:47Z",
-        "pushed_at": "2026-12-13T15:02:30Z",
+        "pushed_at": "2026-12-13T15:16:14Z",
         "archived": false,
         "fork": false
       },
@@ -13644,7 +13662,7 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
-        "size_kb": 11427
+        "size_kb": 11482
       },
       "metrics": {
         "stars": 229,
@@ -13772,7 +13790,7 @@
         "forks": 26,
         "open_issues": 0,
         "created_at": "2026-11-26T06:30:05Z",
-        "pushed_at": "2026-12-13T14:44:08Z",
+        "pushed_at": "2026-12-13T15:17:35Z",
         "archived": false,
         "fork": false
       },
@@ -14015,7 +14033,7 @@
         "forks": 27,
         "open_issues": 1,
         "created_at": "2026-12-03T04:12:36Z",
-        "pushed_at": "2026-12-13T15:11:50Z",
+        "pushed_at": "2026-12-13T15:20:36Z",
         "archived": false,
         "fork": false
       },
@@ -15346,7 +15364,7 @@
         "forks": 15,
         "open_issues": 7,
         "created_at": "2026-10-11T22:40:20Z",
-        "pushed_at": "2026-12-13T14:55:57Z",
+        "pushed_at": "2026-12-13T15:16:44Z",
         "archived": false,
         "fork": false
       },
@@ -15726,7 +15744,7 @@
         "size_kb": 31103
       },
       "metrics": {
-        "stars": 168,
+        "stars": 169,
         "forks": 2,
         "open_issues": 20,
         "created_at": "2026-12-07T09:34:39Z",
@@ -17185,9 +17203,9 @@
       "metrics": {
         "stars": 138,
         "forks": 32,
-        "open_issues": 128,
+        "open_issues": 130,
         "created_at": "2024-09-16T18:29:09Z",
-        "pushed_at": "2026-12-13T15:12:28Z",
+        "pushed_at": "2026-12-13T15:19:49Z",
         "archived": false,
         "fork": false
       },
@@ -18515,7 +18533,7 @@
         "forks": 9,
         "open_issues": 1,
         "created_at": "2026-06-16T18:04:40Z",
-        "pushed_at": "2026-12-13T15:15:32Z",
+        "pushed_at": "2026-12-13T15:20:39Z",
         "archived": false,
         "fork": false
       },
@@ -20742,6 +20760,67 @@
       "last_seen": "2026-12-13"
     },
     {
+      "id": 1490952445,
+      "slug": "future-agi--omega",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "future-agi/omega",
+        "html_url": "https://github.com/future-agi/omega",
+        "homepage": "https://futureagi.com",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "size_kb": 114651
+      },
+      "metrics": {
+        "stars": 93,
+        "forks": 13,
+        "open_issues": 32,
+        "created_at": "2026-12-10T07:24:56Z",
+        "pushed_at": "2026-12-13T15:03:59Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": false,
+        "score": 43,
+        "tier": "C",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "agent",
+      "tags": [
+        "agent-framework",
+        "ai-agents",
+        "autonomous-agents",
+        "mcp",
+        "multi-agent",
+        "open-source",
+        "python",
+        "typescript"
+      ],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13"
+    },
+    {
       "id": 1141522724,
       "slug": "mikkoparkkola--mcp-gateway",
       "kind": "mcp-server",
@@ -20825,67 +20904,6 @@
       "i18n_status": {},
       "first_seen": "2026-12-09",
       "last_seen": "2026-12-09"
-    },
-    {
-      "id": 1490952445,
-      "slug": "future-agi--omega",
-      "kind": "mcp-server",
-      "repo": {
-        "full_name": "future-agi/omega",
-        "html_url": "https://github.com/future-agi/omega",
-        "homepage": "https://futureagi.com",
-        "default_branch": "main",
-        "license": "Apache-2.0",
-        "language": "TypeScript",
-        "size_kb": 114651
-      },
-      "metrics": {
-        "stars": 92,
-        "forks": 13,
-        "open_issues": 32,
-        "created_at": "2026-12-10T07:24:56Z",
-        "pushed_at": "2026-12-13T15:03:59Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 43,
-        "tier": "C",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "agent",
-      "tags": [
-        "agent-framework",
-        "ai-agents",
-        "autonomous-agents",
-        "mcp",
-        "multi-agent",
-        "open-source",
-        "python",
-        "typescript"
-      ],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-13",
-      "last_seen": "2026-12-13"
     },
     {
       "id": 1102515745,
@@ -24741,7 +24759,7 @@
         "forks": 1,
         "open_issues": 2,
         "created_at": "2026-10-06T09:06:45Z",
-        "pushed_at": "2026-12-13T15:11:10Z",
+        "pushed_at": "2026-12-13T15:20:16Z",
         "archived": false,
         "fork": false
       },
@@ -26542,7 +26560,7 @@
       "metrics": {
         "stars": 47,
         "forks": 1,
-        "open_issues": 53,
+        "open_issues": 56,
         "created_at": "2026-12-02T21:16:18Z",
         "pushed_at": "2026-12-13T15:11:24Z",
         "archived": false,
@@ -28518,6 +28536,67 @@
       "last_seen": "2026-12-13"
     },
     {
+      "id": 1477489484,
+      "slug": "bruceyan1028--discovery-one",
+      "kind": "ai-tool",
+      "repo": {
+        "full_name": "bruceyan1028/discovery-one",
+        "html_url": "https://github.com/bruceyan1028/discovery-one",
+        "homepage": "https://bruceyan1028.github.io/discovery-one/",
+        "default_branch": "main",
+        "license": null,
+        "language": "Python",
+        "size_kb": 30641
+      },
+      "metrics": {
+        "stars": 41,
+        "forks": 0,
+        "open_issues": 0,
+        "created_at": "2026-11-30T07:04:37Z",
+        "pushed_at": "2026-12-13T05:43:21Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": false,
+        "score": 45,
+        "tier": "C",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "cloud",
+      "tags": [
+        "ai",
+        "ai-news",
+        "automation",
+        "content-curation",
+        "daily-digest",
+        "docker",
+        "email",
+        "fastapi"
+      ],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13"
+    },
+    {
       "id": 1105858162,
       "slug": "padmarajnidagundi--playwright-ai-agent-pom-mcp-server",
       "kind": "mcp-server",
@@ -28730,67 +28809,6 @@
       "i18n_status": {},
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-10"
-    },
-    {
-      "id": 1477489484,
-      "slug": "bruceyan1028--discovery-one",
-      "kind": "ai-tool",
-      "repo": {
-        "full_name": "bruceyan1028/discovery-one",
-        "html_url": "https://github.com/bruceyan1028/discovery-one",
-        "homepage": "https://bruceyan1028.github.io/discovery-one/",
-        "default_branch": "main",
-        "license": null,
-        "language": "Python",
-        "size_kb": 30641
-      },
-      "metrics": {
-        "stars": 40,
-        "forks": 0,
-        "open_issues": 0,
-        "created_at": "2026-11-30T07:04:37Z",
-        "pushed_at": "2026-12-13T05:43:21Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 45,
-        "tier": "C",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "cloud",
-      "tags": [
-        "ai",
-        "ai-news",
-        "automation",
-        "content-curation",
-        "daily-digest",
-        "docker",
-        "email",
-        "fastapi"
-      ],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-13",
-      "last_seen": "2026-12-13"
     },
     {
       "id": 1484064332,
@@ -35471,6 +35489,78 @@
       "last_seen": "2026-12-13"
     },
     {
+      "id": 1323303576,
+      "slug": "graphene-lab--agentbridge",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "Graphene-Lab/AgentBridge",
+        "html_url": "https://github.com/Graphene-Lab/AgentBridge",
+        "homepage": "https://graphenelab.it/AgentBridge/",
+        "default_branch": "master",
+        "license": "AGPL-3.0",
+        "language": "C#",
+        "size_kb": 197448
+      },
+      "metrics": {
+        "stars": 24,
+        "forks": 2,
+        "open_issues": 0,
+        "created_at": "2026-08-04T19:21:03Z",
+        "pushed_at": "2026-12-13T14:21:34Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 72,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "productivity",
+      "tags": [
+        "agent",
+        "ai",
+        "ai-office",
+        "assistant",
+        "automation",
+        "harness",
+        "mcp",
+        "mcp-server"
+      ],
+      "clients": [
+        "claude-desktop",
+        "vscode",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "docker",
+            "cmd": "docker run -d -p 127.0.0.1:5290:5290 -v agentbridge-data:/app/PersistentData ghcr.io/graphene-lab/agentbridge:latest"
+          }
+        ],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13"
+    },
+    {
       "id": 1176262184,
       "slug": "acedatacloud--seedancemcp",
       "kind": "mcp-server",
@@ -35904,7 +35994,7 @@
         "forks": 3,
         "open_issues": 11,
         "created_at": "2026-09-26T13:40:50Z",
-        "pushed_at": "2026-12-13T15:01:54Z",
+        "pushed_at": "2026-12-13T15:18:04Z",
         "archived": false,
         "fork": false
       },
@@ -39024,9 +39114,9 @@
       "metrics": {
         "stars": 15,
         "forks": 1,
-        "open_issues": 1,
+        "open_issues": 0,
         "created_at": "2026-12-06T17:21:43Z",
-        "pushed_at": "2026-12-13T15:07:52Z",
+        "pushed_at": "2026-12-13T15:18:13Z",
         "archived": false,
         "fork": false
       },
@@ -39850,7 +39940,7 @@
     {
       "id": 1460181598,
       "slug": "wimo-dev--turno",
-      "kind": "mcp-server",
+      "kind": "ai-tool",
       "repo": {
         "full_name": "wimo-dev/turno",
         "html_url": "https://github.com/wimo-dev/turno",
@@ -41884,14 +41974,12 @@
         "fork": false
       },
       "gate": {
-        "passed": true,
-        "score": 66,
-        "tier": "A",
+        "passed": false,
+        "score": 38,
+        "tier": "C",
         "reasons": [
-          "readme",
           "active",
-          "substance",
-          "config"
+          "substance"
         ]
       },
       "category": "media",
@@ -41905,34 +41993,18 @@
         "langgraph",
         "local-first"
       ],
-      "clients": [
-        "claude-desktop",
-        "cli"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": true,
-        "network_access": true,
+        "runs_local": null,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
-        "commands": [
-          {
-            "label": "claude",
-            "cmd": "claude mcp add -s user helmstudio -- \"$PWD/cli/bin/helm\" mcp"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose -f deploy/docker-compose.yml -f deploy/compose/fake.yml up -d --wait postgres"
-          },
-          {
-            "label": "docker",
-            "cmd": "docker compose -f deploy/docker-compose.yml -f deploy/compose/fake.yml  exec -T postgres sh /docker-entrypoint-initdb.d/init.sh"
-          }
-        ],
+        "commands": [],
         "configs": []
       },
       "tool_count": null,
@@ -42892,7 +42964,7 @@
         "forks": 2,
         "open_issues": 0,
         "created_at": "2026-12-08T19:09:17Z",
-        "pushed_at": "2026-12-13T15:15:27Z",
+        "pushed_at": "2026-12-13T15:20:06Z",
         "archived": false,
         "fork": false
       },
@@ -43313,7 +43385,7 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
-        "size_kb": 2181
+        "size_kb": 2261
       },
       "metrics": {
         "stars": 6,
@@ -44768,6 +44840,91 @@
       "last_seen": "2026-12-13"
     },
     {
+      "id": 1478920156,
+      "slug": "boooomkoko--boomflow-cadence-mcp",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "boooomkoko/boomflow-cadence-mcp",
+        "html_url": "https://github.com/boooomkoko/boomflow-cadence-mcp",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "Go",
+        "size_kb": 86
+      },
+      "metrics": {
+        "stars": 5,
+        "forks": 2,
+        "open_issues": 0,
+        "created_at": "2026-12-01T06:46:36Z",
+        "pushed_at": "2026-12-13T15:16:22Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 72,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "media",
+      "tags": [
+        "ai-agent",
+        "allegro",
+        "allegro-pcb",
+        "cadence",
+        "eda",
+        "hardware-engineering",
+        "mcp",
+        "mcp-server"
+      ],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "cline",
+        "windsurf",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "claude",
+            "cmd": "claude mcp add boomflow-cadence -- \"$env:LOCALAPPDATA\\boomflow-cadence-mcp\\bin\\boomflow-cadence-mcp.exe\" serve"
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"boomflow-cadence\": {\n      \"command\": \"C:\\\\Users\\\\<YourUser>\\\\AppData\\\\Local\\\\boomflow-cadence-mcp\\\\bin\\\\boomflow-cadence-mcp.exe\",\n      \"args\": [\n        \"serve\"\n      ]\n    }\n  }\n}"
+          },
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"boomflow-cadence\": {\n      \"command\": \"C:\\\\Users\\\\<YourUser>\\\\AppData\\\\Local\\\\boomflow-cadence-mcp\\\\bin\\\\boomflow-cadence-mcp.exe\",\n      \"args\": [\n        \"serve\",\n        \"--readonly\"\n      ]\n    }\n  }\n}"
+          }
+        ]
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13"
+    },
+    {
       "id": 1486545478,
       "slug": "mcpgrader--mcpgrader",
       "kind": "mcp-server",
@@ -45900,24 +46057,26 @@
         "default_branch": "main",
         "license": null,
         "language": "Python",
-        "size_kb": 6800
+        "size_kb": 7432
       },
       "metrics": {
         "stars": 3,
         "forks": 0,
         "open_issues": 0,
         "created_at": "2026-12-06T02:56:34Z",
-        "pushed_at": "2026-12-10T14:23:00Z",
+        "pushed_at": "2026-12-13T15:18:54Z",
         "archived": false,
         "fork": false
       },
       "gate": {
-        "passed": false,
-        "score": 35,
-        "tier": "C",
+        "passed": true,
+        "score": 63,
+        "tier": "A",
         "reasons": [
+          "readme",
           "active",
-          "substance"
+          "substance",
+          "config"
         ]
       },
       "category": "agent",
@@ -45929,24 +46088,32 @@
         "self-hosted",
         "workflow"
       ],
-      "clients": [],
+      "clients": [
+        "cursor",
+        "cli"
+      ],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
+        "runs_local": true,
+        "network_access": true,
         "needs_root": false
       },
       "install": {
-        "commands": [],
+        "commands": [
+          {
+            "label": "docker",
+            "cmd": "docker compose up -d"
+          }
+        ],
         "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-10",
-      "last_seen": "2026-12-10"
+      "last_seen": "2026-12-13"
     },
     {
       "id": 1485486043,
