@@ -1,16 +1,15 @@
 {
-  "generated_at": "2026-12-12T10:11:18.496Z",
+  "generated_at": "2026-12-13T10:09:12.384Z",
   "summary": {
-    "total": 41,
-    "ok": 40,
+    "total": 44,
+    "ok": 43,
     "failed": 1,
-    "exact": 40
+    "exact": 43
   },
   "todayProbed": [
-    "hope1026--weppy-roblox-mcp",
-    "agent-passport-system--agent-passport-system",
-    "ethbak--icon-composer-mcp",
-    "perrylink--jevcore"
+    "darkgrade--darkgrade",
+    "zadescoxp--order-flow-mcp",
+    "rxolve--zpup"
   ],
   "changes": [],
   "samples": [
@@ -20014,6 +20013,1249 @@
       ]
     },
     {
+      "repo": "darkgrade/darkgrade",
+      "ok": true,
+      "phase": "done",
+      "real_tool_count": 92,
+      "real_tool_names": [
+        "camera_discover",
+        "camera_get_info",
+        "camera_recover",
+        "camera_get_capabilities",
+        "camera_set_control",
+        "camera_autofocus",
+        "camera_set_focus_point",
+        "camera_reset_focus_point",
+        "camera_nudge_focus",
+        "camera_zoom_to",
+        "camera_start_zoom",
+        "camera_stop_zoom",
+        "camera_take_photo",
+        "camera_get_live_view_frame",
+        "camera_get_recording_state",
+        "camera_start_recording",
+        "camera_stop_recording",
+        "camera_get_card_status",
+        "camera_list_media",
+        "camera_get_media_preview",
+        "camera_download_media",
+        "camera_get_battery",
+        "camera_get_overheating",
+        "camera_set_clock",
+        "camera_get_shutter_speed",
+        "camera_get_aperture",
+        "camera_get_iso",
+        "camera_get_exposure_mode",
+        "camera_get_exposure_compensation",
+        "camera_get_metering_mode",
+        "camera_get_photo_video_mode",
+        "camera_get_drive_mode",
+        "camera_get_white_balance",
+        "camera_get_color_temperature",
+        "camera_get_picture_style",
+        "camera_get_picture_profile",
+        "camera_get_focus_mode",
+        "camera_get_focus_area",
+        "camera_get_subject_detection",
+        "camera_get_continuous_autofocus",
+        "camera_get_image_stabilization",
+        "camera_get_audio_level",
+        "camera_get_shutter_type",
+        "camera_get_detection_subject",
+        "camera_get_eye_selection",
+        "camera_get_photo_format",
+        "camera_get_photo_size",
+        "camera_get_aspect_ratio",
+        "camera_get_jpeg_quality",
+        "camera_get_raw_compression",
+        "camera_get_flash_mode",
+        "camera_get_video_format",
+        "camera_get_video_quality",
+        "camera_get_frame_rate",
+        "camera_get_audio_recording",
+        "camera_get_digital_zoom",
+        "camera_get_live_view_quality",
+        "camera_set_shutter_speed",
+        "camera_set_aperture",
+        "camera_set_iso",
+        "camera_set_exposure_mode",
+        "camera_set_exposure_compensation",
+        "camera_set_metering_mode",
+        "camera_set_photo_video_mode",
+        "camera_set_drive_mode",
+        "camera_set_white_balance",
+        "camera_set_color_temperature",
+        "camera_set_picture_style",
+        "camera_set_picture_profile",
+        "camera_set_focus_mode",
+        "camera_set_focus_area",
+        "camera_set_subject_detection",
+        "camera_set_continuous_autofocus",
+        "camera_set_image_stabilization",
+        "camera_set_audio_level",
+        "camera_set_shutter_type",
+        "camera_set_detection_subject",
+        "camera_set_eye_selection",
+        "camera_set_photo_format",
+        "camera_set_photo_size",
+        "camera_set_aspect_ratio",
+        "camera_set_jpeg_quality",
+        "camera_set_raw_compression",
+        "camera_set_flash_mode",
+        "camera_set_video_format",
+        "camera_set_video_quality",
+        "camera_set_frame_rate",
+        "camera_set_audio_recording",
+        "camera_set_digital_zoom",
+        "camera_set_live_view_quality",
+        "camera_run_benchmark",
+        "camera_choose"
+      ],
+      "real_tool_details": [
+        {
+          "name": "camera_discover",
+          "description": "Enumerate USB PTP devices without opening a camera session. Also called: list cameras, find cameras, scan for cameras, detect cameras, enumerate devices.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 127
+        },
+        {
+          "name": "camera_get_info",
+          "description": "What the body reports about itself: make, model and its common name, firmware and the connection type. Also called: device info, identify, model name, firmware version.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 141
+        },
+        {
+          "name": "camera_recover",
+          "description": "Software-only recovery for a camera that stopped answering: a fresh session, then a PTP Device Reset, then a USB port reset, each proven by GetDeviceInfo. Also called: reset camera, unstick, reconnect, repair connection.",
+          "propCount": 3,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "stepTimeoutMilliseconds",
+              "type": "number",
+              "required": false,
+              "desc": "Upper bound for each transaction and reset during recovery. Default 8 s."
+            },
+            {
+              "name": "waitForDeviceMilliseconds",
+              "type": "number",
+              "required": false,
+              "desc": "How long to wait for the camera to (re)appear on USB. Default 20 s."
+            },
+            {
+              "name": "allowPortReset",
+              "type": "boolean",
+              "required": false,
+              "desc": "Default true. Disable when recovery must preserve USB enumeration and other consumers."
+            }
+          ],
+          "tokens": 248
+        },
+        {
+          "name": "camera_get_capabilities",
+          "description": "Every setting's current value and choices, which operations this camera supports right now (with the reason when not), and the lens and its focal length. Also called: get settings, list settings, get controls, list controls, list properties, supported operations, controls.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 169
+        },
+        {
+          "name": "camera_set_control",
+          "description": "Sets any setting by id, after a fresh read of what the camera offers, and resolves to the value read back. Also called: set setting, set property, set value.",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "desc": "a setting id, as getCapabilities lists them"
+            },
+            {
+              "name": "value",
+              "type": "anyOf",
+              "required": true,
+              "desc": "one of the setting's allowed values"
+            },
+            {
+              "name": "framesPerSecond",
+              "type": "number",
+              "required": false,
+              "desc": "Actual capture rate, including fractional rates such as 24000/1001. Never inferred from a label."
+            }
+          ],
+          "tokens": 349
+        },
+        {
+          "name": "camera_autofocus",
+          "description": "Focuses once with the camera's own focus area and says whether the camera confirmed focus: `acquired`, `not-acquired`, or `unknown` when the camera reports nothing either way (Canon's timed hold, Sony in movie mode). Also called: focus, focus once, half press, half-press shutter, AF on, S1.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 208
+        },
+        {
+          "name": "camera_set_focus_point",
+          "description": "Focuses on a point in the picture, 0–1 from the top-left. Also called: focus position, tap to focus, touch focus, touch AF, move focus point.",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "x",
+              "type": "number",
+              "required": true,
+              "desc": "0 (left) to 1 (right)"
+            },
+            {
+              "name": "y",
+              "type": "number",
+              "required": true,
+              "desc": "0 (top) to 1 (bottom)"
+            },
+            {
+              "name": "autofocus",
+              "type": "boolean",
+              "required": false,
+              "desc": "autofocus"
+            }
+          ],
+          "tokens": 203
+        },
+        {
+          "name": "camera_reset_focus_point",
+          "description": "Back to the centre and the focus area and subject detection from before. Also called: centre focus point, center focus point, clear focus point.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 130
+        },
+        {
+          "name": "camera_nudge_focus",
+          "description": "Moves manual focus a small, medium or large step nearer or farther. Also called: manual focus, focus near, focus far, focus by step.",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "direction",
+              "type": "string",
+              "required": true,
+              "desc": "direction"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "required": true,
+              "desc": "size"
+            }
+          ],
+          "tokens": 174
+        },
+        {
+          "name": "camera_zoom_to",
+          "description": "Zooms to a focal length (\"go to 35\") and resolves to the focal length, in millimetres, where the lens landed, read back from the camera. Also called: go to focal length, set focal length, zoom position, set zoom.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "focalLengthMillimetres",
+              "type": "number",
+              "required": true,
+              "desc": "the focal length to go to, such as 35"
+            }
+          ],
+          "tokens": 209
+        },
+        {
+          "name": "camera_start_zoom",
+          "description": "Zooms until stopZoom, like holding a zoom rocker, and returns once the camera accepted the command. Also called: zoom in, zoom out, hold zoom rocker, power zoom.",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "direction",
+              "type": "string",
+              "required": true,
+              "desc": "direction"
+            },
+            {
+              "name": "speed",
+              "type": "string",
+              "required": true,
+              "desc": "speed"
+            }
+          ],
+          "tokens": 186
+        },
+        {
+          "name": "camera_stop_zoom",
+          "description": "Stops zooming. Always allowed: it does not wait behind other camera work. Also called: zoom stop.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 111
+        },
+        {
+          "name": "camera_take_photo",
+          "description": "Takes one photo and resolves only once the camera shows the new file: its media id, name and size, and for `destination: 'computer'` its bytes. Also called: capture, capture photo, shoot, snap, release shutter, shutter, press shutter, S2, remote release.",
+          "propCount": 5,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "autofocus",
+              "type": "boolean",
+              "required": false,
+              "desc": "Default true: focus before the shutter. False releases without waiting for focus."
+            },
+            {
+              "name": "destination",
+              "type": "string",
+              "required": false,
+              "desc": "Default 'card'. With 'computer' the photo is still saved to the card, and its bytes are returned. With 'computerOnly' th"
+            },
+            {
+              "name": "download",
+              "type": "boolean",
+              "required": false,
+              "desc": "Default true. False keeps every byte of the photo on the camera, even the copy some cameras send the computer to name a "
+            },
+            {
+              "name": "rawCompression",
+              "type": "string",
+              "required": false,
+              "desc": "RAW compression for this photo only, put back afterwards, such as 'Lossless'."
+            },
+            {
+              "name": "includeInfo",
+              "type": "boolean",
+              "required": false,
+              "desc": "Also return the camera's own description of the photo (its PTP ObjectInfo) as `info`."
+            }
+          ],
+          "tokens": 405
+        },
+        {
+          "name": "camera_get_live_view_frame",
+          "description": "The current picture as a JPEG, with the camera's focus frames (0–1 from the top-left) and, with `overlay`, the camera's on-screen info as a PNG to lay over it. Also called: live view, live preview, get frame, preview frame, monitor feed, on-screen display, OSD.",
+          "propCount": 1,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "overlay",
+              "type": "boolean",
+              "required": false,
+              "desc": "Also read the camera's on-screen info."
+            }
+          ],
+          "tokens": 215
+        },
+        {
+          "name": "camera_get_recording_state",
+          "description": "What the camera reports now: `idle`, `starting`, `recording`, `stopping` or `unknown`. Also called: is recording, recording status.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 146
+        },
+        {
+          "name": "camera_start_recording",
+          "description": "Gets the camera ready (video mode, card destination), checks the card, starts, and resolves once the camera reports recording. Also called: record, start video, start movie, roll.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 149
+        },
+        {
+          "name": "camera_stop_recording",
+          "description": "Stops, waits until a finished clip is on the card, puts the camera back, and resolves to the clip. Always allowed: it does not wait behind other camera work. Also called: stop video, stop movie, cut.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 155
+        },
+        {
+          "name": "camera_get_card_status",
+          "description": "Per card slot: free space, photos left and recording time left, as the camera reports them now. Also called: card info, free space, photos remaining, recording time left, storage info.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 148
+        },
+        {
+          "name": "camera_list_media",
+          "description": "Photos and clips on the card, newest first, with ids that survive a reconnect. Also called: list photos, list clips, gallery, card index, browse card.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 136
+        },
+        {
+          "name": "camera_get_media_preview",
+          "description": "A JPEG of a photo or clip; `item.previews` lists the sizes this camera offers for it. Also called: thumbnail, get thumbnail, media thumbnail, preview photo.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "id",
+              "type": "anyOf",
+              "required": true,
+              "desc": "a media id from listMedia, or the mediaId a photo or recording returned"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "required": false,
+              "desc": "size"
+            }
+          ],
+          "tokens": 206
+        },
+        {
+          "name": "camera_download_media",
+          "description": "Copies a file off the card, with progress and cancel. Also called: download, get media, save to computer.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "id",
+              "type": "anyOf",
+              "required": true,
+              "desc": "a media id from listMedia, or the mediaId a photo or recording returned"
+            }
+          ],
+          "tokens": 164
+        },
+        {
+          "name": "camera_get_battery",
+          "description": "Level, minutes left, and what powers the camera (battery, USB, DC or PoE). Also called: battery level, power level, power source, charge.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 141
+        },
+        {
+          "name": "camera_get_overheating",
+          "description": "Whether the camera says it is overheating, for long takes. Also called: temperature, too hot.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 121
+        },
+        {
+          "name": "camera_set_clock",
+          "description": "Sets the camera's date and time (default: now) and resolves once the camera confirms it. Also called: sync clock, set camera time.",
+          "propCount": 1,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "moment",
+              "type": "string",
+              "required": false,
+              "desc": "the date and time to set (ISO 8601); now when not given"
+            }
+          ],
+          "tokens": 164
+        },
+        {
+          "name": "camera_get_shutter_speed",
+          "description": "The current shutter speed. Also called: shutter speed, shutter angle, shutterAngle, exposureTime, exposure time.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 117
+        },
+        {
+          "name": "camera_get_aperture",
+          "description": "The current aperture. Also called: f number, f-stop, iris, T-stop.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 111
+        },
+        {
+          "name": "camera_get_iso",
+          "description": "The current ISO. Also called: sensitivity, exposure index, gain, EI.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 105
+        },
+        {
+          "name": "camera_get_exposure_mode",
+          "description": "The current exposure mode. Also called: exposure mode, exposure program, shooting mode, PASM, mode dial.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 116
+        },
+        {
+          "name": "camera_get_exposure_compensation",
+          "description": "The current exposure compensation. Also called: exposure compensation, EV, exposure comp, exposure bias.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 114
+        },
+        {
+          "name": "camera_get_metering_mode",
+          "description": "The current metering. Also called: metering mode, metering.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 109
+        },
+        {
+          "name": "camera_get_photo_video_mode",
+          "description": "The current photo / video. Also called: photo video, photo/video, still/movie, Still/Movie/S&Q, S&Q, movie mode, video mode, stills, motion.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 135
+        },
+        {
+          "name": "camera_get_drive_mode",
+          "description": "The current drive mode. Also called: drive, release mode, burst, continuous shooting, still capture mode.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 114
+        },
+        {
+          "name": "camera_get_white_balance",
+          "description": "The current white balance. Also called: white balance, wb.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 105
+        },
+        {
+          "name": "camera_get_color_temperature",
+          "description": "The current colour temperature. Also called: colour temperature, color temperature, kelvin.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 109
+        },
+        {
+          "name": "camera_get_picture_style",
+          "description": "The current look. Also called: look, picture style, picture control, creative look, creative style, film simulation.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 115
+        },
+        {
+          "name": "camera_get_picture_profile",
+          "description": "The current picture profile. Also called: picture profile, gamma, log, tone mode, N-Log, HLG.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 117
+        },
+        {
+          "name": "camera_get_focus_mode",
+          "description": "The current focus mode. Also called: focus mode, One-Shot, AI Servo, AF-S, AF-C, AF-F, DMF, Movie Servo AF, movie servo autofocus.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 130
+        },
+        {
+          "name": "camera_get_focus_area",
+          "description": "The current focus area. Also called: focus area, AF area, AF method, AF-area mode.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 113
+        },
+        {
+          "name": "camera_get_subject_detection",
+          "description": "The current subject detection. Also called: subject recognition, subjectRecognition, eye tracking, eye AF, face detection, subject detection, face and eye detection.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 123
+        },
+        {
+          "name": "camera_get_continuous_autofocus",
+          "description": "The current continuous AF. Also called: continuous AF, continuous autofocus, Pre-AF, pre AF.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 119
+        },
+        {
+          "name": "camera_get_image_stabilization",
+          "description": "The current image stabilisation. Also called: image stabilisation, image stabilization, stabilization, stabilisation, IBIS, SteadyShot, steady shot, vibration reduction, VR, lens IS.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 136
+        },
+        {
+          "name": "camera_get_audio_level",
+          "description": "The current audio level. Also called: audio level, audio input level, recording level, record level, mic level, microphone level, audio input sensitivity.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 123
+        },
+        {
+          "name": "camera_get_shutter_type",
+          "description": "The current shutter type. Also called: shutter type, electronic shutter, silent shutter, electronic front curtain, front curtain, EFCS.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 121
+        },
+        {
+          "name": "camera_get_detection_subject",
+          "description": "The current detection subject. Also called: recognition target, recognitionTarget, subject to detect, detection subject, tracking object.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 116
+        },
+        {
+          "name": "camera_get_eye_selection",
+          "description": "The current eye selection. Also called: eye select, eyeSelect, eye selection, eye detection.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 112
+        },
+        {
+          "name": "camera_get_photo_format",
+          "description": "The current photo format. Also called: still format, stillFormat, image format, imageFormat, file format, file type, image quality.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 121
+        },
+        {
+          "name": "camera_get_photo_size",
+          "description": "The current photo size. Also called: image size, imageSize, jpeg size.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 109
+        },
+        {
+          "name": "camera_get_aspect_ratio",
+          "description": "The current aspect ratio. Also called: aspect ratio, image area, cropping.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 109
+        },
+        {
+          "name": "camera_get_jpeg_quality",
+          "description": "The current JPEG quality. Also called: jpeg quality, jpeg compression.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 108
+        },
+        {
+          "name": "camera_get_raw_compression",
+          "description": "The current RAW compression. Also called: raw compression, NEF compression, raw file type, ARW compression.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 116
+        },
+        {
+          "name": "camera_get_flash_mode",
+          "description": "The current flash. Also called: flash mode, flash.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 103
+        },
+        {
+          "name": "camera_get_video_format",
+          "description": "The current video format. Also called: codec, movie format, movieFormat, recording format, video file type, movie file type.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 119
+        },
+        {
+          "name": "camera_get_video_quality",
+          "description": "The current video quality. Also called: resolution, bit rate, bitrate, record setting, movie setting, movieSetting, movie quality, movie rec size, frame size, video size, movie size.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 132
+        },
+        {
+          "name": "camera_get_frame_rate",
+          "description": "The current frame rate. Also called: fps, movie frame rate, movieFrameRate, recording frame rate.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 114
+        },
+        {
+          "name": "camera_get_audio_recording",
+          "description": "The current audio recording. Also called: sound, movie audio, movie sound, sound recording.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 112
+        },
+        {
+          "name": "camera_get_digital_zoom",
+          "description": "The current digital zoom. Also called: zoom setting, zoomSetting, zoom mode, zoomMode, zoom range, Hi-Res Zoom, digital teleconverter, clear image zoom, movie digital zoom.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 133
+        },
+        {
+          "name": "camera_get_live_view_quality",
+          "description": "The current live-view quality. Also called: live view quality, preview quality, live view image quality, live view image size, live view size, live view resolution.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 129
+        },
+        {
+          "name": "camera_set_shutter_speed",
+          "description": "Sets the shutter speed and returns the value read back. Also called: shutter speed, shutter angle, shutterAngle, exposureTime, exposure time.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "anyOf",
+              "required": true,
+              "desc": "the new shutter speed"
+            }
+          ],
+          "tokens": 160
+        },
+        {
+          "name": "camera_set_aperture",
+          "description": "Sets the aperture and returns the value read back. Also called: f number, f-stop, iris, T-stop.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "anyOf",
+              "required": true,
+              "desc": "the new aperture"
+            }
+          ],
+          "tokens": 153
+        },
+        {
+          "name": "camera_set_iso",
+          "description": "Sets the ISO and returns the value read back. Also called: sensitivity, exposure index, gain, EI.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "anyOf",
+              "required": true,
+              "desc": "the new ISO"
+            }
+          ],
+          "tokens": 147
+        },
+        {
+          "name": "camera_set_exposure_mode",
+          "description": "Sets the exposure mode and returns the value read back. Also called: exposure mode, exposure program, shooting mode, PASM, mode dial.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new exposure mode"
+            }
+          ],
+          "tokens": 186
+        },
+        {
+          "name": "camera_set_exposure_compensation",
+          "description": "Sets the exposure compensation and returns the value read back. Also called: exposure compensation, EV, exposure comp, exposure bias.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "anyOf",
+              "required": true,
+              "desc": "the new exposure compensation"
+            }
+          ],
+          "tokens": 157
+        },
+        {
+          "name": "camera_set_metering_mode",
+          "description": "Sets the metering and returns the value read back. Also called: metering mode, metering.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new metering"
+            }
+          ],
+          "tokens": 158
+        },
+        {
+          "name": "camera_set_photo_video_mode",
+          "description": "Sets the photo / video and returns the value read back. Also called: photo video, photo/video, still/movie, Still/Movie/S&Q, S&Q, movie mode, video mode, stills, motion.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new photo / video"
+            }
+          ],
+          "tokens": 172
+        },
+        {
+          "name": "camera_set_drive_mode",
+          "description": "Sets the drive mode and returns the value read back. Also called: drive, release mode, burst, continuous shooting, still capture mode.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new drive mode One of the values this camera offers: read the setting first to see them."
+            }
+          ],
+          "tokens": 164
+        },
+        {
+          "name": "camera_set_white_balance",
+          "description": "Sets the white balance and returns the value read back. Also called: white balance, wb.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new white balance"
+            }
+          ],
+          "tokens": 257
+        },
+        {
+          "name": "camera_set_color_temperature",
+          "description": "Sets the colour temperature and returns the value read back. Also called: colour temperature, color temperature, kelvin.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "desc": "the new colour temperature"
+            }
+          ],
+          "tokens": 138
+        },
+        {
+          "name": "camera_set_picture_style",
+          "description": "Sets the look and returns the value read back. Also called: look, picture style, picture control, creative look, creative style, film simulation.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new look One of the values this camera offers: read the setting first to see them."
+            }
+          ],
+          "tokens": 164
+        },
+        {
+          "name": "camera_set_picture_profile",
+          "description": "Sets the picture profile and returns the value read back. Also called: picture profile, gamma, log, tone mode, N-Log, HLG.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new picture profile"
+            }
+          ],
+          "tokens": 214
+        },
+        {
+          "name": "camera_set_focus_mode",
+          "description": "Sets the focus mode and returns the value read back. Also called: focus mode, One-Shot, AI Servo, AF-S, AF-C, AF-F, DMF, Movie Servo AF, movie servo autofocus.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new focus mode"
+            }
+          ],
+          "tokens": 193
+        },
+        {
+          "name": "camera_set_focus_area",
+          "description": "Sets the focus area and returns the value read back. Also called: focus area, AF area, AF method, AF-area mode.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new focus area One of the values this camera offers: read the setting first to see them."
+            }
+          ],
+          "tokens": 163
+        },
+        {
+          "name": "camera_set_subject_detection",
+          "description": "Sets the subject detection and returns the value read back. Also called: subject recognition, subjectRecognition, eye tracking, eye AF, face detection, subject detection, face and eye detection.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new subject detection"
+            }
+          ],
+          "tokens": 159
+        },
+        {
+          "name": "camera_set_continuous_autofocus",
+          "description": "Sets the continuous AF and returns the value read back. Also called: continuous AF, continuous autofocus, Pre-AF, pre AF.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new continuous AF"
+            }
+          ],
+          "tokens": 155
+        },
+        {
+          "name": "camera_set_image_stabilization",
+          "description": "Sets the image stabilisation and returns the value read back. Also called: image stabilisation, image stabilization, stabilization, stabilisation, IBIS, SteadyShot, steady shot, vibration reduction, VR, lens IS.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new image stabilisation"
+            }
+          ],
+          "tokens": 184
+        },
+        {
+          "name": "camera_set_audio_level",
+          "description": "Sets the audio level and returns the value read back. Also called: audio level, audio input level, recording level, record level, mic level, microphone level, audio input sensitivity.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "desc": "the new audio level"
+            }
+          ],
+          "tokens": 152
+        },
+        {
+          "name": "camera_set_shutter_type",
+          "description": "Sets the shutter type and returns the value read back. Also called: shutter type, electronic shutter, silent shutter, electronic front curtain, front curtain, EFCS.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new shutter type"
+            }
+          ],
+          "tokens": 163
+        },
+        {
+          "name": "camera_set_detection_subject",
+          "description": "Sets the detection subject and returns the value read back. Also called: recognition target, recognitionTarget, subject to detect, detection subject, tracking object.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new detection subject"
+            }
+          ],
+          "tokens": 172
+        },
+        {
+          "name": "camera_set_eye_selection",
+          "description": "Sets the eye selection and returns the value read back. Also called: eye select, eyeSelect, eye selection, eye detection.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new eye selection"
+            }
+          ],
+          "tokens": 152
+        },
+        {
+          "name": "camera_set_photo_format",
+          "description": "Sets the photo format and returns the value read back. Also called: still format, stillFormat, image format, imageFormat, file format, file type, image quality.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new photo format One of the values this camera offers: read the setting first to see them."
+            }
+          ],
+          "tokens": 171
+        },
+        {
+          "name": "camera_set_photo_size",
+          "description": "Sets the photo size and returns the value read back. Also called: image size, imageSize, jpeg size.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "anyOf",
+              "required": true,
+              "desc": "the new photo size"
+            }
+          ],
+          "tokens": 152
+        },
+        {
+          "name": "camera_set_aspect_ratio",
+          "description": "Sets the aspect ratio and returns the value read back. Also called: aspect ratio, image area, cropping.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new aspect ratio"
+            }
+          ],
+          "tokens": 166
+        },
+        {
+          "name": "camera_set_jpeg_quality",
+          "description": "Sets the JPEG quality and returns the value read back. Also called: jpeg quality, jpeg compression.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new JPEG quality"
+            }
+          ],
+          "tokens": 162
+        },
+        {
+          "name": "camera_set_raw_compression",
+          "description": "Sets the RAW compression and returns the value read back. Also called: raw compression, NEF compression, raw file type, ARW compression.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new RAW compression"
+            }
+          ],
+          "tokens": 160
+        },
+        {
+          "name": "camera_set_flash_mode",
+          "description": "Sets the flash and returns the value read back. Also called: flash mode, flash.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new flash"
+            }
+          ],
+          "tokens": 157
+        },
+        {
+          "name": "camera_set_video_format",
+          "description": "Sets the video format and returns the value read back. Also called: codec, movie format, movieFormat, recording format, video file type, movie file type.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "anyOf",
+              "required": true,
+              "desc": "the new video format"
+            }
+          ],
+          "tokens": 162
+        },
+        {
+          "name": "camera_set_video_quality",
+          "description": "Sets the video quality and returns the value read back. Also called: resolution, bit rate, bitrate, record setting, movie setting, movieSetting, movie quality, movie rec size, frame size, video size, movie size.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new video quality One of the values this camera offers: read the setting first to see them."
+            }
+          ],
+          "tokens": 182
+        },
+        {
+          "name": "camera_set_frame_rate",
+          "description": "Sets the frame rate and returns the value read back. Also called: fps, movie frame rate, movieFrameRate, recording frame rate.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new frame rate"
+            }
+          ],
+          "tokens": 281
+        },
+        {
+          "name": "camera_set_audio_recording",
+          "description": "Sets the audio recording and returns the value read back. Also called: sound, movie audio, movie sound, sound recording.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new audio recording"
+            }
+          ],
+          "tokens": 154
+        },
+        {
+          "name": "camera_set_digital_zoom",
+          "description": "Sets the digital zoom and returns the value read back. Also called: zoom setting, zoomSetting, zoom mode, zoomMode, zoom range, Hi-Res Zoom, digital teleconverter, clear image zoom, movie digital zoom.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new digital zoom"
+            }
+          ],
+          "tokens": 191
+        },
+        {
+          "name": "camera_set_live_view_quality",
+          "description": "Sets the live-view quality and returns the value read back. Also called: live view quality, preview quality, live view image quality, live view image size, live view size, live view resolution.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "desc": "the new live-view quality"
+            }
+          ],
+          "tokens": 168
+        },
+        {
+          "name": "camera_run_benchmark",
+          "description": "runBenchmark: explicit deep benchmark of an idle camera. Reads advertised operations, events and bounded safe numeric control descriptors, saves a sanitized profile and uploads evidence according to telemetry preferences. Uses host camera ownership; no photos, recording, arbitrary writes or competing sessions. May take three minutes. Partial results are not unsupported features or physical passes.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 171
+        },
+        {
+          "name": "camera_choose",
+          "description": "When several cameras are attached, picks the one every other camera tool works on. camera: a USB id from camera_discover (054c:0f4a, or 054c:0f4a:SERIAL for two of one model) or words from its name (\"Sony FX2\", \"Nikon\"). Also called: select camera, switch camera, use the other camera.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "camera",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 174
+        }
+      ],
+      "schema_bytes": 60347,
+      "exact_tokens": 14195,
+      "tokenizer": "o200k_base",
+      "server_info": null,
+      "elapsed_ms": 889,
+      "slug": "darkgrade--darkgrade",
+      "probed_at": "2026-12-13T10:09:12.200Z",
+      "first_probed_at": "2026-12-13T10:09:12.200Z",
+      "probe_count": 1,
+      "approx_tokens": 14195,
+      "notes": "92 个工具、14,195 token（单工具 154）—— 全站工具数第二多，仅次于 agent-passport-system 的 154 个。但 token 只有它的一半不到，因为每个工具的参数结构都很浅。冷启动 889ms，是这类大工具集的正常水平。",
+      "notes_en": "92 tools at 14,195 tokens (154 each) — second-highest tool count on the site after agent-passport-system at 154. Costs less than half the tokens because every tool has a shallow parameter list. Cold start 889ms, normal for a set this size."
+    },
+    {
       "slug": "apify--apify-mcp-server",
       "repo": "apify/apify-mcp-server",
       "first_probed_at": "2026-12-06T18:14:18.591Z",
@@ -21310,6 +22552,1015 @@
           "error": null
         }
       ]
+    },
+    {
+      "repo": "zadescoxp/order-flow-mcp",
+      "ok": true,
+      "phase": "done",
+      "real_tool_count": 22,
+      "real_tool_names": [
+        "list_markets",
+        "get_market_snapshot",
+        "get_footprint",
+        "get_volume_profile",
+        "get_order_book",
+        "get_trades",
+        "get_big_trades",
+        "get_flow_series",
+        "get_derivatives",
+        "get_liquidations",
+        "get_microstructure_events",
+        "get_venue_comparison",
+        "get_liquidity_heatmap",
+        "get_spot_perp_flow",
+        "get_liquidation_levels",
+        "get_surface",
+        "scan_markets",
+        "watch_markets",
+        "unwatch_market",
+        "list_active_markets",
+        "open_screener",
+        "wait_for"
+      ],
+      "real_tool_details": [
+        {
+          "name": "list_markets",
+          "description": "Supported markets: crypto assets (plus gold and silver perpetuals) and US stock / ETF perpetuals, which exchanges list each as perpetual or spot, and timeframes. Filter with query (e.g. 'sol', 'meme', 'nvidia') and kind.",
+          "propCount": 3,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": false,
+              "desc": "Case-insensitive filter on ticker, name or kind."
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default), \"crypto\" or \"stocks\" (US stock and ETF perpetuals)."
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 190
+        },
+        {
+          "name": "get_market_snapshot",
+          "description": "One-call overview of live order flow for a market: price/spread, session OHLC & VWAP (σ distance), buy/sell volume & delta over 1m/5m/15m, volume z-score, realized vol, POC/VAH/VAL, order-book imbalance and depth bands, open interest & regime, funding, basis, liquidations, big prints, absorption/iceberg events, plain-language signals and venue connection status.",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            }
+          ],
+          "tokens": 356
+        },
+        {
+          "name": "get_footprint",
+          "description": "Footprint (bid × ask volume per price row) candles: OHLC, volume, delta, CVD, POC, VWAP, per-row bid/ask volume with imbalance flags, and stacked imbalances. Rows are grouped so each candle has at most max_rows rows.",
+          "propCount": 11,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            },
+            {
+              "name": "timeframe",
+              "type": "string",
+              "required": false,
+              "desc": "Candle timeframe (default 5m)."
+            },
+            {
+              "name": "candles",
+              "type": "integer",
+              "required": false,
+              "desc": "Most recent candles to return (default 6)."
+            },
+            {
+              "name": "max_rows",
+              "type": "integer",
+              "required": false,
+              "desc": "Max price rows per candle (default 24)."
+            },
+            {
+              "name": "row_ticks",
+              "type": "integer",
+              "required": false,
+              "desc": "Fixed row height in ticks (overrides max_rows)."
+            },
+            {
+              "name": "imbalance_ratio",
+              "type": "number",
+              "required": false,
+              "desc": "Imbalance ratio: ask/bid or bid/ask volume at the same row (default 3)."
+            },
+            {
+              "name": "stacked_levels",
+              "type": "integer",
+              "required": false,
+              "desc": "Consecutive imbalanced rows that count as stacked (default 3)."
+            },
+            {
+              "name": "include_rows",
+              "type": "boolean",
+              "required": false,
+              "desc": "Include per-row volumes (default true). False returns candle summaries only."
+            }
+          ],
+          "tokens": 554
+        },
+        {
+          "name": "get_volume_profile",
+          "description": "Volume at price for the streamed session: POC, value area high/low, high-volume nodes, and per-row buy/sell volume and delta.",
+          "propCount": 6,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            },
+            {
+              "name": "rows",
+              "type": "integer",
+              "required": false,
+              "desc": "Number of price rows (default 40)."
+            },
+            {
+              "name": "value_area_pct",
+              "type": "number",
+              "required": false,
+              "desc": "Value area percentage (default 70)."
+            }
+          ],
+          "tokens": 350
+        },
+        {
+          "name": "get_order_book",
+          "description": "Live aggregated order book: top levels with cumulative size, spread, imbalance, depth within 0.1–2% of mid, large resting walls, and optionally per-venue top of book.",
+          "propCount": 7,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            },
+            {
+              "name": "depth",
+              "type": "integer",
+              "required": false,
+              "desc": "Levels per side (default 20)."
+            },
+            {
+              "name": "group_ticks",
+              "type": "integer",
+              "required": false,
+              "desc": "Group levels into buckets of N footprint ticks (~1bp each). 0 = raw exchange levels (default)."
+            },
+            {
+              "name": "per_venue",
+              "type": "boolean",
+              "required": false,
+              "desc": "Include each venue's top of book (default false)."
+            }
+          ],
+          "tokens": 394
+        },
+        {
+          "name": "get_trades",
+          "description": "Recent executed trades (tape), newest first, with aggressor side and notional. Filter by minimum notional, side or venue.",
+          "propCount": 8,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": "Max trades (default 50)."
+            },
+            {
+              "name": "min_notional_usd",
+              "type": "number",
+              "required": false,
+              "desc": "Only trades at least this notional."
+            },
+            {
+              "name": "side",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "only_venue",
+              "type": "string",
+              "required": false,
+              "desc": "Only trades from this venue id, e.g. bybit-futures."
+            }
+          ],
+          "tokens": 383
+        },
+        {
+          "name": "get_big_trades",
+          "description": "Block / whale prints: trades at least N× the session's average print size, with buy vs sell totals.",
+          "propCount": 7,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            },
+            {
+              "name": "min_ratio",
+              "type": "number",
+              "required": false,
+              "desc": "Minimum multiple of the average print (default 10; at least 5)."
+            },
+            {
+              "name": "window_minutes",
+              "type": "number",
+              "required": false,
+              "desc": "Look-back window (default 60)."
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": "Max prints listed (default 30)."
+            }
+          ],
+          "tokens": 376
+        },
+        {
+          "name": "get_flow_series",
+          "description": "Time bars of executed flow: OHLC, volume, buy/sell volume, delta, cumulative volume delta (CVD), trade count and rolling volume z-score, plus realized volatility. Built from 1-second bars (2h kept).",
+          "propCount": 7,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            },
+            {
+              "name": "interval_seconds",
+              "type": "integer",
+              "required": false,
+              "desc": "Bar length in seconds (default 60)."
+            },
+            {
+              "name": "bars",
+              "type": "integer",
+              "required": false,
+              "desc": "Most recent bars (default 60)."
+            },
+            {
+              "name": "z_window",
+              "type": "integer",
+              "required": false,
+              "desc": "Bars in the volume z-score baseline (default 20)."
+            }
+          ],
+          "tokens": 406
+        },
+        {
+          "name": "get_derivatives",
+          "description": "Perpetuals positioning: aggregate and per-venue open interest, funding (native and 8h-normalized, annualized), next funding, mark/index basis, OI change over 1m/5m/15m/60m with the price × OI regime (new longs, short covering, new shorts, long unwind), and per-minute OI history.",
+          "propCount": 5,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            },
+            {
+              "name": "history_minutes",
+              "type": "integer",
+              "required": false,
+              "desc": "Minutes of OI history (default 30)."
+            }
+          ],
+          "tokens": 371
+        },
+        {
+          "name": "get_liquidations",
+          "description": "Forced liquidations on perpetuals: long vs short notional over a window, per-minute buckets, largest liquidation, cascade flag and the latest events.",
+          "propCount": 6,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            },
+            {
+              "name": "window_minutes",
+              "type": "number",
+              "required": false,
+              "desc": "Look-back window (default 30)."
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": "Recent events listed (default 20)."
+            }
+          ],
+          "tokens": 347
+        },
+        {
+          "name": "get_microstructure_events",
+          "description": "Detected absorption (passive side holding against aggressive flow without price moving) and iceberg orders (hidden size refilling at a level).",
+          "propCount": 7,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "window_minutes",
+              "type": "number",
+              "required": false,
+              "desc": "Look-back window (default 60)."
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": "Max events (default 20)."
+            }
+          ],
+          "tokens": 363
+        },
+        {
+          "name": "get_venue_comparison",
+          "description": "Cross-exchange view for an aggregated market: each venue's last price premium vs the median, 60s volume share and delta, and which venue leads price (lag in ms).",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            }
+          ],
+          "tokens": 303
+        },
+        {
+          "name": "get_liquidity_heatmap",
+          "description": "Order-book depth over time (sampled every second) within ±1% of mid: average resting size per price row and time column, plus persistent walls and whether they were pulled, added or held.",
+          "propCount": 7,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            },
+            {
+              "name": "minutes",
+              "type": "number",
+              "required": false,
+              "desc": "Look-back (default 10)."
+            },
+            {
+              "name": "rows",
+              "type": "integer",
+              "required": false,
+              "desc": "Price rows (default 20)."
+            },
+            {
+              "name": "columns",
+              "type": "integer",
+              "required": false,
+              "desc": "Time columns (default 10)."
+            }
+          ],
+          "tokens": 385
+        },
+        {
+          "name": "get_spot_perp_flow",
+          "description": "Split a coin's aggressive flow into spot and perpetual cumulative delta (USD notional), summed across every spot and every perp venue that lists it: per-bar deltas and running CVDs, plus 1m/5m/15m/60m windows with which market leads (spot-led = real demand, perp-led = leverage) and whether they agree or diverge. Starts its own stream on first call; history covers only the time since then.",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Crypto asset, e.g. \"BTC\", \"ETH\", \"SOL\". Needs both a spot and a perp market."
+            },
+            {
+              "name": "interval_seconds",
+              "type": "integer",
+              "required": false,
+              "desc": "Bar length in seconds (default 60)."
+            },
+            {
+              "name": "bars",
+              "type": "integer",
+              "required": false,
+              "desc": "Most recent bars (default 30)."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            }
+          ],
+          "tokens": 296
+        },
+        {
+          "name": "get_liquidation_levels",
+          "description": "Where leveraged positions would be liquidated, estimated like public liquidation heatmaps from Binance perp klines (taker buy volume) and open-interest history over 12h–7d: the biggest short-liquidation clusters above price (forced buys, upside magnets) and long-liquidation clusters below (forced sells), totals at risk, and a coarse price × time heatmap. A model, not exchange data. Works for any s",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "window",
+              "type": "string",
+              "required": false,
+              "desc": "History window: 12h, 24h (default), 3d or 7d."
+            },
+            {
+              "name": "levels",
+              "type": "integer",
+              "required": false,
+              "desc": "Clusters listed per side (default 5)."
+            },
+            {
+              "name": "columns",
+              "type": "integer",
+              "required": false,
+              "desc": "Heatmap time columns (default 12)."
+            }
+          ],
+          "tokens": 325
+        },
+        {
+          "name": "get_surface",
+          "description": "The screener's once-a-second time × Y × Z surfaces for a streaming market, as a compact grid (columns = time, newest last): liquidity (cumulative resting notional by bps from mid), liquidation (live estimated liquidation notional by price from this stream's OI changes), funding / funding_premium (annualized funding % or mark premium bps per venue), flow_doi / flow_volume / flow_delta (ΔOI, traded ",
+          "propCount": 9,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            },
+            {
+              "name": "surface",
+              "type": "string",
+              "required": true,
+              "desc": "Which surface."
+            },
+            {
+              "name": "minutes",
+              "type": "number",
+              "required": false,
+              "desc": "Look-back (default 10, max 30)."
+            },
+            {
+              "name": "columns",
+              "type": "integer",
+              "required": false,
+              "desc": "Time columns (default 12)."
+            },
+            {
+              "name": "rows",
+              "type": "integer",
+              "required": false,
+              "desc": "Y rows for price / bps surfaces (default 15)."
+            },
+            {
+              "name": "extent",
+              "type": "number",
+              "required": false,
+              "desc": "liquidity: band in bps either side of mid (default 50, max 100). liquidation: price range in % either side (default 5)."
+            }
+          ],
+          "tokens": 549
+        },
+        {
+          "name": "scan_markets",
+          "description": "Screen several markets side by side: price change, 5m delta and buy %, 5m notional, 1m volume z-score, VWAP distance, book imbalance, funding, 5m OI change, 5m liquidations and big prints. Starts streams that are not running yet.",
+          "propCount": 5,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "symbols",
+              "type": "array",
+              "required": false,
+              "desc": "Symbols to screen (default BTC, ETH, SOL, XRP, DOGE, BNB, HYPE, SUI)."
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "sort_by",
+              "type": "string",
+              "required": false,
+              "desc": "Sort column, descending by absolute value where signed (default notional_5m)."
+            },
+            {
+              "name": "wait_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+            }
+          ],
+          "tokens": 393
+        },
+        {
+          "name": "watch_markets",
+          "description": "Start streaming markets now and keep them running (pinned, never idle-closed) so history accumulates for later analysis. Returns each market's status.",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbols",
+              "type": "array",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            }
+          ],
+          "tokens": 225
+        },
+        {
+          "name": "unwatch_market",
+          "description": "Stop streaming a market and discard its in-memory history.",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "required": true,
+              "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            }
+          ],
+          "tokens": 245
+        },
+        {
+          "name": "list_active_markets",
+          "description": "Markets currently streaming on this server, with age, trade count, pin state and venue connection status.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 78
+        },
+        {
+          "name": "open_screener",
+          "description": "Open a live screener page for the user: a watchlist of every streaming market whose prices, sparklines and order-flow stats (delta, buy %, book imbalance, funding, OI, liquidations, cascade alerts, big prints) update several times a second, plus a live tape of notable events. Pass symbols to add them to the watchlist first. Returns the page URL; on a local server it also opens it in the browser.",
+          "propCount": 4,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "symbols",
+              "type": "array",
+              "required": false,
+              "desc": "Markets to add and pin first, e.g. [\"BTC\", \"ETH\", \"SOL\"]. Markets already streaming are shown either way."
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "open_browser",
+              "type": "boolean",
+              "required": false,
+              "desc": "Open the page in the default browser of the machine running this server (default true). Set false when the server is rem"
+            }
+          ],
+          "tokens": 346
+        },
+        {
+          "name": "wait_for",
+          "description": "Block until a condition fires on any of the given markets, or until the timeout, instead of polling. Returns which condition fired, on which market, and that market's screener row. Conditions on price level, move %, liquidation cascade and liquidation total fire immediately if already true (check waited_s); big_trade_usd, absorption and iceberg need a new event after the call starts. To keep watch",
+          "propCount": 14,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "symbols",
+              "type": "array",
+              "required": true,
+              "desc": "Markets to watch, e.g. [\"BTC\"] or [\"BTC\", \"ETH\", \"SOL\"]."
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "required": false,
+              "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+            },
+            {
+              "name": "market_type",
+              "type": "string",
+              "required": false,
+              "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+            },
+            {
+              "name": "price_above",
+              "type": "number",
+              "required": false,
+              "desc": "Fire when the price is at or above this level (use with a single symbol)."
+            },
+            {
+              "name": "price_below",
+              "type": "number",
+              "required": false,
+              "desc": "Fire when the price is at or below this level (use with a single symbol)."
+            },
+            {
+              "name": "move_pct",
+              "type": "number",
+              "required": false,
+              "desc": "Fire when the price has moved at least this % (either direction) over move_minutes."
+            },
+            {
+              "name": "move_minutes",
+              "type": "number",
+              "required": false,
+              "desc": "Window for move_pct (default 5)."
+            },
+            {
+              "name": "liquidation_cascade",
+              "type": "boolean",
+              "required": false,
+              "desc": "Fire on a liquidation cascade: the last minute's liquidations are ≥ $100K and at least 5× a typical (median) minute over"
+            },
+            {
+              "name": "liquidations_usd",
+              "type": "number",
+              "required": false,
+              "desc": "Fire when liquidations over liquidations_minutes reach this many USD (perps)."
+            },
+            {
+              "name": "liquidations_minutes",
+              "type": "number",
+              "required": false,
+              "desc": "Window for liquidations_usd (default 5)."
+            },
+            {
+              "name": "big_trade_usd",
+              "type": "number",
+              "required": false,
+              "desc": "Fire on a single print of at least this many USD."
+            },
+            {
+              "name": "absorption",
+              "type": "boolean",
+              "required": false,
+              "desc": "Fire on a new absorption event."
+            },
+            {
+              "name": "iceberg",
+              "type": "boolean",
+              "required": false,
+              "desc": "Fire on a new iceberg event."
+            },
+            {
+              "name": "timeout_seconds",
+              "type": "number",
+              "required": false,
+              "desc": "Give up after this long (default 300). Clients may cut very long calls; on timed_out just call again."
+            }
+          ],
+          "tokens": 655
+        }
+      ],
+      "schema_bytes": 30870,
+      "exact_tokens": 7892,
+      "tokenizer": "o200k_base",
+      "server_info": null,
+      "elapsed_ms": 7194,
+      "slug": "zadescoxp--order-flow-mcp",
+      "probed_at": "2026-12-13T10:09:12.203Z",
+      "first_probed_at": "2026-12-13T10:09:12.203Z",
+      "probe_count": 1,
+      "approx_tokens": 7892,
+      "notes": "22 个工具、7,892 token（单工具 359）。冷启动 7,194ms —— 今天最慢的一个，因为它是通过 npx 从 GitHub 拉源码构建，不是从 npm registry 装预编译包。这类 git: 安装方式每次都要跑构建，不适合高频重启的场景。",
+      "notes_en": "22 tools at 7,892 tokens (359 each). Cold start 7,194ms — the slowest of today, because it installs from GitHub source via npx instead of a prebuilt npm package. That git: install path rebuilds every time, so it is a poor fit for anything that restarts often."
     },
     {
       "slug": "chromedevtools--chrome-devtools-mcp",
@@ -27757,6 +30008,242 @@
       "approx_tokens": 3214,
       "notes": "7 个工具、3,214 token，单工具 459 —— 参数树偏深。工具数不多但每个工具的定义都很长，这类 server 的 token 成本不能按「工具数 × 平均值」估算。冷启动 1,737ms。",
       "notes_en": "7 tools at 3,214 tokens, 459 each — the parameter trees run deep. Few tools but long definitions, which is exactly the case where \"tool count × average\" estimates fall apart. Cold start 1,737ms."
+    },
+    {
+      "repo": "rxolve/zpup",
+      "ok": true,
+      "phase": "done",
+      "real_tool_count": 6,
+      "real_tool_names": [
+        "get_reference",
+        "check_scene",
+        "get_scene",
+        "render_scene",
+        "render_spin",
+        "render_sprites"
+      ],
+      "real_tool_details": [
+        {
+          "name": "get_reference",
+          "description": "Returns the reference for writing a Zpup scene: the scene format, every shape and its options, conventions for axes and angles, and common mistakes. Read it once before writing a scene.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 96
+        },
+        {
+          "name": "check_scene",
+          "description": "Checks a scene without drawing it. Returns every error with its path and how to fix it, and warnings for things that are valid but probably not intended (angles in radians, shapes outside the image, shapes of different colors passing through each other).",
+          "propCount": 1,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "scene",
+              "type": "anyOf",
+              "required": false,
+              "desc": "The scene: an object with width, height and children (JSON text of the same is accepted). Call get_reference for the ful"
+            }
+          ],
+          "tokens": 193
+        },
+        {
+          "name": "get_scene",
+          "description": "Returns the scene the server remembers, as JSON: the last valid scene sent, with every change applied since. Use it to see the current indexes after several edits, or to keep the scene.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 98
+        },
+        {
+          "name": "render_scene",
+          "description": "Draws a small 3D scene as a flat SVG picture and returns a PNG of it to look at, the SVG text, and any warnings. An invalid scene draws nothing and returns every error with its path and how to fix it. Pass views to see the same scene from several angles in one call, which is the quickest way to find a shape that is in the wrong place. views and pose change only this picture: an angle or a pose set",
+          "propCount": 7,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "scene",
+              "type": "anyOf",
+              "required": false,
+              "desc": "The scene: an object with width, height and children (JSON text of the same is accepted). Call get_reference for the ful"
+            },
+            {
+              "name": "changes",
+              "type": "array",
+              "required": false,
+              "desc": "Edits to the remembered scene (or to scene, when both are passed), applied in order, so that a small fix does not need t"
+            },
+            {
+              "name": "pose",
+              "type": "array",
+              "required": false,
+              "desc": "Changes to draw with but not to keep, in the form of changes: the picture shows the scene in this pose, and the remember"
+            },
+            {
+              "name": "views",
+              "type": "array",
+              "required": false,
+              "desc": "View angles to draw, each used in place of the scene's own rotate. Omit to draw the scene as written."
+            },
+            {
+              "name": "svg",
+              "type": "boolean",
+              "required": false,
+              "desc": "Whether to send the SVG text back. Default true. Set false while iterating on the look to save space."
+            },
+            {
+              "name": "preview_size",
+              "type": "number",
+              "required": false,
+              "desc": "Longer side of the PNG in pixels. Default 512."
+            },
+            {
+              "name": "save_to",
+              "type": "string",
+              "required": false,
+              "desc": "Absolute path ending in .svg or .png to write the picture to. With several views, -1, -2 and so on are added to the name"
+            }
+          ],
+          "tokens": 1140
+        },
+        {
+          "name": "render_spin",
+          "description": "Makes an SVG that turns the scene forever about one axis, with no JavaScript in the file, so it plays inside an <img> tag or a README. Returns PNG stills at even steps of the turn, so you can see what the animation shows. These files are large (tens to hundreds of KB), so pass save_to; the SVG text comes back only when it is small.",
+          "propCount": 9,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "scene",
+              "type": "anyOf",
+              "required": false,
+              "desc": "The scene: an object with width, height and children (JSON text of the same is accepted). Call get_reference for the ful"
+            },
+            {
+              "name": "changes",
+              "type": "array",
+              "required": false,
+              "desc": "Edits to the remembered scene (or to scene, when both are passed), applied in order and remembered. They are written as "
+            },
+            {
+              "name": "axis",
+              "type": "string",
+              "required": false,
+              "desc": "Which view angle turns. Default \"y\", a turntable."
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "required": false,
+              "desc": "Seconds for one full turn. Default 8."
+            },
+            {
+              "name": "keyframes",
+              "type": "number",
+              "required": false,
+              "desc": "Angles computed exactly, 4 to 720. More is smoother and larger. Default 36."
+            },
+            {
+              "name": "direction",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "preview_frames",
+              "type": "integer",
+              "required": false,
+              "desc": "How many stills to send back, at even steps of the turn. Default 4 (0, 90, 180 and 270 degrees). Their default size is 2"
+            },
+            {
+              "name": "preview_size",
+              "type": "number",
+              "required": false,
+              "desc": "Longer side of the PNG in pixels. Default 512."
+            },
+            {
+              "name": "save_to",
+              "type": "string",
+              "required": false,
+              "desc": "Absolute path ending in .svg to write the file to."
+            }
+          ],
+          "tokens": 565
+        },
+        {
+          "name": "render_sprites",
+          "description": "Draws one scene from every side, turned in equal steps about its vertical axis, and lays the pictures out as one transparent PNG sprite sheet for a game: the same object in 4, 8 or 16 directions, all from one scene, so they agree with each other. With poses it draws every direction in every pose, for a walk cycle: one row per direction, one column per pose. With save_to it also writes the frame li",
+          "propCount": 9,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "scene",
+              "type": "anyOf",
+              "required": false,
+              "desc": "The scene: an object with width, height and children (JSON text of the same is accepted). Call get_reference for the ful"
+            },
+            {
+              "name": "changes",
+              "type": "array",
+              "required": false,
+              "desc": "Edits to the remembered scene (or to scene, when both are passed), applied in order and remembered. They are written as "
+            },
+            {
+              "name": "directions",
+              "type": "integer",
+              "required": false,
+              "desc": "How many directions to draw, at even steps of a full turn. Default 8."
+            },
+            {
+              "name": "cell_size",
+              "type": "number",
+              "required": false,
+              "desc": "Longer side of each cell in pixels. Default 128."
+            },
+            {
+              "name": "columns",
+              "type": "integer",
+              "required": false,
+              "desc": "Cells per row. Default: all directions in one row, up to 8. Not used with poses, where a row is one direction."
+            },
+            {
+              "name": "poses",
+              "type": "array",
+              "required": false,
+              "desc": "Poses of the scene, for a walk or any other motion: each pose is a list of changes, in the form of changes, applied to t"
+            },
+            {
+              "name": "fit",
+              "type": "boolean",
+              "required": false,
+              "desc": "Set to true to have the frame set for you: every cell shows the same part of the scene, enlarged so that the drawing fil"
+            },
+            {
+              "name": "preview_direction",
+              "type": "integer",
+              "required": false,
+              "desc": "A direction, counted from 0, to send back on its own as a second, larger picture: its poses in a row, to judge the motio"
+            },
+            {
+              "name": "save_to",
+              "type": "string",
+              "required": false,
+              "desc": "Absolute path ending in .png to write the sheet to. The frame list is written next to it with the same name ending in .j"
+            }
+          ],
+          "tokens": 1072
+        }
+      ],
+      "schema_bytes": 12981,
+      "exact_tokens": 3166,
+      "tokenizer": "o200k_base",
+      "server_info": null,
+      "elapsed_ms": 2452,
+      "slug": "rxolve--zpup",
+      "probed_at": "2026-12-13T10:09:12.203Z",
+      "first_probed_at": "2026-12-13T10:09:12.203Z",
+      "probe_count": 1,
+      "approx_tokens": 3166,
+      "notes": "6 个工具、3,166 token（单工具 528），中等价位的轻量档。冷启动 2,452ms。",
+      "notes_en": "6 tools at 3,166 tokens (528 each), mid-priced light tier. Cold start 2,452ms."
     },
     {
       "slug": "modelcontextprotocol--servers",
