@@ -236,8 +236,8 @@ const dedupe = (lines) =>
 const out = dedupe([
   ...headBlock,
   ...SITE_RULES,
-  ...legacyRules,
   ...goneRules,
+  ...legacyRules,
   ...labRules,
   ...rulesOnly,
   '',
