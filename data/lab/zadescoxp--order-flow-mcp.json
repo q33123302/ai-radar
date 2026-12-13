@@ -1,0 +1,1009 @@
+{
+  "repo": "zadescoxp/order-flow-mcp",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 22,
+  "real_tool_names": [
+    "list_markets",
+    "get_market_snapshot",
+    "get_footprint",
+    "get_volume_profile",
+    "get_order_book",
+    "get_trades",
+    "get_big_trades",
+    "get_flow_series",
+    "get_derivatives",
+    "get_liquidations",
+    "get_microstructure_events",
+    "get_venue_comparison",
+    "get_liquidity_heatmap",
+    "get_spot_perp_flow",
+    "get_liquidation_levels",
+    "get_surface",
+    "scan_markets",
+    "watch_markets",
+    "unwatch_market",
+    "list_active_markets",
+    "open_screener",
+    "wait_for"
+  ],
+  "real_tool_details": [
+    {
+      "name": "list_markets",
+      "description": "Supported markets: crypto assets (plus gold and silver perpetuals) and US stock / ETF perpetuals, which exchanges list each as perpetual or spot, and timeframes. Filter with query (e.g. 'sol', 'meme', 'nvidia') and kind.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Case-insensitive filter on ticker, name or kind."
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default), \"crypto\" or \"stocks\" (US stock and ETF perpetuals)."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 190
+    },
+    {
+      "name": "get_market_snapshot",
+      "description": "One-call overview of live order flow for a market: price/spread, session OHLC & VWAP (σ distance), buy/sell volume & delta over 1m/5m/15m, volume z-score, realized vol, POC/VAH/VAL, order-book imbalance and depth bands, open interest & regime, funding, basis, liquidations, big prints, absorption/iceberg events, plain-language signals and venue connection status.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        }
+      ],
+      "tokens": 356
+    },
+    {
+      "name": "get_footprint",
+      "description": "Footprint (bid × ask volume per price row) candles: OHLC, volume, delta, CVD, POC, VWAP, per-row bid/ask volume with imbalance flags, and stacked imbalances. Rows are grouped so each candle has at most max_rows rows.",
+      "propCount": 11,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        },
+        {
+          "name": "timeframe",
+          "type": "string",
+          "required": false,
+          "desc": "Candle timeframe (default 5m)."
+        },
+        {
+          "name": "candles",
+          "type": "integer",
+          "required": false,
+          "desc": "Most recent candles to return (default 6)."
+        },
+        {
+          "name": "max_rows",
+          "type": "integer",
+          "required": false,
+          "desc": "Max price rows per candle (default 24)."
+        },
+        {
+          "name": "row_ticks",
+          "type": "integer",
+          "required": false,
+          "desc": "Fixed row height in ticks (overrides max_rows)."
+        },
+        {
+          "name": "imbalance_ratio",
+          "type": "number",
+          "required": false,
+          "desc": "Imbalance ratio: ask/bid or bid/ask volume at the same row (default 3)."
+        },
+        {
+          "name": "stacked_levels",
+          "type": "integer",
+          "required": false,
+          "desc": "Consecutive imbalanced rows that count as stacked (default 3)."
+        },
+        {
+          "name": "include_rows",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include per-row volumes (default true). False returns candle summaries only."
+        }
+      ],
+      "tokens": 554
+    },
+    {
+      "name": "get_volume_profile",
+      "description": "Volume at price for the streamed session: POC, value area high/low, high-volume nodes, and per-row buy/sell volume and delta.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        },
+        {
+          "name": "rows",
+          "type": "integer",
+          "required": false,
+          "desc": "Number of price rows (default 40)."
+        },
+        {
+          "name": "value_area_pct",
+          "type": "number",
+          "required": false,
+          "desc": "Value area percentage (default 70)."
+        }
+      ],
+      "tokens": 350
+    },
+    {
+      "name": "get_order_book",
+      "description": "Live aggregated order book: top levels with cumulative size, spread, imbalance, depth within 0.1–2% of mid, large resting walls, and optionally per-venue top of book.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        },
+        {
+          "name": "depth",
+          "type": "integer",
+          "required": false,
+          "desc": "Levels per side (default 20)."
+        },
+        {
+          "name": "group_ticks",
+          "type": "integer",
+          "required": false,
+          "desc": "Group levels into buckets of N footprint ticks (~1bp each). 0 = raw exchange levels (default)."
+        },
+        {
+          "name": "per_venue",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include each venue's top of book (default false)."
+        }
+      ],
+      "tokens": 394
+    },
+    {
+      "name": "get_trades",
+      "description": "Recent executed trades (tape), newest first, with aggressor side and notional. Filter by minimum notional, side or venue.",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Max trades (default 50)."
+        },
+        {
+          "name": "min_notional_usd",
+          "type": "number",
+          "required": false,
+          "desc": "Only trades at least this notional."
+        },
+        {
+          "name": "side",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "only_venue",
+          "type": "string",
+          "required": false,
+          "desc": "Only trades from this venue id, e.g. bybit-futures."
+        }
+      ],
+      "tokens": 383
+    },
+    {
+      "name": "get_big_trades",
+      "description": "Block / whale prints: trades at least N× the session's average print size, with buy vs sell totals.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        },
+        {
+          "name": "min_ratio",
+          "type": "number",
+          "required": false,
+          "desc": "Minimum multiple of the average print (default 10; at least 5)."
+        },
+        {
+          "name": "window_minutes",
+          "type": "number",
+          "required": false,
+          "desc": "Look-back window (default 60)."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Max prints listed (default 30)."
+        }
+      ],
+      "tokens": 376
+    },
+    {
+      "name": "get_flow_series",
+      "description": "Time bars of executed flow: OHLC, volume, buy/sell volume, delta, cumulative volume delta (CVD), trade count and rolling volume z-score, plus realized volatility. Built from 1-second bars (2h kept).",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        },
+        {
+          "name": "interval_seconds",
+          "type": "integer",
+          "required": false,
+          "desc": "Bar length in seconds (default 60)."
+        },
+        {
+          "name": "bars",
+          "type": "integer",
+          "required": false,
+          "desc": "Most recent bars (default 60)."
+        },
+        {
+          "name": "z_window",
+          "type": "integer",
+          "required": false,
+          "desc": "Bars in the volume z-score baseline (default 20)."
+        }
+      ],
+      "tokens": 406
+    },
+    {
+      "name": "get_derivatives",
+      "description": "Perpetuals positioning: aggregate and per-venue open interest, funding (native and 8h-normalized, annualized), next funding, mark/index basis, OI change over 1m/5m/15m/60m with the price × OI regime (new longs, short covering, new shorts, long unwind), and per-minute OI history.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        },
+        {
+          "name": "history_minutes",
+          "type": "integer",
+          "required": false,
+          "desc": "Minutes of OI history (default 30)."
+        }
+      ],
+      "tokens": 371
+    },
+    {
+      "name": "get_liquidations",
+      "description": "Forced liquidations on perpetuals: long vs short notional over a window, per-minute buckets, largest liquidation, cascade flag and the latest events.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        },
+        {
+          "name": "window_minutes",
+          "type": "number",
+          "required": false,
+          "desc": "Look-back window (default 30)."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Recent events listed (default 20)."
+        }
+      ],
+      "tokens": 347
+    },
+    {
+      "name": "get_microstructure_events",
+      "description": "Detected absorption (passive side holding against aggressive flow without price moving) and iceberg orders (hidden size refilling at a level).",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "window_minutes",
+          "type": "number",
+          "required": false,
+          "desc": "Look-back window (default 60)."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Max events (default 20)."
+        }
+      ],
+      "tokens": 363
+    },
+    {
+      "name": "get_venue_comparison",
+      "description": "Cross-exchange view for an aggregated market: each venue's last price premium vs the median, 60s volume share and delta, and which venue leads price (lag in ms).",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        }
+      ],
+      "tokens": 303
+    },
+    {
+      "name": "get_liquidity_heatmap",
+      "description": "Order-book depth over time (sampled every second) within ±1% of mid: average resting size per price row and time column, plus persistent walls and whether they were pulled, added or held.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        },
+        {
+          "name": "minutes",
+          "type": "number",
+          "required": false,
+          "desc": "Look-back (default 10)."
+        },
+        {
+          "name": "rows",
+          "type": "integer",
+          "required": false,
+          "desc": "Price rows (default 20)."
+        },
+        {
+          "name": "columns",
+          "type": "integer",
+          "required": false,
+          "desc": "Time columns (default 10)."
+        }
+      ],
+      "tokens": 385
+    },
+    {
+      "name": "get_spot_perp_flow",
+      "description": "Split a coin's aggressive flow into spot and perpetual cumulative delta (USD notional), summed across every spot and every perp venue that lists it: per-bar deltas and running CVDs, plus 1m/5m/15m/60m windows with which market leads (spot-led = real demand, perp-led = leverage) and whether they agree or diverge. Starts its own stream on first call; history covers only the time since then.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Crypto asset, e.g. \"BTC\", \"ETH\", \"SOL\". Needs both a spot and a perp market."
+        },
+        {
+          "name": "interval_seconds",
+          "type": "integer",
+          "required": false,
+          "desc": "Bar length in seconds (default 60)."
+        },
+        {
+          "name": "bars",
+          "type": "integer",
+          "required": false,
+          "desc": "Most recent bars (default 30)."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        }
+      ],
+      "tokens": 296
+    },
+    {
+      "name": "get_liquidation_levels",
+      "description": "Where leveraged positions would be liquidated, estimated like public liquidation heatmaps from Binance perp klines (taker buy volume) and open-interest history over 12h–7d: the biggest short-liquidation clusters above price (forced buys, upside magnets) and long-liquidation clusters below (forced sells), totals at risk, and a coarse price × time heatmap. A model, not exchange data. Works for any s",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "window",
+          "type": "string",
+          "required": false,
+          "desc": "History window: 12h, 24h (default), 3d or 7d."
+        },
+        {
+          "name": "levels",
+          "type": "integer",
+          "required": false,
+          "desc": "Clusters listed per side (default 5)."
+        },
+        {
+          "name": "columns",
+          "type": "integer",
+          "required": false,
+          "desc": "Heatmap time columns (default 12)."
+        }
+      ],
+      "tokens": 325
+    },
+    {
+      "name": "get_surface",
+      "description": "The screener's once-a-second time × Y × Z surfaces for a streaming market, as a compact grid (columns = time, newest last): liquidity (cumulative resting notional by bps from mid), liquidation (live estimated liquidation notional by price from this stream's OI changes), funding / funding_premium (annualized funding % or mark premium bps per venue), flow_doi / flow_volume / flow_delta (ΔOI, traded ",
+      "propCount": 9,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "required": true,
+          "desc": "Which surface."
+        },
+        {
+          "name": "minutes",
+          "type": "number",
+          "required": false,
+          "desc": "Look-back (default 10, max 30)."
+        },
+        {
+          "name": "columns",
+          "type": "integer",
+          "required": false,
+          "desc": "Time columns (default 12)."
+        },
+        {
+          "name": "rows",
+          "type": "integer",
+          "required": false,
+          "desc": "Y rows for price / bps surfaces (default 15)."
+        },
+        {
+          "name": "extent",
+          "type": "number",
+          "required": false,
+          "desc": "liquidity: band in bps either side of mid (default 50, max 100). liquidation: price range in % either side (default 5)."
+        }
+      ],
+      "tokens": 549
+    },
+    {
+      "name": "scan_markets",
+      "description": "Screen several markets side by side: price change, 5m delta and buy %, 5m notional, 1m volume z-score, VWAP distance, book imbalance, funding, 5m OI change, 5m liquidations and big prints. Starts streams that are not running yet.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "symbols",
+          "type": "array",
+          "required": false,
+          "desc": "Symbols to screen (default BTC, ETH, SOL, XRP, DOGE, BNB, HYPE, SUI)."
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "required": false,
+          "desc": "Sort column, descending by absolute value where signed (default notional_5m)."
+        },
+        {
+          "name": "wait_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Seconds to wait for first data when a market is not streaming yet (default 10)."
+        }
+      ],
+      "tokens": 393
+    },
+    {
+      "name": "watch_markets",
+      "description": "Start streaming markets now and keep them running (pinned, never idle-closed) so history accumulates for later analysis. Returns each market's status.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbols",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        }
+      ],
+      "tokens": 225
+    },
+    {
+      "name": "unwatch_market",
+      "description": "Stop streaming a market and discard its in-memory history.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": true,
+          "desc": "Asset or symbol, e.g. \"BTC\", \"ETHUSDT\", \"SOL-PERP\", or a US stock perp \"TSLA\" / \"TSLA.US\" (a crypto asset wins when a ti"
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        }
+      ],
+      "tokens": 245
+    },
+    {
+      "name": "list_active_markets",
+      "description": "Markets currently streaming on this server, with age, trade count, pin state and venue connection status.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 78
+    },
+    {
+      "name": "open_screener",
+      "description": "Open a live screener page for the user: a watchlist of every streaming market whose prices, sparklines and order-flow stats (delta, buy %, book imbalance, funding, OI, liquidations, cascade alerts, big prints) update several times a second, plus a live tape of notable events. Pass symbols to add them to the watchlist first. Returns the page URL; on a local server it also opens it in the browser.",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "symbols",
+          "type": "array",
+          "required": false,
+          "desc": "Markets to add and pin first, e.g. [\"BTC\", \"ETH\", \"SOL\"]. Markets already streaming are shown either way."
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "open_browser",
+          "type": "boolean",
+          "required": false,
+          "desc": "Open the page in the default browser of the machine running this server (default true). Set false when the server is rem"
+        }
+      ],
+      "tokens": 346
+    },
+    {
+      "name": "wait_for",
+      "description": "Block until a condition fires on any of the given markets, or until the timeout, instead of polling. Returns which condition fired, on which market, and that market's screener row. Conditions on price level, move %, liquidation cascade and liquidation total fire immediately if already true (check waited_s); big_trade_usd, absorption and iceberg need a new event after the call starts. To keep watch",
+      "propCount": 14,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "symbols",
+          "type": "array",
+          "required": true,
+          "desc": "Markets to watch, e.g. [\"BTC\"] or [\"BTC\", \"ETH\", \"SOL\"]."
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "required": false,
+          "desc": "\"all\" (default, aggregate every venue listing the market) or one exchange: binance, bybit, okx, bitget, hyperliquid, der"
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "desc": "\"perp\" (default) or \"spot\". US stocks are perp only."
+        },
+        {
+          "name": "price_above",
+          "type": "number",
+          "required": false,
+          "desc": "Fire when the price is at or above this level (use with a single symbol)."
+        },
+        {
+          "name": "price_below",
+          "type": "number",
+          "required": false,
+          "desc": "Fire when the price is at or below this level (use with a single symbol)."
+        },
+        {
+          "name": "move_pct",
+          "type": "number",
+          "required": false,
+          "desc": "Fire when the price has moved at least this % (either direction) over move_minutes."
+        },
+        {
+          "name": "move_minutes",
+          "type": "number",
+          "required": false,
+          "desc": "Window for move_pct (default 5)."
+        },
+        {
+          "name": "liquidation_cascade",
+          "type": "boolean",
+          "required": false,
+          "desc": "Fire on a liquidation cascade: the last minute's liquidations are ≥ $100K and at least 5× a typical (median) minute over"
+        },
+        {
+          "name": "liquidations_usd",
+          "type": "number",
+          "required": false,
+          "desc": "Fire when liquidations over liquidations_minutes reach this many USD (perps)."
+        },
+        {
+          "name": "liquidations_minutes",
+          "type": "number",
+          "required": false,
+          "desc": "Window for liquidations_usd (default 5)."
+        },
+        {
+          "name": "big_trade_usd",
+          "type": "number",
+          "required": false,
+          "desc": "Fire on a single print of at least this many USD."
+        },
+        {
+          "name": "absorption",
+          "type": "boolean",
+          "required": false,
+          "desc": "Fire on a new absorption event."
+        },
+        {
+          "name": "iceberg",
+          "type": "boolean",
+          "required": false,
+          "desc": "Fire on a new iceberg event."
+        },
+        {
+          "name": "timeout_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Give up after this long (default 300). Clients may cut very long calls; on timed_out just call again."
+        }
+      ],
+      "tokens": 655
+    }
+  ],
+  "schema_bytes": 30870,
+  "exact_tokens": 7892,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 7194,
+  "slug": "zadescoxp--order-flow-mcp",
+  "probed_at": "2026-12-13T10:09:12.203Z",
+  "first_probed_at": "2026-12-13T10:09:12.203Z",
+  "probe_count": 1,
+  "approx_tokens": 7892,
+  "notes": "22 个工具、7,892 token（单工具 359）。冷启动 7,194ms —— 今天最慢的一个，因为它是通过 npx 从 GitHub 拉源码构建，不是从 npm registry 装预编译包。这类 git: 安装方式每次都要跑构建，不适合高频重启的场景。",
+  "notes_en": "22 tools at 7,892 tokens (359 each). Cold start 7,194ms — the slowest of today, because it installs from GitHub source via npx instead of a prebuilt npm package. That git: install path rebuilds every time, so it is a poor fit for anything that restarts often."
+}
