@@ -1,0 +1,2178 @@
+{
+  "repo": "441777523/gemini-local-master-hub",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 53,
+  "real_tool_names": [
+    "list_dir",
+    "read_file",
+    "write_file",
+    "run_shell",
+    "run_script",
+    "desktop_list_windows",
+    "desktop_get_window_state",
+    "desktop_get_desktop_state",
+    "desktop_bring_to_front",
+    "desktop_click",
+    "desktop_type_text",
+    "desktop_hotkey",
+    "desktop_scroll",
+    "desktop_clipboard",
+    "desktop_run_steps",
+    "desktop_drag",
+    "desktop_ocr_find",
+    "desktop_find_image",
+    "vision_inspect",
+    "desktop_window_control",
+    "browser_cua",
+    "browser_devtools",
+    "browser_ask_user",
+    "cocos_build",
+    "manage_process",
+    "fs_manage",
+    "mcp_hub",
+    "system_inspect",
+    "list_antigravity_conversations",
+    "read_conversation_transcript",
+    "dispatch_antigravity",
+    "dispatch_gemini_cli",
+    "dispatch_agent",
+    "get_task_status",
+    "list_tasks",
+    "cancel_task",
+    "local_memory",
+    "wait_task",
+    "run_pipeline",
+    "terminal_session",
+    "edit_file",
+    "find_files",
+    "grep_search",
+    "git_inspect",
+    "code_outline",
+    "batch_read",
+    "batch_edit",
+    "git_action",
+    "project_diagnostics",
+    "batch_outline",
+    "batch_search",
+    "run_checks",
+    "project_bootstrap"
+  ],
+  "real_tool_details": [
+    {
+      "name": "list_dir",
+      "description": "List files and subdirectories in any local directory with exact file sizes (human + bytes) and last-modified timestamps.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "dirPath",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute directory path"
+        },
+        {
+          "name": "maxEntries",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 116
+    },
+    {
+      "name": "read_file",
+      "description": "Read any local text file with optional line range (safely streams oversized >10MB files without OOM; returns helpful vision/stat guidance for images or binary files).",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute file path"
+        },
+        {
+          "name": "startLine",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "endLine",
+          "type": "integer",
+          "required": false,
+          "desc": "Inclusive end line (defaults to startLine + 249; must be >= startLine)"
+        }
+      ],
+      "tokens": 173
+    },
+    {
+      "name": "write_file",
+      "description": "Create or overwrite any local text file (creates parent directories automatically). Includes SHA-256 receipt logging and automatic 60s duplicate-append protection (or explicit idempotencyKey).",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute file path"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "desc": "Full UTF-8 content to write"
+        },
+        {
+          "name": "append",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "idempotencyKey",
+          "type": "string",
+          "required": false,
+          "desc": "Optional caller-supplied deduplication key to prevent accidental double-writes on network retry"
+        }
+      ],
+      "tokens": 163
+    },
+    {
+      "name": "run_shell",
+      "description": "Execute a shell command on this machine (PowerShell with UTF-16LE -EncodedCommand on Windows; bash/sh on macOS/Linux). For Node.js or Python code, prefer run_script to avoid shell quoting issues. Set asyncMode=true for long-running builds/scripts.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "command",
+          "type": "string",
+          "required": true,
+          "desc": "Shell command to execute (PowerShell on Windows, bash/sh on macOS/Linux)"
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": "Working directory"
+        },
+        {
+          "name": "asyncMode",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": "Sync timeout in seconds (5-120, default 45)"
+        },
+        {
+          "name": "asyncTimeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": "Optional max runtime for asyncMode=true (0 = no auto-timeout)"
+        }
+      ],
+      "tokens": 236
+    },
+    {
+      "name": "run_script",
+      "description": "Execute Node.js or Python source code directly via a temporary UTF-8 script file with zero PowerShell/cmd quote stripping. Supports args, CJS (.cjs) or ESM (.mjs) for Node, UTF-8 I/O for Python, and sync or async execution.",
+      "propCount": 7,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "runtime",
+          "type": "string",
+          "required": true,
+          "desc": "Target script runtime: 'node' or 'python'"
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "desc": "Full UTF-8 script source code"
+        },
+        {
+          "name": "args",
+          "type": "array",
+          "required": false,
+          "desc": "Optional CLI arguments passed to the script"
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": "Working directory"
+        },
+        {
+          "name": "esm",
+          "type": "boolean",
+          "required": false,
+          "desc": "For runtime='node': run as ES module (.mjs) instead of CommonJS (.cjs)"
+        },
+        {
+          "name": "asyncMode",
+          "type": "boolean",
+          "required": false,
+          "desc": "Run asynchronously and return taskId"
+        },
+        {
+          "name": "timeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": "Timeout in seconds (default 60)"
+        }
+      ],
+      "tokens": 291
+    },
+    {
+      "name": "desktop_list_windows",
+      "description": "List top-level Windows desktop windows with pid, window_id (HWND), app_name, title, and bounds. Call this first to find target pid/window_id.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "app",
+          "type": "string",
+          "required": false,
+          "desc": "Optional case-insensitive app name filter"
+        },
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": false,
+          "desc": "Optional process ID filter"
+        },
+        {
+          "name": "on_screen_only",
+          "type": "boolean",
+          "required": false,
+          "desc": "Only return currently on-screen windows (default true)"
+        }
+      ],
+      "tokens": 161
+    },
+    {
+      "name": "desktop_get_window_state",
+      "description": "Read a window's Windows UIA accessibility tree (returns element_tokens like s00000001:5 for reliable clicking/typing) and optional screenshot. Set include_screenshot=false for ultra-fast text-only UIA tree reads.",
+      "propCount": 8,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": true,
+          "desc": "Process ID from desktop_list_windows"
+        },
+        {
+          "name": "window_id",
+          "type": "integer",
+          "required": true,
+          "desc": "HWND window_id from desktop_list_windows"
+        },
+        {
+          "name": "include_screenshot",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include window screenshot PNG (default false for fast UIA-only reads; set true only if your MCP client renders image blo"
+        },
+        {
+          "name": "include_accessibility_tree",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include UIA element tree (default true)"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Optional case-insensitive substring filter (a|b for either)"
+        },
+        {
+          "name": "max_elements",
+          "type": "integer",
+          "required": false,
+          "desc": "Max UIA nodes to walk (default 150)"
+        },
+        {
+          "name": "max_image_dimension",
+          "type": "integer",
+          "required": false,
+          "desc": "Max screenshot long edge in px (default 1280 for fast transfer)"
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": "Pass 'latest' or prior snapshot_id to get only UIA tree diffs"
+        }
+      ],
+      "tokens": 370
+    },
+    {
+      "name": "desktop_get_desktop_state",
+      "description": "Capture the full primary desktop screenshot (vision-only, no UIA tree). Use coordinates from this image with scope='desktop'.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "max_image_dimension",
+          "type": "integer",
+          "required": false,
+          "desc": "Max screenshot long edge in px (default 1280)"
+        }
+      ],
+      "tokens": 119
+    },
+    {
+      "name": "desktop_bring_to_front",
+      "description": "Activate and bring a window to the OS foreground.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": true,
+          "desc": "Target process ID"
+        },
+        {
+          "name": "window_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Optional HWND window_id"
+        }
+      ],
+      "tokens": 129
+    },
+    {
+      "name": "desktop_click",
+      "description": "Click a UI element by element_token (from desktop_get_window_state, works in background without stealing focus) OR by x/y screenshot pixels. If background click returns background_unavailable, retry with delivery_mode='foreground'.",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "element_token",
+          "type": "string",
+          "required": false,
+          "desc": "Element handle '<snapshot_id>:<row>' from desktop_get_window_state (preferred)"
+        },
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": false,
+          "desc": "Target process ID (required for window-scope x/y clicks)"
+        },
+        {
+          "name": "window_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Target HWND (optional with element_token)"
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": false,
+          "desc": "X pixel coordinate in screenshot space (pair with y)"
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": false,
+          "desc": "Y pixel coordinate in screenshot space (pair with x)"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "desc": "Coordinate scope: 'window' (default) or 'desktop'"
+        },
+        {
+          "name": "button",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "required": false,
+          "desc": "1=single, 2=double, 3=triple click"
+        },
+        {
+          "name": "delivery_mode",
+          "type": "string",
+          "required": false,
+          "desc": "Default 'background'; use 'foreground' only after background_unavailable"
+        }
+      ],
+      "tokens": 352
+    },
+    {
+      "name": "desktop_type_text",
+      "description": "Type text into a UIA element (by element_token), a window pixel location (pid + x/y), or the current foreground app (scope='desktop').",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": "Text to type"
+        },
+        {
+          "name": "element_token",
+          "type": "string",
+          "required": false,
+          "desc": "Element handle from desktop_get_window_state"
+        },
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": false,
+          "desc": "Target process ID"
+        },
+        {
+          "name": "window_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Target HWND"
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": false,
+          "desc": "Optional window screenshot X to click before typing"
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": false,
+          "desc": "Optional window screenshot Y to click before typing"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "desc": "Use 'desktop' with no pid/window_id to type into current foreground app"
+        },
+        {
+          "name": "delivery_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "literal",
+          "type": "boolean",
+          "required": false,
+          "desc": "Type text verbatim without stripping trailing agent-protocol tags (cua-driver 0.72+)"
+        }
+      ],
+      "tokens": 288
+    },
+    {
+      "name": "desktop_hotkey",
+      "description": "Press a single key (e.g. ['return'], ['escape'], ['tab']) or key combination (e.g. ['ctrl','c'], ['ctrl','v'], ['alt','f4']).",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "keys",
+          "type": "array",
+          "required": true,
+          "desc": "1 key for press_key (e.g. ['return']), or 2+ keys for hotkey (e.g. ['ctrl','c'])"
+        },
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": false,
+          "desc": "Target process ID"
+        },
+        {
+          "name": "window_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Target HWND"
+        },
+        {
+          "name": "element_token",
+          "type": "string",
+          "required": false,
+          "desc": "Optional element_token"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "desc": "Use 'desktop' to send to current foreground app"
+        },
+        {
+          "name": "delivery_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 260
+    },
+    {
+      "name": "desktop_scroll",
+      "description": "Scroll up/down/left/right in a window or at desktop coordinates.",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "direction",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "amount",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "by",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "window_id",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "delivery_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 209
+    },
+    {
+      "name": "desktop_clipboard",
+      "description": "Read or write the Windows system clipboard (plain text, or image_path / file_path when writing).",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "'read' or 'write'"
+        },
+        {
+          "name": "include_text",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include plain-text content when action='read' (default true)"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Plain text to write (for action='write')"
+        },
+        {
+          "name": "image_path",
+          "type": "string",
+          "required": false,
+          "desc": "Absolute local image path to place on the clipboard (for action='write')"
+        },
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": false,
+          "desc": "Absolute local file path to place on the clipboard as a file URL (for action='write')"
+        }
+      ],
+      "tokens": 199
+    },
+    {
+      "name": "desktop_run_steps",
+      "description": "Execute multiple GUI actions (click, type_text, press_key, hotkey, scroll, set_value, etc.) in ONE round-trip with optional end-of-batch UIA observation. Strongly recommended for multi-step sequences to avoid public-network round-trip latency.",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "steps",
+          "type": "array",
+          "required": true,
+          "desc": "Ordered action steps, e.g. [{tool:'click', args:{role:'button', name:'Send'}}, {tool:'press_key', args:{key:'return'}}]"
+        },
+        {
+          "name": "app",
+          "type": "string",
+          "required": false,
+          "desc": "Default app name for steps"
+        },
+        {
+          "name": "window",
+          "type": "string",
+          "required": false,
+          "desc": "Default window title substring"
+        },
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": false,
+          "desc": "Default pid"
+        },
+        {
+          "name": "window_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Default window_id"
+        },
+        {
+          "name": "delay_ms",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "delivery_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "foreground_fallback",
+          "type": "boolean",
+          "required": false,
+          "desc": "Auto-retry in foreground if a step is refused in background (default true)"
+        },
+        {
+          "name": "observe",
+          "type": "object",
+          "required": false,
+          "desc": "Optional get_window_state args to observe result after batch, e.g. {include_screenshot:false}"
+        }
+      ],
+      "tokens": 379
+    },
+    {
+      "name": "desktop_drag",
+      "description": "Press-drag-release mouse gesture from (from_x, from_y) to (to_x, to_y). Ideal for Canvas/game aiming, dragging heroes in formation, or dragging UI nodes in Cocos Creator.",
+      "propCount": 11,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "from_x",
+          "type": "number",
+          "required": true,
+          "desc": "Start X in window-local (or desktop) screenshot pixels"
+        },
+        {
+          "name": "from_y",
+          "type": "number",
+          "required": true,
+          "desc": "Start Y in window-local (or desktop) screenshot pixels"
+        },
+        {
+          "name": "to_x",
+          "type": "number",
+          "required": true,
+          "desc": "End X in window-local (or desktop) screenshot pixels"
+        },
+        {
+          "name": "to_y",
+          "type": "number",
+          "required": true,
+          "desc": "End Y in window-local (or desktop) screenshot pixels"
+        },
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": false,
+          "desc": "Target process ID (omit for scope='desktop')"
+        },
+        {
+          "name": "window_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Target HWND"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "desc": "'window' (default) or 'desktop'"
+        },
+        {
+          "name": "button",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "duration_ms",
+          "type": "integer",
+          "required": false,
+          "desc": "Drag duration in ms (default 500)"
+        },
+        {
+          "name": "steps",
+          "type": "integer",
+          "required": false,
+          "desc": "Intermediate move steps (default 20)"
+        },
+        {
+          "name": "delivery_mode",
+          "type": "string",
+          "required": false,
+          "desc": "Default 'background'; use 'foreground' for Canvas/Electron games if background is refused"
+        }
+      ],
+      "tokens": 399
+    },
+    {
+      "name": "desktop_ocr_find",
+      "description": "Run fast local Windows OCR (Chinese + English) on a window or full desktop without uploading any screenshot over the network. Returns exact (cx, cy) pixel coordinates of matched text (supports 'a|b' OR queries), and can immediately click the match when click=true.",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Substring to find (case-insensitive, supports 'a|b' for multiple keywords; omit to dump all detected text lines)"
+        },
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": false,
+          "desc": "Target window PID (pair with window_id; omit both to OCR full desktop)"
+        },
+        {
+          "name": "window_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Target window HWND"
+        },
+        {
+          "name": "click",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true and a match is found, immediately click match[matchIndex]"
+        },
+        {
+          "name": "matchIndex",
+          "type": "integer",
+          "required": false,
+          "desc": "Which match index to click when multiple matches exist (default 0)"
+        },
+        {
+          "name": "delivery_mode",
+          "type": "string",
+          "required": false,
+          "desc": "Click delivery mode when click=true (auto-falls back to foreground if background_unavailable)"
+        },
+        {
+          "name": "imagePath",
+          "type": "string",
+          "required": false,
+          "desc": "Optional local image file path to OCR directly (supports offline tesseract/Apple Vision OCR on Linux/macOS)"
+        }
+      ],
+      "tokens": 356
+    },
+    {
+      "name": "desktop_find_image",
+      "description": "Locate a local template PNG (e.g. red dot, icon, game button) inside a window or full desktop using fast local C# coarse-to-fine normalized cross-correlation (template-match.ps1). Optionally clicks the center (cx, cy) immediately when click=true.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "templatePath",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute path to the template PNG/JPG image on this machine"
+        },
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": false,
+          "desc": "Target window PID (pair with window_id; omit both to search full desktop)"
+        },
+        {
+          "name": "window_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Target window HWND"
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "required": false,
+          "desc": "Match score threshold 0..1 (default 0.80)"
+        },
+        {
+          "name": "scales",
+          "type": "string",
+          "required": false,
+          "desc": "Comma-separated scale factors to test, e.g. '1.0' or '0.8,0.9,1.0,1.1,1.2'"
+        },
+        {
+          "name": "click",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true and found=true, immediately click (cx, cy)"
+        },
+        {
+          "name": "delivery_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 343
+    },
+    {
+      "name": "vision_inspect",
+      "description": "Inspect a local image file (imagePath) OR a live window/desktop screenshot locally using free-tier Gemini Flash Vision API, returning pure-text analysis and real window pixel coordinates (pixelCoords, converted from 0~1000 normalized model coordinates). Bypasses MCP clients that strip image blocks and recognizes stylized game fonts/icons that WinRT OCR misses. Set click=true to auto-click the conv",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "desc": "What to inspect or which button/icon to locate, e.g. 'Find the center coordinates of the 日常 button'"
+        },
+        {
+          "name": "imagePath",
+          "type": "string",
+          "required": false,
+          "desc": "Optional absolute path to a local PNG/JPG to inspect (omit to capture live window or desktop)"
+        },
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": false,
+          "desc": "Target window PID for live capture (pair with window_id; omit both to capture full desktop)"
+        },
+        {
+          "name": "window_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Target window HWND for live capture"
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxDimension",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "crop",
+          "type": "object",
+          "required": false,
+          "desc": "Optional pixel crop region {x, y, width, height} before inspecting; returned pixelCoords are auto-offset back to full-im"
+        },
+        {
+          "name": "click",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true (live capture only) and the answer contains {\"x\":0..1000,\"y\":0..1000}, convert to real pixelCoords and click imm"
+        },
+        {
+          "name": "delivery_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 474
+    },
+    {
+      "name": "desktop_window_control",
+      "description": "Extended cua-driver 0.73.1+ control: window/app ops, cursor/zoom/page, accessibility tree, diagnostics (health_report, verify_state, check_permissions), visual regions, recording/replay, cua run_script.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "args",
+          "type": "object",
+          "required": false,
+          "desc": "Arguments passed directly to cua-driver"
+        }
+      ],
+      "tokens": 212
+    },
+    {
+      "name": "browser_cua",
+      "description": "Control local browsers via cua-driver 0.73.1+. Get pid/window_id from desktop_list_windows, call 'prepare' ({pid, window_id, strategy:{kind:'existing_profile'}}) before 'get_state'.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "cua-driver browser action"
+        },
+        {
+          "name": "args",
+          "type": "object",
+          "required": false,
+          "desc": "Action arguments passed directly to cua-driver (e.g. {pid, window_id, strategy:{kind:'existing_profile'}} for prepare; {"
+        }
+      ],
+      "tokens": 223
+    },
+    {
+      "name": "browser_devtools",
+      "description": "Chrome DevTools via chrome-devtools-mcp (all 33 actions). Auto-attaches to http://127.0.0.1:9222 or launches an isolated profile.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "chrome-devtools-mcp tool name"
+        },
+        {
+          "name": "args",
+          "type": "object",
+          "required": false,
+          "desc": "Tool arguments passed directly to chrome-devtools-mcp"
+        },
+        {
+          "name": "reconnect",
+          "type": "boolean",
+          "required": false,
+          "desc": "Reset and re-probe/re-attach the DevTools bridge before running action"
+        },
+        {
+          "name": "browserUrl",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Chrome remote debugging URL override when reconnect=true"
+        }
+      ],
+      "tokens": 312
+    },
+    {
+      "name": "browser_ask_user",
+      "description": "Pause automated browser flow and alert the local user via desktop notification to perform a manual step (login, 2FA, CAPTCHA, or confirmation) in the open Chrome tab, without ever attempting to bypass security checks.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "reason",
+          "type": "string",
+          "required": true,
+          "desc": "Concise reason human action is needed (e.g. 'Complete 2FA login' or 'Solve CAPTCHA')"
+        },
+        {
+          "name": "instructions",
+          "type": "string",
+          "required": false,
+          "desc": "Step-by-step instructions for the user"
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": "Current browser URL for context"
+        },
+        {
+          "name": "waitSec",
+          "type": "integer",
+          "required": false,
+          "desc": "Optional short wait (0-45s, default 0 returns immediately so cloud client can prompt the user)"
+        }
+      ],
+      "tokens": 209
+    },
+    {
+      "name": "cocos_build",
+      "description": "Run a headless Cocos Creator CLI build asynchronously for wechatgame or web-mobile with per-project mutex lock, cleaned env (strips proxy & ELECTRON_RUN_AS_NODE), post-'Finished in' hung-process reaping, output disk-settle wait, and strictly serial tools/postbuild_wechat.py execution (postbuild exit code determines final task status).",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "platform",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projectDir",
+          "type": "string",
+          "required": false,
+          "desc": "Cocos project root directory"
+        },
+        {
+          "name": "configPath",
+          "type": "string",
+          "required": false,
+          "desc": "Build config JSON (default tools/build-wechat.json | build-web.json | build-web-desktop.json | build-bytedance.json)"
+        },
+        {
+          "name": "runPostbuild",
+          "type": "boolean",
+          "required": false,
+          "desc": "Run tools/postbuild_wechat.py after wechatgame build finishes and settles on disk (default true)"
+        },
+        {
+          "name": "timeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": "Max Cocos build duration before terminating process tree (default 600s)"
+        },
+        {
+          "name": "finishGraceSec",
+          "type": "integer",
+          "required": false,
+          "desc": "Seconds to wait for Cocos to exit cleanly after logging 'Finished in' before reaping process tree (default 12s)"
+        }
+      ],
+      "tokens": 335
+    },
+    {
+      "name": "manage_process",
+      "description": "Inspect listening ports/processes, launch detached persistent background services via WMI Win32_Process Create (survives shell exit), stop a specific PID, or run safe browser cleanup.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "ports",
+          "type": "array",
+          "required": false,
+          "desc": "Optional port filter for action='list_ports'"
+        },
+        {
+          "name": "commandLine",
+          "type": "string",
+          "required": false,
+          "desc": "Exact command line to launch detached via WMI (for action='start_detached')"
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": "Working directory for action='start_detached'"
+        },
+        {
+          "name": "pid",
+          "type": "integer",
+          "required": false,
+          "desc": "Exact PID to terminate (for action='stop_pid')"
+        }
+      ],
+      "tokens": 239
+    },
+    {
+      "name": "fs_manage",
+      "description": "Safely move, copy, delete (to hub trash by default), mkdir, restore_backup, or list_checkpoints / restore_checkpoint.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "sourcePath",
+          "type": "string",
+          "required": false,
+          "desc": "Absolute source path (directory for mkdir; backupPath for restore_backup)"
+        },
+        {
+          "name": "destPath",
+          "type": "string",
+          "required": false,
+          "desc": "Destination (required for move/copy; optional for restore_backup, defaults to original file)"
+        },
+        {
+          "name": "checkpointId",
+          "type": "string",
+          "required": false,
+          "desc": "Checkpoint ID for action='restore_checkpoint'"
+        },
+        {
+          "name": "overwrite",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "backupOnDelete",
+          "type": "boolean",
+          "required": false,
+          "desc": "When action='delete', move to hub trash directory instead of permanent unlink"
+        }
+      ],
+      "tokens": 218
+    },
+    {
+      "name": "mcp_hub",
+      "description": "Aggregate external local stdio MCP servers configured in config.json -> externalMcpServers. Supports 'list_servers', 'scan' (discover IDE MCPs), 'search' (find tools in catalog mode), 'call' (invoke an external MCP tool), and 'reconnect'.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Search query for action='search'"
+        },
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "desc": "External MCP server ID (required for action='call', optional for 'search'/'reconnect')"
+        },
+        {
+          "name": "tool",
+          "type": "string",
+          "required": false,
+          "desc": "Tool name on external MCP server (required for action='call')"
+        },
+        {
+          "name": "arguments",
+          "type": "object",
+          "required": false,
+          "desc": "Arguments object for action='call'"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 249
+    },
+    {
+      "name": "system_inspect",
+      "description": "Read-only system & environment inspector (zero shell required, readOnlyHint=true): check disk_space (all drives), dir_size (folder bytes + top files), file_stat (exact bytes/mtime/encoding/lines/sha256 for 1-30 deduplicated files), toolchains (CLI tools + WebView2/MSVC/browsers with separate cliInstalledCount & browsersInstalledCount), processes, listening_ports (fast ports-only query), scheduled_",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Read-only inspection action"
+        },
+        {
+          "name": "dirPath",
+          "type": "string",
+          "required": false,
+          "desc": "Target directory absolute path (required for action='dir_size')"
+        },
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": false,
+          "desc": "Single file absolute path (for action='file_stat')"
+        },
+        {
+          "name": "filePaths",
+          "type": "array",
+          "required": false,
+          "desc": "Up to 30 file absolute paths (for action='file_stat')"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Optional case-insensitive substring/OR filter ('a|b') for toolchains, processes, listening_ports, scheduled_tasks, or se"
+        },
+        {
+          "name": "maxResults",
+          "type": "integer",
+          "required": false,
+          "desc": "Max entries returned for processes / listening_ports / scheduled_tasks / services_and_tasks"
+        },
+        {
+          "name": "includeSha256",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include SHA-256 hash for files <=20MB (for action='file_stat')"
+        }
+      ],
+      "tokens": 417
+    },
+    {
+      "name": "list_antigravity_conversations",
+      "description": "List recent Antigravity conversations stored on this machine (IDs and last modified times).",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 93
+    },
+    {
+      "name": "read_conversation_transcript",
+      "description": "Read the latest messages/steps from a specific Antigravity conversation transcript.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "conversationId",
+          "type": "string",
+          "required": true,
+          "desc": "UUID of the Antigravity conversation"
+        },
+        {
+          "name": "tailLines",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 114
+    },
+    {
+      "name": "dispatch_antigravity",
+      "description": "Dispatch a task asynchronously to local Antigravity (agy.exe). Automatically omits conflicting --effort when the selected model already embeds an effort suffix (e.g. -medium), and falls back from --mode auto to accept-edits on Windows builds without sandbox support. Note: mode='plan' exits after generating a plan (use accept-edits for autonomous execution).",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "desc": "Clear task instruction for Antigravity"
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "desc": "Target project directory"
+        },
+        {
+          "name": "tier",
+          "type": "string",
+          "required": false,
+          "desc": "standard = config.agyStandardModel; heavy = config.agyHeavyModel"
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "desc": "Optional explicit Antigravity model ID override"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "Execution mode ('accept-edits' recommended on Win10; 'plan' stops after outputting a plan)"
+        },
+        {
+          "name": "effort",
+          "type": "string",
+          "required": false,
+          "desc": "Optional reasoning effort (auto-omitted if model name already ends with an effort suffix)"
+        },
+        {
+          "name": "fullPermissions",
+          "type": "boolean",
+          "required": false,
+          "desc": "Pass --dangerously-skip-permissions for autonomous execution"
+        },
+        {
+          "name": "conversationId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional conversation ID to resume"
+        },
+        {
+          "name": "timeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": "Max runtime before automatic process-tree termination (default 600s)"
+        }
+      ],
+      "tokens": 384
+    },
+    {
+      "name": "dispatch_gemini_cli",
+      "description": "Dispatch a task asynchronously to local official Gemini CLI (supports Google OAuth login or GEMINI_API_KEY via geminiCliAuthMode='auto'|'oauth'|'api_key', with automatic JS bundle resolution and timeout circuit-breaker).",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "desc": "Prompt for Gemini CLI"
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Gemini model override (e.g. gemini-3.5-flash-lite)"
+        },
+        {
+          "name": "timeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": "Max runtime before automatic process-tree termination (default 180s)"
+        }
+      ],
+      "tokens": 192
+    },
+    {
+      "name": "dispatch_agent",
+      "description": "Dispatch async tasks to local CLI agents the user enabled in config.json 'agents' (claude, codex, cline, opencode, aider, dsh, agy, gemini, custom). action: list | run | list_skills | read_skill.",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "desc": "'list' agents, 'run' an async task, 'list_skills' local SKILL.md skills, 'read_skill' by skill name"
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "required": false,
+          "desc": "Agent ID from action='list' (required when action='run'); skill name when action='read_skill'"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "desc": "Task prompt for the agent (required when action='run')"
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "desc": "Target workspace directory"
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "desc": "Optional model override for the chosen agent"
+        },
+        {
+          "name": "timeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": "Optional timeout override in seconds"
+        },
+        {
+          "name": "extraArgs",
+          "type": "array",
+          "required": false,
+          "desc": "Optional extra CLI flags (only honored when allowExtraArgs=true for that agent in config.json)"
+        }
+      ],
+      "tokens": 313
+    },
+    {
+      "name": "get_task_status",
+      "description": "Get live status and output of any async task. Supports incremental stdoutOffset/stderrOffset to avoid repeating prior logs.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "taskId",
+          "type": "string",
+          "required": true,
+          "desc": "Task ID returned by dispatch_* / run_shell(asyncMode=true) / run_script(asyncMode=true) / cocos_build"
+        },
+        {
+          "name": "raw",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, return uncompacted stdout/stderr"
+        },
+        {
+          "name": "stdoutOffset",
+          "type": "integer",
+          "required": false,
+          "desc": "Pass previous nextStdoutOffset to read only new output"
+        },
+        {
+          "name": "stderrOffset",
+          "type": "integer",
+          "required": false,
+          "desc": "Pass previous nextStderrOffset to read only new errors"
+        }
+      ],
+      "tokens": 216
+    },
+    {
+      "name": "list_tasks",
+      "description": "List recent background tasks dispatched through this hub, sorted newest-first by start time (never truncated alphabetically). Supports optional status, prefix, and limit filters.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Max number of recent tasks to return (default 20)"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "desc": "Optional task status filter"
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "required": false,
+          "desc": "Optional task ID prefix filter (e.g. 'cocos', 'agy', 'gcli', 'sh', 'script')"
+        }
+      ],
+      "tokens": 189
+    },
+    {
+      "name": "cancel_task",
+      "description": "Cancel/terminate a running background task (and its child process tree) by taskId.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "taskId",
+          "type": "string",
+          "required": true,
+          "desc": "Task ID returned by dispatch_* / run_shell(asyncMode=true) / run_script(asyncMode=true) / cocos_build"
+        }
+      ],
+      "tokens": 103
+    },
+    {
+      "name": "local_memory",
+      "description": "Share project memory with local Antigravity MEMORY.md + MEMORY.gemini.md (bounded read returning newest tail by default to protect context, keyword search, or guarded append <=10 lines).",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "Keyword for action='search'"
+        },
+        {
+          "name": "entry",
+          "type": "string",
+          "required": false,
+          "desc": "Concise note (<=10 lines) for action='append'"
+        },
+        {
+          "name": "maxChars",
+          "type": "integer",
+          "required": false,
+          "desc": "Max chars returned for action='read' (default 12000; keeps newest tail)"
+        },
+        {
+          "name": "tailLines",
+          "type": "integer",
+          "required": false,
+          "desc": "Optional newest line limit per memory file for action='read' (0 = auto by maxChars)"
+        }
+      ],
+      "tokens": 228
+    },
+    {
+      "name": "wait_task",
+      "description": "Wait up to maxWaitSec (default 45s) for one async task (taskId) OR multiple async tasks (taskIds[], waitMode='any'|'all') to finish. Supports optional sendInput (single-task stdin) and incremental stdoutOffset/stderrOffset.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "taskId",
+          "type": "string",
+          "required": false,
+          "desc": "Single Task ID returned by dispatch_* / run_shell(asyncMode=true) / run_script(asyncMode=true) / cocos_build"
+        },
+        {
+          "name": "taskIds",
+          "type": "array",
+          "required": false,
+          "desc": "Multiple Task IDs to wait on in a single call"
+        },
+        {
+          "name": "waitMode",
+          "type": "string",
+          "required": false,
+          "desc": "For taskIds[]: 'any' returns as soon as any task completes; 'all' waits until all tasks finish or maxWaitSec elapses"
+        },
+        {
+          "name": "maxWaitSec",
+          "type": "integer",
+          "required": false,
+          "desc": "Max seconds to wait before returning progress"
+        },
+        {
+          "name": "pollMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "raw",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "stdoutOffset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "stderrOffset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offsets",
+          "type": "object",
+          "required": false,
+          "desc": "Optional per-task incremental offsets keyed by taskId for taskIds[] batch polling"
+        },
+        {
+          "name": "sendInput",
+          "type": "string",
+          "required": false,
+          "desc": "Optional text to write to a single running task's stdin before waiting (include \\n if needed)"
+        }
+      ],
+      "tokens": 449
+    },
+    {
+      "name": "run_pipeline",
+      "description": "Execute an ordered sequence of 1-15 Hub tool calls in a single MCP round-trip (safe declarative Code Mode with zero vm/eval). Reference earlier outputs via '{{steps.0.text}}', '{{steps.<id>.json.field}}'. Every step runs through full Security Policy, Resource Lock, Secret Shield, and Audit middleware.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "steps",
+          "type": "array",
+          "required": true,
+          "desc": "Ordered steps to execute"
+        },
+        {
+          "name": "stopOnError",
+          "type": "boolean",
+          "required": false,
+          "desc": "Stop pipeline on first failed step unless step.continueOnError=true"
+        },
+        {
+          "name": "returnAllSteps",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include compact text output for intermediate steps (default false: only summaries + final step output)"
+        },
+        {
+          "name": "maxOutputChars",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 359
+    },
+    {
+      "name": "terminal_session",
+      "description": "Manage persistent interactive terminal/REPL sessions (PowerShell, Bash, Python REPL, Node REPL) across multiple turns without native node-pty build issues. Supports 'start', 'send' (smart idle-ready/regex wait returning only new output), 'read', 'list', and 'close'.",
+      "propCount": 11,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "desc": "Session ID (optional custom alias for 'start'; required for 'send'/'read'/'close')"
+        },
+        {
+          "name": "shell",
+          "type": "string",
+          "required": false,
+          "desc": "Interactive shell or REPL runtime for action='start'"
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": "Working directory for action='start'"
+        },
+        {
+          "name": "initCommand",
+          "type": "string",
+          "required": false,
+          "desc": "Optional initial command to run immediately on action='start'"
+        },
+        {
+          "name": "input",
+          "type": "string",
+          "required": false,
+          "desc": "Command or line to send on action='send'"
+        },
+        {
+          "name": "addNewline",
+          "type": "boolean",
+          "required": false,
+          "desc": "Append newline when sending input (default true)"
+        },
+        {
+          "name": "expectRegex",
+          "type": "string",
+          "required": false,
+          "desc": "Optional regex pattern to stop waiting early on action='send'"
+        },
+        {
+          "name": "idleReadyMs",
+          "type": "integer",
+          "required": false,
+          "desc": "Output quiet window (ms) indicating command settled (default 600)"
+        },
+        {
+          "name": "maxWaitMs",
+          "type": "integer",
+          "required": false,
+          "desc": "Max wait timeout (ms) for action='send'"
+        },
+        {
+          "name": "idleTimeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": "Auto-reap idle session after N seconds (default 600)"
+        }
+      ],
+      "tokens": 419
+    },
+    {
+      "name": "edit_file",
+      "description": "Perform substring replacement in a local text file while preserving CRLF/LF and UTF-8 BOM. Auto-backs up to .bak, supports unique indentation-tolerant fuzzyMatch fallback (default true), dryRun preview, replaceAll, and optional idempotencyKey.",
+      "propCount": 8,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute file path"
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": "Text block to replace"
+        },
+        {
+          "name": "replacement",
+          "type": "string",
+          "required": true,
+          "desc": "Replacement text"
+        },
+        {
+          "name": "replaceAll",
+          "type": "boolean",
+          "required": false,
+          "desc": "Replace all occurrences (default false; errors if target matches >1 time)"
+        },
+        {
+          "name": "dryRun",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, validate match count and byte diff without modifying the file"
+        },
+        {
+          "name": "fuzzyMatch",
+          "type": "boolean",
+          "required": false,
+          "desc": "If exact match fails and replaceAll=false, allow unique trimmed-whitespace block match while preserving real indentation"
+        },
+        {
+          "name": "expectedSha256",
+          "type": "string",
+          "required": false,
+          "desc": "Optional expected SHA-256 hex of the file before editing (aborts with conflict if file changed on disk)"
+        },
+        {
+          "name": "idempotencyKey",
+          "type": "string",
+          "required": false,
+          "desc": "Optional deduplication key to avoid repeating edits on retry"
+        }
+      ],
+      "tokens": 306
+    },
+    {
+      "name": "find_files",
+      "description": "Recursively search for files by wildcard pattern (e.g. '*.ts', '*Main*') using pure Node.js. Automatically excludes library/, temp/, node_modules/, build/, dist/, _backup/, and .git/.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "rootDir",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute root directory to search"
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": false,
+          "desc": "Wildcard pattern (* and ?), matched against filename or relative path"
+        },
+        {
+          "name": "maxResults",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "excludeDirs",
+          "type": "array",
+          "required": false,
+          "desc": "Extra directory names to exclude"
+        }
+      ],
+      "tokens": 189
+    },
+    {
+      "name": "grep_search",
+      "description": "Search text or regex across project files (uses ripgrep when available, auto-falls back to pure Node.js). If isRegex is omitted and literal search finds 0 matches on a regex-like query (e.g. 'foo|bar'), automatically retries as regex.",
+      "propCount": 9,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "rootDir",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute root directory to search"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Text or regex pattern to find"
+        },
+        {
+          "name": "isRegex",
+          "type": "boolean",
+          "required": false,
+          "desc": "Treat query as regular expression (explicit false forces literal; omitted auto-retries regex on 0 literal matches for re"
+        },
+        {
+          "name": "caseSensitive",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fileGlob",
+          "type": "string",
+          "required": false,
+          "desc": "Optional filename wildcard filter, e.g. '*.ts' or '*.mjs'"
+        },
+        {
+          "name": "maxResults",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "excludeDirs",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "contextLines",
+          "type": "integer",
+          "required": false,
+          "desc": "Optional surrounding context lines (0-5)"
+        },
+        {
+          "name": "filesOnly",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, return matching relative file paths only"
+        }
+      ],
+      "tokens": 317
+    },
+    {
+      "name": "git_inspect",
+      "description": "Read-only git inspection (status, diff_stat, diff, log). Never modifies git state or commits.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "repoDir",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute path to git repository"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": false,
+          "desc": "Optional relative file path for mode='diff'"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Commit count for mode='log'"
+        }
+      ],
+      "tokens": 167
+    },
+    {
+      "name": "code_outline",
+      "description": "Extract structural outline (classes, functions, methods, headings, JSON keys with line numbers) from a file without reading the whole file. Saves 80-90% context.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute file path"
+        },
+        {
+          "name": "maxItems",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 127
+    },
+    {
+      "name": "batch_read",
+      "description": "Read multiple files or specific line ranges in a single MCP round-trip (up to 10 items, default 16000 chars total with max-min fair per-item quota so early large files never starve later entries).",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "desc": "List of files/ranges to read"
+        },
+        {
+          "name": "maxTotalChars",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 225
+    },
+    {
+      "name": "batch_edit",
+      "description": "Apply multiple exact substring replacements across one or more files atomically (validates all edits in memory first; preserves CRLF/LF & UTF-8 BOM). Optional verify command runs immediately after edits succeed.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "edits",
+          "type": "array",
+          "required": true,
+          "desc": "Ordered list of edits to apply atomically"
+        },
+        {
+          "name": "dryRun",
+          "type": "boolean",
+          "required": false,
+          "desc": "Preview validation without writing files"
+        },
+        {
+          "name": "rollbackOnFail",
+          "type": "boolean",
+          "required": false,
+          "desc": "If verify command exits non-zero, automatically restore all modified files from pre-edit backups"
+        },
+        {
+          "name": "verify",
+          "type": "object",
+          "required": false,
+          "desc": "Optional post-edit verification command (runs only when dryRun=false)"
+        }
+      ],
+      "tokens": 364
+    },
+    {
+      "name": "git_action",
+      "description": "Run structured Git write operations (add, commit, push, pull, stash, checkout, branch) safely via execFile without PowerShell quoting or encoding issues.",
+      "propCount": 7,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "repoDir",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute path to git repository"
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "desc": "File paths for action='add' (defaults to ['-A'])"
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "desc": "Commit or stash message"
+        },
+        {
+          "name": "remote",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "branchName",
+          "type": "string",
+          "required": false,
+          "desc": "Target branch name for push/pull/checkout/branch"
+        },
+        {
+          "name": "extraArgs",
+          "type": "array",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 218
+    },
+    {
+      "name": "project_diagnostics",
+      "description": "Run static diagnostics on a project directory (auto-detects tsconfig.json -> tsc --noEmit, eslint, or node --check on JS/MJS files) and return structured error lines.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "projectDir",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute path to project root"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 152
+    },
+    {
+      "name": "batch_outline",
+      "description": "Extract structural code outlines across up to 40 files in one MCP round-trip (capped at maxTotalChars to keep context lean).",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "filePaths",
+          "type": "array",
+          "required": true,
+          "desc": "List of absolute file paths"
+        },
+        {
+          "name": "maxItemsPerFile",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxTotalChars",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 164
+    },
+    {
+      "name": "batch_search",
+      "description": "Run up to 10 read-only queries (grep, find, git status/diff_stat/log) in a single MCP round-trip, capped at maxTotalChars.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "queries",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "maxTotalChars",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 296
+    },
+    {
+      "name": "run_checks",
+      "description": "Run up to 6 verification commands concurrently (UTF-8 PowerShell) and return a compact pass/fail summary.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "checks",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "timeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 175
+    },
+    {
+      "name": "project_bootstrap",
+      "description": "One-shot project context snapshot: top-level files, git status/recent commits, package.json scripts, AGENTS.md/README.md excerpts, and matching MEMORY.md notes.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "projectDir",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute path to project directory"
+        },
+        {
+          "name": "maxChars",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 132
+    }
+  ],
+  "schema_bytes": 57324,
+  "exact_tokens": 13324,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 2581,
+  "slug": "441777523--gemini-local-master-hub",
+  "probed_at": "2026-12-14T05:39:57.720Z",
+  "first_probed_at": "2026-12-14T05:39:57.720Z",
+  "probe_count": 1,
+  "approx_tokens": 13324,
+  "notes": "53 个工具、13,324 token（单工具 251），9 大工具组：MCP 主服务、公网隧道、多智能体、CUA 桌面桥、DevTools、Python、Ripgrep、视觉代理、Cocos。这是把「本地内核 + 云端 AI 通用中枢」做成一体的思路 —— 同一份本地服务同时服务 Gemini / Muse / Claude / ChatGPT 等多个云端客户端。冷启动 2,581ms。",
+  "notes_en": "53 tools at 13,324 tokens (251 each) across 9 groups: MCP core, public tunnel, multi-agent, CUA desktop bridge, DevTools, Python, ripgrep, vision proxy, Cocos. The design is one local kernel serving many cloud clients (Gemini / Muse / Claude / ChatGPT) at once. Cold start 2,581ms."
+}
