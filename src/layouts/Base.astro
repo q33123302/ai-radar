@@ -110,6 +110,23 @@ const canonical = cleanPath
           <a href={`${langPrefix(lang)}/token/`} aria-current={cleanPath === 'token' ? 'page' : undefined}>{TOKEN_UI[lang].nav}</a>
           <a href={`${langPrefix(lang)}/lab/`} aria-current={cleanPath === 'lab' ? 'page' : undefined}>{LAB_UI[lang].nav}</a>
           {/*
+            两个独立工具页（配置互转器 / MCP 安全体检）。
+
+            它们是 public/tools/ 下的纯静态页，只有一份中文版，没有
+            /en/tools/ 之类的语言前缀副本 —— 所以 href 不带 langPrefix。
+            四语导航共用同一个目标：工具本身是纯前端 + Pages Functions，
+            语言不影响功能。
+
+            aria-current 用带前缀的 cleanPath 判断会永远不命中，
+            这里分别按 'tools/mcp-converter' 与 'tools/mcp-audit' 匹配。
+          */}
+          <a href="/tools/mcp-converter/" aria-current={cleanPath === 'tools/mcp-converter' ? 'page' : undefined}>
+            {lang === 'zh' ? '配置互转器' : lang === 'ja' ? '設定変換' : lang === 'ko' ? '설정 변환' : 'Converter'}
+          </a>
+          <a href="/tools/mcp-audit/" aria-current={cleanPath === 'tools/mcp-audit' ? 'page' : undefined}>
+            {lang === 'zh' ? 'MCP 安全体检' : lang === 'ja' ? 'セキュリティ監査' : lang === 'ko' ? '보안 점검' : 'Audit'}
+          </a>
+          {/*
             「每日汇总」在 2026-12-08 撤掉。
             原因：它依赖每日爬虫，而爬虫停过两天，导航栏却一直硬指着
             /daily/2026-12-06/ —— 一级导航挂着停更入口是最伤观感的。
