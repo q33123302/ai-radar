@@ -1,0 +1,130 @@
+import { scanGitHubRepo } from "../../src/core/github-scanner.mjs";
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export async function onRequestGet({ params, request, env }) {
+  const slug = String(params.slug || "").replace(/\/+$/, "");
+  const origin = new URL(request.url).origin;
+
+  if (!slug || !slug.includes("--")) {
+    return new Response("Invalid audit slug. Expected /audit/owner--repo/", { status: 404 });
+  }
+
+  try {
+    const data = await scanGitHubRepo(slug, { githubToken: env?.GITHUB_TOKEN || "" });
+    const { repo, report, stars, description } = data;
+    const badgeUrl = `${origin}/badge/${slug}.svg`;
+    const reportUrl = `${origin}/audit/${slug}/`;
+    const mdBadge = `[![MCP Security Audit](${badgeUrl})](${reportUrl})`;
+
+    const rows = report.findings.length
+      ? report.findings
+          .map(
+            (f) => `<tr>
+              <td><span class="sev sev-${esc(f.severity)}">${esc(f.severity.toUpperCase())}</span></td>
+              <td><code>${esc(f.ruleId)}</code></td>
+              <td><strong>${esc(f.title)}</strong><div class="muted">${esc(f.detail)}</div></td>
+              <td><code>${esc(f.file)}:${f.line}</code></td>
+              <td><code>${esc(f.evidence)}</code></td>
+            </tr>`
+          )
+          .join("")
+      : `<tr><td colspan="5" style="text-align:center;color:#16a34a;padding:24px;">No supply-chain, prompt-injection, or exfiltration risks detected in scanned files.</td></tr>`;
+
+    const domains = report.outboundDomains.length
+      ? report.outboundDomains
+          .map(
+            (d) => `<li><code>${esc(d.host)}</code> — <span class="sev sev-${d.risk === "high" ? "critical" : d.risk === "benign" ? "low" : "medium"}">${esc(d.risk)}</span> (${d.count}x)</li>`
+          )
+          .join("")
+      : `<li class="muted">No external outbound URLs detected.</li>`;
+
+    const html = `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>${esc(repo)} MCP Security Audit · Grade ${esc(report.grade)} (${report.score}/100)</title>
+  <meta name="description" content="Supply-chain security audit for ${esc(repo)}: tool poisoning, prompt injection, unpinned dependencies, and outbound network scan." />
+  <link rel="canonical" href="${esc(reportUrl)}" />
+  <style>
+    :root { --bg:#0b1020; --card:#121a2e; --border:#24314f; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1040px; margin:0 auto; padding:32px 20px 64px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; }
+    .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    .grade { font-size:36px; font-weight:800; color:#38bdf8; }
+    .muted { color:var(--muted); font-size:13px; }
+    code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#090d1a; padding:2px 6px; border-radius:6px; font-size:12px; }
+    pre { padding:12px; overflow:auto; border:1px solid var(--border); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    .sev { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; display:inline-block; }
+    .sev-critical { background:#7f1d1d; color:#fecaca; }
+    .sev-high { background:#7c2d12; color:#fed7aa; }
+    .sev-medium { background:#78350f; color:#fde68a; }
+    .sev-low { background:#14532d; color:#bbf7d0; }
+    a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="muted"><a href="/tools/mcp-audit/">← 返回 MCP 在线安全体检器</a> · <a href="/tools/mcp-converter/">配置格式互转器</a></p>
+    <div class="card top">
+      <div>
+        <h1 style="margin:0 0 6px;">${esc(repo)}</h1>
+        <div class="muted">${esc(description || "MCP / Agent Repository Security Audit")} ${stars !== null ? `· ★ ${stars}` : ""}</div>
+        <div style="margin-top:12px;"><img src="${esc(badgeUrl)}" alt="MCP Security Audit Badge" /></div>
+      </div>
+      <div style="text-align:right;">
+        <div class="grade">Grade ${esc(report.grade)} · ${report.score}/100</div>
+        <div class="muted">Risk: ${esc(report.riskLevel.toUpperCase())} · Scanned ${report.filesScanned} files</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">README 安全徽章外链代码（开源作者可直接使用）</h2>
+      <p class="muted">将下方 Markdown 粘贴到仓库 <code>README.md</code>，实时展示安全体检评级：</p>
+      <pre>${esc(mdBadge)}</pre>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">体检明细（${report.findings.length} 项发现）</h2>
+      <table>
+        <thead><tr><th>级别</th><th>规则</th><th>问题描述</th><th>位置</th><th>命中证据</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">出站网络域名测绘（Outbound Network）</h2>
+      <ul>${domains}</ul>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Pro / CI 门禁命令</h2>
+      <p class="muted">在 GitHub Actions / 本地 CI 中阻断高危供应链变更：</p>
+      <pre>${esc(report.proFeaturesSummary.ciGateCommand)}</pre>
+    </div>
+  </div>
+</body>
+</html>`;
+
+    return new Response(html, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "public, max-age=1800"
+      }
+    });
+  } catch (err) {
+    return new Response(`Audit failed for ${slug}: ${err.message}`, { status: 404 });
+  }
+}
