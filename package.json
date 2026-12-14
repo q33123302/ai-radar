@@ -11,6 +11,7 @@
     "validate": "node scripts/radar/schema.mjs --validate",
     "selftest": "node scripts/radar/selftest.mjs",
     "test": "npm run selftest",
+    "tools:test": "node --test test/suite.test.mjs",
     "radar": "node scripts/radar/fetch.mjs && node scripts/radar/enrich.mjs && node scripts/radar/gate.mjs && node scripts/radar/i18n.mjs && node scripts/radar/emit.mjs",
     "radar:gate": "node scripts/radar/gate.mjs",
     "radar:models": "node scripts/radar/models.mjs",
