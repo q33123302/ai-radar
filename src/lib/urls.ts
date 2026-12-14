@@ -84,6 +84,20 @@ export function siteUrls(lang: Lang): SiteUrl[] {
   ];
 
   /**
+   * 两个独立工具页只输出中文一份。
+   *
+   * 它们是 public/tools/ 下的纯静态 HTML（配置互转器 / 安全体检），
+   * 没有 i18n 版本也没有 `/en/tools/...` 对应页。若在这里四语都声明，
+   * sitemap 会为不存在的中英日韩四个 URL 各写一条，全是 404 ——
+   * 反而拖累整站质量分。所以只在 zh 下登记，hreflang 自然只剩
+   * zh-Hans + x-default。
+   */
+  if (lang === 'zh') {
+    urls.push({ path: 'tools/mcp-converter', indexable: true });
+    urls.push({ path: 'tools/mcp-audit', indexable: true });
+  }
+
+  /**
    * 分类页：**other 不进 sitemap**。
    *
    * `/c/other/`（81 个项目，占全站 23.5%）是全站最大分类，但它是个垃圾桶 ——
