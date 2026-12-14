@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MCP &amp; AGENTS.md 多端配置互转与校验器 — Claude / Cursor / Codex / VS Code / Antigravity</title>
+  <meta name="description" content="免费在线把 mcp.json、Claude Desktop、Cursor、OpenAI Codex TOML、VS Code、Windsurf、Antigravity 与 AGENTS.md / CLAUDE.md / SKILL.md / .cursorrules 一键互转并校验字段与密钥安全。" />
+  <style>
+    :root { --bg:#080d1a; --card:#11192e; --border:#233050; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1160px; margin:0 auto; padding:28px 20px 64px; }
+    .nav { font-size:13px; margin-bottom:18px; color:var(--muted); }
+    .nav a { color:var(--accent); text-decoration:none; }
+    h1 { margin:0 0 8px; font-size:28px; }
+    .muted { color:var(--muted); font-size:14px; }
+    .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:20px 0; background:var(--card); padding:14px 16px; border-radius:12px; border:1px solid var(--border); }
+    select, button { padding:9px 14px; border-radius:8px; border:1px solid var(--border); background:#090e1c; color:var(--text); font-size:14px; }
+    button.primary { background:var(--accent); color:#041322; font-weight:700; border:none; cursor:pointer; }
+    button.secondary { background:#18233e; cursor:pointer; }
+    .panes { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width:820px) { .panes { grid-template-columns:1fr; } }
+    .pane { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; display:flex; flex-direction:column; }
+    .pane-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:13px; color:var(--muted); }
+    textarea { width:100%; min-height:340px; background:#090d1a; color:#e2e8f0; border:1px solid var(--border); border-radius:8px; padding:12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; resize:vertical; }
+    .diag-list { margin-top:18px; display:flex; flex-direction:column; gap:8px; }
+    .diag { padding:10px 14px; border-radius:8px; font-size:13px; border:1px solid var(--border); }
+    .diag-error { background:#3b1219; border-color:#7f1d1d; color:#fecaca; }
+    .diag-warning { background:#3a280d; border-color:#78350f; color:#fde68a; }
+    .diag-info { background:#10253f; border-color:#1e4976; color:#bae6fd; }
+    .diag-ok { background:#0f2e1d; border-color:#166534; color:#bbf7d0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav"><a href="/">首页</a> · <a href="/tools/mcp-audit/">MCP 安全体检器</a></div>
+    <h1>多端配置互转 &amp; 校验器</h1>
+    <p class="muted">支持 <code>mcp.json</code>（Claude Desktop / Cursor / Codex TOML / VS Code / Windsurf / Antigravity）及 <code>AGENTS.md</code> / <code>CLAUDE.md</code> / <code>SKILL.md</code> / <code>.cursorrules</code>。</p>
+
+    <div class="controls">
+      <label>源格式：
+        <select id="sourceFormat">
+          <option value="auto">自动识别</option>
+          <option value="claude-desktop">Claude Desktop (JSON)</option>
+          <option value="cursor">Cursor (mcp.json)</option>
+          <option value="codex">OpenAI Codex (config.toml)</option>
+          <option value="vscode">VS Code (.vscode/mcp.json)</option>
+          <option value="windsurf">Windsurf</option>
+          <option value="antigravity">Antigravity</option>
+          <option value="agents-md">AGENTS.md</option>
+          <option value="claude-md">CLAUDE.md</option>
+          <option value="skill-md">SKILL.md</option>
+          <option value="cursorrules">.cursorrules / .mdc</option>
+        </select>
+      </label>
+      <label>目标格式：
+        <select id="targetFormat">
+          <option value="cursor">Cursor (.cursor/mcp.json)</option>
+          <option value="claude-desktop">Claude Desktop</option>
+          <option value="codex">OpenAI Codex (TOML)</option>
+          <option value="vscode">VS Code (.vscode/mcp.json)</option>
+          <option value="windsurf">Windsurf</option>
+          <option value="antigravity">Antigravity</option>
+          <option value="agents-md">AGENTS.md</option>
+          <option value="claude-md">CLAUDE.md</option>
+          <option value="skill-md">SKILL.md</option>
+          <option value="cursorrules">.cursorrules / .mdc</option>
+        </select>
+      </label>
+      <button class="primary" id="btnConvert">转换并校验</button>
+      <button class="secondary" id="btnSampleMcp">填充 MCP 示例</button>
+      <button class="secondary" id="btnSampleRule">填充 SKILL.md 示例</button>
+      <button class="secondary" id="btnAudit">送去安全体检 →</button>
+    </div>
+
+    <div class="panes">
+      <div class="pane">
+        <div class="pane-head"><span>输入原始配置 / 规则文件</span><span id="detectedLabel"></span></div>
+        <textarea id="inputArea" spellcheck="false"></textarea>
+      </div>
+      <div class="pane">
+        <div class="pane-head">
+          <span>转换结果</span>
+          <button class="secondary" id="btnCopy" style="padding:4px 10px;font-size:12px;">复制结果</button>
+        </div>
+        <textarea id="outputArea" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <div class="diag-list" id="diagList"></div>
+  </div>
+
+  <script type="module">
+    const SAMPLE_MCP = `{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/alice/projects"],
+      "env": {
+        "API_KEY": "\${MCP_API_KEY}"
+      }
+    }
+  }
+}`;
+    const SAMPLE_RULE = `# Project Agent Rules
+
+Always run unit tests after editing core modules.
+Never commit hardcoded API keys.`;
+
+    const inputEl = document.getElementById("inputArea");
+    const outputEl = document.getElementById("outputArea");
+    const sourceEl = document.getElementById("sourceFormat");
+    const targetEl = document.getElementById("targetFormat");
+    const diagEl = document.getElementById("diagList");
+    const detectedEl = document.getElementById("detectedLabel");
+
+    inputEl.value = SAMPLE_MCP;
+
+    async function runConvert() {
+      diagEl.innerHTML = "";
+      try {
+        const res = await fetch("/api/convert", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            input: inputEl.value,
+            sourceFormat: sourceEl.value,
+            targetFormat: targetEl.value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "转换失败");
+        outputEl.value = data.output || "";
+        detectedEl.textContent = `识别为：${data.sourceFormat}`;
+
+        if (!data.diagnostics || data.diagnostics.length === 0) {
+          diagEl.innerHTML = `<div class="diag diag-ok">校验通过：格式合法，未发现字段缺失、硬编码密钥或版本隐患。</div>`;
+        } else {
+          diagEl.innerHTML = data.diagnostics
+            .map((d) => `<div class="diag diag-${d.severity}"><strong>[${d.severity.toUpperCase()} · ${d.code}]</strong> ${d.message}</div>`)
+            .join("");
+        }
+      } catch (err) {
+        diagEl.innerHTML = `<div class="diag diag-error">${err.message}</div>`;
+      }
+    }
+
+    document.getElementById("btnConvert").addEventListener("click", runConvert);
+    document.getElementById("btnSampleMcp").addEventListener("click", () => {
+      inputEl.value = SAMPLE_MCP;
+      targetEl.value = "codex";
+      runConvert();
+    });
+    document.getElementById("btnSampleRule").addEventListener("click", () => {
+      inputEl.value = SAMPLE_RULE;
+      targetEl.value = "skill-md";
+      runConvert();
+    });
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      if (outputEl.value) await navigator.clipboard.writeText(outputEl.value);
+    });
+    document.getElementById("btnAudit").addEventListener("click", () => {
+      sessionStorage.setItem("pendingAuditContent", inputEl.value);
+      location.href = "/tools/mcp-audit/?from=converter";
+    });
+
+    runConvert();
+  </script>
+</body>
+</html>
