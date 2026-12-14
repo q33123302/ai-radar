@@ -29,6 +29,16 @@ const tri = (v: boolean | null) => (v === true ? t.detail.yes : v === false ? t.
 const days = Math.floor((Date.now() - new Date(p.metrics.pushed_at).getTime()) / 86400000);
 const fetched = p.last_seen;
 const readmeQuote = text?.source_quote ?? '';
+
+/**
+ * <mcp-action-bar> 的 config 属性：优先用该项目解析出的 mcpServers snippet，
+ * 没有就传空对象 —— 组件自己会回落到「/api/convert 拿不到就显示空配置」。
+ *
+ * snippet 本身就是 JSON 字符串（形如 `{"mcpServers":{"x":{...}}}`），
+ * 直接当属性值传即可，Astro 会做 HTML 转义，不会破坏属性边界。
+ */
+const actionBarConfig =
+  p.install?.configs?.[0]?.snippet ?? JSON.stringify({ mcpServers: {} });
 ---
 <nav class="crumbs" aria-label="breadcrumb">
   <a href={homeHref(lang)}>{t.nav.home}</a>
@@ -55,6 +65,19 @@ const readmeQuote = text?.source_quote ?? '';
     <a href={p.repo.html_url} rel="noopener nofollow" target="_blank">{t.detail.repo} ↗</a>
   </div>
 </header>
+
+{/*
+  一键配置互转 + 安全体检条。
+
+  放在首屏正文最上方：从搜索引擎进来的人有一半是想「抄一份能用的配置」，
+  原来要滚到页面中段找 snippet。这个组件把 6 个客户端的配置切换、
+  复制、以及该仓库的安全体检入口压到一行里。
+
+  config 用该项目解析出的 snippet；646 个项目里只有 160 个有 snippet，
+  没有的传空对象，组件仍会显示「体检」入口 —— 不因缺配置就整条消失。
+*/}
+<mcp-action-bar repo={p.repo.full_name} config={actionBarConfig}></mcp-action-bar>
+<script type="module" src="/p-widget/mcp-action-bar.js"></script>
 
 {/*
   未实测提示：明确告诉读者「这个配置是解析 README 得来的，没真跑过」。
