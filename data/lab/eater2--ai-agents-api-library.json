@@ -1,0 +1,205 @@
+{
+  "repo": "eater2/ai_agents_api_library",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 4,
+  "real_tool_names": [
+    "list_categories",
+    "search_apis",
+    "get_api",
+    "get_reviews"
+  ],
+  "real_tool_details": [
+    {
+      "name": "list_categories",
+      "description": "List all categories in the catalog with the number of services in each.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 96
+    },
+    {
+      "name": "search_apis",
+      "description": "Search 300+ catalog entries of third-party APIs and MCP servers (each with a last-checked date) by operation or keywords, with optional category and quality filters. `match`: exact = the entry lists the operation and its example call or an MCP tool performs it; listed = the entry lists it without that evidence; adjacent = a related operation; topic = word match only. Exact is still a search label,",
+      "propCount": 16,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": "The operation you need, e.g. 'text to video', 'geocode street addresses', 'send sms'"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "desc": "Category id from list_categories, e.g. 'video-generation'"
+        },
+        {
+          "name": "mcp",
+          "type": "string",
+          "required": false,
+          "desc": "official: MCP server by the vendor; remote: hosted endpoint that answered an MCP handshake (no install); any: any MCP se"
+        },
+        {
+          "name": "no_auth",
+          "type": "boolean",
+          "required": false,
+          "desc": "Only services usable without any key"
+        },
+        {
+          "name": "free_tier",
+          "type": "boolean",
+          "required": false,
+          "desc": "Only services with lasting free usage (not one-off trial credits)"
+        },
+        {
+          "name": "include_trials",
+          "type": "boolean",
+          "required": false,
+          "desc": "With free_tier: also accept one-off trial or signup credits"
+        },
+        {
+          "name": "no_card",
+          "type": "boolean",
+          "required": false,
+          "desc": "Only services whose free plan needs no payment card (or no account at all)"
+        },
+        {
+          "name": "auth",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "volume",
+          "type": "string",
+          "required": false,
+          "desc": "bulk: many calls (batch jobs, 100+ items); services whose terms forbid bulk use are ranked last. Inferred from the query"
+        },
+        {
+          "name": "min_rating",
+          "type": "number",
+          "required": false,
+          "desc": "Only services whose user reviews (SourceForge) average at least this, e.g. 4. Services without reviews are excluded"
+        },
+        {
+          "name": "min_reviews",
+          "type": "integer",
+          "required": false,
+          "desc": "Only services with at least this many user reviews, e.g. 10. Services without reviews are excluded"
+        },
+        {
+          "name": "min_downloads",
+          "type": "integer",
+          "required": false,
+          "desc": "Only services whose official SDKs (npm + PyPI) have at least this many downloads per month, e.g. 100000. Services withou"
+        },
+        {
+          "name": "min_issue_health",
+          "type": "integer",
+          "required": false,
+          "desc": "Only services whose main GitHub repo (official SDK, MCP server or spec) scores at least this issue_health, e.g. 60. 0-10"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": "fit (default): operation fit and task factors; rating: user rating weighted by review count, so 5/5 from one review does"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Max results, default 10"
+        },
+        {
+          "name": "verbose",
+          "type": "boolean",
+          "required": false,
+          "desc": "Also return ratings (reviews, usage, issues, uptime) and the full MCP block with client config; on by default with an op"
+        }
+      ],
+      "tokens": 1124
+    },
+    {
+      "name": "get_api",
+      "description": "Full entry for one service: docs, auth scheme and how the credential is sent, base URL, operations, MCP endpoint or repository (a repository must be installed; a docs-only server does not call the API), free plan vs trial, rate limits, data policy, notes, last-checked dates, link check, and separate signals: uptime (our availability probes of base URL and MCP endpoint), mcp_repo (archived, last pu",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": "Service id from search_apis"
+        }
+      ],
+      "tokens": 287
+    },
+    {
+      "name": "get_reviews",
+      "description": "Public user reviews of one service (up to 100, from SourceForge): rating, title, pros, cons, overall, reviewer role, company size, date and link to the original. Reviewer names are not included. Reviews do not show whether the API fits the task. Each review has aspect tags; `topics` counts them with example links. Filter with since, max_rating (complaints) or about_api (API, reliability, auth, lim",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": "Service id from search_apis"
+        },
+        {
+          "name": "min_rating",
+          "type": "integer",
+          "required": false,
+          "desc": "Only reviews rated at least this"
+        },
+        {
+          "name": "max_rating",
+          "type": "integer",
+          "required": false,
+          "desc": "Only reviews rated at most this, e.g. 2 for complaints"
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": "Only reviews from this date on, e.g. '2025' or '2025-06-01'"
+        },
+        {
+          "name": "about_api",
+          "type": "boolean",
+          "required": false,
+          "desc": "Only reviews that mention the API, reliability, auth, limits, breaking changes or docs"
+        },
+        {
+          "name": "aspect",
+          "type": "string",
+          "required": false,
+          "desc": "Only reviews tagged with this aspect"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Max reviews, default 20"
+        }
+      ],
+      "tokens": 411
+    }
+  ],
+  "schema_bytes": 8237,
+  "exact_tokens": 1920,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 1556,
+  "slug": "eater2--ai-agents-api-library",
+  "probed_at": "2026-12-14T05:39:57.726Z",
+  "first_probed_at": "2026-12-14T05:39:57.726Z",
+  "probe_count": 1,
+  "approx_tokens": 1920,
+  "notes": "4 个工具、1,920 token（单工具 480）。冷启动 1,556ms，今天最快。",
+  "notes_en": "4 tools at 1,920 tokens (480 each). Cold start 1,556ms, fastest of today."
+}
