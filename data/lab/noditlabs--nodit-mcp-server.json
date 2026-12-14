@@ -1,0 +1,198 @@
+{
+  "repo": "noditlabs/nodit-mcp-server",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 11,
+  "real_tool_names": [
+    "list_nodit_api_categories",
+    "list_nodit_node_apis",
+    "list_nodit_data_apis",
+    "list_nodit_webhook_apis",
+    "list_nodit_aptos_indexer_api_query_root",
+    "get_nodit_aptos_indexer_api_spec",
+    "call_nodit_aptos_indexer_api",
+    "get_nodit_api_spec",
+    "call_nodit_api",
+    "list_nodit_multichain_apis",
+    "call_nodit_multichain_api"
+  ],
+  "real_tool_details": [
+    {
+      "name": "list_nodit_api_categories",
+      "description": "Lists available Nodit API categories from Nodit Blockchain Context. To use the Nodit API tool, you must first call this tool.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 94
+    },
+    {
+      "name": "list_nodit_node_apis",
+      "description": "Lists available Nodit API operations.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 75
+    },
+    {
+      "name": "list_nodit_data_apis",
+      "description": "Lists available Nodit Data API operations.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 76
+    },
+    {
+      "name": "list_nodit_webhook_apis",
+      "description": "Lists available Nodit Webhook API operations.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 79
+    },
+    {
+      "name": "list_nodit_aptos_indexer_api_query_root",
+      "description": "Lists all query roots available in the Nodit Aptos Indexer GraphQL API.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 94
+    },
+    {
+      "name": "get_nodit_aptos_indexer_api_spec",
+      "description": "Returns the GraphQL specification for a specific query root in the Nodit Aptos Indexer API.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "queryRoot",
+          "type": "string",
+          "required": true,
+          "desc": "The name of the query root to get the specification for. Use list_nodit_aptos_indexer_api_query_root to see available qu"
+        }
+      ],
+      "tokens": 156
+    },
+    {
+      "name": "call_nodit_aptos_indexer_api",
+      "description": "Calls a GraphQL query from the Nodit Aptos Indexer API category — the query roots listed by 'list_nodit_aptos_indexer_api_query_root'. Returns the API response. Before making the call, it's recommended to verify the detailed API specifications using the 'get_nodit_aptos_indexer_api_spec' tool. API reference: https://developer.nodit.io/api/api-overview. Please note that using this tool will consume",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "network",
+          "type": "string",
+          "required": true,
+          "desc": "Nodit network to call. Only 'mainnet' is supported."
+        },
+        {
+          "name": "requestBody",
+          "type": "object",
+          "required": true,
+          "desc": "Graphql request body matching the API's spec."
+        }
+      ],
+      "tokens": 255
+    },
+    {
+      "name": "get_nodit_api_spec",
+      "description": "Gets the fully resolved spec details for a Nodit Blockchain Context API operationId. Returns details as a JSON string.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "operationId",
+          "type": "string",
+          "required": true,
+          "desc": "The operationId to get the resolved specification for. Must include the chain prefix in `{chain}-{methodName}` format (e"
+        }
+      ],
+      "tokens": 186
+    },
+    {
+      "name": "call_nodit_api",
+      "description": "Calls an operation from the Nodit Node API or Nodit Data API categories — the operations listed by 'list_nodit_node_apis' and 'list_nodit_data_apis', whose target chain and network go in the URL. Nodit Webhook API operations cannot be invoked with this tool. Before making the call, it's recommended to verify the detailed API specifications using the 'get_nodit_api_spec' tool. API reference: https:",
+      "propCount": 6,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "chain",
+          "type": "string",
+          "required": true,
+          "desc": "Nodit chain to call. e.g. 'ethereum' or 'polygon'."
+        },
+        {
+          "name": "network",
+          "type": "string",
+          "required": true,
+          "desc": "Nodit network to call. e.g. 'mainnet' or 'amoy'."
+        },
+        {
+          "name": "operationId",
+          "type": "string",
+          "required": true,
+          "desc": "Nodit API operationId to call. Must include the chain prefix (e.g., 'ethereum-eth_blocknumber', 'polygon-eth_blocknumber"
+        },
+        {
+          "name": "pathParams",
+          "type": "object",
+          "required": false,
+          "desc": "Path parameters that fill {placeholders} in the request URL (e.g. {\"address\": \"0x...\"}). Map each 'path' parameter from "
+        },
+        {
+          "name": "queryParams",
+          "type": "object",
+          "required": false,
+          "desc": "Query string parameters appended to the request URL (e.g. {\"pagination.limit\": 10}). Map each 'query' parameter from get"
+        },
+        {
+          "name": "requestBody",
+          "type": "object",
+          "required": false,
+          "desc": "JSON request body for POST/PUT endpoints (JSON-RPC, etc.). Not for path/query parameters — use pathParams/queryParams fo"
+        }
+      ],
+      "tokens": 486
+    },
+    {
+      "name": "list_nodit_multichain_apis",
+      "description": "Lists available Nodit Multichain API operations. Each one addresses several chains in a single request and names them inside the request body.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 99
+    },
+    {
+      "name": "call_nodit_multichain_api",
+      "description": "Calls an operation from the Nodit Multichain API category — the operations listed by 'list_nodit_multichain_apis'. These operations address several chains in one request and name them inside the request body rather than in the URL. Verify the request body shape with 'get_nodit_api_spec' before making the call. Please note that using this tool will consume your API quota.",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "operationId",
+          "type": "string",
+          "required": true,
+          "desc": "Multichain API operationId to call, as listed by 'list_nodit_multichain_apis'."
+        },
+        {
+          "name": "requestBody",
+          "type": "object",
+          "required": true,
+          "desc": "JSON request body matching the operation's spec from 'get_nodit_api_spec'. The target chains go inside this body as '{ch"
+        }
+      ],
+      "tokens": 262
+    }
+  ],
+  "schema_bytes": 7805,
+  "exact_tokens": 1864,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 2728,
+  "slug": "noditlabs--nodit-mcp-server",
+  "probed_at": "2026-12-14T05:39:57.724Z",
+  "first_probed_at": "2026-12-14T05:39:57.724Z",
+  "probe_count": 1,
+  "approx_tokens": 1864,
+  "notes": "11 个工具、1,864 token（单工具 169）—— 单工具价格是今天最便宜的。冷启动 2,728ms。",
+  "notes_en": "11 tools at 1,864 tokens (169 each) — the cheapest per tool today. Cold start 2,728ms."
+}
