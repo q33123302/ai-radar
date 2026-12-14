@@ -1,0 +1,441 @@
+{
+  "repo": "weather-mcp/weather-mcp",
+  "ok": true,
+  "phase": "done",
+  "real_tool_count": 6,
+  "real_tool_names": [
+    "get_weather_summary",
+    "get_forecast",
+    "get_current_conditions",
+    "get_alerts",
+    "search_location",
+    "check_service_status"
+  ],
+  "real_tool_details": [
+    {
+      "name": "get_weather_summary",
+      "description": "Get a combined weather overview for a location in a SINGLE call — current conditions, forecast and alerts, optionally air quality and lightning. Best for broad questions like \"What's the weather like in Seattle?\", \"Is it safe to hike today?\", or \"Give me a weather rundown\". For a single specific data product (just the forecast, just alerts, etc.), call that specialized tool directly. Sections that",
+      "propCount": 15,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "latitude",
+          "type": "number",
+          "required": false,
+          "desc": "Latitude (-90 to 90). Not required if location_name or city_name is provided."
+        },
+        {
+          "name": "longitude",
+          "type": "number",
+          "required": false,
+          "desc": "Longitude (-180 to 180). Not required if location_name or city_name is provided."
+        },
+        {
+          "name": "location_name",
+          "type": "string",
+          "required": false,
+          "desc": "A saved location alias, e.g. \"home\". List them with list_saved_locations."
+        },
+        {
+          "name": "city_name",
+          "type": "string",
+          "required": false,
+          "desc": "A place name to geocode, e.g. \"Paris, France\". Include state or country to disambiguate."
+        },
+        {
+          "name": "include",
+          "type": "array",
+          "required": false,
+          "desc": "Which sections to include (default: [\"current\", \"forecast\", \"alerts\"]). Add \"air_quality\" and/or \"lightning\" for a fulle"
+        },
+        {
+          "name": "days",
+          "type": "number",
+          "required": false,
+          "desc": "Number of forecast days to include when the forecast section is requested (1-16 for global, 1-7 for US NOAA, default: 7)"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "desc": "Source for the current and forecast sections: \"auto\" (default: NOAA in the US, Open-Meteo elsewhere), \"noaa\" or \"openmet"
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": false,
+          "desc": "Output verbosity: \"summary\" (shortest), \"standard\" (default, balanced), or \"full\" (everything the source provides)."
+        },
+        {
+          "name": "units",
+          "type": "string",
+          "required": false,
+          "desc": "Unit system for output. Defaults to the server setting; individual *_unit overrides take precedence."
+        },
+        {
+          "name": "temperature_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the temperature unit."
+        },
+        {
+          "name": "wind_speed_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the wind speed unit (\"kn\" is knots)."
+        },
+        {
+          "name": "precipitation_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the precipitation unit."
+        },
+        {
+          "name": "pressure_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the pressure unit."
+        },
+        {
+          "name": "distance_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the distance, visibility and elevation unit."
+        },
+        {
+          "name": "time_format",
+          "type": "string",
+          "required": false,
+          "desc": "Clock format for times."
+        }
+      ],
+      "tokens": 691
+    },
+    {
+      "name": "get_forecast",
+      "description": "Get future weather forecast for a location. Use this for upcoming weather predictions (e.g., \"tomorrow\", \"this week\", \"next 7 days\", \"hourly forecast\"). Automatically selects the best data source: NOAA for US locations (more detailed), Open-Meteo for international locations. For current weather, use get_current_conditions. For past weather, use get_historical_weather.",
+      "propCount": 23,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "latitude",
+          "type": "number",
+          "required": false,
+          "desc": "Latitude (-90 to 90). Not required if location_name or city_name is provided."
+        },
+        {
+          "name": "longitude",
+          "type": "number",
+          "required": false,
+          "desc": "Longitude (-180 to 180). Not required if location_name or city_name is provided."
+        },
+        {
+          "name": "location_name",
+          "type": "string",
+          "required": false,
+          "desc": "A saved location alias, e.g. \"home\". List them with list_saved_locations."
+        },
+        {
+          "name": "city_name",
+          "type": "string",
+          "required": false,
+          "desc": "A place name to geocode, e.g. \"Paris, France\". Include state or country to disambiguate."
+        },
+        {
+          "name": "days",
+          "type": "number",
+          "required": false,
+          "desc": "Number of days to include in forecast (1-16 for global, 1-7 for US NOAA, default: 7)"
+        },
+        {
+          "name": "granularity",
+          "type": "string",
+          "required": false,
+          "desc": "Forecast granularity: \"daily\" for day/night periods, \"hourly\" for hour-by-hour detail, or \"minutely\" for a 2-hour precip"
+        },
+        {
+          "name": "include_precipitation_probability",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include precipitation probability in the forecast output (default: true)"
+        },
+        {
+          "name": "include_severe_weather",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include severe weather probabilities such as thunderstorm chance, wind gust probabilities, and tropical storm/hurricane "
+        },
+        {
+          "name": "include_normals",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include climate normals (30-year averages) for comparison with forecasted temperatures, plus US daily records (default: "
+        },
+        {
+          "name": "include_astronomy",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include astronomy details for each forecast day (default: false, daily forecasts only). Use when asked about the moon ph"
+        },
+        {
+          "name": "include_discussion",
+          "type": "boolean",
+          "required": false,
+          "desc": "Append the latest Area Forecast Discussion and Hazardous Weather Outlook from the local National Weather Service office,"
+        },
+        {
+          "name": "include_solar",
+          "type": "boolean",
+          "required": false,
+          "desc": "Append daily solar radiation (kWh/m², equal to peak sun hours) and sunshine hours for each forecast day (default: false;"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "desc": "Data source: \"auto\" (default, selects NOAA for US or Open-Meteo for international), \"noaa\" (US only), or \"openmeteo\" (gl"
+        },
+        {
+          "name": "compare_models",
+          "type": "boolean",
+          "required": false,
+          "desc": "Compare 5 global weather models (GFS, ECMWF, ICON, GEM, UKMO) and summarize their agreement/divergence instead of a sing"
+        },
+        {
+          "name": "ensemble_spread",
+          "type": "boolean",
+          "required": false,
+          "desc": "Show one model's ensemble spread (ECMWF ENS, 50 members) instead of a single forecast — how confident the model itself i"
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": false,
+          "desc": "Output verbosity: \"summary\" (shortest), \"standard\" (default, balanced), or \"full\" (everything the source provides)."
+        },
+        {
+          "name": "units",
+          "type": "string",
+          "required": false,
+          "desc": "Unit system for output. Defaults to the server setting; individual *_unit overrides take precedence."
+        },
+        {
+          "name": "temperature_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the temperature unit."
+        },
+        {
+          "name": "wind_speed_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the wind speed unit (\"kn\" is knots)."
+        },
+        {
+          "name": "precipitation_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the precipitation unit."
+        },
+        {
+          "name": "pressure_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the pressure unit."
+        },
+        {
+          "name": "distance_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the distance, visibility and elevation unit."
+        },
+        {
+          "name": "time_format",
+          "type": "string",
+          "required": false,
+          "desc": "Clock format for times."
+        }
+      ],
+      "tokens": 1161
+    },
+    {
+      "name": "get_current_conditions",
+      "description": "Get the most recent weather observation for a location. Use this for current weather or when asking about \"today's weather\", \"right now\", or recent conditions without a specific historical date range. Returns NOAA station observations for US locations and Open-Meteo model data for international locations. Automatically includes frostbite-risk and heat-stress (WBGT) context when conditions are extr",
+      "propCount": 14,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "latitude",
+          "type": "number",
+          "required": false,
+          "desc": "Latitude (-90 to 90). Not required if location_name or city_name is provided."
+        },
+        {
+          "name": "longitude",
+          "type": "number",
+          "required": false,
+          "desc": "Longitude (-180 to 180). Not required if location_name or city_name is provided."
+        },
+        {
+          "name": "location_name",
+          "type": "string",
+          "required": false,
+          "desc": "A saved location alias, e.g. \"home\". List them with list_saved_locations."
+        },
+        {
+          "name": "city_name",
+          "type": "string",
+          "required": false,
+          "desc": "A place name to geocode, e.g. \"Paris, France\". Include state or country to disambiguate."
+        },
+        {
+          "name": "include_fire_weather",
+          "type": "boolean",
+          "required": false,
+          "desc": "US locations get NOAA fire-weather indices (Haines, grassland, red-flag); elsewhere, and on source metar, a computed Fos"
+        },
+        {
+          "name": "include_normals",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include climate normals (30-year averages) for comparison with current conditions, plus US daily records (default: false"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "desc": "Data source: \"auto\" (default, selects NOAA for US or Open-Meteo for international), \"noaa\" (US only), \"openmeteo\" (globa"
+        },
+        {
+          "name": "units",
+          "type": "string",
+          "required": false,
+          "desc": "Unit system for output. Defaults to the server setting; individual *_unit overrides take precedence."
+        },
+        {
+          "name": "temperature_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the temperature unit."
+        },
+        {
+          "name": "wind_speed_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the wind speed unit (\"kn\" is knots)."
+        },
+        {
+          "name": "precipitation_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the precipitation unit."
+        },
+        {
+          "name": "pressure_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the pressure unit."
+        },
+        {
+          "name": "distance_unit",
+          "type": "string",
+          "required": false,
+          "desc": "Override the distance, visibility and elevation unit."
+        },
+        {
+          "name": "time_format",
+          "type": "string",
+          "required": false,
+          "desc": "Clock format for times."
+        }
+      ],
+      "tokens": 728
+    },
+    {
+      "name": "get_alerts",
+      "description": "Get active weather alerts, watches, warnings, and advisories for a location. Coverage: the United States (NOAA), Canada (Environment and Climate Change Canada), European MeteoAlarm member countries, Japan (JMA), and the official national CAP feeds of India (NDMA SACHET), the Philippines (PAGASA), Indonesia (BMKG), Mexico (SMN-CONAGUA), Colombia (IDEAM), Saudi Arabia (NCM), New Zealand (MetService)",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "latitude",
+          "type": "number",
+          "required": false,
+          "desc": "Latitude (-90 to 90). Not required if location_name or city_name is provided."
+        },
+        {
+          "name": "longitude",
+          "type": "number",
+          "required": false,
+          "desc": "Longitude (-180 to 180). Not required if location_name or city_name is provided."
+        },
+        {
+          "name": "location_name",
+          "type": "string",
+          "required": false,
+          "desc": "A saved location alias, e.g. \"home\". List them with list_saved_locations."
+        },
+        {
+          "name": "city_name",
+          "type": "string",
+          "required": false,
+          "desc": "A place name to geocode, e.g. \"Paris, France\". Include state or country to disambiguate."
+        },
+        {
+          "name": "active_only",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to show only active alerts (default: true)"
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": false,
+          "desc": "Output verbosity: \"summary\" (shortest), \"standard\" (default, balanced), or \"full\" (everything the source provides)."
+        }
+      ],
+      "tokens": 482
+    },
+    {
+      "name": "search_location",
+      "description": "Search for locations by name and get their coordinates. Uses Nominatim (OpenStreetMap) for coverage of cities, towns, villages and hamlets worldwide. The weather tools geocode city_name themselves, so use this to disambiguate an ambiguous place name or to show the candidate matches (e.g., \"Springfield\", \"San Francisco, CA\", \"Small Village, County\") — not as a required first step before a weather c",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Location name to search for (e.g., \"Paris\", \"New York, NY\", \"Tokyo\")"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum number of results to return (1-50, default: 5)"
+        }
+      ],
+      "tokens": 200
+    },
+    {
+      "name": "check_service_status",
+      "description": "Check whether the upstream weather APIs (NOAA, Open-Meteo) are reachable. Call this after any weather tool returns an error, or before a batch of requests. Returns per-service status and links to the official status pages.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 89
+    }
+  ],
+  "schema_bytes": 14847,
+  "exact_tokens": 3353,
+  "tokenizer": "o200k_base",
+  "server_info": null,
+  "elapsed_ms": 3588,
+  "slug": "weather-mcp--weather-mcp",
+  "probed_at": "2026-12-14T05:39:57.725Z",
+  "first_probed_at": "2026-12-14T05:39:57.725Z",
+  "probe_count": 1,
+  "approx_tokens": 3353,
+  "notes": "6 个工具、3,353 token（单工具 559）—— 工具少但每个参数结构不浅，单工具单价偏高。冷启动 3,588ms 是今天最慢。",
+  "notes_en": "6 tools at 3,353 tokens (559 each) — few tools but none trivial, so the per-tool price runs high. Cold start 3,588ms, slowest of today."
+}
