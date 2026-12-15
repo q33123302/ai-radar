@@ -35,7 +35,7 @@ export async function onRequestGet({ params, request, env }) {
             </tr>`
           )
           .join("")
-      : `<tr><td colspan="5" style="text-align:center;color:#16a34a;padding:24px;">No supply-chain, prompt-injection, or exfiltration risks detected in scanned files.</td></tr>`;
+      : `<tr><td colspan="5" style="text-align:center;color:#127B60;padding:24px;font-weight:600;">No supply-chain, prompt-injection, or exfiltration risks detected in scanned files.</td></tr>`;
 
     const domains = report.outboundDomains.length
       ? report.outboundDomains
@@ -54,32 +54,54 @@ export async function onRequestGet({ params, request, env }) {
   <meta name="description" content="Supply-chain security audit for ${esc(repo)}: tool poisoning, prompt injection, unpinned dependencies, and outbound network scan." />
   <link rel="canonical" href="${esc(reportUrl)}" />
   <style>
-    :root { --bg:#0b1020; --card:#121a2e; --border:#24314f; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+    :root {
+      color-scheme: light;
+      --bg:#FFF9F4; --card:#FFFFFF; --inset:#FDF5F9; --fg:#2D2445; --muted:#625A78;
+      --line:#EFE6F4; --line-strong:#DFCFE9; --accent:#B8245A; --btn:#D92D66;
+      --radius:22px; --radius-sm:14px; --shadow:0 12px 30px -16px rgba(76,46,110,.22);
+    }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    .wrap { max-width:1040px; margin:0 auto; padding:32px 20px 64px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; }
+    body { margin:0; font-family:ui-rounded,"SF Pro Rounded","Nunito","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; background:var(--bg); color:var(--fg); line-height:1.65; }
+    .site-head { position:sticky; top:0; z-index:20; background:rgba(255,249,244,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+    .head-row { max-width:1120px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { font-weight:800; color:var(--fg); text-decoration:none; font-size:16px; }
+    .nav { display:flex; flex-wrap:wrap; gap:14px; font-size:14px; }
+    .nav a { color:var(--muted); text-decoration:none; font-weight:600; }
+    .nav a:hover { color:var(--accent); }
+    .wrap { max-width:1120px; margin:0 auto; padding:28px 20px 64px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-bottom:20px; box-shadow:var(--shadow); }
     .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
-    .grade { font-size:36px; font-weight:800; color:#38bdf8; }
+    .grade { font-size:34px; font-weight:800; color:var(--accent); }
     .muted { color:var(--muted); font-size:13px; }
-    code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#090d1a; padding:2px 6px; border-radius:6px; font-size:12px; }
-    pre { padding:12px; overflow:auto; border:1px solid var(--border); }
+    code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--inset); padding:2px 6px; border-radius:8px; font-size:12px; color:var(--fg); }
+    pre { padding:14px; overflow:auto; border:1px solid var(--line); border-radius:var(--radius-sm); }
     table { width:100%; border-collapse:collapse; font-size:13px; }
-    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
-    .sev { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; display:inline-block; }
-    .sev-critical { background:#7f1d1d; color:#fecaca; }
-    .sev-high { background:#7c2d12; color:#fed7aa; }
-    .sev-medium { background:#78350f; color:#fde68a; }
-    .sev-low { background:#14532d; color:#bbf7d0; }
+    th, td { text-align:left; padding:11px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    .sev { padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; display:inline-block; }
+    .sev-critical { background:#FFE3EA; color:#C92A20; }
+    .sev-high { background:#FFF1DB; color:#8A5D00; }
+    .sev-medium { background:#FEF7D6; color:#8A5D00; }
+    .sev-low { background:#E2F7F0; color:#127B60; }
     a { color:var(--accent); text-decoration:none; }
+    .site-foot { border-top:1px solid var(--line); padding:20px; text-align:center; font-size:13px; color:var(--muted); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <p class="muted"><a href="/tools/mcp-audit/">← 返回 MCP 在线安全体检器</a> · <a href="/tools/mcp-converter/">配置格式互转器</a></p>
+  <header class="site-head">
+    <div class="head-row">
+      <a class="brand" href="/">AI Radar</a>
+      <nav class="nav">
+        <a href="/">今日</a>
+        <a href="/all/">全部项目</a>
+        <a href="/convert/">配置互转</a>
+        <a href="/tools/mcp-audit/">安全体检</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
     <div class="card top">
       <div>
-        <h1 style="margin:0 0 6px;">${esc(repo)}</h1>
+        <h1 style="margin:0 0 6px;font-size:26px;">${esc(repo)}</h1>
         <div class="muted">${esc(description || "MCP / Agent Repository Security Audit")} ${stars !== null ? `· ★ ${stars}` : ""}</div>
         <div style="margin-top:12px;"><img src="${esc(badgeUrl)}" alt="MCP Security Audit Badge" /></div>
       </div>
@@ -90,13 +112,13 @@ export async function onRequestGet({ params, request, env }) {
     </div>
 
     <div class="card">
-      <h2 style="margin-top:0;">README 安全徽章外链代码（开源作者可直接使用）</h2>
+      <h2 style="margin-top:0;font-size:18px;">README 安全徽章外链代码</h2>
       <p class="muted">将下方 Markdown 粘贴到仓库 <code>README.md</code>，实时展示安全体检评级：</p>
       <pre>${esc(mdBadge)}</pre>
     </div>
 
     <div class="card">
-      <h2 style="margin-top:0;">体检明细（${report.findings.length} 项发现）</h2>
+      <h2 style="margin-top:0;font-size:18px;">体检明细（${report.findings.length} 项发现）</h2>
       <table>
         <thead><tr><th>级别</th><th>规则</th><th>问题描述</th><th>位置</th><th>命中证据</th></tr></thead>
         <tbody>${rows}</tbody>
@@ -104,16 +126,17 @@ export async function onRequestGet({ params, request, env }) {
     </div>
 
     <div class="card">
-      <h2 style="margin-top:0;">出站网络域名测绘（Outbound Network）</h2>
+      <h2 style="margin-top:0;font-size:18px;">出站网络域名测绘（Outbound Network）</h2>
       <ul>${domains}</ul>
     </div>
 
     <div class="card">
-      <h2 style="margin-top:0;">Pro / CI 门禁命令</h2>
+      <h2 style="margin-top:0;font-size:18px;">Pro / CI 门禁命令</h2>
       <p class="muted">在 GitHub Actions / 本地 CI 中阻断高危供应链变更：</p>
       <pre>${esc(report.proFeaturesSummary.ciGateCommand)}</pre>
     </div>
-  </div>
+  </main>
+  <footer class="site-foot">AI Radar · MCP &amp; Agent Supply-Chain Security Audit</footer>
 </body>
 </html>`;
 
