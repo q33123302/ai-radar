@@ -65,6 +65,11 @@ jobs:
         run: node scripts/radar/enrich.mjs
 
       - name: 3 gate (four quality gates)
+        env:
+          # 一次性：2026-12-16 补录 10 个前端/UI Skill 仓库（backfill 已进 enriched）。
+          # 日常 8 的防抖把其中 5 个推迟成 C 档，这里临时抬高让整批过门。
+          # 下一轮可删回默认（gate.mjs 里 MAX_NEW_PER_DAY ?? 8）。
+          MAX_NEW_PER_DAY: '48'
         run: node scripts/radar/gate.mjs
 
       - name: 4 four-language summaries
