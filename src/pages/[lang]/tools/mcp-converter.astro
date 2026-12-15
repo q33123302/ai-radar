@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+import McpConverterView from '../../../components/McpConverterView.astro';
+import { ui, type Lang } from '../../../i18n/site';
+import { dailyDates } from '../../../lib/registry';
+
+export function getStaticPaths() {
+  return (['en', 'ja', 'ko'] as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = ui(lang);
+
+const META: Record<string, { title: string; desc: string }> = {
+  en: {
+    title: 'Multi-Client MCP & AGENTS.md Converter',
+    desc: 'Convert and validate mcp.json across Claude Desktop, Cursor, Codex TOML, VS Code, Windsurf, Antigravity, plus AGENTS.md, CLAUDE.md, SKILL.md, and .cursorrules.'
+  },
+  ja: {
+    title: 'マルチクライアント MCP & AGENTS.md 変換ツール',
+    desc: 'Claude Desktop、Cursor、Codex TOML、VS Code、Windsurf、Antigravity 間の mcp.json と AGENTS.md / SKILL.md / .cursorrules を相互変換・検証します。'
+  },
+  ko: {
+    title: '멀티 클라이언트 MCP & AGENTS.md 변환기',
+    desc: 'Claude Desktop, Cursor, Codex TOML, VS Code, Windsurf, Antigravity 및 AGENTS.md / SKILL.md / .cursorrules 설정을 상호 변환하고 검증합니다.'
+  }
+};
+const m = META[lang] ?? META.en;
+---
+<Base
+  lang={lang}
+  path="tools/mcp-converter"
+  title={`${m.title} — ${t.siteName}`}
+  desc={m.desc}
+  latestDaily={dailyDates()[0] ?? null}
+>
+  <McpConverterView lang={lang} />
+</Base>

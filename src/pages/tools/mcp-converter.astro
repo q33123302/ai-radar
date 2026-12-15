@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import McpConverterView from '../../components/McpConverterView.astro';
+import { ui } from '../../i18n/site';
+import { dailyDates } from '../../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+---
+<Base
+  lang={lang}
+  path="tools/mcp-converter"
+  title={`多端配置互转与校验器 — ${t.siteName}`}
+  desc="免费在线将 mcp.json、Claude Desktop、Cursor、OpenAI Codex TOML、VS Code、Windsurf、Antigravity 与 AGENTS.md / SKILL.md / .cursorrules 互转并校验密钥与版本。"
+  latestDaily={dailyDates()[0] ?? null}
+>
+  <McpConverterView lang={lang} />
+</Base>

@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+import McpAuditView from '../../../components/McpAuditView.astro';
+import { ui, type Lang } from '../../../i18n/site';
+import { dailyDates } from '../../../lib/registry';
+
+export function getStaticPaths() {
+  return (['en', 'ja', 'ko'] as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = ui(lang);
+
+const META: Record<string, { title: string; desc: string }> = {
+  en: {
+    title: 'MCP / Skill Supply-Chain Security Auditor',
+    desc: 'Scan GitHub repos or paste mcp.json / SKILL.md to detect Tool Poisoning, hidden prompt injection, unpinned npx/uvx, and data exfiltration paths.'
+  },
+  ja: {
+    title: 'MCP / Skill セキュリティ診断ツール',
+    desc: 'GitHub リポジトリや mcp.json / SKILL.md をスキャンし、Tool Poisoning、未固定 npx/uvx、外部送信経路を検出します。'
+  },
+  ko: {
+    title: 'MCP / Skill 보안 점검기',
+    desc: 'GitHub 저장소 또는 mcp.json / SKILL.md를 스캔하여 Tool Poisoning, 미고정 npx/uvx 및 데이터 유출 경로를 탐지합니다.'
+  }
+};
+const m = META[lang] ?? META.en;
+---
+<Base
+  lang={lang}
+  path="tools/mcp-audit"
+  title={`${m.title} — ${t.siteName}`}
+  desc={m.desc}
+  latestDaily={dailyDates()[0] ?? null}
+>
+  <McpAuditView lang={lang} />
+</Base>

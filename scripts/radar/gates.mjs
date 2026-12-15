@@ -54,9 +54,14 @@ export function gateSubstance(x) {
   // 1) 仓库名
   if (NAME_AI_RE.test(x.full_name ?? '')) return true;
 
-  // 2) topics 前 3
-  const top3 = (x.topics ?? []).slice(0, 3).map((t) => String(t).toLowerCase());
-  if (top3.some((t) => CORE_TOPIC_RE.test(t))) return true;
+  // 2) topics —— 全量检查，不是只看前 3。
+  //    之前 slice(0,3) 漏掉了大量真 AI 项目：microsoft/markitdown（★202k）的 topics
+  //    ["autogen","autogen-extension","langchain",...,"openai"] —— openai/autogen 都是
+  //    CORE_TOPIC_RE 能命中的词，只是排在 4 位之后，前 3 条被 autogen 系列的
+  //    非标准写法占满。topics 的数组顺序本身就不可靠（GitHub 按添加顺序存），
+  //    只看前 3 等于给「先打了什么标签」随机判分。
+  const allTopics = (x.topics ?? []).map((t) => String(t).toLowerCase());
+  if (allTopics.some((t) => CORE_TOPIC_RE.test(t))) return true;
 
   // 3) 真实配置块比标签硬
   if ((x.configs ?? []).length > 0) return true;

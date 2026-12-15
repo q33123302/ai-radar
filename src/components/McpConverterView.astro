@@ -1,0 +1,237 @@
+---
+import type { Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const T = {
+  zh: {
+    h1: '多端配置互转 & 校验器',
+    lead: '支持 mcp.json（Claude Desktop / Cursor / Codex TOML / VS Code / Windsurf / Antigravity）及 AGENTS.md / CLAUDE.md / SKILL.md / .cursorrules 互转与安全校验。',
+    src: '源格式',
+    tgt: '目标格式',
+    auto: '自动识别',
+    convert: '转换并校验',
+    sampleMcp: 'MCP 示例',
+    sampleRule: 'SKILL.md 示例',
+    toAudit: '送去安全体检 →',
+    inputLabel: '输入原始配置 / 规则文件',
+    outputLabel: '转换结果',
+    copy: '复制结果',
+    copied: '已复制 ✓',
+    pass: '校验通过：格式合法，未发现字段缺失、硬编码密钥或版本隐患。'
+  },
+  en: {
+    h1: 'Multi-Client Config Converter & Validator',
+    lead: 'Convert and validate mcp.json (Claude Desktop / Cursor / Codex TOML / VS Code / Windsurf / Antigravity) and AGENTS.md / CLAUDE.md / SKILL.md / .cursorrules.',
+    src: 'Source',
+    tgt: 'Target',
+    auto: 'Auto-detect',
+    convert: 'Convert & Validate',
+    sampleMcp: 'MCP Sample',
+    sampleRule: 'SKILL.md Sample',
+    toAudit: 'Run Security Audit →',
+    inputLabel: 'Input Config / Rules',
+    outputLabel: 'Converted Output',
+    copy: 'Copy Output',
+    copied: 'Copied ✓',
+    pass: 'Validation passed: valid schema with no missing fields, hardcoded secrets, or unpinned runners.'
+  },
+  ja: {
+    h1: 'マルチクライアント設定変換 & 検証',
+    lead: 'mcp.json（Claude Desktop / Cursor / Codex TOML / VS Code / Windsurf / Antigravity）と AGENTS.md / CLAUDE.md / SKILL.md / .cursorrules の相互変換と検証に対応。',
+    src: '変換元',
+    tgt: '変換先',
+    auto: '自動判定',
+    convert: '変換して検証',
+    sampleMcp: 'MCP サンプル',
+    sampleRule: 'SKILL.md サンプル',
+    toAudit: 'セキュリティ診断へ →',
+    inputLabel: '入力設定 / ルール',
+    outputLabel: '変換結果',
+    copy: 'コピー',
+    copied: 'コピー済み ✓',
+    pass: '検証パス：必須項目・ハードコード鍵・バージョン未固定の問題はありません。'
+  },
+  ko: {
+    h1: '멀티 클라이언트 설정 변환 & 검증기',
+    lead: 'mcp.json(Claude Desktop / Cursor / Codex TOML / VS Code / Windsurf / Antigravity) 및 AGENTS.md / CLAUDE.md / SKILL.md / .cursorrules 상호 변환과 검증을 지원합니다.',
+    src: '원본 형식',
+    tgt: '대상 형식',
+    auto: '자동 감지',
+    convert: '변환 및 검증',
+    sampleMcp: 'MCP 예시',
+    sampleRule: 'SKILL.md 예시',
+    toAudit: '보안 점검 실행 →',
+    inputLabel: '입력 설정 / 규칙 파일',
+    outputLabel: '변환 결과',
+    copy: '결과 복사',
+    copied: '복사됨 ✓',
+    pass: '검증 통과: 누락된 필드, 하드코딩된 시크릿 또는 미고정 버전이 없습니다.'
+  }
+}[lang];
+---
+<style>
+  .tool-btn {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--inset);
+    color: var(--fg);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tool-btn:hover {
+    border-color: var(--pink-line);
+    background: var(--accent-soft);
+  }
+</style>
+
+<header class="page-head">
+  <h1>{T.h1}</h1>
+  <p class="lead">{T.lead}</p>
+</header>
+
+<section class="card" style="padding:18px 20px; margin-bottom:18px;">
+  <div class="tool-actions" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+    <label style="font-size:13px; font-weight:600;">{T.src}
+      <select id="sourceFormat" style="margin-left:6px; padding:7px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--inset); color:var(--fg);">
+        <option value="auto">{T.auto}</option>
+        <option value="claude-desktop">Claude Desktop (JSON)</option>
+        <option value="cursor">Cursor (mcp.json)</option>
+        <option value="codex">OpenAI Codex (config.toml)</option>
+        <option value="vscode">VS Code (.vscode/mcp.json)</option>
+        <option value="windsurf">Windsurf</option>
+        <option value="antigravity">Antigravity</option>
+        <option value="agents-md">AGENTS.md</option>
+        <option value="claude-md">CLAUDE.md</option>
+        <option value="skill-md">SKILL.md</option>
+        <option value="cursorrules">.cursorrules / .mdc</option>
+      </select>
+    </label>
+    <label style="font-size:13px; font-weight:600;">{T.tgt}
+      <select id="targetFormat" style="margin-left:6px; padding:7px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--inset); color:var(--fg);">
+        <option value="cursor">Cursor (.cursor/mcp.json)</option>
+        <option value="claude-desktop">Claude Desktop</option>
+        <option value="codex">OpenAI Codex (TOML)</option>
+        <option value="vscode">VS Code (.vscode/mcp.json)</option>
+        <option value="windsurf">Windsurf</option>
+        <option value="antigravity">Antigravity</option>
+        <option value="agents-md">AGENTS.md</option>
+        <option value="claude-md">CLAUDE.md</option>
+        <option value="skill-md">SKILL.md</option>
+        <option value="cursorrules">.cursorrules / .mdc</option>
+      </select>
+    </label>
+    <button type="button" class="fill" id="btnConvert">{T.convert}</button>
+    <button type="button" class="tool-btn" id="btnSampleMcp">{T.sampleMcp}</button>
+    <button type="button" class="tool-btn" id="btnSampleRule">{T.sampleRule}</button>
+    <button type="button" class="tool-btn" id="btnAudit">{T.toAudit}</button>
+  </div>
+</section>
+
+<div class="tool-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;">
+  <section class="card" style="padding:18px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span class="muted" style="font-size:13px; font-weight:600;">{T.inputLabel}</span>
+      <span id="detectedLabel" class="muted" style="font-size:12px;"></span>
+    </div>
+    <textarea id="inputArea" spellcheck="false" style="width:100%; min-height:320px; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--line); background:var(--inset); color:var(--fg); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px;"></textarea>
+  </section>
+
+  <section class="card" style="padding:18px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span class="muted" style="font-size:13px; font-weight:600;">{T.outputLabel}</span>
+      <button type="button" class="tool-btn" id="btnCopy" style="padding:5px 12px; font-size:12px;">{T.copy}</button>
+    </div>
+    <textarea id="outputArea" readonly spellcheck="false" style="width:100%; min-height:320px; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--line); background:var(--inset); color:var(--fg); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px;"></textarea>
+  </section>
+</div>
+
+<div id="diagList" style="margin-top:16px; display:flex; flex-direction:column; gap:8px;"></div>
+
+<script is:inline define:vars={{ passText: T.pass, copyText: T.copy, copiedText: T.copied }}>
+  const SAMPLE_MCP = `{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@1.0.0", "."],
+      "env": {
+        "API_KEY": "\${MCP_API_KEY}"
+      }
+    }
+  }
+}`;
+  const SAMPLE_RULE = `# Project Agent Rules\n\nAlways run unit tests after editing core modules.\nNever commit hardcoded API keys.`;
+
+  const inputEl = document.getElementById("inputArea");
+  const outputEl = document.getElementById("outputArea");
+  const sourceEl = document.getElementById("sourceFormat");
+  const targetEl = document.getElementById("targetFormat");
+  const diagEl = document.getElementById("diagList");
+  const detectedEl = document.getElementById("detectedLabel");
+  const copyBtn = document.getElementById("btnCopy");
+
+  inputEl.value = SAMPLE_MCP;
+
+  async function runConvert() {
+    diagEl.innerHTML = "";
+    try {
+      const res = await fetch("/api/convert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          input: inputEl.value,
+          sourceFormat: sourceEl.value,
+          targetFormat: targetEl.value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Conversion failed");
+      outputEl.value = data.output || "";
+      detectedEl.textContent = data.sourceFormat || "";
+
+      if (!data.diagnostics || data.diagnostics.length === 0) {
+        diagEl.innerHTML = `<div class="card" style="padding:12px 16px; background:#E2F7F0; border-color:#A8E6D0; color:#127B60; font-size:13px;">${passText}</div>`;
+      } else {
+        diagEl.innerHTML = data.diagnostics.map((d) => {
+          const bg = d.severity === "error" ? "#FFE3EA" : d.severity === "warning" ? "#FFF1DB" : "#EEF4FF";
+          const fg = d.severity === "error" ? "#C92A20" : d.severity === "warning" ? "#8A5D00" : "#2D2445";
+          return `<div class="card" style="padding:12px 16px; background:${bg}; color:${fg}; font-size:13px;"><strong>[${d.severity.toUpperCase()} · ${d.code}]</strong> ${d.message}</div>`;
+        }).join("");
+      }
+    } catch (err) {
+      diagEl.innerHTML = `<div class="card" style="padding:12px 16px; background:#FFE3EA; color:#C92A20; font-size:13px;">${err.message}</div>`;
+    }
+  }
+
+  document.getElementById("btnConvert").addEventListener("click", runConvert);
+  document.getElementById("btnSampleMcp").addEventListener("click", () => {
+    inputEl.value = SAMPLE_MCP;
+    targetEl.value = "codex";
+    runConvert();
+  });
+  document.getElementById("btnSampleRule").addEventListener("click", () => {
+    inputEl.value = SAMPLE_RULE;
+    targetEl.value = "skill-md";
+    runConvert();
+  });
+  copyBtn.addEventListener("click", async () => {
+    if (!outputEl.value) return;
+    await navigator.clipboard.writeText(outputEl.value);
+    copyBtn.textContent = copiedText;
+    setTimeout(() => (copyBtn.textContent = copyText), 1500);
+  });
+  document.getElementById("btnAudit").addEventListener("click", () => {
+    sessionStorage.setItem("pendingAuditContent", inputEl.value);
+    const prefix = location.pathname.match(/^\/(en|ja|ko)\//)?.[0] || "/";
+    location.href = `${prefix}tools/mcp-audit/?from=converter`;
+  });
+
+  runConvert();
+</script>

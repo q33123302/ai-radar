@@ -10,6 +10,13 @@
 
 import path from 'node:path';
 import { gh, readJson, writeJson, flushEtags, stripBadges, extractConfig, extractToolCount, detectClients, detectSecurity, detectTransport, detectCategory, daysSince, DATA } from './lib.mjs';
+import { fetchDocsBundle } from './enrich-docs.mjs';
+
+/**
+ * README 之外的文档增量（docs/ · CHANGELOG · package.json · pyproject.toml · homepage）。
+ * 默认开启，可用 RADAR_ENRICH_DOCS=0 关掉做对照。
+ */
+const FETCH_DOCS = process.env.RADAR_ENRICH_DOCS !== '0';
 
 const CANDIDATES = path.join(DATA, 'candidates.json');
 const ENRICHED = path.join(DATA, 'enriched.json');
@@ -76,6 +83,17 @@ async function readme(c) {
     const clean = stripBadges(md);
     const parsed = extractConfig(md);
 
+    // 文档增量：docs/ · CHANGELOG · package.json · pyproject.toml · homepage
+    // 失败时返回全空结构，不影响主流程
+    let docs = null;
+    if (FETCH_DOCS) {
+      try {
+        docs = await fetchDocsBundle(c);
+      } catch {
+        docs = null;
+      }
+    }
+
     out.push({
       ...c,
       readme_len: clean.length,
@@ -88,9 +106,13 @@ async function readme(c) {
       security: detectSecurity(md, parsed),
       transport: detectTransport(md, parsed),
       category: detectCategory(c.topics, c.description),
+      docs,
       skipped: false,
     });
     fetched++;
+    if (docs && (docs.docs_sources?.length ?? 0) > 0) {
+      console.log(`  + 文档增量 ${c.full_name}: ${docs.docs_sources.join(', ')}`);
+    }
     if (fetched % 50 === 0) console.log(`  已抓 ${fetched}...`);
   }
 

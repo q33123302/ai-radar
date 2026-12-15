@@ -931,18 +931,24 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
         这两个保留「单行横滑 + 右缘渐隐」，.cats 改 2 列等宽网格。
    纯 CSS，不改 DOM 结构，所有 <a> 仍在 HTML 里 → 内链抓取不受影响。 */
 @media (max-width: 640px) {
-  /* 导航：换行，去掉渐隐遮罩 */
+  .head-row { padding: 8px 14px; gap: 6px; }
+  .brand { font-size: 0.9rem; gap: 6px; white-space: nowrap; }
+  .brand-mark { width: 22px; height: 22px; }
+  .langs { font-size: 0.72rem; padding: 2px; gap: 1px; }
+  .langs a { padding: 3px 6px; }
+
+  /* 导航：紧凑 2 行全部可见（零隐藏、零横向裁切、不影响 SEO） */
   .nav {
     flex-wrap: wrap;
     overflow-x: visible;
-    row-gap: 6px;
-    padding-right: 0;
+    gap: 2px 4px;
+    padding: 2px 0 0;
     -webkit-mask-image: none;
     mask-image: none;
   }
   .nav a {
-    padding: 7px 11px;
-    font-size: 0.85rem;
+    padding: 5px 8px;
+    font-size: 0.8rem;
   }
 
   /* 客户端胶囊：保持单行横滑 */

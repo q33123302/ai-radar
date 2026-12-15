@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import McpAuditView from '../../components/McpAuditView.astro';
+import { ui } from '../../i18n/site';
+import { dailyDates } from '../../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+---
+<Base
+  lang={lang}
+  path="tools/mcp-audit"
+  title={`MCP / Skill 在线安全体检器 — ${t.siteName}`}
+  desc="检测 MCP Server 与 Skill 中的 Tool Poisoning 隐蔽提示注入、未锁版本 npx/uvx、危险 Shell 执行与出站数据外带路径。"
+  latestDaily={dailyDates()[0] ?? null}
+>
+  <McpAuditView lang={lang} />
+</Base>

@@ -29,13 +29,20 @@
   # The site uses none of these APIs; deny them explicitly.
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
 
-  # Browsers keep HTML 10 minutes (content changes daily, longer would show
-  # stale data to returning readers). Edge gets 1 hour plus a day of
-  # stale-while-revalidate: after expiry the stale copy is served while
-  # revalidating in the background, so no visitor waits.
-  # Cloudflare Pages replaces deployments atomically and purges on its own,
-  # so nothing stale lingers.
-  Cache-Control: public, max-age=600, s-maxage=3600, stale-while-revalidate=86400
+  # Deliberately no Cache-Control here.
+  #
+  # Measured: /_astro/* and /* both match, and Cache-Control is a MULTI-VALUE
+  # header, so Cloudflare CONCATENATES their values. The live response header
+  # really was:
+  #   "public, max-age=31536000, immutable, public, max-age=600, s-maxage=3600, ..."
+  # Two max-age directives coexist and the spec does not say which wins --
+  # that is an undefined cache policy, not a working one.
+  #
+  # Trade-off: the immutable rule on /_astro/* matters more (build artifacts
+  # carry a content hash and never change), so /* gives up Cache-Control and
+  # leaves the only instance to /_astro/*. HTML already runs through Pages'
+  # DYNAMIC path (never edge-cached), so losing a browser-level cache entry
+  # there costs nothing.
 
   # CSP starts as Report-Only: observe for a week, then promote to enforcing.
   # Three deliberate relaxations, each a real usage in the build output:

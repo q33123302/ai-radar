@@ -1,0 +1,130 @@
+/**
+ * 补录指定仓库（不依赖 GitHub Search 命中）。
+ *
+ * 背景：fetch.mjs 只做 GitHub Search，很多高热度 Skill / MCP 仓库
+ * 不会出现在搜索窗口（topic 不在查询词里 / 推送时间久）。它们从来
+ * 进不了 candidates.json，enrich 自然也覆盖不到。
+ *
+ * 本脚本做两件事：
+ *   1. 把 TARGETS 补进 candidates.json（若不在）
+ *   2. 直接抓 GitHub 元数据 + README，写成 enriched 条目（若不在）
+ *
+ * 顺序要求：必须跑在 fetch.mjs 之后（否则 candidates 被重写）、
+ * enrich.mjs 之前（enrich 从 candidates 读，会补抓 README）。
+ *
+ * 幂等：任意一侧已存在就跳过。
+ */
+import path from 'node:path';
+import {
+  gh, readJson, writeJson, flushEtags, stripBadges, extractConfig,
+  extractToolCount, detectClients, detectSecurity, detectTransport,
+  detectCategory, slugify, DATA,
+} from './lib.mjs';
+import { fetchDocsBundle } from './enrich-docs.mjs';
+
+const CANDIDATES = path.join(DATA, 'candidates.json');
+const ENRICHED = path.join(DATA, 'enriched.json');
+
+/**
+ * 补录名单 —— 前端 / UI 设计 Agent Skill 高热搜仓库（2026-12-16）。
+ * 改这一行即可换批次。
+ */
+const TARGETS = [
+  'Nutlope/hallmark',
+  'nextlevelbuilder/ui-ux-pro-max-skill',
+  'Leonxlnx/taste-skill',
+  'oso95/scroll-world',
+  'jakubkrehel/skills',
+  'zarazhangrui/frontend-slides',
+  'cathrynlavery/diagram-design',
+  'tt-a1i/archify',
+  'JCodesMore/ai-website-cloner-template',
+  'google-labs-code/stitch-skills',
+];
+
+function normalizeRepo(r) {
+  return {
+    id: r.id,
+    full_name: r.full_name,
+    slug: slugify(r.full_name),
+    kind: 'mcp-server',
+    html_url: r.html_url,
+    homepage: r.homepage ?? '',
+    default_branch: r.default_branch ?? 'main',
+    license: r.license?.spdx_id ?? null,
+    language: r.language ?? null,
+    size_kb: r.size ?? 0,
+    stars: r.stargazers_count ?? 0,
+    forks: r.forks_count ?? 0,
+    open_issues: r.open_issues_count ?? 0,
+    created_at: r.created_at,
+    pushed_at: r.pushed_at,
+    topics: r.topics ?? [],
+    description: r.description ?? '',
+    is_new: true,
+  };
+}
+
+const cand = readJson(CANDIDATES, { items: [] });
+const enriched = readJson(ENRICHED, { items: [] });
+
+const candNames = new Set((cand.items ?? []).map((x) => x.full_name.toLowerCase()));
+const enrNames = new Set((enriched.items ?? []).map((x) => x.full_name.toLowerCase()));
+
+let addedCand = 0;
+let addedEnr = 0;
+
+for (const full of TARGETS) {
+  const key = full.toLowerCase();
+  let c = (cand.items ?? []).find((x) => x.full_name.toLowerCase() === key);
+
+  if (!c) {
+    const { data: repo } = await gh(`/repos/${full}`, { useCache: true });
+    if (!repo?.id) {
+      console.log(`  ✗ 仓库不存在或 API 失败: ${full}`);
+      continue;
+    }
+    c = normalizeRepo(repo);
+    cand.items.push(c);
+    candNames.add(key);
+    addedCand++;
+    console.log(`  + candidates: ${full}  ★${c.stars}`);
+  }
+
+  if (enrNames.has(key)) {
+    console.log(`  = enriched 已存在: ${full}`);
+    continue;
+  }
+
+  const { data: rd } = await gh(`/repos/${full}/readme`, { useCache: true });
+  const raw = rd?.content ? Buffer.from(rd.content, rd.encoding ?? 'base64').toString('utf8') : '';
+  const clean = stripBadges(raw);
+  const parsed = extractConfig(raw);
+
+  let docs = null;
+  try { docs = await fetchDocsBundle(c); } catch { docs = null; }
+
+  enriched.items.push({
+    ...c,
+    readme_len: clean.length,
+    readme_sha: rd?.sha ?? null,
+    readme_head: clean.slice(0, 4000),
+    configs: parsed.configs,
+    commands: parsed.commands,
+    tool_count: extractToolCount(raw),
+    clients: detectClients(raw, parsed),
+    security: detectSecurity(raw, parsed),
+    transport: detectTransport(raw, parsed),
+    category: detectCategory(c.topics, c.description),
+    docs,
+    skipped: false,
+  });
+  addedEnr++;
+  console.log(`  + enriched: ${full}  ★${c.stars}  readme=${clean.length}  configs=${parsed.configs.length}  docs=${docs?.docs_sources?.length ?? 0}`);
+}
+
+if (addedCand > 0) writeJson(CANDIDATES, { ...cand, generated_at: new Date().toISOString() });
+if (addedEnr > 0) writeJson(ENRICHED, { ...enriched, generated_at: new Date().toISOString() });
+flushEtags();
+
+console.log(`\n完成：candidates +${addedCand} · enriched +${addedEnr}`);
