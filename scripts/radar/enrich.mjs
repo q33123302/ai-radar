@@ -14,9 +14,9 @@ import { fetchDocsBundle } from './enrich-docs.mjs';
 
 /**
  * README 之外的文档增量（docs/ · CHANGELOG · package.json · pyproject.toml · homepage）。
- * 默认开启，可用 RADAR_ENRICH_DOCS=0 关掉做对照。
+ * 默认关闭：全量 1200 个项目每个多 5-8 次 API 调用会撞 5000/h 限额\n * 并拖爆 45 分钟 job 上限。只给 backfill-missing.mjs（10 个补录仓库）用。
  */
-const FETCH_DOCS = process.env.RADAR_ENRICH_DOCS !== '0';
+const FETCH_DOCS = process.env.RADAR_ENRICH_DOCS === '1';
 
 const CANDIDATES = path.join(DATA, 'candidates.json');
 const ENRICHED = path.join(DATA, 'enriched.json');
