@@ -49,6 +49,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.RADAR_GH_TOKEN }}
         run: node scripts/radar/fetch.mjs ${{ inputs.full_rebuild && '--no-cache' || '' }}
 
+      # 补录 Search 搜不到的仓库（高热搜 Skill / MCP）：
+      # 必须紧跟 fetch、先于 enrich —— fetch 会重写 candidates.json，
+      # enrich 又只遍历 candidates，晚跑就补不进去。
+      # 脚本幂等：已存在的 full_name 会跳过。
+      - name: 1.5 backfill pinned repos
+        env:
+          GITHUB_TOKEN: ${{ secrets.RADAR_GH_TOKEN }}
+        run: node scripts/radar/backfill-missing.mjs
+
       - name: 2 enrich (README + config parse)
         env:
           GITHUB_TOKEN: ${{ secrets.RADAR_GH_TOKEN }}
