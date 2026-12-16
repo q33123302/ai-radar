@@ -1,0 +1,650 @@
+{
+  "slug": "sol1560--captae",
+  "repo": "sol1560/Captae",
+  "first_probed_at": "2026-12-16T07:46:54.898Z",
+  "probed_at": "2026-12-16T07:46:54.898Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 20,
+  "real_tool_count": 14,
+  "real_tool_names": [
+    "download",
+    "convert",
+    "subtitle",
+    "trim",
+    "concat",
+    "library_query",
+    "search_cues",
+    "get_cues",
+    "library_categories",
+    "library_set_category",
+    "library_add_tag",
+    "preset_run",
+    "preset_list",
+    "share_video"
+  ],
+  "real_tool_details": [
+    {
+      "name": "download",
+      "description": "Download a video, audio or image from a web page to the user's computer and add it to the Captae library. YouTube, Bilibili and 1500+ other sites go through yt-dlp, direct media links through aria2 with multiple connections, and M3U8 streams are merged into an MP4 automatically. By default it waits for the download to finish and returns the file path.",
+      "propCount": 16,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": "Video page URL, direct media link or m3u8 URL"
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "desc": "Maximum resolution, such as 1080p or 720p. Leave it out for the best available"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "MP4 / WebM / MKV; for audio only, MP3 / AAC / FLAC"
+        },
+        {
+          "name": "audio_only",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "output_dir",
+          "type": "string",
+          "required": false,
+          "desc": "Folder to save to. Leave it out to save by type to Movies / Music / Pictures › Captae"
+        },
+        {
+          "name": "preset",
+          "type": "string",
+          "required": false,
+          "desc": "Process the file with one of the user's presets (see preset_list)"
+        },
+        {
+          "name": "wait",
+          "type": "boolean",
+          "required": false,
+          "desc": "Wait for the download to finish before returning. With false, the job id is returned right away"
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "required": false,
+          "desc": "Entries to download from a playlist or a post with several videos: the entries[].id or the number n returned earlier, or"
+        },
+        {
+          "name": "record_live",
+          "type": "boolean",
+          "required": false,
+          "desc": "If the link is a live stream in progress, record it from now on. Recording stops automatically after max_minutes, the re"
+        },
+        {
+          "name": "start",
+          "type": [
+            "number",
+            "string"
+          ],
+          "required": false,
+          "desc": "Download only part of the video, starting here: seconds (90) or a time (\"1:30\", \"1:02:03\"). Web pages download just that"
+        },
+        {
+          "name": "end",
+          "type": [
+            "number",
+            "string"
+          ],
+          "required": false,
+          "desc": "Download only part of the video, ending here (same formats as start). Leave it out to go to the end"
+        },
+        {
+          "name": "precise",
+          "type": "boolean",
+          "required": false,
+          "desc": "With start/end: cut at the exact frame (re-encodes, slower). By default it cuts at keyframes, so the part may start a li"
+        },
+        {
+          "name": "max_minutes",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum length in minutes when recording a live stream (record_live: true). Decimals are allowed. Defaults to 10 minutes"
+        },
+        {
+          "name": "ytdlp_args",
+          "type": "array",
+          "required": false,
+          "desc": "[Advanced mode] Extra yt-dlp arguments"
+        },
+        {
+          "name": "aria2_args",
+          "type": "array",
+          "required": false,
+          "desc": "[Advanced mode] Extra aria2c arguments"
+        },
+        {
+          "name": "aria2_threads",
+          "type": "integer",
+          "required": false,
+          "desc": "[Advanced mode] Number of aria2 threads"
+        }
+      ],
+      "tokens": 823
+    },
+    {
+      "name": "convert",
+      "description": "Convert a local video, audio or image file to another format with ffmpeg. Video: MP4 / WebM / MOV / ProRes 422; audio: MP3 / AAC / FLAC / WAV; images: PNG / JPG / WebP / AVIF. When only the container needs to change, it doesn't re-encode. The result is added to the library.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Local file path"
+        },
+        {
+          "name": "asset_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Id of an item in the Captae library (from library_query)"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": true,
+          "desc": "Target format, such as MP4, ProRes 422, MP3 or WebP"
+        },
+        {
+          "name": "output_dir",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "required": false,
+          "desc": "Full path of the output file, including the file name. If left out, it's named automatically and saved next to the origi"
+        },
+        {
+          "name": "overwrite",
+          "type": "boolean",
+          "required": false,
+          "desc": "[Advanced mode] Overwrite the file given in output if it already exists (the original file itself can never be overwritt"
+        },
+        {
+          "name": "ffmpeg_args",
+          "type": "array",
+          "required": false,
+          "desc": "[Advanced mode] Extra ffmpeg arguments, added before the output file"
+        }
+      ],
+      "tokens": 348
+    },
+    {
+      "name": "subtitle",
+      "description": "Get subtitles for a video: it downloads the site's own subtitles first, and if there are none, transcribes the speech locally with faster-whisper. It can export SRT / VTT / TXT, translate, and burn the subtitles into the video. The recognized text is saved to the library for search.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Local file path"
+        },
+        {
+          "name": "asset_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Id of an item in the Captae library (from library_query)"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "desc": "Language code, such as zh or en. Leave it out to detect it automatically"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "translate_to",
+          "type": "string",
+          "required": false,
+          "desc": "Language to translate into. Requires the user to set up a translation service in Captae's settings"
+        },
+        {
+          "name": "bilingual",
+          "type": "boolean",
+          "required": false,
+          "desc": "With translate_to: keep the original under each translated line (two lines per subtitle; when burned in, the original is"
+        },
+        {
+          "name": "burn",
+          "type": "boolean",
+          "required": false,
+          "desc": "Also make a copy of the video with the subtitles burned in"
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "required": false,
+          "desc": "Full path of the subtitle file, including the file name. If left out, it's named automatically and saved next to the ori"
+        },
+        {
+          "name": "overwrite",
+          "type": "boolean",
+          "required": false,
+          "desc": "[Advanced mode] Overwrite the file given in output if it already exists (the original file itself can never be overwritt"
+        }
+      ],
+      "tokens": 429
+    },
+    {
+      "name": "trim",
+      "description": "Cut a clip from a video by start and end time, optionally removing the audio or changing the resolution. By default it cuts quickly at keyframes; with precise=true it's frame-accurate (re-encodes).",
+      "propCount": 12,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Local file path"
+        },
+        {
+          "name": "asset_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Id of an item in the Captae library (from library_query)"
+        },
+        {
+          "name": "start",
+          "type": [
+            "number",
+            "string"
+          ],
+          "required": true,
+          "desc": "Start time: seconds, or mm:ss / hh:mm:ss"
+        },
+        {
+          "name": "end",
+          "type": [
+            "number",
+            "string"
+          ],
+          "required": true,
+          "desc": "End time"
+        },
+        {
+          "name": "mute",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "precise",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "required": false,
+          "desc": "Output height, such as 720"
+        },
+        {
+          "name": "replace_audio",
+          "type": [
+            "integer",
+            "string"
+          ],
+          "required": false,
+          "desc": "Replace the audio with another sound: an audio item id or a local audio file path. If it's shorter than the clip, silenc"
+        },
+        {
+          "name": "output_dir",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "required": false,
+          "desc": "Full path of the output file, including the file name. If left out, it's named automatically and saved next to the origi"
+        },
+        {
+          "name": "overwrite",
+          "type": "boolean",
+          "required": false,
+          "desc": "[Advanced mode] Overwrite the file given in output if it already exists (the original file itself can never be overwritt"
+        },
+        {
+          "name": "ffmpeg_args",
+          "type": "array",
+          "required": false,
+          "desc": "[Advanced mode] Extra ffmpeg arguments, added before the output file"
+        }
+      ],
+      "tokens": 413
+    },
+    {
+      "name": "concat",
+      "description": "Join several videos into one, in order. If codec, resolution and frame rate all match, they're joined losslessly; otherwise the frame size and frame rate are matched to the first video and the result is re-encoded to MP4. The result is added to the library.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "inputs",
+          "type": "array",
+          "required": true,
+          "desc": "Videos to join, in playback order. Each item is a library item id (an integer, from library_query) or a local file path"
+        },
+        {
+          "name": "output_dir",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 178
+    },
+    {
+      "name": "library_query",
+      "description": "Search the user's local Captae library. Keywords match titles, descriptions, tags, sources and subtitle text; results can be filtered by type, source site, format, date and tags.",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "desc": "Keywords"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "desc": "page: a web page saved from the browser extension (one self-contained HTML file); site: a site cloned by the browser ext"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "desc": "Source site as shown in the library, such as YouTube, 哔哩哔哩 (Bilibili) or blender.org"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "Such as MP4, MP3 or JPG"
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "required": false,
+          "desc": "Downloaded within the last N days"
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": "Downloaded on or after this date (YYYY-MM-DD)"
+        },
+        {
+          "name": "tags",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "desc": "Only items in this category (the name from library_categories)"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 311
+    },
+    {
+      "name": "search_cues",
+      "description": "Search what is said in the subtitles of the user's library. Returns the items that say it, newest first, and for each one up to `per` matching lines with start and end times in seconds. Only items that already have subtitles in Captae are searched (generate them with the subtitle tool). Use get_cues for all lines of one item, and trim to cut a clip around a line.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "desc": "Words to look for in the subtitles"
+        },
+        {
+          "name": "per",
+          "type": "integer",
+          "required": false,
+          "desc": "Matching lines to return per item"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Items to return"
+        }
+      ],
+      "tokens": 210
+    },
+    {
+      "name": "get_cues",
+      "description": "Get the timed subtitles of one library item: one entry per line with start and end in seconds. Without `lang`, returns the original language (not a translation). `langs` lists the languages Captae has for it. Empty when the item has no subtitles yet (generate them with the subtitle tool).",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "asset_id",
+          "type": "integer",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "lang",
+          "type": "string",
+          "required": false,
+          "desc": "Language code, such as en or zh"
+        }
+      ],
+      "tokens": 156
+    },
+    {
+      "name": "library_categories",
+      "description": "List the categories of the user's library (like folders: each item is in at most one), with how many items each has and how many are uncategorized.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 96
+    },
+    {
+      "name": "library_set_category",
+      "description": "Put an item of the library into a category by name. A category that doesn't exist yet is created. Use an empty name to make the item uncategorized. Captae's automatic sorting won't move items you place this way.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Local file path"
+        },
+        {
+          "name": "asset_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Id of an item in the Captae library (from library_query)"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": true,
+          "desc": "Category name; empty to remove the item from its category"
+        }
+      ],
+      "tokens": 171
+    },
+    {
+      "name": "library_add_tag",
+      "description": "Add tags to an item in the library.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Local file path"
+        },
+        {
+          "name": "asset_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Id of an item in the Captae library (from library_query)"
+        },
+        {
+          "name": "tags",
+          "type": "array",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 123
+    },
+    {
+      "name": "preset_run",
+      "description": "Run one of the user's presets (a saved workflow) by name. With url, it runs the whole workflow starting with the download; with path or asset_id, it runs the steps after the download on an existing file.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Local file path"
+        },
+        {
+          "name": "asset_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Id of an item in the Captae library (from library_query)"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 159
+    },
+    {
+      "name": "preset_list",
+      "description": "List the presets the user allows AI to use, with their steps.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 73
+    },
+    {
+      "name": "share_video",
+      "description": "Turn a video into material an AI can read directly: the full transcript (with timestamps), several key frame images and metadata. Use it to understand what a video is about without processing the video yourself.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Local file path"
+        },
+        {
+          "name": "asset_id",
+          "type": "integer",
+          "required": false,
+          "desc": "Id of an item in the Captae library (from library_query)"
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_frames",
+          "type": "integer",
+          "required": false,
+          "desc": "How many key frames to capture. Leave it out to let Captae choose by length (6 to 12, about one every 20 seconds)."
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 207
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 15924,
+  "exact_tokens": 3699,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 3699,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "captae mcp --stdio  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "本地媒体下载 + 素材库（Rust 桌面应用）。实测 14 个工具（download / convert / subtitle / trim / concat / library_query / search_cues / get_cues / library_categories / library_set_category / library_add_tag / preset_run / preset_list / share_video），3,699 token / 15.9KB schema。Linux deb 解包后 /usr/lib/Captae/captae mcp --stdio。",
+  "notes_en": "Local media download and asset library (Rust desktop app). 14 tools (download, convert, subtitle, trim, concat, library_query, search_cues, get_cues, library_categories, library_set_category, library_add_tag, preset_run, preset_list, share_video), 3,699 tokens / 15.9 KB schema. Linux deb: /usr/lib/Captae/captae mcp --stdio.",
+  "history": [
+    {
+      "probed_at": "2026-12-16T07:46:54.898Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 20,
+      "real_tool_count": 14,
+      "schema_bytes": 15924,
+      "exact_tokens": 3699,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 3699,
+      "error": null
+    }
+  ]
+}

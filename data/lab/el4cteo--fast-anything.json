@@ -1,0 +1,315 @@
+{
+  "slug": "el4cteo--fast-anything",
+  "repo": "EL4CTEO/fast-anything",
+  "first_probed_at": "2026-12-16T07:46:54.898Z",
+  "probed_at": "2026-12-16T07:46:54.898Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 24,
+  "real_tool_count": 12,
+  "real_tool_names": [
+    "fast_scan",
+    "fast_port",
+    "fast_verify",
+    "fast_enable",
+    "fast_disable",
+    "fast_bench",
+    "fast_cuda_device",
+    "fast_cuda_trace",
+    "fast_report",
+    "fast_status",
+    "fast_languages",
+    "fast_doctor"
+  ],
+  "real_tool_details": [
+    {
+      "name": "fast_scan",
+      "description": "Run the app under a profiler and rank functions by time share and portability to Rust.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "android",
+          "type": "string",
+          "required": false,
+          "desc": "Instead of command: an installed Android app's package, ranked on a device with adb + simpleperf (duration defaults to 1"
+        },
+        {
+          "name": "calibrate",
+          "type": "boolean",
+          "required": false,
+          "desc": "Also time the app 3 times without the profiler and return the profiler's overhead (not with duration)"
+        },
+        {
+          "name": "command",
+          "type": "array",
+          "required": false,
+          "desc": "How the app runs, e.g. [\"python\", \"app.py\"] or [\"go\", \"run\", \".\"]"
+        },
+        {
+          "name": "device",
+          "type": "string",
+          "required": false,
+          "desc": "With android: the device's adb serial"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "desc": "Python, Node, Go, Java, Kotlin, Ruby, PHP, C, C++, R and C#: stop the app after this many seconds (GUIs, servers)"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Project folder (default: the folder the server was started for with -C/--dir, else its working folder; a relative path s"
+        }
+      ],
+      "tokens": 255
+    },
+    {
+      "name": "fast_port",
+      "description": "Record real calls to a hot function and create its Rust crate. Returns the task, which can include real argument and return values from the workload: write the editable file TASK.md names, then call fast_verify.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "desc": "Function id from the scan, e.g. fuzzy.levenshtein"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Project folder (default: the folder the server was started for with -C/--dir, else its working folder; a relative path s"
+        },
+        {
+          "name": "samples",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 140
+    },
+    {
+      "name": "fast_verify",
+      "description": "Release-build the Rust port and replay every recorded call against it. Returns compile errors or mismatches to fix.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "desc": "Function id from the scan, e.g. fuzzy.levenshtein"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Project folder (default: the folder the server was started for with -C/--dir, else its working folder; a relative path s"
+        }
+      ],
+      "tokens": 109
+    },
+    {
+      "name": "fast_enable",
+      "description": "Switch the app over to a verified Rust port (reversible).",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "force",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "desc": "Function id from the scan, e.g. fuzzy.levenshtein"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Project folder (default: the folder the server was started for with -C/--dir, else its working folder; a relative path s"
+        }
+      ],
+      "tokens": 108
+    },
+    {
+      "name": "fast_disable",
+      "description": "Switch a function back to the original code.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "desc": "Function id from the scan, e.g. fuzzy.levenshtein"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Project folder (default: the folder the server was started for with -C/--dir, else its working folder; a relative path s"
+        }
+      ],
+      "tokens": 96
+    },
+    {
+      "name": "fast_bench",
+      "description": "Time the whole app, original code vs Rust ports, in rounds that run the original twice (an A/A control for noise) and Rust once; wall and CPU time.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Project folder (default: the folder the server was started for with -C/--dir, else its working folder; a relative path s"
+        },
+        {
+          "name": "runs",
+          "type": "integer",
+          "required": false,
+          "desc": "rounds"
+        }
+      ],
+      "tokens": 114
+    },
+    {
+      "name": "fast_cuda_device",
+      "description": "Link a CUDA GPU module from a no_std Rust device source and an explicit CUDA kernel wrapper.",
+      "propCount": 4,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "arch",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Project folder (default: the folder the server was started for with -C/--dir, else its working folder; a relative path s"
+        },
+        {
+          "name": "rust",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "wrapper",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 109
+    },
+    {
+      "name": "fast_cuda_trace",
+      "description": "Capture CUDA kernels, copies, and CUDA API activity with Nsight Systems after scanning with nvcc.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "original",
+          "type": "boolean",
+          "required": false,
+          "desc": "Run with Rust ports disabled"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Project folder (default: the folder the server was started for with -C/--dir, else its working folder; a relative path s"
+        }
+      ],
+      "tokens": 98
+    },
+    {
+      "name": "fast_report",
+      "description": "Write .fast/report.md and, when a bench was saved, a shareable .fast/report.svg card.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Project folder (default: the folder the server was started for with -C/--dir, else its working folder; a relative path s"
+        }
+      ],
+      "tokens": 84
+    },
+    {
+      "name": "fast_status",
+      "description": "Show the last scan and every port.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Project folder (default: the folder the server was started for with -C/--dir, else its working folder; a relative path s"
+        }
+      ],
+      "tokens": 70
+    },
+    {
+      "name": "fast_languages",
+      "description": "List the languages fast-anything speaks (with how each app is run and whether its runtime is installed here) and the roadmap.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 49
+    },
+    {
+      "name": "fast_doctor",
+      "description": "Check which runtimes, Rust toolchain and agents are installed, with what's missing and where to get it.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 46
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 5573,
+  "exact_tokens": 1269,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1269,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y @el4cteo/fast-anything mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "性能瓶颈诊断 + 隔离副本验证补丁。实测 12 个工具（fast_scan / fast_port / fast_verify / fast_enable / fast_disable / fast_bench / fast_cuda_trace / fast_report / fast_status / fast_languages / fast_doctor …），1,269 token / 5.6KB schema。README 提到 15 个 MCP 工具，默认启动下 tools/list 返回 12 个。",
+  "notes_en": "Profiler that finds bottlenecks and verifies fixes in an isolated copy. 12 tools exposed on default tools/list (fast_scan, fast_port, fast_verify, fast_enable, fast_disable, fast_bench, fast_cuda_trace, fast_report, fast_status, fast_languages, fast_doctor ...), 1,269 tokens / 5.6 KB schema. README mentions 15 MCP tools; default startup returns 12.",
+  "history": [
+    {
+      "probed_at": "2026-12-16T07:46:54.898Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 24,
+      "real_tool_count": 12,
+      "schema_bytes": 5573,
+      "exact_tokens": 1269,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1269,
+      "error": null
+    }
+  ]
+}

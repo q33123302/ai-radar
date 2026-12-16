@@ -1,0 +1,259 @@
+{
+  "slug": "ink-q--agy-fast",
+  "repo": "INK-Q/agy-fast",
+  "first_probed_at": "2026-12-16T07:46:54.898Z",
+  "probed_at": "2026-12-16T07:46:54.898Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 40,
+  "real_tool_count": 5,
+  "real_tool_names": [
+    "batch_search",
+    "apply_edits",
+    "read_slices",
+    "quick_outline",
+    "run_checks"
+  ],
+  "real_tool_details": [
+    {
+      "name": "batch_search",
+      "description": "Parallel search: text, regex, symbol (def-first), related (imports/tests/co-change), fuzzy, glob (*/{a,b}, no |), read-only git. enclosing=true expands fn/class. Absolute cwd if no roots/list. path rel/abs; glob/fileType; skips lockfiles, *.min.*, *.map; multiline spans lines. Defaults: outputMode=content, caseSensitive=true, contextLines=0, maxResults=40, maxChars=8500 (8800B max); glob sortBy=pa",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "queries",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "maxChars",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 326
+    },
+    {
+      "name": "apply_edits",
+      "description": "Atomic multi-file edits. One edits entry per file; copy exact current target text. Omit line bounds for a unique target; 1-based bounds. bestEffort writes valid files per file. dryRun validates only. verify cmd in cwd after writes (60s/4000 chars, 150s max, CI=1). diff shows +-2 lines. 8800B UTF-8 max. Absolute cwd if no roots/list (Desktop 2.0 Hub). Use create XOR hunks; overwrite replaces files;",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "edits",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "dryRun",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "bestEffort",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "diff",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "verify",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "verifyTimeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxVerifyChars",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 327
+    },
+    {
+      "name": "read_slices",
+      "description": "Batch outlines (TS/JS/HTML/Vue/Svelte/CSS/Py/GDScript/Go/Rust/Java/MD/JSON/YAML; prefer 5-8 medium/large, max 40), symbol bodies, + tiny <=120-line slices. For >150 known lines total, prefer parallel read_file(StartLine, EndLine) if available (agy: 46KB/call, no remote check). Absolute cwd if no roots/list (Desktop 2.0 Hub). symbols: 'path::sym1,Cls.m'; lineRanges: 'path:start-end,s2-e2'; slices: ",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "outlines",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "symbols",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "slices",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "lineRanges",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxChars",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 318
+    },
+    {
+      "name": "quick_outline",
+      "description": "Fast symbol/section outlines or signatures-only skeleton (mode='skeleton') for large files (TS/JS/HTML/Vue/Svelte/CSS/Py/GDScript/Go/Rust/Java/MD/JSON/YAML; prefer 5-8 medium/large, more for small/skeleton, max 40) before ranged read_file. Absolute cwd if no roots/list (Desktop 2.0 Hub). maxChars default 8500; 8800B UTF-8 max.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxChars",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 186
+    },
+    {
+      "name": "run_checks",
+      "description": "Batch >=2 independent non-interactive shell commands concurrently (for 1 command or stdout inspection, use run_command). Defaults CI=1 when unset (override with empty CI=). outputMode defaults to 'compact' (1-line pass summary + failures); use 'full' ONLY to inspect passing (exit-0) warnings. concurrency default 4; failFast aborts remaining cmds on first failure. Per-cmd timeoutSec default 60; sha",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "commands",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "concurrency",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timeoutSec",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "outputMode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "failFast",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxChars",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 314
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 5534,
+  "exact_tokens": 1473,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1473,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y agy-fast mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "面向 Google Antigravity 的本地 MCP 插件（零依赖 ESM）。实测 5 个工具（batch_search / apply_edits / read_slices / quick_outline / run_checks），1,473 token / 5.5KB schema。npx -y agy-fast mcp 可挂任何标准 stdio MCP host；npx -y agy-fast install 安装成插件。",
+  "notes_en": "Local MCP plugin for Google Antigravity (zero-dependency ESM). 5 tools (batch_search, apply_edits, read_slices, quick_outline, run_checks), 1,473 tokens / 5.5 KB schema. npx -y agy-fast mcp works with any stdio MCP host; npx -y agy-fast install adds the plugin.",
+  "history": [
+    {
+      "probed_at": "2026-12-16T07:46:54.898Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 40,
+      "real_tool_count": 5,
+      "schema_bytes": 5534,
+      "exact_tokens": 1473,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1473,
+      "error": null
+    }
+  ]
+}

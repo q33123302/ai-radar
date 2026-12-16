@@ -1,0 +1,189 @@
+{
+  "slug": "wrong-nebula--sculta",
+  "repo": "wrong-nebula/sculta",
+  "first_probed_at": "2026-12-16T07:46:54.898Z",
+  "probed_at": "2026-12-16T07:46:54.898Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 60,
+  "real_tool_count": 4,
+  "real_tool_names": [
+    "eval",
+    "inspect",
+    "tx",
+    "export"
+  ],
+  "real_tool_details": [
+    {
+      "name": "eval",
+      "description": "Run Sculta-Pipe (strict=true default auto-rolls back; auto-lints; out[] exports + inline PNG). Sculta-Pipe (Z-up, watertight, default m; scalars persist): # starts a comment. // is floor division. name = expr | op (multi-line |; _tmp local; del(\"name\"); def f(a=1)=expr; [e for i in range(n)], [e for i in xs], [e for (x,z) in pairs] (a mesh list pipes as its union; [..]+[..]; add/cut/union([..])); ",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "strict",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "out",
+          "type": "array",
+          "required": false,
+          "desc": "Export/render paths (.png returns inline)."
+        },
+        {
+          "name": "part",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scene",
+          "type": "boolean",
+          "required": false,
+          "desc": "All parts."
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "view",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 867
+    },
+    {
+      "name": "inspect",
+      "description": "Scene invariants, single-part features, full lint/contacts, or topic spec.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "topic",
+          "type": "string",
+          "required": false,
+          "desc": "Spec topic."
+        },
+        {
+          "name": "part",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "lint",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 78
+    },
+    {
+      "name": "tx",
+      "description": "CoW snapshot (eval strict=true already auto-rolls back errors).",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 60
+    },
+    {
+      "name": "export",
+      "description": "Export .glb/.step/.3mf/.stl/.obj/.svg/.blend/.png (PNGs return inline).",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "part",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scene",
+          "type": "boolean",
+          "required": false,
+          "desc": "All parts."
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "required": false,
+          "desc": "PNG px."
+        },
+        {
+          "name": "view",
+          "type": "string",
+          "required": false,
+          "desc": "quad|front|back|right|left|top|iso"
+        }
+      ],
+      "tokens": 117
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 3455,
+  "exact_tokens": 1124,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1124,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y -p sculta-3d sculta-mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "纯 Rust 无头 3D 多面体建模引擎。MCP 4 个工具（eval / inspect / tx / export），实测 1,124 token / 3.5KB schema；也可用 npx -y sculta-3d CLI / WASM。README 写 900 token（o200k），实测 1,124。",
+  "notes_en": "Pure-Rust headless 3D polyhedral modeling engine. 4 MCP tools (eval, inspect, tx, export), measured 1,124 tokens / 3.5 KB schema; also has an npx -y sculta-3d CLI / WASM build. README claims 900 tokens (o200k); measured 1,124.",
+  "history": [
+    {
+      "probed_at": "2026-12-16T07:46:54.898Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 60,
+      "real_tool_count": 4,
+      "schema_bytes": 3455,
+      "exact_tokens": 1124,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1124,
+      "error": null
+    }
+  ]
+}

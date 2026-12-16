@@ -45,6 +45,12 @@ const TARGETS = [
   'wonderwhy-er/DesktopCommanderMCP',
   'czlonkowski/n8n-mcp',
   'cloudflare/mcp-server-cloudflare',
+  // 2026-12-16 批次三：3D 建模 / 性能优化 / 技能 / 本地工具 MCP
+  'wrong-nebula/sculta',
+  'EL4CTEO/fast-anything',
+  'DeadInternetStudios/100x-engineer-skill',
+  'INK-Q/agy-fast',
+  'sol1560/Captae',
 ];
 
 function normalizeRepo(r) {
