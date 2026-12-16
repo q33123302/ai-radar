@@ -763,6 +763,19 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   opacity: .85;
 }
 
+/*
+ * 窄屏：工具名（如 freefall_task_status）在 code 上是 nowrap，会把
+ * .lab-tooltable 的最小宽度撑到 368px —— 375px 视口下页面横向溢出 13px。
+ * 只在 ≤680px 允许工具名换行，桌面端保持 nowrap。
+ */
+@media (max-width: 680px) {
+  .lab-tooltable code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
 /* ── 排名解读句 ── */
 .lab-rank {
   margin: 10px 0 0;
