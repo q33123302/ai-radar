@@ -72,10 +72,11 @@ export async function onRequestGet({ params, request, env }) {
     .wrap { max-width:1120px; margin:0 auto; padding:28px 20px 64px; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-bottom:20px; box-shadow:var(--shadow); }
     .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
-    .grade { font-size:34px; font-weight:800; color:var(--accent); }
+    .top h1 { overflow-wrap:anywhere; word-break:break-word; }
+    .grade { font-size:32px; font-weight:800; color:var(--accent); }
     .muted { color:var(--muted); font-size:13px; }
-    code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--inset); padding:2px 6px; border-radius:8px; font-size:12px; color:var(--fg); }
-    pre { padding:14px; overflow:auto; border:1px solid var(--line); border-radius:var(--radius-sm); }
+    code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--inset); padding:2px 6px; border-radius:8px; font-size:12px; color:var(--fg); overflow-wrap:anywhere; word-break:break-word; }
+    pre { padding:14px; overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius-sm); word-break:normal; }
     table { width:100%; border-collapse:collapse; font-size:13px; }
     th, td { text-align:left; padding:11px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
     .sev { padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; display:inline-block; }
@@ -85,6 +86,12 @@ export async function onRequestGet({ params, request, env }) {
     .sev-low { background:#E2F7F0; color:#127B60; }
     a { color:var(--accent); text-decoration:none; }
     .site-foot { border-top:1px solid var(--line); padding:20px; text-align:center; font-size:13px; color:var(--muted); }
+    @media (max-width: 680px) {
+      table thead { display:none; }
+      table, tbody, tr, td { display:block; width:100%; }
+      tr { padding:12px 0; border-bottom:1px solid var(--line); }
+      td { padding:4px 0; border-bottom:none; }
+    }
   </style>
 </head>
 <body>
