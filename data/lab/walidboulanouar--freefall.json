@@ -1,0 +1,182 @@
+{
+  "slug": "walidboulanouar--freefall",
+  "repo": "walidboulanouar/freefall",
+  "first_probed_at": "2026-12-16T05:26:38.890Z",
+  "probed_at": "2026-12-16T05:26:38.890Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 316,
+  "real_tool_count": 9,
+  "real_tool_names": [
+    "freefall_observe",
+    "freefall_run_task",
+    "freefall_task_status",
+    "freefall_tasks",
+    "freefall_act",
+    "freefall_point",
+    "freefall_decide",
+    "freefall_stop",
+    "freefall_set_mode"
+  ],
+  "real_tool_details": [
+    {
+      "name": "freefall_observe",
+      "description": "Return the latest JPEG, frame sequence, mode, label and task states.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 44
+    },
+    {
+      "name": "freefall_run_task",
+      "description": "Start a task in `mode`, or in the app's current mode (Background by default; dry-run without the app). Poll freefall_task_status with task_id. Drive needs explicit app consent.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "mode",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "provider",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "decider",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 170
+    },
+    {
+      "name": "freefall_task_status",
+      "description": "Look up one task by numeric ID, including notes and completion state.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 57
+    },
+    {
+      "name": "freefall_tasks",
+      "description": "List this session's active, queued, done and stopped tasks.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 85
+    },
+    {
+      "name": "freefall_act",
+      "description": "Run validated command lines in order through safety in the current mode. Coordinates are JPEG pixels.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "lines",
+          "type": "array",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 106
+    },
+    {
+      "name": "freefall_point",
+      "description": "Hand one short mouse step, e.g. 'Click the \"Apply\" button', to the pointer lane (Dexter). Its clicks, moves and scrolls run through safety in the current mode. Needs FREEFALL_POINTER and a client capturing one target app.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "instruction",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 136
+    },
+    {
+      "name": "freefall_decide",
+      "description": "Ask predicate, choice (options) or score (levels) questions about the screen without acting.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "questions",
+          "type": "array",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 250
+    },
+    {
+      "name": "freefall_stop",
+      "description": "Cancel the current task and pending commands. A fresh frame is required to resume.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 43
+    },
+    {
+      "name": "freefall_set_mode",
+      "description": "Select a supported input mode while idle. Only the app can grant drive consent.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "mode",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 71
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 4160,
+  "exact_tokens": 964,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 964,
+  "readme_tool_count": null,
+  "used_placeholder_env": [],
+  "command": "/tmp/ff-venv/bin/freefall mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "macOS 优先的语音+屏幕计算机操作 agent（Windows CLI 预览）。MCP 暴露 9 个工具：观察/关联任务/执行/停/切模式；无头 Linux 下 `freefall mcp` 能正常 initialize 并 tools/list（964 token / 4.1KB schema / 1.3s），实际驱动鼠标键盘需 macOS app/brain。",
+  "notes_en": "Voice-and-screen computer-use agent (macOS-first; Windows preview). MCP exposes 9 tools (observe / run_task / task_status / tasks / act / point / decide / stop / set_mode). On headless Linux `freefall mcp` initializes and lists tools fine (964 tokens, 4.1 KB schema, 1.3s); actually driving mouse/keyboard requires the macOS app/brain.",
+  "history": [
+    {
+      "probed_at": "2026-12-16T05:26:38.890Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 316,
+      "real_tool_count": 9,
+      "schema_bytes": 4160,
+      "exact_tokens": 964,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 964,
+      "error": null
+    }
+  ]
+}
