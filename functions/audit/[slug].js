@@ -28,7 +28,7 @@ export async function onRequestGet({ params, request, env }) {
           .map(
             (f) => `<tr>
               <td><span class="sev sev-${esc(f.severity)}">${esc(f.severity.toUpperCase())}</span></td>
-              <td><code>${esc(f.ruleId)}</code></td>
+              <td><code style="white-space:nowrap;">${esc(f.ruleId)}</code></td>
               <td><strong>${esc(f.title)}</strong><div class="muted">${esc(f.detail)}</div></td>
               <td><code>${esc(f.file)}:${f.line}</code></td>
               <td><code>${esc(f.evidence)}</code></td>
@@ -64,7 +64,8 @@ export async function onRequestGet({ params, request, env }) {
     body { margin:0; font-family:ui-rounded,"SF Pro Rounded","Nunito","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; background:var(--bg); color:var(--fg); line-height:1.65; }
     .site-head { position:sticky; top:0; z-index:20; background:rgba(255,249,244,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
     .head-row { max-width:1120px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
-    .brand { font-weight:800; color:var(--fg); text-decoration:none; font-size:16px; }
+    .brand { display:inline-flex; align-items:center; gap:9px; font-weight:800; color:var(--fg); text-decoration:none; font-size:16px; }
+    .brand-mark { width:28px; height:28px; border-radius:8px; }
     .nav { display:flex; flex-wrap:wrap; gap:14px; font-size:14px; }
     .nav a { color:var(--muted); text-decoration:none; font-weight:600; }
     .nav a:hover { color:var(--accent); }
@@ -89,11 +90,17 @@ export async function onRequestGet({ params, request, env }) {
 <body>
   <header class="site-head">
     <div class="head-row">
-      <a class="brand" href="/">AI Radar</a>
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/logo-mark.svg" alt="" width="28" height="28" />
+        <span>AI 开源雷达</span>
+      </a>
       <nav class="nav">
         <a href="/">今日</a>
+        <a href="/builder/">组合生成器</a>
         <a href="/all/">全部项目</a>
         <a href="/convert/">配置互转</a>
+        <a href="/token/">Token 计算器</a>
+        <a href="/lab/">实测</a>
         <a href="/tools/mcp-audit/">安全体检</a>
       </nav>
     </div>

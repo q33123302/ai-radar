@@ -77,7 +77,9 @@ const actionBarConfig =
   没有的传空对象，组件仍会显示「体检」入口 —— 不因缺配置就整条消失。
 */}
 <mcp-action-bar repo={p.repo.full_name} config={actionBarConfig}></mcp-action-bar>
-<script type="module" src="/p-widget/mcp-action-bar.js"></script>
+<script>
+  import '../p-widget/mcp-action-bar.js';
+</script>
 
 {/*
   未实测提示：明确告诉读者「这个配置是解析 README 得来的，没真跑过」。
