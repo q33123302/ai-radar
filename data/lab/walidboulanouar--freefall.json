@@ -163,8 +163,8 @@
   "command": "/tmp/ff-venv/bin/freefall mcp  [cloud]",
   "error": null,
   "stderr": "",
-  "notes": "macOS 优先的语音+屏幕计算机操作 agent（Windows CLI 预览）。MCP 暴露 9 个工具：观察/关联任务/执行/停/切模式；无头 Linux 下 `freefall mcp` 能正常 initialize 并 tools/list（964 token / 4.1KB schema / 1.3s），实际驱动鼠标键盘需 macOS app/brain。",
-  "notes_en": "Voice-and-screen computer-use agent (macOS-first; Windows preview). MCP exposes 9 tools (observe / run_task / task_status / tasks / act / point / decide / stop / set_mode). On headless Linux `freefall mcp` initializes and lists tools fine (964 tokens, 4.1 KB schema, 1.3s); actually driving mouse/keyboard requires the macOS app/brain.",
+  "notes": "macOS 优先的语音+屏幕计算机操作 agent（Windows CLI 预览）。MCP 暴露 9 个工具：观察/关联任务/执行/停/切模式；无头 Linux 下 `freefall mcp` 能正常 initialize 并 tools/list（964 token / 4.1KB schema），实际驱动鼠标键盘需 macOS app/brain。",
+  "notes_en": "Voice-and-screen computer-use agent (macOS-first; Windows preview). MCP exposes 9 tools (observe / run_task / task_status / tasks / act / point / decide / stop / set_mode). On headless Linux `freefall mcp` initializes and lists tools fine (964 tokens, 4.1 KB schema); actually driving mouse/keyboard requires the macOS app/brain.",
   "history": [
     {
       "probed_at": "2026-12-16T05:26:38.890Z",
