@@ -40,6 +40,11 @@ const TARGETS = [
   'tt-a1i/archify',
   'JCodesMore/ai-website-cloner-template',
   'google-labs-code/stitch-skills',
+  // 2026-12-16 批次二：高热搜 MCP 服务器
+  'oraios/serena',
+  'wonderwhy-er/DesktopCommanderMCP',
+  'czlonkowski/n8n-mcp',
+  'cloudflare/mcp-server-cloudflare',
 ];
 
 function normalizeRepo(r) {

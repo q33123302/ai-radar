@@ -1,0 +1,69 @@
+{
+  "slug": "cloudflare--mcp-server-cloudflare",
+  "repo": "cloudflare/mcp-server-cloudflare",
+  "first_probed_at": "2026-12-16T06:03:56.707Z",
+  "probed_at": "2026-12-16T06:03:56.707Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 594,
+  "real_tool_count": 2,
+  "real_tool_names": [
+    "search_cloudflare_documentation",
+    "migrate_pages_to_workers_guide"
+  ],
+  "real_tool_details": [
+    {
+      "name": "search_cloudflare_documentation",
+      "description": "Search the Cloudflare documentation. This tool should be used to answer any question about Cloudflare products or features, including: - Workers, Pages, R2, Images, Stream, D1, Durable Objects, KV, Workflows, Hyperdrive, Queues - AI Search, Workers AI, Vectorize, AI Gateway, Browser Run - Zero Trust, Access, Tunnel, Gateway, Browser Isolation, WARP, DDOS, Magic Transit, Magic WAN - CDN, Cache, DNS",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 336
+    },
+    {
+      "name": "migrate_pages_to_workers_guide",
+      "description": "ALWAYS read this guide before migrating Pages projects to Workers.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 69
+    }
+  ],
+  "server_info": {
+    "name": "docs-ai-search",
+    "version": "0.5.0"
+  },
+  "schema_bytes": 1734,
+  "exact_tokens": 407,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 407,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "https://docs.mcp.cloudflare.com/mcp  [cloud http]",
+  "error": null,
+  "stderr": "",
+  "notes": "远程 Streamable HTTP MCP（仓库内 apps/docs-ai-search，serverInfo docs-ai-search 0.5.0）：免 OAuth 可直连，2 个工具（search_cloudflare_documentation、migrate_pages_to_workers_guide）/ 407 token / 1.7KB schema。同仓库其他可匿名访问端点：blog（4 工具 / 997 tok）、demo-day（1 工具 / 49 tok）；browser、radar、bindings、observability、graphql 等与 mcp.cloudflare.com（Cloudflare API MCP / Code Mode）均 401 需 OAuth。",
+  "notes_en": "Remote Streamable HTTP MCP (apps/docs-ai-search in the repo; serverInfo docs-ai-search 0.5.0): works without OAuth, 2 tools (search_cloudflare_documentation, migrate_pages_to_workers_guide) / 407 tokens / 1.7 KB schema. Other anonymous endpoints in the same repo: blog (4 tools / 997 tok), demo-day (1 tool / 49 tok); browser, radar, bindings, observability, graphql and mcp.cloudflare.com (Cloudflare API MCP / Code Mode) all return 401 (OAuth required).",
+  "history": [
+    {
+      "probed_at": "2026-12-16T06:03:56.707Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 594,
+      "real_tool_count": 2,
+      "schema_bytes": 1734,
+      "exact_tokens": 407,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 407,
+      "error": null
+    }
+  ]
+}

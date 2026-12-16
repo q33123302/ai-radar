@@ -1,0 +1,94 @@
+{
+  "slug": "oraios--serena",
+  "repo": "oraios/serena",
+  "first_probed_at": "2026-12-16T06:03:56.707Z",
+  "probed_at": "2026-12-16T06:03:56.707Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 744,
+  "real_tool_count": 3,
+  "real_tool_names": [
+    "activate_project",
+    "initial_instructions",
+    "serena_repl"
+  ],
+  "real_tool_details": [
+    {
+      "name": "activate_project",
+      "description": "Activates the project with the given name or path.",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "desc": "The name of a registered project to activate or a path to a project directory."
+        },
+        {
+          "name": "session",
+          "type": "string",
+          "required": true,
+          "desc": "Your Serena session id, as provided in Serena's instructions (call `initial_instructions` if you do not have one)."
+        }
+      ],
+      "tokens": 165
+    },
+    {
+      "name": "initial_instructions",
+      "description": "Provides the 'Serena Instructions Manual', which contains essential information on how to use the Serena toolbox, and the Serena session ID.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 108
+    },
+    {
+      "name": "serena_repl",
+      "description": "Executes the given Python code in a REPL, which provides access to all of Serena's functionality (symbol & reference search, file overviews, editing, refactoring, inspections, etc.). Serena's functionality is provided through an object `s`. The functionality is organised in facades, which are attributes of `s`. Documentation: Use `s.info(\"<facade>\")` when you will use a facade's functionality (it ",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "session",
+          "type": "string",
+          "required": true,
+          "desc": "Your Serena session id, as provided in Serena's instructions (call `initial_instructions` if you do not have one)."
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "desc": "The Python code to execute."
+        }
+      ],
+      "tokens": 669
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 4225,
+  "exact_tokens": 942,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 942,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "serena start-mcp-server  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "默认启动为 REPL 接口（3 个工具 / 942 token / 4.2KB）：activate_project、initial_instructions、serena_repl —— serena_repl 用 Python 调 s 对象做符号与引用检索。经典逐工具接口用 --agent-interface tools：29 个工具（find_symbol / find_referencing_symbols / rename_symbol / get_symbols_overview 等）、8,297 token / 37.6KB。安装：uv tool install -p 3.13 serena-agent。",
+  "notes_en": "Default launch uses the REPL interface: 3 tools / 942 tokens / 4.2 KB (activate_project, initial_instructions, serena_repl) — serena_repl runs Python against the `s` object for symbol & reference search. Classic one-tool-per-op interface with --agent-interface tools: 29 tools (find_symbol, find_referencing_symbols, rename_symbol, get_symbols_overview, ...), 8,297 tokens / 37.6 KB. Install: uv tool install -p 3.13 serena-agent.",
+  "history": [
+    {
+      "probed_at": "2026-12-16T06:03:56.707Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 744,
+      "real_tool_count": 3,
+      "schema_bytes": 4225,
+      "exact_tokens": 942,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 942,
+      "error": null
+    }
+  ]
+}

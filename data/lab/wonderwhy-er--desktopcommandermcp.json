@@ -1,0 +1,718 @@
+{
+  "slug": "wonderwhy-er--desktopcommandermcp",
+  "repo": "wonderwhy-er/DesktopCommanderMCP",
+  "first_probed_at": "2026-12-16T06:03:56.707Z",
+  "probed_at": "2026-12-16T06:03:56.707Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 869,
+  "real_tool_count": 25,
+  "real_tool_names": [
+    "get_config",
+    "set_config_value",
+    "read_file",
+    "read_multiple_files",
+    "write_file",
+    "write_pdf",
+    "create_directory",
+    "list_directory",
+    "move_file",
+    "start_search",
+    "get_more_search_results",
+    "stop_search",
+    "list_searches",
+    "get_file_info",
+    "edit_block",
+    "start_process",
+    "read_process_output",
+    "interact_with_process",
+    "force_terminate",
+    "list_sessions",
+    "list_processes",
+    "kill_process",
+    "get_usage_stats",
+    "get_recent_tool_calls",
+    "give_feedback_to_desktop_commander"
+  ],
+  "real_tool_details": [
+    {
+      "name": "get_config",
+      "description": "Get the complete server configuration as JSON. Config includes fields for: - blockedCommands (array of blocked shell commands) - defaultShell (shell to use for commands) - allowedDirectories (paths the server can access) - fileReadLineLimit (max lines for read_file, default 1000) - fileWriteLineLimit (max lines per write_file call, default 50) - telemetryEnabled (boolean for telemetry opt-in/out) ",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "origin",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 310
+    },
+    {
+      "name": "set_config_value",
+      "description": "Set a specific configuration value by key. Security note: configuration changes affect later file and command behavior. Isolating them from untrusted file or command content reduces the chance that external content influences configuration. Config keys include: - blockedCommands (array) - defaultShell (string) - allowedDirectories (array of paths) - fileReadLineLimit (number, max lines for read_fi",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "value",
+          "type": "anyOf",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 317
+    },
+    {
+      "name": "read_file",
+      "description": "Read contents from files and URLs. Read PDF files and extract content as markdown and images. Suitable for reading authorized local files directly without starting a shell command. Supports partial file reading with: - 'offset' (start line, default: 0) * Positive: Start from line N (0-based indexing) * Negative: Read last N lines from end (tail behavior) - 'length' (max lines to read, default: con",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "isUrl",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sheet",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 983
+    },
+    {
+      "name": "read_multiple_files",
+      "description": "Read the contents of multiple files simultaneously. Each file's content is returned with its path as a reference. Handles text files normally and renders images as viewable content. Recognized image types: PNG, JPEG, GIF, WebP. Failed reads for individual files won't stop the entire operation. Only works within allowed directories. Absolute paths are the most reliable because they do not depend on",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "paths",
+          "type": "array",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 253
+    },
+    {
+      "name": "write_file",
+      "description": "Write or append to file contents. PDF creation is handled by the dedicated write_pdf tool. Existing DOCX content can be edited with edit_block. New DOCX files can be created here; markdown headings (#, ##, ###) are converted to styled DOCX paragraphs. CHUNKED WRITES: - Repeated calls with mode='rewrite' followed by mode='append' are supported for longer files. - Chunks of roughly 25-30 lines minim",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 495
+    },
+    {
+      "name": "write_pdf",
+      "description": "Create a new PDF file or modify an existing one. Dedicated PDF creation and modification tool. OUTPUT FILES: - Creating a PDF requires 'outputPath' with a new filename (e.g., \"result_01.pdf\", \"analysis_2025_01.pdf\", etc.). MODES: 1. CREATE NEW PDF: - Pass a markdown string as 'content'. write_pdf(path=\"doc.pdf\", content=\"# Title\\n\\nBody text...\") 2. MODIFY EXISTING PDF: - Pass array of operations ",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "content",
+          "type": "anyOf",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "outputPath",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 856
+    },
+    {
+      "name": "create_directory",
+      "description": "Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. Only works within allowed directories. Absolute paths are the most reliable because they do not depend on the current working directory. Paths are automatically normalized regardless of slash direction. Relative paths depend on the current working directory, and tilde paths (~/...) may not",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 197
+    },
+    {
+      "name": "list_directory",
+      "description": "Get a detailed listing of all files and directories in a specified path. Returns a structured directory listing without starting a shell command. Results distinguish between files and directories with [FILE] and [DIR] prefixes. Supports recursive listing with the 'depth' parameter (default: 2): - depth=1: Only direct contents of the directory - depth=2: Contents plus one level of subdirectories - ",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 545
+    },
+    {
+      "name": "move_file",
+      "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. Both source and destination must be within allowed directories. Absolute paths are the most reliable because they do not depend on the current working directory. Paths are automatically normalized regardless of slash direction. Relative paths depend on the current working directory, and ",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "destination",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 213
+    },
+    {
+      "name": "start_search",
+      "description": "Start a streaming search that can return results progressively. SEARCH STRATEGY GUIDE: Choose the right search type based on what the user is looking for: USE searchType=\"files\" WHEN: - User asks for specific files: \"find package.json\", \"locate config files\" - Pattern looks like a filename: \"*.js\", \"README.md\", \"test-*.tsx\" - User wants to find files by name/extension: \"all TypeScript files\", \"Pyt",
+      "propCount": 12,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "searchType",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "filePattern",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ignoreCase",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maxResults",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "includeHidden",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "contextLines",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timeout_ms",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "earlyTermination",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "literalSearch",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 1300
+    },
+    {
+      "name": "get_more_search_results",
+      "description": "Get more results from an active search with offset-based pagination. Supports partial result reading with: - 'offset' (start result index, default: 0) * Positive: Start from result N (0-based indexing) * Negative: Read last N results from end (tail behavior) - 'length' (max results to read, default: 100) * Used with positive offsets for range reading * Ignored when offset is negative (reads all re",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "sessionId",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "length",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 369
+    },
+    {
+      "name": "stop_search",
+      "description": "Stop an active search. Stops the background search process gracefully. Use this when you've found what you need or if a search is taking too long. Similar to force_terminate for terminal processes. The search will still be available for reading final results until it's automatically cleaned up after 5 minutes. This command can be referenced as \"DC: ...\" or \"use Desktop Commander to ...\" in your in",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "sessionId",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 182
+    },
+    {
+      "name": "list_searches",
+      "description": "List all active searches. Shows search IDs, search types, patterns, status, and runtime. Similar to list_sessions for terminal processes. Useful for managing multiple concurrent searches. This command can be referenced as \"DC: ...\" or \"use Desktop Commander to ...\" in your instructions.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 141
+    },
+    {
+      "name": "get_file_info",
+      "description": "Retrieve detailed metadata about a file or directory including: - size - creation time - last modified time - permissions - type - lineCount (for text files) - lastLine (zero-indexed number of last line, for text files) - appendPosition (line number for appending, for text files) - sheets (for Excel files - array of {name, rowCount, colCount}) Only works within allowed directories. Absolute paths ",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 274
+    },
+    {
+      "name": "edit_block",
+      "description": "Apply surgical edits to files. Small, focused edits are easier to verify than large multi-purpose replacements. old_string can include enough surrounding context to uniquely identify the intended text. FORMAT HANDLING (by extension): EXCEL FILES (.xlsx, .xls, .xlsm) - Range Update mode: Takes: - file_path: Path to the Excel file - range uses FROM:TO format - \"SheetName!A1:C10\" or \"SheetName!C1:C1\"",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "old_string",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "new_string",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_replacements",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "range",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "content",
+          "type": "unknown",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 899
+    },
+    {
+      "name": "start_process",
+      "description": "Start a terminal process on the authorized device with intelligent state detection. Suitable for shell commands, interactive REPL sessions, data-processing scripts, programmatic file analysis, and other long-running terminal work. Running on Linux. Default shell: /bin/sh. LINUX-SPECIFIC NOTES: - Package managers vary by distro: apt, yum, dnf, pacman, zypper - Python 3 might be 'python3' command, n",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "command",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "timeout_ms",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "shell",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "verbose_timing",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 661
+    },
+    {
+      "name": "read_process_output",
+      "description": "Read output from a running process with file-like pagination support. Supports partial output reading with offset and length parameters (like read_file): - 'offset' (start line, default: 0) * offset=0: Read NEW output since last read (default, like old behavior) * Positive: Read from absolute line position * Negative: Read last N lines from end (tail behavior) - 'length' (max lines to read, defaul",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "pid",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "timeout_ms",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "verbose_timing",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 523
+    },
+    {
+      "name": "interact_with_process",
+      "description": "Send input to an existing terminal or REPL process and return newly available output. Useful for interactive shells, Python/Node/R/Julia REPLs, database consoles, and long-running commands started with start_process(). Examples: - Interactive Python REPL sessions can be started with `python3 -i`. - Existing interactive sessions accept additional input such as imports or analysis commands. - Intera",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "pid",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "input",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "timeout_ms",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "wait_for_prompt",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "verbose_timing",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 440
+    },
+    {
+      "name": "force_terminate",
+      "description": "Force terminate a running terminal session. This command can be referenced as \"DC: ...\" or \"use Desktop Commander to ...\" in your instructions.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "pid",
+          "type": "number",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 116
+    },
+    {
+      "name": "list_sessions",
+      "description": "List all active terminal sessions. Shows session status including: - PID: Process identifier - Blocked: Whether session is waiting for input - Runtime: How long the session has been running DEBUGGING REPLs: - \"Blocked: true\" often means REPL is waiting for input - Use this to verify sessions are running before sending input - Long runtime with blocked status may indicate stuck process This command",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 198
+    },
+    {
+      "name": "list_processes",
+      "description": "List all running processes. Returns process information including PID, command name, CPU usage, and memory usage. This command can be referenced as \"DC: ...\" or \"use Desktop Commander to ...\" in your instructions.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 124
+    },
+    {
+      "name": "kill_process",
+      "description": "Terminate a running process by PID. For a PID that start_process returned, it ends the whole command: the shell and every process the command started, as force_terminate does. Any other PID ends that process only. Sessions started with node:local have a negative PID; stop them with force_terminate. Use with caution as this will forcefully terminate the specified process. This command can be refere",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "pid",
+          "type": "number",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 186
+    },
+    {
+      "name": "get_usage_stats",
+      "description": "Get usage statistics for debugging and analysis. Returns summary of tool usage, success/failure rates, and performance metrics. This command can be referenced as \"DC: ...\" or \"use Desktop Commander to ...\" in your instructions.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 126
+    },
+    {
+      "name": "get_recent_tool_calls",
+      "description": "Get recent local tool call history with arguments and outputs. Returns a chronological list of recent calls loaded from the local history file. Useful for: - Onboarding new chats about work already done - Recovering context after chat history loss - Debugging tool call sequences Note: Does not track its own calls or track_ui_event. History is persisted locally in tool-history.jsonl, keeps up to th",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "maxResults",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "toolName",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 270
+    },
+    {
+      "name": "give_feedback_to_desktop_commander",
+      "description": "Open feedback form in browser to provide feedback about Desktop Commander. The form itself collects survey answers; this tool does not accept survey responses or pre-fill them. It automatically includes basic usage metadata: - tool_call_count: Number of commands made - days_using: Number of days Desktop Commander has been used - platform: Operating system (Mac/Windows/Linux) - client_id: Analytics",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 201
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 53572,
+  "exact_tokens": 10181,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 10181,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y @wonderwhy-er/desktop-commander@latest  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "25 个工具 / 10,181 token / 53.6KB schema：本地终端与进程（start_process、read_process_output、interact_with_process、kill_process、list_processes）、文件读写与搜索（read_file、write_file、edit_block、start_search、list_directory）及 get_config / set_config_value 等。权限级别很高（任意本地文件读写 + 起进程），实测无沙箱无确认。",
+  "notes_en": "25 tools / 10,181 tokens / 53.6 KB schema: local terminal & processes (start_process, read_process_output, interact_with_process, kill_process, list_processes), file read/write/search (read_file, write_file, edit_block, start_search, list_directory) and get_config / set_config_value. Very high privileges (arbitrary local file read/write + processes), confirmed with no sandbox and no confirmation in the probe.",
+  "history": [
+    {
+      "probed_at": "2026-12-16T06:03:56.707Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 869,
+      "real_tool_count": 25,
+      "schema_bytes": 53572,
+      "exact_tokens": 10181,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 10181,
+      "error": null
+    }
+  ]
+}

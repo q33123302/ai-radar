@@ -1,0 +1,57 @@
+{
+  "slug": "microsoft--markitdown",
+  "repo": "microsoft/markitdown",
+  "first_probed_at": "2026-12-16T06:03:56.707Z",
+  "probed_at": "2026-12-16T06:03:56.707Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 804,
+  "real_tool_count": 1,
+  "real_tool_names": [
+    "convert_to_markdown"
+  ],
+  "real_tool_details": [
+    {
+      "name": "convert_to_markdown",
+      "description": "Convert a resource described by an http:, https:, file: or data: URI to markdown",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "uri",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 96
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 422,
+  "exact_tokens": 98,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 98,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "markitdown-mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "markitdown-mcp（仓库内 packages/markitdown-mcp，PyPI 无此包，需 git subdirectory 安装）：1 个工具 convert_to_markdown（uri 参数支持 http/https/file/data URI），98 token / 422B schema。同仓库的 markitdown CLI 提供文件 → Markdown 转换。",
+  "notes_en": "markitdown-mcp (packages/markitdown-mcp inside the repo, not on PyPI — install via git subdirectory): 1 tool convert_to_markdown (uri: http/https/file/data), 98 tokens / 422 B schema. The same repo ships the markitdown CLI for file → Markdown conversion.",
+  "history": [
+    {
+      "probed_at": "2026-12-16T06:03:56.707Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 804,
+      "real_tool_count": 1,
+      "schema_bytes": 422,
+      "exact_tokens": 98,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 98,
+      "error": null
+    }
+  ]
+}

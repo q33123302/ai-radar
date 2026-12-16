@@ -1,13 +1,18 @@
 {
-  "generated_at": "2026-12-16T05:30:23.259Z",
+  "generated_at": "2026-12-16T06:03:56.920Z",
   "summary": {
-    "total": 49,
-    "ok": 48,
+    "total": 54,
+    "ok": 53,
     "failed": 1,
-    "exact": 48
+    "exact": 53
   },
   "todayProbed": [
-    "walidboulanouar--freefall"
+    "czlonkowski--n8n-mcp",
+    "wonderwhy-er--desktopcommandermcp",
+    "walidboulanouar--freefall",
+    "oraios--serena",
+    "cloudflare--mcp-server-cloudflare",
+    "microsoft--markitdown"
   ],
   "changes": [],
   "samples": [
@@ -23868,6 +23873,2164 @@
       "notes_en": "53 tools at 13,324 tokens (251 each) across 9 groups: MCP core, public tunnel, multi-agent, CUA desktop bridge, DevTools, Python, ripgrep, vision proxy, Cocos. The design is one local kernel serving many cloud clients (Gemini / Muse / Claude / ChatGPT) at once. Cold start 2,581ms."
     },
     {
+      "slug": "czlonkowski--n8n-mcp",
+      "repo": "czlonkowski/n8n-mcp",
+      "first_probed_at": "2026-12-16T06:03:56.707Z",
+      "probed_at": "2026-12-16T06:03:56.707Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 768,
+      "real_tool_count": 28,
+      "real_tool_names": [
+        "tools_documentation",
+        "search_nodes",
+        "get_node",
+        "validate_node",
+        "get_template",
+        "search_templates",
+        "validate_workflow",
+        "n8n_create_workflow",
+        "n8n_get_workflow",
+        "n8n_update_full_workflow",
+        "n8n_update_partial_workflow",
+        "n8n_delete_workflow",
+        "n8n_list_workflows",
+        "n8n_validate_workflow",
+        "n8n_autofix_workflow",
+        "n8n_test_workflow",
+        "n8n_executions",
+        "n8n_evaluations",
+        "n8n_health_check",
+        "n8n_workflow_versions",
+        "n8n_deploy_template",
+        "n8n_manage_datatable",
+        "n8n_manage_folders",
+        "n8n_manage_credentials",
+        "n8n_audit_instance",
+        "n8n_manage_agents",
+        "n8n_explore_node_resources",
+        "n8n_list_catalog"
+      ],
+      "real_tool_details": [
+        {
+          "name": "tools_documentation",
+          "description": "Get documentation for n8n MCP tools. Call without parameters for quick start guide. Use topic parameter to get documentation for specific tools. Use depth='full' for comprehensive documentation.",
+          "propCount": 2,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "topic",
+              "type": "string",
+              "required": false,
+              "desc": "Tool name (e.g., \"search_nodes\") or \"overview\" for general guide. Leave empty for quick reference."
+            },
+            {
+              "name": "depth",
+              "type": "string",
+              "required": false,
+              "desc": "Level of detail. \"essentials\" (default) for quick reference, \"full\" for comprehensive docs."
+            }
+          ],
+          "tokens": 151
+        },
+        {
+          "name": "search_nodes",
+          "description": "Search n8n nodes by keyword with optional real-world examples. Pass query as string. Example: query=\"webhook\" or query=\"database\". Returns max 20 results. Use includeExamples=true to get top 2 template configs per node.",
+          "propCount": 6,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "Search terms. Use quotes for exact phrase."
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "required": false,
+              "desc": "Max results (default 20)"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "OR=any word, AND=all words, FUZZY=typo-tolerant"
+            },
+            {
+              "name": "includeExamples",
+              "type": "boolean",
+              "required": false,
+              "desc": "Include top 2 real-world configuration examples from popular templates (default: false)"
+            },
+            {
+              "name": "includeOperations",
+              "type": "boolean",
+              "required": false,
+              "desc": "Include resource/operation tree per node. Adds ~100-300 tokens per result but saves a get_node round-trip."
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "required": false,
+              "desc": "Filter by node source: all=everything (default), core=n8n base nodes, community=community nodes, verified=verified commu"
+            }
+          ],
+          "tokens": 297
+        },
+        {
+          "name": "get_node",
+          "description": "Get node info with progressive detail levels and multiple modes. Detail: minimal (~200 tokens), standard (~1-2K, default), full (~3-8K). Modes: info (default), docs (markdown documentation), search_properties (find properties), versions/compare/breaking/migrations (version info). Use format='docs' for readable documentation, mode='search_properties' with propertyQuery for finding specific fields.",
+          "propCount": 9,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "nodeType",
+              "type": "string",
+              "required": true,
+              "desc": "Full node type: \"nodes-base.httpRequest\" or \"nodes-langchain.agent\""
+            },
+            {
+              "name": "detail",
+              "type": "string",
+              "required": false,
+              "desc": "Information detail level. standard=essential properties (recommended), full=everything"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "Operation mode. info=node schema, docs=readable markdown documentation, search_properties=find specific properties, vers"
+            },
+            {
+              "name": "includeTypeInfo",
+              "type": "boolean",
+              "required": false,
+              "desc": "Include type structure metadata (type category, JS type, validation rules). Only applies to mode=info. Adds ~80-120 toke"
+            },
+            {
+              "name": "includeExamples",
+              "type": "boolean",
+              "required": false,
+              "desc": "Include real-world configuration examples from templates. Only applies to mode=info with detail=standard. Adds ~200-400 "
+            },
+            {
+              "name": "fromVersion",
+              "type": "string",
+              "required": false,
+              "desc": "Source version for compare/breaking/migrations modes (e.g., \"1.0\")"
+            },
+            {
+              "name": "toVersion",
+              "type": "string",
+              "required": false,
+              "desc": "Target version for compare mode (e.g., \"2.0\"). Defaults to latest if omitted."
+            },
+            {
+              "name": "propertyQuery",
+              "type": "string",
+              "required": false,
+              "desc": "For mode=search_properties: search term to find properties (e.g., \"auth\", \"header\", \"body\")"
+            },
+            {
+              "name": "maxPropertyResults",
+              "type": "number",
+              "required": false,
+              "desc": "For mode=search_properties: max results (default 20)"
+            }
+          ],
+          "tokens": 470
+        },
+        {
+          "name": "validate_node",
+          "description": "Validate n8n node configuration. Use mode='full' for comprehensive validation with errors/warnings/suggestions, mode='minimal' for quick required fields check. Example: nodeType=\"nodes-base.slack\", config={resource:\"channel\",operation:\"create\"}",
+          "propCount": 4,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "nodeType",
+              "type": "string",
+              "required": true,
+              "desc": "Node type as string. Example: \"nodes-base.slack\""
+            },
+            {
+              "name": "config",
+              "type": "object",
+              "required": true,
+              "desc": "Configuration as object. For simple nodes use {}. For complex nodes include fields like {resource:\"channel\",operation:\"c"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "Validation mode. full=comprehensive validation with errors/warnings/suggestions, minimal=quick required fields check onl"
+            },
+            {
+              "name": "profile",
+              "type": "string",
+              "required": false,
+              "desc": "Profile for mode=full: \"minimal\", \"runtime\", \"ai-friendly\", or \"strict\". Default is \"ai-friendly\""
+            }
+          ],
+          "tokens": 522
+        },
+        {
+          "name": "get_template",
+          "description": "Get template by ID. Use mode to control response size: nodes_only (minimal), structure (nodes+connections), full (complete workflow).",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "templateId",
+              "type": "number",
+              "required": true,
+              "desc": "The template ID to retrieve"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "Response detail level. nodes_only: just node list, structure: nodes+connections, full: complete workflow JSON."
+            }
+          ],
+          "tokens": 134
+        },
+        {
+          "name": "search_templates",
+          "description": "Search templates with multiple modes. Use searchMode='keyword' for text search, 'by_nodes' to find templates using specific nodes, 'by_task' for curated task-based templates, 'by_metadata' for filtering by complexity/setup time/services, 'patterns' for lightweight workflow pattern summaries mined from 2700+ templates.",
+          "propCount": 13,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "searchMode",
+              "type": "string",
+              "required": false,
+              "desc": "Search mode. keyword=text search (default), by_nodes=find by node types, by_task=curated task templates, by_metadata=fil"
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": false,
+              "desc": "For searchMode=keyword: search keyword (e.g., \"chatbot\")"
+            },
+            {
+              "name": "fields",
+              "type": "array",
+              "required": false,
+              "desc": "For searchMode=keyword: fields to include in response. Default: all fields."
+            },
+            {
+              "name": "nodeTypes",
+              "type": "array",
+              "required": false,
+              "desc": "For searchMode=by_nodes: array of node types (e.g., [\"n8n-nodes-base.httpRequest\", \"n8n-nodes-base.slack\"])"
+            },
+            {
+              "name": "task",
+              "type": "string",
+              "required": false,
+              "desc": "For searchMode=by_task: the type of task. For searchMode=patterns: optional category filter (omit for overview of all ca"
+            },
+            {
+              "name": "category",
+              "type": "string",
+              "required": false,
+              "desc": "For searchMode=by_metadata: filter by category (e.g., \"automation\", \"integration\")"
+            },
+            {
+              "name": "complexity",
+              "type": "string",
+              "required": false,
+              "desc": "For searchMode=by_metadata: filter by complexity level"
+            },
+            {
+              "name": "maxSetupMinutes",
+              "type": "number",
+              "required": false,
+              "desc": "For searchMode=by_metadata: maximum setup time in minutes"
+            },
+            {
+              "name": "minSetupMinutes",
+              "type": "number",
+              "required": false,
+              "desc": "For searchMode=by_metadata: minimum setup time in minutes"
+            },
+            {
+              "name": "requiredService",
+              "type": "string",
+              "required": false,
+              "desc": "For searchMode=by_metadata: filter by required service (e.g., \"openai\", \"slack\")"
+            },
+            {
+              "name": "targetAudience",
+              "type": "string",
+              "required": false,
+              "desc": "For searchMode=by_metadata: filter by target audience (e.g., \"developers\", \"marketers\")"
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "required": false,
+              "desc": "Maximum number of results. Default 20."
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "required": false,
+              "desc": "Pagination offset. Default 0."
+            }
+          ],
+          "tokens": 628
+        },
+        {
+          "name": "validate_workflow",
+          "description": "Full workflow validation: structure, connections, expressions, AI tools. Returns errors/warnings/fixes. Essential before deploy.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "workflow",
+              "type": "object",
+              "required": true,
+              "desc": "The complete workflow JSON to validate. Must include nodes array and connections object."
+            },
+            {
+              "name": "options",
+              "type": "object",
+              "required": false,
+              "desc": "Optional validation settings"
+            }
+          ],
+          "tokens": 432
+        },
+        {
+          "name": "n8n_create_workflow",
+          "description": "Create workflow. Requires: name, nodes[], connections{}. Created inactive. Returns workflow with ID.",
+          "propCount": 7,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "desc": "Workflow name (required)"
+            },
+            {
+              "name": "nodes",
+              "type": "array",
+              "required": true,
+              "desc": "Array of workflow nodes. Each node must have: id, name, type, typeVersion, position, and parameters"
+            },
+            {
+              "name": "connections",
+              "type": "object",
+              "required": true,
+              "desc": "Workflow connections object. Keys are source node names (the name field, not id), values define output connections"
+            },
+            {
+              "name": "settings",
+              "type": "object",
+              "required": false,
+              "desc": "Optional workflow settings (execution order, timezone, error handling). Any other key the n8n Public API accepts is forw"
+            },
+            {
+              "name": "nodeGroups",
+              "type": "array",
+              "required": false,
+              "desc": "Optional canvas groups (n8n 2.28+): named frames around a connected run of non-trigger nodes. Members are node IDs from "
+            },
+            {
+              "name": "projectId",
+              "type": "string",
+              "required": false,
+              "desc": "Optional project ID to create the workflow in (enterprise feature)"
+            },
+            {
+              "name": "parentFolderId",
+              "type": "string",
+              "required": false,
+              "desc": "Optional folder ID to place the workflow in (n8n 2.32+). Omit for the project root. Find or create folders with n8n_mana"
+            }
+          ],
+          "tokens": 719
+        },
+        {
+          "name": "n8n_get_workflow",
+          "description": "Get workflow by ID with different detail levels. n8n has a draft/publish model: the workflow body holds the draft (latest edits); use mode='active' to see the published graph that is actually running. Modes: 'full' (draft + metadata), 'details' (full + execution stats), 'active' (published graph only), 'structure' (nodes/connections topology), 'filtered' (full config of only the nodes named in nod",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "desc": "Workflow ID"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "Detail level: full=draft + metadata (activeVersionId pointer kept, heavy activeVersion payload stripped), details=full+e"
+            },
+            {
+              "name": "nodeNames",
+              "type": "array",
+              "required": false,
+              "desc": "For mode='filtered': node names or node IDs to return with full config. Returns only matching nodes (avoids client-side "
+            }
+          ],
+          "tokens": 357
+        },
+        {
+          "name": "n8n_update_full_workflow",
+          "description": "Full workflow update. Requires complete nodes[] and connections{}. For incremental use n8n_update_partial_workflow.",
+          "propCount": 7,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "desc": "Workflow ID to update"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "desc": "New workflow name"
+            },
+            {
+              "name": "nodes",
+              "type": "array",
+              "required": false,
+              "desc": "Complete array of workflow nodes (required if modifying workflow structure)"
+            },
+            {
+              "name": "connections",
+              "type": "object",
+              "required": false,
+              "desc": "Complete connections object (required if modifying workflow structure)"
+            },
+            {
+              "name": "settings",
+              "type": "object",
+              "required": false,
+              "desc": "Workflow settings to update"
+            },
+            {
+              "name": "nodeGroups",
+              "type": "array",
+              "required": false,
+              "desc": "Canvas groups (n8n 2.28+). Omit to keep the existing groups; pass [] to ungroup everything. Members are node IDs."
+            },
+            {
+              "name": "parentFolderId",
+              "type": [
+                "string",
+                "null"
+              ],
+              "required": false,
+              "desc": "Move the workflow into this folder (n8n 2.32+): folder ID = move there, null = move to project root, omit = leave the cu"
+            }
+          ],
+          "tokens": 404
+        },
+        {
+          "name": "n8n_update_partial_workflow",
+          "description": "Update workflow incrementally with diff operations. Types: addNode, removeNode, updateNode, patchNodeField, moveNode, enable/disableNode, addConnection, removeConnection, rewireConnection, cleanStaleConnections, replaceConnections, updateSettings, updateName, setNodeGroups, add/removeTag, activate/deactivateWorkflow, transferWorkflow, moveToFolder. patchNodeField requires fieldPath (dot path, e.g.",
+          "propCount": 4,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "desc": "Workflow ID to update"
+            },
+            {
+              "name": "operations",
+              "type": "array",
+              "required": true,
+              "desc": "Array of diff operations to apply. Each operation must have a \"type\" field and relevant properties for that operation ty"
+            },
+            {
+              "name": "validateOnly",
+              "type": "boolean",
+              "required": false,
+              "desc": "If true, only validate operations without applying them"
+            },
+            {
+              "name": "continueOnError",
+              "type": "boolean",
+              "required": false,
+              "desc": "If true, apply valid operations even if some fail (best-effort mode). Returns applied and failed operation indices. Defa"
+            }
+          ],
+          "tokens": 398
+        },
+        {
+          "name": "n8n_delete_workflow",
+          "description": "Permanently delete a workflow. This action cannot be undone.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "desc": "Workflow ID to delete"
+            }
+          ],
+          "tokens": 113
+        },
+        {
+          "name": "n8n_list_workflows",
+          "description": "List workflows (minimal metadata only). Returns id/name/active/dates/tags. Check hasMore/nextCursor for pagination.",
+          "propCount": 6,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "limit",
+              "type": "number",
+              "required": false,
+              "desc": "Number of workflows to return (1-100, default: 100)"
+            },
+            {
+              "name": "cursor",
+              "type": "string",
+              "required": false,
+              "desc": "Pagination cursor from previous response"
+            },
+            {
+              "name": "active",
+              "type": "boolean",
+              "required": false,
+              "desc": "Filter by active status"
+            },
+            {
+              "name": "tags",
+              "type": "array",
+              "required": false,
+              "desc": "Filter by tags (exact match)"
+            },
+            {
+              "name": "projectId",
+              "type": "string",
+              "required": false,
+              "desc": "Filter by project ID (enterprise feature)"
+            },
+            {
+              "name": "excludePinnedData",
+              "type": "boolean",
+              "required": false,
+              "desc": "Exclude pinned data from response (default: true)"
+            }
+          ],
+          "tokens": 228
+        },
+        {
+          "name": "n8n_validate_workflow",
+          "description": "Validate workflow by ID. Checks nodes, connections, expressions. Returns errors/warnings/suggestions.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "desc": "Workflow ID to validate"
+            },
+            {
+              "name": "options",
+              "type": "object",
+              "required": false,
+              "desc": "Validation options"
+            }
+          ],
+          "tokens": 224
+        },
+        {
+          "name": "n8n_autofix_workflow",
+          "description": "Automatically fix common workflow validation errors. Preview fixes or apply them. Fixes expression format, typeVersion, error output config, webhook paths, connection structure issues (numeric keys, invalid types, ID-to-name, duplicates, out-of-bounds indices).",
+          "propCount": 5,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "desc": "Workflow ID to fix"
+            },
+            {
+              "name": "applyFixes",
+              "type": "boolean",
+              "required": false,
+              "desc": "Apply fixes to workflow (default: false - preview mode)"
+            },
+            {
+              "name": "fixTypes",
+              "type": "array",
+              "required": false,
+              "desc": "Types of fixes to apply (default: all)"
+            },
+            {
+              "name": "confidenceThreshold",
+              "type": "string",
+              "required": false,
+              "desc": "Minimum confidence level for fixes (default: medium)"
+            },
+            {
+              "name": "maxFixes",
+              "type": "number",
+              "required": false,
+              "desc": "Maximum number of fixes to apply (default: 50)"
+            }
+          ],
+          "tokens": 333
+        },
+        {
+          "name": "n8n_test_workflow",
+          "description": "Run a workflow. method=auto (default) triggers it over HTTP through its webhook/form/chat trigger. Workflows without such a trigger need n8n's MCP server: method=prepare lists the nodes that need pinned data, method=pinned runs the workflow with that data, method=direct starts a run with optional inputs. The official methods need N8N_MCP_ACCESS_TOKEN and the workflow's \"Available in MCP\" setting (",
+          "propCount": 16,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "workflowId",
+              "type": "string",
+              "required": true,
+              "desc": "Workflow ID to execute (required)"
+            },
+            {
+              "name": "method",
+              "type": "string",
+              "required": false,
+              "desc": "How to run it. auto (default): trigger over HTTP when the workflow has a webhook/form/chat trigger, otherwise report tha"
+            },
+            {
+              "name": "triggerType",
+              "type": "string",
+              "required": false,
+              "desc": "Trigger type. Auto-detected if not specified. Workflow must have a matching trigger node."
+            },
+            {
+              "name": "httpMethod",
+              "type": "string",
+              "required": false,
+              "desc": "For webhook: HTTP method (default: from workflow config or POST)"
+            },
+            {
+              "name": "webhookPath",
+              "type": "string",
+              "required": false,
+              "desc": "For webhook: override the webhook path"
+            },
+            {
+              "name": "message",
+              "type": "string",
+              "required": false,
+              "desc": "For chat: message to send (required for chat triggers)"
+            },
+            {
+              "name": "sessionId",
+              "type": "string",
+              "required": false,
+              "desc": "For chat: session ID for conversation continuity"
+            },
+            {
+              "name": "data",
+              "type": "object",
+              "required": false,
+              "desc": "Input data/payload for webhook, form fields, or execution data"
+            },
+            {
+              "name": "headers",
+              "type": "object",
+              "required": false,
+              "desc": "Custom HTTP headers"
+            },
+            {
+              "name": "timeout",
+              "type": "number",
+              "required": false,
+              "desc": "Timeout in ms (default: 120000). HTTP trigger path only (method auto/trigger) — the official methods (prepare/pinned/dir"
+            },
+            {
+              "name": "waitForResponse",
+              "type": "boolean",
+              "required": false,
+              "desc": "Wait for workflow completion (default: true)"
+            },
+            {
+              "name": "pinData",
+              "type": "object",
+              "required": false,
+              "desc": "For method=pinned (required, non-empty): pinned trigger data keyed by node name. Each value is an array of ITEMS, and ev"
+            },
+            {
+              "name": "triggerNodeName",
+              "type": "string",
+              "required": false,
+              "desc": "For method=pinned/direct: which trigger node to start from. Defaults to the detected trigger node. Required by n8n when "
+            },
+            {
+              "name": "executionMode",
+              "type": "string",
+              "required": false,
+              "desc": "For method=direct: manual (default) runs it as a manual execution; production runs it through the production execution p"
+            },
+            {
+              "name": "exposeToMcp",
+              "type": "boolean",
+              "required": false,
+              "desc": "For the official methods: enable the workflow's persistent \"Available in MCP\" setting when n8n refuses the call. Confirm"
+            },
+            {
+              "name": "timeoutMs",
+              "type": "integer",
+              "required": false,
+              "desc": "Client-side deadline for the official call (default: 30000 for prepare, 300000 for pinned/direct)"
+            }
+          ],
+          "tokens": 835
+        },
+        {
+          "name": "n8n_executions",
+          "description": "Manage workflow executions: get details, list, or delete. Use action='get' with id for execution details, action='list' (the default) for listing executions, action='delete' to remove execution record.",
+          "propCount": 16,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "action",
+              "type": "string",
+              "required": false,
+              "desc": "Operation: get=get execution details, list=list executions (default), delete=delete execution"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "desc": "Execution ID. Required for action=delete; for action=get, omitting it lists executions instead"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "For action=get: preview=structure only, summary=2 items (default), filtered=custom, full=all data, error=optimized error"
+            },
+            {
+              "name": "nodeNames",
+              "type": "array",
+              "required": false,
+              "desc": "For action=get with mode=filtered: filter to specific nodes by name"
+            },
+            {
+              "name": "itemsLimit",
+              "type": "number",
+              "required": false,
+              "desc": "For action=get with mode=filtered: items per node (0=structure, 2=default, -1=unlimited)"
+            },
+            {
+              "name": "includeInputData",
+              "type": "boolean",
+              "required": false,
+              "desc": "For action=get: include input data in addition to output (default: false)"
+            },
+            {
+              "name": "errorItemsLimit",
+              "type": "number",
+              "required": false,
+              "desc": "For action=get with mode=error: sample items from upstream node (default: 2, max: 100)"
+            },
+            {
+              "name": "includeStackTrace",
+              "type": "boolean",
+              "required": false,
+              "desc": "For action=get with mode=error: include full stack trace (default: false, shows truncated)"
+            },
+            {
+              "name": "includeExecutionPath",
+              "type": "boolean",
+              "required": false,
+              "desc": "For action=get with mode=error: include execution path leading to error (default: true)"
+            },
+            {
+              "name": "fetchWorkflow",
+              "type": "boolean",
+              "required": false,
+              "desc": "For action=get with mode=error: fetch workflow for accurate upstream detection (default: true)"
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "required": false,
+              "desc": "For action=list: number of executions to return (1-100, default: 100)"
+            },
+            {
+              "name": "cursor",
+              "type": "string",
+              "required": false,
+              "desc": "For action=list: pagination cursor from previous response"
+            },
+            {
+              "name": "workflowId",
+              "type": "string",
+              "required": false,
+              "desc": "For action=list: filter by workflow ID"
+            },
+            {
+              "name": "projectId",
+              "type": "string",
+              "required": false,
+              "desc": "For action=list: filter by project ID (enterprise feature)"
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "required": false,
+              "desc": "For action=list: filter by execution status"
+            },
+            {
+              "name": "includeData",
+              "type": "boolean",
+              "required": false,
+              "desc": "For action=list: include execution data (default: false)"
+            }
+          ],
+          "tokens": 615
+        },
+        {
+          "name": "n8n_evaluations",
+          "description": "Run and read evaluation test runs for a workflow. Reading requires n8n >= 2.30, run/cancel require n8n >= 2.32, and the API key must be created on the matching release to carry the testRun scopes; run/cancel also need the key owner to hold workflow:execute on the workflow. Actions: list_runs=list runs for a workflow, get_run=single run with aggregated metrics, list_cases=per-case results (paginate",
+          "propCount": 6,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "action",
+              "type": "string",
+              "required": true,
+              "desc": "Operation: list_runs=list test runs, get_run=run details with metrics, list_cases=per-case results, run=trigger a run, c"
+            },
+            {
+              "name": "workflowId",
+              "type": "string",
+              "required": true,
+              "desc": "Workflow ID the test runs belong to (required)"
+            },
+            {
+              "name": "runId",
+              "type": "string",
+              "required": false,
+              "desc": "Test run ID (required for action=get_run, list_cases, or cancel)"
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "required": false,
+              "desc": "For action=list_runs: filter by run status"
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "required": false,
+              "desc": "Results per page (1-250). Defaults: n8n server default (100) for list_runs, 20 for list_cases (per-case inputs/outputs c"
+            },
+            {
+              "name": "cursor",
+              "type": "string",
+              "required": false,
+              "desc": "Pagination cursor from previous response"
+            }
+          ],
+          "tokens": 382
+        },
+        {
+          "name": "n8n_health_check",
+          "description": "Check n8n instance health and API connectivity. Use mode='diagnostic' for detailed troubleshooting with env vars and tool status.",
+          "propCount": 2,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "Mode: \"status\" (default) for quick health check, \"diagnostic\" for detailed debug info including env vars and tool status"
+            },
+            {
+              "name": "verbose",
+              "type": "boolean",
+              "required": false,
+              "desc": "Include extra details in diagnostic mode (default: false)"
+            }
+          ],
+          "tokens": 177
+        },
+        {
+          "name": "n8n_workflow_versions",
+          "description": "Manage workflow version history, rollback, comparison, and cleanup. Six modes: - list: Show version history for a workflow - get: Get details of a specific version - rollback: Restore workflow to a previous version (creates backup first) - diff: Compare two versions - delete: Delete specific version or all versions for a workflow - prune: Manually trigger pruning to keep N most recent versions Two",
+          "propCount": 12,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "Operation mode (default: list)"
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "required": false,
+              "desc": "Which history to read: 'local' (n8n-mcp snapshots, default) or 'native' (n8n's own version history). delete and prune ar"
+            },
+            {
+              "name": "workflowId",
+              "type": "string",
+              "required": false,
+              "desc": "Workflow ID (required for list, rollback, delete, prune, diff; required for every native mode)"
+            },
+            {
+              "name": "versionId",
+              "type": "unknown",
+              "required": false,
+              "desc": "Version ID. local: numeric snapshot id (number or numeric string); native: n8n's version id string. Required for get and"
+            },
+            {
+              "name": "toVersionId",
+              "type": "unknown",
+              "required": false,
+              "desc": "The second version to compare against in diff mode (same id format as versionId)"
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "required": false,
+              "desc": "Max versions to return in list mode (native: capped at 50)"
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "required": false,
+              "desc": "Skip this many versions in native list mode"
+            },
+            {
+              "name": "validateBefore",
+              "type": "boolean",
+              "required": false,
+              "desc": "Validate workflow structure before rollback (local only; accepted and ignored for native)"
+            },
+            {
+              "name": "deleteAll",
+              "type": "boolean",
+              "required": false,
+              "desc": "Delete all versions for workflow (delete mode only)"
+            },
+            {
+              "name": "maxVersions",
+              "type": "number",
+              "required": false,
+              "desc": "Keep N most recent versions (prune mode only)"
+            },
+            {
+              "name": "exposeToMcp",
+              "type": "boolean",
+              "required": false,
+              "desc": "Native only. When n8n refuses the workflow because it is not available in MCP, enable that setting on the workflow and r"
+            },
+            {
+              "name": "timeoutMs",
+              "type": "integer",
+              "required": false,
+              "desc": "Client deadline for the native call (default 30000)"
+            }
+          ],
+          "tokens": 704
+        },
+        {
+          "name": "n8n_deploy_template",
+          "description": "Deploy a workflow template from n8n.io directly to your n8n instance. Deploys first, then auto-fixes common issues (expression format, typeVersions). Returns workflow ID, required credentials, and fixes applied.",
+          "propCount": 5,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "templateId",
+              "type": "number",
+              "required": true,
+              "desc": "Template ID from n8n.io (required)"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "desc": "Custom workflow name (default: template name)"
+            },
+            {
+              "name": "autoUpgradeVersions",
+              "type": "boolean",
+              "required": false,
+              "desc": "Automatically upgrade node typeVersions to latest supported (default: true)"
+            },
+            {
+              "name": "autoFix",
+              "type": "boolean",
+              "required": false,
+              "desc": "Auto-apply fixes after deployment for expression format issues, missing = prefix, etc. (default: true)"
+            },
+            {
+              "name": "stripCredentials",
+              "type": "boolean",
+              "required": false,
+              "desc": "Remove credential references from nodes - user configures in n8n UI (default: true)"
+            }
+          ],
+          "tokens": 272
+        },
+        {
+          "name": "n8n_manage_datatable",
+          "description": "Manage n8n data tables, rows and columns. Actions: createTable, listTables, getTable, updateTable, deleteTable, getRows, insertRows, updateRows, upsertRows, deleteRows, addColumn, deleteColumn, renameColumn. The column actions run through n8n's own MCP server (N8N_MCP_ACCESS_TOKEN, n8n 2.34+) because the public API cannot change a table's columns after creation; everything else uses the public API",
+          "propCount": 17,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "action",
+              "type": "string",
+              "required": true,
+              "desc": "Operation to perform. addColumn/deleteColumn/renameColumn need N8N_MCP_ACCESS_TOKEN."
+            },
+            {
+              "name": "tableId",
+              "type": "string",
+              "required": false,
+              "desc": "Data table ID (required for all actions except createTable and listTables)"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "desc": "For createTable: table name. For updateTable: new table name. For renameColumn: new column name."
+            },
+            {
+              "name": "columns",
+              "type": "array",
+              "required": false,
+              "desc": "For createTable (required, at least one): column definitions. Change columns later with addColumn/deleteColumn/renameCol"
+            },
+            {
+              "name": "data",
+              "type": "unknown",
+              "required": false,
+              "desc": "For insertRows: array of row objects. For updateRows/upsertRows: object with column values."
+            },
+            {
+              "name": "filter",
+              "type": "object",
+              "required": false,
+              "desc": "For getRows/updateRows/upsertRows/deleteRows: {type?: \"and\"|\"or\", filters: [{columnName, condition, value}]}"
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "required": false,
+              "desc": "For listTables/getRows: max results (1-100)"
+            },
+            {
+              "name": "cursor",
+              "type": "string",
+              "required": false,
+              "desc": "For listTables/getRows: pagination cursor"
+            },
+            {
+              "name": "sortBy",
+              "type": "string",
+              "required": false,
+              "desc": "For getRows: \"columnName:asc\" or \"columnName:desc\""
+            },
+            {
+              "name": "search",
+              "type": "string",
+              "required": false,
+              "desc": "For getRows: text search across string columns"
+            },
+            {
+              "name": "returnType",
+              "type": "string",
+              "required": false,
+              "desc": "For insertRows: what to return (default: count)"
+            },
+            {
+              "name": "returnData",
+              "type": "boolean",
+              "required": false,
+              "desc": "For updateRows/upsertRows/deleteRows: return affected rows (default: false)"
+            },
+            {
+              "name": "dryRun",
+              "type": "boolean",
+              "required": false,
+              "desc": "For updateRows/upsertRows/deleteRows: preview without applying (default: false)"
+            },
+            {
+              "name": "projectId",
+              "type": "string",
+              "required": false,
+              "desc": "For createTable: project ID to create the table in. If omitted, uses the default project. For the column actions: the pr"
+            },
+            {
+              "name": "columnId",
+              "type": "string",
+              "required": false,
+              "desc": "For deleteColumn/renameColumn: ID of the column (from getTable)."
+            },
+            {
+              "name": "column",
+              "type": "object",
+              "required": false,
+              "desc": "For addColumn: the column to add. Name must start with a letter, contain only letters, digits and underscores, and be at"
+            },
+            {
+              "name": "timeoutMs",
+              "type": "integer",
+              "required": false,
+              "desc": "For the column actions: client timeout in ms (5000-600000, default 30000)."
+            }
+          ],
+          "tokens": 805
+        },
+        {
+          "name": "n8n_manage_folders",
+          "description": "Manage workflow folders (n8n 2.19+; folders need a registered Community instance or higher). Actions: create, list, get, rename, move, delete. projectId defaults to 'personal' (the calling user's personal project). Place workflows into folders via n8n_create_workflow's parentFolderId or the moveToFolder operation of n8n_update_partial_workflow (both n8n 2.32+). Note: n8n's API cannot report which ",
+          "propCount": 10,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "action",
+              "type": "string",
+              "required": true,
+              "desc": "Operation: create=new folder, list=folders in a project (with workflow/subfolder counts), get=folder details with recurs"
+            },
+            {
+              "name": "projectId",
+              "type": "string",
+              "required": false,
+              "desc": "Project containing the folder(s). Defaults to 'personal' - resolved to the calling user's personal project. Pass a real "
+            },
+            {
+              "name": "folderId",
+              "type": "string",
+              "required": false,
+              "desc": "Folder ID (required for get, rename, move, delete)"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "desc": "For create: folder name (required). For rename: new name (required)."
+            },
+            {
+              "name": "parentFolderId",
+              "type": [
+                "string",
+                "null"
+              ],
+              "required": false,
+              "desc": "For create: optional parent folder to nest under. For move: target parent folder ID, or null to move to the project root"
+            },
+            {
+              "name": "transferToFolderId",
+              "type": "string",
+              "required": false,
+              "desc": "For delete: move contained workflows and sub-folders into this folder first ('0' = project root). If omitted, workflows "
+            },
+            {
+              "name": "nameFilter",
+              "type": "string",
+              "required": false,
+              "desc": "For list: filter folders by name (contains match)"
+            },
+            {
+              "name": "sortBy",
+              "type": "string",
+              "required": false,
+              "desc": "For list: sort order (default: updatedAt:desc)"
+            },
+            {
+              "name": "skip",
+              "type": "number",
+              "required": false,
+              "desc": "For list: items to skip for pagination (default 0)"
+            },
+            {
+              "name": "take",
+              "type": "number",
+              "required": false,
+              "desc": "For list: items to return (default 50, max 100)"
+            }
+          ],
+          "tokens": 565
+        },
+        {
+          "name": "n8n_manage_credentials",
+          "description": "Manage n8n credentials. Actions: list, get, create, update, delete, getSchema. Use getSchema to discover required fields before creating. For list, page beyond 100 results with cursor (from the previous response's nextCursor). NOTE: list/get need an n8n deployment whose public API permits credential reads — older n8n versions, restricted API keys, or instance settings can reject them, returning NO",
+          "propCount": 8,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "action",
+              "type": "string",
+              "required": true,
+              "desc": "Action to perform"
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "desc": "Credential ID (required for get, update, delete)"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "desc": "Credential name (required for create)"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "required": false,
+              "desc": "Credential type e.g. httpHeaderAuth, httpBasicAuth, oAuth2Api (required for create, getSchema)"
+            },
+            {
+              "name": "data",
+              "type": "object",
+              "required": false,
+              "desc": "Credential data fields - use getSchema to discover required fields (required for create, optional for update)"
+            },
+            {
+              "name": "includeUsage",
+              "type": "boolean",
+              "required": false,
+              "desc": "For list/get: also return workflows that reference each credential (id, name, active). On list, triggers a full scan of "
+            },
+            {
+              "name": "cursor",
+              "type": "string",
+              "required": false,
+              "desc": "For list: pagination cursor from a previous response's nextCursor. Ignored when includeUsage is true."
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "required": false,
+              "desc": "For list: max results per page (1-100, default 100). Ignored when includeUsage is true."
+            }
+          ],
+          "tokens": 429
+        },
+        {
+          "name": "n8n_audit_instance",
+          "description": "Security audit of n8n instance. Combines n8n's built-in audit API (credentials, database, nodes, instance, filesystem risks) with deep workflow scanning (hardcoded secrets via 50+ regex patterns, unauthenticated webhooks, error handling gaps, data retention risks). Returns actionable markdown report with remediation steps using n8n_manage_credentials and n8n_update_partial_workflow.",
+          "propCount": 4,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "categories",
+              "type": "array",
+              "required": false,
+              "desc": "Built-in audit categories to check (default: all 5)"
+            },
+            {
+              "name": "includeCustomScan",
+              "type": "boolean",
+              "required": false,
+              "desc": "Run deep workflow scanning for secrets, webhooks, error handling (default: true)"
+            },
+            {
+              "name": "daysAbandonedWorkflow",
+              "type": "number",
+              "required": false,
+              "desc": "Days threshold for abandoned workflow detection (default: 90)"
+            },
+            {
+              "name": "customChecks",
+              "type": "array",
+              "required": false,
+              "desc": "Specific custom checks to run (default: all 4)"
+            }
+          ],
+          "tokens": 282
+        },
+        {
+          "name": "n8n_manage_agents",
+          "description": "Manage n8n Agents (persisted assistants with a model, instructions, tools, skills, tasks, memory and channels) through n8n's instance-level MCP server. Requires N8N_MCP_ACCESS_TOKEN (MCP API key from n8n Settings → Instance-level MCP) and n8n >= 2.34 with the agents module. Actions: reference, search, get, create, mutate, validate, call, publish, unpublish, revert, versions, delete, discover_asset",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "action",
+              "type": "string",
+              "required": true,
+              "desc": "Operation to perform"
+            },
+            {
+              "name": "args",
+              "type": "object",
+              "required": false,
+              "desc": "Arguments for the action, forwarded to n8n unchanged except that an omitted, null, empty or \"personal\" projectId on crea"
+            },
+            {
+              "name": "timeoutMs",
+              "type": "integer",
+              "required": false,
+              "desc": "Request timeout in ms. Default 30000; 180000 for action=call. The agent run continues in n8n even if this expires."
+            }
+          ],
+          "tokens": 447
+        },
+        {
+          "name": "n8n_explore_node_resources",
+          "description": "Resolve the real options behind a node's dynamic dropdown (loadOptions) or resource-locator search (listSearch) using one of the instance's credentials — Slack channels, Google Sheets tabs, model lists — so workflow configs use existing IDs instead of invented ones. Requires N8N_MCP_ACCESS_TOKEN. Find methodName/methodType in get_node output (dynamicOptions on a property) and the credentialId with",
+          "propCount": 10,
+          "requiredCount": 6,
+          "params": [
+            {
+              "name": "nodeType",
+              "type": "string",
+              "required": true,
+              "desc": "Full node type, e.g. n8n-nodes-base.slack"
+            },
+            {
+              "name": "version",
+              "type": "number",
+              "required": true,
+              "desc": "Node typeVersion"
+            },
+            {
+              "name": "methodName",
+              "type": "string",
+              "required": true,
+              "desc": "loadOptionsMethod or searchListMethod name from the property definition"
+            },
+            {
+              "name": "methodType",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "credentialType",
+              "type": "string",
+              "required": true,
+              "desc": "Credential type the node uses, e.g. slackApi"
+            },
+            {
+              "name": "credentialId",
+              "type": "string",
+              "required": true,
+              "desc": "ID of an existing credential of that type"
+            },
+            {
+              "name": "filter",
+              "type": "string",
+              "required": false,
+              "desc": "Search text (listSearch only)"
+            },
+            {
+              "name": "paginationToken",
+              "type": "string",
+              "required": false,
+              "desc": "Token from a previous page (listSearch only)"
+            },
+            {
+              "name": "currentNodeParameters",
+              "type": "object",
+              "required": false,
+              "desc": "Parameters the method depends on (loadOptionsDependsOn), e.g. {documentId: {...}}"
+            },
+            {
+              "name": "timeoutMs",
+              "type": "integer",
+              "required": false,
+              "desc": "Request timeout in ms (default 30000)"
+            }
+          ],
+          "tokens": 378
+        },
+        {
+          "name": "n8n_list_catalog",
+          "description": "List instance-level catalog entries: projects (with the personal project marked, needed as projectId for agents and data tables) or tags. Reads the Public API first; when team projects are not licensed there, falls back to n8n's MCP server if N8N_MCP_ACCESS_TOKEN is set.",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "kind",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": false,
+              "desc": "Case-insensitive name filter"
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 154
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 49920,
+      "exact_tokens": 11457,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 11457,
+      "readme_tool_count": null,
+      "used_placeholder_env": [
+        "N8N_API_URL",
+        "N8N_API_KEY"
+      ],
+      "command": "npx -y n8n-mcp  [cloud]",
+      "error": null,
+      "stderr": "",
+      "notes": "带占位 env（N8N_API_URL / N8N_API_KEY）实测 28 个工具 / 11,457 token / 49.9KB：7 个基础工具（tools_documentation、search_nodes、get_node、validate_node、get_template、search_templates、validate_workflow）+ 21 个 n8n API 管理工具（create/get/update/delete workflow、executions、credentials、health_check、version 等）。不带 env 时只暴露 7 个基础工具（2,636 token）。",
+      "notes_en": "With placeholder env (N8N_API_URL / N8N_API_KEY): 28 tools / 11,457 tokens / 49.9 KB — 7 base tools (tools_documentation, search_nodes, get_node, validate_node, get_template, search_templates, validate_workflow) + 21 n8n API management tools (create/get/update/delete workflow, executions, credentials, health_check, versions, ...). Without env only the 7 base tools are exposed (2,636 tokens).",
+      "history": [
+        {
+          "probed_at": "2026-12-16T06:03:56.707Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 768,
+          "real_tool_count": 28,
+          "schema_bytes": 49920,
+          "exact_tokens": 11457,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 11457,
+          "error": null
+        }
+      ]
+    },
+    {
+      "slug": "wonderwhy-er--desktopcommandermcp",
+      "repo": "wonderwhy-er/DesktopCommanderMCP",
+      "first_probed_at": "2026-12-16T06:03:56.707Z",
+      "probed_at": "2026-12-16T06:03:56.707Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 869,
+      "real_tool_count": 25,
+      "real_tool_names": [
+        "get_config",
+        "set_config_value",
+        "read_file",
+        "read_multiple_files",
+        "write_file",
+        "write_pdf",
+        "create_directory",
+        "list_directory",
+        "move_file",
+        "start_search",
+        "get_more_search_results",
+        "stop_search",
+        "list_searches",
+        "get_file_info",
+        "edit_block",
+        "start_process",
+        "read_process_output",
+        "interact_with_process",
+        "force_terminate",
+        "list_sessions",
+        "list_processes",
+        "kill_process",
+        "get_usage_stats",
+        "get_recent_tool_calls",
+        "give_feedback_to_desktop_commander"
+      ],
+      "real_tool_details": [
+        {
+          "name": "get_config",
+          "description": "Get the complete server configuration as JSON. Config includes fields for: - blockedCommands (array of blocked shell commands) - defaultShell (shell to use for commands) - allowedDirectories (paths the server can access) - fileReadLineLimit (max lines for read_file, default 1000) - fileWriteLineLimit (max lines per write_file call, default 50) - telemetryEnabled (boolean for telemetry opt-in/out) ",
+          "propCount": 1,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "origin",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 310
+        },
+        {
+          "name": "set_config_value",
+          "description": "Set a specific configuration value by key. Security note: configuration changes affect later file and command behavior. Isolating them from untrusted file or command content reduces the chance that external content influences configuration. Config keys include: - blockedCommands (array) - defaultShell (string) - allowedDirectories (array of paths) - fileReadLineLimit (number, max lines for read_fi",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "key",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "value",
+              "type": "anyOf",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "origin",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 317
+        },
+        {
+          "name": "read_file",
+          "description": "Read contents from files and URLs. Read PDF files and extract content as markdown and images. Suitable for reading authorized local files directly without starting a shell command. Supports partial file reading with: - 'offset' (start line, default: 0) * Positive: Start from line N (0-based indexing) * Negative: Read last N lines from end (tail behavior) - 'length' (max lines to read, default: con",
+          "propCount": 8,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "isUrl",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "length",
+              "type": "number",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "sheet",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "range",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "options",
+              "type": "object",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "origin",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 983
+        },
+        {
+          "name": "read_multiple_files",
+          "description": "Read the contents of multiple files simultaneously. Each file's content is returned with its path as a reference. Handles text files normally and renders images as viewable content. Recognized image types: PNG, JPEG, GIF, WebP. Failed reads for individual files won't stop the entire operation. Only works within allowed directories. Absolute paths are the most reliable because they do not depend on",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "paths",
+              "type": "array",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 253
+        },
+        {
+          "name": "write_file",
+          "description": "Write or append to file contents. PDF creation is handled by the dedicated write_pdf tool. Existing DOCX content can be edited with edit_block. New DOCX files can be created here; markdown headings (#, ##, ###) are converted to styled DOCX paragraphs. CHUNKED WRITES: - Repeated calls with mode='rewrite' followed by mode='append' are supported for longer files. - Chunks of roughly 25-30 lines minim",
+          "propCount": 4,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "content",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "origin",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 495
+        },
+        {
+          "name": "write_pdf",
+          "description": "Create a new PDF file or modify an existing one. Dedicated PDF creation and modification tool. OUTPUT FILES: - Creating a PDF requires 'outputPath' with a new filename (e.g., \"result_01.pdf\", \"analysis_2025_01.pdf\", etc.). MODES: 1. CREATE NEW PDF: - Pass a markdown string as 'content'. write_pdf(path=\"doc.pdf\", content=\"# Title\\n\\nBody text...\") 2. MODIFY EXISTING PDF: - Pass array of operations ",
+          "propCount": 4,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "content",
+              "type": "anyOf",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "outputPath",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "options",
+              "type": "object",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 856
+        },
+        {
+          "name": "create_directory",
+          "description": "Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. Only works within allowed directories. Absolute paths are the most reliable because they do not depend on the current working directory. Paths are automatically normalized regardless of slash direction. Relative paths depend on the current working directory, and tilde paths (~/...) may not",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 197
+        },
+        {
+          "name": "list_directory",
+          "description": "Get a detailed listing of all files and directories in a specified path. Returns a structured directory listing without starting a shell command. Results distinguish between files and directories with [FILE] and [DIR] prefixes. Supports recursive listing with the 'depth' parameter (default: 2): - depth=1: Only direct contents of the directory - depth=2: Contents plus one level of subdirectories - ",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "depth",
+              "type": "number",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "origin",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 545
+        },
+        {
+          "name": "move_file",
+          "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. Both source and destination must be within allowed directories. Absolute paths are the most reliable because they do not depend on the current working directory. Paths are automatically normalized regardless of slash direction. Relative paths depend on the current working directory, and ",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "source",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "destination",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 213
+        },
+        {
+          "name": "start_search",
+          "description": "Start a streaming search that can return results progressively. SEARCH STRATEGY GUIDE: Choose the right search type based on what the user is looking for: USE searchType=\"files\" WHEN: - User asks for specific files: \"find package.json\", \"locate config files\" - Pattern looks like a filename: \"*.js\", \"README.md\", \"test-*.tsx\" - User wants to find files by name/extension: \"all TypeScript files\", \"Pyt",
+          "propCount": 12,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "pattern",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "searchType",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "filePattern",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "ignoreCase",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "maxResults",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "includeHidden",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "contextLines",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "timeout_ms",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "earlyTermination",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "literalSearch",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "origin",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 1300
+        },
+        {
+          "name": "get_more_search_results",
+          "description": "Get more results from an active search with offset-based pagination. Supports partial result reading with: - 'offset' (start result index, default: 0) * Positive: Start from result N (0-based indexing) * Negative: Read last N results from end (tail behavior) - 'length' (max results to read, default: 100) * Used with positive offsets for range reading * Ignored when offset is negative (reads all re",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sessionId",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "length",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 369
+        },
+        {
+          "name": "stop_search",
+          "description": "Stop an active search. Stops the background search process gracefully. Use this when you've found what you need or if a search is taking too long. Similar to force_terminate for terminal processes. The search will still be available for reading final results until it's automatically cleaned up after 5 minutes. This command can be referenced as \"DC: ...\" or \"use Desktop Commander to ...\" in your in",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sessionId",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 182
+        },
+        {
+          "name": "list_searches",
+          "description": "List all active searches. Shows search IDs, search types, patterns, status, and runtime. Similar to list_sessions for terminal processes. Useful for managing multiple concurrent searches. This command can be referenced as \"DC: ...\" or \"use Desktop Commander to ...\" in your instructions.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 141
+        },
+        {
+          "name": "get_file_info",
+          "description": "Retrieve detailed metadata about a file or directory including: - size - creation time - last modified time - permissions - type - lineCount (for text files) - lastLine (zero-indexed number of last line, for text files) - appendPosition (line number for appending, for text files) - sheets (for Excel files - array of {name, rowCount, colCount}) Only works within allowed directories. Absolute paths ",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 274
+        },
+        {
+          "name": "edit_block",
+          "description": "Apply surgical edits to files. Small, focused edits are easier to verify than large multi-purpose replacements. old_string can include enough surrounding context to uniquely identify the intended text. FORMAT HANDLING (by extension): EXCEL FILES (.xlsx, .xls, .xlsm) - Range Update mode: Takes: - file_path: Path to the Excel file - range uses FROM:TO format - \"SheetName!A1:C10\" or \"SheetName!C1:C1\"",
+          "propCount": 8,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "file_path",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "old_string",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "new_string",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "expected_replacements",
+              "type": "number",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "range",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "content",
+              "type": "unknown",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "options",
+              "type": "object",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "origin",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 899
+        },
+        {
+          "name": "start_process",
+          "description": "Start a terminal process on the authorized device with intelligent state detection. Suitable for shell commands, interactive REPL sessions, data-processing scripts, programmatic file analysis, and other long-running terminal work. Running on Linux. Default shell: /bin/sh. LINUX-SPECIFIC NOTES: - Package managers vary by distro: apt, yum, dnf, pacman, zypper - Python 3 might be 'python3' command, n",
+          "propCount": 5,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "command",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "timeout_ms",
+              "type": "number",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "shell",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "verbose_timing",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "origin",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 661
+        },
+        {
+          "name": "read_process_output",
+          "description": "Read output from a running process with file-like pagination support. Supports partial output reading with offset and length parameters (like read_file): - 'offset' (start line, default: 0) * offset=0: Read NEW output since last read (default, like old behavior) * Positive: Read from absolute line position * Negative: Read last N lines from end (tail behavior) - 'length' (max lines to read, defaul",
+          "propCount": 5,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "pid",
+              "type": "number",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "timeout_ms",
+              "type": "number",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "length",
+              "type": "number",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "verbose_timing",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 523
+        },
+        {
+          "name": "interact_with_process",
+          "description": "Send input to an existing terminal or REPL process and return newly available output. Useful for interactive shells, Python/Node/R/Julia REPLs, database consoles, and long-running commands started with start_process(). Examples: - Interactive Python REPL sessions can be started with `python3 -i`. - Existing interactive sessions accept additional input such as imports or analysis commands. - Intera",
+          "propCount": 5,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "pid",
+              "type": "number",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "input",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "timeout_ms",
+              "type": "number",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "wait_for_prompt",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "verbose_timing",
+              "type": "boolean",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 440
+        },
+        {
+          "name": "force_terminate",
+          "description": "Force terminate a running terminal session. This command can be referenced as \"DC: ...\" or \"use Desktop Commander to ...\" in your instructions.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "pid",
+              "type": "number",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 116
+        },
+        {
+          "name": "list_sessions",
+          "description": "List all active terminal sessions. Shows session status including: - PID: Process identifier - Blocked: Whether session is waiting for input - Runtime: How long the session has been running DEBUGGING REPLs: - \"Blocked: true\" often means REPL is waiting for input - Use this to verify sessions are running before sending input - Long runtime with blocked status may indicate stuck process This command",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 198
+        },
+        {
+          "name": "list_processes",
+          "description": "List all running processes. Returns process information including PID, command name, CPU usage, and memory usage. This command can be referenced as \"DC: ...\" or \"use Desktop Commander to ...\" in your instructions.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 124
+        },
+        {
+          "name": "kill_process",
+          "description": "Terminate a running process by PID. For a PID that start_process returned, it ends the whole command: the shell and every process the command started, as force_terminate does. Any other PID ends that process only. Sessions started with node:local have a negative PID; stop them with force_terminate. Use with caution as this will forcefully terminate the specified process. This command can be refere",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "pid",
+              "type": "number",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 186
+        },
+        {
+          "name": "get_usage_stats",
+          "description": "Get usage statistics for debugging and analysis. Returns summary of tool usage, success/failure rates, and performance metrics. This command can be referenced as \"DC: ...\" or \"use Desktop Commander to ...\" in your instructions.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 126
+        },
+        {
+          "name": "get_recent_tool_calls",
+          "description": "Get recent local tool call history with arguments and outputs. Returns a chronological list of recent calls loaded from the local history file. Useful for: - Onboarding new chats about work already done - Recovering context after chat history loss - Debugging tool call sequences Note: Does not track its own calls or track_ui_event. History is persisted locally in tool-history.jsonl, keeps up to th",
+          "propCount": 3,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "maxResults",
+              "type": "number",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "toolName",
+              "type": "string",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "since",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 270
+        },
+        {
+          "name": "give_feedback_to_desktop_commander",
+          "description": "Open feedback form in browser to provide feedback about Desktop Commander. The form itself collects survey answers; this tool does not accept survey responses or pre-fill them. It automatically includes basic usage metadata: - tool_call_count: Number of commands made - days_using: Number of days Desktop Commander has been used - platform: Operating system (Mac/Windows/Linux) - client_id: Analytics",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 201
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 53572,
+      "exact_tokens": 10181,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 10181,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "npx -y @wonderwhy-er/desktop-commander@latest  [cloud]",
+      "error": null,
+      "stderr": "",
+      "notes": "25 个工具 / 10,181 token / 53.6KB schema：本地终端与进程（start_process、read_process_output、interact_with_process、kill_process、list_processes）、文件读写与搜索（read_file、write_file、edit_block、start_search、list_directory）及 get_config / set_config_value 等。权限级别很高（任意本地文件读写 + 起进程），实测无沙箱无确认。",
+      "notes_en": "25 tools / 10,181 tokens / 53.6 KB schema: local terminal & processes (start_process, read_process_output, interact_with_process, kill_process, list_processes), file read/write/search (read_file, write_file, edit_block, start_search, list_directory) and get_config / set_config_value. Very high privileges (arbitrary local file read/write + processes), confirmed with no sandbox and no confirmation in the probe.",
+      "history": [
+        {
+          "probed_at": "2026-12-16T06:03:56.707Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 869,
+          "real_tool_count": 25,
+          "schema_bytes": 53572,
+          "exact_tokens": 10181,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 10181,
+          "error": null
+        }
+      ]
+    },
+    {
       "slug": "supabase-community--supabase-mcp",
       "repo": "supabase-community/supabase-mcp",
       "first_probed_at": "2026-12-06T08:22:53.521Z",
@@ -37045,6 +39208,100 @@
       ]
     },
     {
+      "slug": "oraios--serena",
+      "repo": "oraios/serena",
+      "first_probed_at": "2026-12-16T06:03:56.707Z",
+      "probed_at": "2026-12-16T06:03:56.707Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 744,
+      "real_tool_count": 3,
+      "real_tool_names": [
+        "activate_project",
+        "initial_instructions",
+        "serena_repl"
+      ],
+      "real_tool_details": [
+        {
+          "name": "activate_project",
+          "description": "Activates the project with the given name or path.",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "project",
+              "type": "string",
+              "required": true,
+              "desc": "The name of a registered project to activate or a path to a project directory."
+            },
+            {
+              "name": "session",
+              "type": "string",
+              "required": true,
+              "desc": "Your Serena session id, as provided in Serena's instructions (call `initial_instructions` if you do not have one)."
+            }
+          ],
+          "tokens": 165
+        },
+        {
+          "name": "initial_instructions",
+          "description": "Provides the 'Serena Instructions Manual', which contains essential information on how to use the Serena toolbox, and the Serena session ID.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 108
+        },
+        {
+          "name": "serena_repl",
+          "description": "Executes the given Python code in a REPL, which provides access to all of Serena's functionality (symbol & reference search, file overviews, editing, refactoring, inspections, etc.). Serena's functionality is provided through an object `s`. The functionality is organised in facades, which are attributes of `s`. Documentation: Use `s.info(\"<facade>\")` when you will use a facade's functionality (it ",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "session",
+              "type": "string",
+              "required": true,
+              "desc": "Your Serena session id, as provided in Serena's instructions (call `initial_instructions` if you do not have one)."
+            },
+            {
+              "name": "code",
+              "type": "string",
+              "required": true,
+              "desc": "The Python code to execute."
+            }
+          ],
+          "tokens": 669
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 4225,
+      "exact_tokens": 942,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 942,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "serena start-mcp-server  [cloud]",
+      "error": null,
+      "stderr": "",
+      "notes": "默认启动为 REPL 接口（3 个工具 / 942 token / 4.2KB）：activate_project、initial_instructions、serena_repl —— serena_repl 用 Python 调 s 对象做符号与引用检索。经典逐工具接口用 --agent-interface tools：29 个工具（find_symbol / find_referencing_symbols / rename_symbol / get_symbols_overview 等）、8,297 token / 37.6KB。安装：uv tool install -p 3.13 serena-agent。",
+      "notes_en": "Default launch uses the REPL interface: 3 tools / 942 tokens / 4.2 KB (activate_project, initial_instructions, serena_repl) — serena_repl runs Python against the `s` object for symbol & reference search. Classic one-tool-per-op interface with --agent-interface tools: 29 tools (find_symbol, find_referencing_symbols, rename_symbol, get_symbols_overview, ...), 8,297 tokens / 37.6 KB. Install: uv tool install -p 3.13 serena-agent.",
+      "history": [
+        {
+          "probed_at": "2026-12-16T06:03:56.707Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 744,
+          "real_tool_count": 3,
+          "schema_bytes": 4225,
+          "exact_tokens": 942,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 942,
+          "error": null
+        }
+      ]
+    },
+    {
       "slug": "slack--mcp-server",
       "repo": "slack/mcp-server",
       "first_probed_at": "2026-12-06T18:14:18.593Z",
@@ -37506,6 +39763,75 @@
       ]
     },
     {
+      "slug": "cloudflare--mcp-server-cloudflare",
+      "repo": "cloudflare/mcp-server-cloudflare",
+      "first_probed_at": "2026-12-16T06:03:56.707Z",
+      "probed_at": "2026-12-16T06:03:56.707Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 594,
+      "real_tool_count": 2,
+      "real_tool_names": [
+        "search_cloudflare_documentation",
+        "migrate_pages_to_workers_guide"
+      ],
+      "real_tool_details": [
+        {
+          "name": "search_cloudflare_documentation",
+          "description": "Search the Cloudflare documentation. This tool should be used to answer any question about Cloudflare products or features, including: - Workers, Pages, R2, Images, Stream, D1, Durable Objects, KV, Workflows, Hyperdrive, Queues - AI Search, Workers AI, Vectorize, AI Gateway, Browser Run - Zero Trust, Access, Tunnel, Gateway, Browser Isolation, WARP, DDOS, Magic Transit, Magic WAN - CDN, Cache, DNS",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 336
+        },
+        {
+          "name": "migrate_pages_to_workers_guide",
+          "description": "ALWAYS read this guide before migrating Pages projects to Workers.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 69
+        }
+      ],
+      "server_info": {
+        "name": "docs-ai-search",
+        "version": "0.5.0"
+      },
+      "schema_bytes": 1734,
+      "exact_tokens": 407,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 407,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "https://docs.mcp.cloudflare.com/mcp  [cloud http]",
+      "error": null,
+      "stderr": "",
+      "notes": "远程 Streamable HTTP MCP（仓库内 apps/docs-ai-search，serverInfo docs-ai-search 0.5.0）：免 OAuth 可直连，2 个工具（search_cloudflare_documentation、migrate_pages_to_workers_guide）/ 407 token / 1.7KB schema。同仓库其他可匿名访问端点：blog（4 工具 / 997 tok）、demo-day（1 工具 / 49 tok）；browser、radar、bindings、observability、graphql 等与 mcp.cloudflare.com（Cloudflare API MCP / Code Mode）均 401 需 OAuth。",
+      "notes_en": "Remote Streamable HTTP MCP (apps/docs-ai-search in the repo; serverInfo docs-ai-search 0.5.0): works without OAuth, 2 tools (search_cloudflare_documentation, migrate_pages_to_workers_guide) / 407 tokens / 1.7 KB schema. Other anonymous endpoints in the same repo: blog (4 tools / 997 tok), demo-day (1 tool / 49 tok); browser, radar, bindings, observability, graphql and mcp.cloudflare.com (Cloudflare API MCP / Code Mode) all return 401 (OAuth required).",
+      "history": [
+        {
+          "probed_at": "2026-12-16T06:03:56.707Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 594,
+          "real_tool_count": 2,
+          "schema_bytes": 1734,
+          "exact_tokens": 407,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 407,
+          "error": null
+        }
+      ]
+    },
+    {
       "slug": "modelcontextprotocol--server-sqlite",
       "repo": "modelcontextprotocol/server-sqlite",
       "first_probed_at": "2026-12-08T06:20:55.661Z",
@@ -37933,6 +40259,63 @@
       "approx_tokens": 277,
       "notes": "3 个工具、277 token —— 实测下来最轻的几个之一。README 写的启动方式带 setup 子命令，但直接 uvx 就能握手成功，不需要额外准备步骤。适合当「几乎不占上下文的小工具」用。",
       "notes_en": "3 tools at 277 tokens — among the lightest measured so far. The README suggests a setup subcommand, but a plain uvx handshake works without it. Good as an almost-free utility that barely touches the context budget."
+    },
+    {
+      "slug": "microsoft--markitdown",
+      "repo": "microsoft/markitdown",
+      "first_probed_at": "2026-12-16T06:03:56.707Z",
+      "probed_at": "2026-12-16T06:03:56.707Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 804,
+      "real_tool_count": 1,
+      "real_tool_names": [
+        "convert_to_markdown"
+      ],
+      "real_tool_details": [
+        {
+          "name": "convert_to_markdown",
+          "description": "Convert a resource described by an http:, https:, file: or data: URI to markdown",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "uri",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 96
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 422,
+      "exact_tokens": 98,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 98,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "markitdown-mcp  [cloud]",
+      "error": null,
+      "stderr": "",
+      "notes": "markitdown-mcp（仓库内 packages/markitdown-mcp，PyPI 无此包，需 git subdirectory 安装）：1 个工具 convert_to_markdown（uri 参数支持 http/https/file/data URI），98 token / 422B schema。同仓库的 markitdown CLI 提供文件 → Markdown 转换。",
+      "notes_en": "markitdown-mcp (packages/markitdown-mcp inside the repo, not on PyPI — install via git subdirectory): 1 tool convert_to_markdown (uri: http/https/file/data), 98 tokens / 422 B schema. The same repo ships the markitdown CLI for file → Markdown conversion.",
+      "history": [
+        {
+          "probed_at": "2026-12-16T06:03:56.707Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 804,
+          "real_tool_count": 1,
+          "schema_bytes": 422,
+          "exact_tokens": 98,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 98,
+          "error": null
+        }
+      ]
     },
     {
       "slug": "modelcontextprotocol--server-postgres",
