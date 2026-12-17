@@ -68,25 +68,13 @@
 /ja/t/*  /ja/all/  301
 /ko/t/*  /ko/all/  301
 
-# Retired /skills/ routes -> corresponding /{lang}/all/
-# 精准映射必须排在下面 /skills/* 通配之前（Cloudflare Pages 自上而下首个命中生效）：
-# /skills/open-design 旧页曾排名第 1，精准承接权重到对应项目页 /p/nexu-io--open-design/。
-/skills/open-design        /p/nexu-io--open-design/     301
-/skills/open-design/       /p/nexu-io--open-design/     301
-/en/skills/open-design     /en/p/nexu-io--open-design/  301
-/en/skills/open-design/    /en/p/nexu-io--open-design/  301
-/ja/skills/open-design     /ja/p/nexu-io--open-design/  301
-/ja/skills/open-design/    /ja/p/nexu-io--open-design/  301
-/ko/skills/open-design     /ko/p/nexu-io--open-design/  301
-/ko/skills/open-design/    /ko/p/nexu-io--open-design/  301
+# Retired /skills/ 列表页 -> 对应 /{lang}/all/（精确路径）。
+# 注意：/skills/<slug> 的精准 301 已交给 functions/_middleware.js 数据驱动处理
+# （查 functions/_skills-map.json）；这里不再放 /skills/* 通配，否则会先命中把它截走。
 /skills     /all/     301
-/skills/*   /all/     301
 /en/skills  /en/all/  301
-/en/skills/* /en/all/ 301
 /ja/skills  /ja/all/  301
-/ja/skills/* /ja/all/ 301
 /ko/skills  /ko/all/  301
-/ko/skills/* /ko/all/ 301
 
 # Legacy single-hyphen slugs (/p/owner-repo/) -> current (/p/owner--repo/).
 # GSC still reports 404s for these; external links have not been updated.
