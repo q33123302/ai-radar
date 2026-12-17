@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T04:36:30.083Z",
+  "generated_at": "2026-12-17T05:10:20.218Z",
   "counts": {
-    "total": 747,
-    "tier_a": 237,
-    "tier_b": 257,
-    "pending": 253
+    "total": 749,
+    "tier_a": 239,
+    "tier_b": 258,
+    "pending": 252
   },
   "projects": [
     {
@@ -7859,6 +7859,67 @@
       "last_seen": "2026-12-10"
     },
     {
+      "id": 1466075841,
+      "slug": "sybil-solutions--skill-distill",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "sybil-solutions/skill-distill",
+        "html_url": "https://github.com/sybil-solutions/skill-distill",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "Python",
+        "size_kb": 25
+      },
+      "metrics": {
+        "stars": 1519,
+        "forks": 154,
+        "open_issues": 5,
+        "created_at": "2026-11-21T01:43:00Z",
+        "pushed_at": "2026-11-21T03:48:01Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 67,
+        "tier": "B",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "agent",
+      "tags": [],
+      "clients": [
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "pip",
+            "cmd": "pip install playwright pillow && playwright install chromium"
+          }
+        ],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
       "id": 1121557390,
       "slug": "ridafkih--keeper-sh",
       "kind": "mcp-server",
@@ -8178,6 +8239,83 @@
       "last_seen": "2026-12-15"
     },
     {
+      "id": 1497571407,
+      "slug": "lymvista--deskdive",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "lymvista/DeskDive",
+        "html_url": "https://github.com/lymvista/DeskDive",
+        "homepage": "https://lymvista.github.io/DeskDive/",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "size_kb": 5307
+      },
+      "metrics": {
+        "stars": 1378,
+        "forks": 152,
+        "open_issues": 23,
+        "created_at": "2026-12-15T09:45:49Z",
+        "pushed_at": "2026-12-17T04:56:48Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 87,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "agent",
+      "tags": [
+        "codex",
+        "computer-use",
+        "computer-use-agent",
+        "deepseek",
+        "desktop-agent",
+        "desktop-automation",
+        "gemini-live",
+        "gui-agent"
+      ],
+      "clients": [
+        "cursor",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx skills add lymvista/DeskDive"
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"deskdive\": {\n      \"command\": \"/abs/path/to/deskdive\",\n      \"args\": [\n        \"mcp\"\n      ]\n    }\n  }\n}"
+          }
+        ]
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-17"
+    },
+    {
       "id": 1171030160,
       "slug": "fastcrw--crw",
       "kind": "mcp-server",
@@ -8390,6 +8528,84 @@
       "i18n_status": {},
       "first_seen": "2026-12-05",
       "last_seen": "2026-12-10"
+    },
+    {
+      "id": 1490162767,
+      "slug": "maobao-ai--banana3-25d-parallax",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "maobao-ai/banana3-25d-parallax",
+        "html_url": "https://github.com/maobao-ai/banana3-25d-parallax",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "Python",
+        "size_kb": 2275
+      },
+      "metrics": {
+        "stars": 1325,
+        "forks": 131,
+        "open_issues": 0,
+        "created_at": "2026-12-09T16:31:18Z",
+        "pushed_at": "2026-12-15T15:16:31Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 80,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "media",
+      "tags": [
+        "2-5d",
+        "agent-skills",
+        "ai-video",
+        "antigravity",
+        "ffmpeg",
+        "image-to-video",
+        "nano-banana",
+        "nano-banana-3"
+      ],
+      "clients": [
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "pip",
+            "cmd": "pip install -r requirements.txt"
+          },
+          {
+            "label": "pip",
+            "cmd": "pip install -r \"$env:USERPROFILE\\.gemini\\config\\skills\\banana3-25d-parallax\\requirements.txt\""
+          },
+          {
+            "label": "pip",
+            "cmd": "pip install -r ~/.gemini/config/skills/banana3-25d-parallax/requirements.txt"
+          }
+        ],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
     },
     {
       "id": 1353897250,
@@ -30428,67 +30644,6 @@
       "i18n_status": {},
       "first_seen": "2026-12-06",
       "last_seen": "2026-12-17"
-    },
-    {
-      "id": 1497571407,
-      "slug": "lymvista--deskdive",
-      "kind": "ai-tool",
-      "repo": {
-        "full_name": "lymvista/DeskDive",
-        "html_url": "https://github.com/lymvista/DeskDive",
-        "homepage": "https://lymvista.github.io/DeskDive/",
-        "default_branch": "main",
-        "license": "Apache-2.0",
-        "language": "Rust",
-        "size_kb": 5495
-      },
-      "metrics": {
-        "stars": 49,
-        "forks": 5,
-        "open_issues": 4,
-        "created_at": "2026-12-15T09:45:49Z",
-        "pushed_at": "2026-12-15T19:25:03Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": false,
-        "score": 44,
-        "tier": "C",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "agent",
-      "tags": [
-        "codex",
-        "computer-use",
-        "computer-use-agent",
-        "deepseek",
-        "desktop-agent",
-        "desktop-automation",
-        "gemini-live",
-        "gui-agent"
-      ],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15"
     },
     {
       "id": 1480474910,

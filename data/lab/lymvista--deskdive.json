@@ -1,0 +1,146 @@
+{
+  "slug": "lymvista--deskdive",
+  "repo": "lymvista/DeskDive",
+  "first_probed_at": "2026-12-17T05:10:07.346Z",
+  "probed_at": "2026-12-17T05:10:07.346Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 14,
+  "real_tool_count": 6,
+  "real_tool_names": [
+    "desktop_observe",
+    "desktop_act",
+    "overlay_annotate",
+    "session_status",
+    "session_resume",
+    "session_stop"
+  ],
+  "real_tool_details": [
+    {
+      "name": "desktop_observe",
+      "description": "Capture a PNG and source display geometry without the HUD.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "max_size",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "monitor_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 77
+    },
+    {
+      "name": "desktop_act",
+      "description": "Submit one action or semantic update (provide either action or update, not both). Pass the observed envelope to fence stale actions. Destructive actions require local confirmation.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "action",
+          "type": "object",
+          "required": false,
+          "desc": "Exactly one action key (for stopping or clearing overlays, use session_stop or overlay_annotate with shapes: [])."
+        },
+        {
+          "name": "envelope",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "update",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 2285
+    },
+    {
+      "name": "overlay_annotate",
+      "description": "Append shapes on the captured desktop. An empty list clears the canvas.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "base_revision",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "envelope",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "shapes",
+          "type": "array",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 501
+    },
+    {
+      "name": "session_status",
+      "description": "Read the current session state and revision counters.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 34
+    },
+    {
+      "name": "session_resume",
+      "description": "Explicitly resume a paused or stopped session.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 34
+    },
+    {
+      "name": "session_stop",
+      "description": "Stop automation, release held input and flush audio.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 35
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 11528,
+  "exact_tokens": 2963,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 2963,
+  "readme_tool_count": 6,
+  "used_placeholder_env": null,
+  "command": "deskdive mcp  [cloud linux x86_64]",
+  "error": null,
+  "stderr": "",
+  "notes": "Rust 桌面操控代理（v0.2.0，~16MB）：6 个 MCP 工具（desktop_observe / desktop_act / overlay_annotate / session_status / session_resume / session_stop），2,963 token / 11.5KB schema / 14ms。Linux x86_64 release 需要 glibc 2.43（云端 Debian 13 只有 2.41，跑不了官方二进制）→ cargo build --release 从源码构建（Rust 1.89+）后 /tmp/DeskDive/target/release/deskdive mcp。",
+  "notes_en": "Rust desktop-control agent (v0.2.0, ~16MB): 6 MCP tools (desktop_observe, desktop_act, overlay_annotate, session_status, session_resume, session_stop), 2,963 tokens / 11.5 KB schema / 14 ms. The Linux x86_64 release binary needs glibc 2.43 (cloud Debian 13 has 2.41) so it was built from source with cargo build --release (Rust 1.89+) and run as /tmp/DeskDive/target/release/deskdive mcp.",
+  "history": [
+    {
+      "probed_at": "2026-12-17T05:10:07.346Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 14,
+      "real_tool_count": 6,
+      "schema_bytes": 11528,
+      "exact_tokens": 2963,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 2963,
+      "error": null
+    }
+  ]
+}

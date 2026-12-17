@@ -57,6 +57,12 @@ const TARGETS = [
   'xikhar/pixelcore',
   'QwinkleTee/fastsh',
   'danielwh2/sprite-stacking',
+  // 2026-12-17 批次二（用户名单）
+  'sybil-solutions/skill-distill',
+  'scrolltide/ai-studio-skill',
+  'lymvista/DeskDive',
+  'maobao-ai/banana3-25d-parallax',
+  'mikutyan4/P-Accept',
 ];
 
 function normalizeRepo(r) {
