@@ -177,8 +177,12 @@ const T = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: T.h1,
+  url: `https://ai.dengwolai.com${lang === 'zh' ? '' : '/' + lang}/tools/mcp-converter/`,
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  inLanguage: lang === 'zh' ? 'zh-Hans' : lang,
+  description: T.lead,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
 })} />
 
