@@ -68,6 +68,16 @@
 /ja/t/*  /ja/all/  301
 /ko/t/*  /ko/all/  301
 
+# Retired /skills/ routes -> corresponding /{lang}/all/
+/skills     /all/     301
+/skills/*   /all/     301
+/en/skills  /en/all/  301
+/en/skills/* /en/all/ 301
+/ja/skills  /ja/all/  301
+/ja/skills/* /ja/all/ 301
+/ko/skills  /ko/all/  301
+/ko/skills/* /ko/all/ 301
+
 # Legacy single-hyphen slugs (/p/owner-repo/) -> current (/p/owner--repo/).
 # GSC still reports 404s for these; external links have not been updated.
 # Generated from registry (A-tier + probed only) - see legacy-slug-rules.json
