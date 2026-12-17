@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Lang } from '../i18n/site';
+import { isGscKeep } from './gsc-keep';
 
 const ROOT = path.resolve(process.cwd());
 const DATA = path.join(ROOT, 'data');
@@ -147,6 +148,8 @@ export function localized(slug: string, lang: Lang): LocalizedText | null {
  * 三条规则叠加，任一不满足即 noindex。
  */
 export function indexable(p: Project, lang: Lang): boolean {
+  // GSC 白名单：GSC 有真实展示/点击的页面不被一刀切 noindex（数据见 data/gsc-keep.json）
+  if (isGscKeep(p.slug, lang)) return true;
   if (p.gate.tier === 'A') return true;
   /**
    * tier C：明确不索引。

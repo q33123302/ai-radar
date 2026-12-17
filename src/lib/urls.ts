@@ -5,9 +5,10 @@
  * 避免出现 sitemap 提交了 noindex 页的自相矛盾。
  */
 import type { Lang } from '../i18n/site';
-import { projects, byCategory, byClient, byTag, localized, indexable, thinContent, dailyDates, projectsOfDaily, allClients, isProbed, clientProjects } from './registry';
+import { projects, allProjects, byCategory, byClient, byTag, localized, indexable, thinContent, dailyDates, projectsOfDaily, allClients, isProbed, clientProjects } from './registry';
 import { approvedVsPairs } from './vs';
 import { loadLab } from './lab';
+import { isGscKeep } from './gsc-keep';
 
 export interface SiteUrl {
   /** 无语言前缀，如 'p/foo--bar'；首页为 '' */
@@ -153,14 +154,17 @@ export function siteUrls(lang: Lang): SiteUrl[] {
    * 规则写在 public/_redirects，这里同步排除 —— 否则 sitemap 会提交一组 301 URL，
    * 而 301 目标又出现在同一张表里，属于典型的 sitemap 卫生问题。
    */
-  for (const p of projects()) {
+  // 遍历 allProjects()：tier C 的页面平时不入 sitemap，但 GSC 白名单命中的要放回；
+  // 其余 C 档 indexable=false，会被 sitemap/IndexNow 过滤掉。
+  for (const p of allProjects()) {
     if (REDIRECTED_ALIASES.has(p.slug)) continue;
     const text = localized(p.slug, lang);
     urls.push({
       path: `p/${p.slug}`,
       lastmod: p.last_seen,
       // 只有真机实测过（data/lab 有 ok 数据）的项目页才进的来 —— 未实测的一律 noindex + 移出 sitemap
-      indexable: isProbed(p) && p.gate.tier !== 'C',
+      // 例外：GSC 白名单（isGscKeep）里已有真实展示/点击的页面，放回 sitemap
+      indexable: (isProbed(p) && p.gate.tier !== 'C') || isGscKeep(p.slug, lang),
     });
   }
 

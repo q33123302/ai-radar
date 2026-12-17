@@ -163,8 +163,24 @@ const T = {
       : 'Automatically detects and converts between 6 MCP client formats and 4 Agent instruction formats while validating transport fields, unpinned npx runners, hardcoded secrets, and host-specific paths.'}
   </p>
   <ul class="muted" style="font-size:13.5px; padding-left:18px; line-height:1.75;">
-    <li><strong>MCP 客户端（6 种）</strong>：Claude Desktop（<code>mcpServers</code>）、Cursor（<code>.cursor/mcp.json</code>）、OpenAI Codex CLI（<code>[mcp_servers.*]</code> TOML）、VS Code（<code>servers</code> + <code>type: "stdio"|"http"</code>）、Windsurf 与 Antigravity（<code>serverUrl</code>）。</li>
-    <li><strong>规则与技能（4 种）</strong>：<code>AGENTS.md</code>、<code>CLAUDE.md</code>、<code>SKILL.md</code>（自动补全 <code>name</code> / <code>description</code> YAML Frontmatter）与 Cursor <code>.cursorrules / .mdc</code>（<code>globs</code> / <code>alwaysApply</code>）。</li>
+    {lang === 'zh' ? (
+
+      <li><strong>MCP 客户端（6 种）</strong>：Claude Desktop（<code>mcpServers</code>）、Cursor（<code>.cursor/mcp.json</code>）、OpenAI Codex CLI（<code>[mcp_servers.*]</code> TOML）、VS Code（<code>servers</code> + <code>type: "stdio"|"http"</code>）、Windsurf 与 Antigravity（<code>serverUrl</code>）。</li>
+
+    ) : (
+
+      <li><strong>MCP clients (6)</strong>: Claude Desktop (<code>mcpServers</code>), Cursor (<code>.cursor/mcp.json</code>), OpenAI Codex CLI (<code>[mcp_servers.*]</code> TOML), VS Code (<code>servers</code> + <code>type: "stdio"|"http"</code>), Windsurf and Antigravity (<code>serverUrl</code>).</li>
+
+    )}
+    {lang === 'zh' ? (
+
+      <li><strong>规则与技能（4 种）</strong>：<code>AGENTS.md</code>、<code>CLAUDE.md</code>、<code>SKILL.md</code>（自动补全 <code>name</code> / <code>description</code> YAML Frontmatter）与 Cursor <code>.cursorrules / .mdc</code>（<code>globs</code> / <code>alwaysApply</code>）。</li>
+
+    ) : (
+
+      <li><strong>Rules and skills (4)</strong>: <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>SKILL.md</code> (auto-fills <code>name</code> / <code>description</code> YAML frontmatter) and Cursor <code>.cursorrules / .mdc</code> (<code>globs</code> / <code>alwaysApply</code>).</li>
+
+    )}
   </ul>
   <p class="muted" style="font-size:13px; margin-top:12px;">
     {lang === 'zh' ? '下一步建议：' : 'Next step: '}

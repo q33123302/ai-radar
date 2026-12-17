@@ -1,0 +1,12 @@
+{
+  "updated_at": "2026-12-18",
+  "note": "GSC 有真实点击/展示的页面白名单：不被「一刀切 noindex」压掉。只由人工按 GSC 数据维护，每条写清证据；构建期由 src/lib/gsc-keep.ts 读取。目前只登记 /p/<slug>/ 项目页（/for/* 客户端页本就四语 index，无需登记）。",
+  "project": [
+    {
+      "slug": "asobeast--asobeast",
+      "lang": "ja",
+      "path": "/ja/p/asobeast--asobeast/",
+      "evidence": "GSC 有真实展示/点击（2026-12-18 用户提供；该页为 tier C 且未实测，原本被 noindex 规则挡住）"
+    }
+  ]
+}

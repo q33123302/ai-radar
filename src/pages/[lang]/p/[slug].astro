@@ -5,6 +5,7 @@ import { ui, langPrefix, LANGS, type Lang } from '../../../i18n/site';
 import { projects, projectBySlug, localized, indexable, thinContent, dailyDates , allProjects, probeOf , isProbed } from '../../../lib/registry';
 import { isRedirectedAlias } from '../../../lib/urls';
 import { projectSeo } from '../../../lib/seo';
+import { isGscKeep } from '../../../lib/gsc-keep';
 
 export function getStaticPaths() {
   const langs: Lang[] = ['en', 'ja', 'ko'];
@@ -23,7 +24,8 @@ const site = 'https://ai.dengwolai.com';
  * 只判 isProbed 会漏掉 C 档：页面 index,follow 却被 sitemap 排除，
  * 而且 hreflang 只声明自己，四语互不成组。
  */
-const noindex = !isProbed(p) || !indexable(p, lang) || isRedirectedAlias(p.slug);
+// GSC 白名单：有真实展示/点击的页（数据 data/gsc-keep.json）不被 !isProbed 与 tier C 规则一刀切挡住
+const noindex = isRedirectedAlias(p.slug) || (!isGscKeep(p.slug, lang) && (!isProbed(p) || !indexable(p, lang)));
 const seo = projectSeo(p.repo.full_name, lang, probeOf(p), p.category);
 const title = `${seo.title} — ${t.siteName}`;
 const desc = seo.desc;

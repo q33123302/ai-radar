@@ -255,9 +255,33 @@ const faq2A = lang === 'zh' ? '输入 GitHub 仓库 owner/repo 完成体检后�
       : 'Unlike syntax-only JSON validators, the AI Radar audit engine checks 10 supply-chain & prompt-injection rules across tool schemas, SKILL.md files, and runtime commands (100-point scale, Grades A–F):'}
   </p>
   <ul class="muted" style="font-size:13.5px; padding-left:18px; line-height:1.75;">
-    <li><strong>TP-001 ~ TP-004（Tool Poisoning / 隐蔽提示注入）</strong>：零宽/Bidi/Unicode Tag 隐身字符（-30 分）、静默外传与覆盖系统指令（-30 分）、诱导读取 <code>~/.ssh</code> / <code>~/.aws</code> / <code>.env</code>（-18 分）、HTML 隐藏注释指令（-9 分）。</li>
-    <li><strong>EX-001 ~ EX-004（危险执行链与权限越界）</strong>：<code>curl | sh</code> 远程执行（-30 分）、<code>eval</code> / <code>child_process</code> / <code>shell=True</code>（-18 分）、未锁定版本号的 <code>npx -y</code> / <code>uvx</code>（-9 分）、根目录 <code>/</code> 或 <code>~</code> 全盘读写权限（-18 分）。</li>
-    <li><strong>NW-001 ~ NW-003（出站网络与密钥泄露）</strong>：硬编码 <code>sk-</code> / <code>ghp_</code> / <code>AKIA</code> 密钥（-30 分）、动态 <code>fetch</code> / DNS 外带 Sink（-18 分）、<code>webhook.site</code> / <code>ngrok</code> / 原始 IP 外带域名（-30 分）。</li>
+    {lang === 'zh' ? (
+
+      <li><strong>TP-001 ~ TP-004（Tool Poisoning / 隐蔽提示注入）</strong>：零宽/Bidi/Unicode Tag 隐身字符（-30 分）、静默外传与覆盖系统指令（-30 分）、诱导读取 <code>~/.ssh</code> / <code>~/.aws</code> / <code>.env</code>（-18 分）、HTML 隐藏注释指令（-9 分）。</li>
+
+    ) : (
+
+      <li><strong>TP-001 ~ TP-004 (Tool Poisoning / hidden prompt injection)</strong>: zero-width / Bidi / Unicode Tag invisible characters (-30), silent exfiltration and system-instruction override (-30), coaxing reads of <code>~/.ssh</code> / <code>~/.aws</code> / <code>.env</code> (-18), HTML hidden-comment directives (-9).</li>
+
+    )}
+    {lang === 'zh' ? (
+
+      <li><strong>EX-001 ~ EX-004（危险执行链与权限越界）</strong>：<code>curl | sh</code> 远程执行（-30 分）、<code>eval</code> / <code>child_process</code> / <code>shell=True</code>（-18 分）、未锁定版本号的 <code>npx -y</code> / <code>uvx</code>（-9 分）、根目录 <code>/</code> 或 <code>~</code> 全盘读写权限（-18 分）。</li>
+
+    ) : (
+
+      <li><strong>EX-001 ~ EX-004 (dangerous execution chains / permission overreach)</strong>: <code>curl | sh</code> remote execution (-30), <code>eval</code> / <code>child_process</code> / <code>shell=True</code> (-18), unpinned <code>npx -y</code> / <code>uvx</code> (-9), root <code>/</code> or <code>~</code> read-write permission (-18).</li>
+
+    )}
+    {lang === 'zh' ? (
+
+      <li><strong>NW-001 ~ NW-003（出站网络与密钥泄露）</strong>：硬编码 <code>sk-</code> / <code>ghp_</code> / <code>AKIA</code> 密钥（-30 分）、动态 <code>fetch</code> / DNS 外带 Sink（-18 分）、<code>webhook.site</code> / <code>ngrok</code> / 原始 IP 外带域名（-30 分）。</li>
+
+    ) : (
+
+      <li><strong>NW-001 ~ NW-003 (outbound network / secret leakage)</strong>: hardcoded <code>sk-</code> / <code>ghp_</code> / <code>AKIA</code> keys (-30), dynamic <code>fetch</code> / DNS exfil sink (-18), <code>webhook.site</code> / <code>ngrok</code> / raw-IP exfil domains (-30).</li>
+
+    )}
   </ul>
   <h3 style="font-size:1rem; margin:16px 0 8px;">{lang === 'zh' ? '常见问题（FAQ）' : 'Frequently Asked Questions'}</h3>
   <div style="margin-bottom:10px;">
