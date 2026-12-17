@@ -17,8 +17,14 @@ const probe = probeOf(p);
  *   数据卡与 FAQ 统一说「首次启动」；只有多次探测过时才另标「二次启动」。
  */
 const probeHistory = Array.isArray(probe?.history) ? probe.history : [];
-const firstStartMs = Number(probeHistory[0]?.elapsed_ms ?? probe?.elapsed_ms ?? 0);
-const warmStartMs = probeHistory.length > 1 ? Number(probeHistory[probeHistory.length - 1].elapsed_ms) : null;
+/**
+ * 只认「成功的实测快照」（ok && elapsed_ms != null）：
+ * history 里可能夹着失败尝试（如 server-sqlite 的首条是失败、elapsed_ms=null；
+ * supabase-mcp 的首条是失败但带了耗时 5643ms）—— 失败耗时不能当「首次启动」。
+ */
+const okSnaps = probeHistory.filter((h) => h && h.ok && h.elapsed_ms != null);
+const firstStartMs = Number(okSnaps[0]?.elapsed_ms ?? probe?.elapsed_ms ?? 0);
+const warmStartMs = okSnaps.length > 1 ? Number(okSnaps[okSnaps.length - 1].elapsed_ms) : null;
 
 /**
  * 工具说明按语言过滤。
