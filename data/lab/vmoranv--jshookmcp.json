@@ -1,0 +1,216 @@
+{
+  "slug": "vmoranv--jshookmcp",
+  "repo": "vmoranv/jshookmcp",
+  "first_probed_at": "2026-12-17T05:31:09.362Z",
+  "probed_at": "2026-12-17T05:31:09.362Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 273,
+  "real_tool_count": 8,
+  "real_tool_names": [
+    "search_tools",
+    "route_tool",
+    "describe_tool",
+    "activate_tools",
+    "deactivate_tools",
+    "activate_domain",
+    "call_tool",
+    "coverage_report"
+  ],
+  "real_tool_details": [
+    {
+      "name": "search_tools",
+      "description": "Search 736 tools across 36 capability domains. This includes built-in tools plus any loaded plugin/workflow tools (0 currently loaded). In search-tier sessions, call this before assuming a capability is unavailable. Use activate_tools for exact matches, activate_domain for an entire domain. Domains: browser (85) | memory (75) | native-emulator (57) | binary-instrument (46) | network (38) | process",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Before calling, distill your intent into 2-5 key concepts: what action, on what target, in which domain. Pass only those"
+        },
+        {
+          "name": "top_k",
+          "type": "number",
+          "required": false,
+          "desc": "Max results to return (default: 10, max: 30)"
+        },
+        {
+          "name": "auto_activate",
+          "type": "boolean",
+          "required": false,
+          "desc": "Auto-activate found tools so they are immediately callable. Set false to only search without activating (default: true)"
+        }
+      ],
+      "tokens": 446
+    },
+    {
+      "name": "route_tool",
+      "description": "One-stop tool router: accepts a natural language task description, returns recommended tools and next actions. Automatically detects workflow patterns, recommends activation order, and provides example arguments. Use this instead of search_tools when you want guided tool discovery with actionable next steps.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "task",
+          "type": "string",
+          "required": true,
+          "desc": "Natural language description of the task you want to accomplish"
+        },
+        {
+          "name": "context",
+          "type": "object",
+          "required": false,
+          "desc": "Optional context hints for routing"
+        }
+      ],
+      "tokens": 193
+    },
+    {
+      "name": "describe_tool",
+      "description": "Get detailed information about a specific tool, including its input schema. Use this to see the exact parameters a tool expects before calling it.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Tool name to describe"
+        }
+      ],
+      "tokens": 80
+    },
+    {
+      "name": "activate_tools",
+      "description": "Dynamically register specific tools by name, regardless of current base tier. Use after search_tools to enable exactly the tools you need. In search-tier sessions this is usually enough; use activate_domain when you need every tool in a domain. Activated tools appear in the tool list immediately. If tools do not appear after activation, use call_tool to invoke them directly.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "names",
+          "type": "anyOf",
+          "required": true,
+          "desc": "Array of tool names to activate (from search_tools results). Also accepts a JSON stringified array for clients that seri"
+        },
+        {
+          "name": "precheck",
+          "type": "boolean",
+          "required": false,
+          "desc": "Dry-run mode: report wouldActivate / wouldEvict (LRU candidates that must be deactivated to make budget room) and the pr"
+        }
+      ],
+      "tokens": 230
+    },
+    {
+      "name": "deactivate_tools",
+      "description": "Remove previously activated tools to free context. Only affects dynamically activated tools (added via activate_tools, activate_domain, or extension activation), not base profile tools.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "names",
+          "type": "anyOf",
+          "required": true,
+          "desc": "Array of tool names to deactivate"
+        }
+      ],
+      "tokens": 110
+    },
+    {
+      "name": "activate_domain",
+      "description": "Register every tool in a single domain at once. Use this when a task needs a whole capability area; prefer search_tools or activate_tools when you only need a few specific tools, because activating a domain costs far more context. Domains: . Activated tools appear in the tool list immediately; if your client does not refresh its tool list, invoke them with call_tool. Activation draws on the sessio",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": true,
+          "desc": "Domain name to activate (e.g. \"debugger\", \"network\")"
+        },
+        {
+          "name": "ttlMinutes",
+          "type": "number",
+          "required": false,
+          "desc": "Auto-deactivate after N minutes (default: 30, set 0 for no expiry)"
+        },
+        {
+          "name": "precheck",
+          "type": "boolean",
+          "required": false,
+          "desc": "Dry-run mode: report wouldActivate / wouldEvict (LRU candidates that must be deactivated to make budget room) and the pr"
+        }
+      ],
+      "tokens": 307
+    },
+    {
+      "name": "call_tool",
+      "description": "Execute an already-active tool by name. Use this when activate_tools/activate_domain registered a tool but your client did not refresh its tool list. Does not auto-activate inactive tools.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "The tool name to execute (from search_tools or describe_tool results)"
+        },
+        {
+          "name": "args",
+          "type": "object",
+          "required": false,
+          "desc": "Arguments object to pass to the tool"
+        },
+        {
+          "name": "parameters",
+          "type": "string",
+          "required": false,
+          "desc": "Alternative: JSON-serialized arguments string. Some MCP clients serialize the nested arguments as a single stringified-J"
+        },
+        {
+          "name": "arguments",
+          "type": "string",
+          "required": false,
+          "desc": "Another alternative: MCP clients that stringify the entire arguments wrapper. Carries the same nested {name, args/parame"
+        }
+      ],
+      "tokens": 203
+    },
+    {
+      "name": "coverage_report",
+      "description": "Report which tools have been called in the current runtime and which known tools remain uncalled. Loads all domains first so the uncalled list reflects the full tool catalog, not just currently active tools.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 76
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 7517,
+  "exact_tokens": 1646,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1646,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y @jshookmcp/jshook@latest  [cloud, MCP_TOOL_PROFILE=search]",
+  "error": null,
+  "stderr": "",
+  "notes": "jshookmcp v0.4.7（npm @jshookmcp/jshook）。按 README 快速开始用 search 轻量档（MCP_TOOL_PROFILE=search）：tools/list 8 个入口工具（search_tools / route_tool / describe_tool / activate_tools / deactivate_tools / activate_domain / call_tool / coverage_report）/ 1,646 token / 7.5KB schema；内部 735 工具目录按需激活（搜索优先设计）。",
+  "notes_en": "jshookmcp v0.4.7 (npm @jshookmcp/jshook). Following the README quick start, used the search profile (MCP_TOOL_PROFILE=search): tools/list exposes 8 entry tools (search_tools, route_tool, describe_tool, activate_tools, deactivate_tools, activate_domain, call_tool, coverage_report) / 1,646 tokens / 7.5 KB schema; the 735-tool catalog is activated on demand (search-first design).",
+  "history": [
+    {
+      "probed_at": "2026-12-17T05:31:09.362Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 273,
+      "real_tool_count": 8,
+      "schema_bytes": 7517,
+      "exact_tokens": 1646,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1646,
+      "error": null
+    }
+  ]
+}

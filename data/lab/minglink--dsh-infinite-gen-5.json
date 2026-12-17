@@ -1,0 +1,3273 @@
+{
+  "slug": "minglink--dsh-infinite-gen-5",
+  "repo": "Minglink/dsh-infinite-gen-5",
+  "first_probed_at": "2026-12-17T05:31:09.362Z",
+  "probed_at": "2026-12-17T05:31:09.362Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 173,
+  "real_tool_count": 46,
+  "real_tool_names": [
+    "ig5_profile",
+    "ig5_workspace",
+    "ig5_recovery",
+    "ig5_doctor",
+    "ig5_open",
+    "ig5_status",
+    "ig5_funcs",
+    "ig5_strings",
+    "ig5_decompile",
+    "ig5_close",
+    "ig5_xrefs",
+    "ig5_rename",
+    "ig5_patch_bytes",
+    "ig5_comment",
+    "ig5_calls",
+    "ig5_analyze",
+    "ig5_set_type",
+    "ig5_bytes",
+    "ig5_search",
+    "ig5_listing",
+    "ig5_undo",
+    "ig5_scan",
+    "ig5_run_idapython",
+    "ig5_dbg",
+    "ig5_export_diff",
+    "ig5_struct",
+    "ig5_cfg",
+    "ig5_slice",
+    "ig5_fingerprint",
+    "ig5_stack",
+    "ig5_switches",
+    "ig5_switch_repair",
+    "ig5_vtables",
+    "ig5_microcode",
+    "ig5_bindiff",
+    "ig5_emulate",
+    "ig5_ir",
+    "ig5_sync",
+    "ig5_crypto",
+    "ig5_package",
+    "ig5_protocol",
+    "ig5_capture",
+    "ig5_capture_control",
+    "ig5_app_observe",
+    "ig5_workbench",
+    "ig5_workbench_data"
+  ],
+  "real_tool_details": [
+    {
+      "name": "ig5_profile",
+      "description": "IG5 status/toolset(core|full) or standalone op: guest_debug, history, address, capabilities, memory, knowledge, collaboration.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "guest_debug",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "toolset",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "history",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "address",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "capabilities",
+          "type": "boolean",
+          "required": false,
+          "desc": "Must be true."
+        },
+        {
+          "name": "memory",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "knowledge",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "collaboration",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 762
+    },
+    {
+      "name": "ig5_workspace",
+      "description": "Investigation workspace: notes, evidence, research CAS, handoffs, and root lifecycle (root-*/select/evaluate/assess).",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "workspace",
+          "type": "object",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 2944
+    },
+    {
+      "name": "ig5_recovery",
+      "description": "Static VM recovery planning and recorded-trace analysis (case_ref/observations/roles/flow/recurrences/handlers/context/instances).",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "recovery",
+          "type": "object",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 2496
+    },
+    {
+      "name": "ig5_doctor",
+      "description": "Check IG5 engine/provider readiness or session metadata (operation=session).",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "operation",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 94
+    },
+    {
+      "name": "ig5_open",
+      "description": "Open binary in static engine (default background=true; background=false inline).",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "auto_analysis",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "analysis_timeout",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "analysis_profile",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "background",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 195
+    },
+    {
+      "name": "ig5_status",
+      "description": "List open IG5 sessions, pending remoteExecutions, and stored remoteCleanupEvidence.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 79
+    },
+    {
+      "name": "ig5_funcs",
+      "description": "List functions of an open target (EA, name, size), paged.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Max rows (default 30, max 200)"
+        },
+        {
+          "name": "filter",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "user_only",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 195
+    },
+    {
+      "name": "ig5_strings",
+      "description": "List strings with addresses, paged.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Max rows (default 30, max 200)"
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 172
+    },
+    {
+      "name": "ig5_decompile",
+      "description": "Read-only decompilation by EA/name (plain, style=dossier, operation=read paged dossier, or operation=batch).",
+      "propCount": 17,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "operation",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "batch",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "result_ref",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "section",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "page_max_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "dossier_max_bytes",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "dossier_max_rows",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "refresh",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 451
+    },
+    {
+      "name": "ig5_close",
+      "description": "Close an open target and stop its worker; analysis DB remains on disk.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 151
+    },
+    {
+      "name": "ig5_xrefs",
+      "description": "Read-only cross-references to/from EA, function name, or string substring (str).",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "str",
+          "type": "string",
+          "required": false,
+          "desc": "String substring"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "desc": "to|from"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 202
+    },
+    {
+      "name": "ig5_rename",
+      "description": "Rename function/label by ea or name (full-auto write, audited & undoable).",
+      "propCount": 7,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "new_name",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 189
+    },
+    {
+      "name": "ig5_patch_bytes",
+      "description": "Patch hex bytes at ea (optional expected pre-check; full-auto write, audited & undoable).",
+      "propCount": 7,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "hex",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "expected",
+          "type": "string",
+          "required": false,
+          "desc": "Expected original hex"
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 197
+    },
+    {
+      "name": "ig5_comment",
+      "description": "Set disassembly comment at ea/name (full-auto write, audited & undoable).",
+      "propCount": 8,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "repeatable",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 193
+    },
+    {
+      "name": "ig5_calls",
+      "description": "Read-only function call graph (callees or callers).",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "desc": "callees|callers"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 184
+    },
+    {
+      "name": "ig5_analyze",
+      "description": "Static analysis control (create_function|delete_function|undefine|mark_code|reanalyze; full-auto write).",
+      "propCount": 8,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 199
+    },
+    {
+      "name": "ig5_set_type",
+      "description": "Apply local typename or C decl to ea/name (full-auto write).",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "decl",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "typename",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 188
+    },
+    {
+      "name": "ig5_bytes",
+      "description": "Read raw hex bytes from static analysis DB at ea/name.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "desc": "Bytes (default 64, max 4096)"
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 183
+    },
+    {
+      "name": "ig5_search",
+      "description": "Read-only hex byte-pattern search with ?? wildcards across DB.",
+      "propCount": 7,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 179
+    },
+    {
+      "name": "ig5_listing",
+      "description": "Read-only paged static listing: segments, imports, exports (export dir), or entries (entrypoints/TLS).",
+      "propCount": 6,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 194
+    },
+    {
+      "name": "ig5_undo",
+      "description": "Roll back last IG5 DB write (action=list inspects journal; full-auto).",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "desc": "list or undo (default)"
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 179
+    },
+    {
+      "name": "ig5_scan",
+      "description": "Read-only static sweep: crypto/CRC constants, API behaviors, entropy, packing/CLR metadata, and YARA-style ruleMatches.",
+      "propCount": 13,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "max_bytes",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_segment_bytes",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_matches",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_imports",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_strings",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_segments",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_api_matches",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_string_chars",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_rule_matches",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "rules",
+          "type": "string",
+          "required": false,
+          "desc": "Restricted YARA-style rules (<=64)"
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 265
+    },
+    {
+      "name": "ig5_run_idapython",
+      "description": "Run Python (currentProgram/flat_api or legacy Reverse API subset, <=64 KiB) inside the active worker (full-auto).",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 184
+    },
+    {
+      "name": "ig5_dbg",
+      "description": "Bundled x64dbg headless debug lane (or VMCI guest with backend=x64dbg + guest_profile + guest_binding_sha256; full-auto).",
+      "propCount": 39,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "op",
+          "type": "string",
+          "required": true,
+          "desc": "load|start|bpt|unbpt|regs|setreg|threads|callstack|modules|state|event|step|stepover|trace|apitrace|cont|suspend|readmem"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "access",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "backend",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "guest_profile",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "guest_binding_sha256",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "control",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_stop_seq",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_run_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "reg",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "rva",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "address_space",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_steps",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "api_names",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_api_calls",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_apis",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "record_trace",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "record_image",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "record_events",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "until",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "interrupt_method",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "thread_id",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "anti_debug_profile",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "exception_disposition",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trace_inputs",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trace_output",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "hex",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "args",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 730
+    },
+    {
+      "name": "ig5_export_diff",
+      "description": "Export patched binary copy and changes report from current DB bytes.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 149
+    },
+    {
+      "name": "ig5_struct",
+      "description": "Define, inspect, list, or apply local C structs (full-auto write).",
+      "propCount": 10,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "decl",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "filter",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 218
+    },
+    {
+      "name": "ig5_cfg",
+      "description": "Read-only function basic-block CFG and Mermaid flowchart.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 181
+    },
+    {
+      "name": "ig5_slice",
+      "description": "Read-only decompiler variable metadata and optional lexical line filter (not full taint/def-use slice).",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "var",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 177
+    },
+    {
+      "name": "ig5_fingerprint",
+      "description": "Read-only compiler/ABI info and provider function classifications.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 151
+    },
+    {
+      "name": "ig5_stack",
+      "description": "Read-only stack frame members, offsets, args, and saved registers.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 174
+    },
+    {
+      "name": "ig5_switches",
+      "description": "Read-only switch/jump-table metadata, cases, targets, and default branches.",
+      "propCount": 8,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "exact",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_cases",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 192
+    },
+    {
+      "name": "ig5_switch_repair",
+      "description": "Preview or rebuild/define switch table (apply=true mutates DB; full-auto).",
+      "propCount": 17,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "apply",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "table",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ncases",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "element_size",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "lowcase",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "default",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "relative",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "signed",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "elbase",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "shift",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "create_instructions",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 283
+    },
+    {
+      "name": "ig5_vtables",
+      "description": "Read-only MSVC/Itanium vtables, RTTI classes, and explicit slot resolution.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "abi",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_slots",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_scan_bytes",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_bases",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 223
+    },
+    {
+      "name": "ig5_microcode",
+      "description": "Read-only IR/CFG inspect, optimize, or bounded SSA/MBA/CFF deobfuscation.",
+      "propCount": 13,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "maturity",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_blocks",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_instructions",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_steps",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_evidence",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "rules",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 311
+    },
+    {
+      "name": "ig5_bindiff",
+      "description": "Read-only CFG/structural diff between two opened binaries.",
+      "propCount": 9,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "left",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "right",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "filter",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "user_only",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit_functions",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 200
+    },
+    {
+      "name": "ig5_emulate",
+      "description": "Isolated x86/x64/ARM64 CPU function, string-decoder, bootstrap_unpack, or auto_unpack (OEP + Scylla IAT PE rebuild; full-auto).",
+      "propCount": 23,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "mark_immutable",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "min_calls",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_decoders",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_runs",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_runs_per_decoder",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "time_budget_ms",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_strings",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "min_text",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_size",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "abi",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "args",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "registers",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "memory",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "capture",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_instructions",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timeout_ms",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected_revision",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 447
+    },
+    {
+      "name": "ig5_ir",
+      "description": "Read-only IR/p-code (raw/high/kernel/xdec/devirt/trace_xdec), trace replay, LLVM lift, discover, project, and compose.",
+      "propCount": 46,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "level",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "allow_unresolved",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "plugins",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "lang",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "companion_dyld",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "tracedb_dir",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "tracedb_trace",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "vm_ir",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "vectors",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "devirt_backend",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "follow_direct_calls",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "composition_plan",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "composition_plan_ref",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projection_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projection_decoder",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projection_path",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "projection_registers",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "lift_inline",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "traces",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trace_chunk_reports",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trace_entry",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trace_exit",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trace_image",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trace_image_only",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trace_target_sha256",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trace_inputs",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trace_runtime_base",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trace_output",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "initial_flags",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "optimize",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_code_bytes",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "abi",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_slots",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_bases",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_scan_bytes",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_blocks",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_instructions",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 1496
+    },
+    {
+      "name": "ig5_sync",
+      "description": "Preview/apply one-way RVA changeset (rename/comment/patch) between two DBs of the same binary (full-auto).",
+      "propCount": 9,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "source_engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "destination_engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "selections",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "plan_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "plan_digest",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 290
+    },
+    {
+      "name": "ig5_crypto",
+      "description": "Static byte/crypto: inspect, transform (XOR/AES/gzip/zlib), recover XOR/AES keys, verify, or result.",
+      "propCount": 14,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "input",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "result_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "select",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "preview_limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "output_limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expected",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "recovery",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "recipe",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 1303
+    },
+    {
+      "name": "ig5_package",
+      "description": "Static package analysis: apk, js_app (Electron/JS graph + native inventory), trace_diff, firmware/unpack, or result.",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "input",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "result_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "select",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "preview_limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "trace_diff",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 298
+    },
+    {
+      "name": "ig5_protocol",
+      "description": "Static protocol/packet: inspect, capture (PCAP/PCAPNG), decode, infer, state_infer/state_validate, or result.",
+      "propCount": 17,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "input",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "result_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "select",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "preview_limit",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "length",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_packets",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_frames",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_reassembly_bytes",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "inference",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "state_model",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "schema",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "framing",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 1080
+    },
+    {
+      "name": "ig5_capture",
+      "description": "Read-only HTTP/HTTPS/WS proxy evidence: status, list, get, export, review, inspect_payload, materialize, state_trace, or correlate.",
+      "propCount": 11,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "session_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sample",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "traces",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "holdout",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "symbols",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 629
+    },
+    {
+      "name": "ig5_capture_control",
+      "description": "Start/stop loopback HTTP/HTTPS/WS proxy or replay one saved request (full-auto).",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "session_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "port",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scope",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "tls",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "request",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 325
+    },
+    {
+      "name": "ig5_app_observe",
+      "description": "Run/inspect owned multi-component Win32 Job Object scenarios (Electron/process-chain) or managed Android ADB/Frida sessions (full-auto).",
+      "propCount": 36,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scenario_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trigger_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ui_actions",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "bridge_global",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "bridge_method",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "payload",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "input_encoding",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "args",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "stdin_hex",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "input_files",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "output_channel",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "payload_hex",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "corr_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "bypass_cache",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "restart_worker1",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "legacy_fixture_protocol",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "electron_binary",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "hold_ms",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timeout_ms",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "symptom_code",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "output_apk_path",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "device_serial",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "package_name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "attach_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "attach_pid",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "probe_specs",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trigger_component",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trigger_action",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "trigger_extras",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "vm_backend",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "vm_id",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "unidbg_spec",
+          "type": "object",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "research",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 1069
+    },
+    {
+      "name": "ig5_workbench",
+      "description": "Open or update the interactive IG5 visual reverse-engineering workbench (SVG CFG, pseudocode/disassembly, sessions, engines, and audit log). All arguments are optional.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": "Optional opened sample path to focus"
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": "Optional static engine lane"
+        },
+        {
+          "name": "ea",
+          "type": "string",
+          "required": false,
+          "desc": "Optional function hex address to render CFG & pseudocode"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Optional function symbol name to render CFG & pseudocode"
+        },
+        {
+          "name": "tab",
+          "type": "string",
+          "required": false,
+          "desc": "Initial workbench tab"
+        }
+      ],
+      "tokens": 266
+    },
+    {
+      "name": "ig5_workbench_data",
+      "description": "Read-only data bridge for the IG5 MCP App UI.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "route",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 108
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 79192,
+  "exact_tokens": 20373,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 20373,
+  "readme_tool_count": 46,
+  "used_placeholder_env": null,
+  "command": "node mcp_server.js --toolset full  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "IG5（Infinite Gen 5）v1.6.3：stdio MCP server（mcp_server.js，零外部依赖），--toolset full 实测 46 个工具 / 20,373 token / 79.2KB schema / 173ms，ig5_* 系列（ig5_decompile、ig5_dbg、ig5_run_idapython、ig5_analyze 等）；面向 DSH / Antigravity / Claude Code / Codex。",
+  "notes_en": "IG5 (Infinite Gen 5) v1.6.3: stdio MCP server (mcp_server.js, zero external deps), --toolset full measured 46 tools / 20,373 tokens / 79.2 KB schema / 173 ms, ig5_* family (ig5_decompile, ig5_dbg, ig5_run_idapython, ig5_analyze, ...); for DSH / Antigravity / Claude Code / Codex.",
+  "history": [
+    {
+      "probed_at": "2026-12-17T05:31:09.362Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 173,
+      "real_tool_count": 46,
+      "schema_bytes": 79192,
+      "exact_tokens": 20373,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 20373,
+      "error": null
+    }
+  ]
+}

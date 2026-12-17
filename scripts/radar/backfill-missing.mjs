@@ -63,6 +63,17 @@ const TARGETS = [
   'lymvista/DeskDive',
   'maobao-ai/banana3-25d-parallax',
   'mikutyan4/P-Accept',
+  // 2026-12-17 批次三（逆向专题）
+  'JuneYaooo/rea-video',
+  'rehan-remade/universal-modder',
+  'SimoneAvogadro/android-reverse-engineering-skill',
+  'Minglink/dsh-infinite-gen-5',
+  'sai2fast/zword',
+  'zhizhuodemao/js-reverse-mcp',
+  'vmoranv/jshookmcp',
+  'Zfinix/eleven',
+  'morluto/rea',
+  'angusdevgo/Seep-Reverse-Lab',
 ];
 
 function normalizeRepo(r) {

@@ -1,13 +1,91 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T05:10:20.218Z",
+  "generated_at": "2026-12-17T05:31:23.435Z",
   "counts": {
-    "total": 749,
-    "tier_a": 239,
+    "total": 757,
+    "tier_a": 247,
     "tier_b": 258,
     "pending": 252
   },
   "projects": [
+    {
+      "id": 1209966933,
+      "slug": "morluto--rea",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "morluto/rea",
+        "html_url": "https://github.com/morluto/rea",
+        "homepage": "https://rea.tools",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "TypeScript",
+        "size_kb": 357011
+      },
+      "metrics": {
+        "stars": 502034,
+        "forks": 120271,
+        "open_issues": 1126,
+        "created_at": "2026-04-14T00:51:32Z",
+        "pushed_at": "2026-12-17T05:13:09Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 86,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "dev-tools",
+      "tags": [
+        "agent-skills",
+        "ai",
+        "android",
+        "claude-code",
+        "cli",
+        "cpp",
+        "dsh-plugin",
+        "html"
+      ],
+      "clients": [
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx rea-agents setup"
+          },
+          {
+            "label": "npx",
+            "cmd": "npx rea-agents@latest setup"
+          },
+          {
+            "label": "npx",
+            "cmd": "npx -y rea-agents@latest analyze-javascript-application /path/to/app --json"
+          }
+        ],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
     {
       "id": 193215554,
       "slug": "n8n-io--n8n",
@@ -1923,6 +2001,80 @@
       "last_seen": "2026-12-17"
     },
     {
+      "id": 1438661890,
+      "slug": "juneyaooo--rea-video",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "JuneYaooo/rea-video",
+        "html_url": "https://github.com/JuneYaooo/rea-video",
+        "homepage": "https://www.reavideo.ai/",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "Python",
+        "size_kb": 75207
+      },
+      "metrics": {
+        "stars": 19689,
+        "forks": 2786,
+        "open_issues": 6,
+        "created_at": "2026-10-29T16:15:01Z",
+        "pushed_at": "2026-12-17T01:22:14Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 88,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "media",
+      "tags": [
+        "agent-skills",
+        "ai-video",
+        "aigc-detection",
+        "claude-code",
+        "codex",
+        "ffmpeg",
+        "prompt-engineering",
+        "remotion"
+      ],
+      "clients": [
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx skills add JuneYaooo/rea-video -g -a antigravity -y"
+          },
+          {
+            "label": "pip",
+            "cmd": "pip install videomd"
+          }
+        ],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
       "id": 902100002,
       "slug": "microsoft--playwright-mcp",
       "kind": "mcp-server",
@@ -2856,6 +3008,78 @@
       "i18n_status": {},
       "first_seen": "2026-12-09",
       "last_seen": "2026-12-09"
+    },
+    {
+      "id": 1397016507,
+      "slug": "rehan-remade--universal-modder",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "rehan-remade/universal-modder",
+        "html_url": "https://github.com/rehan-remade/universal-modder",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "Python",
+        "size_kb": 41875
+      },
+      "metrics": {
+        "stars": 10212,
+        "forks": 1167,
+        "open_issues": 63,
+        "created_at": "2026-09-30T05:00:35Z",
+        "pushed_at": "2026-12-17T00:34:34Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 88,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "dev-tools",
+      "tags": [
+        "age-of-empires",
+        "claude-code",
+        "claude-code-plugin",
+        "fal",
+        "game-assets",
+        "game-modding",
+        "mcp",
+        "modding"
+      ],
+      "clients": [
+        "cursor",
+        "vscode",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": false,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx skills add https://github.com/rehan-remade/universal-modder"
+          }
+        ],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
     },
     {
       "id": 655783613,
@@ -4298,6 +4522,71 @@
       "last_seen": "2026-12-10"
     },
     {
+      "id": 1335211378,
+      "slug": "minglink--dsh-infinite-gen-5",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "Minglink/dsh-infinite-gen-5",
+        "html_url": "https://github.com/Minglink/dsh-infinite-gen-5",
+        "homepage": "https://deepseek.stream/plugins/dsh-infinite-gen-5",
+        "default_branch": "master",
+        "license": null,
+        "language": "JavaScript",
+        "size_kb": 50520
+      },
+      "metrics": {
+        "stars": 5041,
+        "forks": 748,
+        "open_issues": 35,
+        "created_at": "2026-08-15T15:47:15Z",
+        "pushed_at": "2026-12-16T18:11:17Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 77,
+        "tier": "A",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "agent",
+      "tags": [
+        "ai-agent",
+        "antigravity",
+        "binary-analysis",
+        "claude-code",
+        "codex",
+        "decompiler",
+        "deepseek",
+        "deepseek-harness"
+      ],
+      "clients": [
+        "cursor",
+        "cline",
+        "windsurf"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
       "id": 950355259,
       "slug": "samuelgursky--davinci-resolve-mcp",
       "kind": "mcp-server",
@@ -5505,6 +5794,150 @@
       "last_seen": "2026-12-15"
     },
     {
+      "id": 1486665636,
+      "slug": "sai2fast--zword",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "sai2fast/zword",
+        "html_url": "https://github.com/sai2fast/zword",
+        "homepage": "https://zword.to/",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "size_kb": 38382
+      },
+      "metrics": {
+        "stars": 3170,
+        "forks": 391,
+        "open_issues": 11,
+        "created_at": "2026-12-07T06:58:03Z",
+        "pushed_at": "2026-12-16T00:51:10Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 82,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "config"
+        ]
+      },
+      "category": "other",
+      "tags": [],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "claude",
+            "cmd": "claude mcp add zword -- /abs/path/zword-mcp --store /abs/path/zword-store --import-root /abs/path/samples"
+          },
+          {
+            "label": "claude",
+            "cmd": "claude mcp add --transport http zword http://127.0.0.1:8765/mcp"
+          }
+        ],
+        "configs": []
+      },
+      "tool_count": 3,
+      "i18n_status": {},
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": 1106612431,
+      "slug": "zhizhuodemao--js-reverse-mcp",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "zhizhuodemao/js-reverse-mcp",
+        "html_url": "https://github.com/zhizhuodemao/js-reverse-mcp",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "size_kb": 6671
+      },
+      "metrics": {
+        "stars": 3147,
+        "forks": 422,
+        "open_issues": 12,
+        "created_at": "2025-11-29T15:42:31Z",
+        "pushed_at": "2026-12-16T09:29:15Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 77,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "browser",
+      "tags": [
+        "anti-detection",
+        "browser-automation",
+        "cdp",
+        "chrome-devtools",
+        "debugging",
+        "javascript",
+        "mcp",
+        "mcp-server"
+      ],
+      "clients": [
+        "cursor",
+        "vscode",
+        "cli"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "claude",
+            "cmd": "claude mcp add js-reverse -- npx -y js-reverse-mcp"
+          }
+        ],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"js-reverse\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"js-reverse-mcp\"\n      ]\n    }\n  }\n}"
+          }
+        ]
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
       "id": 1119492821,
       "slug": "chrisryugj--korean-law-mcp",
       "kind": "mcp-server",
@@ -5768,6 +6201,57 @@
       },
       "first_seen": "2026-12-05",
       "last_seen": "2026-12-05"
+    },
+    {
+      "id": 1383979298,
+      "slug": "angusdevgo--seep-reverse-lab",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "angusdevgo/Seep-Reverse-Lab",
+        "html_url": "https://github.com/angusdevgo/Seep-Reverse-Lab",
+        "homepage": "",
+        "default_branch": "main",
+        "license": "GPL-3.0",
+        "language": "Lua",
+        "size_kb": 229444
+      },
+      "metrics": {
+        "stars": 2858,
+        "forks": 1014,
+        "open_issues": 4,
+        "created_at": "2026-09-23T18:05:31Z",
+        "pushed_at": "2026-12-14T20:25:40Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 72,
+        "tier": "A",
+        "reasons": [
+          "active"
+        ]
+      },
+      "category": "agent",
+      "tags": [],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
     },
     {
       "id": 957825149,
@@ -7025,6 +7509,77 @@
       "i18n_status": {},
       "first_seen": "2026-12-10",
       "last_seen": "2026-12-10"
+    },
+    {
+      "id": 1163421451,
+      "slug": "vmoranv--jshookmcp",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "vmoranv/jshookmcp",
+        "html_url": "https://github.com/vmoranv/jshookmcp",
+        "homepage": "https://vmoranv.github.io/jshookmcp/",
+        "default_branch": "master",
+        "license": "AGPL-3.0",
+        "language": "TypeScript",
+        "size_kb": 29732
+      },
+      "metrics": {
+        "stars": 2172,
+        "forks": 473,
+        "open_issues": 13,
+        "created_at": "2026-02-21T15:58:16Z",
+        "pushed_at": "2026-12-17T02:58:54Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 86,
+        "tier": "A",
+        "reasons": [
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "browser",
+      "tags": [
+        "ai-agents",
+        "anti-detection",
+        "browser-automation",
+        "chrome-devtools-protocol",
+        "debugging",
+        "deobfuscation",
+        "frida",
+        "javascript"
+      ],
+      "clients": [
+        "claude-desktop",
+        "cursor"
+      ],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": [
+          {
+            "client": "generic",
+            "format": "json",
+            "snippet": "{\n  \"mcpServers\": {\n    \"jshook\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@jshookmcp/jshook@latest\"\n      ],\n      \"env\": {\n        \"MCP_TOOL_PROFILE\": \"search\",\n        \"npm_config_omit\": \"optional\"\n      }\n    }\n  }\n}"
+          }
+        ]
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
     },
     {
       "id": 930653539,

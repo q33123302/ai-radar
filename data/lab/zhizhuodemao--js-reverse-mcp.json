@@ -1,0 +1,1222 @@
+{
+  "slug": "zhizhuodemao--js-reverse-mcp",
+  "repo": "zhizhuodemao/js-reverse-mcp",
+  "first_probed_at": "2026-12-17T05:31:09.362Z",
+  "probed_at": "2026-12-17T05:31:09.362Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 4851,
+  "real_tool_count": 39,
+  "real_tool_names": [
+    "add_init_script",
+    "break_on_dom",
+    "break_on_event",
+    "break_on_xhr",
+    "clear_network_requests",
+    "clear_site_data",
+    "click_element",
+    "emulate_device",
+    "evaluate_script",
+    "fill_element",
+    "get_network_request",
+    "get_paused_info",
+    "get_request_initiator",
+    "get_script_source",
+    "get_websocket_messages",
+    "list_breakpoints",
+    "list_cookies",
+    "list_frames",
+    "list_init_scripts",
+    "list_network_requests",
+    "list_pages",
+    "list_scripts",
+    "list_websocket_connections",
+    "navigate_page",
+    "new_page",
+    "pause_or_resume",
+    "press_key",
+    "remove_breakpoint",
+    "remove_init_script",
+    "save_network_request",
+    "save_script_source",
+    "search_in_sources",
+    "select_frame",
+    "select_page",
+    "set_blocked_urls",
+    "set_breakpoint",
+    "set_pause_on_exceptions",
+    "step",
+    "take_screenshot"
+  ],
+  "real_tool_details": [
+    {
+      "name": "add_init_script",
+      "description": "Registers a JavaScript snippet via CDP Page.addScriptToEvaluateOnNewDocument to run in the main world before any document scripts on future navigations or reloads of the selected page. Not retroactive to the currently loaded document and scoped to the selected page only.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "desc": "JavaScript source executed before document scripts on future navigations/reloads of the selected page."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Optional label shown in list_init_scripts."
+        }
+      ],
+      "tokens": 476
+    },
+    {
+      "name": "break_on_dom",
+      "description": "Sets a CDP DOMDebugger mutation breakpoint on a single element matching selector in the current debugger document (\"subtree-modified\", \"attribute-modified\", or \"node-removed\"). Fails with CONFLICT on multiple matches unless index is explicit. Bound to the current DOM node and invalidated on navigation (restorable=false).",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "selector",
+          "type": "string",
+          "required": true,
+          "desc": "CSS selector in the current debugger document."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "desc": "DOM mutation type: \"subtree-modified\", \"attribute-modified\", or \"node-removed\"."
+        },
+        {
+          "name": "index",
+          "type": "integer",
+          "required": false,
+          "desc": "Zero-based match index. Required when selector matches more than one element."
+        }
+      ],
+      "tokens": 589
+    },
+    {
+      "name": "break_on_event",
+      "description": "Sets a CDP DOMDebugger event listener breakpoint matching future DOM/Web API events (e.g. \"click\", \"submit\", \"keydown\", \"message\"). Not retroactive; restored across navigation when possible.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "eventName",
+          "type": "string",
+          "required": true,
+          "desc": "Exact DOM/Web API event name (e.g. \"click\", \"submit\", \"keydown\", \"input\", \"message\")."
+        },
+        {
+          "name": "targetName",
+          "type": "string",
+          "required": false,
+          "desc": "Optional EventTarget interface name filter (e.g. \"WebSocket\", \"XMLHttpRequest\", \"Window\", \"*\")."
+        }
+      ],
+      "tokens": 461
+    },
+    {
+      "name": "break_on_xhr",
+      "description": "Sets a CDP DOMDebugger XHR/Fetch breakpoint matching future requests whose URL contains the case-sensitive substring url (empty string matches all XHR/Fetch). Not retroactive; restored across navigation when possible.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": "Case-sensitive URL substring matched against future XHR/Fetch requests (empty string matches all)."
+        }
+      ],
+      "tokens": 379
+    },
+    {
+      "name": "clear_network_requests",
+      "description": "Irreversibly discards the in-memory HTTP(S) request queue, cached response bodies, and initiator maps for the selected page. Does not alter cookies, HTTP cache, site storage, or WebSocket capture. Previously issued reqids are never reused.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 398
+    },
+    {
+      "name": "clear_site_data",
+      "description": "Irreversibly clears cookies (including HttpOnly/Secure) affecting the selected page HTTP(S) frames, origin storage for those frame origins, and each frame sessionStorage. Requires an http(s) page and non-paused execution. Does not reload the page; preserves the global browser HTTP cache unless clearBrowserCache=true.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "clearBrowserCache",
+          "type": "boolean",
+          "required": false,
+          "desc": "Also clear the global browser-wide HTTP cache across all origins and pages (default: false)."
+        }
+      ],
+      "tokens": 579
+    },
+    {
+      "name": "click_element",
+      "description": "Dispatches one real CDP mouse click on a single visible element in the selected frame. Fails with CONFLICT if selector matches multiple elements and index is omitted, or PRECONDITION_FAILED if the matched element is not visible.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "selector",
+          "type": "string",
+          "required": true,
+          "desc": "CSS selector evaluated in the selected frame."
+        },
+        {
+          "name": "index",
+          "type": "integer",
+          "required": false,
+          "desc": "Zero-based match index. Required when selector matches more than one element."
+        },
+        {
+          "name": "button",
+          "type": "string",
+          "required": false,
+          "desc": "Mouse button (default: \"left\")."
+        },
+        {
+          "name": "modifiers",
+          "type": "array",
+          "required": false,
+          "desc": "Optional keyboard modifiers held during the click."
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ],
+      "tokens": 658
+    },
+    {
+      "name": "emulate_device",
+      "description": "Applies browser-level CDP device/mobile emulation (viewport metrics, DPR, touch, HTTP User-Agent, optional locale/timezone) to the selected page without JS injection or Debugger activation, or clears all overrides with reset=true. reset=true is mutually exclusive with all override parameters. Takes effect for subsequent requests/reloads.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "reset",
+          "type": "boolean",
+          "required": false,
+          "desc": "Set true to clear all device, touch, UA, locale, and timezone overrides on the selected page. Mutually exclusive with al"
+        },
+        {
+          "name": "preset",
+          "type": "string",
+          "required": false,
+          "desc": "Built-in mobile profile (\"iphone\", \"android\", or \"tablet\"). Individual parameters below override fields from the preset."
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "required": false,
+          "desc": "Viewport width in CSS pixels. Must be paired with height."
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "required": false,
+          "desc": "Viewport height in CSS pixels. Must be paired with width."
+        },
+        {
+          "name": "deviceScaleFactor",
+          "type": "number",
+          "required": false,
+          "desc": "Device pixel ratio (default: 2 when width+height are set without preset). Requires width+height or preset."
+        },
+        {
+          "name": "mobile",
+          "type": "boolean",
+          "required": false,
+          "desc": "Emulate mobile meta viewport semantics (default: true when width+height are set without preset). Requires width+height o"
+        },
+        {
+          "name": "hasTouch",
+          "type": "boolean",
+          "required": false,
+          "desc": "Enable or disable touch emulation."
+        },
+        {
+          "name": "userAgent",
+          "type": "string",
+          "required": false,
+          "desc": "HTTP User-Agent and navigator.userAgent override applied at the CDP Emulation layer."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "desc": "Optional BCP-47 locale override (e.g. \"zh-CN\", \"en-US\")."
+        },
+        {
+          "name": "timezoneId",
+          "type": "string",
+          "required": false,
+          "desc": "Optional IANA timezone override (e.g. \"Asia/Shanghai\", \"UTC\")."
+        }
+      ],
+      "tokens": 852
+    },
+    {
+      "name": "evaluate_script",
+      "description": "Evaluates a JavaScript function in the selected frame (isolated world by default, or page main world with mainWorld=true) without forcing Debugger activation, or in a paused call frame by frameIndex while execution is paused. Inline JSON results truncate at 8192 characters and binary ArrayBuffer/typed-array results require outputFile; localFilePath passes one host file (<=10 MiB running, <=512 KiB",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "function",
+          "type": "string",
+          "required": true,
+          "desc": "JavaScript function declaration invoked by the tool (e.g. `() => document.title` or `async ({localFile}) => ...`). Must "
+        },
+        {
+          "name": "mainWorld",
+          "type": "boolean",
+          "required": false,
+          "desc": "Running mode only: false (default) uses isolated world; true uses page main world. Invalid while paused."
+        },
+        {
+          "name": "frameIndex",
+          "type": "integer",
+          "required": false,
+          "desc": "Paused mode only: zero-based call frame index (default: 0 while paused). Invalid while running."
+        },
+        {
+          "name": "outputFile",
+          "type": "string",
+          "required": false,
+          "desc": "Local path to write exact JSON text or raw binary bytes instead of bounded inline output. Subject to --allowedRoots."
+        },
+        {
+          "name": "confirmOverwrite",
+          "type": "boolean",
+          "required": false,
+          "desc": "Must be true to overwrite an existing outputFile. Invalid unless outputFile is provided."
+        },
+        {
+          "name": "localFilePath",
+          "type": "string",
+          "required": false,
+          "desc": "Absolute path to one host file passed as {localFile} (<=10 MiB running, <=512 KiB paused). Rejects relative paths, ~, fi"
+        }
+      ],
+      "tokens": 730
+    },
+    {
+      "name": "fill_element",
+      "description": "Focuses one visible editable element in the selected frame and inputs text via real CDP events (isTrusted=true). Replaces existing value by default (clear=true); clear=false appends keystrokes without clearing and requires a non-empty value. A focus change or value mismatch can return CONFLICT after partial input. Fails with CONFLICT on multiple matches unless index is set, or PRECONDITION_FAILED ",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "selector",
+          "type": "string",
+          "required": true,
+          "desc": "CSS selector evaluated in the selected frame."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "desc": "Text to input. Empty string is valid only when clear=true (clears the field)."
+        },
+        {
+          "name": "index",
+          "type": "integer",
+          "required": false,
+          "desc": "Zero-based match index. Required when selector matches more than one element."
+        },
+        {
+          "name": "clear",
+          "type": "boolean",
+          "required": false,
+          "desc": "Replace existing value when true (default); append keystrokes when false."
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ],
+      "tokens": 728
+    },
+    {
+      "name": "get_network_request",
+      "description": "Returns bounded inline details (timing, headers, Set-Cookie previews, request/response body previews, redirect chain, failure status) for one retained HTTP(S) request by reqid. Read-only. Inline headers and bodies are truncated at 4096 bytes and sensitive headers may be redacted; pending requests omit response data.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "reqid",
+          "type": "integer",
+          "required": true,
+          "desc": "Stable positive request ID from list_network_requests."
+        }
+      ],
+      "tokens": 404
+    },
+    {
+      "name": "get_paused_info",
+      "description": "Returns current debugger pause state: {paused: false} while running, or pause reason, hit breakpoints, call stack (1-based line, 0-based column), and bounded non-global scope variables (up to 20 per scope, 200-char value preview) while paused. Read-only; frameIndex and callFrameId expire on step or resume.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "includeScopes",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include bounded variables from the selected call frame (default: true). Set false to return only the call stack and paus"
+        },
+        {
+          "name": "maxScopeDepth",
+          "type": "integer",
+          "required": false,
+          "desc": "Scope depth for frameIndex (default: 2 when includeScopes=true): 1=local, 2=+closure, 3+=other non-global scopes. Invali"
+        },
+        {
+          "name": "frameIndex",
+          "type": "integer",
+          "required": false,
+          "desc": "Zero-based call frame index whose scopes are read (default: 0 when includeScopes=true). Invalid when includeScopes=false"
+        }
+      ],
+      "tokens": 715
+    },
+    {
+      "name": "get_request_initiator",
+      "description": "Returns the retained CDP initiator and async call stack (1-based line, 0-based column) for one captured HTTP request by reqid. Read-only and non-pausing. Initiator capture starts lazily and is not retroactive; navigations or earlier requests may have no script stack.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "reqid",
+          "type": "integer",
+          "required": true,
+          "desc": "Stable numeric reqid returned by list_network_requests (not a raw CDP request ID)."
+        }
+      ],
+      "tokens": 456
+    },
+    {
+      "name": "get_script_source",
+      "description": "Reads bounded source text for one loaded script by url OR scriptId (mutually exclusive) without executing or pausing the page. Inline line/full reads truncate above 4000 characters; offset/length reads an explicit character slice. WASM scripts return byte length metadata only.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": "Script URL (exact match tried before substring match). Mutually exclusive with scriptId."
+        },
+        {
+          "name": "scriptId",
+          "type": "string",
+          "required": false,
+          "desc": "Context-scoped script ID (invalidated on navigation/target change). Mutually exclusive with url."
+        },
+        {
+          "name": "startLine",
+          "type": "integer",
+          "required": false,
+          "desc": "Inclusive 1-based start line. Mutually exclusive with offset/length."
+        },
+        {
+          "name": "endLine",
+          "type": "integer",
+          "required": false,
+          "desc": "Inclusive 1-based end line (>= startLine). Mutually exclusive with offset/length."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Zero-based character offset into the original source. Mutually exclusive with startLine/endLine."
+        },
+        {
+          "name": "length",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum characters to return from offset (default: 1000). Invalid unless offset is provided."
+        }
+      ],
+      "tokens": 800
+    },
+    {
+      "name": "get_websocket_messages",
+      "description": "Reads retained bidirectional frames or payload-pattern groups for one WebSocket connection by wsid. Read-only. Capture is lazy and non-retroactive; retained frames are evicted under count/byte budgets and keep monotonic stable frame indices. Inline payloads are bounded to 10,000 characters.",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "wsid",
+          "type": "integer",
+          "required": true,
+          "desc": "Stable WebSocket connection ID from list_websocket_connections."
+        },
+        {
+          "name": "analyze",
+          "type": "boolean",
+          "required": false,
+          "desc": "Group retained frames by payload pattern/fingerprint. Mutually exclusive with frameIndex, groupId, and includePayload."
+        },
+        {
+          "name": "frameIndex",
+          "type": "integer",
+          "required": false,
+          "desc": "Return one retained frame by stable frame index (not page-relative offset). Mutually exclusive with analyze, groupId, di"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "desc": "Restrict frame listing, group listing, or pattern analysis to \"sent\" or \"received\" frames. Invalid with frameIndex."
+        },
+        {
+          "name": "groupId",
+          "type": "string",
+          "required": false,
+          "desc": "List retained frames belonging to a pattern group ID (e.g. A, B, C). Grouping is computed over the same direction filter"
+        },
+        {
+          "name": "includePayload",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include payload previews (up to 10,000 chars) for frames on the current page in frame-list or group-list mode. Invalid w"
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "desc": "Items per page (frames or analysis groups; default: 10). Invalid with frameIndex."
+        },
+        {
+          "name": "pageIdx",
+          "type": "integer",
+          "required": false,
+          "desc": "Zero-based page index (default: 0). Invalid with frameIndex."
+        }
+      ],
+      "tokens": 1091
+    },
+    {
+      "name": "list_breakpoints",
+      "description": "Lists active code, XHR/Fetch, event listener, and DOM breakpoints plus current pauseOnExceptions state managed by this MCP session (1-based line, 0-based column). Read-only. URL, XHR, event, and exception settings are restored across navigation when possible; scriptId-only and DOM breakpoints are not.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum items per page. Defaults to 20."
+        },
+        {
+          "name": "pageIdx",
+          "type": "integer",
+          "required": false,
+          "desc": "Page number (0-based). Defaults to 0."
+        }
+      ],
+      "tokens": 621
+    },
+    {
+      "name": "list_cookies",
+      "description": "Lists effective browser cookies matching the selected page and its HTTP(S) frames, including HttpOnly, Secure, SameSite, expiry, and partitioned cookies not visible via document.cookie. Read-only. Requires an http(s) selected page.",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Optional exact cookie name filter."
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "desc": "Optional case-insensitive substring matched against cookie domain."
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum items per page. Defaults to 20."
+        },
+        {
+          "name": "pageIdx",
+          "type": "integer",
+          "required": false,
+          "desc": "Page number (0-based). Defaults to 0."
+        }
+      ],
+      "tokens": 713
+    },
+    {
+      "name": "list_frames",
+      "description": "Lists frames (main frame and iframes) in the currently selected page with snapshot indices, URLs, names, nesting depth, and selection state. Read-only; indices may shift on navigation or frame attachment/detachment.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum items per page. Defaults to 20."
+        },
+        {
+          "name": "pageIdx",
+          "type": "integer",
+          "required": false,
+          "desc": "Page number (0-based). Defaults to 0."
+        }
+      ],
+      "tokens": 666
+    },
+    {
+      "name": "list_init_scripts",
+      "description": "Lists MCP-registered pre-load init scripts currently active on the selected page. Read-only.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum items per page. Defaults to 20."
+        },
+        {
+          "name": "pageIdx",
+          "type": "integer",
+          "required": false,
+          "desc": "Page number (0-based). Defaults to 0."
+        }
+      ],
+      "tokens": 603
+    },
+    {
+      "name": "list_network_requests",
+      "description": "Lists and filters captured HTTP(S) requests for the selected page, or traces oldest-first response Set-Cookie updates for an exact cookieName. Read-only. Capture starts on attachment and is not retroactive; retained requests survive navigation in a 5000-request FIFO queue. Filters combine with AND; multiple values within methods or resourceTypes combine with OR. cookieName inspects response Set-Co",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum items per page. Defaults to 20."
+        },
+        {
+          "name": "pageIdx",
+          "type": "integer",
+          "required": false,
+          "desc": "Page number (0-based). Defaults to 0."
+        },
+        {
+          "name": "methods",
+          "type": "array",
+          "required": false,
+          "desc": "Uppercase HTTP methods to match (OR-ed). Distinct from resourceTypes."
+        },
+        {
+          "name": "resourceTypes",
+          "type": "array",
+          "required": false,
+          "desc": "Resource categories to match (OR-ed). Distinct from methods."
+        },
+        {
+          "name": "urlFilter",
+          "type": "string",
+          "required": false,
+          "desc": "Case-insensitive substring matched against request URLs."
+        },
+        {
+          "name": "cookieName",
+          "type": "string",
+          "required": false,
+          "desc": "Exact cookie name matched against response Set-Cookie headers (oldest-first). Does not match outbound Cookie request hea"
+        }
+      ],
+      "tokens": 842
+    },
+    {
+      "name": "list_pages",
+      "description": "Lists open browser pages with snapshot indices and selection state. Read-only; indices may shift when pages open or close.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum items per page. Defaults to 20."
+        },
+        {
+          "name": "pageIdx",
+          "type": "integer",
+          "required": false,
+          "desc": "Page number (0-based). Defaults to 0."
+        }
+      ],
+      "tokens": 641
+    },
+    {
+      "name": "list_scripts",
+      "description": "Lists JavaScript scripts currently loaded in the selected debugger context (external, inline, and eval). Read-only. Returned scriptIds expire on navigation or debugger target change.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "filter",
+          "type": "string",
+          "required": false,
+          "desc": "Case-insensitive URL substring filter. Matches external script URLs only; excludes unnamed inline/eval scripts."
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum items per page. Defaults to 20."
+        },
+        {
+          "name": "pageIdx",
+          "type": "integer",
+          "required": false,
+          "desc": "Page number (0-based). Defaults to 0."
+        }
+      ],
+      "tokens": 643
+    },
+    {
+      "name": "list_websocket_connections",
+      "description": "Lists captured WebSocket connections for the selected page with stable wsids, status, and frame counts. Read-only. WebSocket capture starts lazily on first WebSocket tool use and is not retroactive.",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "urlFilter",
+          "type": "string",
+          "required": false,
+          "desc": "Case-insensitive substring matched against WebSocket URLs."
+        },
+        {
+          "name": "includePreservedConnections",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include WebSocket connections preserved from up to the last three navigations (default: false)."
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum connections per page (default: 10)."
+        },
+        {
+          "name": "pageIdx",
+          "type": "integer",
+          "required": false,
+          "desc": "Zero-based page index (default: 0)."
+        }
+      ],
+      "tokens": 762
+    },
+    {
+      "name": "navigate_page",
+      "description": "Navigates, reloads, or moves history in the selected page. Waits for DOMContentLoaded only and returns early if execution pauses at a breakpoint. Does not clear cookies, storage, or cache. A new document invalidates previous scriptIds. URL and XHR breakpoints are restored when possible.",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "desc": "Navigation action: url, back, forward, or reload. Defaults to \"url\" when url is provided."
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": "Target URL. Required for type=\"url\"; invalid for back, forward, or reload."
+        },
+        {
+          "name": "referer",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Referer header value for type=\"url\". Invalid for back, forward, or reload."
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ],
+      "tokens": 783
+    },
+    {
+      "name": "new_page",
+      "description": "Opens a URL in a new browser page (reusing an existing about:blank tab if present) and selects it. Waits for DOMContentLoaded only; preserves cookies, storage, and cache.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": "Absolute URL to load."
+        },
+        {
+          "name": "referer",
+          "type": "string",
+          "required": false,
+          "desc": "Optional Referer header value sent with the navigation request. Omit to send no spoofed Referer."
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ],
+      "tokens": 689
+    },
+    {
+      "name": "pause_or_resume",
+      "description": "Explicitly requests a pause (while running) or resumes execution (while paused); fails with CONFLICT if already in the target state. Resuming invalidates current callFrameIds and frame indices.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "\"pause\" while running, or \"resume\" while paused."
+        }
+      ],
+      "tokens": 384
+    },
+    {
+      "name": "press_key",
+      "description": "Dispatches one real CDP keyboard press (isTrusted=true), such as Enter, Escape, Tab, or Control+A. When selector is provided, verifies and focuses that single visible element in the selected frame first; when omitted, dispatches to the currently focused element on the selected page. index is invalid without selector.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "desc": "Key or shortcut chord (e.g. \"Enter\", \"Escape\", \"Tab\", \"Backspace\", \"ArrowDown\", \"Control+A\")."
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": "Optional CSS selector in the selected frame to verify and focus before pressing key."
+        },
+        {
+          "name": "index",
+          "type": "integer",
+          "required": false,
+          "desc": "Zero-based match index for selector. Invalid unless selector is provided."
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum wait time in milliseconds. If set to 0, the default timeout will be used."
+        }
+      ],
+      "tokens": 657
+    },
+    {
+      "name": "remove_breakpoint",
+      "description": "Removes one code breakpoint (action=\"remove_code\" + breakpointId), one XHR breakpoint (action=\"remove_xhr\" + url), one event listener breakpoint (action=\"remove_event\" + eventName [+ targetName]), one DOM breakpoint (action=\"remove_dom\" + breakpointId), or all MCP-managed breakpoints and exception pause state (action=\"remove_all\"). Does not resume paused execution.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": "Removal mode: remove_code (breakpointId), remove_xhr (url), remove_event (eventName + optional targetName), remove_dom ("
+        },
+        {
+          "name": "breakpointId",
+          "type": "string",
+          "required": false,
+          "desc": "Code or DOM breakpoint ID from set_breakpoint, break_on_dom, or list_breakpoints. Valid only with action=\"remove_code\" o"
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": "Exact URL substring pattern passed to break_on_xhr (may be empty string if set with \"\"). Valid only with action=\"remove_"
+        },
+        {
+          "name": "eventName",
+          "type": "string",
+          "required": false,
+          "desc": "Exact event name passed to break_on_event. Valid only with action=\"remove_event\"."
+        },
+        {
+          "name": "targetName",
+          "type": "string",
+          "required": false,
+          "desc": "Optional EventTarget interface name passed to break_on_event. Valid only with action=\"remove_event\"."
+        }
+      ],
+      "tokens": 638
+    },
+    {
+      "name": "remove_init_script",
+      "description": "Removes one MCP-registered init script by id or all init scripts on the selected page. Does not undo effects already executed in the current document.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "desc": "Identifier returned by add_init_script or list_init_scripts. Mutually exclusive with all=true."
+        },
+        {
+          "name": "all",
+          "type": "boolean",
+          "required": false,
+          "desc": "Set true to remove all init scripts registered on the selected page. Mutually exclusive with id."
+        }
+      ],
+      "tokens": 421
+    },
+    {
+      "name": "save_network_request",
+      "description": "Exports exact, unredacted, non-truncated data for one retained HTTP(S) request to a local file. Subject to --allowedRoots when configured. Fails with PRECONDITION_FAILED if response-side data is requested while the request is still pending.",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "reqid",
+          "type": "integer",
+          "required": true,
+          "desc": "Stable positive request ID from list_network_requests."
+        },
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": true,
+          "desc": "Destination path, absolute or relative to the server working directory. Subject to --allowedRoots."
+        },
+        {
+          "name": "part",
+          "type": "string",
+          "required": false,
+          "desc": "Data slice to write: \"all\" (JSON bundle), \"responseHeaders\" (full headers + repeated Set-Cookie), \"responseBody\" (raw by"
+        },
+        {
+          "name": "confirmOverwrite",
+          "type": "boolean",
+          "required": false,
+          "desc": "Must be true to overwrite an existing filePath. New files do not require confirmation."
+        }
+      ],
+      "tokens": 620
+    },
+    {
+      "name": "save_script_source",
+      "description": "Writes one complete JavaScript or WebAssembly script to a local file by url OR scriptId (mutually exclusive). Subject to --allowedRoots and requires confirmOverwrite=true for existing files. With format=true and a JS/TS file extension, Prettier reformats output (formatted line numbers will differ from live debugger locations).",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": "Script URL (exact match tried before substring match). Mutually exclusive with scriptId."
+        },
+        {
+          "name": "scriptId",
+          "type": "string",
+          "required": false,
+          "desc": "Context-scoped script ID (invalidated on navigation/target change). Mutually exclusive with url."
+        },
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": true,
+          "desc": "Destination path (absolute or working-directory-relative; subject to --allowedRoots)."
+        },
+        {
+          "name": "confirmOverwrite",
+          "type": "boolean",
+          "required": false,
+          "desc": "Must be true to overwrite an existing filePath. New files do not require confirmation."
+        },
+        {
+          "name": "format",
+          "type": "boolean",
+          "required": false,
+          "desc": "Format JS/TS extensions with Prettier (default: true). Formatted line numbers do not match live page locations."
+        }
+      ],
+      "tokens": 592
+    },
+    {
+      "name": "search_in_sources",
+      "description": "Searches loaded external, inline, eval, and minified scripts in the selected debugger context for text or regex without executing or pausing the page. Read-only. Reports one entry per matching line with 1-based lineNumber, 0-based columnNumber and character offset of the first match on that line, centered previews, script search coverage, and context-scoped scriptIds.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Literal text to match, or a regular-expression pattern when isRegex=true."
+        },
+        {
+          "name": "caseSensitive",
+          "type": "boolean",
+          "required": false,
+          "desc": "Case-sensitive match when true (default: false)."
+        },
+        {
+          "name": "isRegex",
+          "type": "boolean",
+          "required": false,
+          "desc": "Treat query as a regular expression when true (default: false)."
+        },
+        {
+          "name": "maxResults",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum matches to return (default: 30)."
+        },
+        {
+          "name": "maxLineLength",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum characters in each matched-line preview (default: 150)."
+        },
+        {
+          "name": "excludeMinified",
+          "type": "boolean",
+          "required": false,
+          "desc": "Skip lines longer than 10,000 characters when true (default: false)."
+        },
+        {
+          "name": "urlFilter",
+          "type": "string",
+          "required": false,
+          "desc": "Case-insensitive script-URL substring filter. Excludes unnamed inline/eval scripts."
+        }
+      ],
+      "tokens": 838
+    },
+    {
+      "name": "select_frame",
+      "description": "Selects a frame within the currently selected page by snapshot index from list_frames as the target for subsequent frame-aware tools; index 0 restores the main frame. Does not switch browser pages or force Debugger activation.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "frameIdx",
+          "type": "integer",
+          "required": true,
+          "desc": "Zero-based frame index from list_frames; 0 selects the main frame."
+        }
+      ],
+      "tokens": 444
+    },
+    {
+      "name": "select_page",
+      "description": "Selects an open browser page by snapshot index from list_pages as the active target for subsequent tools. Does not navigate or open tabs.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "pageIdx",
+          "type": "integer",
+          "required": true,
+          "desc": "Zero-based page index from list_pages. Indices may shift when pages open or close."
+        }
+      ],
+      "tokens": 626
+    },
+    {
+      "name": "set_blocked_urls",
+      "description": "Replaces the CDP Network.setBlockedURLs wildcard pattern list on the selected page (e.g. [\"*anti-debug*\", \"*analytics*\"]). Pass an empty array [] to clear all blocked URLs. Affects future requests on the selected page only.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "urls",
+          "type": "array",
+          "required": true,
+          "desc": "Complete list of CDP URL wildcard patterns to block on the selected page. Replaces any prior list; pass [] to unblock al"
+        }
+      ],
+      "tokens": 434
+    },
+    {
+      "name": "set_breakpoint",
+      "description": "Sets a code breakpoint in the selected debugger context using exactly one locator mode: (1) url + lineNumber (+ columnNumber) for a restorable URL-backed breakpoint, (2) scriptId + lineNumber (+ columnNumber) for an inline/eval/VM script (does not survive navigation), or (3) text (+ optional urlFilter, occurrence) matched case-sensitively in loaded scripts. Lines are 1-based; columns are 0-based.",
+      "propCount": 8,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": "Exact script URL for a restorable URL-backed breakpoint. Requires lineNumber. Mutually exclusive with scriptId, text, ur"
+        },
+        {
+          "name": "scriptId",
+          "type": "string",
+          "required": false,
+          "desc": "Debugger-context script ID (supports inline/eval/VM scripts; invalidated on navigation). Requires lineNumber. Mutually e"
+        },
+        {
+          "name": "lineNumber",
+          "type": "integer",
+          "required": false,
+          "desc": "One-based line number. Required with url or scriptId; invalid with text."
+        },
+        {
+          "name": "columnNumber",
+          "type": "integer",
+          "required": false,
+          "desc": "Zero-based column number (default: 0 in url/scriptId mode). Invalid with text."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Exact case-sensitive source text to locate and break on. Mutually exclusive with url, scriptId, lineNumber, and columnNu"
+        },
+        {
+          "name": "urlFilter",
+          "type": "string",
+          "required": false,
+          "desc": "Case-insensitive URL substring limiting candidate scripts in text mode. Invalid unless text is provided."
+        },
+        {
+          "name": "occurrence",
+          "type": "integer",
+          "required": false,
+          "desc": "One-based match occurrence in text mode (default: 1). Invalid unless text is provided."
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "required": false,
+          "desc": "Optional synchronous JS expression evaluated at the breakpoint; pauses only when truthy."
+        }
+      ],
+      "tokens": 796
+    },
+    {
+      "name": "set_pause_on_exceptions",
+      "description": "Configures V8 Debugger.setPauseOnExceptions on the selected debugger context: \"none\" (disabled), \"uncaught\" (uncaught exceptions only), or \"all\" (both caught and uncaught). Restored across navigation when possible.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "state",
+          "type": "string",
+          "required": true,
+          "desc": "Exception pause mode: \"none\", \"uncaught\", or \"all\" (includes caught exceptions)."
+        }
+      ],
+      "tokens": 402
+    },
+    {
+      "name": "step",
+      "description": "Advances paused JavaScript execution by one debugger step (over, into, or out) and returns the new top call frame (1-based line, 0-based column), argument preview, and 200-char source snippet. Fails with PRECONDITION_FAILED if not paused; invalidates prior callFrameIds.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "direction",
+          "type": "string",
+          "required": true,
+          "desc": "\"over\" (next statement), \"into\" (enter call), or \"out\" (return from current function)."
+        }
+      ],
+      "tokens": 587
+    },
+    {
+      "name": "take_screenshot",
+      "description": "Captures a PNG or JPEG screenshot of the selected page viewport (or full scrollable document with fullPage=true). Attaches images under 2 MB inline; larger captures without filePath are written to a temporary file. Writing to filePath enforces --allowedRoots and requires confirmOverwrite=true for existing files.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": "Image format (default: \"png\")."
+        },
+        {
+          "name": "quality",
+          "type": "number",
+          "required": false,
+          "desc": "JPEG compression quality (0-100). Only valid when format=\"jpeg\"."
+        },
+        {
+          "name": "fullPage",
+          "type": "boolean",
+          "required": false,
+          "desc": "Capture the entire scrollable document when true; defaults to visible viewport."
+        },
+        {
+          "name": "filePath",
+          "type": "string",
+          "required": false,
+          "desc": "Destination path (absolute or working-directory-relative; subject to --allowedRoots). Omit to attach inline."
+        },
+        {
+          "name": "confirmOverwrite",
+          "type": "boolean",
+          "required": false,
+          "desc": "Must be true to overwrite an existing filePath. Invalid unless filePath is provided."
+        }
+      ],
+      "tokens": 554
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 103877,
+  "exact_tokens": 24274,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 24274,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y js-reverse-mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "JS 逆向 MCP（npm js-reverse-mcp）：实测 39 个工具 / 24,274 token / 103.9KB schema，tools/list 用时 4.85s（偏慢）。Chrome CDP 调试、断点、网络/WebSocket 取证、脚本源码、初始化脚本等（add_init_script、break_on_xhr、get_websocket_messages…）。",
+  "notes_en": "JS reverse-engineering MCP (npm js-reverse-mcp): measured 39 tools / 24,274 tokens / 103.9 KB schema; tools/list took 4.85 s (slow). Chrome CDP debugging, breakpoints, network/WebSocket forensics, script sources, init scripts (add_init_script, break_on_xhr, get_websocket_messages, ...).",
+  "history": [
+    {
+      "probed_at": "2026-12-17T05:31:09.362Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 4851,
+      "real_tool_count": 39,
+      "schema_bytes": 103877,
+      "exact_tokens": 24274,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 24274,
+      "error": null
+    }
+  ]
+}

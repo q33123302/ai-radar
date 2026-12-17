@@ -1,0 +1,1270 @@
+{
+  "slug": "angusdevgo--seep-reverse-lab",
+  "repo": "angusdevgo/Seep-Reverse-Lab",
+  "first_probed_at": "2026-12-17T05:31:09.362Z",
+  "probed_at": "2026-12-17T05:31:09.362Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 507,
+  "real_tool_count": 38,
+  "real_tool_names": [
+    "seep_status",
+    "seep_r2_info",
+    "seep_r2_cmd",
+    "seep_r2_strings",
+    "seep_r2_functions",
+    "seep_r2_disasm",
+    "seep_r2_decompile",
+    "seep_r2_diff",
+    "seep_r2_asm",
+    "seep_pe_triage",
+    "seep_pe_aob_scan",
+    "seep_pe_diff",
+    "seep_pe_patch",
+    "seep_r2_xrefs",
+    "seep_apk_info",
+    "seep_apk_decompile",
+    "seep_apk_unpack",
+    "seep_apk_smali_search",
+    "seep_apk_gen_hook",
+    "seep_android_toolbox",
+    "seep_apkid_scan",
+    "seep_aotopsy",
+    "seep_web_toolbox",
+    "seep_hls_analyze",
+    "seep_http_replay",
+    "seep_spider_extract",
+    "seep_cms_fingerprint",
+    "seep_web_pipeline",
+    "seep_web_gate",
+    "seep_web_report",
+    "seep_kb_search",
+    "seep_kb_read",
+    "seep_kb_checklist",
+    "seep_kb_payloads",
+    "seep_task_init",
+    "seep_auto_triage",
+    "seep_ida_status",
+    "seep_gen_security_report"
+  ],
+  "real_tool_details": [
+    {
+      "name": "seep_status",
+      "description": "检查 seep 逆向工具链状态、内置组件就绪度及系统环境配置。 Args: verify: 为 True 时对每个找到的外部工具做一次实跑验证（会慢几秒）， 用来区分「文件存在」和「真的能启动」。默认只做路径解析。",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "verify",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 148
+    },
+    {
+      "name": "seep_r2_info",
+      "description": "提取二进制文件 (PE/ELF/Mach-O) 的关键元信息：架构、位数、大小、大小端、编译器、语言以及关键安全防御机制 (Canary, NX, PIE, RELRO, ASLR)。 Args: binary_path: 目标二进制文件的绝对路径或相对路径",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "binary_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 165
+    },
+    {
+      "name": "seep_r2_cmd",
+      "description": "在目标二进制文件上执行任意 radare2 命令。 Args: binary_path: 目标二进制文件路径 command: radare2 命令字符串（例如 'afl', 'pdf @ main', 'iz', 'px 64 @ 0x1000'，多条命令用分号分隔） analyze: 是否在执行命令前先执行基本代码分析 (aaa)。默认 True。",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "binary_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "command",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "analyze",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 216
+    },
+    {
+      "name": "seep_r2_strings",
+      "description": "从二进制文件中提取字符串（包含数据段或全段字符串），支持关键词过滤。 Args: binary_path: 目标二进制文件路径 filter_text: 可选过滤关键词（不区分大小写） all_sections: 是否检索全段字符串 (-zz)，默认 False 只检索数据段 (-z) limit: 返回最大结果行数，默认 100",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "binary_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "filter_text",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "all_sections",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 236
+    },
+    {
+      "name": "seep_r2_functions",
+      "description": "列出二进制文件的函数列表、入口点与导入导出符号。 Args: binary_path: 目标二进制文件路径 filter_name: 过滤函数名或符号名（不区分大小写） limit: 最大返回行数，默认 100",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "binary_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "filter_name",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 195
+    },
+    {
+      "name": "seep_r2_disasm",
+      "description": "反汇编指定函数或地址，支持三种输出模式以控制上下文消耗（Context Budget Control）。 Args: binary_path: 目标二进制文件路径 target: 目标函数名、符号或虚拟地址（例如 'main', 'sym.imp.puts', '0x1013ef0'） lines: 当以地址为目标时反汇编的最大指令行数，默认 60 output_mode: 输出模式： 'full' = 完整原始反汇编（默认，适合精细分析） 'branch' = 仅保留条件跳转与调用指令（cmp/test/jcc/call/ret），聚焦控制流骨架 'summary'= 不输出指令，只统计：函数大小、块数、调用链、导入函数列表（最省 Token） limit_tokens: 最大输出字符数（0=不限制），超出时尾部截断并附注 Truncated 标记",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "binary_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "lines",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "output_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit_tokens",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 378
+    },
+    {
+      "name": "seep_r2_decompile",
+      "description": "将目标函数反编译为类 C 伪代码，支持三档输出模式以控制 Token 消耗（Context Budget Control）。 Args: binary_path: 目标二进制文件路径 target: 目标函数名称或虚拟地址（例如 'main', 'sym.verify_key'） output_mode: 输出控制模式（默认 full）： 'full' = 完整伪代码（适合深度分析，默认） 'fold' = 折叠纯计算/赋值语句，仅保留 if/else/switch/return/API调用行（减少 ~60% Token） 'summary' = 不输出伪代码，仅返回：函数签名、入参、出参、直接调用的 API/函数名列表（最省 Token） limit_tokens: 最大输出字符数（默认 8000），超出则截断附 Truncated 标记；设 0 表示不限制",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "binary_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "output_mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit_tokens",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 353
+    },
+    {
+      "name": "seep_r2_diff",
+      "description": "使用 radiff2 比对两个二进制文件的差异。 Args: file_a: 第一个二进制文件路径 file_b: 第二个二进制文件路径 mode: 比对模式，支持 'code' (函数代码比对 -C), 'hex' (十六进制比对 -x), 'stats' (差异摘要统计 -s)",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "file_a",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "file_b",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 203
+    },
+    {
+      "name": "seep_r2_asm",
+      "description": "使用 rasm2 进行机器码组装 (汇编) 或逆向反汇编。 Args: code_or_hex: 汇编指令字符串 (如 'xor eax, eax; ret') 或 十六进制机器码 (如 '31c0c3') arch: 目标架构 (x86, arm, mips, riscv 等)，默认 x86 bits: 位数 (16, 32, 64)，默认 64 disasm: 为 True 时将 hex 转换为汇编代码；为 False 时将汇编代码转换为 hex 机器码。",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "code_or_hex",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "arch",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "bits",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "disasm",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 275
+    },
+    {
+      "name": "seep_pe_triage",
+      "description": "对未知 Windows PE (.exe/.dll/.sys) 做一次过体检：身份/架构/子系统、构建证据（时间戳、链接器、Rich 头、PDB、CLR、证书）、 节区表与逐节熵、校验和比对、导入导出/TLS/资源目录，并输出带阈值与数值的「保护信号」清单。 这是 Windows 目标的第一步（对应 EXE-G3 代码定位的输入），比通用 r2 更懂 PE 语义：能识别「节区熵异常 / 导入表空 / 校验和不匹配」这类加壳与自校验线索。 Args: pe_path: 目标 PE 文件路径 json_mode: 输出结构化 JSON（便于程序化消费），默认人类可读文本 no_strings: 跳过字符串采样，速度更快（大文件或只要结构时使用）",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "pe_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_mode",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "no_strings",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 341
+    },
+    {
+      "name": "seep_pe_aob_scan",
+      "description": "在 PE 中定位字节特征码（AOB），并给出**能不能当定位器用**的裁决： unique / ambiguous / pervasive / no-match，附每个命中点的文件偏移、RVA 与所在节区。 为什么需要它：特征码「打上了」不等于「打对了」。命中 2 处的模式是抛硬币，不是定位器——本工具把这个判断变成可读的结论。 Args: pe_path: 目标 PE 文件路径 pattern: 特征码，如 \"48 8B 05 11 22 33 00 48 85 C0 74 05\"，通配符用 ?? section: 只在该节区内报告命中（如 \".text\"） context: 每个命中点额外打印的上下文字节数 limit: 每个特征码最多报告多少个命中 across: 第二个版本的文件路径，用于对比命中数（判断补丁能否跨版本存活）",
+      "propCount": 6,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "pe_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "section",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "context",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "across",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 428
+    },
+    {
+      "name": "seep_pe_diff",
+      "description": "对比同一程序的两个构建版本：归一化易变头字段（TimeDateStamp / CheckSum）后按内容哈希差分， 报告差异区间并映射回 RVA，用于跨版本补丁迁移与「同一份代码为什么行为不同」的判定。 Args: old_build: 基线版本（旧） new_build: 候选版本（新） summary_only: 只输出每节区一行的小计，不展开字节区间",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "old_build",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "new_build",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "summary_only",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 233
+    },
+    {
+      "name": "seep_pe_patch",
+      "description": "对 PE 做**可验证的等长字节补丁**：只读输入、输出到新文件、校验和自动重算、 并在写盘后逐字节回读证明补丁真的落在文件里。 纪律（来自 exe-reverse，工具层强制执行）： · 输入文件永不被修改；out_path 必须显式给出且不得等于输入； · 默认拒绝改变长度（长度变化会移动后续所有偏移，属结构性编辑）； · expect 提供「你相信原址是什么字节」，不匹配立即中止——这是防打错地址的最后一道闸。 Args: pe_path: 输入 PE（只读打开） out_path: 输出文件路径（必须是新文件，不能等于输入） at_rva: 按 RVA 定位，如 \"0x1010\" at_offset: 按文件偏移定位，如 \"0x410\"（与 at_rva 二选一） new_bytes: 替换字节，如 \"90 90 90\" 或 \"EB 0A\" expect: 你预期的原始字节，如 \"",
+      "propCount": 10,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "pe_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "out_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "at_rva",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "at_offset",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "new_bytes",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expect",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "pattern",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "pattern_offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "at_hit",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "dry_run",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 676
+    },
+    {
+      "name": "seep_r2_xrefs",
+      "description": "获取指定地址/函数的交叉引用关系，内置分页与统计摘要避免大量 xref 结果内爆上下文。 Args: binary_path: 目标二进制文件路径 target: 目标函数名或地址（如 'sym.check_license', '0x401234'） direction: 方向— 'to'=谁引用了它(调用方), 'from'=它引用了谁(被调用方) limit: 最多返回多少条引用（默认 10），超出部分附加统计摘要",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "binary_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 252
+    },
+    {
+      "name": "seep_apk_info",
+      "description": "原生解析 APK 压缩包结构：统计 DEX 文件、Native .so 架构动态库、资源分布，并提取 AndroidManifest.xml 关键字符串（免 Java 环境）。 Args: apk_path: 目标 APK 文件路径",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "apk_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 143
+    },
+    {
+      "name": "seep_apk_decompile",
+      "description": "使用内置 JADX 反编译器将 APK 或 DEX 文件全量反编译为 Java 源码工程。 Args: apk_path: 目标 APK 或 DEX 文件路径 output_dir: 源码输出目录（若不指定则在 APK 旁生成 <apk_name>_src 目录） deobfuscate: 是否启用混淆名还原 (-r/--deobf)，默认 True",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "apk_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "output_dir",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "deobfuscate",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 236
+    },
+    {
+      "name": "seep_apk_unpack",
+      "description": "使用内置 Apktool 解包 APK 资源文件、清晰明文 AndroidManifest.xml 以及 Smali 汇编代码。 Args: apk_path: 目标 APK 文件路径 output_dir: 解包输出目录（若不指定则在 APK 旁生成 <apk_name>_apktool 目录） no_src: 是否跳过 smali 反编译 (-s)，若只需提取资源可设为 True",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "apk_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "output_dir",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "no_src",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 227
+    },
+    {
+      "name": "seep_apk_smali_search",
+      "description": "在解包后的 Smali 代码或源码目录中进行敏感词/签名/加解密密钥快速排查。 Args: directory: 解包后的 smali 或源码根目录 pattern: 正则表达式或搜索文本（例如 'AES', 'SecretKeySpec', 'token', 'http://', 'firebase'） case_sensitive: 是否大小写敏感，默认 False limit: 最大匹配结果条数，默认 50",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "directory",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "case_sensitive",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 239
+    },
+    {
+      "name": "seep_apk_gen_hook",
+      "description": "根据类名与方法签名自动生成动态 Hook 脚本（支持 Frida JavaScript 与 LSPilot/BeanShell 两种框架）。 Args: framework: Hook 框架，'frida' (默认) 或 'bsh' / 'lspilot' class_name: 目标完整类名（如 com.example.app.SecurityHelper） method_name: 目标方法名（如 verifyLicense） param_types: 方法形参类型列表，例如 ['java.lang.String', 'int']，若重载方法需指定 return_type: 返回值类型，默认 'boolean' hook_timing: Hook 时机，'before', 'after', 或 'replace'",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "framework",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "class_name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "method_name",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "param_types",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "return_type",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "hook_timing",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 350
+    },
+    {
+      "name": "seep_android_toolbox",
+      "description": "检查 Android 外部动态/静态工具箱就绪状态（frida / objection / frida-dexdump / APKiD / Aotopsy / adb）。 返回每个工具的解析路径与缺失项。缺失时调用方应运行： powershell -ExecutionPolicy Bypass -File Tool\\scripts\\android\\install-android-toolbox.ps1",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 150
+    },
+    {
+      "name": "seep_apkid_scan",
+      "description": "用 APKiD 对 APK 做加固/对抗指纹识别：壳商(packer/protector)、反调试、反模拟器、混淆器、资源操纵。 这是 Android 逆向的第一道 Recon 门，结论直接决定路线： - 命中 packer/protector → 先 frida-dexdump 内存脱壳，不要直接啃 JADX - 命中 anti_vm/anti_debug → 先用 objection 伪装环境 - 命中 Flutter 特征 → 转 seep_aotopsy 分析 libapp.so Args: apk_path: 目标 APK 绝对路径",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "apk_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 233
+    },
+    {
+      "name": "seep_aotopsy",
+      "description": "Flutter / Dart AOT（libapp.so）静态分析：还原 Dart 函数名、类结构、字符串引用与调用图。 Flutter 应用的业务逻辑、网络签名密钥、API 路由全部编译进 libapp.so，JADX 只能看到引擎壳。 Aotopsy 直接解析 Dart Snapshot 二进制语法（不需要 Dart VM / SDK）。 Args: target_path: APK 路径，或已抽出的 libapp.so 路径 action: find-libapp（定位并报告 Dart 版本，最快） doctor（快诊支持度） signal（全管线：反汇编 + 调用边 + 行为信号） strings（需配合 keyword，检索字符串并反查引用函数 —— 找签名密钥的最短路径） export-dart（重建整个 Dart 源码工程，最慢） keyword: action=string",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "keyword",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 367
+    },
+    {
+      "name": "seep_web_toolbox",
+      "description": "检查 Web / 流媒体取证工具箱就绪状态（ffmpeg / ffprobe / node）。 ffmpeg 是 HLS 取证的核心：既能 -headers 携带防盗链头，也能直接解密 AES-128 分片。 缺失时调用方应运行： powershell -ExecutionPolicy Bypass -File Tool\\scripts\\web\\install-web-toolbox.ps1",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 158
+    },
+    {
+      "name": "seep_hls_analyze",
+      "description": "HLS / m3u8 取证：一次性判定「为何播不出」的 6 种根因，并给出可取证结论。 影视源逆向的核心工具。它区分这些完全不同的情况： ① 防盗链（缺 Referer / UA / Origin）② key 鉴权（需登录态或一次性 token） ③ AES-128 可解 ④ SAMPLE-AES/fMP4 需专用解封装 ⑤ DRM（不可逆向，必须终止） ⑥ 返回 HTML 错误页伪装成 m3u8 Args: url: m3u8 地址（master 或 media 均可，自动下钻选最高码率） playlist_path: 本地 playlist 文件路径（与 url 二选一） referer: 防盗链 Referer（影视站最常见门槛） user_agent: User-Agent（部分站点分片要求 UA 含 Mozilla） cookie: Cookie（需登录态的源） headers:",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "url",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "playlist_path",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "referer",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "user_agent",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cookie",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "headers",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "verify_seconds",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "no_verify",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "out_dir",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 659
+    },
+    {
+      "name": "seep_http_replay",
+      "description": "HTTP 重放与防盗链举证：把「能不能访问」变成一个可控实验，定位真正的门槛头。 做法：拿原始请求 → 生成头变体矩阵（全头 / 无头 / 只留 UA / 只留 Referer / 逐项剔除 / 移动端 UA）→ 逐条重放 → 对比状态码与正文指纹 → 出结论。 Args: url: 目标 URL curl: 从浏览器复制的 curl 命令（自动抽 URL、-H 与 --data；与 url 二选一） referer: Referer user_agent: User-Agent cookie: Cookie headers: 额外请求头，形如 [\"X-Token: abc\"] method: GET | POST | PUT | DELETE body: POST 体 content_type: 请求 Content-Type rate_test: >0 时连续请求 N 次，检测 429",
+      "propCount": 11,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "url",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "curl",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "referer",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "user_agent",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cookie",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "headers",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "body",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "content_type",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "rate_test",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "out_dir",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 566
+    },
+    {
+      "name": "seep_spider_extract",
+      "description": "TVBox / CatVod spider 提取：反编译 jar/dex/apk，定位三入口并抽出硬编码线索。 影视源聚合器的「源」就是一个 spider.jar。入口固定为： homeContent / categoryContent / detailContent / playerContent 其中 detailContent（详情下发）与 playerContent（取流解析）就是核心链路。 Args: target_path: spider.jar / .dex / .apk 路径 out_dir: 输出目录（默认 D:\\Tool\\Web\\work\\spider-<名称>-<时间戳>） skip_decompile: 复用已有反编译产物（<out_dir>\\src 已存在时）",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "out_dir",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "skip_decompile",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 292
+    },
+    {
+      "name": "seep_cms_fingerprint",
+      "description": "影视站 CMS / 源站指纹识别：一次告知「对面是什么站、源能不能直取、哪里开着门」。 识别六个维度： ① 服务栈（Server / X-Powered-By / CDN·WAF 特征） ② CMS 家族（苹果CMS maccms10 / 海洋CMS seacms / 织梦 / WordPress / 自建） ③ 采集接口（/api.php/provide/vod/ 是否可直连 —— 影视站核心资产） ④ 播放器链路（MacPlayer / DPlayer / hls.js / aliplayer…） ⑤ TVBox 源配置（/tvbox/config.json 类聚合配置） ⑥ 暴露面（后台入口 / .env / .git / 备份文件 / install / phpinfo） 行为约束：只发 GET，固定小规模探测（≤20 个路径），默认 400ms 间隔； 不做字典爆破、不提交表单、",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "referer",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "user_agent",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cookie",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "headers",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "deep",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "out_dir",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 604
+    },
+    {
+      "name": "seep_web_pipeline",
+      "description": "【Web 自动逆向流程】一条命令跑完：授权 → 指纹 → 举证 → （可选）nuclei/ffuf → 复测 → 报告。 每一步都过硬阶段门（web-gate），跳步即停。这是「是否有泄露源风险」这类问题的标准入口： - 先指纹（对面是什么站、采集接口是否裸奔、有哪些暴露面） - 再逐条做可利用性举证（不是看到 200 就当漏洞） - 再复测（确认漏洞仍在，而非缓存/瞬时） - 最后出报告（专门针对源泄露，不是客户端 CWE-602 模板） Args: url: 目标站点根地址 authorized: **必须为 True**，表示已获授权（G-Auth 门）；否则直接返回 BLOCK scope: 授权依据（如「站长自有站点全量授权」），必填 operator: 授权人 nuclei: 是否跑 nuclei 模板化漏扫（会慢 1-2 分钟） ffuf: 是否跑 ffuf 目录探测 del",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "authorized",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "operator",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "nuclei",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ffuf",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "delay_ms",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "out_dir",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "stop_after",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 558
+    },
+    {
+      "name": "seep_web_gate",
+      "description": "Web 审计硬阶段门：查/写/验 4 段证据链（0 授权 → 1 指纹 → 2 举证 → 3 复测 → 4 报告）。 用途：手动分次执行时逐阶段推进；或审计他人产出的案件是否完整。 Args: action: check（能不能进入某阶段）| record（收录某阶段产物）| status（全局状态）| init（建案）| authorize（登记授权） case_dir: 案件目录 stage: 阶段号 0-4（check/record 必填） source: record 时的源 JSON 路径（工具输出的 evidence.json / proof JSON） scope: authorize 时的授权依据 operator: authorize 时的授权人 target: init 时的目标地址",
+      "propCount": 7,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "case_dir",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "stage",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "source",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "scope",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "operator",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "target",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 406
+    },
+    {
+      "name": "seep_web_report",
+      "description": "从案件目录生成「Web 源与暴露面安全评估报告」（不重发请求，保证报告与证据一一对应）。 与 seep_gen_security_report 的区别：后者是客户端 CWE-602 模板（branch_location / 内存补丁话术）， 对 .env / .git / 备份文件泄露是错的话术。本工具专适用源与暴露面场景，修复建议可执行（deny 规则/ 密钥轮换/日志审计/备份外迁）。 stage 0/1 缺失时拒绕生成（证据链不完整不出报告）。 Args: case_dir: 案件目录（由 web-pipeline 或 web-gate init 建立） out_file: 报告输出路径（默认 <case_dir>\\report.md）",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "case_dir",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "out_file",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 301
+    },
+    {
+      "name": "seep_kb_search",
+      "description": "在 ReverseLab 183+ 逆向与 Web/PE/CVE 攻防知识库中进行全文搜索，快速定位战术指南。 Args: query: 检索关键词（例如 'JWT', 'SSRF', 'vmp', 'proto pollution', 'heap', 'yara'） category: 可选限定目录分类（例如 'ctf-website', 'pe-reverse', 'apk-reverse', 'general'） limit: 最大返回文章数，默认 10",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "category",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 234
+    },
+    {
+      "name": "seep_kb_read",
+      "description": "读取 ReverseLab 知识库中某篇战术文档或技巧手册的全文内容。 Args: article_path: 相对 KB 根目录的路径（可通过 seep_kb_search 获得，例如 'ctf-website/checklists/web-ctf-first-30-min.md'） max_chars: 最大返回字符数，默认 6000",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "article_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "max_chars",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 186
+    },
+    {
+      "name": "seep_kb_checklist",
+      "description": "获取精炼的 CTF 竞技战术排查清单与工作流。 Args: checklist_type: 清单类型，支持： - 'web_first_30_min': Web CTF 前 30 分钟应急排查指南 - 'attack_matrix': 攻击面全景矩阵 - 'evidence': 证据链归档标准模板 - 'pe_ioc': PE 逆向 IOC 提取指南 - 'pe_persistence': PE 启动持久化链路排查 - 'yara_rules': YARA 规则编写指南",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "checklist_type",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 228
+    },
+    {
+      "name": "seep_kb_payloads",
+      "description": "检索 CTF 常用高危漏洞 Exploit 种子与 Payload 集合（含 SQLi, SSTI, Prototype Pollution, JWT, SSRF, Deserialization 等）。 Args: category: 类别过滤（'all', 'jwt', 'ssrf', 'sqli', 'ssti', 'prototype'），默认 'all'",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 161
+    },
+    {
+      "name": "seep_task_init",
+      "description": "【工作空间铁律保障】为新任务一键在根目录下初始化独立的任务沙箱工作区。 自动创建规范子目录：samples/, exports/, patches/, reports/， 杜绝文件乱堆乱放和根目录污染。",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "task_name",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 154
+    },
+    {
+      "name": "seep_auto_triage",
+      "description": "一键全自动靶向侦察 (Auto Triage)： 对给定目标（PE/EXE/DLL/APK/ELF）进行 360° 综合体检： 1. 计算 MD5 / SHA256 文件哈希 2. 探测文件类型与架构位数 (32/64 bit, x86/ARM) 3. 枚举关键安全缓解机制 (Canary/NX/PIE/ASLR) 4. 提取高价值鉴权/密钥/网络特征字符串 5. 若提供 task_name，自动将完整报告输出到该任务的 reports/ 目录",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "task_name",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 254
+    },
+    {
+      "name": "seep_ida_status",
+      "description": "检查本地 IDA Pro 逆向分析服务与 MCP 桥接器是否在线就绪。 探测端口 127.0.0.1:13337。",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 109
+    },
+    {
+      "name": "seep_gen_security_report",
+      "description": "自动生成专业级白盒安全漏洞评估报告。 按照正规合规标准排版，包含漏洞成因、位点、复现 PoC 与企业级防护加固方案。 报告自动落入任务文件夹的 reports/ 目录。",
+      "propCount": 7,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "task_name",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target_name",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "vuln_type",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "branch_location",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "poc_summary",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "defense_recommendation",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 262
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 40606,
+  "exact_tokens": 11178,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 11178,
+  "readme_tool_count": 38,
+  "used_placeholder_env": null,
+  "command": "python Tool/mcp/seep_mcp_server.py  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "Seep-Reverse-Lab：Python MCP server（Tool/mcp/seep_mcp_server.py，需 pip install mcp）。实测 38 个工具 / 11,178 token / 40.6KB schema / 507ms：seep_r2_*、seep_pe_*、seep_apk_*、seep_web_* 等（Radare2、JADX/Apktool、Frida、PE、Web 取证）。",
+  "notes_en": "Seep-Reverse-Lab: Python MCP server (Tool/mcp/seep_mcp_server.py, needs pip install mcp). Measured 38 tools / 11,178 tokens / 40.6 KB schema / 507 ms: seep_r2_*, seep_pe_*, seep_apk_*, seep_web_*, ... (Radare2, JADX/Apktool, Frida, PE, web forensics).",
+  "history": [
+    {
+      "probed_at": "2026-12-17T05:31:09.362Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 507,
+      "real_tool_count": 38,
+      "schema_bytes": 40606,
+      "exact_tokens": 11178,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 11178,
+      "error": null
+    }
+  ]
+}
