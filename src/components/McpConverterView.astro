@@ -155,6 +155,33 @@ const T = {
 
 <div id="diagList" style="margin-top:16px; display:flex; flex-direction:column; gap:8px;"></div>
 
+<section class="card" style="padding:20px; margin-top:22px;">
+  <h2 style="margin-top:0; font-size:1.15rem;">{lang === 'zh' ? '支持的 10 种配置格式与校验标准' : '10 Supported Config & Instruction Formats'}</h2>
+  <p class="muted" style="font-size:14px;">
+    {lang === 'zh'
+      ? '无需手改 JSON / TOML / YAML Frontmatter 差异：自动识别输入格式并完成结构转换，同时检查缺失传输字段、未锁版本 npx -y、硬编码密钥与跨平台绝对路径。'
+      : 'Automatically detects and converts between 6 MCP client formats and 4 Agent instruction formats while validating transport fields, unpinned npx runners, hardcoded secrets, and host-specific paths.'}
+  </p>
+  <ul class="muted" style="font-size:13.5px; padding-left:18px; line-height:1.75;">
+    <li><strong>MCP 客户端（6 种）</strong>：Claude Desktop（<code>mcpServers</code>）、Cursor（<code>.cursor/mcp.json</code>）、OpenAI Codex CLI（<code>[mcp_servers.*]</code> TOML）、VS Code（<code>servers</code> + <code>type: "stdio"|"http"</code>）、Windsurf 与 Antigravity（<code>serverUrl</code>）。</li>
+    <li><strong>规则与技能（4 种）</strong>：<code>AGENTS.md</code>、<code>CLAUDE.md</code>、<code>SKILL.md</code>（自动补全 <code>name</code> / <code>description</code> YAML Frontmatter）与 Cursor <code>.cursorrules / .mdc</code>（<code>globs</code> / <code>alwaysApply</code>）。</li>
+  </ul>
+  <p class="muted" style="font-size:13px; margin-top:12px;">
+    {lang === 'zh' ? '下一步建议：' : 'Next step: '}
+    <a href={`${lang === 'zh' ? '' : '/' + lang}/tools/mcp-audit/`}>{lang === 'zh' ? '用 MCP 安全体检器扫描配置风险' : 'Scan config risks in MCP Security Auditor'}</a> ·
+    <a href={`${lang === 'zh' ? '' : '/' + lang}/all/`}>{lang === 'zh' ? '浏览全部开源 MCP 项目' : 'Browse all MCP projects'}</a>
+  </p>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: T.h1,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+})} />
+
 <script is:inline define:vars={{ passText: T.pass, copyText: T.copy, copiedText: T.copied }}>
   const SAMPLE_MCP = `{
   "mcpServers": {
