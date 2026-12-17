@@ -1,22 +1,13 @@
 {
-  "generated_at": "2026-12-16T08:50:49.798Z",
+  "generated_at": "2026-12-17T04:35:54.794Z",
   "summary": {
-    "total": 58,
-    "ok": 57,
+    "total": 59,
+    "ok": 58,
     "failed": 1,
-    "exact": 57
+    "exact": 58
   },
   "todayProbed": [
-    "czlonkowski--n8n-mcp",
-    "wonderwhy-er--desktopcommandermcp",
-    "sol1560--captae",
-    "ink-q--agy-fast",
-    "el4cteo--fast-anything",
-    "wrong-nebula--sculta",
-    "walidboulanouar--freefall",
-    "oraios--serena",
-    "cloudflare--mcp-server-cloudflare",
-    "microsoft--markitdown"
+    "qwinkletee--fastsh"
   ],
   "changes": [],
   "samples": [
@@ -39377,6 +39368,260 @@
       "notes": "把 ESP32 当 MCP 工具使的中转层：手机侧跑自动化脚本，agent 通过 stdio 调用。15 个工具覆盖设备连接、HID 输入、屏幕截取。实测 1,374 token 属于轻量档，适合长期常驻。",
       "notes_en": "Bridges an ESP32 into MCP: the device runs automation scripts, the agent talks to it over stdio. 15 tools cover connection, HID input and screen capture. At 1,374 tokens it is firmly in the light tier and safe to keep resident.",
       "approx_tokens": 1374
+    },
+    {
+      "slug": "qwinkletee--fastsh",
+      "repo": "QwinkleTee/fastsh",
+      "first_probed_at": "2026-12-17T04:35:54.560Z",
+      "probed_at": "2026-12-17T04:35:54.560Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 328,
+      "real_tool_count": 3,
+      "real_tool_names": [
+        "run",
+        "run_batch",
+        "session"
+      ],
+      "real_tool_details": [
+        {
+          "name": "run",
+          "description": "Run a single POSIX/bash command in-process (rg, grep, fd, find, ls, cat, head, tail, wc, sort, uniq, sed, diff, cut, tr, awk, jq, xargs, tee, nl, stat, du, outline, slice, fetch, websearch, mkdir, rm, cp, mv, fold, compact) or isolated Windows external .exe with zero orphan-pipe hangs.",
+          "propCount": 5,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "cmd",
+              "type": "string",
+              "required": true,
+              "desc": "POSIX/bash command string (supports &&, ||, |, redirects, globs, /dev/null, /f/... or F:\\... paths)"
+            },
+            {
+              "name": "compact",
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "required": false,
+              "desc": "Fold repetitive build/test chatter and duplicate lines (default false)"
+            },
+            {
+              "name": "cwd",
+              "type": [
+                "string",
+                "null"
+              ],
+              "required": false,
+              "desc": "Optional working directory (accepts /f/..., F:/..., or F:\\...)"
+            },
+            {
+              "name": "max_output_bytes",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "required": false,
+              "desc": "Max response bytes before content-typed framing + %TEMP% spill (default 8800 on Antigravity/unknown, 16384 on Claude/Cod"
+            },
+            {
+              "name": "timeout_ms",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "required": false,
+              "desc": "Optional timeout in milliseconds"
+            }
+          ],
+          "tokens": 331
+        },
+        {
+          "name": "run_batch",
+          "description": "Run N commands in parallel (or DAG `after` order) using shorthand `cmds` + top-level `cwd` or `jobs` objects, enforcing a compact total response budget.",
+          "propCount": 8,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "cmds",
+              "type": [
+                "array",
+                "null"
+              ],
+              "required": false,
+              "desc": "Shorthand command strings sharing top-level `cwd` (use this or `jobs`)"
+            },
+            {
+              "name": "compact",
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "required": false,
+              "desc": "Fold repetitive build/test chatter and duplicate lines (default false)"
+            },
+            {
+              "name": "cwd",
+              "type": [
+                "string",
+                "null"
+              ],
+              "required": false,
+              "desc": "Default working directory for all jobs in this batch"
+            },
+            {
+              "name": "fail_fast",
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "required": false,
+              "desc": "Cancel unstarted jobs on first failure (default false)"
+            },
+            {
+              "name": "jobs",
+              "type": [
+                "array",
+                "null"
+              ],
+              "required": false,
+              "desc": "Detailed job objects supporting per-job `cwd`, `reserve_output_bytes`, and DAG `id`/`after` dependencies"
+            },
+            {
+              "name": "max_concurrency",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "required": false,
+              "desc": "Maximum concurrent jobs (defaults to CPU count, up to 32)"
+            },
+            {
+              "name": "max_output_bytes",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "required": false,
+              "desc": "Total batch response byte cap (default 8800; >9500 spills in Antigravity; 0 disables)"
+            },
+            {
+              "name": "timeout_ms",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "required": false,
+              "desc": "Default per-job timeout in milliseconds"
+            }
+          ],
+          "tokens": 640
+        },
+        {
+          "name": "session",
+          "description": "Manage long-running background processes or REPL sessions (start, read, write, kill, list) with optional `wait_for` regex or `port:<N>` readiness check. Multi-line `wait_for` regexes (`\\r?\\n`, `(?s)`) must start within the last 16 KiB before new output.",
+          "propCount": 8,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "action",
+              "type": "string",
+              "required": true,
+              "desc": "Session action: \"start\", \"read\", \"write\", \"kill\", or \"list\""
+            },
+            {
+              "name": "cmd",
+              "type": [
+                "string",
+                "null"
+              ],
+              "required": false,
+              "desc": "Command to launch (required for \"start\")"
+            },
+            {
+              "name": "cwd",
+              "type": [
+                "string",
+                "null"
+              ],
+              "required": false,
+              "desc": "Optional working directory for \"start\""
+            },
+            {
+              "name": "id",
+              "type": [
+                "string",
+                "null"
+              ],
+              "required": false,
+              "desc": "Session ID returned by \"start\" (required for read, write, kill)"
+            },
+            {
+              "name": "input",
+              "type": [
+                "string",
+                "null"
+              ],
+              "required": false,
+              "desc": "Text to send to stdin (required for \"write\")"
+            },
+            {
+              "name": "timeout_ms",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "required": false,
+              "desc": "Max milliseconds to wait for `wait_for` (default 10000, max 30000)"
+            },
+            {
+              "name": "wait_for",
+              "type": [
+                "string",
+                "null"
+              ],
+              "required": false,
+              "desc": "Wait until output matches this regex OR `port:<N>` accepts TCP before returning (usable on start, read, write)"
+            },
+            {
+              "name": "wait_ms",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "required": false,
+              "desc": "Optional wait time in milliseconds for \"read\" / \"write\" when buffer is empty (max 10000)"
+            }
+          ],
+          "tokens": 378
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 5482,
+      "exact_tokens": 1351,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1351,
+      "readme_tool_count": 3,
+      "used_placeholder_env": null,
+      "command": "wine fastsh-windows-x86_64.exe mcp  [cloud linux+wine 10.0]",
+      "error": null,
+      "stderr": "",
+      "notes": "Windows 专用独立 Rust 单 exe（fastsh-windows-x86_64.exe v1.5.0，SHA256 046610d0…）。Linux 云端用 wine 10.0 跑 fastsh.exe mcp（stdio）实测：3 个工具 run / run_batch / session，1,351 token / 5.5KB schema / 328ms。官方称支持 23 家客户端（Hermes、DSH、Claude Code、Codex CLI 等）；另有 CLI fastsh run/batch。",
+      "notes_en": "Windows-only standalone Rust exe (fastsh-windows-x86_64.exe v1.5.0, SHA256 046610d0...). Measured on Linux cloud with wine 10.0 running fastsh.exe mcp (stdio): 3 tools run / run_batch / session, 1,351 tokens / 5.5 KB schema / 328 ms. Claims 23 client integrations (Hermes, DSH, Claude Code, Codex CLI, ...); also a CLI with fastsh run/batch.",
+      "history": [
+        {
+          "probed_at": "2026-12-17T04:35:54.560Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 328,
+          "real_tool_count": 3,
+          "schema_bytes": 5482,
+          "exact_tokens": 1351,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 1351,
+          "error": null
+        }
+      ]
     },
     {
       "slug": "el4cteo--fast-anything",

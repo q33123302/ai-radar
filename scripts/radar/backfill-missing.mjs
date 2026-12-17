@@ -51,6 +51,12 @@ const TARGETS = [
   'DeadInternetStudios/100x-engineer-skill',
   'INK-Q/agy-fast',
   'sol1560/Captae',
+  // 2026-12-17 批次（Hermes 每日热榜）
+  'xikhar/papercraft',
+  'doorlessai/explainer-video',
+  'xikhar/pixelcore',
+  'QwinkleTee/fastsh',
+  'danielwh2/sprite-stacking',
 ];
 
 function normalizeRepo(r) {
