@@ -84,18 +84,10 @@ export function siteUrls(lang: Lang): SiteUrl[] {
   ];
 
   /**
-   * 两个独立工具页只输出中文一份。
-   *
-   * 它们是 public/tools/ 下的纯静态 HTML（配置互转器 / 安全体检），
-   * 没有 i18n 版本也没有 `/en/tools/...` 对应页。若在这里四语都声明，
-   * sitemap 会为不存在的中英日韩四个 URL 各写一条，全是 404 ——
-   * 反而拖累整站质量分。所以只在 zh 下登记，hreflang 自然只剩
-   * zh-Hans + x-default。
+   * 两个独立工具页（配置互转器 / 安全体检）已升级为四语 Astro 页面。
    */
-  if (lang === 'zh') {
-    urls.push({ path: 'tools/mcp-converter', indexable: true });
-    urls.push({ path: 'tools/mcp-audit', indexable: true });
-  }
+  urls.push({ path: 'tools/mcp-converter', indexable: true });
+  urls.push({ path: 'tools/mcp-audit', indexable: true });
 
   /**
    * 分类页：**other 不进 sitemap**。

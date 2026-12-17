@@ -50,6 +50,16 @@
 /ja/lab/modelcontextprotocol--server-github/*  /ja/p/github--github-mcp-server/  301
 /ko/lab/modelcontextprotocol--server-github/*  /ko/p/github--github-mcp-server/  301
 
+# Retired /lab/<slug>/ pages -> corresponding /p/<slug>/
+/lab/:slug/     /p/:slug/     301
+/lab/:slug      /p/:slug/     301
+/en/lab/:slug/  /en/p/:slug/  301
+/en/lab/:slug   /en/p/:slug/  301
+/ja/lab/:slug/  /ja/p/:slug/  301
+/ja/lab/:slug   /ja/p/:slug/  301
+/ko/lab/:slug/  /ko/p/:slug/  301
+/ko/lab/:slug   /ko/p/:slug/  301
+
 
 # Removed route families. 410 tells Google these are gone for good,
 # which clears them from the index faster than a 404 that looks transient.
