@@ -74,6 +74,8 @@ const TARGETS = [
   'Zfinix/eleven',
   'morluto/rea',
   'angusdevgo/Seep-Reverse-Lab',
+  // 2026-12-18：/skills/open-design 精准 301 的承接项目（原 /skills 旧页曾排名第 1）
+  'nexu-io/open-design',
 ];
 
 function normalizeRepo(r) {

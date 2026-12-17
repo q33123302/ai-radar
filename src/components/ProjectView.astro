@@ -11,6 +11,16 @@ const t = ui(lang);
 const probe = probeOf(p);
 
 /**
+ * 耗时口径（与 data/lab 的 history 对齐，四语同源）：
+ *   history 是历次探测快照（旧→新）：history[0] = 首次启动（含 npx 下载）；
+ *   最后一条 = 最近一次探测 = top-level elapsed_ms（热启动）。
+ *   数据卡与 FAQ 统一说「首次启动」；只有多次探测过时才另标「二次启动」。
+ */
+const probeHistory = Array.isArray(probe?.history) ? probe.history : [];
+const firstStartMs = Number(probeHistory[0]?.elapsed_ms ?? probe?.elapsed_ms ?? 0);
+const warmStartMs = probeHistory.length > 1 ? Number(probeHistory[probeHistory.length - 1].elapsed_ms) : null;
+
+/**
  * 工具说明按语言过滤。
  * 说明文本是 MCP 服务器自报的，常常是中文；英文/日文页直接渲染会混入中文，
  * 破坏「英文页不得出现中文」的门禁，也会让读者看到不匹配的语言。
@@ -131,7 +141,8 @@ const actionBarConfig =
     tools={probe.real_tool_count}
     tokens={probe.approx_tokens}
     schemaKb={Math.round((probe.schema_bytes ?? 0) / 1024)}
-    elapsedMs={probe.elapsed_ms ?? 0}
+    elapsedMs={firstStartMs}
+    warmMs={warmStartMs}
     category={p.category}
   />
 )}
@@ -185,10 +196,17 @@ const actionBarConfig =
             </em>
           </div>
           <div class="kv-card kv-card--wide">
-            <span>{lang === 'zh' ? '二次启动' : 'warm start'}</span>
-            <b>{probe.history?.length > 1 ? probe.history[probe.history.length - 1].elapsed_ms : probe.elapsed_ms}ms</b>
-            <em>{lang === 'zh' ? '首跑含 npx 下载' : 'first run includes download'}</em>
+            <span>{lang === 'zh' ? '首次启动' : lang === 'ja' ? '初回起動' : lang === 'ko' ? '첫 실행' : 'first start'}</span>
+            <b>{firstStartMs}ms</b>
+            <em>{lang === 'zh' ? '含 npx 下载' : 'includes download'}</em>
           </div>
+          {warmStartMs != null && (
+            <div class="kv-card kv-card--wide">
+              <span>{lang === 'zh' ? '二次启动' : lang === 'ja' ? '2 回目起動' : lang === 'ko' ? '두 번째 실행' : 'warm start'}</span>
+              <b>{warmStartMs}ms</b>
+              <em>{lang === 'zh' ? '包已缓存' : 'from cache'}</em>
+            </div>
+          )}
         </div>
 
         {probe.real_tool_names?.length > 0 && (

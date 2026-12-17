@@ -54,6 +54,18 @@ const jsonLd = [
   },
   {
     '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: p.repo.full_name,
+    url: pageUrl,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: desc,
+    sameAs: p.repo.html_url,
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${site}${langPrefix(lang)}/` },

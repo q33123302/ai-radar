@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T05:31:23.435Z",
+  "generated_at": "2026-12-17T20:55:19.614Z",
   "counts": {
-    "total": 757,
-    "tier_a": 247,
+    "total": 758,
+    "tier_a": 248,
     "tier_b": 258,
     "pending": 252
   },
@@ -460,6 +460,85 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-15",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": 1223170290,
+      "slug": "nexu-io--open-design",
+      "kind": "mcp-server",
+      "repo": {
+        "full_name": "nexu-io/open-design",
+        "html_url": "https://github.com/nexu-io/open-design",
+        "homepage": "https://open-design.ai",
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "size_kb": 3665776
+      },
+      "metrics": {
+        "stars": 112601,
+        "forks": 12631,
+        "open_issues": 1640,
+        "created_at": "2026-04-28T04:25:20Z",
+        "pushed_at": "2026-12-17T18:03:53Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 88,
+        "tier": "A",
+        "reasons": [
+          "readme",
+          "active",
+          "substance",
+          "config"
+        ]
+      },
+      "category": "media",
+      "tags": [
+        "agent-skills",
+        "ai-design",
+        "byok",
+        "claude-code-for-design",
+        "claude-design",
+        "codex-design",
+        "cursor-design",
+        "deepseek"
+      ],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "vscode",
+        "cline",
+        "cli"
+      ],
+      "transport": [
+        "stdio",
+        "sse"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": true,
+        "network_access": true,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [
+          {
+            "label": "docker",
+            "cmd": "docker compose up -d"
+          },
+          {
+            "label": "claude",
+            "cmd": "claude mcp add-json"
+          }
+        ],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-17",
       "last_seen": "2026-12-17"
     },
     {
@@ -2520,7 +2599,7 @@
       },
       "gate": {
         "passed": true,
-        "score": 75,
+        "score": 74,
         "tier": "A",
         "reasons": [
           "readme",
@@ -24019,7 +24098,7 @@
       },
       "gate": {
         "passed": true,
-        "score": 72,
+        "score": 71,
         "tier": "B",
         "reasons": [
           "readme",
@@ -29912,7 +29991,7 @@
       },
       "gate": {
         "passed": true,
-        "score": 73,
+        "score": 72,
         "tier": "B",
         "reasons": [
           "readme",
@@ -47406,7 +47485,7 @@
       },
       "gate": {
         "passed": true,
-        "score": 64,
+        "score": 63,
         "tier": "B",
         "reasons": [
           "readme",

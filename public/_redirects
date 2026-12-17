@@ -69,6 +69,16 @@
 /ko/t/*  /ko/all/  301
 
 # Retired /skills/ routes -> corresponding /{lang}/all/
+# 精准映射必须排在下面 /skills/* 通配之前（Cloudflare Pages 自上而下首个命中生效）：
+# /skills/open-design 旧页曾排名第 1，精准承接权重到对应项目页 /p/nexu-io--open-design/。
+/skills/open-design        /p/nexu-io--open-design/     301
+/skills/open-design/       /p/nexu-io--open-design/     301
+/en/skills/open-design     /en/p/nexu-io--open-design/  301
+/en/skills/open-design/    /en/p/nexu-io--open-design/  301
+/ja/skills/open-design     /ja/p/nexu-io--open-design/  301
+/ja/skills/open-design/    /ja/p/nexu-io--open-design/  301
+/ko/skills/open-design     /ko/p/nexu-io--open-design/  301
+/ko/skills/open-design/    /ko/p/nexu-io--open-design/  301
 /skills     /all/     301
 /skills/*   /all/     301
 /en/skills  /en/all/  301

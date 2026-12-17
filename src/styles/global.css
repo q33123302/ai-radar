@@ -1213,6 +1213,32 @@ table.bench td.num { font-variant-numeric: tabular-nums; }
   line-height: 1.7;
   color: #5c5268;
 }
+
+/*
+ * 聚合页 FAQ（/for/* /builder/ /convert/ /token/）：明文展开，不再用 <details> 折叠。
+ * 排版对齐审计页 FAQ：问句 700 深色，答案 muted；不引入新色板。
+ */
+.faq-block .faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.faq-block .faq-item {
+  margin: 0;
+}
+.faq-block .faq-item h3 {
+  font-size: 0.95rem;
+  font-weight: 750;
+  color: #3A3055;
+  margin: 0 0 4px;
+  line-height: 1.45;
+}
+.faq-block .faq-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #5c5268;
+}
 @media (max-width: 640px) {
   .answer-block {
     padding: 14px 16px;
