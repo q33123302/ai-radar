@@ -76,6 +76,17 @@ const TARGETS = [
   'angusdevgo/Seep-Reverse-Lab',
   // 2026-12-18：/skills/open-design 精准 301 的承接项目（原 /skills 旧页曾排名第 1）
   'nexu-io/open-design',
+  // 2026-12-18 今日热榜（Hermes 15:45 选品；bla 已在库，补实测）
+  'xikhar/papercraft',
+  'ibelick/skills',
+  'xikhar/pixelcore',
+  'mikutyan4/P-Accept',
+  // 2026-12-18 候选池补充（Hermes 同日核验过的 MCP 候选）
+  'Belluxx/sharp-search',
+  'anomalyco/baku',
+  'hejingzhouai/geminidock',
+  'StanislavV01/pdfctx',
+  'HyunSeob/droidpod',
 ];
 
 function normalizeRepo(r) {

@@ -1,0 +1,288 @@
+{
+  "slug": "stanislavv01--pdfctx",
+  "repo": "StanislavV01/pdfctx",
+  "first_probed_at": "2026-12-18T08:05:04.713Z",
+  "probed_at": "2026-12-18T08:05:04.713Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 1124,
+  "real_tool_count": 11,
+  "real_tool_names": [
+    "list_documents",
+    "find_documents",
+    "outline",
+    "read_section",
+    "search",
+    "get_table",
+    "extract_metrics",
+    "cite",
+    "context_pack",
+    "plan_read",
+    "read_chunk"
+  ],
+  "real_tool_details": [
+    {
+      "name": "list_documents",
+      "description": "List every indexed document with its id, title, page count and status (ok, no_text, encrypted, failed). Start here when you do not know which documents exist.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 108
+    },
+    {
+      "name": "find_documents",
+      "description": "Which documents a question is about, ranked from their title, file name, cover page and the years they cover. Use it first when there are many similar documents (reports of several companies or years), then pass the right doc_ids to search, outline or context_pack.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "k",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 158
+    },
+    {
+      "name": "outline",
+      "description": "Section tree (table of contents) of one document: section ids, titles, levels and pages. Use it to decide which section to read with read_section.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "doc_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "max_depth",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 136
+    },
+    {
+      "name": "read_section",
+      "description": "Read a whole section (including its sub-sections) in document order, up to max_tokens. If 'truncated' is true, the section continues after 'next_block_id'.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "section_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "max_tokens",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 146
+    },
+    {
+      "name": "search",
+      "description": "Find the most relevant blocks for a query: paragraphs, tables, or single table rows rendered with their column headers. Each result has page, bbox and section path. Up to `expand_pages` result pages also come with their whole text (page_text), the statement a line-item question asks about first, so a balance sheet or a list is read complete. Restrict to documents with doc_ids.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "doc_ids",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "k",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expand_pages",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 234
+    },
+    {
+      "name": "get_table",
+      "description": "A full table by its block id, as markdown or csv, with its caption and the sentence before it. Use this before quoting numbers.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "table_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 133
+    },
+    {
+      "name": "extract_metrics",
+      "description": "Financial metrics read from the filings' tables: one value per document, metric and year, each with its page, bbox, row label and the cell as printed. Known names: revenue, gross_profit, operating_income, net_income, eps_diluted, rnd, sga, depreciation_amortization, operating_cash_flow, capex, free_cash_flow, cash, total_assets, total_liabilities, long_term_debt, dividends_paid. Any other string i",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "metrics",
+          "type": "array",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "years",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "doc_ids",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 275
+    },
+    {
+      "name": "cite",
+      "description": "Exact citation for a block: document, file, page, bounding box (points, top-left origin; zero for formats without layout: Word, HTML, Markdown), section path and the verbatim text. Use it to give the user a verifiable source.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "block_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 141
+    },
+    {
+      "name": "context_pack",
+      "description": "The best evidence for a query within a token budget: matching rows with their headers, paragraphs and short neighbours, deduplicated, in document order and grouped by section. One call, ready to read.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "budget_tokens",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "doc_ids",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 181
+    },
+    {
+      "name": "plan_read",
+      "description": "Plan reading a whole document: section-aligned chunks of at most chunk_tokens, with pages, section titles and, when a question is given, relevance from 0 to 1. Use it for questions that need the whole document; then read every chunk with read_chunk, or give chunks to sub-agents.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "doc_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "question",
+          "type": "anyOf",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "chunk_tokens",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 196
+    },
+    {
+      "name": "read_chunk",
+      "description": "Read one chunk from plan_read: every block in order with block ids, pages and tables.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "chunk_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 108
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 7721,
+  "exact_tokens": 1818,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1818,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uvx pdfctx serve /tmp/pdftest  [cloud, uv 0.12.23]",
+  "error": null,
+  "stderr": "",
+  "notes": "PDF / Word / PPT / HTML 文档检索 MCP（Agent 文档 RAG）：把目录索引后提供 list_documents、find_documents、search、outline、get_table、cite、context_pack 等 11 个工具。实测 11 工具 / 1,818 token / 7.7KB schema / 1.1s。启动：uvx pdfctx serve <dir>（首次 uvx 拉包后正常）。",
+  "notes_en": "Document retrieval MCP for PDF / Word / PPT / HTML (agentic doc RAG): index a folder and expose 11 tools (list_documents, find_documents, search, outline, get_table, cite, context_pack, ...). Measured 11 tools / 1,818 tokens / 7.7 KB schema / 1.1 s. Run: uvx pdfctx serve <dir>.",
+  "history": [
+    {
+      "probed_at": "2026-12-18T08:05:04.713Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1124,
+      "real_tool_count": 11,
+      "schema_bytes": 7721,
+      "exact_tokens": 1818,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1818,
+      "error": null
+    }
+  ]
+}

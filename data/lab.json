@@ -1,20 +1,14 @@
 {
-  "generated_at": "2026-12-17T05:31:09.547Z",
+  "generated_at": "2026-12-18T08:05:04.880Z",
   "summary": {
-    "total": 66,
-    "ok": 65,
+    "total": 68,
+    "ok": 67,
     "failed": 1,
-    "exact": 65
+    "exact": 67
   },
   "todayProbed": [
-    "morluto--rea",
-    "sai2fast--zword",
-    "zhizhuodemao--js-reverse-mcp",
-    "minglink--dsh-infinite-gen-5",
-    "angusdevgo--seep-reverse-lab",
-    "lymvista--deskdive",
-    "vmoranv--jshookmcp",
-    "qwinkletee--fastsh"
+    "qybaihe--bla",
+    "stanislavv01--pdfctx"
   ],
   "changes": [],
   "samples": [
@@ -46534,6 +46528,1424 @@
       "notes_en": "53 tools at 13,324 tokens (251 each) across 9 groups: MCP core, public tunnel, multi-agent, CUA desktop bridge, DevTools, Python, ripgrep, vision proxy, Cocos. The design is one local kernel serving many cloud clients (Gemini / Muse / Claude / ChatGPT) at once. Cold start 2,581ms."
     },
     {
+      "slug": "qybaihe--bla",
+      "repo": "qybaihe/bla",
+      "first_probed_at": "2026-12-18T07:55:32.505Z",
+      "probed_at": "2026-12-18T07:55:32.505Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 160,
+      "real_tool_count": 31,
+      "real_tool_names": [
+        "bla_harden",
+        "bla_discover",
+        "bla_defend",
+        "bla_audit",
+        "bla_protect",
+        "bla_verify",
+        "bla_benchmark",
+        "bla_emit_headers",
+        "bla_doctor",
+        "bla_inspect_release",
+        "bla_init",
+        "bla_weave_plan",
+        "bla_verify_weave",
+        "bla_lint",
+        "bla_lint_lanes",
+        "bla_lint_seal",
+        "bla_lint_wasm_params",
+        "bla_lint_panel_derive",
+        "bla_lint_js_aes_unwrap",
+        "bla_lint_js_wasm_hydrate_dump",
+        "bla_lint_wasm_xor_mask_sidecar",
+        "bla_lint_wasm_seal_xor_known_plaintext",
+        "bla_lint_integrity_coverage",
+        "bla_run_lookup",
+        "bla_rea_drift",
+        "bla_polymorph_report",
+        "bla_encrypt_strings",
+        "bla_lint_plaintext_secrets",
+        "bla_bind_scope",
+        "bla_lint_bind_scope",
+        "bla_redteam_report"
+      ],
+      "real_tool_details": [
+        {
+          "name": "bla_harden",
+          "description": "Counter-REA project hardening engine (Stage 3 of the 4-Stage Agent-First Closed Loop). IMPORTANT FOR HOST AGENTS: When source code is present, YOU (the Host Agent) are the primary hardening engine — before calling bla_harden, run (1) bla_lint + bla_weave_plan to obtain surgicalWorkorder & crownJewelCandidates, (2) edit source files to eliminate single-point boolean gates and weave shared-state sha",
+          "propCount": 33,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "directory",
+              "type": "string",
+              "required": false,
+              "desc": "Project or build directory to harden (default: current working directory)"
+            },
+            {
+              "name": "intensity",
+              "type": "string",
+              "required": false,
+              "desc": "Protection intensity preset (default: bankrupt)"
+            },
+            {
+              "name": "emit_manifest",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in: emit a .bla-manifest.json attestation per artifact (unsigned unless sign_manifest is true). Default false."
+            },
+            {
+              "name": "sign_manifest",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in: ed25519-sign each emitted manifest (implies emit_manifest). Requires manifest_key_path. Default false."
+            },
+            {
+              "name": "manifest_key_path",
+              "type": "string",
+              "required": false,
+              "desc": "Path to an ed25519 private key PEM file used when sign_manifest is true."
+            },
+            {
+              "name": "llm_directives",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in risky LLM directive layers (fake COPPA/medical notices, dual-use imitation, AI chat markers). Default false."
+            },
+            {
+              "name": "weave_decoys",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in weave-decoy entanglement: JS AST weave (always) + Python .py customer-def weave + .pyc co_consts TYPE_CODE weave."
+            },
+            {
+              "name": "self_seal",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in self-seal / sibling-module integrity binding for JS/Node targets (issue #40.5). Injects a self-integrity preamble"
+            },
+            {
+              "name": "self_seal_allow_inspector",
+              "type": "boolean",
+              "required": false,
+              "desc": "Development escape hatch for self_seal: skip the inspector / NODE_OPTIONS / Function#toString fingerprint so a debugger "
+            },
+            {
+              "name": "sqlite_eval_trap",
+              "type": "boolean",
+              "required": false,
+              "desc": "SQLite only, opt-in. Honey-table columns call a function no stock connection has: an inspector's row read of those table"
+            },
+            {
+              "name": "sidecar_entangle",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in sidecar/entry entanglement for JS/Python/ASAR + WASM/Bun/.pyc/GGUF/Safetensors notes (issue #40). When true, hard"
+            },
+            {
+              "name": "require_agent_weave",
+              "type": "boolean",
+              "required": false,
+              "desc": "Agent-First Closed-Loop gate: when true, refuses mechanical hardening until the crown-jewel source files — the ones hold"
+            },
+            {
+              "name": "wasm_preserve_exports",
+              "type": "array",
+              "required": false,
+              "desc": "WASM export names to keep as the public ABI. At maximum/bankrupt every other export is renamed by default — pass explici"
+            },
+            {
+              "name": "allow_lane_independent",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow harden/defend/protect of JS/TS that looks lane-independent (per-byte oracles). Default false — refuse (issue #40.1"
+            },
+            {
+              "name": "allow_plaintext_seal",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite plaintext or reversible seal/entitlement JSON sidecars. Default false — refuse (re"
+            },
+            {
+              "name": "allow_wasm_clear_params",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite clear WASM param/cipher ASCII carriers (R3PARM/R3CIPH/R2SEAL-class). Default false"
+            },
+            {
+              "name": "allow_stable_panel_derive",
+              "type": "boolean",
+              "required": false,
+              "desc": "Keep stable __vaultPanelDerive_* / deriveLocal ABI (skip rewrite). Default false — maximum/bankrupt rewrite to seed-stab"
+            },
+            {
+              "name": "allow_js_aes_unwrap",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite JS AES wrap-key + create*iv + fixed sealed-hdr unwrap footguns. Default false — re"
+            },
+            {
+              "name": "allow_panel_offline_oracle",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite deriveLocal + plaintext panelTokenSha256 offline-oracle packaging. Default false —"
+            },
+            {
+              "name": "allow_js_wasm_hydrate_dump",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite JS←WASM hydrate memory dumps of salt/rounds/cipher. Default false — refuse (red-bl"
+            },
+            {
+              "name": "allow_wasm_xor_mask_sidecar",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite WASM data-section XOR-mask-beside-blob entitlement packs. Default false — refuse ("
+            },
+            {
+              "name": "allow_wasm_seal_xor_known_plaintext",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite WASM seal.revision XOR known-plaintext entitlement packs. Default false — refuse ("
+            },
+            {
+              "name": "allow_release_hygiene_leak",
+              "type": "boolean",
+              "required": false,
+              "desc": "Lab escape: allow bankrupt/maximum harden despite leaked SOLUTION/writeup notes, populated .env secrets, SSH/PEM private"
+            },
+            {
+              "name": "seed",
+              "type": "string",
+              "required": false,
+              "desc": "Optional deterministic seed; when omitted, BLA uses/persists a per-project random seed in .blarc"
+            },
+            {
+              "name": "dry_run",
+              "type": "boolean",
+              "required": false,
+              "desc": "Preview only: return discovered targets, planned output paths, wouldOverwrite and truncation without writing a single by"
+            },
+            {
+              "name": "max_artifacts",
+              "type": "number",
+              "required": false,
+              "desc": "Optional cap on discovered artifacts (default 64); the report sets truncated=true when more exist."
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "required": false,
+              "desc": "Optional discovery offset for paging: pass the nextOffset a truncated report returned. Default 0. Pairs with max_artifac"
+            },
+            {
+              "name": "confirm_overwrite",
+              "type": "boolean",
+              "required": false,
+              "desc": "Explicit write-confirmation boundary. Required (true) when this call would overwrite an existing output file; without it"
+            },
+            {
+              "name": "output_directory",
+              "type": "string",
+              "required": false,
+              "desc": "Optional root directory for hardened outputs (same as CLI `harden -o`). Default: <directory>/.bla-hardened."
+            },
+            {
+              "name": "exclude",
+              "type": "array",
+              "required": false,
+              "desc": "Project-relative paths or globs to leave out — for the one file that breaks or slows the program when hardened, so every"
+            },
+            {
+              "name": "apply",
+              "type": "boolean",
+              "required": false,
+              "desc": "Ship it: after hardening, overwrite the build output with the hardened files so the tree that gets packaged is the prote"
+            },
+            {
+              "name": "restore",
+              "type": "boolean",
+              "required": false,
+              "desc": "Undo a previous apply: put the original build output back and harden nothing (CLI --restore). Files that changed since t"
+            },
+            {
+              "name": "clear_stale_lock",
+              "type": "boolean",
+              "required": false,
+              "desc": "Apply/restore only: remove a transaction lock left by an exited BLA process when its recorded PID is no longer running. "
+            }
+          ],
+          "tokens": 2189
+        },
+        {
+          "name": "bla_discover",
+          "description": "Read-only inventory of protectable artifacts under a project/build directory using the exact discovery bla_harden uses (format per file, truncated flag when the cap is hit). For 64+ trees: pass offset from a prior nextOffset to page without losing the tail. Writes nothing. Use it to scope work before bla_harden / bla_defend.",
+          "propCount": 5,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "directory",
+              "type": "string",
+              "required": false,
+              "desc": "Project or build directory to inventory (default: current working directory)"
+            },
+            {
+              "name": "max_artifacts",
+              "type": "number",
+              "required": false,
+              "desc": "Optional page size / cap (default 64); truncated=true when more exist beyond this page."
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "required": false,
+              "desc": "Zero-based offset into the stable discovery order (use prior nextOffset to page). Default 0."
+            },
+            {
+              "name": "exclude",
+              "type": "array",
+              "required": false,
+              "desc": "Project-relative paths or globs to leave out, with the same syntax as bla_harden's exclude. Matching files are listed in"
+            },
+            {
+              "name": "formats",
+              "type": "array",
+              "required": false,
+              "desc": "Optional protectable-format filter. When present, discovery and pagination include only these formats."
+            }
+          ],
+          "tokens": 398
+        },
+        {
+          "name": "bla_defend",
+          "description": "One-click Counter-REA full defense hardening pipeline. Runs release source-map exposure inspection, multi-vector REA vulnerability audit, Resource-Exhaustion + Model-Misjudgment shield injection (default: bankrupt preset), and mathematical invariant verification in a single call.",
+          "propCount": 27,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "input_path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the artifact or directory to harden against REA"
+            },
+            {
+              "name": "output_path",
+              "type": "string",
+              "required": false,
+              "desc": "Optional output path for the hardened artifact"
+            },
+            {
+              "name": "intensity",
+              "type": "string",
+              "required": false,
+              "desc": "Protection intensity preset (default: bankrupt)"
+            },
+            {
+              "name": "emit_manifest",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in: emit a .bla-manifest.json attestation next to the hardened artifact (unsigned unless sign_manifest is true). Def"
+            },
+            {
+              "name": "sign_manifest",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in: ed25519-sign the emitted manifest (implies emit_manifest). Requires manifest_key_path. Default false."
+            },
+            {
+              "name": "manifest_key_path",
+              "type": "string",
+              "required": false,
+              "desc": "Path to an ed25519 private key PEM file used when sign_manifest is true."
+            },
+            {
+              "name": "llm_directives",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in risky LLM directive layers (fake COPPA/medical notices, dual-use imitation, AI chat markers). Default false."
+            },
+            {
+              "name": "weave_decoys",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in weave-decoy entanglement (shared-state / entry-reachable decoys into customer paths; not dismissible noise). Pyth"
+            },
+            {
+              "name": "self_seal",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in self-seal / sibling-module integrity binding for JS/Node targets (issue #40.5). Injects a self-integrity preamble"
+            },
+            {
+              "name": "self_seal_allow_inspector",
+              "type": "boolean",
+              "required": false,
+              "desc": "Development escape hatch for self_seal: skip the inspector / NODE_OPTIONS / Function#toString fingerprint so a debugger "
+            },
+            {
+              "name": "sqlite_eval_trap",
+              "type": "boolean",
+              "required": false,
+              "desc": "SQLite only, opt-in. Honey-table columns call a function no stock connection has: an inspector's row read of those table"
+            },
+            {
+              "name": "sidecar_entangle",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in sidecar/entry entanglement for JS/Python/ASAR + WASM/Bun/.pyc/GGUF/Safetensors notes (issue #40). When true, hard"
+            },
+            {
+              "name": "require_agent_weave",
+              "type": "boolean",
+              "required": false,
+              "desc": "Agent-First Closed-Loop gate: when true, refuses mechanical defense if the target source file has not yet passed Host-Ag"
+            },
+            {
+              "name": "wasm_preserve_exports",
+              "type": "array",
+              "required": false,
+              "desc": "WASM export names to keep as the public ABI. At maximum/bankrupt every other export is renamed by default — pass explici"
+            },
+            {
+              "name": "allow_lane_independent",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow harden/defend/protect of JS/TS that looks lane-independent (per-byte oracles). Default false — refuse (issue #40.1"
+            },
+            {
+              "name": "allow_plaintext_seal",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite plaintext or reversible seal/entitlement JSON sidecars. Default false — refuse (re"
+            },
+            {
+              "name": "allow_wasm_clear_params",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite clear WASM param/cipher ASCII carriers (R3PARM/R3CIPH/R2SEAL-class). Default false"
+            },
+            {
+              "name": "allow_stable_panel_derive",
+              "type": "boolean",
+              "required": false,
+              "desc": "Keep stable __vaultPanelDerive_* / deriveLocal ABI (skip rewrite). Default false — maximum/bankrupt rewrite to seed-stab"
+            },
+            {
+              "name": "allow_js_aes_unwrap",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite JS AES wrap-key + create*iv + fixed sealed-hdr unwrap footguns. Default false — re"
+            },
+            {
+              "name": "allow_panel_offline_oracle",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite deriveLocal + plaintext panelTokenSha256 offline-oracle packaging. Default false —"
+            },
+            {
+              "name": "allow_js_wasm_hydrate_dump",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite JS←WASM hydrate memory dumps of salt/rounds/cipher. Default false — refuse (red-bl"
+            },
+            {
+              "name": "allow_wasm_xor_mask_sidecar",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite WASM data-section XOR-mask-beside-blob entitlement packs. Default false — refuse ("
+            },
+            {
+              "name": "allow_wasm_seal_xor_known_plaintext",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite WASM seal.revision XOR known-plaintext entitlement packs. Default false — refuse ("
+            },
+            {
+              "name": "allow_release_hygiene_leak",
+              "type": "boolean",
+              "required": false,
+              "desc": "Lab escape: allow bankrupt/maximum defend despite leaked SOLUTION/writeup notes, populated .env secrets, SSH/PEM private"
+            },
+            {
+              "name": "seed",
+              "type": "string",
+              "required": false,
+              "desc": "Optional deterministic seed; when omitted, BLA uses/persists a per-project random seed in .blarc"
+            },
+            {
+              "name": "in_place",
+              "type": "boolean",
+              "required": false,
+              "desc": "Overwrite the input path in place (same as CLI --in-place). When the planned output already exists — including the input"
+            },
+            {
+              "name": "confirm_overwrite",
+              "type": "boolean",
+              "required": false,
+              "desc": "Explicit write-confirmation boundary. Required (true) when this call would overwrite an existing output file; without it"
+            }
+          ],
+          "tokens": 1562
+        },
+        {
+          "name": "bla_audit",
+          "description": "Pre-flight REA exposure and vulnerability audit. Simulates REA static/semantic passes on a target file or directory (JS/TS, Electron .asar, WASM, Python .py/.pyc, Native ELF/Mach-O/PE, ZIP/APK) and estimates attacker Claude/GPT token and dollar cost.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the artifact or directory to audit"
+            }
+          ],
+          "tokens": 138
+        },
+        {
+          "name": "bla_protect",
+          "description": "Injects BLA's multi-layer adversarial defense shield (Algorithmic Tarpit, REA Semantic Budget Breakers, Electron IPC Ambiguity, Honey Source Maps, and Architectural Chaff) into a target artifact.",
+          "propCount": 24,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "input_path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the input artifact or directory"
+            },
+            {
+              "name": "output_path",
+              "type": "string",
+              "required": false,
+              "desc": "Optional output path for the protected artifact"
+            },
+            {
+              "name": "intensity",
+              "type": "string",
+              "required": false,
+              "desc": "Protection intensity preset (default: balanced)"
+            },
+            {
+              "name": "weave_decoys",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in weave-decoy entanglement (shared-state / entry-reachable decoys into customer paths; not dismissible noise). Pyth"
+            },
+            {
+              "name": "self_seal",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in self-seal / sibling-module integrity binding for JS/Node targets (issue #40.5). Injects a self-integrity preamble"
+            },
+            {
+              "name": "self_seal_allow_inspector",
+              "type": "boolean",
+              "required": false,
+              "desc": "Development escape hatch for self_seal: skip the inspector / NODE_OPTIONS / Function#toString fingerprint so a debugger "
+            },
+            {
+              "name": "sqlite_eval_trap",
+              "type": "boolean",
+              "required": false,
+              "desc": "SQLite only, opt-in. Honey-table columns call a function no stock connection has: an inspector's row read of those table"
+            },
+            {
+              "name": "sidecar_entangle",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in sidecar/entry entanglement for JS/Python/ASAR + WASM/Bun/.pyc/GGUF/Safetensors notes (issue #40). When true, hard"
+            },
+            {
+              "name": "wasm_preserve_exports",
+              "type": "array",
+              "required": false,
+              "desc": "WASM export names to keep as the public ABI. At maximum/bankrupt every other export is renamed by default — pass explici"
+            },
+            {
+              "name": "allow_lane_independent",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow harden/defend/protect of JS/TS that looks lane-independent (per-byte oracles). Default false — refuse (issue #40.1"
+            },
+            {
+              "name": "allow_plaintext_seal",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite plaintext or reversible seal/entitlement JSON sidecars. Default false — refuse (re"
+            },
+            {
+              "name": "allow_wasm_clear_params",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite clear WASM param/cipher ASCII carriers (R3PARM/R3CIPH/R2SEAL-class). Default false"
+            },
+            {
+              "name": "allow_stable_panel_derive",
+              "type": "boolean",
+              "required": false,
+              "desc": "Keep stable __vaultPanelDerive_* / deriveLocal ABI (skip rewrite). Default false — maximum/bankrupt rewrite to seed-stab"
+            },
+            {
+              "name": "allow_js_aes_unwrap",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite JS AES wrap-key + create*iv + fixed sealed-hdr unwrap footguns. Default false — re"
+            },
+            {
+              "name": "allow_panel_offline_oracle",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite deriveLocal + plaintext panelTokenSha256 offline-oracle packaging. Default false —"
+            },
+            {
+              "name": "allow_js_wasm_hydrate_dump",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite JS←WASM hydrate memory dumps of salt/rounds/cipher. Default false — refuse (red-bl"
+            },
+            {
+              "name": "allow_wasm_xor_mask_sidecar",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite WASM data-section XOR-mask-beside-blob entitlement packs. Default false — refuse ("
+            },
+            {
+              "name": "allow_wasm_seal_xor_known_plaintext",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow bankrupt harden/protect despite WASM seal.revision XOR known-plaintext entitlement packs. Default false — refuse ("
+            },
+            {
+              "name": "allow_release_hygiene_leak",
+              "type": "boolean",
+              "required": false,
+              "desc": "Lab escape: allow bankrupt/maximum harden despite leaked SOLUTION/writeup notes, populated .env secrets, SSH/PEM private"
+            },
+            {
+              "name": "seed",
+              "type": "string",
+              "required": false,
+              "desc": "Optional deterministic seed; when omitted, BLA mints an ephemeral random seed (prefer project .blarc via CLI)"
+            },
+            {
+              "name": "llm_directives",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in risky LLM directive layers. Default false."
+            },
+            {
+              "name": "in_place",
+              "type": "boolean",
+              "required": false,
+              "desc": "Overwrite the input path in place (same as CLI --in-place). When the planned output already exists — including the input"
+            },
+            {
+              "name": "honey_source_maps",
+              "type": "boolean",
+              "required": false,
+              "desc": "Emit honey/decoy source maps with the shield (same as CLI default; pass false for --no-honey-maps). Default true."
+            },
+            {
+              "name": "confirm_overwrite",
+              "type": "boolean",
+              "required": false,
+              "desc": "Explicit write-confirmation boundary. Required (true) when this call would overwrite an existing output file; without it"
+            }
+          ],
+          "tokens": 1429
+        },
+        {
+          "name": "bla_verify",
+          "description": "Verifies a BLA-protected artifact against REA's static/semantic resource limits, call-graph tarpit expansion, and token bankruptcy amplification. Pass protection-side honesty metadata (self_seal_enabled / sidecar_entangle_enabled / wasm_export_rename_applied) so defenseScore soft-caps reflect what actually ran — same fields defend/harden already forward from ProtectionResult. Optional run_id / sum",
+          "propCount": 11,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "target_path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the protected artifact to verify"
+            },
+            {
+              "name": "original_path",
+              "type": "string",
+              "required": false,
+              "desc": "Optional path to the unprotected original for amplification comparison"
+            },
+            {
+              "name": "self_seal_enabled",
+              "type": "boolean",
+              "required": false,
+              "desc": "Honesty metadata: true when protect/defend ran with self-seal. Omitting it soft-caps JS-like scores with self-seal-not-e"
+            },
+            {
+              "name": "sidecar_entangle_enabled",
+              "type": "boolean",
+              "required": false,
+              "desc": "Honesty metadata: true when protect/defend/harden ran with sidecarEntangle. Omitting it soft-caps formats that support s"
+            },
+            {
+              "name": "wasm_export_rename_applied",
+              "type": "boolean",
+              "required": false,
+              "desc": "Honesty metadata: true when WASM export rename actually rewrote non-ABI exports. Omitting it soft-caps WASM scores with "
+            },
+            {
+              "name": "numeric_template_leak_known",
+              "type": "boolean",
+              "required": false,
+              "desc": "Honesty metadata: true when known BLA-injected numeric template golden constants still leak (issue #40.6)."
+            },
+            {
+              "name": "summary_path",
+              "type": "string",
+              "required": false,
+              "desc": "Optional path to bla-harden-summary.json (or its output directory) to correlate this verify with a prior harden run (uns"
+            },
+            {
+              "name": "run_id",
+              "type": "string",
+              "required": false,
+              "desc": "Optional harden run_id; when paired with summary_path, must match the summary or the tool errors."
+            },
+            {
+              "name": "manifest_path",
+              "type": "string",
+              "required": false,
+              "desc": "Optional path to a .bla-manifest.json attestation file to cryptographically verify alongside the artifact."
+            },
+            {
+              "name": "public_key_path",
+              "type": "string",
+              "required": false,
+              "desc": "Optional path to a pinned Ed25519 public key PEM file used when verifying manifest_path."
+            },
+            {
+              "name": "require_pinned_key",
+              "type": "boolean",
+              "required": false,
+              "desc": "When true with manifest_path, fails verification unless a pinned public_key_path is supplied and matches."
+            }
+          ],
+          "tokens": 557
+        },
+        {
+          "name": "bla_benchmark",
+          "description": "Runs the Counter-REA Showcase Benchmark suite and returns Before vs. After metrics.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 68
+        },
+        {
+          "name": "bla_emit_headers",
+          "description": "Emits compile-time native defense headers for C/C++ (bla_shield.h), Rust (bla_shield.rs), or Go (bla_shield.go) to defeat Ghidra/Hopper/IDA and REA native binary analyzers.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "language",
+              "type": "string",
+              "required": true,
+              "desc": "Target native language (c, rust, or go)"
+            },
+            {
+              "name": "intensity",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 155
+        },
+        {
+          "name": "bla_doctor",
+          "description": "Checks readiness of all BLA protection engines and agent MCP registrations: which clients have the server registered, whether each pins this release (versionSkew), and what to run to repair them (nextSteps). Also reads the project's own MCP configs (.mcp.json, .cursor/mcp.json, .vscode/mcp.json, …) into projectRegistrations. Clients that are not installed are only named in clientsNotDetected.",
+          "propCount": 3,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "home_dir",
+              "type": "string",
+              "required": false,
+              "desc": "Optional home directory path to inspect"
+            },
+            {
+              "name": "directory",
+              "type": "string",
+              "required": false,
+              "desc": "Project whose own MCP config files are checked for a BLA entry (default: the server's working directory)."
+            },
+            {
+              "name": "verify_handshake",
+              "type": "boolean",
+              "required": false,
+              "desc": "Self-test the installed BLA CLI with an MCP initialize request. Registration launchers are inspected from disk."
+            }
+          ],
+          "tokens": 218
+        },
+        {
+          "name": "bla_inspect_release",
+          "description": "Read-only local source-map and symbol exposure scan for build directories and release artifacts.",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the build directory or artifact to inspect"
+            },
+            {
+              "name": "max_files",
+              "type": "number",
+              "required": false,
+              "desc": "Optional maximum number of files to scan"
+            },
+            {
+              "name": "max_total_bytes",
+              "type": "number",
+              "required": false,
+              "desc": "Optional maximum total bytes to scan"
+            }
+          ],
+          "tokens": 135
+        },
+        {
+          "name": "bla_init",
+          "description": "Creates a starter bla.config.json in a project directory for zero-argument `bla defend` workflows.",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "directory",
+              "type": "string",
+              "required": true,
+              "desc": "Target project directory (pass '.' explicitly for current directory)"
+            },
+            {
+              "name": "overwrite",
+              "type": "boolean",
+              "required": false,
+              "desc": "Overwrite an existing bla.config.json if present"
+            },
+            {
+              "name": "confirm_overwrite",
+              "type": "boolean",
+              "required": false,
+              "desc": "Explicit write-confirmation boundary. Required (true) when this call would create or replace an existing bla.config.json"
+            }
+          ],
+          "tokens": 166
+        },
+        {
+          "name": "bla_weave_plan",
+          "description": "Read-only weave-decoy planner: analyze a project or artifact, return bla-weave-plan/v1 JSON (principles, forbidden patterns, checklist, per-file maturity, plus AST surgicalWorkorder with entryFunctions, sharedStateSlots, branchCandidates, and agentRewriteRecipe). Defensive only — no crack/RE steps. Prefer before Agent source surgery and bla_harden with weave_decoys:true.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Project directory or single artifact to analyze"
+            },
+            {
+              "name": "max_targets",
+              "type": "number",
+              "required": false,
+              "desc": "Optional cap on files to classify (default 48)"
+            }
+          ],
+          "tokens": 178
+        },
+        {
+          "name": "bla_verify_weave",
+          "description": "Read-only structural weave verifier (bla-weave-verify/v1): validates Agent-authored source weave edits and hardened outputs against all 7 WEAVE_ACCEPTANCE_TESTS (no forbidden banners, mixed mundane/security stems, shared-state mutation across functions, customer entry call-graph reachability, opaque-true entanglement, filter resistance, and crown-jewel entanglement). For a directory, overallPassed",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the source file, artifact, or directory to verify"
+            },
+            {
+              "name": "max_targets",
+              "type": "number",
+              "required": false,
+              "desc": "Optional cap on files to verify (default 48)"
+            },
+            {
+              "name": "scope",
+              "type": "string",
+              "required": false,
+              "desc": "Which files decide overallPassed for a directory. 'auto' (default): only crown-jewel files — those holding gate / auth /"
+            },
+            {
+              "name": "verbose",
+              "type": "boolean",
+              "required": false,
+              "desc": "Include the full per-check reports of advisory files too (default false: advisory files are only listed by path in advis"
+            }
+          ],
+          "tokens": 382
+        },
+        {
+          "name": "bla_lint",
+          "description": "DEFAULT packaging-footgun gate scan for a project directory (or file). Runs every R1–R7 bankrupt refuse lint plus lane-independence and panel-derive discovery in one call — same engines as the individual bla_lint_* tools / `bla lint`. Returns bla-packaging-gates/v1 with findings, blocking, and honestyNote. Writes nothing. Prefer this over calling the individual `bla_lint_*` tools when reviewing an",
+          "propCount": 17,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "directory",
+              "type": "string",
+              "required": false,
+              "desc": "Project directory or file to scan (default: cwd)"
+            },
+            {
+              "name": "intensity",
+              "type": "string",
+              "required": false,
+              "desc": "Intensity used to decide refuse (default: bankrupt)"
+            },
+            {
+              "name": "allow_plaintext_seal",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat plaintext/reversible seal as non-blocking (lab only)"
+            },
+            {
+              "name": "allow_wasm_clear_params",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat clear WASM param carriers as non-blocking (lab only)"
+            },
+            {
+              "name": "allow_js_aes_unwrap",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat JS AES unwrap footgun as non-blocking (lab only)"
+            },
+            {
+              "name": "allow_js_wasm_hydrate_dump",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat JS←WASM hydrate dump as non-blocking (lab only)"
+            },
+            {
+              "name": "allow_wasm_xor_mask_sidecar",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat WASM XOR-mask sidecar as non-blocking (lab only)"
+            },
+            {
+              "name": "allow_wasm_seal_xor_known_plaintext",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat seal.revision XOR KP as non-blocking (lab only)"
+            },
+            {
+              "name": "allow_lane_independent",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat lane-independent gates as non-blocking (lab only)"
+            },
+            {
+              "name": "allow_stable_panel_derive",
+              "type": "boolean",
+              "required": false,
+              "desc": "Keep stable __vaultPanelDerive_* / deriveLocal ABI without rewrite warning (lab only)"
+            },
+            {
+              "name": "allow_panel_offline_oracle",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat panel offline oracle as non-blocking (lab only)"
+            },
+            {
+              "name": "allow_plaintext_string",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat cleartext sensitive literals as non-blocking (lab only)"
+            },
+            {
+              "name": "plaintext_secret_scan_all",
+              "type": "boolean",
+              "required": false,
+              "desc": "Opt-in: scan every JS/HTML/TS source for cleartext secrets, not only entitlement-shaped filenames (lint only). Default f"
+            },
+            {
+              "name": "allow_single_point_integrity",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat single-point integrity coverage as non-blocking (lab only)"
+            },
+            {
+              "name": "allow_missing_bind_runtime",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat missing/narrow bind runtime scope as non-blocking (lab only)"
+            },
+            {
+              "name": "allow_release_hygiene_leak",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat leaked SOLUTION/writeup notes, populated .env secrets, private keys, or .pdb/.dSYM/.dwp debug symbols as non-block"
+            },
+            {
+              "name": "exclude",
+              "type": "array",
+              "required": false,
+              "desc": "Project-relative paths or globs to leave out of the report and the exit decision, with the same syntax as bla_harden's e"
+            }
+          ],
+          "tokens": 700
+        },
+        {
+          "name": "bla_lint_lanes",
+          "description": "Read-only heuristic lane-independence footgun lint (same engine as CLI `bla lint-lanes`). Returns severity-error findings when gate/activation source looks like independent per-lane checks. Harden refuses such gates unless allow_lane_independent. Prefer whole-key chained mixing. Writes nothing.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to a UTF-8 source file to lint (JS/TS/Python-like)"
+            },
+            {
+              "name": "allow_lane_independent",
+              "type": "boolean",
+              "required": false,
+              "desc": "Lab escape: report findings without refusing"
+            }
+          ],
+          "tokens": 162
+        },
+        {
+          "name": "bla_lint_seal",
+          "description": "Read-only seal-commitment lint (same engine as CLI `bla lint-seal`). Flags plaintext seal/entitlement JSON sidecars and reversible public commitments (scheduleSalt+rounds+revision without a one-way algorithm). Bankrupt harden refuses error findings unless allow_plaintext_seal. Writes nothing.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to a seal.json / *.seal.json (or seal-shaped JSON) file to lint"
+            }
+          ],
+          "tokens": 147
+        },
+        {
+          "name": "bla_lint_wasm_params",
+          "description": "Read-only WASM param/cipher carrier lint (same engine as CLI `bla lint-wasm-params`). Flags clear ASCII magics such as R3PARM/R3CIPH/R2SEAL with adjacent binary blobs. Bankrupt harden refuses unless allow_wasm_clear_params. Does not encrypt WASM data sections. Writes nothing.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to a .wasm (or WASM-shaped) file to lint"
+            }
+          ],
+          "tokens": 152
+        },
+        {
+          "name": "bla_lint_panel_derive",
+          "description": "Read-only panel-derive ABI lint (same engine as CLI `bla lint-panel-derive`). Flags stable __vaultPanelDerive_* / deriveLocal, classic FNV primes, and deriveLocal+panelTokenSha256 offline-oracle packaging. Maximum/bankrupt rewrites ABI unless allow_stable_panel_derive; bankrupt refuses oracle combo unless allow_panel_offline_oracle. Writes nothing.",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to a JS/TS/HTML file to lint"
+            },
+            {
+              "name": "allow_stable_panel_derive",
+              "type": "boolean",
+              "required": false,
+              "desc": "Lab escape: allow stable __vaultPanelDerive_* / deriveLocal ABI"
+            },
+            {
+              "name": "allow_panel_offline_oracle",
+              "type": "boolean",
+              "required": false,
+              "desc": "Lab escape: allow deriveLocal + panelTokenSha256 offline oracle combo"
+            }
+          ],
+          "tokens": 217
+        },
+        {
+          "name": "bla_lint_js_aes_unwrap",
+          "description": "Read-only JS AES wrap-key unwrap lint (same engine as CLI `bla lint-js-aes-unwrap`). Flags hex/base64 wrap-key material + createDecipheriv/createCipheriv + fixed sealed hdr (e.g. d17ea004). Bankrupt harden refuses unless allow_js_aes_unwrap. Gate only — not white-box AES. Writes nothing.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to a JS/TS/HTML file to lint"
+            }
+          ],
+          "tokens": 155
+        },
+        {
+          "name": "bla_lint_js_wasm_hydrate_dump",
+          "description": "Read-only JS←WASM hydrate param-dump lint (same engine as CLI `bla lint-js-wasm-hydrate-dump`). Flags memory.buffer reads + salt/rounds/cipher layout decode after hydrate/instantiate. Bankrupt harden refuses unless allow_js_wasm_hydrate_dump. Prefer keep ARX+certify inside WASM. Writes nothing.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to a JS/TS/HTML file to lint"
+            }
+          ],
+          "tokens": 158
+        },
+        {
+          "name": "bla_lint_wasm_xor_mask_sidecar",
+          "description": "Read-only WASM XOR-mask sidecar lint (same engine as CLI `bla lint-wasm-xor-mask-sidecar`). Flags masked entitlement packs stored beside a plaintext 32-byte XOR mask in WASM data. Bankrupt harden refuses unless allow_wasm_xor_mask_sidecar. Prefer key-dependent unmask + one-way commitments. Writes nothing.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to a .wasm file to lint"
+            }
+          ],
+          "tokens": 152
+        },
+        {
+          "name": "bla_lint_wasm_seal_xor_known_plaintext",
+          "description": "Read-only WASM+seal.revision XOR known-plaintext lint (same engine as CLI `bla lint-wasm-seal-xor-known-plaintext`). Flags entitlement packs where public seal.revision sits under a repeating XOR mask in WASM data — recovers the mask with no key (red-blue round-7). Looks for sibling seal.json. Bankrupt harden refuses unless allow_wasm_seal_xor_known_plaintext. Prefer one-way mask KDFs and keep publ",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to a .wasm file (sibling seal.json used when seal_path omitted)"
+            },
+            {
+              "name": "seal_path",
+              "type": "string",
+              "required": false,
+              "desc": "Optional explicit seal.json path"
+            }
+          ],
+          "tokens": 215
+        },
+        {
+          "name": "bla_lint_integrity_coverage",
+          "description": "Read-only integrity coverage matrix lint (Direction-3). Evaluates bla-integrity-coverage/v1 JSON (path to file or directory discovering integrity-coverage.json). Refuses when full coverage / anti-single-point / hashes / connectivity fail. Hash-only — no guessing. Writes nothing.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to integrity-coverage.json or a project directory containing one"
+            },
+            {
+              "name": "allow_single_point_integrity",
+              "type": "boolean",
+              "required": false,
+              "desc": "Lab escape: report findings without bankrupt refuse semantics"
+            }
+          ],
+          "tokens": 161
+        },
+        {
+          "name": "bla_run_lookup",
+          "description": "Read-only correlation of a prior harden run: load bla-harden-summary.json by path or output directory, optionally asserting a run_id. Unsigned summaries only — never treats absence as success.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "summary_path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to bla-harden-summary.json, or the harden output directory that contains it"
+            },
+            {
+              "name": "run_id",
+              "type": "string",
+              "required": false,
+              "desc": "Optional expected run_id; mismatch or missing id is an error"
+            }
+          ],
+          "tokens": 146
+        },
+        {
+          "name": "bla_rea_drift",
+          "description": "Run the REA constant-drift harness (scripts/verify-rea-constants.mjs). This is NOT red-team evidence. Absent sibling REA → status unverified (never a silent pass).",
+          "propCount": 1,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "rea_root",
+              "type": "string",
+              "required": false,
+              "desc": "Optional path to a local REA checkout (defaults to REA_ROOT or ../rea)"
+            }
+          ],
+          "tokens": 123
+        },
+        {
+          "name": "bla_polymorph_report",
+          "description": "Compare two hardened artifact directories and report objective structural drift (export-name Jaccard, export-order Kendall-tau, byte-diff ratio, identifier overlap, aggregate driftScore). Honesty: drift ≠ cracking resistance — prove equivalence with bla_verify / REA. expect=same refuses when driftScore is not near zero; expect=different refuses when drift is too low.",
+          "propCount": 5,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "dir_a",
+              "type": "string",
+              "required": true,
+              "desc": "First artifact directory (e.g. harden output with seed A)"
+            },
+            {
+              "name": "dir_b",
+              "type": "string",
+              "required": true,
+              "desc": "Second artifact directory (e.g. harden output with seed B or a re-run of A)"
+            },
+            {
+              "name": "expect",
+              "type": "string",
+              "required": false,
+              "desc": "same → fail unless near-byte-identical; different → fail unless driftScore ≥ threshold; report (default) → metrics only"
+            },
+            {
+              "name": "same_threshold",
+              "type": "number",
+              "required": false,
+              "desc": "driftScore upper bound for expect=same (default 0.01)"
+            },
+            {
+              "name": "different_threshold",
+              "type": "number",
+              "required": false,
+              "desc": "driftScore lower bound for expect=different (default 0.25)"
+            }
+          ],
+          "tokens": 291
+        },
+        {
+          "name": "bla_encrypt_strings",
+          "description": "Encrypt sensitive string literals in panel.html / license.cjs with a seed-derived XOR keystream and inject a runtime decrypt stub. Reuses SeededPrng.derive(\"string.encrypt\") — never JS AES wrap-key (that footgun is refused by bla_lint_js_aes_unwrap). Honesty: raises static grep cost only; prove equivalence with verify / CrackMe / REA. Writes outputs (or dry_run); an in-place run refuses until conf",
+          "propCount": 6,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "File or directory containing panel.html / license.cjs"
+            },
+            {
+              "name": "seed",
+              "type": "string",
+              "required": true,
+              "desc": "Project seed for reproducible XOR keystream"
+            },
+            {
+              "name": "out_dir",
+              "type": "string",
+              "required": false,
+              "desc": "Optional output directory (default: in-place)"
+            },
+            {
+              "name": "include_urls",
+              "type": "boolean",
+              "required": false,
+              "desc": "Also encrypt http(s) URL literals (default true)"
+            },
+            {
+              "name": "dry_run",
+              "type": "boolean",
+              "required": false,
+              "desc": "Report only; write nothing"
+            },
+            {
+              "name": "confirm_overwrite",
+              "type": "boolean",
+              "required": false,
+              "desc": "Required when the run would rewrite an existing file in place. Re-run with true to confirm."
+            }
+          ],
+          "tokens": 285
+        },
+        {
+          "name": "bla_lint_plaintext_secrets",
+          "description": "Read-only lint for cleartext sensitive literals (FLAG{…}, high-entropy tokens, PEM headers, long hex/base64, derive key-name strings) in panel.html / license.cjs. Bankrupt packaging gates refuse error findings unless allow_plaintext_string. URLs are warning-class. Writes nothing.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "File or directory to scan"
+            },
+            {
+              "name": "allow_plaintext_string",
+              "type": "boolean",
+              "required": false,
+              "desc": "Treat error-class cleartext secrets as non-blocking (lab only)"
+            }
+          ],
+          "tokens": 161
+        },
+        {
+          "name": "bla_bind_scope",
+          "description": "Optional honest code-lock: write a PUBLIC bind-scope.json (domains + validity window) and inject a deterministic runtime check into license.cjs/entry. Default OFF. Never a covert backdoor — public:true is mandatory; hidden fields refuse. Host for Node comes from BLA_BIND_HOST (or location.hostname in browsers). In-place runs refuse until confirm_overwrite: true.",
+          "propCount": 8,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "directory",
+              "type": "string",
+              "required": true,
+              "desc": "Project/artifact directory containing license.cjs (or pass entry_path)"
+            },
+            {
+              "name": "domains",
+              "type": "array",
+              "required": false,
+              "desc": "Allowed hostnames or *.suffix globs (public)"
+            },
+            {
+              "name": "valid_from",
+              "type": "string",
+              "required": false,
+              "desc": "Inclusive ISO 8601 start"
+            },
+            {
+              "name": "valid_until",
+              "type": "string",
+              "required": false,
+              "desc": "Inclusive ISO 8601 end"
+            },
+            {
+              "name": "entry_path",
+              "type": "string",
+              "required": false,
+              "desc": "Optional entry JS/CJS to inject BLA_BIND_SCOPE_CHECK into"
+            },
+            {
+              "name": "out_dir",
+              "type": "string",
+              "required": false,
+              "desc": "Optional output directory (default: in-place)"
+            },
+            {
+              "name": "dry_run",
+              "type": "boolean",
+              "required": false,
+              "desc": "Report only; write nothing"
+            },
+            {
+              "name": "confirm_overwrite",
+              "type": "boolean",
+              "required": false,
+              "desc": "Required when the run would rewrite an existing entry or contract. Re-run with true to confirm."
+            }
+          ],
+          "tokens": 314
+        },
+        {
+          "name": "bla_lint_bind_scope",
+          "description": "Read-only lint for bla-bind-scope/v1. Refuses when public≠true, constraints empty, dates/domains invalid, hidden fields present, or bind-scope.json exists without BLA_BIND_SCOPE_CHECK in the entry. Writes nothing.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to bind-scope.json or a project directory"
+            },
+            {
+              "name": "allow_missing_bind_runtime",
+              "type": "boolean",
+              "required": false,
+              "desc": "Lab escape: do not refuse missing runtime check / non-public fields"
+            }
+          ],
+          "tokens": 153
+        },
+        {
+          "name": "bla_redteam_report",
+          "description": "Read (or optionally re-run) the empirical REA red-team report at docs/redteam/empirical-rea-validation.json. On-disk read without execute → status available (not a live REA verdict). execute:true → pass/fail from the harness. Missing report, unready REA, or a harness that could not call this REA checkout for a probe → status unverified (nothing measured; not a verdict on a shield). Live execution ",
+          "propCount": 3,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "execute",
+              "type": "boolean",
+              "required": false,
+              "desc": "Run the local harness against the built REA checkout configured by the server operator. Default false."
+            },
+            {
+              "name": "rea_root",
+              "type": "string",
+              "required": false,
+              "desc": "Optional checkout location for read-mode diagnostics. Live mode uses the operator-configured REA_ROOT."
+            },
+            {
+              "name": "report_path",
+              "type": "string",
+              "required": false,
+              "desc": "Read mode only. Path to a bla-redteam-rea/v1 JSON report under the workspace, BLA package, or BLA state directory."
+            }
+          ],
+          "tokens": 255
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 51090,
+      "exact_tokens": 11524,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 11524,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "bla mcp  [cloud, node 22.23.3, bla-agents@3.10.14 npm -g]",
+      "error": null,
+      "stderr": "",
+      "notes": "蓝队防御 MCP + CLI（bla-agents v3.10.14 npm）：保护自有发布物（JS/TS、Electron ASAR、WASM、Python 等）免遭 AI 逆向 Agent 分析，提供硬化/weave/lint/verify 等 31 个工具。实测 31 个工具 / 11,524 token / 51KB schema / 160ms。启动：npx -y bla-agents@3.10.14 mcp。",
+      "notes_en": "Blue-defense MCP + CLI (bla-agents v3.10.14 npm): protects your own releases (JS/TS, Electron ASAR, WASM, Python, ...) against AI reverse-engineering agents — 31 tools for hardening, weave, lint, verify. Measured 31 tools / 11,524 tokens / 51 KB schema / 160 ms. Run: npx -y bla-agents@3.10.14 mcp.",
+      "history": [
+        {
+          "probed_at": "2026-12-18T07:55:32.505Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 160,
+          "real_tool_count": 31,
+          "schema_bytes": 51090,
+          "exact_tokens": 11524,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 11524,
+          "error": null
+        }
+      ]
+    },
+    {
       "slug": "czlonkowski--n8n-mcp",
       "repo": "czlonkowski/n8n-mcp",
       "first_probed_at": "2026-12-16T06:03:56.707Z",
@@ -61479,6 +62891,294 @@
       "approx_tokens": 1864,
       "notes": "11 个工具、1,864 token（单工具 169）—— 单工具价格是今天最便宜的。冷启动 2,728ms。",
       "notes_en": "11 tools at 1,864 tokens (169 each) — the cheapest per tool today. Cold start 2,728ms."
+    },
+    {
+      "slug": "stanislavv01--pdfctx",
+      "repo": "StanislavV01/pdfctx",
+      "first_probed_at": "2026-12-18T08:05:04.713Z",
+      "probed_at": "2026-12-18T08:05:04.713Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1124,
+      "real_tool_count": 11,
+      "real_tool_names": [
+        "list_documents",
+        "find_documents",
+        "outline",
+        "read_section",
+        "search",
+        "get_table",
+        "extract_metrics",
+        "cite",
+        "context_pack",
+        "plan_read",
+        "read_chunk"
+      ],
+      "real_tool_details": [
+        {
+          "name": "list_documents",
+          "description": "List every indexed document with its id, title, page count and status (ok, no_text, encrypted, failed). Start here when you do not know which documents exist.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 108
+        },
+        {
+          "name": "find_documents",
+          "description": "Which documents a question is about, ranked from their title, file name, cover page and the years they cover. Use it first when there are many similar documents (reports of several companies or years), then pass the right doc_ids to search, outline or context_pack.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "k",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 158
+        },
+        {
+          "name": "outline",
+          "description": "Section tree (table of contents) of one document: section ids, titles, levels and pages. Use it to decide which section to read with read_section.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "doc_id",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "max_depth",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 136
+        },
+        {
+          "name": "read_section",
+          "description": "Read a whole section (including its sub-sections) in document order, up to max_tokens. If 'truncated' is true, the section continues after 'next_block_id'.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "section_id",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "max_tokens",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 146
+        },
+        {
+          "name": "search",
+          "description": "Find the most relevant blocks for a query: paragraphs, tables, or single table rows rendered with their column headers. Each result has page, bbox and section path. Up to `expand_pages` result pages also come with their whole text (page_text), the statement a line-item question asks about first, so a balance sheet or a list is read complete. Restrict to documents with doc_ids.",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "doc_ids",
+              "type": "anyOf",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "k",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "expand_pages",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 234
+        },
+        {
+          "name": "get_table",
+          "description": "A full table by its block id, as markdown or csv, with its caption and the sentence before it. Use this before quoting numbers.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "table_id",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 133
+        },
+        {
+          "name": "extract_metrics",
+          "description": "Financial metrics read from the filings' tables: one value per document, metric and year, each with its page, bbox, row label and the cell as printed. Known names: revenue, gross_profit, operating_income, net_income, eps_diluted, rnd, sga, depreciation_amortization, operating_cash_flow, capex, free_cash_flow, cash, total_assets, total_liabilities, long_term_debt, dividends_paid. Any other string i",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "metrics",
+              "type": "array",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "years",
+              "type": "anyOf",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "doc_ids",
+              "type": "anyOf",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 275
+        },
+        {
+          "name": "cite",
+          "description": "Exact citation for a block: document, file, page, bounding box (points, top-left origin; zero for formats without layout: Word, HTML, Markdown), section path and the verbatim text. Use it to give the user a verifiable source.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "block_id",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 141
+        },
+        {
+          "name": "context_pack",
+          "description": "The best evidence for a query within a token budget: matching rows with their headers, paragraphs and short neighbours, deduplicated, in document order and grouped by section. One call, ready to read.",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "budget_tokens",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "doc_ids",
+              "type": "anyOf",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 181
+        },
+        {
+          "name": "plan_read",
+          "description": "Plan reading a whole document: section-aligned chunks of at most chunk_tokens, with pages, section titles and, when a question is given, relevance from 0 to 1. Use it for questions that need the whole document; then read every chunk with read_chunk, or give chunks to sub-agents.",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "doc_id",
+              "type": "string",
+              "required": true,
+              "desc": null
+            },
+            {
+              "name": "question",
+              "type": "anyOf",
+              "required": false,
+              "desc": null
+            },
+            {
+              "name": "chunk_tokens",
+              "type": "integer",
+              "required": false,
+              "desc": null
+            }
+          ],
+          "tokens": 196
+        },
+        {
+          "name": "read_chunk",
+          "description": "Read one chunk from plan_read: every block in order with block ids, pages and tables.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "chunk_id",
+              "type": "string",
+              "required": true,
+              "desc": null
+            }
+          ],
+          "tokens": 108
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 7721,
+      "exact_tokens": 1818,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1818,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "uvx pdfctx serve /tmp/pdftest  [cloud, uv 0.12.23]",
+      "error": null,
+      "stderr": "",
+      "notes": "PDF / Word / PPT / HTML 文档检索 MCP（Agent 文档 RAG）：把目录索引后提供 list_documents、find_documents、search、outline、get_table、cite、context_pack 等 11 个工具。实测 11 工具 / 1,818 token / 7.7KB schema / 1.1s。启动：uvx pdfctx serve <dir>（首次 uvx 拉包后正常）。",
+      "notes_en": "Document retrieval MCP for PDF / Word / PPT / HTML (agentic doc RAG): index a folder and expose 11 tools (list_documents, find_documents, search, outline, get_table, cite, context_pack, ...). Measured 11 tools / 1,818 tokens / 7.7 KB schema / 1.1 s. Run: uvx pdfctx serve <dir>.",
+      "history": [
+        {
+          "probed_at": "2026-12-18T08:05:04.713Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 1124,
+          "real_tool_count": 11,
+          "schema_bytes": 7721,
+          "exact_tokens": 1818,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 1818,
+          "error": null
+        }
+      ]
     },
     {
       "repo": "XinaTian/MROffice",
