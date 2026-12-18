@@ -31,12 +31,14 @@ const title = `${seo.title} — ${t.siteName}`;
 const desc = seo.desc;
 
 /**
- * hreflang 组。同 /p/[slug].astro：不再用 thinContent 过滤。
- * 已实测（index）声明四语 + x-default；未实测（noindex）只声明自己。
+ * hreflang 组。只在「该语言页确实可索引」时声明 alternate：
+ *   - 真机实测（isProbed）且 indexable() 放行的语言；
+ *   - 或 GSC 白名单（isGscKeep，未实测但有真实展示/点击，已恢复 index）的语言。
+ * 其余仍 noindex 的语言版本继续过滤，绝不把 alternate 指向 noindex 页。
  */
 const altLangs: Lang[] = noindex
   ? [lang]
-  : LANGS.map((l) => l.code).filter((code) => indexable(p, code));
+  : LANGS.map((l) => l.code).filter((code) => isGscKeep(p.slug, code) || (isProbed(p) && indexable(p, code)));
 
 const pageUrl = `${site}${langPrefix(lang)}/p/${slug}/`;
 const jsonLd = [

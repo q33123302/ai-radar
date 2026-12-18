@@ -1,12 +1,75 @@
 {
   "updated_at": "2026-12-18",
-  "note": "GSC 有真实点击/展示的页面白名单：不被「一刀切 noindex」压掉。只由人工按 GSC 数据维护，每条写清证据；构建期由 src/lib/gsc-keep.ts 读取。目前只登记 /p/<slug>/ 项目页（/for/* 客户端页本就四语 index，无需登记）。",
+  "note": "GSC 有真实点击/展示的 /p/<slug>/ 页面晋升白名单（数据层规则）：GSC 逐页效果数据出现展示/点击 → 该语种页恢复 index，并进对应语种 sitemap 与 hreflang 组；其余未实测页仍 noindex。由 src/lib/gsc-keep.ts 读取，勿在代码里硬编码 slug。/for/* 等聚合页本就四语 index，无需登记。",
   "project": [
     {
       "slug": "asobeast--asobeast",
       "lang": "ja",
       "path": "/ja/p/asobeast--asobeast/",
       "evidence": "GSC 有真实展示/点击（2026-12-18 用户提供；该页为 tier C 且未实测，原本被 noindex 规则挡住）"
+    },
+    {
+      "slug": "diygod--pinky",
+      "lang": "en",
+      "path": "/en/p/diygod--pinky/",
+      "impressions": 19,
+      "clicks": 0,
+      "window": "2026-11-25~2026-12-12",
+      "evidence": "GSC 逐页数据展示 19（用户 2026-12-18 提供）"
+    },
+    {
+      "slug": "hanxiao--low-budget-high-performance",
+      "lang": "en",
+      "path": "/en/p/hanxiao--low-budget-high-performance/",
+      "impressions": 17,
+      "clicks": 0,
+      "window": "2026-11-25~2026-12-12",
+      "evidence": "GSC 逐页数据展示 17（用户 2026-12-18 提供）"
+    },
+    {
+      "slug": "komako-workshop--stringers",
+      "lang": "en",
+      "path": "/en/p/komako-workshop--stringers/",
+      "impressions": 14,
+      "clicks": 0,
+      "window": "2026-11-25~2026-12-12",
+      "evidence": "GSC 逐页数据展示 14（用户 2026-12-18 提供）"
+    },
+    {
+      "slug": "krewbot-organization--localmuse",
+      "lang": "en",
+      "path": "/en/p/krewbot-organization--localmuse/",
+      "impressions": 11,
+      "clicks": 0,
+      "window": "2026-11-25~2026-12-12",
+      "evidence": "GSC 逐页数据展示 11（用户 2026-12-18 提供）"
+    },
+    {
+      "slug": "capture0x--redwitness",
+      "lang": "en",
+      "path": "/en/p/capture0x--redwitness/",
+      "impressions": 9,
+      "clicks": 2,
+      "window": "2026-11-25~2026-12-12",
+      "evidence": "GSC 逐页数据展示 9 / 点击 2（用户 2026-12-18 提供）"
+    },
+    {
+      "slug": "uxcentury--open-bone",
+      "lang": "en",
+      "path": "/en/p/uxcentury--open-bone/",
+      "impressions": 9,
+      "clicks": 0,
+      "window": "2026-11-25~2026-12-12",
+      "evidence": "GSC 逐页数据展示 9（用户 2026-12-18 提供）"
+    },
+    {
+      "slug": "komako-workshop--stringers",
+      "lang": "zh",
+      "path": "/p/komako-workshop--stringers/",
+      "impressions": 9,
+      "clicks": 0,
+      "window": "2026-11-25~2026-12-12",
+      "evidence": "GSC 逐页数据展示 9（用户 2026-12-18 提供）"
     }
   ]
 }
