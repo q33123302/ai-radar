@@ -1,14 +1,13 @@
 {
-  "generated_at": "2026-12-18T08:05:04.880Z",
+  "generated_at": "2026-12-19T08:02:27.267Z",
   "summary": {
-    "total": 68,
-    "ok": 67,
+    "total": 69,
+    "ok": 68,
     "failed": 1,
-    "exact": 67
+    "exact": 68
   },
   "todayProbed": [
-    "qybaihe--bla",
-    "stanislavv01--pdfctx"
+    "51bodila--quant-trading-math"
   ],
   "changes": [],
   "samples": [
@@ -33285,6 +33284,4139 @@
           "exact_tokens": 31915,
           "tokenizer": "o200k_base",
           "approx_tokens": 31915,
+          "error": null
+        }
+      ]
+    },
+    {
+      "slug": "51bodila--quant-trading-math",
+      "repo": "51bodila/quant-trading-math",
+      "first_probed_at": "2026-12-19T08:02:27.106Z",
+      "probed_at": "2026-12-19T08:02:27.106Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 568,
+      "real_tool_count": 150,
+      "real_tool_names": [
+        "bayes_posterior",
+        "bayes_rule",
+        "coupon_collector_expectation",
+        "expected_fixed_points",
+        "expected_portfolio_pnl",
+        "expected_sum",
+        "expected_trials_until_success",
+        "geometric_pmf",
+        "normal_coverage",
+        "poisson_cdf",
+        "poisson_pmf",
+        "total_expectation",
+        "variance",
+        "variance_of_sum",
+        "bonferroni_alpha",
+        "correlation",
+        "expected_false_wins",
+        "ols_beta",
+        "ols_beta_one_variable",
+        "ols_fit",
+        "periods_for_t_stat",
+        "prob_at_least_one_false_win",
+        "r_squared",
+        "required_sample_size",
+        "sample_standard_error",
+        "sharpe_p_value",
+        "sharpe_t_stat",
+        "sharpe_t_stat_autocorr",
+        "standard_error",
+        "tests_for_false_win_prob",
+        "condition_number",
+        "constant_correlation_target",
+        "covariance_from_vols_corr",
+        "covariance_matrix",
+        "eigen_decomposition",
+        "is_positive_semidefinite",
+        "ledoit_wolf_covariance",
+        "ledoit_wolf_intensity",
+        "min_variance_weights",
+        "pca_components",
+        "pca_explained_variance",
+        "portfolio_variance",
+        "portfolio_volatility",
+        "scaled_identity_target",
+        "shrink_covariance",
+        "two_asset_volatility",
+        "equality_constrained_quadratic",
+        "gd_converges",
+        "lagrange_max_product",
+        "max_stable_learning_rate",
+        "mean_variance_weights",
+        "mean_variance_weights_budget",
+        "option_pnl_taylor",
+        "round_trip_return",
+        "sqrt_taylor",
+        "taylor_approx",
+        "volatility_drag_growth",
+        "acf",
+        "adf_statistic",
+        "adf_test",
+        "annualize_vol",
+        "autocorrelation",
+        "coint_test",
+        "deannualize_vol",
+        "garch_forecast",
+        "garch_long_run_variance",
+        "garch_neg_loglik",
+        "garch_next_variance",
+        "garch_variance_path",
+        "half_life",
+        "half_life_from_series",
+        "hedge_ratio",
+        "log_returns",
+        "mackinnon_coint_crit",
+        "mean_reversion_speed",
+        "simple_returns",
+        "spread",
+        "brownian_increments",
+        "doubling_strategy_ruin_probability",
+        "gamblers_ruin_unfair",
+        "gamblers_ruin_win_probability",
+        "gbm_expected_price",
+        "gbm_log_drift",
+        "gbm_terminal_price",
+        "ito_diffusion",
+        "ito_drift",
+        "ito_log_drift",
+        "quadratic_variation",
+        "random_walk_typical_distance",
+        "random_walk_variance",
+        "simulate_brownian_motion",
+        "simulate_gamblers_ruin",
+        "simulate_gbm",
+        "simulate_random_walk",
+        "volatility_drag",
+        "black_scholes_call",
+        "black_scholes_put",
+        "breakeven_move",
+        "call_from_put",
+        "d1_d2",
+        "delta",
+        "gamma",
+        "gamma_pnl",
+        "implied_vol",
+        "parity_gap",
+        "put_from_call",
+        "rho",
+        "theta",
+        "vega",
+        "alpha",
+        "annualize_sharpe",
+        "beta",
+        "capm_expected_return",
+        "fama_french_expected_excess",
+        "kelly_bet_fraction",
+        "kelly_continuous",
+        "max_drawdown",
+        "ols_factor_loadings",
+        "parametric_es",
+        "parametric_var",
+        "sharpe_ratio",
+        "as_quotes",
+        "book_imbalance",
+        "half_spread_cost_bps",
+        "implementation_shortfall",
+        "mid_price",
+        "optimal_spread",
+        "reservation_price",
+        "spread_bps",
+        "sqrt_impact",
+        "twap",
+        "vwap",
+        "weighted_mid",
+        "classification_metrics",
+        "deflated_sharpe_ratio",
+        "expected_duration",
+        "expected_max_sharpe",
+        "f1_score",
+        "fit_gaussian_hmm",
+        "hmm_filter",
+        "lag_signal",
+        "precision",
+        "probabilistic_sharpe_ratio",
+        "recall",
+        "stationary_distribution",
+        "strategy_returns",
+        "survivorship_bias",
+        "walk_forward_splits",
+        "check_strategy",
+        "min_track_record_length"
+      ],
+      "real_tool_details": [
+        {
+          "name": "bayes_posterior",
+          "description": "[Level 1 · Probability] Posterior P(A | positive) with the evidence expanded by total probability. Args: prior: P(A), e.g. share of sick people or probability of a regime change. p_pos_given_a: P(positive | A), the hit rate. p_pos_given_not_a: P(positive | not A), the false alarm rate. Returns: P(A | positive). >>> round(bayes_posterior(0.01, 0.99, 0.01), 4) 0.5",
+          "propCount": 3,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "prior",
+              "type": "number",
+              "required": true,
+              "desc": "P(A), e.g. share of sick people or probability of a regime change."
+            },
+            {
+              "name": "p_pos_given_a",
+              "type": "number",
+              "required": true,
+              "desc": "P(positive | A), the hit rate."
+            },
+            {
+              "name": "p_pos_given_not_a",
+              "type": "number",
+              "required": true,
+              "desc": "P(positive | not A), the false alarm rate. Returns: P(A | positive)."
+            }
+          ],
+          "tokens": 255
+        },
+        {
+          "name": "bayes_rule",
+          "description": "[Level 1 · Probability] P(A | B) = P(B | A) P(A) / P(B). Args: p_b_given_a: likelihood P(B | A), in [0, 1]. p_a: prior P(A), in [0, 1]. p_b: evidence P(B), in (0, 1]. Returns: Posterior P(A | B). >>> round(bayes_rule(0.99, 0.01, 0.0198), 4) 0.5",
+          "propCount": 3,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "p_b_given_a",
+              "type": "number",
+              "required": true,
+              "desc": "likelihood P(B | A), in [0, 1]."
+            },
+            {
+              "name": "p_a",
+              "type": "number",
+              "required": true,
+              "desc": "prior P(A), in [0, 1]."
+            },
+            {
+              "name": "p_b",
+              "type": "number",
+              "required": true,
+              "desc": "evidence P(B), in (0, 1]. Returns: Posterior P(A | B)."
+            }
+          ],
+          "tokens": 250
+        },
+        {
+          "name": "coupon_collector_expectation",
+          "description": "[Level 1 · Probability] Expected rolls to see all n faces (coupon collector): n * (1 + 1/2 + ... + 1/n). >>> round(coupon_collector_expectation(6), 1) 14.7",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "n",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 110
+        },
+        {
+          "name": "expected_fixed_points",
+          "description": "[Level 1 · Probability] Expected number of cards in their own spot after a random shuffle of n cards. Each card sits in its own spot with probability 1/n, so the sum is n * 1/n = 1. >>> expected_fixed_points(52) 1.0",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "n",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 116
+        },
+        {
+          "name": "expected_portfolio_pnl",
+          "description": "[Level 1 · Probability] Expected P&L of a book = sum of weight * expected P&L per position. >>> expected_portfolio_pnl([1, 2], [100.0, 50.0]) 200.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "weights",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "expected_pnls",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 141
+        },
+        {
+          "name": "expected_sum",
+          "description": "[Level 1 · Probability] E[X1 + ... + Xn] = sum of E[Xi], dependence does not matter. >>> expected_sum([1.0, 2.5, -0.5]) 3.0",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "means",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 105
+        },
+        {
+          "name": "expected_trials_until_success",
+          "description": "[Level 1 · Probability] Expected number of independent trials until the first success: 1 / p. Derived with total expectation: E = 1 + (1 - p) E. >>> expected_trials_until_success(1 / 6) 6.0",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "p",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 112
+        },
+        {
+          "name": "geometric_pmf",
+          "description": "[Level 1 · Probability] P(first success on trial k) = (1 - p)^(k-1) p, k = 1, 2, ... >>> round(geometric_pmf(1, 1 / 6), 4) 0.1667",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "k",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "p",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 135
+        },
+        {
+          "name": "normal_coverage",
+          "description": "[Level 1 · Probability] Probability a normal variable lands within k standard deviations of its mean. >>> round(normal_coverage(1), 3), round(normal_coverage(2), 3), round(normal_coverage(3), 3) (0.683, 0.954, 0.997)",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "k",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 121
+        },
+        {
+          "name": "poisson_cdf",
+          "description": "[Level 1 · Probability] P(K <= k) for a Poisson(lam), e.g. chance of at most k orders in an interval. >>> round(poisson_cdf(2, 3.0), 4) 0.4232",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "k",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "lam",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 128
+        },
+        {
+          "name": "poisson_pmf",
+          "description": "[Level 1 · Probability] Poisson P(K = k) = lam^k e^(-lam) / k! (k scalar or array of ints >= 0). >>> round(poisson_pmf(2, 3.0), 4) 0.224",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "k",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "lam",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 135
+        },
+        {
+          "name": "total_expectation",
+          "description": "[Level 1 · Probability] E[X] = sum over scenarios of P(Y = y) * E[X | Y = y]. >>> total_expectation([0.7, 0.3], [10.0, -20.0]) 1.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "scenario_probs",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "conditional_means",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 142
+        },
+        {
+          "name": "variance",
+          "description": "[Level 1 · Probability] Var(X) = E[X^2] - (E[X])^2 for a discrete distribution. Args: values: outcomes. probs: probabilities summing to 1 (default: equal weights). Returns: Population variance. >>> round(variance([1, 2, 3, 4, 5, 6]), 4) 2.9167",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "values",
+              "type": "array",
+              "required": true,
+              "desc": "outcomes."
+            },
+            {
+              "name": "probs",
+              "type": "anyOf",
+              "required": false,
+              "desc": "probabilities summing to 1 (default: equal weights). Returns: Population variance."
+            }
+          ],
+          "tokens": 190
+        },
+        {
+          "name": "variance_of_sum",
+          "description": "[Level 1 · Probability] Var(X + Y) = Var X + Var Y + 2 Cov(X, Y). Raises ValueError if a variance is negative or |cov| exceeds sqrt(Var X Var Y). >>> round(variance_of_sum(0.04, 0.04, 0.02), 4) 0.12",
+          "propCount": 3,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "var_x",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "var_y",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "cov_xy",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 174
+        },
+        {
+          "name": "bonferroni_alpha",
+          "description": "[Level 2 · Statistics] Per-test threshold that keeps the family-wise error near alpha. >>> bonferroni_alpha(0.05, 20) 0.0025",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "alpha",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "n_tests",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 117
+        },
+        {
+          "name": "correlation",
+          "description": "[Level 2 · Statistics] Pearson correlation rho = Cov(X, Y) / (sigma_x sigma_y). >>> round(correlation([1, 2, 3], [2, 4, 6]), 6) 1.0 >>> round(correlation([-2, -1, 0, 1, 2], [4, 1, 0, 1, 4]), 6) # Corr(X, X^2) = 0 0.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "x",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "y",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 181
+        },
+        {
+          "name": "expected_false_wins",
+          "description": "[Level 2 · Statistics] Expected number of fake winners: N * alpha. >>> expected_false_wins(20, 0.05) 1.0",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "n_tests",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "alpha",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 114
+        },
+        {
+          "name": "ols_beta",
+          "description": "[Level 2 · Statistics] OLS weights beta = (X'X)^-1 X'y, solved with least squares. Args: X: (n,) or (n, k) regressors. y: (n,) target. add_intercept: prepend a column of ones (first coefficient is the intercept). Returns: Array of coefficients. >>> x = [1, 2, 3, 4]; y = [2, 4, 6, 8] >>> [round(float(b), 6) for b in ols_beta(x, y)] [2.0]",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "X",
+              "type": "array",
+              "required": true,
+              "desc": "(n,) or (n, k) regressors."
+            },
+            {
+              "name": "y",
+              "type": "array",
+              "required": true,
+              "desc": "(n,) target."
+            },
+            {
+              "name": "add_intercept",
+              "type": "boolean",
+              "required": false,
+              "desc": "prepend a column of ones (first coefficient is the intercept). Returns: Array of coefficients."
+            }
+          ],
+          "tokens": 244
+        },
+        {
+          "name": "ols_beta_one_variable",
+          "description": "[Level 2 · Statistics] One-variable slope: beta = Cov(x, y) / Var(x). >>> round(ols_beta_one_variable([1, 2, 3, 4], [2, 4, 6, 8]), 6) 2.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "x",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "y",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 141
+        },
+        {
+          "name": "ols_fit",
+          "description": "[Level 2 · Statistics] Fit y = alpha + beta x. Returns (alpha, beta, r_squared). >>> a, b, r2 = ols_fit([1, 2, 3, 4], [3, 5, 7, 9]) >>> round(a, 6), round(b, 6), round(r2, 6) (1.0, 2.0, 1.0)",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "x",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "y",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 174
+        },
+        {
+          "name": "periods_for_t_stat",
+          "description": "[Level 2 · Statistics] Periods needed for a given Sharpe to reach t_target: T = (t / SR)^2. >>> periods_for_t_stat(1.0, 2.0) 4.0",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sharpe",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "t_target",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 130
+        },
+        {
+          "name": "prob_at_least_one_false_win",
+          "description": "[Level 2 · Statistics] P(at least one false win) = 1 - (1 - alpha)^N. >>> round(prob_at_least_one_false_win(20, 0.05), 2) 0.64",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "n_tests",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "alpha",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 138
+        },
+        {
+          "name": "r_squared",
+          "description": "[Level 2 · Statistics] R^2 = 1 - SS_res / SS_tot. >>> r_squared([1, 2, 3], [1, 2, 3]) 1.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "y",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "y_pred",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 124
+        },
+        {
+          "name": "required_sample_size",
+          "description": "[Level 2 · Statistics] Observations needed so that sigma / sqrt(n) equals target_se. >>> required_sample_size(1.0, 0.05) 400.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "target_se",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 114
+        },
+        {
+          "name": "sample_standard_error",
+          "description": "[Level 2 · Statistics] Standard error of the mean of a sample (uses ddof=1). >>> round(sample_standard_error([1, 2, 3, 4, 5]), 4) 0.7071",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "x",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 106
+        },
+        {
+          "name": "sharpe_p_value",
+          "description": "[Level 2 · Statistics] Normal-approximation p-value for a Sharpe t-stat. >>> round(sharpe_p_value(1.0, 4), 4) 0.0455",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "sharpe",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "periods",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "two_sided",
+              "type": "boolean",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 147
+        },
+        {
+          "name": "sharpe_t_stat",
+          "description": "[Level 2 · Statistics] t-stat of a Sharpe ratio: t ~ SR * sqrt(T). SR and T must use the same period units (monthly SR with months, annual SR with years). >>> round(sharpe_t_stat(0.2, 36), 2) 1.2 >>> sharpe_t_stat(1.0, 4) 2.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "sharpe",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "periods",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 172
+        },
+        {
+          "name": "sharpe_t_stat_autocorr",
+          "description": "[Level 2 · Statistics] Sharpe t-stat with Lo (2002) autocorrelation-adjusted standard error. Lo's iid standard error ignores serial correlation, which inflates t for trending (positively autocorrelated) returns. Here t = SR * sqrt(T) / eta, eta = sqrt(1 + 2 * sum_{k=1..q} (1 - k/(q+1)) rho_k), with sample autocorrelations rho_k and Bartlett weights (keeps eta positive). Positive autocorrelation gi",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "returns",
+              "type": "array",
+              "required": true,
+              "desc": "per-period returns."
+            },
+            {
+              "name": "max_lag",
+              "type": "anyOf",
+              "required": false,
+              "desc": "q, number of autocorrelation lags (default int(T ** (1/3)))."
+            }
+          ],
+          "tokens": 346
+        },
+        {
+          "name": "standard_error",
+          "description": "[Level 2 · Statistics] Standard error of a mean: SE = sigma / sqrt(n). Args: sigma: standard deviation of one observation (>= 0). n: number of observations (> 0). Returns: The uncertainty of the average. >>> round(standard_error(0.02, 100), 4) 0.002 >>> standard_error(1.0, 400) / standard_error(1.0, 100) # 4x data, half the error 0.5",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "array",
+              "required": true,
+              "desc": "standard deviation of one observation (>= 0)."
+            },
+            {
+              "name": "n",
+              "type": "array",
+              "required": true,
+              "desc": "number of observations (> 0). Returns: The uncertainty of the average."
+            }
+          ],
+          "tokens": 198
+        },
+        {
+          "name": "tests_for_false_win_prob",
+          "description": "[Level 2 · Statistics] Number of tests at which P(>=1 false win) reaches target_prob. >>> round(tests_for_false_win_prob(0.5, 0.05), 1) 13.5",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "target_prob",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "alpha",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 130
+        },
+        {
+          "name": "condition_number",
+          "description": "[Level 3 · Linear algebra] kappa = lambda_max / lambda_min of a symmetric matrix. Returns inf if the matrix is singular. A large kappa means the inverse amplifies small errors in the data by about kappa. >>> round(condition_number([[1, 0.99], [0.99, 1]]), 1) 199.0",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 135
+        },
+        {
+          "name": "constant_correlation_target",
+          "description": "[Level 3 · Linear algebra] Target F: same variances as S, every pair has the average correlation. >>> constant_correlation_target([[1, 0.2], [0.2, 1]]).round(2).tolist() [[1.0, 0.2], [0.2, 1.0]]",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sample",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 132
+        },
+        {
+          "name": "covariance_from_vols_corr",
+          "description": "[Level 3 · Linear algebra] Build Sigma from volatilities and a correlation matrix: D R D. >>> covariance_from_vols_corr([0.2, 0.2], [[1, 0.5], [0.5, 1]]).round(4).tolist() [[0.04, 0.02], [0.02, 0.04]]",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "vols",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "corr",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 168
+        },
+        {
+          "name": "covariance_matrix",
+          "description": "[Level 3 · Linear algebra] Sample covariance matrix of asset returns. Args: returns: array of shape (T, N): T observations of N assets. ddof: 1 for the unbiased estimator (default), 0 for the plain mean. Returns: (N, N) symmetric matrix, Sigma_ij = Cov(r_i, r_j). >>> covariance_matrix([[1, 2], [2, 4], [3, 6]]).round(2).tolist() [[1.0, 2.0], [2.0, 4.0]]",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "returns",
+              "type": "unknown",
+              "required": true,
+              "desc": "array of shape (T, N): T observations of N assets."
+            },
+            {
+              "name": "ddof",
+              "type": "integer",
+              "required": false,
+              "desc": "1 for the unbiased estimator (default), 0 for the plain mean."
+            }
+          ],
+          "tokens": 216
+        },
+        {
+          "name": "eigen_decomposition",
+          "description": "[Level 3 · Linear algebra] Eigenvalues (descending) and eigenvectors (columns) of a symmetric matrix. Sigma = Q diag(lam) Q'. >>> lam, q = eigen_decomposition([[2, 0], [0, 1]]) >>> lam.tolist() [2.0, 1.0]",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 131
+        },
+        {
+          "name": "is_positive_semidefinite",
+          "description": "[Level 3 · Linear algebra] True if the symmetric matrix has no eigenvalue below -tol. A covariance matrix must pass: w' Sigma w is a variance, so it cannot be negative. >>> is_positive_semidefinite([[1, 0.5], [0.5, 1]]) True >>> is_positive_semidefinite([[1, 2], [2, 1]]) False",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "tol",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 174
+        },
+        {
+          "name": "ledoit_wolf_covariance",
+          "description": "[Level 3 · Linear algebra] Ledoit-Wolf shrunk covariance (toward scaled identity) and its delta. >>> import numpy as np >>> x = np.random.default_rng(0).normal(size=(30, 10)) >>> sig, delta = ledoit_wolf_covariance(x) >>> sig.shape (10, 10)",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "returns",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 140
+        },
+        {
+          "name": "ledoit_wolf_intensity",
+          "description": "[Level 3 · Linear algebra] Ledoit-Wolf (2004) shrinkage intensity toward the scaled identity. Uses the (T, N) returns. Returns delta in [0, 1]. Higher when there is little data relative to the number of assets. >>> import numpy as np >>> x = np.random.default_rng(0).normal(size=(30, 10)) >>> 0.0 <= ledoit_wolf_intensity(x) <= 1.0 True",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "returns",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 170
+        },
+        {
+          "name": "min_variance_weights",
+          "description": "[Level 3 · Linear algebra] Fully-invested minimum variance weights: Sigma^-1 1 / (1' Sigma^-1 1). These are the raw optimizer weights that explode when Sigma is ill-conditioned. >>> min_variance_weights([[0.04, 0], [0, 0.04]]).tolist() [0.5, 0.5]",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 140
+        },
+        {
+          "name": "pca_components",
+          "description": "[Level 3 · Linear algebra] Top-k principal components: (shares, loadings). loadings has shape (N, k); the sign is fixed so each column sums to >= 0. >>> shares, load = pca_components([[1, 0.5], [0.5, 1]], 1) >>> round(float(shares[0]), 2) 0.75",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "k",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 163
+        },
+        {
+          "name": "pca_explained_variance",
+          "description": "[Level 3 · Linear algebra] Share of total variance of each principal component: lambda_k / sum(lambda). >>> pca_explained_variance([[1, 0.5], [0.5, 1]]).round(2).tolist() [0.75, 0.25]",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 130
+        },
+        {
+          "name": "portfolio_variance",
+          "description": "[Level 3 · Linear algebra] Portfolio variance w' Sigma w. >>> round(portfolio_variance([0.5, 0.5], [[0.04, 0.02], [0.02, 0.04]]), 4) 0.03",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "weights",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "name": "portfolio_volatility",
+          "description": "[Level 3 · Linear algebra] Portfolio volatility sqrt(w' Sigma w). >>> round(portfolio_volatility([0.5, 0.5], [[0.04, 0.02], [0.02, 0.04]]), 3) 0.173",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "weights",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 138
+        },
+        {
+          "name": "scaled_identity_target",
+          "description": "[Level 3 · Linear algebra] Target F = mean variance * identity (the Ledoit-Wolf 2004 target). >>> scaled_identity_target([[2, 1], [1, 4]]).tolist() [[3.0, 0.0], [0.0, 3.0]]",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sample",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 123
+        },
+        {
+          "name": "shrink_covariance",
+          "description": "[Level 3 · Linear algebra] Sigma_hat = delta F + (1 - delta) S. >>> shrink_covariance([[1, 0.8], [0.8, 1]], [[1, 0], [0, 1]], 0.5).tolist() [[1.0, 0.4], [0.4, 1.0]]",
+          "propCount": 3,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "sample",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "target",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "delta",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 179
+        },
+        {
+          "name": "two_asset_volatility",
+          "description": "[Level 3 · Linear algebra] Volatility of a two-asset portfolio with weights w1 and 1 - w1. >>> round(two_asset_volatility(0.5, 0.2, 0.2, 0.5), 3) 0.173",
+          "propCount": 4,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "w1",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "vol1",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "vol2",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "rho",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 180
+        },
+        {
+          "name": "equality_constrained_quadratic",
+          "description": "[Level 4 · Calculus and optimization] Minimize 0.5 x'Qx - c'x subject to A x = b by solving the KKT system. Args: Q (n,n) symmetric positive definite, c (n,), A (m,n), b (m,). Returns: (x, lam) with Qx - c + A'lam = 0 and Ax = b. >>> x, lam = equality_constrained_quadratic([[2,0],[0,2]], [0,0], [[1,1]], [1]) >>> [round(float(v), 3) for v in x] [0.5, 0.5]",
+          "propCount": 4,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "Q",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "c",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "A",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "b",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 277
+        },
+        {
+          "name": "gd_converges",
+          "description": "[Level 4 · Calculus and optimization] True if gradient descent converges on L = 0.5*curvature*theta^2. Each step multiplies theta by (1 - lr*curvature); it shrinks only if |.| < 1. >>> gd_converges(0.5, 2.0), gd_converges(1.5, 2.0) (True, False)",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "lr",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "curvature",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 172
+        },
+        {
+          "name": "lagrange_max_product",
+          "description": "[Level 4 · Calculus and optimization] Maximize x*y subject to x + y = total. Lagrange: y = lam, x = lam, so x = y = total/2. Returns: (x, y, max product). >>> lagrange_max_product(10.0) (5.0, 5.0, 25.0)",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "total",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 141
+        },
+        {
+          "name": "max_stable_learning_rate",
+          "description": "[Level 4 · Calculus and optimization] Largest lr for which descent converges on a quadratic with Hessian = curvature: 2/curvature. >>> max_stable_learning_rate(2.0) 1.0",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "curvature",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 110
+        },
+        {
+          "name": "mean_variance_weights",
+          "description": "[Level 4 · Calculus and optimization] Markowitz weights w* = (1/gamma) * inv(Sigma) @ mu (no budget constraint). Args: expected returns mu (n,), covariance (n,n), risk aversion gamma > 0. Returns: weights (n,). >>> [round(float(w), 2) for w in mean_variance_weights([0.1], [[0.04]], 2.0)] [1.25]",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "mu",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "cov",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "gamma",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 205
+        },
+        {
+          "name": "mean_variance_weights_budget",
+          "description": "[Level 4 · Calculus and optimization] Mean-variance weights that sum to 1 (Lagrange on the budget). w = inv(S) (mu - lam*1) / gamma with lam chosen so sum(w) = 1. >>> [round(float(w), 2) for w in mean_variance_weights_budget([0.1, 0.1], [[0.04, 0], [0, 0.04]])] [0.5, 0.5]",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "mu",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "cov",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "gamma",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 214
+        },
+        {
+          "name": "option_pnl_taylor",
+          "description": "[Level 4 · Calculus and optimization] Option P&L ~ delta*dS + 0.5*gamma*dS^2 + theta*dt. Args: greeks, price move d_s (float or array), time step dt (theta per unit dt). Returns: approximate P&L. >>> option_pnl_taylor(0.5, 0.1, -0.02, 2.0, 1.0) 1.18",
+          "propCount": 5,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "delta",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "gamma",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "theta",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "d_s",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "dt",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 244
+        },
+        {
+          "name": "round_trip_return",
+          "description": "[Level 4 · Calculus and optimization] Compound a sequence of simple returns and return the total return. >>> round(round_trip_return(0.5, -0.5), 4) -0.25",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "returns",
+              "type": "array",
+              "required": true,
+              "desc": "List of values."
+            }
+          ],
+          "tokens": 105
+        },
+        {
+          "name": "sqrt_taylor",
+          "description": "[Level 4 · Calculus and optimization] Estimate sqrt(n) by Taylor expansion around a nearby point base**2. Args: n >= 0, base > 0 (a point whose square is near n). Returns: second-order estimate of sqrt(n). >>> round(sqrt_taylor(101, 10), 4) 10.0499",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "n",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "base",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 153
+        },
+        {
+          "name": "taylor_approx",
+          "description": "[Level 4 · Calculus and optimization] Second-order Taylor: f(x+h) ~ f(x) + f'(x) h + 0.5 f''(x) h^2. Args: f0 = f(x), f1 = f'(x), f2 = f''(x), h = step (floats or arrays). Returns: the approximation of f(x+h). >>> round(taylor_approx(10.0, 0.05, -0.0025, 1.0), 4) 10.0488",
+          "propCount": 4,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "f0",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "f1",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "f2",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "h",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 251
+        },
+        {
+          "name": "volatility_drag_growth",
+          "description": "[Level 4 · Calculus and optimization] Geometric growth ~ arithmetic mean - sigma^2/2. >>> round(volatility_drag_growth(0.10, 0.20), 4) 0.08",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "mean",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 127
+        },
+        {
+          "name": "acf",
+          "description": "[Level 5 · Time series] Autocorrelations for lags 0..nlags. >>> acf([1, 2, 3, 4, 5], 2).shape (3,)",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "x",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "nlags",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 122
+        },
+        {
+          "name": "adf_statistic",
+          "description": "[Level 5 · Time series] ADF t-statistic of gamma in dy_t = a + gamma*y_{t-1} + sum phi_i dy_{t-i} + e_t. Args: y: series (levels, not returns). lags: number of lagged differences to include. Returns: t-statistic of gamma. More negative means stronger evidence of stationarity. >>> rng = np.random.default_rng(0); round(adf_statistic(np.cumsum(rng.normal(size=500))), 1) > -2.86 True",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "y",
+              "type": "unknown",
+              "required": true,
+              "desc": "series (levels, not returns)."
+            },
+            {
+              "name": "lags",
+              "type": "integer",
+              "required": false,
+              "desc": "number of lagged differences to include. Returns: t-statistic of gamma. More negative means stronger evidence of station"
+            }
+          ],
+          "tokens": 215
+        },
+        {
+          "name": "adf_test",
+          "description": "[Level 5 · Time series] ADF test with constant. Reject unit root (series is stationary) when stat < critical value. Returns dict: stat, crit (1%, 5%, 10%), stationary_5pct (bool). >>> rng = np.random.default_rng(1); adf_test(rng.normal(size=500))[\"stationary_5pct\"] True",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "y",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "lags",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 159
+        },
+        {
+          "name": "annualize_vol",
+          "description": "[Level 5 · Time series] Scale a per-period volatility to a year: sigma * sqrt(periods). >>> round(annualize_vol(0.01), 3) 0.159",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sigma_daily",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "periods",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 121
+        },
+        {
+          "name": "autocorrelation",
+          "description": "[Level 5 · Time series] Lag-k autocorrelation (standard ACF estimator, demeaned, divided by variance). Positive means momentum, negative means mean reversion. >>> round(autocorrelation([1, -1, 1, -1, 1, -1], 1), 3) -0.833",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "x",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "lag",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 148
+        },
+        {
+          "name": "coint_test",
+          "description": "[Level 5 · Time series] Engle-Granger cointegration test: OLS ln A = c + beta ln B, then ADF on the residual judged against MacKinnon cointegration critical values (not ordinary ADF ones). Returns dict: stat, crit (1%, 5%, 10%), beta, cointegrated_5pct (bool). >>> rng = np.random.default_rng(3); b = np.cumsum(rng.normal(size=500)) >>> coint_test(b + rng.normal(size=500), b)[\"cointegrated_5pct\"] Tr",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "log_a",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "log_b",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "lags",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 230
+        },
+        {
+          "name": "deannualize_vol",
+          "description": "[Level 5 · Time series] Inverse of annualize_vol: sigma / sqrt(periods). >>> round(deannualize_vol(0.1587), 4) 0.01",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sigma_annual",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "periods",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 124
+        },
+        {
+          "name": "garch_forecast",
+          "description": "[Level 5 · Time series] Variance forecasts for steps 1..horizon given the one-step variance var_now. E[sigma_{t+h}^2] = V + (alpha+beta)^(h-1) (var_now - V), V = long-run variance. Step 1 equals var_now. >>> garch_forecast(0.1, 0.1, 0.8, 2.0, 2).round(2).tolist() [2.0, 1.9]",
+          "propCount": 5,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "omega",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "alpha",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "beta",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "var_now",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "horizon",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 253
+        },
+        {
+          "name": "garch_long_run_variance",
+          "description": "[Level 5 · Time series] omega / (1 - alpha - beta). Requires alpha + beta < 1. >>> round(garch_long_run_variance(0.1, 0.1, 0.8), 6) 1.0",
+          "propCount": 3,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "omega",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "alpha",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "beta",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 154
+        },
+        {
+          "name": "garch_neg_loglik",
+          "description": "[Level 5 · Time series] Gaussian negative log-likelihood of GARCH(1,1). Pass to scipy.optimize.minimize to fit. params = (omega, alpha, beta). >>> garch_neg_loglik((0.1, 0.1, 0.8), [0.5, -0.5, 0.2]) > 0 True",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "params",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "returns",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 164
+        },
+        {
+          "name": "garch_next_variance",
+          "description": "[Level 5 · Time series] sigma_t^2 = omega + alpha eps_{t-1}^2 + beta sigma_{t-1}^2. >>> round(garch_next_variance(0.1, 0.1, 0.8, 1.0, 1.0), 2) 1.0",
+          "propCount": 5,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "omega",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "alpha",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "beta",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "eps_prev",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "var_prev",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 213
+        },
+        {
+          "name": "garch_variance_path",
+          "description": "[Level 5 · Time series] Conditional variances sigma_t^2 for each return (residual eps_t = r_t, zero mean). path[0] = init_var (default: sample variance); path[t] uses r[t-1] and path[t-1]. >>> garch_variance_path([0.0, 0.0], 0.1, 0.1, 0.8, init_var=1.0).round(2).tolist() [1.0, 0.9]",
+          "propCount": 5,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "returns",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "omega",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "alpha",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "beta",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "init_var",
+              "type": "anyOf",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 264
+        },
+        {
+          "name": "half_life",
+          "description": "[Level 5 · Time series] Half-life in bars of a spread with ds_t = lambda * s_{t-1} + e_t. Discrete truth: s_t = (1 + lambda) s_{t-1}, so the half-life is -ln 2 / ln(1 + lambda) for -1 < lambda < 0. The continuous-time shortcut -ln 2 / lambda is only close for small lambda (a series halving every bar, lambda = -0.5, has half-life exactly 1, not 1.386). For -2 < lambda <= -1 the spread flips sign ea",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "lam",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 274
+        },
+        {
+          "name": "half_life_from_series",
+          "description": "[Level 5 · Time series] Estimate lambda from the spread, then return its half-life (inf if not reverting). >>> round(half_life_from_series(0.9 ** np.arange(50)), 1) 6.6",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "s",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 111
+        },
+        {
+          "name": "hedge_ratio",
+          "description": "[Level 5 · Time series] OLS fit ln A = c + beta ln B. Returns (beta, intercept). >>> b, c = hedge_ratio([1, 2, 3], [0.5, 1, 1.5]); round(b, 3) 2.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "log_a",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "log_b",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 146
+        },
+        {
+          "name": "log_returns",
+          "description": "[Level 5 · Time series] Log returns r_t = ln(P_t / P_{t-1}). They add up over time. >>> round(float(log_returns([100, 101])[0]), 5) 0.00995",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "prices",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 105
+        },
+        {
+          "name": "mackinnon_coint_crit",
+          "description": "[Level 5 · Time series] MacKinnon (2010) finite-sample critical values for Engle-Granger, 2 variables, constant. Plain ADF values (-2.86 at 5%) are far too lenient for an OLS-fitted spread, because OLS picks the beta that makes the residual look as stationary as possible. >>> c = mackinnon_coint_crit(100); round(c[\"5%\"], 2) -3.4 >>> round(mackinnon_coint_crit(10**6)[\"5%\"], 2) -3.34",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "n_obs",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 197
+        },
+        {
+          "name": "mean_reversion_speed",
+          "description": "[Level 5 · Time series] lambda from ds_t = lambda * s_{t-1} + c + e_t (OLS). Negative means reverting. >>> s = 0.9 ** np.arange(50); round(mean_reversion_speed(s), 2) -0.1",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "s",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 122
+        },
+        {
+          "name": "simple_returns",
+          "description": "[Level 5 · Time series] Simple returns P_t / P_{t-1} - 1. >>> round(float(simple_returns([100, 110])[0]), 6) 0.1",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "prices",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 98
+        },
+        {
+          "name": "spread",
+          "description": "[Level 5 · Time series] Spread s = ln A - beta ln B. If beta is None it is estimated by OLS. >>> spread([100, 100, 100], [100, 100, 100], beta=1.0).tolist() [0.0, 0.0, 0.0]",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "price_a",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "price_b",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "beta",
+              "type": "anyOf",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 180
+        },
+        {
+          "name": "brownian_increments",
+          "description": "[Level 6 · Stochastic calculus] Independent Brownian increments dW ~ N(0, dt) with dt = t / n_steps. Returns: Array of shape (n_paths, n_steps). >>> brownian_increments(250, 1.0, 3, seed=0).shape (3, 250)",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "n_steps",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "t",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "n_paths",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "seed",
+              "type": "anyOf",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 204
+        },
+        {
+          "name": "doubling_strategy_ruin_probability",
+          "description": "[Level 6 · Stochastic calculus] Probability that a double-after-loss strategy hits a bankroll it cannot cover: losing streaks of length k where first_bet * (2^k - 1) > bankroll. Each round ends with a win (+first_bet) or a wipe-out; in a fair game the expected profit stays 0 (martingale), the rare wipe-out cancels the small wins. Returns the chance that one round ends in wipe-out. >>> round(doubli",
+          "propCount": 3,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "bankroll",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "first_bet",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "p",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 239
+        },
+        {
+          "name": "gamblers_ruin_unfair",
+          "description": "[Level 6 · Stochastic calculus] P(reach target before 0) for +1/-1 bets with win probability p. Equals start/target when p = 0.5. >>> round(gamblers_ruin_unfair(30, 100, 0.5), 4) 0.3",
+          "propCount": 3,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "start",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "target",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "p",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 167
+        },
+        {
+          "name": "gamblers_ruin_win_probability",
+          "description": "[Level 6 · Stochastic calculus] Fair game, stop at 0 or target: P(reach target) = start / target. >>> gamblers_ruin_win_probability(30, 100) 0.3",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "start",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "target",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 125
+        },
+        {
+          "name": "gbm_expected_price",
+          "description": "[Level 6 · Stochastic calculus] E[S_t] = S0 * exp(mu t). >>> round(gbm_expected_price(100, 0.1, 1.0), 4) 110.5171",
+          "propCount": 3,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "s0",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "mu",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "t",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 146
+        },
+        {
+          "name": "gbm_log_drift",
+          "description": "[Level 6 · Stochastic calculus] Drift of ln S: mu - sigma^2 / 2 (the typical growth rate). >>> round(gbm_log_drift(0.10, 0.20), 4) 0.08",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "mu",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "sigma",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 131
+        },
+        {
+          "name": "gbm_terminal_price",
+          "description": "[Level 6 · Stochastic calculus] Exact GBM solution: S_t = S0 * exp((mu - sigma^2/2) t + sigma W_t). Always positive when s0 > 0. >>> round(float(gbm_terminal_price(100, 0.1, 0.2, 1.0, 0.0)), 4) 108.3287",
+          "propCount": 5,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "s0",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "mu",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "sigma",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "t",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "w_t",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 228
+        },
+        {
+          "name": "ito_diffusion",
+          "description": "[Level 6 · Stochastic calculus] Coefficient of dW in df: sigma * f_x. >>> float(ito_diffusion(2.0, 0.5)) 1.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "f_x",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "sigma",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 125
+        },
+        {
+          "name": "ito_drift",
+          "description": "[Level 6 · Stochastic calculus] Drift of df under dX = mu dt + sigma dW: f_t + mu f_x + 1/2 sigma^2 f_xx. Here mu and sigma are the absolute drift and diffusion of X. >>> float(ito_drift(0.0, 1.0, 0.0, 0.1, 0.2)) 0.1",
+          "propCount": 5,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "f_t",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "f_x",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "f_xx",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "mu",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "sigma",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 246
+        },
+        {
+          "name": "ito_log_drift",
+          "description": "[Level 6 · Stochastic calculus] Ito applied to f = ln S for dS = mu S dt + sigma S dW. With f_x = 1/S, f_xx = -1/S^2 the drift of d(ln S) is mu - sigma^2/2. >>> round(ito_log_drift(0.10, 0.20), 4) 0.08",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "mu",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "sigma",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 165
+        },
+        {
+          "name": "quadratic_variation",
+          "description": "[Level 6 · Stochastic calculus] Sum of squared increments of a path. For Brownian motion this tends to t, which is the meaning of (dW)^2 = dt. >>> round(quadratic_variation([0.0, 1.0, 0.0]), 6) 2.0",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 128
+        },
+        {
+          "name": "random_walk_typical_distance",
+          "description": "[Level 6 · Stochastic calculus] Typical distance from the start (one standard deviation): sigma * sqrt(t). >>> float(random_walk_typical_distance(100)) 10.0",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "t",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "sigma",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 122
+        },
+        {
+          "name": "random_walk_variance",
+          "description": "[Level 6 · Stochastic calculus] Variance of a random walk after t steps: Var = t * sigma^2. Args: t: number of steps (or time), >= 0. sigma: standard deviation of one step, >= 0. Returns: Variance of S_t - S_0. >>> float(random_walk_variance(100)) 100.0",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "t",
+              "type": "array",
+              "required": true,
+              "desc": "number of steps (or time), >= 0."
+            },
+            {
+              "name": "sigma",
+              "type": "number",
+              "required": false,
+              "desc": "standard deviation of one step, >= 0. Returns: Variance of S_t - S_0."
+            }
+          ],
+          "tokens": 184
+        },
+        {
+          "name": "simulate_brownian_motion",
+          "description": "[Level 6 · Stochastic calculus] Simulate Brownian paths W with W_0 = 0, W_t ~ N(0, t). Returns: Array of shape (n_paths, n_steps + 1). >>> simulate_brownian_motion(10, 1.0, 2, seed=0)[:, 0].tolist() [0.0, 0.0]",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "n_steps",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "t",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "n_paths",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "seed",
+              "type": "anyOf",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 221
+        },
+        {
+          "name": "simulate_gamblers_ruin",
+          "description": "[Level 6 · Stochastic calculus] Monte Carlo estimate of P(reach target before 0) with +1/-1 bets. >>> 0.2 < simulate_gamblers_ruin(30, 100, 0.5, 2000, seed=0) < 0.4 True",
+          "propCount": 5,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "start",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "target",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "p",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "n_paths",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "seed",
+              "type": "anyOf",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 220
+        },
+        {
+          "name": "simulate_gbm",
+          "description": "[Level 6 · Stochastic calculus] Simulate GBM paths with the exact discretisation. Shape (n_paths, n_steps + 1). >>> bool((simulate_gbm(100, 0.05, 0.2, 1.0, 50, 4, seed=0) > 0).all()) True",
+          "propCount": 7,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "s0",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "mu",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "sigma",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "t",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "n_steps",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "n_paths",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "seed",
+              "type": "anyOf",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 260
+        },
+        {
+          "name": "simulate_random_walk",
+          "description": "[Level 6 · Stochastic calculus] Simulate fair +1/-1 random walks. Returns: Array of shape (n_paths, n_steps + 1); column 0 is s0. >>> simulate_random_walk(100, 5, seed=1).shape (5, 101)",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "n_steps",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "n_paths",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "s0",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "seed",
+              "type": "anyOf",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 196
+        },
+        {
+          "name": "volatility_drag",
+          "description": "[Level 6 · Stochastic calculus] Volatility drag: sigma^2 / 2 per year, the gap between the average return mu and the compounded (log) growth. >>> round(volatility_drag(0.20), 4) 0.02",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 110
+        },
+        {
+          "name": "black_scholes_call",
+          "description": "[Level 7 · Derivatives] European call price, C = S e^(-qT) N(d1) - K e^(-rT) N(d2). q is a continuous dividend yield (Merton), default 0. Args: spot S, strike K, rate r, volatility sigma (annual), time T (years). >>> round(float(black_scholes_call(100, 100, 0.05, 0.2, 1)), 2) 10.45",
+          "propCount": 6,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "q",
+              "type": "unknown",
+              "required": false,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 277
+        },
+        {
+          "name": "black_scholes_put",
+          "description": "[Level 7 · Derivatives] European put price, P = K exp(-rT) N(-d2) - S e^(-qT) N(-d1) (q = dividend yield, default 0). >>> round(float(black_scholes_put(100, 100, 0.05, 0.2, 1)), 2) 5.57",
+          "propCount": 6,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "q",
+              "type": "unknown",
+              "required": false,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 250
+        },
+        {
+          "name": "breakeven_move",
+          "description": "[Level 7 · Derivatives] One-day (dt) break-even move for a delta-hedged long gamma position. The hedge breaks even when |dS| = S * sigma_implied * sqrt(dt). >>> round(float(breakeven_move(0.20, 100, 1 / 252)), 3) 1.26",
+          "propCount": 3,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "sigma_implied",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "dt",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 181
+        },
+        {
+          "name": "call_from_put",
+          "description": "[Level 7 · Derivatives] Call price from put-call parity, C = P + S - K exp(-rT). >>> round(float(call_from_put(5.57, 100, 100, 0.05, 1)), 2) 10.45",
+          "propCount": 5,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "put",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 200
+        },
+        {
+          "name": "d1_d2",
+          "description": "[Level 7 · Derivatives] Black-Scholes d1 and d2. d1 = [ln(S/K) + (r - q + sigma^2/2) T] / (sigma sqrt(T)), d2 = d1 - sigma sqrt(T). q is a continuous dividend yield (Merton), default 0. >>> round(float(d1_d2(100, 100, 0.05, 0.2, 1)[0]), 2) 0.35",
+          "propCount": 6,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "q",
+              "type": "unknown",
+              "required": false,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 272
+        },
+        {
+          "name": "delta",
+          "description": "[Level 7 · Derivatives] Delta, dV/dS. Call: e^(-qT) N(d1). Put: e^(-qT) (N(d1) - 1). >>> round(float(delta(100, 100, 0.05, 0.2, 1)), 2) 0.64",
+          "propCount": 7,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "q",
+              "type": "unknown",
+              "required": false,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 254
+        },
+        {
+          "name": "gamma",
+          "description": "[Level 7 · Derivatives] Gamma, d2V/dS2 = pdf(d1) / (S sigma sqrt(T)). Same for call and put. >>> round(float(gamma(100, 100, 0.05, 0.2, 1)), 4) 0.0188",
+          "propCount": 6,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "q",
+              "type": "unknown",
+              "required": false,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 225
+        },
+        {
+          "name": "gamma_pnl",
+          "description": "[Level 7 · Derivatives] Gamma P&L of a delta-hedged option over dt years. P&L ~ 0.5 * Gamma * S^2 * (sigma_realized^2 - sigma_implied^2) * dt. >>> round(float(gamma_pnl(0.0188, 100, 0.30, 0.20, 1 / 252)), 4) 0.0187",
+          "propCount": 5,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "gamma_",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "realized_vol",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "implied_vol_",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "dt",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 249
+        },
+        {
+          "name": "implied_vol",
+          "description": "[Level 7 · Derivatives] Implied volatility: the sigma with BS(sigma) = market price (Brent root find). Raises ValueError if the price is outside no-arbitrage bounds. If the root lies above ``hi`` the upper bracket is doubled (up to a vol of 1000, i.e. 100000%), so very high vols such as 6.0 round-trip. ``q`` is the continuous dividend yield (default 0). >>> round(implied_vol(10.4506, 100, 100, 0.0",
+          "propCount": 9,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "price",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "lo",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "hi",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "q",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 358
+        },
+        {
+          "name": "parity_gap",
+          "description": "[Level 7 · Derivatives] Arbitrage gap (C - P) - (S - K exp(-rT)). Zero means no arbitrage. Positive: calls rich vs puts (sell call, buy put, buy stock, borrow). Negative: calls cheap vs puts (buy call, sell put, short stock, lend). >>> round(float(parity_gap(10.45, 5.57, 100, 100, 0.05, 1)), 2) 0.0",
+          "propCount": 6,
+          "requiredCount": 6,
+          "params": [
+            {
+              "name": "call",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "put",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 269
+        },
+        {
+          "name": "put_from_call",
+          "description": "[Level 7 · Derivatives] Put price from put-call parity, P = C - S + K exp(-rT). >>> round(float(put_from_call(10.45, 100, 100, 0.05, 1)), 2) 5.57",
+          "propCount": 5,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "call",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 201
+        },
+        {
+          "name": "rho",
+          "description": "[Level 7 · Derivatives] Rho, dV/dr per 1.00 of rate. >>> round(float(rho(100, 100, 0.05, 0.2, 1)), 2) 53.23",
+          "propCount": 7,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "q",
+              "type": "unknown",
+              "required": false,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 233
+        },
+        {
+          "name": "theta",
+          "description": "[Level 7 · Derivatives] Theta, dV/dt per year (negative for long options; divide by 365 for per day). >>> round(float(theta(100, 100, 0.05, 0.2, 1)), 2) -6.41",
+          "propCount": 7,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "q",
+              "type": "unknown",
+              "required": false,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 241
+        },
+        {
+          "name": "vega",
+          "description": "[Level 7 · Derivatives] Vega, dV/dsigma = S pdf(d1) sqrt(T), per 1.00 of vol (divide by 100 for 1 vol point). >>> round(float(vega(100, 100, 0.05, 0.2, 1)), 2) 37.52",
+          "propCount": 6,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "S",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "K",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "r",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "T",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "q",
+              "type": "unknown",
+              "required": false,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 234
+        },
+        {
+          "name": "alpha",
+          "description": "[Level 8 · Portfolio and risk] Alpha = realized return minus the CAPM expected return. >>> round(alpha(0.12, 1.5, 0.03, 0.08), 4) 0.015",
+          "propCount": 4,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "realized_return",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "beta_i",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "rf",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "market_return",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 167
+        },
+        {
+          "name": "annualize_sharpe",
+          "description": "[Level 8 · Portfolio and risk] SR_year = SR_period * sqrt(periods per year). >>> round(annualize_sharpe(0.1), 2) 1.59",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "sr_period",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "periods_per_year",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 126
+        },
+        {
+          "name": "beta",
+          "description": "[Level 8 · Portfolio and risk] Beta = Cov(R_i, R_m) / Var(R_m). >>> round(beta([0.02, 0.04, 0.06], [0.01, 0.02, 0.03]), 6) 2.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "asset_returns",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "market_returns",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 143
+        },
+        {
+          "name": "capm_expected_return",
+          "description": "[Level 8 · Portfolio and risk] CAPM: E[R_i] = rf + beta * (E[R_m] - rf). >>> round(capm_expected_return(1.5, 0.03, 0.08), 4) 0.105",
+          "propCount": 3,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "beta_i",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "rf",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "market_return",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 157
+        },
+        {
+          "name": "fama_french_expected_excess",
+          "description": "[Level 8 · Portfolio and risk] Model excess return: alpha + b*MKT + s*SMB + h*HML (error term has mean 0). >>> round(fama_french_expected_excess(0.0, 1.0, 0.5, 0.3, 0.06, 0.02, 0.03), 4) 0.079",
+          "propCount": 7,
+          "requiredCount": 7,
+          "params": [
+            {
+              "name": "alpha_i",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "b",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "s",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "h",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "mkt",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "smb",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "hml",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 272
+        },
+        {
+          "name": "kelly_bet_fraction",
+          "description": "[Level 8 · Portfolio and risk] Kelly for a bet: f* = (b*p - q) / b with q = 1 - p, b = net odds. Negative result means no edge (do not bet). >>> round(kelly_bet_fraction(0.55, 1.0), 4) 0.1",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "p",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "b",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 154
+        },
+        {
+          "name": "kelly_continuous",
+          "description": "[Level 8 · Portfolio and risk] Kelly leverage for a continuous asset: f* = (mu - rf) / sigma^2. >>> round(kelly_continuous(0.10, 0.02, 0.20), 4) 2.0",
+          "propCount": 3,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "mu",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "rf",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "sigma",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 156
+        },
+        {
+          "name": "max_drawdown",
+          "description": "[Level 8 · Portfolio and risk] Largest peak-to-trough fall of an equity curve, as a positive fraction. >>> round(max_drawdown([100, 120, 90, 110, 80, 130]), 4) 0.3333",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "equity",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            }
+          ],
+          "tokens": 116
+        },
+        {
+          "name": "ols_factor_loadings",
+          "description": "[Level 8 · Portfolio and risk] OLS fit of R_i - rf = alpha + b*MKT + s*SMB + h*HML + eps. Args: excess_returns: shape (T,), asset return minus risk-free. factors: shape (T, k) (or (T,) for one factor), e.g. columns MKT, SMB, HML. Returns: array [alpha, b_1, ..., b_k]. >>> f = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 1], [2, 1, 0]] >>> y = [0.01 + 1.0*a + 0.5*b + 0.2*c for a, b, c in f] >>> [round(",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "excess_returns",
+              "type": "array",
+              "required": true,
+              "desc": "shape (T,), asset return minus risk-free."
+            },
+            {
+              "name": "factors",
+              "type": "array",
+              "required": true,
+              "desc": "shape (T, k) (or (T,) for one factor), e.g. columns MKT, SMB, HML. Returns: array [alpha, b_1, ..., b_k]."
+            }
+          ],
+          "tokens": 351
+        },
+        {
+          "name": "parametric_es",
+          "description": "[Level 8 · Portfolio and risk] Normal expected shortfall = sigma * phi(z) / (1 - c) * V. >>> round(parametric_es(0.02, 1_000_000, 0.95), -2) 41300.0",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "confidence",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 155
+        },
+        {
+          "name": "parametric_var",
+          "description": "[Level 8 · Portfolio and risk] Normal VaR = z * sigma * V (z = 1.645 at 95%; exact quantile used). >>> round(parametric_var(0.02, 1_000_000, 0.95), -2) 32900.0",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "confidence",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 161
+        },
+        {
+          "name": "sharpe_ratio",
+          "description": "[Level 8 · Portfolio and risk] Sharpe ratio = mean(R - rf) / std(R) (sample std, per period). >>> round(sharpe_ratio([0.02, 0.0, 0.01, 0.03]), 4) 1.1619",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "returns",
+              "type": "array",
+              "required": true,
+              "desc": "List of numbers (nested lists for a matrix)."
+            },
+            {
+              "name": "rf",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 143
+        },
+        {
+          "name": "as_quotes",
+          "description": "[Level 9 · Microstructure and execution] Bid and ask centred on the reservation price: (r - spread/2, r + spread/2). >>> b, a = as_quotes(100, 0, 0.1, 0.02, 1, 1.5) >>> round(float(a - b), 4) 1.2908",
+          "propCount": 6,
+          "requiredCount": 6,
+          "params": [
+            {
+              "name": "mid",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "inventory",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "gamma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "time_left",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "k",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 243
+        },
+        {
+          "name": "book_imbalance",
+          "description": "[Level 9 · Microstructure and execution] I = Q_bid / (Q_bid + Q_ask), in [0, 1]. Above 0.5 the bid side is heavier. >>> float(book_imbalance(10, 30)) 0.25",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "bid_size",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "ask_size",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 144
+        },
+        {
+          "name": "half_spread_cost_bps",
+          "description": "[Level 9 · Microstructure and execution] Cost of crossing the spread once (half the spread), in bps. A round trip (buy at ask, sell at bid) costs the full spread. >>> round(float(half_spread_cost_bps(99.98, 100.02)), 6) 2.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "bid",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "ask",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 157
+        },
+        {
+          "name": "implementation_shortfall",
+          "description": "[Level 9 · Microstructure and execution] Shortfall = paper P&L - real P&L, as a cost in currency (positive = you lost). side is \"buy\" or \"sell\". Paper trade: the whole order at decision_price. Real trade: the fills. Unfilled quantity (if total_quantity is larger than the filled amount) is charged against final_price (opportunity cost). >>> round(implementation_shortfall(\"buy\", 100, [100.1, 100.3],",
+          "propCount": 6,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "side",
+              "type": "string",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "decision_price",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "fill_prices",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "fill_quantities",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "total_quantity",
+              "type": "anyOf",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "final_price",
+              "type": "anyOf",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 310
+        },
+        {
+          "name": "mid_price",
+          "description": "[Level 9 · Microstructure and execution] Mid price (bid + ask) / 2. >>> float(mid_price(99.98, 100.02)) 100.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "bid",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "ask",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 118
+        },
+        {
+          "name": "optimal_spread",
+          "description": "[Level 9 · Microstructure and execution] Avellaneda-Stoikov total spread = gamma sigma^2 (T - t) + (2/gamma) ln(1 + gamma/k). >>> round(float(optimal_spread(0.1, 0.02, 1, 1.5)), 4) 1.2908",
+          "propCount": 4,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "gamma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "time_left",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "k",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 198
+        },
+        {
+          "name": "reservation_price",
+          "description": "[Level 9 · Microstructure and execution] Avellaneda-Stoikov reservation price r = s - q * gamma * sigma^2 * (T - t). Long inventory (q > 0) pushes r below the mid, so you sell more easily. >>> round(float(reservation_price(100, 5, 0.1, 2, 1)), 6) 98.0",
+          "propCount": 5,
+          "requiredCount": 5,
+          "params": [
+            {
+              "name": "mid",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "inventory",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "gamma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "time_left",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 230
+        },
+        {
+          "name": "spread_bps",
+          "description": "[Level 9 · Microstructure and execution] Quoted spread in basis points of the mid: (ask - bid) / mid * 1e4. >>> round(float(spread_bps(99.98, 100.02)), 6) 4.0",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "bid",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "ask",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "name": "sqrt_impact",
+          "description": "[Level 9 · Microstructure and execution] Square-root impact: dP/P = Y * sigma * sqrt(Q / V). sigma is the daily volatility (0.02 = 2%). Returns a fraction of price. >>> round(float(sqrt_impact(0.02, 1, 100)), 6) 0.002",
+          "propCount": 4,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "sigma",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "order_size",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "daily_volume",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "y",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 198
+        },
+        {
+          "name": "twap",
+          "description": "[Level 9 · Microstructure and execution] Time-weighted average price: equal slices over time, so the plain mean. >>> twap([100, 101]) 100.5",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "prices",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 97
+        },
+        {
+          "name": "vwap",
+          "description": "[Level 9 · Microstructure and execution] Volume-weighted average price: sum(p*q) / sum(q). >>> vwap([100, 101], [10, 30]) 100.75",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "prices",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "quantities",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 124
+        },
+        {
+          "name": "weighted_mid",
+          "description": "[Level 9 · Microstructure and execution] Size-weighted mid (P_bid*Q_ask + P_ask*Q_bid) / (Q_bid + Q_ask). A thin ask pulls fair value toward the ask, a thin bid toward the bid. >>> round(float(weighted_mid(99.98, 100.02, 10, 30)), 6) 99.99",
+          "propCount": 4,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "bid",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "ask",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "bid_size",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "ask_size",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 210
+        },
+        {
+          "name": "classification_metrics",
+          "description": "[Level 10 · Research and ML] Confusion counts, accuracy, precision, recall and F1 for 0/1 labels. >>> classification_metrics([1, 0, 0, 0], [0, 0, 0, 0])[\"accuracy\"] 0.75",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "y_true",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "y_pred",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 144
+        },
+        {
+          "name": "deflated_sharpe_ratio",
+          "description": "[Level 10 · Research and ML] Probability that the observed Sharpe ``sr`` beats the expected maximum Sharpe of ``n_trials`` unskilled trials (PSR with SR0 = expected_max_sharpe as benchmark). This is significance after multiple testing. It does not prove the best strategy is real, only that it is unlikely to be the lucky winner of n_trials. >>> deflated_sharpe_ratio(0.5, 1, 0.1, 100) > 0.99 True",
+          "propCount": 6,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "sr",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "n_trials",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "sr_std",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "n_obs",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "skew",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "kurtosis",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 281
+        },
+        {
+          "name": "expected_duration",
+          "description": "[Level 10 · Research and ML] Expected number of periods a regime lasts once entered: 1 / (1 - P_ii). >>> expected_duration([[0.9, 0.1], [0.2, 0.8]]).round(2).tolist() [10.0, 5.0]",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "P",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 126
+        },
+        {
+          "name": "expected_max_sharpe",
+          "description": "[Level 10 · Research and ML] SR0: the Sharpe the luckiest of N worthless tries is expected to show. SR0 = sr_std * [(1-g) * Phi^-1(1 - 1/N) + g * Phi^-1(1 - 1/(N e))], g = Euler gamma. >>> round(expected_max_sharpe(50, 0.5), 2) 1.14",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "n_trials",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "sr_std",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 176
+        },
+        {
+          "name": "f1_score",
+          "description": "[Level 10 · Research and ML] F1 = 2PR / (P + R), the harmonic mean of precision and recall. >>> round(f1_score(8, 2, 8), 3) 0.615",
+          "propCount": 3,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "tp",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "fp",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "fn",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 144
+        },
+        {
+          "name": "fit_gaussian_hmm",
+          "description": "[Level 10 · Research and ML] Fit a Gaussian HMM with Baum-Welch (EM). Returns (P, means, stds, log_likelihood). States are sorted by mean, lowest first. Fit on past data only, then call ``hmm_filter`` on new data. >>> rng = np.random.default_rng(0) >>> x = np.r_[rng.normal(0, 0.01, 300), rng.normal(0, 0.05, 300)] >>> P, mu, sd, ll = fit_gaussian_hmm(x, 2) >>> bool(sd.max() > 2 * sd.min()) True",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "returns",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "n_states",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "n_iter",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "seed",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 268
+        },
+        {
+          "name": "hmm_filter",
+          "description": "[Level 10 · Research and ML] Filtered state probabilities P(s_t | r_1..r_t) for a Gaussian HMM. Uses only returns up to t, so there is no look-ahead. (Smoothed or Viterbi labels use the whole sample and must not be used to trade.) >>> p = hmm_filter([0.01, -0.05], [[0.9, 0.1], [0.1, 0.9]], [0.01, -0.04], [0.01, 0.03]) >>> bool(p[1, 1] > p[1, 0]) True",
+          "propCount": 5,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "returns",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "P",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "means",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "stds",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "init",
+              "type": "unknown",
+              "required": false,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 290
+        },
+        {
+          "name": "lag_signal",
+          "description": "[Level 10 · Research and ML] Shift a signal forward in time so it is traded only after it is known. Signal at t becomes the position at t + lag. The first ``lag`` positions are 0. >>> lag_signal([1, -1, 1]).tolist() [0.0, 1.0, -1.0]",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "signal",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "lag",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 154
+        },
+        {
+          "name": "precision",
+          "description": "[Level 10 · Research and ML] P = TP / (TP + FP): how often a 'yes' is right. Returns 0.0 if there are no 'yes'. >>> precision(8, 2) 0.8",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "tp",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "fp",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 123
+        },
+        {
+          "name": "probabilistic_sharpe_ratio",
+          "description": "[Level 10 · Research and ML] Probability that the true Sharpe is above ``sr_benchmark`` (per-period Sharpe). ``kurtosis`` is the raw kurtosis (3 for a normal distribution). >>> round(probabilistic_sharpe_ratio(0.1, 0.0, 100), 2) 0.84",
+          "propCount": 5,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "sr",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "sr_benchmark",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "n_obs",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "skew",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "kurtosis",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 226
+        },
+        {
+          "name": "recall",
+          "description": "[Level 10 · Research and ML] R = TP / (TP + FN): how many real winners you catch. Returns 0.0 if none exist. >>> recall(8, 8) 0.5",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "tp",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "fn",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 118
+        },
+        {
+          "name": "stationary_distribution",
+          "description": "[Level 10 · Research and ML] Long-run share of time spent in each state: pi P = pi. >>> stationary_distribution([[0.9, 0.1], [0.2, 0.8]]).round(4).tolist() [0.6667, 0.3333]",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "P",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 124
+        },
+        {
+          "name": "strategy_returns",
+          "description": "[Level 10 · Research and ML] Per-period strategy return: position * asset return - cost * |trade|. ``signal`` is traded ``lag`` bars later (default 1: signal at t, trade at t+1). ``lag=0`` is look-ahead and is only useful to show how fake it looks. ``cost`` is the proportional cost per unit traded (0.001 = 10 bps). >>> strategy_returns([1, 1, 0], [0.01, 0.02, -0.01], cost=0.001).round(4).tolist() ",
+          "propCount": 4,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "signal",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "asset_returns",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "cost",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "lag",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 268
+        },
+        {
+          "name": "survivorship_bias",
+          "description": "[Level 10 · Research and ML] Average return of survivors minus the average of everything that was ever listed. ``returns`` holds one return per asset, ``survived`` a boolean flag per asset. A positive number is the fake edge you get by testing only today's survivors. >>> survivorship_bias([0.10, 0.06, -0.50, -0.30], [True, True, False, False]) 0.24",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "returns",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            },
+            {
+              "name": "survived",
+              "type": "unknown",
+              "required": true,
+              "desc": "A number, or a list of numbers for many values at once."
+            }
+          ],
+          "tokens": 183
+        },
+        {
+          "name": "walk_forward_splits",
+          "description": "[Level 10 · Research and ML] Yield (train_idx, test_idx) pairs that roll forward through time. Train is always strictly before test. ``purge`` removes the last ``purge`` samples of the train block, so labels that look ahead into the test block do not leak. ``expanding=True`` keeps the train start fixed at 0. >>> [(tr.tolist(), te.tolist()) for tr, te in walk_forward_splits(6, 3, 1)] [([0, 1, 2], [",
+          "propCount": 5,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "n",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "train_size",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "test_size",
+              "type": "integer",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "purge",
+              "type": "integer",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "expanding",
+              "type": "boolean",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 287
+        },
+        {
+          "name": "check_strategy",
+          "description": "[Level 11 · Check my strategy] Check a strategy's returns: Sharpe significance, deflation, drawdown, risk, Kelly, verdict. Args: returns: periodic strategy returns as decimals (0.01 = 1%), at least 10 values. periods_per_year: 252 daily, 52 weekly, 12 monthly. n_trials: how many strategy variants/parameters you tried before picking this one. trials_sharpe_std: std of the ANNUALIZED Sharpe across y",
+          "propCount": 6,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "returns",
+              "type": "array",
+              "required": true,
+              "desc": "periodic strategy returns as decimals (0.01 = 1%), at least 10 values."
+            },
+            {
+              "name": "periods_per_year",
+              "type": "number",
+              "required": false,
+              "desc": "252 daily, 52 weekly, 12 monthly."
+            },
+            {
+              "name": "n_trials",
+              "type": "integer",
+              "required": false,
+              "desc": "how many strategy variants/parameters you tried before picking this one."
+            },
+            {
+              "name": "trials_sharpe_std",
+              "type": "anyOf",
+              "required": false,
+              "desc": "std of the ANNUALIZED Sharpe across your trials. Default: the standard error of this series' Sharpe, 1/sqrt(n_obs - 1) p"
+            },
+            {
+              "name": "risk_free",
+              "type": "number",
+              "required": false,
+              "desc": "annual risk-free rate (decimal), subtracted from returns."
+            },
+            {
+              "name": "confidence",
+              "type": "number",
+              "required": false,
+              "desc": "confidence for VaR/ES and for the minimum track record length. Returns a dict with n_obs, ann_return, ann_vol, sharpe, s"
+            }
+          ],
+          "tokens": 709
+        },
+        {
+          "name": "min_track_record_length",
+          "description": "[Level 11 · Check my strategy] Observations needed for the PSR to reach ``confidence`` (per-period SR). MinTRL = 1 + [1 - skew*SR + (kurtosis-1)/4 * SR^2] * (z_c / (SR - SR*))^2 Bailey & Lopez de Prado (2012). ``kurtosis`` is raw (3 = normal). Returns None when SR <= benchmark (no track record length is enough). >>> round(min_track_record_length(0.1, 0.0)) 273",
+          "propCount": 5,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "sr",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "sr_benchmark",
+              "type": "number",
+              "required": true,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "skew",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "kurtosis",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            },
+            {
+              "name": "confidence",
+              "type": "number",
+              "required": false,
+              "desc": "See the formula in the tool description."
+            }
+          ],
+          "tokens": 270
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 97940,
+      "exact_tokens": 27366,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 27366,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "python3 -m qtmath.mcp_server  [cloud, pip install --user --break-system-packages git+https://github.com/51bodila/quant-trading-math]",
+      "error": null,
+      "stderr": "",
+      "notes": "量化交易数学 MCP Server（qtmath）：10 级 50 公式、约 150 个带测试的 Python 函数（贝叶斯/期权定价/Kelly/统计检验/组合期望等），让 AI 代理直接调函数算数。实测 150 工具 / 27,366 token / 98KB schema / 568ms。安装：pip install git+https://github.com/51bodila/quant-trading-math；启动：qtmath-mcp（或 python3 -m qtmath.mcp_server）。",
+      "notes_en": "Quant-trading math MCP server (qtmath): 10 levels, 50 formulas, ~150 tested Python functions (Bayes, option pricing, Kelly, statistical tests, portfolio expectation, ...) so an AI agent calls tested math instead of guessing. Measured 150 tools / 27,366 tokens / 98 KB schema / 568 ms. Install: pip install git+https://github.com/51bodila/quant-trading-math; run: qtmath-mcp (or python3 -m qtmath.mcp_server).",
+      "history": [
+        {
+          "probed_at": "2026-12-19T08:02:27.106Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 568,
+          "real_tool_count": 150,
+          "schema_bytes": 97940,
+          "exact_tokens": 27366,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 27366,
           "error": null
         }
       ]

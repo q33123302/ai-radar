@@ -87,6 +87,12 @@ const TARGETS = [
   'hejingzhouai/geminidock',
   'StanislavV01/pdfctx',
   'HyunSeob/droidpod',
+  // 2026-12-19 今日热榜（Hermes 15:58 选品）
+  'LewisOrton/tailremote',
+  '51bodila/quant-trading-math',
+  'Misakago/langcore-live2d-studio',
+  'nexu-io/opentv',
+  'petergpt/cpp-3d-styles',
 ];
 
 function normalizeRepo(r) {
