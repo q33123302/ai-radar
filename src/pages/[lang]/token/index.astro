@@ -5,7 +5,7 @@ import { ui, langPrefix, type Lang } from '../../../i18n/site';
 import { TOKEN_UI } from '../../../i18n/token';
 import { dailyDates } from '../../../lib/registry';
 import FaqSection from '../../../components/FaqSection.astro';
-import { FAQ, faqJsonLd } from '../../../i18n/faq';
+import { FAQ } from '../../../i18n/faq';
 
 export function getStaticPaths() {
   return (['en', 'ja', 'ko'] as Lang[]).map((lang) => ({ params: { lang } }));
@@ -34,9 +34,9 @@ const jsonLd = {
 
 /** FAQ：4 条真实搜索问句，答案开头 40 字直接给结论 */
 const faqItems = FAQ.token[lang];
-const jsonLdAll = [jsonLd, faqJsonLd(faqItems)];
+// FAQPage 由 TokenView 统一输出（3 条自带 + 下面 4 条 = 单个 7 问 FAQPage）
 ---
-<Base lang={lang} path="token" title={`${k.title} — ${t.siteName}`} desc={desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLdAll}>
-  <TokenView lang={lang} />
+<Base lang={lang} path="token" title={`${k.title} — ${t.siteName}`} desc={desc} latestDaily={dailyDates()[0] ?? null} jsonLd={jsonLd}>
+  <TokenView lang={lang} faqItems={faqItems} />
   <FaqSection lang={lang} items={faqItems} />
 </Base>

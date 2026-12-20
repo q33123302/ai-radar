@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ListView from '../../components/ListView.astro';
 import { ui, langPrefix, type Lang } from '../../i18n/site';
 import { projects, dailyDates } from '../../lib/registry';
+import { loadLab } from '../../lib/lab';
 
 export function getStaticPaths() {
   return (['en', 'ja', 'ko'] as Lang[]).map((lang) => ({ params: { lang } }));
@@ -11,6 +12,9 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 const t = ui(lang);
 const list = projects().sort((a, b) => b.metrics.stars - a.metrics.stars);
+// /all/ 描述里的数字现算（不写死）：已发布项目数 + 真机实测通过数
+const probedCount = [...loadLab().values()].filter((s) => s?.ok && s?.exact_tokens).length;
+const desc = t.list.desc(list.length, probedCount);
 
 /**
  * CollectionPage + ItemList + BreadcrumbList。
@@ -24,7 +28,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: t.list.title,
-    description: t.list.desc,
+    description: desc,
     inLanguage: lang,
     url: `${site}${langPrefix(lang)}/all/`,
     isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${site}/` },
@@ -50,6 +54,6 @@ const jsonLd = [
   },
 ];
 ---
-<Base lang={lang} path="all" jsonLd={jsonLd} title={`${t.list.title} — ${t.siteName}`} desc={t.list.desc} latestDaily={dailyDates()[0] ?? null}>
-  <ListView lang={lang} heading={t.list.title} sub={t.list.desc} list={list} grouped={true} />
+<Base lang={lang} path="all" jsonLd={jsonLd} title={`${t.list.title} — ${t.siteName}`} desc={desc} latestDaily={dailyDates()[0] ?? null}>
+  <ListView lang={lang} heading={t.list.title} sub={desc} list={list} grouped={true} />
 </Base>

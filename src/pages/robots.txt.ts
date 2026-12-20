@@ -66,9 +66,8 @@ Disallow: /
 
 # ── 脏参数 ──
 # 旧 pvuv.ai 统计脚本会给页面追加 ?__pvhp=1，GSC 已收录过这类 URL。
-# 脚本已删除，这条规则拦住历史残留与外部误链。
-Disallow: /*?__pvhp=
-Disallow: /*&__pvhp=
+# 脚本已删除；现在由边缘 301 规则把 ?__pvhp= 去参到干净路径（/path?__pvhp=1 → /path），
+# 不再用 Disallow 拦 Googlebot —— 得让它能抓到 301，旧参数 URL 才能被清掉。
 `;
 
   return new Response(body, {

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ListView from '../../components/ListView.astro';
 import { ui } from '../../i18n/site';
 import { projects, dailyDates } from '../../lib/registry';
+import { loadLab } from '../../lib/lab';
 import { tagPages, normalizeTag } from '../../lib/urls';
 
 export function getStaticPaths() {
@@ -13,6 +14,8 @@ export function getStaticPaths() {
 const lang = 'zh' as const;
 const { tag } = Astro.params as { tag: string };
 const t = ui(lang);
+const probedCount = [...loadLab().values()].filter((s) => s?.ok && s?.exact_tokens).length;
+const desc = t.list.desc(projects().length, probedCount);
 // 归并后的标签要收拢所有别名下的项目
 const list = projects()
   .filter((p) => (p.tags ?? []).some((x) => normalizeTag(x) === tag))
@@ -20,6 +23,6 @@ const list = projects()
 ---
 <Base
   noindex={true}
-  lang={lang} path={`t/${tag}`} title={`#${tag} — ${t.siteName}`} desc={`#${tag} · ${t.list.desc}`} latestDaily={dailyDates()[0] ?? null}>
-  <ListView lang={lang} heading={`#${tag}`} sub={t.list.desc} list={list} />
+  lang={lang} path={`t/${tag}`} title={`#${tag} — ${t.siteName}`} desc={`#${tag} · ${desc}`} latestDaily={dailyDates()[0] ?? null}>
+  <ListView lang={lang} heading={`#${tag}`} sub={desc} list={list} />
 </Base>

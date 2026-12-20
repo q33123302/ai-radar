@@ -11,12 +11,15 @@ import { projects, probeOf } from '../lib/registry';
 import { loadLab } from '../lib/lab';
 import { CONTEXTS, PER_TOOL, PER_SERVER, TOOL_RANGE } from '../lib/token';
 import { mdInline } from '../lib/md';
+import type { FaqItem } from '../i18n/faq';
 
 interface Props {
   lang: Lang;
+  /** 该语种的 4 条 FAQ（FAQ.token[lang]，页面传入）；与自带 3 条合并成单个 FAQPage */
+  faqItems?: FaqItem[];
 }
 
-const { lang } = Astro.props;
+const { lang, faqItems = [] } = Astro.props;
 const t = ui(lang);
 const k = TOKEN_UI[lang];
 
@@ -125,6 +128,73 @@ const STACK_4_SUM = STACK_4.reduce((sum, name) => {
 const fmt = (n) => n.toLocaleString('en-US');
 const stackPct = ((STACK_4_SUM / 200000) * 100).toFixed(0);
 
+/**
+ * Token 页自带的 3 条 FAQ。
+ *
+ * 可见正文与 JSON-LD 共用这一份数组（逐字一致，不另写缩写版）；
+ * 页面再传入 FAQ.token[lang] 的 4 条，合并成单个 FAQPage（共 7 问）。
+ */
+const tokenFaq: FaqItem[] =
+  lang === 'zh'
+    ? [
+        {
+          q: '一个 MCP Server 平均占多少 token？',
+          a: `实测 ${PROBED_COUNT} 个合计 231,137 token，平均 7,705 一个。但平均值没意义 —— 最轻的 server-postgres 只有 ${fmt(tokMin)} token，最重的 sentry-mcp 是 ${fmt(tokMax)}。`,
+        },
+        {
+          q: '装 10 个 MCP 会吃掉多少上下文？',
+          a: `按平均值算约 77,000 token，开工前就没掉 200K 的 38%。前 3 重的（sentry + firecrawl + mongodb）加起来 121,503 token，是 200K 的 61%。`,
+        },
+        {
+          q: '怎么把开销压下来？',
+          a: `先算再装：把 mcpServers 配置粘到下面，直接看这个组合的总开销。超预算就按「单工具单价」换轻的 —— server-git 是 158 token/工具，能顶掉一整类重方案。`,
+        },
+      ]
+    : lang === 'ja'
+      ? [
+          {
+            q: '1 サーバーあたり平均どれくらい？',
+            a: `実測 ${PROBED_COUNT} 個の合計は 231,137 トークン、平均 7,705。ただし平均は参考にならず、最軽の server-postgres は ${fmt(tokMin)}、最重の sentry-mcp は ${fmt(tokMax)}。`,
+          },
+          {
+            q: '10 個入れたらどれくらい？',
+            a: `平均で約 77,000 トークン、200K の 38% が作業前に消えます。上位 3 つ（sentry + firecrawl + mongodb）だけで 121,503 トークン、200K の 61%。`,
+          },
+          {
+            q: 'どう削減する？',
+            a: `入れる前に計算：下に mcpServers 設定を貼れば合計コストが出ます。予算超過なら「1 ツール単価」で軽いものに交換 — server-git は 158 トークン/ツールで重い構成を置き換えられます。`,
+          },
+        ]
+      : lang === 'ko'
+        ? [
+            {
+              q: '서버당 평균 얼마인가요?',
+              a: `실측 ${PROBED_COUNT}개 합계 231,137 토큰, 평균 7,705. 다만 평균은 무의미합니다. 최경량 server-postgres는 ${fmt(tokMin)}, 최중량 sentry-mcp는 ${fmt(tokMax)}.`,
+            },
+            {
+              q: '10개 설치하면 얼마나 쓰나요?',
+              a: `평균 기준 약 77,000 토큰으로 200K의 38%가 작업 전에 사라집니다. 상위 3개(sentry + firecrawl + mongodb)만 121,503 토큰, 200K의 61%.`,
+            },
+            {
+              q: '어떻게 줄이나요?',
+              a: `설치 전에 계산: 아래에 mcpServers 설정을 붙이면 총 비용이 나옵니다. 예산 초과면 '도구당 단가'로 가벼운 것으로 교체 — server-git은 158 토큰/도구로 무거운 구성을 대체합니다.`,
+            },
+          ]
+        : [
+            {
+              q: 'How much does one MCP server cost on average?',
+              a: `The ${PROBED_COUNT} servers total 231,137 tokens, averaging 7,705 each. But the average misleads: server-postgres is ${fmt(tokMin)} while sentry-mcp is ${fmt(tokMax)}.`,
+            },
+            {
+              q: 'What happens if I install 10 MCP servers?',
+              a: `At the average that is ~77,000 tokens — 38% of a 200K window gone before you start. The top three (sentry + firecrawl + mongodb) alone total 121,503 tokens, 61% of 200K.`,
+            },
+            {
+              q: 'How do I reduce it?',
+              a: `Measure first: paste your mcpServers config below and read the total. Over budget? Swap by per-tool price — server-git runs 158 tokens/tool and can replace a whole heavy category.`,
+            },
+          ];
+
 const SAMPLE = JSON.stringify(
   {
     mcpServers: {
@@ -176,38 +246,12 @@ const SAMPLE = JSON.stringify(
   </p>
 
   <div class="answer-faq">
-    <h3>{lang === 'zh' ? '一个 MCP Server 平均占多少 token？' : lang === 'ja' ? '1 サーバーあたり平均どれくらい？' : lang === 'ko' ? '서버당 평균 얼마인가요?' : 'How much does one MCP server cost on average?'}</h3>
-    <p>
-      {lang === 'zh'
-        ? `实测 ${PROBED_COUNT} 个合计 231,137 token，平均 7,705 一个。但平均值没意义 —— 最轻的 server-postgres 只有 ${fmt(tokMin)} token，最重的 sentry-mcp 是 ${fmt(tokMax)}。`
-        : lang === 'ja'
-          ? `実測 ${PROBED_COUNT} 個の合計は 231,137 トークン、平均 7,705。ただし平均は参考にならず、最軽の server-postgres は ${fmt(tokMin)}、最重の sentry-mcp は ${fmt(tokMax)}。`
-          : lang === 'ko'
-            ? `실측 ${PROBED_COUNT}개 합계 231,137 토큰, 평균 7,705. 다만 평균은 무의미합니다. 최경량 server-postgres는 ${fmt(tokMin)}, 최중량 sentry-mcp는 ${fmt(tokMax)}.`
-            : `The ${PROBED_COUNT} servers total 231,137 tokens, averaging 7,705 each. But the average misleads: server-postgres is ${fmt(tokMin)} while sentry-mcp is ${fmt(tokMax)}.`}
-    </p>
-
-    <h3>{lang === 'zh' ? '装 10 个 MCP 会吃掉多少上下文？' : lang === 'ja' ? '10 個入れたらどれくらい？' : lang === 'ko' ? '10개 설치하면 얼마나 쓰나요?' : 'What happens if I install 10 MCP servers?'}</h3>
-    <p>
-      {lang === 'zh'
-        ? `按平均值算约 77,000 token，开工前就没掉 200K 的 38%。前 3 重的（sentry + firecrawl + mongodb）加起来 121,503 token，是 200K 的 61%。`
-        : lang === 'ja'
-          ? `平均で約 77,000 トークン、200K の 38% が作業前に消えます。上位 3 つ（sentry + firecrawl + mongodb）だけで 121,503 トークン、200K の 61%。`
-          : lang === 'ko'
-            ? `평균 기준 약 77,000 토큰으로 200K의 38%가 작업 전에 사라집니다. 상위 3개(sentry + firecrawl + mongodb)만 121,503 토큰, 200K의 61%.`
-            : `At the average that is ~77,000 tokens — 38% of a 200K window gone before you start. The top three (sentry + firecrawl + mongodb) alone total 121,503 tokens, 61% of 200K.`}
-    </p>
-
-    <h3>{lang === 'zh' ? '怎么把开销压下来？' : lang === 'ja' ? 'どう削減する？' : lang === 'ko' ? '어떻게 줄이나요?' : 'How do I reduce it?'}</h3>
-    <p>
-      {lang === 'zh'
-        ? `先算再装：把 mcpServers 配置粘到下面，直接看这个组合的总开销。超预算就按「单工具单价」换轻的 —— server-git 是 158 token/工具，能顶掉一整类重方案。`
-        : lang === 'ja'
-          ? `入れる前に計算：下に mcpServers 設定を貼れば合計コストが出ます。予算超過なら「1 ツール単価」で軽いものに交換 — server-git は 158 トークン/ツールで重い構成を置き換えられます。`
-          : lang === 'ko'
-            ? `설치 전에 계산: 아래에 mcpServers 설정을 붙이면 총 비용이 나옵니다. 예산 초과면 '도구당 단가'로 가벼운 것으로 교체 — server-git은 158 토큰/도구로 무거운 구성을 대체합니다.`
-            : `Measure first: paste your mcpServers config below and read the total. Over budget? Swap by per-tool price — server-git runs 158 tokens/tool and can replace a whole heavy category.`}
-    </p>
+    {tokenFaq.map((f) => (
+      <>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </>
+    ))}
   </div>
 
   <script
@@ -215,23 +259,11 @@ const SAMPLE = JSON.stringify(
     set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: lang === 'zh' ? '一个 MCP Server 平均占多少 token？' : 'How much does one MCP server cost on average?',
-          acceptedAnswer: { '@type': 'Answer', text: `实测 ${PROBED_COUNT} 个合计 231,137 token，平均 7,705 token 一个。最轻 ${fmt(tokMin)}，最重 ${fmt(tokMax)}。` },
-        },
-        {
-          '@type': 'Question',
-          name: lang === 'zh' ? '装 10 个 MCP 会吃掉多少上下文？' : 'What happens if I install 10 MCP servers?',
-          acceptedAnswer: { '@type': 'Answer', text: `按平均约 77,000 token，占 200K 的 38%。前 3 重合计 121,503 token，占 61%。` },
-        },
-        {
-          '@type': 'Question',
-          name: lang === 'zh' ? '怎么把开销压下来？' : 'How do I reduce it?',
-          acceptedAnswer: { '@type': 'Answer', text: `先算再装，超预算按单工具单价换轻的方案。server-git 是 158 token/工具。` },
-        },
-      ],
+      mainEntity: [...tokenFaq, ...faqItems].map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
     })}
   />
 </section>
