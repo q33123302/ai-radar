@@ -1,0 +1,147 @@
+{
+  "slug": "alphadl--mesh-repair-mcp",
+  "repo": "alphadl/mesh-repair-mcp",
+  "first_probed_at": "2026-12-20T04:36:13.380Z",
+  "probed_at": "2026-12-20T04:36:13.380Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 112,
+  "real_tool_count": 4,
+  "real_tool_names": [
+    "mesh_check",
+    "mesh_fix",
+    "mesh_deliver",
+    "mesh_compare"
+  ],
+  "real_tool_details": [
+    {
+      "name": "mesh_check",
+      "description": "Check a local mesh against optional acceptance criteria without creating a session. Default solid requires closure. Use reference_path for deviation checks. Returns ready, failed or needs_review.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "input_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "acceptance",
+          "type": "object",
+          "required": false,
+          "desc": "Fixed checks and budgets in the input mesh coordinate system, bound at session creation."
+        },
+        {
+          "name": "profile",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "reference_path",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 785
+    },
+    {
+      "name": "mesh_fix",
+      "description": "Try cleanup and orientation on a NumPy branch under fixed acceptance criteria. Leaves the input file unchanged. Pass the returned session_ids to mesh_compare.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "input_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "acceptance",
+          "type": "object",
+          "required": false,
+          "desc": "Fixed checks and budgets in the input mesh coordinate system, bound at session creation."
+        },
+        {
+          "name": "profile",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 752
+    },
+    {
+      "name": "mesh_deliver",
+      "description": "Export the ready mesh_fix candidate at its expected_version to a new STL or NPZ. STL is rechecked before publication.",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "session_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "expected_version",
+          "type": "integer",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "output_path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 116
+    },
+    {
+      "name": "mesh_compare",
+      "description": "Rank branches using geometry diagnostics. Pass session_ids from mesh_fix for independent delivery_status alongside raw status.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "session_ids",
+          "type": "array",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 97
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 7436,
+  "exact_tokens": 1752,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1752,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uvx mesh-repair-mcp --cad --workspace /tmp/meshwork  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "CAD 导出的 STL/网格质检与修复 MCP（聚焦模式 4 工具：mesh_check / mesh_fix / mesh_deliver / mesh_compare）：检查尺寸、孔位、壁厚等公差并修复网格；默认全量模式 46 工具，开启 Blender 可到 47。实测聚焦 4 工具 / 1,752 token / 7.4KB schema / 112ms。启动：uvx mesh-repair-mcp --cad --workspace <dir>。",
+  "notes_en": "STL/mesh QA and repair MCP for CAD exports (focused 4 tools: mesh_check, mesh_fix, mesh_deliver, mesh_compare): dimension, hole and wall checks plus repair; the default full server exposes 46 tools (47 with Blender). Measured focused 4 tools / 1,752 tokens / 7.4 KB schema / 112 ms. Run: uvx mesh-repair-mcp --cad --workspace <dir>.",
+  "history": [
+    {
+      "probed_at": "2026-12-20T04:36:13.380Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 112,
+      "real_tool_count": 4,
+      "schema_bytes": 7436,
+      "exact_tokens": 1752,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1752,
+      "error": null
+    }
+  ]
+}

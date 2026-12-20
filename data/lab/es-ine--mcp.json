@@ -1,0 +1,121 @@
+{
+  "slug": "es-ine--mcp",
+  "repo": "es-ine/mcp",
+  "first_probed_at": "2026-12-20T04:36:13.380Z",
+  "probed_at": "2026-12-20T04:36:13.380Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 2276,
+  "real_tool_count": 5,
+  "real_tool_names": [
+    "ine_select_operation",
+    "ine_select_multiple_tables",
+    "ine_select_multiple_table_groups",
+    "ine_select_multiple_values",
+    "ine_select_multiple_table_data"
+  ],
+  "real_tool_details": [
+    {
+      "name": "ine_select_operation",
+      "description": "Use this tool FIRST whenever the user asks for any figure or statistic about Spain: population, households, unemployment, employment, prices and inflation (CPI/IPC), GDP, wages, housing, tourism, births, deaths, companies... for the whole country, a region (comunidad autónoma), a province or a municipality, even if the user does not mention INE. It is the entry point to Spain's official statistics",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "params",
+          "type": "unknown",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 1172
+    },
+    {
+      "name": "ine_select_multiple_tables",
+      "description": "STEP 2 of the recommended flow. WHEN TO USE IT: After identifying candidate operations in Step 1 (ine_select_operation), to retrieve available tables within each operation and select the most suitable ones based on query requirements (geographical breakdown, thematic scope, etc.). INPUT PARAMETERS (What it receives): - params.operations (list[OperationTableFilter], required): List of requests per ",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "params",
+          "type": "unknown",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 1244
+    },
+    {
+      "name": "ine_select_multiple_table_groups",
+      "description": "STEP 3 of the recommended flow. WHEN TO USE IT: To concurrently retrieve and filter the variables or groups from multiple tables, determining which structural variables will act as filters based on the user's request. INPUT PARAMETERS (What it receives): - params.requests (list[TableGroupFilterItem], required): List of combinations of tables and variable filtering queries to be resolved in paralle",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "params",
+          "type": "unknown",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 819
+    },
+    {
+      "name": "ine_select_multiple_values",
+      "description": "STEP 4 of the recommended flow. WHEN TO USE IT: To retrieve the values of multiple groups/variables across multiple tables in parallel (without scoring: you choose by reading the names). INPUT PARAMETERS (What it receives): - params.requests (list[TableValueFilterItem], required): List of combined requests for table, group, and value query to be resolved simultaneously in parallel (max 20 items). ",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "params",
+          "type": "unknown",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 1250
+    },
+    {
+      "name": "ine_select_multiple_table_data",
+      "description": "STEP 5 of the recommended flow. WHEN TO USE IT: To concurrently extract quantitative observations from multiple tables by applying 'tv' filters. INPUT PARAMETERS (What it receives): - params.requests (list[TableDataFilterItem], required): List of combined requests for table and 'tv' filters to be resolved simultaneously in parallel (max 20 items). Each item contains: - table_id (str, required): Id",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "params",
+          "type": "unknown",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 1637
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 25552,
+  "exact_tokens": 6120,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 6120,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uv run --directory /tmp/ine-mcp ine-mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "西班牙国家统计局（INE）官方统计 API 的 MCP Server：5 个工具（ine_select_operation / ine_select_multiple_tables / ine_select_multiple_table_groups / ine_select_multiple_values / ine_select_multiple…）按需发现操作、表组与取值并拉数据。实测 5 工具 / 6,120 token / 25.5KB schema / 2.3s。启动：uv run --directory <repo> ine-mcp。",
+  "notes_en": "MCP server for Spain's official statistics API (INE): 5 discovery tools (ine_select_operation, ine_select_multiple_tables, ine_select_multiple_table_groups, ine_select_multiple_values, ...) to pick operations, tables and values then fetch data. Measured 5 tools / 6,120 tokens / 25.5 KB schema / 2.3 s. Run: uv run --directory <repo> ine-mcp.",
+  "history": [
+    {
+      "probed_at": "2026-12-20T04:36:13.380Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 2276,
+      "real_tool_count": 5,
+      "schema_bytes": 25552,
+      "exact_tokens": 6120,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 6120,
+      "error": null
+    }
+  ]
+}

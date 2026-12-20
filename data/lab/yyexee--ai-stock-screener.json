@@ -1,0 +1,460 @@
+{
+  "slug": "yyexee--ai-stock-screener",
+  "repo": "yyexee/ai-stock-screener",
+  "first_probed_at": "2026-12-20T04:36:13.380Z",
+  "probed_at": "2026-12-20T04:36:13.380Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 404,
+  "real_tool_count": 15,
+  "real_tool_names": [
+    "yyexe_list_strategies",
+    "yyexe_get_strategy",
+    "yyexe_compare_strategies",
+    "yyexe_screen",
+    "yyexe_list_patterns",
+    "yyexe_scan_patterns",
+    "yyexe_replay_patterns",
+    "yyexe_overview",
+    "yyexe_doctor_data_sources",
+    "yyexe_notify_status",
+    "yyexe_list_runs",
+    "yyexe_markets_digest",
+    "yyexe_daily_report",
+    "yyexe_markets",
+    "yyexe_diagnose_stock"
+  ],
+  "real_tool_details": [
+    {
+      "name": "yyexe_list_strategies",
+      "description": "List available quantitative stock screening strategies and metadata.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "market",
+          "type": "string",
+          "required": false,
+          "desc": "Optional market filter: cn, us, hk, jp, kr, tw, in."
+        }
+      ],
+      "tokens": 63
+    },
+    {
+      "name": "yyexe_get_strategy",
+      "description": "Get full YAML-derived configuration and factor weights for a named strategy.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Strategy identifier (e.g. balanced_alpha)."
+        }
+      ],
+      "tokens": 61
+    },
+    {
+      "name": "yyexe_compare_strategies",
+      "description": "Compare two strategies across style, data requirements, hard filters, and factor weights.",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "base",
+          "type": "string",
+          "required": true,
+          "desc": "Base strategy name."
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": "Target strategy name."
+        }
+      ],
+      "tokens": 76
+    },
+    {
+      "name": "yyexe_screen",
+      "description": "Run stock screening for a strategy and return structured ScreenResult JSON. Defaults to use_llm=false unless explicitly enabled.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "strategy",
+          "type": "string",
+          "required": true,
+          "desc": "Strategy identifier."
+        },
+        {
+          "name": "market",
+          "type": "string",
+          "required": false,
+          "desc": "Target market (cn/us/hk/jp/kr/tw/in)."
+        },
+        {
+          "name": "max_output",
+          "type": "integer",
+          "required": false,
+          "desc": "Max picks (1-50)."
+        },
+        {
+          "name": "use_llm",
+          "type": "boolean",
+          "required": false,
+          "desc": "Enable L2 LLM ranking."
+        },
+        {
+          "name": "explain_filters",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include L1 waterfall diagnostics."
+        },
+        {
+          "name": "llm_context",
+          "type": "string",
+          "required": false,
+          "desc": "Optional market/theme context for L2 LLM ranking."
+        }
+      ],
+      "tokens": 184
+    },
+    {
+      "name": "yyexe_list_patterns",
+      "description": "List declarative CN daily-matrix technical pattern definitions.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "include_experimental",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 48
+    },
+    {
+      "name": "yyexe_scan_patterns",
+      "description": "Scan the local CN DailyPack for matching chart/volume patterns.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "patterns",
+          "type": "array",
+          "required": false,
+          "desc": "Optional list of built-in pattern names."
+        },
+        {
+          "name": "trade_date",
+          "type": "string",
+          "required": false,
+          "desc": "Optional YYYY-MM-DD trade date."
+        },
+        {
+          "name": "include_experimental",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 91
+    },
+    {
+      "name": "yyexe_replay_patterns",
+      "description": "Replay CN chart patterns point-in-time on the local CN DailyPack with next_open fills and zero-snooping H1->H2 Walk-Forward (Regime x Overhead) audit.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "patterns",
+          "type": "array",
+          "required": false,
+          "desc": "Optional list of built-in pattern names."
+        },
+        {
+          "name": "warmup_days",
+          "type": "integer",
+          "required": false,
+          "desc": "Warmup sessions before evaluating signals (10-200)."
+        },
+        {
+          "name": "cost_bps",
+          "type": "number",
+          "required": false,
+          "desc": "Round-trip trading cost in bps (0-200)."
+        },
+        {
+          "name": "allowed_regimes",
+          "type": "array",
+          "required": false,
+          "desc": "Optional permitted regime stages (e.g. startup, main_up)."
+        },
+        {
+          "name": "excluded_regimes",
+          "type": "array",
+          "required": false,
+          "desc": "Optional excluded regime stages (e.g. freezing, ebb)."
+        },
+        {
+          "name": "max_overhead_pct",
+          "type": "number",
+          "required": false,
+          "desc": "Keep only signals with top-10% overhead supply strictly below this % (e.g. 15)."
+        }
+      ],
+      "tokens": 266
+    },
+    {
+      "name": "yyexe_overview",
+      "description": "Build the yyexe operational overview (strategies, source health, history, performance).",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "strategy",
+          "type": "string",
+          "required": false,
+          "desc": "Optional strategy focus."
+        },
+        {
+          "name": "runs_limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "live_data_check",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 87
+    },
+    {
+      "name": "yyexe_doctor_data_sources",
+      "description": "Inspect snapshot & daily K data source health and strategy field readiness.",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "strategy",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "market",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "run_live",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "check_daily",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 76
+    },
+    {
+      "name": "yyexe_notify_status",
+      "description": "Inspect configured notification channels and ledger path (never exposes secrets).",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 39
+    },
+    {
+      "name": "yyexe_list_runs",
+      "description": "List saved screening runs stored under YYEXE_DATA_DIR/runs.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "strategy",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "market",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 70
+    },
+    {
+      "name": "yyexe_markets_digest",
+      "description": "Build a structured multi-market post-close screening digest (MarketDigest JSON + IM card) from saved runs under YYEXE_DATA_DIR/runs.",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "markets",
+          "type": "array",
+          "required": false,
+          "desc": "Markets to aggregate (default: us, hk, jp, kr, tw, in; also supports cn)."
+        },
+        {
+          "name": "trade_date",
+          "type": "string",
+          "required": false,
+          "desc": "Optional YYYY-MM-DD market session date filter."
+        },
+        {
+          "name": "include_news",
+          "type": "boolean",
+          "required": false,
+          "desc": "Fetch live regional market news headlines (defaults to false for offline speed)."
+        },
+        {
+          "name": "detail_url",
+          "type": "string",
+          "required": false,
+          "desc": "Optional http(s) dashboard URL included in the IM card."
+        }
+      ],
+      "tokens": 164
+    },
+    {
+      "name": "yyexe_daily_report",
+      "description": "Build the offline-safe CN post-close DailyReport JSON + <1200-char IM card (market regime, multi-strategy consensus, AI rebalance diff, and pattern radar) from the local CN DailyPack and saved runs (never spends LLM credits).",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "trade_date",
+          "type": "string",
+          "required": false,
+          "desc": "Optional YYYY-MM-DD trade date (defaults to latest session in DailyPack)."
+        },
+        {
+          "name": "include_runs",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include saved CN strategy runs for the trade date."
+        },
+        {
+          "name": "include_experimental_patterns",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include observation/experimental CN chart patterns."
+        },
+        {
+          "name": "detail_url",
+          "type": "string",
+          "required": false,
+          "desc": "Optional http(s) dashboard URL included in the IM card (empty string omits link)."
+        }
+      ],
+      "tokens": 179
+    },
+    {
+      "name": "yyexe_markets",
+      "description": "Return metadata for all 7 supported equity markets (cn/us/hk/jp/kr/tw/in) or a single market when `market` is specified (currency, timezone, sessions, benchmark).",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "market",
+          "type": "string",
+          "required": false,
+          "desc": "Optional single market code (cn/us/hk/jp/kr/tw/in)."
+        }
+      ],
+      "tokens": 93
+    },
+    {
+      "name": "yyexe_diagnose_stock",
+      "description": "Run a read-only 3D single-stock diagnostic: quote/technical profile, 20-day K-line bars, overhead supply %, pass/fail hard-filter audit across all eligible YAML strategies, CN pattern hits, red-flag risk cap check (<=35), and recent saved run appearances.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "desc": "Stock code or ticker (e.g. '600519', '000001', 'NVDA', '0700.HK')."
+        },
+        {
+          "name": "market",
+          "type": "string",
+          "required": false,
+          "desc": "Target market code: cn (default), us, hk, jp, kr, tw, in."
+        },
+        {
+          "name": "include_announcements",
+          "type": "boolean",
+          "required": false,
+          "desc": "CN only: fetch recent announcements to scan negative event keywords."
+        },
+        {
+          "name": "allow_live_fetch",
+          "type": "boolean",
+          "required": false,
+          "desc": "Allow live snapshot/history network fallback when offline pack/runs lack quote data."
+        },
+        {
+          "name": "runs_limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Number of recent saved runs to scan for appearances (0-100)."
+        },
+        {
+          "name": "bars_limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Number of trailing daily OHLCV bars to return (5-60)."
+        }
+      ],
+      "tokens": 290
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 7972,
+  "exact_tokens": 1789,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1789,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "yyexe mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "美股 + A 股因子选股 MCP Server / CLI（yyexe）：内置策略清单与比较、因子扫描、形态扫描、快照与选股结果（15 个 yyexe_* 工具）。实测 15 工具 / 1,789 token / 8KB schema / 404ms。安装 pip install ai-stock-screener，启动 yyexe mcp（STDIO）。",
+  "notes_en": "US + A-share factor stock screener as MCP server / CLI (yyexe): strategy list/compare, factor and pattern scans, snapshots and screens (15 yyexe_* tools). Measured 15 tools / 1,789 tokens / 8 KB schema / 404 ms. Install: pip install ai-stock-screener; run: yyexe mcp (STDIO).",
+  "history": [
+    {
+      "probed_at": "2026-12-20T04:36:13.380Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 404,
+      "real_tool_count": 15,
+      "schema_bytes": 7972,
+      "exact_tokens": 1789,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1789,
+      "error": null
+    }
+  ]
+}

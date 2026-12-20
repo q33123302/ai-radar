@@ -93,6 +93,15 @@ const TARGETS = [
   'Misakago/langcore-live2d-studio',
   'nexu-io/opentv',
   'petergpt/cpp-3d-styles',
+  // 2026-12-20 今日热榜（Hermes 12:25 补跑）
+  'Bndrwe/bob',
+  'DeadInternetStudios/unslop-godot',
+  'cayden970207/nb3-pixel-character-craft',
+  // 2026-12-20 每日 3-5 个实测：补选近期热门 MCP 候选
+  'msmahdinejad/iran-bourse-mcp',
+  'alphadl/mesh-repair-mcp',
+  'yyexee/ai-stock-screener',
+  'es-ine/mcp',
 ];
 
 function normalizeRepo(r) {
