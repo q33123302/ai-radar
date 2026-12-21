@@ -102,6 +102,21 @@ const TARGETS = [
   'alphadl/mesh-repair-mcp',
   'yyexee/ai-stock-screener',
   'es-ine/mcp',
+  // 2026-12-21 今日热榜（Hermes 15:01）+ 每日 3-5 个实测候选
+  'sybil-solutions/inference-optimisation-skill',
+  'poliucode/antigravity-codex-mcp',
+  'Tonyzedginidze/svgdiagram',
+  'kasonye/browser-pilot',
+  'xsser/agx',
+  'sahenjp/mekiki',
+  'ThinkFlowLab/openSkydive',
+  // 2026-12-21 候补
+  'xiaoguo123456/qc-meteo',
+  'Elfonie/TypePatchLLM',
+  'kevinke1203/a-share-mcp',
+  'qiao/openpiano',
+  'AmajinXLab/gemini-pc-agent',
+  'ConnectChats/ConnectChats',
 ];
 
 function normalizeRepo(r) {

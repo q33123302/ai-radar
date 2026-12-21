@@ -1,0 +1,177 @@
+{
+  "slug": "tonyzedginidze--svgdiagram",
+  "repo": "Tonyzedginidze/svgdiagram",
+  "first_probed_at": "2026-12-21T07:13:14.350Z",
+  "probed_at": "2026-12-21T07:13:14.350Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 1665,
+  "real_tool_count": 4,
+  "real_tool_names": [
+    "list_diagram_designs",
+    "get_diagram_design",
+    "find_diagram_icons",
+    "render_diagram"
+  ],
+  "real_tool_details": [
+    {
+      "name": "list_diagram_designs",
+      "description": "Find published layouts for flowcharts, timelines, comparisons, cycles, organizations and other diagrams. Without arguments it returns 25 reliable starting layouts. With a query it searches every published layout and returns the 25 best matches first, with the total match count: describe the shape of the content in a few plain words (\"customer journey\", \"team structure\", \"pros and cons\", \"steps in ",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 302
+    },
+    {
+      "name": "get_diagram_design",
+      "description": "Get the exact content schema, supported options and a complete example of the content for a design from list_diagram_designs. Read this before filling content for render_diagram, and model the content on the example. Use only properties and values this schema supports.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "design",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 142
+    },
+    {
+      "name": "find_diagram_icons",
+      "description": "Find actual supported UI icon and brand logo IDs by name. Use exact returned IDs for icon fields in diagram content. Results are name matches; choose an icon only when its meaning fits the user's content.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 130
+    },
+    {
+      "name": "render_diagram",
+      "description": "Render the requested diagram locally into clean SVG. First call get_diagram_design for parameterSchema and options. Pass design options inside options, colors in palette, and optional appearance (\"dark\") or background (\"transparent\"). Pass outPath to save directly to a local .svg file without returning large SVG markup in context.",
+      "propCount": 11,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "design",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "parameters",
+          "type": "object",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "outPath",
+          "type": "string",
+          "required": false,
+          "desc": "Optional local .svg file path to write directly to disk (recommended to avoid returning large SVG markup in context)."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "font",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "appearance",
+          "type": "string",
+          "required": false,
+          "desc": "Light (default) or dark neutral surfaces and text. Use dark for dark-mode docs or slides."
+        },
+        {
+          "name": "background",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Canvas background: \"transparent\" or a 6-digit hex color. Omit for the appearance default."
+        },
+        {
+          "name": "palette",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "required": false,
+          "desc": "Design options from get_diagram_design, keyed by option name, such as { \"cardShape\": \"square\" }."
+        },
+        {
+          "name": "caption",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Optional small caption line under the diagram. Defaults to none."
+        }
+      ],
+      "tokens": 490
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 4647,
+  "exact_tokens": 1066,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1066,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y svgdiagram-ai mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "SVG 图表模板 MCP / CLI：内置 1,073 个本地 SVG 图表模板，工具可列出/读取设计、查图标、渲染 SVG（list_diagram_designs / get_diagram_design / find_diagram_icons / render_diagram）。实测 4 工具 / 1,066 token / 4.6KB schema / 1.7s。启动：npx -y svgdiagram-ai mcp。",
+  "notes_en": "SVG diagram template MCP / CLI: 1,073 local SVG diagram templates; tools list/read designs, find icons and render SVG (list_diagram_designs, get_diagram_design, find_diagram_icons, render_diagram). Measured 4 tools / 1,066 tokens / 4.6 KB schema / 1.7 s. Run: npx -y svgdiagram-ai mcp.",
+  "history": [
+    {
+      "probed_at": "2026-12-21T07:13:14.350Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1665,
+      "real_tool_count": 4,
+      "schema_bytes": 4647,
+      "exact_tokens": 1066,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1066,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "slug": "sahenjp--mekiki",
+  "repo": "sahenjp/mekiki",
+  "first_probed_at": "2026-12-21T07:13:14.350Z",
+  "probed_at": "2026-12-21T07:13:14.350Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 20,
+  "real_tool_count": 6,
+  "real_tool_names": [
+    "oss_discover",
+    "oss_compare",
+    "oss_inspect",
+    "oss_verify",
+    "oss_audit",
+    "oss_alternatives"
+  ],
+  "real_tool_details": [
+    {
+      "name": "oss_discover",
+      "description": "Discover open-source candidates for a technical query across GitHub, Hacker News, and an optional self-hosted web search. Returns scored, deduplicated candidates with risk flags.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "desc": "Optional language filter, e.g. Rust, TypeScript, Python"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum candidates to return (default 10)"
+        },
+        {
+          "name": "privacy",
+          "type": "string",
+          "required": false,
+          "desc": "Optional per-call privacy override"
+        },
+        {
+          "name": "profile",
+          "type": "string",
+          "required": false,
+          "desc": "Scoring profile"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Cleaned, abstract technical query (no secrets, paths, or private data)"
+        }
+      ],
+      "tokens": 221
+    },
+    {
+      "name": "oss_compare",
+      "description": "Compare 1-8 GitHub repositories side by side: maintenance, adoption, community, readiness, license, install hooks, registry identity, and dependency signals.",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "privacy",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "profile",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": false,
+          "desc": "Single repository slug alternative to repos"
+        },
+        {
+          "name": "repos",
+          "type": "array",
+          "required": false,
+          "desc": "Repository slugs in owner/repo form"
+        }
+      ],
+      "tokens": 166
+    },
+    {
+      "name": "oss_inspect",
+      "description": "Deep read-only inspection of one GitHub repository: file tree, manifest files, issues, releases, and prompt-injection screening. Never clones or builds code.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "file",
+          "type": "array",
+          "required": false,
+          "desc": "Optional repository-relative file paths to fetch"
+        },
+        {
+          "name": "files",
+          "type": "array",
+          "required": false,
+          "desc": "Alias for file"
+        },
+        {
+          "name": "privacy",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": true,
+          "desc": "Repository slug in owner/repo form"
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "required": false,
+          "desc": "Optional keyword filter for issues"
+        }
+      ],
+      "tokens": 184
+    },
+    {
+      "name": "oss_verify",
+      "description": "Final anti-slopsquatting verification gate for a package or repository: registry existence, repository backlink, package age vs downloads, known vulnerabilities, OpenSSF Scorecard, license, and install hooks.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "ecosystem",
+          "type": "string",
+          "required": false,
+          "desc": "Ecosystem hint (default auto)"
+        },
+        {
+          "name": "package",
+          "type": "string",
+          "required": false,
+          "desc": "Package name (alternative to target)"
+        },
+        {
+          "name": "privacy",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": false,
+          "desc": "GitHub repository slug to cross-check, or target shorthand"
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": "Package name or owner/repo slug to verify"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": false,
+          "desc": "Optional exact package version for version-specific vulnerability and dependency checks"
+        }
+      ],
+      "tokens": 238
+    },
+    {
+      "name": "oss_audit",
+      "description": "Batch-verify dependencies supplied inline as package pairs or as manifest content. Does not read filesystem paths.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum packages to audit (default 50, or the number of provided packages when omitted)"
+        },
+        {
+          "name": "manifest_content",
+          "type": "string",
+          "required": false,
+          "desc": "Inline manifest content (maximum 256 KiB)"
+        },
+        {
+          "name": "manifest_type",
+          "type": "string",
+          "required": false,
+          "desc": "Manifest format when using manifest_content"
+        },
+        {
+          "name": "packages",
+          "type": "array",
+          "required": false,
+          "desc": "Dependencies to verify inline"
+        },
+        {
+          "name": "privacy",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 286
+    },
+    {
+      "name": "oss_alternatives",
+      "description": "Find open-source alternatives to a target repository or package. Derives search queries from the target, then returns scored, deduplicated alternatives with risk flags, plus Hacker News and web mentions.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "desc": "Optional language filter, e.g. Rust, TypeScript, Python"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum alternatives to return (default 8)"
+        },
+        {
+          "name": "privacy",
+          "type": "string",
+          "required": false,
+          "desc": "Optional per-call privacy override"
+        },
+        {
+          "name": "profile",
+          "type": "string",
+          "required": false,
+          "desc": "Scoring profile"
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": "Target repository slug in owner/repo form, or a descriptive name/package to find alternatives for"
+        }
+      ],
+      "tokens": 227
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 5941,
+  "exact_tokens": 1319,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1319,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "mekiki mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "只读的开源软件发现/比较/审查 MCP Server + CLI（mekiki，Rust）：6 个工具（oss_discover / oss_compare / oss_inspect / oss_verify / oss_audit / oss_alternatives），在 AI Agent 安装包之前校验真伪、防 typosquatting（mekiki hook 可拦 npm install）。实测 6 工具 / 1,319 token / 5.9KB schema / 20ms。安装：cargo install mekiki 或下载 release 二进制；启动：mekiki mcp。",
+  "notes_en": "Read-only OSS discovery, comparison, inspection and anti-slopsquatting MCP server + CLI (mekiki, Rust): 6 tools (oss_discover, oss_compare, oss_inspect, oss_verify, oss_audit, oss_alternatives); mekiki hook blocks suspicious installs before an agent runs them. Measured 6 tools / 1,319 tokens / 5.9 KB schema / 20 ms. Install: cargo install mekiki or release binary; run: mekiki mcp.",
+  "history": [
+    {
+      "probed_at": "2026-12-21T07:13:14.350Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 20,
+      "real_tool_count": 6,
+      "schema_bytes": 5941,
+      "exact_tokens": 1319,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1319,
+      "error": null
+    }
+  ]
+}
