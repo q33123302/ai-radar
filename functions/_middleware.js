@@ -12,20 +12,33 @@
 import SKILLS from './_skills-map.json';
 
 const SKILLS_PATH = /^\/(?:(en|ja|ko)\/)?skills(?:\/(.*))?$/;
+const VS_PATH = /^\/(?:(en|ja|ko)\/)?vs(?:\/.+)?$/;
 
 export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
+
   const m = url.pathname.match(SKILLS_PATH);
-  if (!m) return next();
+  if (m) {
+    const lang = m[1] || '';
+    const prefix = lang ? '/' + lang : '';
+    let key = (m[2] ?? '').replace(/\/+$/, '');
+    try { key = decodeURIComponent(key); } catch { /* 非法编码保留原样，走兜底 */ }
+    key = key.trim().toLowerCase();
 
-  const lang = m[1] || '';
-  const prefix = lang ? '/' + lang : '';
-  let key = (m[2] ?? '').replace(/\/+$/, '');
-  try { key = decodeURIComponent(key); } catch { /* 非法编码保留原样，走兜底 */ }
-  key = key.trim().toLowerCase();
+    const slug = key ? SKILLS[key] : null;
+    const target = slug ? `${prefix}/p/${slug}/` : `${prefix}/all/`;
+    return Response.redirect(new URL(target, url.origin).toString(), 301);
+  }
 
-  const slug = key ? SKILLS[key] : null;
-  const target = slug ? `${prefix}/p/${slug}/` : `${prefix}/all/`;
-  return Response.redirect(new URL(target, url.origin).toString(), 301);
+  const vm = url.pathname.match(VS_PATH);
+  if (vm) {
+    const res = await next();
+    if (res.status !== 404) return res;
+    const lang = vm[1] || '';
+    const prefix = lang ? '/' + lang : '';
+    return Response.redirect(new URL(`${prefix}/all/`, url.origin).toString(), 301);
+  }
+
+  return next();
 }
