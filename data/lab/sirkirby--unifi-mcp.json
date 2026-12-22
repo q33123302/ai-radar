@@ -1,0 +1,50 @@
+{
+  "slug": "sirkirby--unifi-mcp",
+  "repo": "sirkirby/unifi-mcp",
+  "first_probed_at": "2026-12-22T05:46:28.259Z",
+  "probed_at": "2026-12-22T05:46:28.259Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 970,
+  "real_tool_count": 1,
+  "real_tool_names": [
+    "unifi_setup_status"
+  ],
+  "real_tool_details": [
+    {
+      "name": "unifi_setup_status",
+      "description": "Report why the unifi-network server has no controller tools, how to configure it and how to load the new settings. Call this when the server's tools are missing.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 318
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 1441,
+  "exact_tokens": 320,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 320,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uvx unifi-network-mcp@latest  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "UniFi 网络 MCP（Network / Protect / Access 等多产品）：未配置控制器时只暴露 1 个 unifi_setup_status 工具（说明如何配置）；配置 UniFi 控制器凭据后网络工具会展开。实测 1 工具 / 320 token / 1.4KB schema / 970ms。启动：uvx unifi-network-mcp@latest。",
+  "notes_en": "UniFi network MCP (Network / Protect / Access, ...): with no controller configured it exposes only 1 tool (unifi_setup_status, explaining setup); network tools expand once a UniFi controller credential is configured. Measured 1 tool / 320 tokens / 1.4 KB schema / 970 ms. Run: uvx unifi-network-mcp@latest.",
+  "history": [
+    {
+      "probed_at": "2026-12-22T05:46:28.259Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 970,
+      "real_tool_count": 1,
+      "schema_bytes": 1441,
+      "exact_tokens": 320,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 320,
+      "error": null
+    }
+  ]
+}

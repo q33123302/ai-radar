@@ -1,0 +1,326 @@
+{
+  "slug": "classfang--ssh-mcp-server",
+  "repo": "classfang/ssh-mcp-server",
+  "first_probed_at": "2026-12-22T05:46:28.259Z",
+  "probed_at": "2026-12-22T05:46:28.259Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 2632,
+  "real_tool_count": 10,
+  "real_tool_names": [
+    "execute-command",
+    "job-start",
+    "job-status",
+    "job-kill",
+    "job-list",
+    "upload",
+    "download",
+    "list-servers",
+    "read-file",
+    "write-file"
+  ],
+  "real_tool_details": [
+    {
+      "name": "execute-command",
+      "description": "Execute command on connected server and get output result. A non-zero exit code is returned as the command's output followed by '[exit code] N' (not as a tool error).",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "cmdString",
+          "type": "string",
+          "required": true,
+          "desc": "Command to execute"
+        },
+        {
+          "name": "directory",
+          "type": "string",
+          "required": false,
+          "desc": "Working directory for command execution"
+        },
+        {
+          "name": "connectionName",
+          "type": "string",
+          "required": false,
+          "desc": "SSH connection name (optional, default is 'default')"
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "desc": "Command execution timeout in milliseconds (optional; overrides the connection's commandTimeoutMs or shellCommandTimeoutM"
+        }
+      ],
+      "tokens": 168
+    },
+    {
+      "name": "job-start",
+      "description": "Start a long-running command in the background on the server and return a job id immediately. Use job-status to read its output and exit code, job-kill to stop it. Prefer this over execute-command for builds, deploys or anything that may exceed the command timeout.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "cmdString",
+          "type": "string",
+          "required": true,
+          "desc": "Command to run in the background"
+        },
+        {
+          "name": "directory",
+          "type": "string",
+          "required": false,
+          "desc": "Working directory for the command"
+        },
+        {
+          "name": "connectionName",
+          "type": "string",
+          "required": false,
+          "desc": "SSH connection name (optional, default is 'default')"
+        }
+      ],
+      "tokens": 149
+    },
+    {
+      "name": "job-status",
+      "description": "Show state (running/exited/killed/lost), exit code, elapsed time and output of a background job. Without offset it returns the last part of the output; with offset it returns output from that byte, and the reply names the next offset so repeated polling only reads what is new.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "jobId",
+          "type": "string",
+          "required": true,
+          "desc": "Job id returned by job-start"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Byte offset to read output from (optional)"
+        },
+        {
+          "name": "tailBytes",
+          "type": "integer",
+          "required": false,
+          "desc": "Without offset: how many trailing bytes of output to show (default 8192)"
+        },
+        {
+          "name": "maxBytes",
+          "type": "integer",
+          "required": false,
+          "desc": "Max bytes of output to return in one call (default 65536)"
+        },
+        {
+          "name": "connectionName",
+          "type": "string",
+          "required": false,
+          "desc": "SSH connection name (optional, default is 'default')"
+        }
+      ],
+      "tokens": 249
+    },
+    {
+      "name": "job-kill",
+      "description": "Stop a running background job (SIGTERM, then SIGKILL after 5s), including its child processes.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "jobId",
+          "type": "string",
+          "required": true,
+          "desc": "Job id returned by job-start"
+        },
+        {
+          "name": "connectionName",
+          "type": "string",
+          "required": false,
+          "desc": "SSH connection name (optional, default is 'default')"
+        }
+      ],
+      "tokens": 103
+    },
+    {
+      "name": "job-list",
+      "description": "List recent background jobs on the server with their state. Finished jobs are pruned after 7 days.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Max jobs to list (default 20)"
+        },
+        {
+          "name": "connectionName",
+          "type": "string",
+          "required": false,
+          "desc": "SSH connection name (optional, default is 'default')"
+        }
+      ],
+      "tokens": 104
+    },
+    {
+      "name": "upload",
+      "description": "Upload a file, or a whole directory (recursively; symlinks skipped, max 2000 files), to connected server",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "localPath",
+          "type": "string",
+          "required": true,
+          "desc": "Local path"
+        },
+        {
+          "name": "remotePath",
+          "type": "string",
+          "required": true,
+          "desc": "Remote path (POSIX absolute like /home/user/file.txt, or Windows drive-absolute like C:/Users/file.txt)"
+        },
+        {
+          "name": "connectionName",
+          "type": "string",
+          "required": false,
+          "desc": "SSH connection name (optional, default is 'default')"
+        }
+      ],
+      "tokens": 140
+    },
+    {
+      "name": "download",
+      "description": "Download a file, or a whole remote directory (recursively; symlinks skipped, max 2000 files), from connected server",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "remotePath",
+          "type": "string",
+          "required": true,
+          "desc": "Remote path (POSIX absolute like /home/user/file.txt, or Windows drive-absolute like C:/Users/file.txt)"
+        },
+        {
+          "name": "localPath",
+          "type": "string",
+          "required": true,
+          "desc": "Local path"
+        },
+        {
+          "name": "connectionName",
+          "type": "string",
+          "required": false,
+          "desc": "SSH connection name (optional, default is 'default')"
+        }
+      ],
+      "tokens": 141
+    },
+    {
+      "name": "list-servers",
+      "description": "List all available SSH server configurations",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 28
+    },
+    {
+      "name": "read-file",
+      "description": "Read a text file on the server over SFTP. Returns a byte range, so large files can be paged: the header names the next offset. Refuses binary files (use download).",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "remotePath",
+          "type": "string",
+          "required": true,
+          "desc": "Remote file path"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Byte offset to start from (default 0)"
+        },
+        {
+          "name": "length",
+          "type": "integer",
+          "required": false,
+          "desc": "Max bytes to read (default 65536)"
+        },
+        {
+          "name": "connectionName",
+          "type": "string",
+          "required": false,
+          "desc": "SSH connection name (optional, default is 'default')"
+        }
+      ],
+      "tokens": 181
+    },
+    {
+      "name": "write-file",
+      "description": "Write text content to a file on the server over SFTP (overwrites, or appends with append=true). Prefer this over echo/heredoc through execute-command for multi-line content or content with quotes.",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "remotePath",
+          "type": "string",
+          "required": true,
+          "desc": "Remote file path"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "desc": "Text content to write (UTF-8)"
+        },
+        {
+          "name": "append",
+          "type": "boolean",
+          "required": false,
+          "desc": "Append instead of overwrite (default false)"
+        },
+        {
+          "name": "mode",
+          "type": "integer",
+          "required": false,
+          "desc": "File permission bits for a newly created file, as a number, e.g. 420 for 0644 (optional)"
+        },
+        {
+          "name": "connectionName",
+          "type": "string",
+          "required": false,
+          "desc": "SSH connection name (optional, default is 'default')"
+        }
+      ],
+      "tokens": 200
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 6369,
+  "exact_tokens": 1464,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1464,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y @fangjunjie/ssh-mcp-server@2 --host 127.0.0.1 --username test --password test  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "SSH MCP Server：10 个工具（execute-command / job-start / job-status / job-kill / job-list / upload / download / list-servers / read-file / write-file），带命令白名单/黑名单与路径限制。需给 --host 等连接参数才会启动（SSH 连接在首次执行命令时建立）。实测 10 工具 / 1,464 token / 6.4KB schema / 2.6s。启动：npx -y @fangjunjie/ssh-mcp-server@2 --host <h> --username <u> --password <p>。",
+  "notes_en": "SSH MCP server: 10 tools (execute-command, job-start, job-status, job-kill, job-list, upload, download, list-servers, read-file, write-file) with command whitelist/blacklist and path restrictions. Requires connection args (--host etc.) to start; the SSH connection opens on first command. Measured 10 tools / 1,464 tokens / 6.4 KB schema / 2.6 s. Run: npx -y @fangjunjie/ssh-mcp-server@2 --host <h> --username <u> --password <p>.",
+  "history": [
+    {
+      "probed_at": "2026-12-22T05:46:28.259Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 2632,
+      "real_tool_count": 10,
+      "schema_bytes": 6369,
+      "exact_tokens": 1464,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1464,
+      "error": null
+    }
+  ]
+}

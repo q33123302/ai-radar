@@ -1,0 +1,789 @@
+{
+  "slug": "xytom--coding-tools-mcp",
+  "repo": "xyTom/coding-tools-mcp",
+  "first_probed_at": "2026-12-22T05:46:28.259Z",
+  "probed_at": "2026-12-22T05:46:28.259Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 144,
+  "real_tool_count": 18,
+  "real_tool_names": [
+    "server_info",
+    "check_exec_environment",
+    "read_file",
+    "list_dir",
+    "list_files",
+    "search_text",
+    "apply_patch",
+    "apply_changes",
+    "exec_command",
+    "write_stdin",
+    "kill_command",
+    "read_output",
+    "git_status",
+    "git_diff",
+    "git_log",
+    "git_show",
+    "git_blame",
+    "view_image"
+  ],
+  "real_tool_details": [
+    {
+      "name": "server_info",
+      "description": "Return server, workspace, project-context, auth, policy, and fixed-tool metadata.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 239
+    },
+    {
+      "name": "check_exec_environment",
+      "description": "Return lightweight exec_command sandbox and environment status known to the server.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 223
+    },
+    {
+      "name": "read_file",
+      "description": "Read a UTF-8 text file slice inside the configured workspace.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "start_line",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "end_line",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_lines",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "encoding",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 412
+    },
+    {
+      "name": "list_dir",
+      "description": "List directory entries inside the configured workspace.",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_depth",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_entries",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "include_hidden",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "include_ignored",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 340
+    },
+    {
+      "name": "list_files",
+      "description": "List workspace files using glob filters.",
+      "propCount": 8,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "patterns",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "glob",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "exclude_patterns",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "include_hidden",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "include_ignored",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_results",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 342
+    },
+    {
+      "name": "search_text",
+      "description": "Search UTF-8 workspace files for text or regex matches.",
+      "propCount": 10,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "regex",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "case_sensitive",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "include_globs",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "glob",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "exclude_globs",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "context_lines",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_results",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_preview_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 408
+    },
+    {
+      "name": "apply_patch",
+      "description": "Stage, validate, and atomically apply a V4A patch envelope. Hunks are located from a forward-only search cursor. `@@ <context>` is a language-agnostic text anchor that advances that cursor; it does not name a function or block. A missing anchor fails rather than falling back before it. A pure-addition hunk validates its anchor, if any, then appends at EOF. `*** End of File` can disambiguate a non-",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "patch",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "dry_run",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "idempotency_key",
+          "type": "string",
+          "required": false,
+          "desc": "Names this exact request so a retry after a lost response replays the recorded result (flagged idempotent_replay) instea"
+        }
+      ],
+      "tokens": 717
+    },
+    {
+      "name": "apply_changes",
+      "description": "Apply line-addressed file changes atomically. Prefer this over apply_patch when you know the line numbers: nothing has to match. Each change names an action (create, write, edit, delete, move, copy), and a path. write is an upsert: it needs the revision read_file reported when the path exists, but may omit it when creating a missing path. edit, delete, move, and copy always need that revision; cre",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "changes",
+          "type": "array",
+          "required": true,
+          "desc": "One entry per file, at least one. A path may appear once per call; use apply_patch to chain several edits onto one file."
+        },
+        {
+          "name": "dry_run",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "idempotency_key",
+          "type": "string",
+          "required": false,
+          "desc": "Names this exact request so a retry after a lost response replays the recorded result (flagged idempotent_replay) instea"
+        }
+      ],
+      "tokens": 1217
+    },
+    {
+      "name": "exec_command",
+      "description": "Run a bounded command under runtime policy. Pass workdir explicitly for reconnect-safe paths. yield_time_ms is only how long this call waits (default 10s); timeout_ms is the total process lifetime (default 300s). A command still running when the call returns keeps running under its command_id; poll it with write_stdin or read_output. Example: {\"cmd\":\"pytest -q\",\"workdir\":\".\",\"yield_time_ms\":30000}",
+      "propCount": 11,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "cmd",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "workdir",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "timeout_ms",
+          "type": "integer",
+          "required": false,
+          "desc": "Total process lifetime in milliseconds. The command is killed when this elapses, whether or not the call has already ret"
+        },
+        {
+          "name": "yield_time_ms",
+          "type": "integer",
+          "required": false,
+          "desc": "How long this call waits before returning. A command still running at that point keeps running and returns a command_id;"
+        },
+        {
+          "name": "max_output_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "verbosity",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "preview_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "stdin",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "tty",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "env",
+          "type": "object",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 869
+    },
+    {
+      "name": "write_stdin",
+      "description": "Poll or interact with a running command by command_id. Empty chars wait for output; non-empty chars writes to stdin. Example: {\"command_id\":\"abc\",\"chars\":\"\",\"yield_time_ms\":10000}.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "command_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "chars",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "yield_time_ms",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_output_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "verbosity",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "preview_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 653
+    },
+    {
+      "name": "kill_command",
+      "description": "Terminate a server-managed command by command_id. Example: {\"command_id\":\"abc\",\"signal\":\"KILL\"}.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "command_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "signal",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "wait_ms",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "kill_wait_ms",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_output_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "verbosity",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "preview_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 694
+    },
+    {
+      "name": "read_output",
+      "description": "Read retained command output using an output_ref returned by exec_command/write_stdin. Each stream retains the earliest output (head) plus the most recent output (rolling tail); bytes between them may be evicted and are reported via evicted_gap_bytes. Example: {\"output_ref\":\"command:abc:stdout\",\"offset\":0,\"limit\":4096}.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "output_ref",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "stream",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 518
+    },
+    {
+      "name": "git_status",
+      "description": "Return git working tree status for the workspace.",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "include_untracked",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_entries",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 265
+    },
+    {
+      "name": "git_diff",
+      "description": "Return unified git diff for workspace changes. Untracked files are included as additions by default, so a newly created file is verifiable here.",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "staged",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "unstaged",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "include_untracked",
+          "type": "boolean",
+          "required": false,
+          "desc": "Diff untracked files against an empty file so newly created files appear as additions. Applies to the unstaged pass only"
+        },
+        {
+          "name": "context_lines",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 362
+    },
+    {
+      "name": "git_log",
+      "description": "Return recent git commits with bounded structured metadata.",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ref",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_count",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 273
+    },
+    {
+      "name": "git_show",
+      "description": "Return bounded git show output for a revision.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "rev",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "include_diff",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "context_lines",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 295
+    },
+    {
+      "name": "git_blame",
+      "description": "Return bounded git blame metadata for a workspace file.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "rev",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "start_line",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "end_line",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_lines",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 280
+    },
+    {
+      "name": "view_image",
+      "description": "Return a workspace image as MCP image content.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "max_bytes",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_width",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "max_height",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "auto_resize",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 317
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 35836,
+  "exact_tokens": 8426,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 8426,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uvx coding-tools-mcp --stdio --workspace /tmp/ctws  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "给任意 AI 代理的编码工具 MCP（MCP-native coding harness）：18 个工具覆盖读文件/列目录/搜文本/apply_patch/exec_command/write_stdin/kill_command 等，按 workspace 目录工作。实测 18 工具 / 8,426 token / 35.8KB schema / 144ms。启动：uvx coding-tools-mcp --stdio --workspace <dir>。",
+  "notes_en": "Coding-tool MCP for any AI agent (MCP-native coding harness): 18 tools for read_file, list_dir, search_text, apply_patch, exec_command, write_stdin, kill_command and more, scoped to a workspace dir. Measured 18 tools / 8,426 tokens / 35.8 KB schema / 144 ms. Run: uvx coding-tools-mcp --stdio --workspace <dir>.",
+  "history": [
+    {
+      "probed_at": "2026-12-22T05:46:28.259Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 144,
+      "real_tool_count": 18,
+      "schema_bytes": 35836,
+      "exact_tokens": 8426,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 8426,
+      "error": null
+    }
+  ]
+}

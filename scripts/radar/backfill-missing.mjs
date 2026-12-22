@@ -117,6 +117,17 @@ const TARGETS = [
   'qiao/openpiano',
   'AmajinXLab/gemini-pc-agent',
   'ConnectChats/ConnectChats',
+  // 2026-12-22 今日热榜（Hermes 13:37）+ 每日 3-5 个实测候选
+  'erkamyaman/rust-anything',
+  'PopostAI/popost',
+  'openai/mcpfs',
+  // 2026-12-22 每日 3-5 个实测：MCP 候选
+  'Softeria/ms-365-mcp-server',
+  'datalayer/jupyter-mcp-server',
+  'sirkirby/unifi-mcp',
+  'xyTom/coding-tools-mcp',
+  'classfang/ssh-mcp-server',
+  'codepawl/crucible',
 ];
 
 function normalizeRepo(r) {
