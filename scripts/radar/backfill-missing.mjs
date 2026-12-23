@@ -128,6 +128,15 @@ const TARGETS = [
   'xyTom/coding-tools-mcp',
   'classfang/ssh-mcp-server',
   'codepawl/crucible',
+  // 2026-12-23 今日热榜（Hermes 12:39）+ 每日 3-5 个实测候选
+  'TiElixir/blender-anything',
+  'Mcp-Brasil/mcp-brasil',
+  'arabold/docs-mcp-server',
+  'containers/kubernetes-mcp-server',
+  'bitbonsai/mcpvault',
+  'akfamily/aktools',
+  'qdrant/mcp-server-qdrant',
+  'brave/brave-search-mcp-server',
 ];
 
 function normalizeRepo(r) {

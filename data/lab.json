@@ -1,16 +1,15 @@
 {
-  "generated_at": "2026-12-22T05:46:28.479Z",
+  "generated_at": "2026-12-23T04:47:22.712Z",
   "summary": {
-    "total": 81,
-    "ok": 80,
+    "total": 84,
+    "ok": 83,
     "failed": 1,
-    "exact": 80
+    "exact": 83
   },
   "todayProbed": [
-    "softeria--ms-365-mcp-server",
-    "xytom--coding-tools-mcp",
-    "classfang--ssh-mcp-server",
-    "sirkirby--unifi-mcp"
+    "bitbonsai--mcpvault",
+    "mcp-brasil--mcp-brasil",
+    "qdrant--mcp-server-qdrant"
   ],
   "changes": [],
   "samples": [
@@ -79467,6 +79466,575 @@
       ]
     },
     {
+      "slug": "bitbonsai--mcpvault",
+      "repo": "bitbonsai/mcpvault",
+      "first_probed_at": "2026-12-23T04:47:22.503Z",
+      "probed_at": "2026-12-23T04:47:22.503Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 5295,
+      "real_tool_count": 18,
+      "real_tool_names": [
+        "read_note",
+        "write_note",
+        "patch_note",
+        "list_directory",
+        "delete_note",
+        "search_notes",
+        "move_note",
+        "move_file",
+        "read_multiple_notes",
+        "update_frontmatter",
+        "get_notes_info",
+        "get_frontmatter",
+        "manage_tags",
+        "get_vault_stats",
+        "list_all_tags",
+        "wiki_link",
+        "get_note_outline",
+        "read_note_lines"
+      ],
+      "real_tool_details": [
+        {
+          "name": "read_note",
+          "description": "Read a note from the Obsidian vault",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the note relative to vault root"
+            },
+            {
+              "name": "prettyPrint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Format JSON response with indentation (default: false)"
+            }
+          ],
+          "tokens": 95
+        },
+        {
+          "name": "write_note",
+          "description": "Write a note to the Obsidian vault",
+          "propCount": 4,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the note relative to vault root"
+            },
+            {
+              "name": "content",
+              "type": "string",
+              "required": true,
+              "desc": "Content of the note"
+            },
+            {
+              "name": "frontmatter",
+              "type": "object",
+              "required": false,
+              "desc": "Frontmatter object (optional)"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "desc": "Write mode: 'overwrite' (default), 'append', or 'prepend'"
+            }
+          ],
+          "tokens": 142
+        },
+        {
+          "name": "patch_note",
+          "description": "Efficiently update part of a note by replacing a specific string. This is more efficient than rewriting the entire note for small changes.",
+          "propCount": 4,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the note relative to vault root"
+            },
+            {
+              "name": "oldString",
+              "type": "string",
+              "required": true,
+              "desc": "The exact string to replace. Must match exactly including whitespace and line breaks."
+            },
+            {
+              "name": "newString",
+              "type": "string",
+              "required": true,
+              "desc": "The new string to insert in place of oldString"
+            },
+            {
+              "name": "replaceAll",
+              "type": "boolean",
+              "required": false,
+              "desc": "If true, replace all occurrences. If false (default), the operation will fail if multiple matches are found to prevent u"
+            }
+          ],
+          "tokens": 179
+        },
+        {
+          "name": "list_directory",
+          "description": "List files and directories in the vault (includes non-note filenames, while read/write tools remain note-only)",
+          "propCount": 2,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": false,
+              "desc": "Path relative to vault root (default: '/')"
+            },
+            {
+              "name": "prettyPrint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Format JSON response with indentation (default: false)"
+            }
+          ],
+          "tokens": 107
+        },
+        {
+          "name": "delete_note",
+          "description": "Delete a note from the Obsidian vault (requires confirmation). Supports permanent delete, vault trash, or system trash.",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the note relative to vault root"
+            },
+            {
+              "name": "confirmPath",
+              "type": "string",
+              "required": true,
+              "desc": "Confirmation: must exactly match the path parameter to proceed with deletion"
+            },
+            {
+              "name": "trashMode",
+              "type": "string",
+              "required": false,
+              "desc": "Deletion mode: 'none' = permanent delete (default), 'local' = move to .trash inside vault, 'system' = move to OS trash"
+            }
+          ],
+          "tokens": 165
+        },
+        {
+          "name": "search_notes",
+          "description": "Search for notes in the vault by content or frontmatter",
+          "propCount": 8,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "Search query text"
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "required": false,
+              "desc": "Maximum number of results (default: 5, max: 20)"
+            },
+            {
+              "name": "searchContent",
+              "type": "boolean",
+              "required": false,
+              "desc": "Search in note content (default: true)"
+            },
+            {
+              "name": "searchFrontmatter",
+              "type": "boolean",
+              "required": false,
+              "desc": "Search in frontmatter (default: false)"
+            },
+            {
+              "name": "caseSensitive",
+              "type": "boolean",
+              "required": false,
+              "desc": "Case sensitive search (default: false)"
+            },
+            {
+              "name": "pathPrefix",
+              "type": "string",
+              "required": false,
+              "desc": "Restrict the search to a vault subtree, e.g. \"Projects/2026\" (directory prefix)"
+            },
+            {
+              "name": "excludePaths",
+              "type": "array",
+              "required": false,
+              "desc": "Skip files under these subtrees, e.g. [\"Archive\", \"meta\"] (directory prefixes)"
+            },
+            {
+              "name": "prettyPrint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Format JSON response with indentation (default: false)"
+            }
+          ],
+          "tokens": 261
+        },
+        {
+          "name": "move_note",
+          "description": "Move or rename a note in the vault. Reports vault-relative Markdown referrers needing repair in linkedFrom (and ambiguousLinksSkipped for ambiguous bare names) without rewriting other notes.",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "oldPath",
+              "type": "string",
+              "required": true,
+              "desc": "Current path of the note"
+            },
+            {
+              "name": "newPath",
+              "type": "string",
+              "required": true,
+              "desc": "New path for the note"
+            },
+            {
+              "name": "overwrite",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow overwriting existing file (default: false)"
+            }
+          ],
+          "tokens": 138
+        },
+        {
+          "name": "move_file",
+          "description": "Move or rename any file in the vault (binary-safe, file-only, requires confirmation)",
+          "propCount": 5,
+          "requiredCount": 4,
+          "params": [
+            {
+              "name": "oldPath",
+              "type": "string",
+              "required": true,
+              "desc": "Current path of the file"
+            },
+            {
+              "name": "newPath",
+              "type": "string",
+              "required": true,
+              "desc": "New path for the file"
+            },
+            {
+              "name": "confirmOldPath",
+              "type": "string",
+              "required": true,
+              "desc": "Confirmation: must exactly match oldPath"
+            },
+            {
+              "name": "confirmNewPath",
+              "type": "string",
+              "required": true,
+              "desc": "Confirmation: must exactly match newPath"
+            },
+            {
+              "name": "overwrite",
+              "type": "boolean",
+              "required": false,
+              "desc": "Allow overwriting existing file (default: false)"
+            }
+          ],
+          "tokens": 167
+        },
+        {
+          "name": "read_multiple_notes",
+          "description": "Read multiple notes in a batch (max 10 files)",
+          "propCount": 4,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "paths",
+              "type": "array",
+              "required": true,
+              "desc": "Array of note paths to read"
+            },
+            {
+              "name": "includeContent",
+              "type": "boolean",
+              "required": false,
+              "desc": "Include note content (default: true)"
+            },
+            {
+              "name": "includeFrontmatter",
+              "type": "boolean",
+              "required": false,
+              "desc": "Include frontmatter (default: true)"
+            },
+            {
+              "name": "prettyPrint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Format JSON response with indentation (default: false)"
+            }
+          ],
+          "tokens": 153
+        },
+        {
+          "name": "update_frontmatter",
+          "description": "Update frontmatter of a note without changing content",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the note"
+            },
+            {
+              "name": "frontmatter",
+              "type": "object",
+              "required": true,
+              "desc": "Frontmatter object to update"
+            },
+            {
+              "name": "merge",
+              "type": "boolean",
+              "required": false,
+              "desc": "Merge with existing frontmatter (default: true)"
+            }
+          ],
+          "tokens": 110
+        },
+        {
+          "name": "get_notes_info",
+          "description": "Get metadata for notes without reading full content. Returns one entry per requested path; a path that is missing or access-denied comes back as { path, error }",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "paths",
+              "type": "array",
+              "required": true,
+              "desc": "Array of note paths to get info for"
+            },
+            {
+              "name": "prettyPrint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Format JSON response with indentation (default: false)"
+            }
+          ],
+          "tokens": 127
+        },
+        {
+          "name": "get_frontmatter",
+          "description": "Extract frontmatter from a note without reading the content",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the note relative to vault root"
+            },
+            {
+              "name": "prettyPrint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Format JSON response with indentation (default: false)"
+            }
+          ],
+          "tokens": 97
+        },
+        {
+          "name": "manage_tags",
+          "description": "Add, remove, or list tags in a note",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the note relative to vault root"
+            },
+            {
+              "name": "operation",
+              "type": "string",
+              "required": true,
+              "desc": "Operation to perform: 'add', 'remove', or 'list'"
+            },
+            {
+              "name": "tags",
+              "type": "array",
+              "required": false,
+              "desc": "Array of tags (required for 'add' and 'remove' operations)"
+            }
+          ],
+          "tokens": 138
+        },
+        {
+          "name": "get_vault_stats",
+          "description": "Get vault statistics including total notes, folders, size, and recently modified files. Useful for understanding vault scope before batch operations.",
+          "propCount": 2,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "recentCount",
+              "type": "number",
+              "required": false,
+              "desc": "Number of recently modified files to return (default: 5, max: 20)"
+            },
+            {
+              "name": "prettyPrint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Format JSON response with indentation (default: false)"
+            }
+          ],
+          "tokens": 121
+        },
+        {
+          "name": "list_all_tags",
+          "description": "List all tags across the vault with occurrence counts. Returns both frontmatter tags and inline #hashtags, deduplicated and sorted by frequency. Use limit and minCount to trim large vaults. Useful for discovering existing tags before creating or organizing notes.",
+          "propCount": 3,
+          "requiredCount": 0,
+          "params": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false,
+              "desc": "Return only the N most frequent tags (default: all)"
+            },
+            {
+              "name": "minCount",
+              "type": "integer",
+              "required": false,
+              "desc": "Drop tags that occur fewer than this many times (default: 1). Applied before limit"
+            },
+            {
+              "name": "prettyPrint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Format JSON response with indentation (default: false)"
+            }
+          ],
+          "tokens": 172
+        },
+        {
+          "name": "wiki_link",
+          "description": "Read an Obsidian wiki link. Accepts the same syntax as Obsidian: [[Document Name]] or [[Document Name|Display Text]], including table-authored escapes like [[Document Name\\|Display]] and path-qualified links like [[folder/Document Name]]. A #fragment suffix in the input is ignored. Searches the vault for an exact basename match (or exact vault-relative path match when the name contains '/') and re",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "document",
+              "type": "string",
+              "required": true,
+              "desc": "The document name — what goes inside [[ ]]. e.g. 'My-Document'. Brackets and display text (|...) are stripped if present"
+            },
+            {
+              "name": "prettyPrint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Format JSON response with indentation (default: false)"
+            }
+          ],
+          "tokens": 255
+        },
+        {
+          "name": "get_note_outline",
+          "description": "Get the heading structure of a note without reading its full content. Returns headings with level, text, and line number. Use this first to navigate large notes efficiently, then call read_note_lines to read only the section you need.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the note relative to vault root"
+            },
+            {
+              "name": "prettyPrint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Format JSON response with indentation (default: false)"
+            }
+          ],
+          "tokens": 132
+        },
+        {
+          "name": "read_note_lines",
+          "description": "Read a specific line range from a note. Use after get_note_outline to read only the section you need instead of the full file.",
+          "propCount": 4,
+          "requiredCount": 3,
+          "params": [
+            {
+              "name": "path",
+              "type": "string",
+              "required": true,
+              "desc": "Path to the note relative to vault root"
+            },
+            {
+              "name": "startLine",
+              "type": "number",
+              "required": true,
+              "desc": "First line to read (1-indexed, inclusive)"
+            },
+            {
+              "name": "endLine",
+              "type": "number",
+              "required": true,
+              "desc": "Last line to read (1-indexed, inclusive)"
+            },
+            {
+              "name": "prettyPrint",
+              "type": "boolean",
+              "required": false,
+              "desc": "Format JSON response with indentation (default: false)"
+            }
+          ],
+          "tokens": 163
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 12354,
+      "exact_tokens": 2724,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 2724,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "npx -y @bitbonsai/mcpvault@latest /tmp/vault  [cloud]",
+      "error": null,
+      "stderr": "",
+      "notes": "Obsidian 仓库（vault）安全访问 MCP：18 个工具（read_note / write_note / patch_note / list_directory / delete_note / search_notes / move_note / move_file / read_multiple_notes / update_frontmatter / get_notes_info / get_frontmatter / manage_tags / get_vault_stats / list_all_tags / wiki_link 等）。实测 18 工具 / 2,724 token / 12.4KB schema / 5.3s。启动：npx -y @bitbonsai/mcpvault@latest <vault目录>。",
+      "notes_en": "Safe Obsidian vault access MCP: 18 tools (read_note, write_note, patch_note, list_directory, delete_note, search_notes, move_note, move_file, read_multiple_notes, update_frontmatter, get_notes_info, get_frontmatter, manage_tags, get_vault_stats, list_all_tags, wiki_link, ...). Measured 18 tools / 2,724 tokens / 12.4 KB schema / 5.3 s. Run: npx -y @bitbonsai/mcpvault@latest <vault-dir>.",
+      "history": [
+        {
+          "probed_at": "2026-12-23T04:47:22.503Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 5295,
+          "real_tool_count": 18,
+          "schema_bytes": 12354,
+          "exact_tokens": 2724,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 2724,
+          "error": null
+        }
+      ]
+    },
+    {
       "slug": "modelcontextprotocol--server-memory",
       "repo": "modelcontextprotocol/server-memory",
       "first_probed_at": "2026-12-06T08:22:30.868Z",
@@ -85568,6 +86136,151 @@
       ]
     },
     {
+      "slug": "mcp-brasil--mcp-brasil",
+      "repo": "Mcp-Brasil/mcp-brasil",
+      "first_probed_at": "2026-12-23T04:47:22.503Z",
+      "probed_at": "2026-12-23T04:47:22.503Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1696,
+      "real_tool_count": 7,
+      "real_tool_names": [
+        "listar_features",
+        "recomendar_tools",
+        "planejar_consulta",
+        "listar_datasets_disponiveis",
+        "executar_lote",
+        "search_tools",
+        "call_tool"
+      ],
+      "real_tool_details": [
+        {
+          "name": "listar_features",
+          "description": "Lista todas as features (APIs) disponíveis no mcp-brasil. Use esta tool para saber quais APIs governamentais estão conectadas e quais tools cada uma oferece.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 114
+        },
+        {
+          "name": "recomendar_tools",
+          "description": "Recomenda tools relevantes a partir de uma pergunta em linguagem natural. Usa IA para entender sua intenção e sugerir as tools mais adequadas do mcp-brasil, explicando quando e como usar cada uma.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "Pergunta ou descrição do que você precisa\n   (ex: \"quero dados sobre gastos do governo federal\")."
+            }
+          ],
+          "tokens": 163
+        },
+        {
+          "name": "planejar_consulta",
+          "description": "Cria um plano de execução para consultas complexas. Analisa a pergunta, identifica quais tools usar, em que ordem, e quais etapas dependem de outras. Útil para consultas que precisam de múltiplas chamadas combinadas.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "Pergunta em linguagem natural\n   (ex: \"compare os gastos do deputado X com a média\")."
+            }
+          ],
+          "tokens": 168
+        },
+        {
+          "name": "listar_datasets_disponiveis",
+          "description": "Lista os datasets locais (ADR-004) disponíveis e seu estado de cache. Features em ``datasets/`` dependem de cache local em DuckDB e só aparecem quando listadas em ``MCP_BRASIL_DATASETS``. Esta tool reporta **todos** os datasets registrados no projeto (ativos e inativos), com tamanho aproximado, fonte, e se o cache local já foi baixado.",
+          "propCount": 0,
+          "requiredCount": 0,
+          "params": [],
+          "tokens": 174
+        },
+        {
+          "name": "executar_lote",
+          "description": "Executa múltiplas tools em uma única chamada, em paralelo. Use esta tool para evitar chamadas sequenciais quando precisar de dados de várias fontes ou de vários anos/parâmetros ao mesmo tempo. Cada consulta deve ter o nome completo da tool (com namespace, ex: \"camara_buscar_proposicao\") e seus argumentos.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "consultas",
+              "type": "array",
+              "required": true,
+              "desc": "Lista de consultas. Cada item é um objeto com:\n       - \"tool\": nome completo da tool (ex: \"camara_despesas_deputado\")\n "
+            }
+          ],
+          "tokens": 315
+        },
+        {
+          "name": "search_tools",
+          "description": "Search for tools using natural language. Returns matching tool definitions ranked by relevance, in the same format as list_tools.",
+          "propCount": 1,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "Natural language query to search for tools"
+            }
+          ],
+          "tokens": 137
+        },
+        {
+          "name": "call_tool",
+          "description": "Call a tool by name with the given arguments. Use this to execute tools discovered via search_tools.",
+          "propCount": 2,
+          "requiredCount": 1,
+          "params": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "desc": "The name of the tool to call"
+            },
+            {
+              "name": "arguments",
+              "type": "anyOf",
+              "required": false,
+              "desc": "Arguments to pass to the tool"
+            }
+          ],
+          "tokens": 116
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 4924,
+      "exact_tokens": 1183,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1183,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "uvx mcp-brasil  [cloud]",
+      "error": null,
+      "stderr": "",
+      "notes": "巴西公共 API 的 MCP Server（70 个巴西公共数据/服务 API）：7 个元工具做发现与调用（listar_features / recomendar_tools / planejar_consulta / listar_datasets_disponiveis / executar_lote / search_tools / call_tool）。实测 7 工具 / 1,183 token / 4.9KB schema / 1.7s。启动：uvx mcp-brasil（stdio）。",
+      "notes_en": "MCP server for Brazilian public APIs (70 public services): 7 meta-tools for discovery and calling (listar_features, recomendar_tools, planejar_consulta, listar_datasets_disponiveis, executar_lote, search_tools, call_tool). Measured 7 tools / 1,183 tokens / 4.9 KB schema / 1.7 s. Run: uvx mcp-brasil (stdio).",
+      "history": [
+        {
+          "probed_at": "2026-12-23T04:47:22.503Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 1696,
+          "real_tool_count": 7,
+          "schema_bytes": 4924,
+          "exact_tokens": 1183,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 1183,
+          "error": null
+        }
+      ]
+    },
+    {
       "slug": "wrong-nebula--sculta",
       "repo": "wrong-nebula/sculta",
       "first_probed_at": "2026-12-16T07:46:54.898Z",
@@ -87301,6 +88014,97 @@
           "exact_tokens": 365,
           "tokenizer": "o200k_base",
           "approx_tokens": 365,
+          "error": null
+        }
+      ]
+    },
+    {
+      "slug": "qdrant--mcp-server-qdrant",
+      "repo": "qdrant/mcp-server-qdrant",
+      "first_probed_at": "2026-12-23T04:47:22.503Z",
+      "probed_at": "2026-12-23T04:47:22.503Z",
+      "probe_count": 1,
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 3766,
+      "real_tool_count": 2,
+      "real_tool_names": [
+        "qdrant-find",
+        "qdrant-store"
+      ],
+      "real_tool_details": [
+        {
+          "name": "qdrant-find",
+          "description": "Look up memories in Qdrant. Use this tool when you need to: - Find memories by their content - Access memories for further analysis - Get some personal information about the user",
+          "propCount": 2,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "desc": "What to search for"
+            },
+            {
+              "name": "collection_name",
+              "type": "string",
+              "required": true,
+              "desc": "The collection to search in"
+            }
+          ],
+          "tokens": 170
+        },
+        {
+          "name": "qdrant-store",
+          "description": "Keep the memory for later use, when you are asked to remember something.",
+          "propCount": 3,
+          "requiredCount": 2,
+          "params": [
+            {
+              "name": "information",
+              "type": "string",
+              "required": true,
+              "desc": "Text to store"
+            },
+            {
+              "name": "collection_name",
+              "type": "string",
+              "required": true,
+              "desc": "The collection to store the information in"
+            },
+            {
+              "name": "metadata",
+              "type": "anyOf",
+              "required": false,
+              "desc": "Extra metadata stored along with memorised information. Any json is accepted."
+            }
+          ],
+          "tokens": 168
+        }
+      ],
+      "server_info": null,
+      "schema_bytes": 1483,
+      "exact_tokens": 339,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 339,
+      "readme_tool_count": null,
+      "used_placeholder_env": null,
+      "command": "uvx mcp-server-qdrant  [cloud]",
+      "error": null,
+      "stderr": "",
+      "notes": "Qdrant 官方 MCP Server：2 个工具（qdrant-find 语义检索记忆 / qdrant-store 存入记忆）。不传 QDRANT_URL 时也能起（本地/默认存储）；实测 2 工具 / 339 token / 1.5KB schema / 3.8s。启动：uvx mcp-server-qdrant。",
+      "notes_en": "Official Qdrant MCP server: 2 tools (qdrant-find semantic memory search, qdrant-store to store memories). Starts even without QDRANT_URL (local/default storage). Measured 2 tools / 339 tokens / 1.5 KB schema / 3.8 s. Run: uvx mcp-server-qdrant.",
+      "history": [
+        {
+          "probed_at": "2026-12-23T04:47:22.503Z",
+          "ok": true,
+          "phase": "done",
+          "elapsed_ms": 3766,
+          "real_tool_count": 2,
+          "schema_bytes": 1483,
+          "exact_tokens": 339,
+          "tokenizer": "o200k_base",
+          "approx_tokens": 339,
           "error": null
         }
       ]

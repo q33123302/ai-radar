@@ -1,0 +1,91 @@
+{
+  "slug": "qdrant--mcp-server-qdrant",
+  "repo": "qdrant/mcp-server-qdrant",
+  "first_probed_at": "2026-12-23T04:47:22.503Z",
+  "probed_at": "2026-12-23T04:47:22.503Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 3766,
+  "real_tool_count": 2,
+  "real_tool_names": [
+    "qdrant-find",
+    "qdrant-store"
+  ],
+  "real_tool_details": [
+    {
+      "name": "qdrant-find",
+      "description": "Look up memories in Qdrant. Use this tool when you need to: - Find memories by their content - Access memories for further analysis - Get some personal information about the user",
+      "propCount": 2,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "What to search for"
+        },
+        {
+          "name": "collection_name",
+          "type": "string",
+          "required": true,
+          "desc": "The collection to search in"
+        }
+      ],
+      "tokens": 170
+    },
+    {
+      "name": "qdrant-store",
+      "description": "Keep the memory for later use, when you are asked to remember something.",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "information",
+          "type": "string",
+          "required": true,
+          "desc": "Text to store"
+        },
+        {
+          "name": "collection_name",
+          "type": "string",
+          "required": true,
+          "desc": "The collection to store the information in"
+        },
+        {
+          "name": "metadata",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Extra metadata stored along with memorised information. Any json is accepted."
+        }
+      ],
+      "tokens": 168
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 1483,
+  "exact_tokens": 339,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 339,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uvx mcp-server-qdrant  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "Qdrant 官方 MCP Server：2 个工具（qdrant-find 语义检索记忆 / qdrant-store 存入记忆）。不传 QDRANT_URL 时也能起（本地/默认存储）；实测 2 工具 / 339 token / 1.5KB schema / 3.8s。启动：uvx mcp-server-qdrant。",
+  "notes_en": "Official Qdrant MCP server: 2 tools (qdrant-find semantic memory search, qdrant-store to store memories). Starts even without QDRANT_URL (local/default storage). Measured 2 tools / 339 tokens / 1.5 KB schema / 3.8 s. Run: uvx mcp-server-qdrant.",
+  "history": [
+    {
+      "probed_at": "2026-12-23T04:47:22.503Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 3766,
+      "real_tool_count": 2,
+      "schema_bytes": 1483,
+      "exact_tokens": 339,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 339,
+      "error": null
+    }
+  ]
+}

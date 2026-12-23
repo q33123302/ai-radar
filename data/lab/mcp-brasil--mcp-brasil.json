@@ -1,0 +1,145 @@
+{
+  "slug": "mcp-brasil--mcp-brasil",
+  "repo": "Mcp-Brasil/mcp-brasil",
+  "first_probed_at": "2026-12-23T04:47:22.503Z",
+  "probed_at": "2026-12-23T04:47:22.503Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 1696,
+  "real_tool_count": 7,
+  "real_tool_names": [
+    "listar_features",
+    "recomendar_tools",
+    "planejar_consulta",
+    "listar_datasets_disponiveis",
+    "executar_lote",
+    "search_tools",
+    "call_tool"
+  ],
+  "real_tool_details": [
+    {
+      "name": "listar_features",
+      "description": "Lista todas as features (APIs) disponíveis no mcp-brasil. Use esta tool para saber quais APIs governamentais estão conectadas e quais tools cada uma oferece.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 114
+    },
+    {
+      "name": "recomendar_tools",
+      "description": "Recomenda tools relevantes a partir de uma pergunta em linguagem natural. Usa IA para entender sua intenção e sugerir as tools mais adequadas do mcp-brasil, explicando quando e como usar cada uma.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Pergunta ou descrição do que você precisa\n   (ex: \"quero dados sobre gastos do governo federal\")."
+        }
+      ],
+      "tokens": 163
+    },
+    {
+      "name": "planejar_consulta",
+      "description": "Cria um plano de execução para consultas complexas. Analisa a pergunta, identifica quais tools usar, em que ordem, e quais etapas dependem de outras. Útil para consultas que precisam de múltiplas chamadas combinadas.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Pergunta em linguagem natural\n   (ex: \"compare os gastos do deputado X com a média\")."
+        }
+      ],
+      "tokens": 168
+    },
+    {
+      "name": "listar_datasets_disponiveis",
+      "description": "Lista os datasets locais (ADR-004) disponíveis e seu estado de cache. Features em ``datasets/`` dependem de cache local em DuckDB e só aparecem quando listadas em ``MCP_BRASIL_DATASETS``. Esta tool reporta **todos** os datasets registrados no projeto (ativos e inativos), com tamanho aproximado, fonte, e se o cache local já foi baixado.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 174
+    },
+    {
+      "name": "executar_lote",
+      "description": "Executa múltiplas tools em uma única chamada, em paralelo. Use esta tool para evitar chamadas sequenciais quando precisar de dados de várias fontes ou de vários anos/parâmetros ao mesmo tempo. Cada consulta deve ter o nome completo da tool (com namespace, ex: \"camara_buscar_proposicao\") e seus argumentos.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "consultas",
+          "type": "array",
+          "required": true,
+          "desc": "Lista de consultas. Cada item é um objeto com:\n       - \"tool\": nome completo da tool (ex: \"camara_despesas_deputado\")\n "
+        }
+      ],
+      "tokens": 315
+    },
+    {
+      "name": "search_tools",
+      "description": "Search for tools using natural language. Returns matching tool definitions ranked by relevance, in the same format as list_tools.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Natural language query to search for tools"
+        }
+      ],
+      "tokens": 137
+    },
+    {
+      "name": "call_tool",
+      "description": "Call a tool by name with the given arguments. Use this to execute tools discovered via search_tools.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "The name of the tool to call"
+        },
+        {
+          "name": "arguments",
+          "type": "anyOf",
+          "required": false,
+          "desc": "Arguments to pass to the tool"
+        }
+      ],
+      "tokens": 116
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 4924,
+  "exact_tokens": 1183,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 1183,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uvx mcp-brasil  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "巴西公共 API 的 MCP Server（70 个巴西公共数据/服务 API）：7 个元工具做发现与调用（listar_features / recomendar_tools / planejar_consulta / listar_datasets_disponiveis / executar_lote / search_tools / call_tool）。实测 7 工具 / 1,183 token / 4.9KB schema / 1.7s。启动：uvx mcp-brasil（stdio）。",
+  "notes_en": "MCP server for Brazilian public APIs (70 public services): 7 meta-tools for discovery and calling (listar_features, recomendar_tools, planejar_consulta, listar_datasets_disponiveis, executar_lote, search_tools, call_tool). Measured 7 tools / 1,183 tokens / 4.9 KB schema / 1.7 s. Run: uvx mcp-brasil (stdio).",
+  "history": [
+    {
+      "probed_at": "2026-12-23T04:47:22.503Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1696,
+      "real_tool_count": 7,
+      "schema_bytes": 4924,
+      "exact_tokens": 1183,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 1183,
+      "error": null
+    }
+  ]
+}
