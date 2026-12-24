@@ -137,6 +137,12 @@ const TARGETS = [
   'akfamily/aktools',
   'qdrant/mcp-server-qdrant',
   'brave/brave-search-mcp-server',
+  // 2026-12-24 今日热榜（Hermes 12:36）+ 每日 3-5 个实测候选
+  'scrolltide/ai-studio-skill',
+  'nickclyde/duckduckgo-mcp-server',
+  'akfamily/aktools',
+  'OpenOSINT/OpenOSINT',
+  'zhangxiangliang/stock-api',
 ];
 
 function normalizeRepo(r) {

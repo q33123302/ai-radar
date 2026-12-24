@@ -1,0 +1,587 @@
+{
+  "slug": "openosint--openosint",
+  "repo": "OpenOSINT/OpenOSINT",
+  "first_probed_at": "2026-12-24T04:42:34.221Z",
+  "probed_at": "2026-12-24T04:42:34.221Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 588,
+  "real_tool_count": 21,
+  "real_tool_names": [
+    "search_leakcheck",
+    "search_breach",
+    "search_whois",
+    "search_ip",
+    "generate_dorks",
+    "search_paste",
+    "search_shodan",
+    "search_virustotal",
+    "search_censys",
+    "search_ip2location",
+    "search_abuseipdb",
+    "search_github",
+    "search_rdap",
+    "search_dns",
+    "search_gdelt_geo",
+    "search_dorks_live",
+    "search_footprint",
+    "graph_export",
+    "graph_neighbors",
+    "graph_review_candidates",
+    "investigate_multi"
+  ],
+  "real_tool_details": [
+    {
+      "name": "search_leakcheck",
+      "description": "Look up an email address or a username in LeakCheck's breach data. Sponsored integration. Without a key: breach names, dates and exposed field types. With the user's own LEAKCHECK_API_KEY env var: also the records, and phone and domain lookups. Passwords are never returned. Never pass a full name. [passive] One request to leakcheck.io.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Email address, username, phone number or domain."
+        },
+        {
+          "name": "search_type",
+          "type": "string",
+          "required": false,
+          "desc": "What the query is. 'auto' (default) detects it; set it when that would be wrong, for example 'username' for a username t"
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 196
+    },
+    {
+      "name": "search_breach",
+      "description": "Check if an email appears in data breaches via HaveIBeenPwned. Uses HIBP_API_KEY env var. [passive] One request to haveibeenpwned.com.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "email",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 87
+    },
+    {
+      "name": "search_whois",
+      "description": "Retrieve WHOIS registration data for a domain. [passive] Queries the registry/registrar WHOIS server, not the target.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 75
+    },
+    {
+      "name": "search_ip",
+      "description": "Retrieve geolocation and ASN data for an IP address via ipinfo.io. [passive] One request to ipinfo.io.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "ip",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 72
+    },
+    {
+      "name": "generate_dorks",
+      "description": "Generate targeted Google dork URLs for any target (name, email, username, domain). [passive] Builds Google search URLs locally; sends nothing.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 78
+    },
+    {
+      "name": "search_paste",
+      "description": "Search Pastebin dumps for an email or username via psbdmp.ws. [passive] One request to psbdmp.ws.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 74
+    },
+    {
+      "name": "search_shodan",
+      "description": "Query Shodan for host intelligence or banner search. IP address → host lookup (open ports, org, CVEs). Any other string → keyword/service search. Uses SHODAN_API_KEY env var. [passive] Shodan API; reads Shodan's existing index, requests no new scan.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 108
+    },
+    {
+      "name": "search_virustotal",
+      "description": "Check IP, domain, URL, or file hash against VirusTotal's 70+ antivirus engines and threat intelligence. Auto-detects input type. Uses VIRUSTOTAL_API_KEY env var. [passive] IP, domain and hash lookups read VirusTotal's existing data. URL submission is a separate active mode, off by default: it makes VirusTotal fetch the URL and makes it visible to the VirusTotal community.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 135
+    },
+    {
+      "name": "search_censys",
+      "description": "Search Censys for internet-facing infrastructure data. IP address → open ports, services, ASN, country. Domain → certificate history, SANs, issuer, first/last seen. Uses CENSYS_API_ID and CENSYS_SECRET env vars. [passive] Censys API; returns data Censys already holds.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 116
+    },
+    {
+      "name": "search_ip2location",
+      "description": "Enhanced IP intelligence using IP2Location Security Plan. Returns geolocation, ISP, ASN, and detects VPN, proxy, Tor exit nodes, and datacenter hosting. Sponsored integration. Uses IP2LOCATION_API_KEY env var. [passive] One request to api.ip2location.io.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "ip",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 106
+    },
+    {
+      "name": "search_abuseipdb",
+      "description": "Check an IP address against the AbuseIPDB v2 API for abuse reputation. Returns abuse confidence score (0–100%), total reports, country, ISP, domain, and last reported timestamp. Shows a warning when score exceeds 50%. Uses ABUSEIPDB_API_KEY env var. [passive] One request to api.abuseipdb.com.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "ip",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 121
+    },
+    {
+      "name": "search_github",
+      "description": "Search GitHub for a username, email, or keyword. For exact username matches: returns full profile, recent repos, and emails discovered from commit history. For other queries: top 5 matching accounts. Optional GITHUB_TOKEN env var raises rate limit from 60 to 5000 req/h. [passive] A few requests to api.github.com.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 119
+    },
+    {
+      "name": "search_rdap",
+      "description": "Structured domain registration lookup via RDAP (the machine-readable successor to WHOIS): registrar, registration and expiry dates, name servers and status codes. Registrant contact details are redacted by policy. No API key required. [passive] Queries IANA and the registry's RDAP server, not the target.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 110
+    },
+    {
+      "name": "search_dns",
+      "description": "Comprehensive DNS record enumeration (A, AAAA, MX, NS, TXT, CNAME, SOA). Highlights email security misconfigurations: missing SPF, weak SPF policy, missing or unenforced DMARC, and absent DKIM across common selectors. No external API or credentials required. [passive; DKIM selector probes (enumeration) run only with active tools enabled.] Record lookups go through your DNS resolver; the target's n",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 145
+    },
+    {
+      "name": "search_gdelt_geo",
+      "description": "Search recent, geolocated worldwide news from GDELT's 15-minute article feed (headlines/URLs matched against the query). No API key required. Returns a text summary plus a GeoJSON FeatureCollection, and says how far back it covers (the first call may cover only the last 15 minutes while older articles load). Optionally scope to a bounding box; query \"*\" lists everything inside it. [passive] Downlo",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Keywords (quoted phrases, OR groups) or \"*\" for all."
+        },
+        {
+          "name": "timespan",
+          "type": "integer",
+          "required": false,
+          "desc": "Lookback in minutes (15-1440, capped at the loaded window). Default 60."
+        },
+        {
+          "name": "maxpoints",
+          "type": "integer",
+          "required": false,
+          "desc": "Max point features to return (1-500). Default 250."
+        },
+        {
+          "name": "bbox",
+          "type": "array",
+          "required": false,
+          "desc": "[min_lon, min_lat, max_lon, max_lat]"
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 270
+    },
+    {
+      "name": "search_dorks_live",
+      "description": "Execute Google dork queries for a target via the Bright Data SERP API, returning live structured results (title, URL, snippet). Runs up to 5 dorks by default — each is a billable API call. Uses BRIGHTDATA_API_KEY and BRIGHTDATA_SERP_ZONE env vars. [passive] Google results via Bright Data; the target is sent to those two services.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 128
+    },
+    {
+      "name": "search_footprint",
+      "description": "Collect a target's public search-engine footprint via the Bright Data SERP API. Detects entity type (email, username, domain, phone, or full name) and runs entity-type-aware Google queries, returning structured results and Entity Correlation Graph nodes/edges for discovered domains and profiles. Uses BRIGHTDATA_API_KEY and BRIGHTDATA_SERP_ZONE env vars. [passive] Up to 3 Google queries via Bright ",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "max_queries",
+          "type": "integer",
+          "required": false,
+          "desc": "Max SERP queries (default 3, each is billable)."
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 170
+    },
+    {
+      "name": "graph_export",
+      "description": "Export the additive FollowTheMoney entity graph (openosint.graph) as newline-delimited JSON, one FtM entity per line (.ftm-compatible). Optionally exclude whole datasets, e.g. exclude_datasets=['openosint:hibp'] to omit every breach-derived fact. Requires the 'graph' extra: pip install 'openosint[graph]'. [passive] Reads the local graph database only.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "exclude_datasets",
+          "type": "array",
+          "required": false,
+          "desc": "Dataset names to omit entirely, e.g. ['openosint:hibp']."
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 155
+    },
+    {
+      "name": "graph_neighbors",
+      "description": "Traverse the FollowTheMoney entity graph from one entity id out to a given depth, returning entities, edges, and per-edge provenance (collection method, confidence, run id). Set cross_layer=true to also surface bridge links into the raw infra correlation graph (IPs, domains, hashes). Requires the 'graph' extra: pip install 'openosint[graph]'. [passive] Reads the local graph database only.",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "entity_id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "depth",
+          "type": "integer",
+          "required": false,
+          "desc": "Hops to traverse (default 1, capped at 5)."
+        },
+        {
+          "name": "cross_layer",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include bridge links into the raw infra graph."
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 176
+    },
+    {
+      "name": "graph_review_candidates",
+      "description": "Human review queue for suggested same_as entity matches produced by graph-dedup cross-referencing. action='list' shows pending candidates (score, identifying properties, human-readable match explanation), filterable by schema/score range/dataset. action='decide' records a human verdict on one pair: decision='accept' merges it (judgement='positive'), decision='reject' permanently excludes it from f",
+      "propCount": 10,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "schema",
+          "type": "string",
+          "required": false,
+          "desc": "list filter: restrict to one FtM schema."
+        },
+        {
+          "name": "min_score",
+          "type": "number",
+          "required": false,
+          "desc": "list filter: minimum score."
+        },
+        {
+          "name": "max_score",
+          "type": "number",
+          "required": false,
+          "desc": "list filter: maximum score."
+        },
+        {
+          "name": "dataset",
+          "type": "string",
+          "required": false,
+          "desc": "list filter: either entity must carry a statement from this dataset."
+        },
+        {
+          "name": "entity_id",
+          "type": "string",
+          "required": false,
+          "desc": "decide: first entity of the pair."
+        },
+        {
+          "name": "canonical_id",
+          "type": "string",
+          "required": false,
+          "desc": "decide: second entity of the pair."
+        },
+        {
+          "name": "decision",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "reviewer_id",
+          "type": "string",
+          "required": false,
+          "desc": "decide: reviewer identifier, recorded if given."
+        },
+        {
+          "name": "json_output",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return result as structured JSON."
+        }
+      ],
+      "tokens": 329
+    },
+    {
+      "name": "investigate_multi",
+      "description": "Investigate multiple targets in parallel using the full OSINT tool chain. Each target gets its own report file. A summary report is also generated. Maximum 10 targets. Uses ANTHROPIC_API_KEY env var. [inherits] Runs one agent per target under a shared tool-call cap; passive unless active is enabled.",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "targets",
+          "type": "array",
+          "required": true,
+          "desc": "List of OSINT targets (emails, usernames, domains, IPs). Max 10."
+        }
+      ],
+      "tokens": 124
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 12842,
+  "exact_tokens": 2896,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 2896,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "uvx --from openosint openosint-mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "开源 OSINT 代理 OpenOSINT 的 MCP Server：21 个工具（search_leakcheck / search_breach / search_whois / search_ip / generate_dorks / search_paste / search_shodan / search_virustotal / search_censys / search_ip2location / search_abuseipdb / search_github / search_rdap / search_dns / search_gdelt_geo / search_footprint / graph_export 等），面向公开来源情报检索；部分上游数据源需要自备 key。实测 21 工具 / 2,896 token / 12.8KB schema / 588ms。启动：uvx --from openosint openosint-mcp。",
+  "notes_en": "MCP server for OpenOSINT (open-source OSINT agent): 21 tools (search_leakcheck, search_breach, search_whois, search_ip, generate_dorks, search_paste, search_shodan, search_virustotal, search_censys, search_ip2location, search_abuseipdb, search_github, search_rdap, search_dns, search_gdelt_geo, search_footprint, graph_export, ...) for public-source intelligence; some upstream sources need your own API keys. Measured 21 tools / 2,896 tokens / 12.8 KB schema / 588 ms. Run: uvx --from openosint openosint-mcp.",
+  "history": [
+    {
+      "probed_at": "2026-12-24T04:42:34.221Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 588,
+      "real_tool_count": 21,
+      "schema_bytes": 12842,
+      "exact_tokens": 2896,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 2896,
+      "error": null
+    }
+  ]
+}

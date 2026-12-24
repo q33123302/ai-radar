@@ -1,0 +1,169 @@
+{
+  "slug": "zhangxiangliang--stock-api",
+  "repo": "zhangxiangliang/stock-api",
+  "first_probed_at": "2026-12-24T04:42:34.221Z",
+  "probed_at": "2026-12-24T04:42:34.221Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 2570,
+  "real_tool_count": 5,
+  "real_tool_names": [
+    "get_stock",
+    "get_stocks",
+    "get_klines",
+    "search_stocks",
+    "inspect_stock"
+  ],
+  "real_tool_details": [
+    {
+      "name": "get_stock",
+      "description": "Get one normalized stock quote by code.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "desc": "Stock code, such as SH510500, SZ000651, HK02020, or USDJI."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "desc": "Data source. Defaults to auto."
+        }
+      ],
+      "tokens": 101
+    },
+    {
+      "name": "get_stocks",
+      "description": "Get normalized stock quotes for multiple codes.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "codes",
+          "type": "array",
+          "required": true,
+          "desc": "Stock codes, such as SH510500 or SZ000651."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "desc": "Data source. Defaults to auto."
+        }
+      ],
+      "tokens": 129
+    },
+    {
+      "name": "get_klines",
+      "description": "Get normalized K-line rows for charting.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "desc": "Stock code, such as SH510500, SZ000651, HK02020, or USDJI."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "desc": "K-line period. Defaults to day."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "desc": "Number of rows to return. Defaults to the provider default."
+        },
+        {
+          "name": "adjust",
+          "type": "string",
+          "required": false,
+          "desc": "Price adjustment mode. Defaults to none."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "desc": "Data source. Defaults to auto."
+        }
+      ],
+      "tokens": 187
+    },
+    {
+      "name": "search_stocks",
+      "description": "Search stock symbols by keyword.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Search keyword, such as 格力电器."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "desc": "Data source. Defaults to auto."
+        }
+      ],
+      "tokens": 89
+    },
+    {
+      "name": "inspect_stock",
+      "description": "Inspect quote availability and provider fallback details.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "desc": "Stock code, such as SH510500, SZ000651, HK02020, or USDJI."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "desc": "Data source. Defaults to auto."
+        }
+      ],
+      "tokens": 101
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 2486,
+  "exact_tokens": 609,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 609,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y stock-api mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "股票行情 MCP Server + CLI（stock-api）：5 个工具（get_stock / get_stocks / get_klines / search_stocks / inspect_stock），支持 A 股、美股、港股与场内基金，数据源为腾讯/新浪/东方财富（自动兜底）。实测 5 工具 / 609 token / 2.5KB schema / 2.6s。启动：npx -y stock-api mcp。",
+  "notes_en": "Stock market MCP server + CLI (stock-api): 5 tools (get_stock, get_stocks, get_klines, search_stocks, inspect_stock) for A-share, US, HK and ETFs, backed by Tencent/Sina/Eastmoney sources with automatic fallback. Measured 5 tools / 609 tokens / 2.5 KB schema / 2.6 s. Run: npx -y stock-api mcp.",
+  "history": [
+    {
+      "probed_at": "2026-12-24T04:42:34.221Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 2570,
+      "real_tool_count": 5,
+      "schema_bytes": 2486,
+      "exact_tokens": 609,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 609,
+      "error": null
+    }
+  ]
+}
