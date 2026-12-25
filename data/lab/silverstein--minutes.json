@@ -1,0 +1,1040 @@
+{
+  "slug": "silverstein--minutes",
+  "repo": "silverstein/minutes",
+  "first_probed_at": "2026-12-25T05:38:06.802Z",
+  "probed_at": "2026-12-25T05:38:06.802Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 3228,
+  "real_tool_count": 37,
+  "real_tool_names": [
+    "start_recording",
+    "stop_recording",
+    "get_status",
+    "list_processing_jobs",
+    "list_meetings",
+    "search_meetings",
+    "activity_summary",
+    "search_context",
+    "get_moment",
+    "get_screen_context",
+    "consistency_report",
+    "get_person_profile",
+    "research_topic",
+    "get_meeting",
+    "process_audio",
+    "add_note",
+    "track_commitments",
+    "relationship_map",
+    "start_dictation",
+    "stop_dictation",
+    "list_voices",
+    "confirm_speaker",
+    "add_agent_annotation",
+    "get_agent_annotations",
+    "get_meeting_insights",
+    "start_copilot",
+    "stop_copilot",
+    "copilot_status",
+    "read_copilot_nudges",
+    "start_live_transcript",
+    "read_live_transcript",
+    "ingest_meeting",
+    "resummarize_meeting",
+    "knowledge_status",
+    "get_meeting_doc",
+    "prep_meeting_doc",
+    "propose_meeting_doc_item"
+  ],
+  "real_tool_details": [
+    {
+      "name": "start_recording",
+      "description": "Start recording audio with call-aware preflight. When a known call app is active, Minutes can infer call intent and block silent mic-only call captures unless explicitly allowed. Note: this server does not listen to audio content. Recordings are stopped by invoking stop_recording after the user types a request in chat — never promise the user they can speak a 'stop recording' voice command. Docs: ",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "desc": "Optional title for this recording"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "Live capture mode"
+        },
+        {
+          "name": "intent",
+          "type": "string",
+          "required": false,
+          "desc": "Optional recording intent. If omitted and a known call app is active, Minutes may infer call intent."
+        },
+        {
+          "name": "allow_degraded",
+          "type": "boolean",
+          "required": false,
+          "desc": "Allow a mic-only capture to continue even if Minutes detects a call but no system-audio route is configured."
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "desc": "Transcription language code (e.g. 'en', 'ur', 'es', 'zh'). Overrides config.toml setting."
+        },
+        {
+          "name": "skip_audio_probe_reason",
+          "type": "string",
+          "required": false,
+          "desc": "Per-call reason to skip the system-audio readiness probe. This is not persisted and is written into recording_health."
+        }
+      ],
+      "tokens": 356
+    },
+    {
+      "name": "stop_recording",
+      "description": "Stop the current recording and process it (transcribe, diarize, summarize). Docs: https://useminutes.app/docs/mcp/tools#tool-stop_recording",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 109
+    },
+    {
+      "name": "get_status",
+      "description": "Check if a recording is currently in progress. Docs: https://useminutes.app/docs/mcp/tools#tool-get_status",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 100
+    },
+    {
+      "name": "list_processing_jobs",
+      "description": "List background processing jobs for recent recordings, including queued, transcript-ready, needs-review, failed, and completed work. Docs: https://useminutes.app/docs/mcp/tools#tool-list_processing_jobs",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum number of jobs (1-50)"
+        },
+        {
+          "name": "include_completed",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include completed and failed jobs"
+        }
+      ],
+      "tokens": 163
+    },
+    {
+      "name": "list_meetings",
+      "description": "List recent meetings, voice memos, and dictations. Restricted meetings are excluded. An override requires both an operator launch grant and include_restricted=true, and is durably audited. Docs: https://useminutes.app/docs/mcp/tools#tool-list_meetings",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum results (1-50)"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "desc": "Filter by type"
+        },
+        {
+          "name": "include_restricted",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include restricted meetings only when a human launched the server with MINUTES_MCP_RESTRICTED_POLICY=logged-override; ev"
+        }
+      ],
+      "tokens": 249
+    },
+    {
+      "name": "search_meetings",
+      "description": "Search meeting transcripts, voice memos, and dictations. Restricted meetings are excluded. An override requires both an operator launch grant and include_restricted=true, and is durably audited. Docs: https://useminutes.app/docs/mcp/tools#tool-search_meetings",
+      "propCount": 8,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Text to search for"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "desc": "Filter by type"
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": "Only results after this date (ISO)"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum results (1-50)"
+        },
+        {
+          "name": "intent_kind",
+          "type": "string",
+          "required": false,
+          "desc": "Filter structured intents by kind"
+        },
+        {
+          "name": "owner",
+          "type": "string",
+          "required": false,
+          "desc": "Filter structured intents by owner / person"
+        },
+        {
+          "name": "intents_only",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return structured intent records instead of transcript snippets"
+        },
+        {
+          "name": "include_restricted",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include restricted meetings only when a human launched the server with MINUTES_MCP_RESTRICTED_POLICY=logged-override; ev"
+        }
+      ],
+      "tokens": 362
+    },
+    {
+      "name": "activity_summary",
+      "description": "Summarize meeting-adjacent desktop context bound to one exact normal meeting source. Docs: https://useminutes.app/docs/mcp/tools#tool-activity_summary",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": "Exact normal meeting Markdown path linked to the context session"
+        }
+      ],
+      "tokens": 155
+    },
+    {
+      "name": "search_context",
+      "description": "Search desktop-context events bound to one exact normal meeting source. Docs: https://useminutes.app/docs/mcp/tools#tool-search_context",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": "Exact normal meeting Markdown path linked to the context session"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Text query for app names, bundle ids, or captured window titles"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum results"
+        }
+      ],
+      "tokens": 190
+    },
+    {
+      "name": "get_moment",
+      "description": "Show the local rewind bound to one exact normal meeting source. Docs: https://useminutes.app/docs/mcp/tools#tool-get_moment",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": "Exact normal meeting Markdown path linked to the context session"
+        },
+        {
+          "name": "at",
+          "type": "string",
+          "required": false,
+          "desc": "Explicit anchor timestamp (RFC3339)"
+        },
+        {
+          "name": "before_minutes",
+          "type": "number",
+          "required": false,
+          "desc": "Minutes before the anchor"
+        },
+        {
+          "name": "after_minutes",
+          "type": "number",
+          "required": false,
+          "desc": "Minutes after the anchor"
+        }
+      ],
+      "tokens": 207
+    },
+    {
+      "name": "get_screen_context",
+      "description": "Retrieve up to three verified PNG screenshots bound to one exact normal meeting source, optionally nearest a timestamp. Docs: https://useminutes.app/docs/mcp/tools#tool-get_screen_context",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": "Exact normal meeting Markdown path linked to the context session"
+        },
+        {
+          "name": "at",
+          "type": "string",
+          "required": false,
+          "desc": "Nearest-image anchor timestamp (RFC3339)"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum verified images (1-3)"
+        }
+      ],
+      "tokens": 209
+    },
+    {
+      "name": "consistency_report",
+      "description": "Flag conflicting decisions and stale commitments across meetings using structured intent data. Meetings designated `sensitivity: restricted` are always excluded from this report. Docs: https://useminutes.app/docs/mcp/tools#tool-consistency_report",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "owner",
+          "type": "string",
+          "required": false,
+          "desc": "Filter stale commitments by owner / person"
+        },
+        {
+          "name": "stale_after_days",
+          "type": "number",
+          "required": false,
+          "desc": "Flag commitments this many days old or older"
+        }
+      ],
+      "tokens": 184
+    },
+    {
+      "name": "get_person_profile",
+      "description": "Get a relationship profile derived from live, policy-authorized meeting snapshots within the supported corpus bounds. Restricted meetings are excluded unless an operator launch grant plus include_restricted=true is durably audited. Docs: https://useminutes.app/docs/mcp/tools#tool-get_person_profile",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Person / attendee name to profile"
+        },
+        {
+          "name": "include_restricted",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include restricted meetings only when a human launched the server with MINUTES_MCP_RESTRICTED_POLICY=logged-override; ev"
+        }
+      ],
+      "tokens": 230
+    },
+    {
+      "name": "research_topic",
+      "description": "Research a topic across policy-authorized meetings within the supported corpus bounds. Restricted meetings are excluded. An override requires an operator launch grant plus include_restricted=true and is durably audited. Docs: https://useminutes.app/docs/mcp/tools#tool-research_topic",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": "Topic or question to investigate across meetings"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "desc": "Filter by type"
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": "Only results after this date (ISO)"
+        },
+        {
+          "name": "attendee",
+          "type": "string",
+          "required": false,
+          "desc": "Filter by attendee / person"
+        },
+        {
+          "name": "include_restricted",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include restricted meetings only when a human launched the server with MINUTES_MCP_RESTRICTED_POLICY=logged-override; ev"
+        }
+      ],
+      "tokens": 253
+    },
+    {
+      "name": "get_meeting",
+      "description": "Get a full meeting transcript with speaker overlays. A restricted meeting returns a stub. Full access requires an operator launch grant plus include_restricted=true and is durably audited. Docs: https://useminutes.app/docs/mcp/tools#tool-get_meeting",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to the meeting markdown file"
+        },
+        {
+          "name": "include_restricted",
+          "type": "boolean",
+          "required": false,
+          "desc": "Return restricted content only when a human launched the server with MINUTES_MCP_RESTRICTED_POLICY=logged-override; ever"
+        }
+      ],
+      "tokens": 215
+    },
+    {
+      "name": "process_audio",
+      "description": "On macOS and Linux, process a bounded WAV file from the Minutes inbox or Downloads through the transcription pipeline. Compressed/private containers and Windows fail closed without reading audio. Retained meeting-library audio is unavailable to agent surfaces. Docs: https://useminutes.app/docs/mcp/tools#tool-process_audio",
+      "propCount": 4,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to an inbox/Downloads WAV file (.wav)"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "desc": "Content type"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "desc": "Optional title"
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "desc": "Transcription language code (e.g. 'en', 'ur', 'es', 'zh'). Overrides config.toml setting."
+        }
+      ],
+      "tokens": 230
+    },
+    {
+      "name": "add_note",
+      "description": "Add a note to the current active recording. Notes are timestamped and included in that recording's meeting summary. Existing meeting files cannot be mutated from this assistant tool. Docs: https://useminutes.app/docs/mcp/tools#tool-add_note",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": "The note text (plain text, no markdown needed)"
+        }
+      ],
+      "tokens": 147
+    },
+    {
+      "name": "track_commitments",
+      "description": "List open and stale action items and explicit intent commitments from live meeting frontmatter. Optionally filter by person. Answers: 'What did I promise Sarah?' or 'What's overdue?' Meetings designated `sensitivity: restricted` never enter this live-source view. Docs: https://useminutes.app/docs/mcp/tools#tool-track_commitments",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "person",
+          "type": "string",
+          "required": false,
+          "desc": "Filter by person name or slug (optional — omit for all commitments)"
+        }
+      ],
+      "tokens": 201
+    },
+    {
+      "name": "relationship_map",
+      "description": "Show contacts with relationship scores, meeting frequency, and losing-touch alerts from the bounded process-private graph projection. Restricted meetings never enter the projection. Docs: https://useminutes.app/docs/mcp/tools#tool-relationship_map",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Max people to return (1-50)"
+        }
+      ],
+      "tokens": 172
+    },
+    {
+      "name": "start_dictation",
+      "description": "Start dictation mode. Speak naturally — text accumulates across pauses and the combined result is written when dictation ends. Runs until stop_dictation is called or silence timeout. Docs: https://useminutes.app/docs/mcp/tools#tool-start_dictation",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "desc": "Transcription language code (e.g. 'en', 'ur', 'es', 'zh'). Overrides config.toml setting."
+        }
+      ],
+      "tokens": 161
+    },
+    {
+      "name": "stop_dictation",
+      "description": "Stop the current dictation session. Docs: https://useminutes.app/docs/mcp/tools#tool-stop_dictation",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 101
+    },
+    {
+      "name": "list_voices",
+      "description": "List active voice enrollments for speaker identification. Shows who has been enrolled, sample count, and model version. Docs: https://useminutes.app/docs/mcp/tools#tool-list_voices",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 115
+    },
+    {
+      "name": "confirm_speaker",
+      "description": "Compatibility registration for speaker confirmation. Agent-controlled mutation is intentionally unavailable; confirm in the Minutes app or a human CLI session so identity changes cannot race policy authorization. Docs: https://useminutes.app/docs/mcp/tools#tool-confirm_speaker",
+      "propCount": 3,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "meeting",
+          "type": "string",
+          "required": true,
+          "desc": "Path to the meeting markdown file"
+        },
+        {
+          "name": "speaker_label",
+          "type": "string",
+          "required": true,
+          "desc": "Speaker label to confirm (e.g., SPEAKER_1)"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Real name to assign to this speaker"
+        }
+      ],
+      "tokens": 188
+    },
+    {
+      "name": "add_agent_annotation",
+      "description": "Append attributed agent commentary as an agent.annotation event. This never edits meeting markdown/frontmatter and is rejected unless the agent_id is allowed in ~/.minutes/agents.allow. Docs: https://useminutes.app/docs/mcp/tools#tool-add_agent_annotation",
+      "propCount": 11,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "required": true,
+          "desc": "Stable agent identifier listed in ~/.minutes/agents.allow"
+        },
+        {
+          "name": "tools",
+          "type": "array",
+          "required": false,
+          "desc": "Tool or model names used to produce the annotation"
+        },
+        {
+          "name": "subkind",
+          "type": "string",
+          "required": false,
+          "desc": "Annotation subtype, e.g. coaching, correction, risk, summary"
+        },
+        {
+          "name": "meeting_id",
+          "type": "string",
+          "required": false,
+          "desc": "Target meeting identifier, if known"
+        },
+        {
+          "name": "meeting_path",
+          "type": "string",
+          "required": false,
+          "desc": "Target meeting markdown path, if known"
+        },
+        {
+          "name": "span_start_ms",
+          "type": "number",
+          "required": false,
+          "desc": "Start offset of the target span in milliseconds"
+        },
+        {
+          "name": "span_end_ms",
+          "type": "number",
+          "required": false,
+          "desc": "End offset of the target span in milliseconds"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "desc": "Annotation body"
+        },
+        {
+          "name": "citations",
+          "type": "array",
+          "required": false,
+          "desc": "Source citations or event references"
+        },
+        {
+          "name": "confidence",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "provenance",
+          "type": "unknown",
+          "required": false,
+          "desc": "JSON-serializable provenance object"
+        }
+      ],
+      "tokens": 365
+    },
+    {
+      "name": "get_agent_annotations",
+      "description": "Compatibility name only: unavailable in MCP because an annotation's source pointer and body are both author-supplied, so revalidating the pointer cannot bound what the body discloses. Docs: https://useminutes.app/docs/mcp/tools#tool-get_agent_annotations",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Compatibility argument; the tool is unavailable"
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "required": false,
+          "desc": "Compatibility argument; the tool is unavailable"
+        },
+        {
+          "name": "meeting_id",
+          "type": "string",
+          "required": false,
+          "desc": "Compatibility argument; the tool is unavailable"
+        },
+        {
+          "name": "meeting_path",
+          "type": "string",
+          "required": false,
+          "desc": "Compatibility argument; the tool is unavailable"
+        }
+      ],
+      "tokens": 207
+    },
+    {
+      "name": "get_meeting_insights",
+      "description": "Query structured insights extracted from meetings, decisions, commitments and questions with confidence levels. Each insight records a path to the meeting it was derived from; that path is resolved to a meeting in the live corpus, and the resolved meeting is re-read from disk and re-verified against the live sensitivity policy before the insight is released. A path that cannot be resolved into thi",
+      "propCount": 7,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "desc": "Filter by insight type"
+        },
+        {
+          "name": "confidence",
+          "type": "string",
+          "required": false,
+          "desc": "Minimum confidence level"
+        },
+        {
+          "name": "participant",
+          "type": "string",
+          "required": false,
+          "desc": "Filter by participant name (partial match)"
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": "Only insights on or after this calendar date (YYYY-MM-DD)"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum number of results to return (1-500). Every read examines the newest 500 records regardless; this caps the answer"
+        },
+        {
+          "name": "actionable_only",
+          "type": "boolean",
+          "required": false,
+          "desc": "Only return actionable insights (Strong or Explicit confidence)"
+        },
+        {
+          "name": "include_restricted",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include insights whose source meeting is designated sensitivity: restricted. Requires the server to have been launched w"
+        }
+      ],
+      "tokens": 464
+    },
+    {
+      "name": "start_copilot",
+      "description": "Start the independent Minutes real-time copilot for a goal. This launches `minutes copilot start`; MCP does not run model inference, own capture, or need to stay connected for the engine to produce nudges. The stdout surface is recommended for complete structured nudge observation. Docs: https://useminutes.app/docs/mcp/tools#tool-start_copilot",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "goal",
+          "type": "string",
+          "required": true,
+          "desc": "Outcome the copilot should help achieve, for example 'land owners and deadlines'."
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "required": false,
+          "desc": "CLI presentation surface. Use stdout for complete structured nudge reads; tui is compact text."
+        }
+      ],
+      "tokens": 229
+    },
+    {
+      "name": "stop_copilot",
+      "description": "Request that the active Minutes copilot stop. This invokes `minutes copilot stop` and never stops recording or live transcription. Calling it while no copilot is active returns a calm not-active status. Docs: https://useminutes.app/docs/mcp/tools#tool-stop_copilot",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 136
+    },
+    {
+      "name": "copilot_status",
+      "description": "Read the current operational copilot state from the strict `minutes copilot status --json` contract. This is observation only and returns a clear Off/not-active payload when no engine is running. Docs: https://useminutes.app/docs/mcp/tools#tool-copilot_status",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 133
+    },
+    {
+      "name": "read_copilot_nudges",
+      "description": "Read nudges observed from the active real CLI copilot stream. Use cursor (or a numeric since value) for lossless delta reads; since also accepts durations such as '5m'/'30s' and ISO timestamps. MCP never generates nudges itself. Docs: https://useminutes.app/docs/mcp/tools#tool-read_copilot_nudges",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "cursor",
+          "type": "integer",
+          "required": false,
+          "desc": "Return nudge lines after this zero-based observation cursor."
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": "Cursor string, duration such as '5m' or '30s', or ISO timestamp. Do not combine with cursor."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum nudges to return (1-200)."
+        }
+      ],
+      "tokens": 261
+    },
+    {
+      "name": "start_live_transcript",
+      "description": "Start real-time transcription. If a recording is already running, it already includes a live transcript — use read_live_transcript to read it. Runs until stop is called. Docs: https://useminutes.app/docs/mcp/tools#tool-start_live_transcript",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "desc": "Transcription language code (e.g. 'en', 'ur', 'es', 'zh'). Overrides config.toml setting."
+        }
+      ],
+      "tokens": 162
+    },
+    {
+      "name": "read_live_transcript",
+      "description": "Read the live transcript — works during both recordings and live transcript sessions. Use 'since' to get new finalized lines after a cursor (line number) or time window (e.g., '5m', '30s'). Set include_current for one fresh, clearly provisional current-speech draft. Use 'status' mode to check if a session is active. Docs: https://useminutes.app/docs/mcp/tools#tool-read_live_transcript",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": "Line number (e.g., '42') or duration (e.g., '5m', '30s'). Omit to get all lines."
+        },
+        {
+          "name": "status_only",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, return session status instead of transcript lines"
+        },
+        {
+          "name": "include_current",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, return finalized lines plus at most one fresh provisional current-speech draft and its replacement identity"
+        },
+        {
+          "name": "relay_cursor",
+          "type": "object",
+          "required": false,
+          "desc": "Transient relay cursor returned by a previous read. Reconnects without replaying already-seen transcript or nudge frames"
+        }
+      ],
+      "tokens": 362
+    },
+    {
+      "name": "ingest_meeting",
+      "description": "Extract facts from a meeting and update the knowledge base (person profiles, log, index). Requires [knowledge] to be configured in config.toml. Uses structured frontmatter data only by default (zero hallucination risk). Set engine to 'agent' for richer LLM-based extraction. Docs: https://useminutes.app/docs/mcp/tools#tool-ingest_meeting",
+      "propCount": 3,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "desc": "Path to a specific policy-authorized normal meeting .md file. Omit to process all normal meetings."
+        },
+        {
+          "name": "all",
+          "type": "boolean",
+          "required": false,
+          "desc": "Process all policy-authorized normal meetings in the output directory"
+        },
+        {
+          "name": "dry_run",
+          "type": "boolean",
+          "required": false,
+          "desc": "Show what would be extracted without writing anything"
+        }
+      ],
+      "tokens": 228
+    },
+    {
+      "name": "resummarize_meeting",
+      "description": "Re-run the AI pass (summary, action items, decisions) on an edited meeting or memo. Preview by default: returns the regenerated content WITHOUT writing — note the summarization model IS still invoked (cost applies even in preview). Set apply=true to write the file (a timestamped backup is created and derived views — graph, search index, vault, QMD — refresh automatically). User edits outside AI-ow",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "desc": "Path to the meeting/memo .md file to resummarize."
+        },
+        {
+          "name": "apply",
+          "type": "boolean",
+          "required": false,
+          "desc": "Write the regenerated content (default: preview only; the model is invoked either way)."
+        },
+        {
+          "name": "engine",
+          "type": "string",
+          "required": false,
+          "desc": "Override the summarization engine for this run (e.g. 'ollama', 'apple', 'agent'). Default: the engine from config.toml."
+        },
+        {
+          "name": "template",
+          "type": "string",
+          "required": false,
+          "desc": "Template slug to apply for this run. Default: the template recorded in the file's frontmatter."
+        },
+        {
+          "name": "ingest",
+          "type": "boolean",
+          "required": false,
+          "desc": "With apply=true, also re-ingest the artifact into the knowledge base. Off by default because the knowledge log is append"
+        },
+        {
+          "name": "include_restricted",
+          "type": "boolean",
+          "required": false,
+          "desc": "Resummarize a meeting designated `sensitivity: restricted` (refused by default; the override is logged)."
+        }
+      ],
+      "tokens": 411
+    },
+    {
+      "name": "knowledge_status",
+      "description": "Reconcile persistent meeting derivatives and show the privacy-safe knowledge-base status. This cleanup/status tool cannot create or register an external index. Docs: https://useminutes.app/docs/mcp/tools#tool-knowledge_status",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 118
+    },
+    {
+      "name": "get_meeting_doc",
+      "description": "Read the active live meeting doc (user notes, agenda, agent outline, advice cards, and pending/accepted questions and decisions). Optionally narrow to one section or require a specific capture session. Docs: https://useminutes.app/docs/mcp/tools#tool-get_meeting_doc",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "section",
+          "type": "string",
+          "required": false,
+          "desc": "Optional section to return instead of the full meeting doc"
+        },
+        {
+          "name": "session",
+          "type": "string",
+          "required": false,
+          "desc": "Optional capture session ID that the active doc must match"
+        }
+      ],
+      "tokens": 189
+    },
+    {
+      "name": "prep_meeting_doc",
+      "description": "Seed the active live meeting doc with cited local-memory prep cards (unresolved decision contradictions, open commitments, and prior meetings). Strictly excludes sensitivity: restricted meetings. Docs: https://useminutes.app/docs/mcp/tools#tool-prep_meeting_doc",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "topic",
+          "type": "string",
+          "required": false,
+          "desc": "Optional topic filter (e.g. 'pricing' or 'SOC2')"
+        },
+        {
+          "name": "person",
+          "type": "string",
+          "required": false,
+          "desc": "Optional person or assignee filter (e.g. 'Sarah')"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "Maximum number of memory cards to seed (1-20)"
+        },
+        {
+          "name": "session",
+          "type": "string",
+          "required": false,
+          "desc": "Optional capture session ID that the active doc must match"
+        }
+      ],
+      "tokens": 229
+    },
+    {
+      "name": "propose_meeting_doc_item",
+      "description": "Propose a cited outline update, advice card, open question, or draft decision in the active live meeting doc. Gated by ~/.minutes/agents.allow (live_doc.<section>) and optimistic revision check; never edits user notes or saved meeting markdown. Docs: https://useminutes.app/docs/mcp/tools#tool-propose_meeting_doc_item",
+      "propCount": 7,
+      "requiredCount": 5,
+      "params": [
+        {
+          "name": "section",
+          "type": "string",
+          "required": true,
+          "desc": "Target agent-writable section"
+        },
+        {
+          "name": "expected_rev",
+          "type": "integer",
+          "required": true,
+          "desc": "Expected current revision of the target section (from get_meeting_doc)"
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "required": true,
+          "desc": "Agent identifier granted live_doc.<section> in ~/.minutes/agents.allow"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": "Proposal or section body text"
+        },
+        {
+          "name": "citations",
+          "type": "array",
+          "required": true,
+          "desc": "Non-empty citations in kind:id format (e.g. 'transcript:line-12' or 'meeting:2026-04-02-pricing.md')"
+        },
+        {
+          "name": "session",
+          "type": "string",
+          "required": false,
+          "desc": "Optional capture session ID that the active doc must match"
+        },
+        {
+          "name": "ttl_secs",
+          "type": "integer",
+          "required": false,
+          "desc": "Optional TTL in seconds for advice cards"
+        }
+      ],
+      "tokens": 393
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 36546,
+  "exact_tokens": 8186,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 8186,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y minutes-mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "Minutes（本地会议录音/转写/会话记忆）MCP Server：37 个工具覆盖录音与处理状态、会议列表与搜索、上下文搜索、屏幕上下文、moment 等（start_recording / stop_recording / get_status / list_processing_jobs / list_meetings / search_meetings / activity_summary / search_context / get_moment / get_screen_context …）。实测 37 工具 / 8,186 token / 36.5KB schema / 3.2s。启动：npx -y minutes-mcp。",
+  "notes_en": "Minutes (local meeting recording / transcription / conversation memory) MCP server: 37 tools for recording and processing status, meeting list/search, context search, screen context and moments (start_recording, stop_recording, get_status, list_processing_jobs, list_meetings, search_meetings, activity_summary, search_context, get_moment, get_screen_context, ...). Measured 37 tools / 8,186 tokens / 36.5 KB schema / 3.2 s. Run: npx -y minutes-mcp.",
+  "history": [
+    {
+      "probed_at": "2026-12-25T05:38:06.802Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 3228,
+      "real_tool_count": 37,
+      "schema_bytes": 36546,
+      "exact_tokens": 8186,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 8186,
+      "error": null
+    }
+  ]
+}

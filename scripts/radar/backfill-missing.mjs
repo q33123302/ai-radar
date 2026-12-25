@@ -143,6 +143,14 @@ const TARGETS = [
   'akfamily/aktools',
   'OpenOSINT/OpenOSINT',
   'zhangxiangliang/stock-api',
+  // 2026-12-25 今日热榜（Hermes 13:26）+ 每日 3-5 个实测候选
+  'zhenbai123/GPT-code-video-skills',
+  'forguse/ref-to-pptx-skill',
+  'silverstein/minutes',
+  'Flux159/mcp-server-kubernetes',
+  'awdr74100/figwright',
+  'A9T9/RPA',
+  'Taxuspt/garmin_mcp',
 ];
 
 function normalizeRepo(r) {

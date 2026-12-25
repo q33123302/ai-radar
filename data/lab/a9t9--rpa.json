@@ -1,0 +1,794 @@
+{
+  "slug": "a9t9--rpa",
+  "repo": "A9T9/RPA",
+  "first_probed_at": "2026-12-25T05:38:06.802Z",
+  "probed_at": "2026-12-25T05:38:06.802Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 2084,
+  "real_tool_count": 25,
+  "real_tool_names": [
+    "bridge_status",
+    "run_status",
+    "select_browser",
+    "open_panel",
+    "list_macros",
+    "open_macro",
+    "get_authoring_guide",
+    "get_macro",
+    "send_chat",
+    "get_chat",
+    "reload_extension",
+    "run_selftest",
+    "get_ai_settings",
+    "set_ai_settings",
+    "set_macro",
+    "create_macro",
+    "delete_macro",
+    "run_macro",
+    "browser_snapshot",
+    "click_at",
+    "type_at",
+    "screenshot",
+    "save_element_image",
+    "save_relative_image",
+    "get_page"
+  ],
+  "real_tool_details": [
+    {
+      "name": "bridge_status",
+      "description": "Reports whether the Ui.Vision browser extension is currently connected to this bridge. Call this first if other tools fail — it tells you whether the extension side panel is open and the bridge is enabled in its settings. Several browsers can be connected at once; the status lists each one by label (chrome#1, firefox#1, ... — or a name the user set in Settings > AI, e.g. work-chrome) and marks the",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 119
+    },
+    {
+      "name": "run_status",
+      "description": "What the macro runner is doing RIGHT NOW: whether a run is in progress, which macro the editor holds, and the freshest log lines. Unlike every other tool, this ANSWERS WHILE run_macro is still executing (extension 10.0.172+) — poll it from a second client/session to watch a long run live instead of waiting blind. screenshot is likewise answerable mid-run for a visual peek.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "lines",
+          "type": "number",
+          "required": false,
+          "desc": "How many of the latest log lines to include (1-100, default 20)."
+        }
+      ],
+      "tokens": 131
+    },
+    {
+      "name": "select_browser",
+      "description": "Switches which connected browser the other tools talk to. Several browsers (or several instances of one browser) can hold a bridge connection at the same time; bridge_status lists their labels. Pass a full label (\"chrome#2\", or a user-set name like \"work-chrome\") for an exact instance, or a bare family name (\"firefox\") for the most recently connected instance of that family.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "desc": "Connection label from bridge_status: \"chrome#1\", \"firefox#2\", or a bare family name like \"firefox\"."
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 170
+    },
+    {
+      "name": "open_panel",
+      "description": "Opens the Ui.Vision panel when the extension is NOT connected: signals the browser over a background wake channel (extension 10.0.170+) to open the Ui.Vision app in a tab. This is the ONLY way the panel opens without a human click — the extension never opens it by itself. Works when the panel or its tab was closed, and even when the browser sits in the tray with zero windows (a window is created).",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "desc": "Optional browser family from bridge_status (\"chrome\", \"firefox\", \"edge\", ...). Omit to wake all disconnected browsers."
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 261
+    },
+    {
+      "name": "list_macros",
+      "description": "Lists all macros stored in Ui.Vision (name and id). Use open_macro to load one into the editor before reading or running it.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 77
+    },
+    {
+      "name": "open_macro",
+      "description": "Opens the macro with the given name in the Ui.Vision editor and returns its JSON. Subsequent get_macro/set_macro/run_macro calls operate on it. Note: unsaved editor changes may be discarded.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Macro name as returned by list_macros"
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 110
+    },
+    {
+      "name": "get_authoring_guide",
+      "description": "Returns the Ui.Vision macro authoring guide: the uiv.* JavaScript API for JS script macros (finders, actions, OCR, vision), the classic command table, locator rules and best practices. CALL THIS ONCE BEFORE WRITING YOUR FIRST MACRO in a session — macros written without it usually use invented APIs and fail.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 119
+    },
+    {
+      "name": "get_macro",
+      "description": "Returns the macro currently loaded in the Ui.Vision editor, as Ui.Vision JSON. A JS script macro comes back with a \"Script\" field (its program) instead of Commands.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 86
+    },
+    {
+      "name": "send_chat",
+      "description": "Sends a message to the REAL in-panel AI Chat — the configured chat model runs it with its own agent tools, exactly as if a user had typed it. Returns immediately; a chat run takes minutes, so poll get_chat until it reports running:false. For self-testing the chat agent end-to-end.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "desc": "The chat message, verbatim as a user would type it"
+        },
+        {
+          "name": "new_chat",
+          "type": "boolean",
+          "required": false,
+          "desc": "Start a fresh conversation first (abandons any run in progress)"
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 158
+    },
+    {
+      "name": "get_chat",
+      "description": "Returns the in-panel AI Chat transcript and whether a run is in progress (running:true/false). Poll this after send_chat; the transcript is text-only (inline images are omitted).",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 86
+    },
+    {
+      "name": "reload_extension",
+      "description": "Reloads the Ui.Vision extension from disk (same as the chrome://extensions reload button) — the way to load a freshly built version without a human click. The bridge connection dies with the panel; on startup the panel app reopens as a TAB and reconnects, and the new hello reports the loaded version. If no reconnect arrives within ~15s the new build failed to start and needs a human at chrome://ex",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 135
+    },
+    {
+      "name": "run_selftest",
+      "description": "Runs every self-test of Settings > Desktop Automation in one go: native host connection, WASM image-search engine, desktop screenshot, real mouse input delivery, home-directory read/write, visual compatibility (colors, scaling, screenshot coordinates) and a test macro inside the desktop app - and returns ONE report that starts with \"SELFTEST: ALL OK\" or \"SELFTEST: PROBLEMS FOUND\", then one line pe",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "tests",
+          "type": "array",
+          "required": false,
+          "desc": "Subset of tests to run; default: all."
+        },
+        {
+          "name": "keep_open",
+          "type": "boolean",
+          "required": false,
+          "desc": "Leave the Settings tab open with the results (default false)."
+        },
+        {
+          "name": "timeout_seconds",
+          "type": "number",
+          "required": false,
+          "desc": "Longest wait for the report, 30-600 (default 240)."
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 316
+    },
+    {
+      "name": "get_ai_settings",
+      "description": "Reports the ACTIVE AI provider/model as the chat will resolve it, which providers have keys stored (booleans only — keys never cross the bridge), the per-provider model settings, computer-vision scope and OCR engine. Call before set_ai_settings to plan a change.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 103
+    },
+    {
+      "name": "set_ai_settings",
+      "description": "Switches AI settings for independent runs (e.g. benchmark sweeps): provider (uivision | openrouter | anthropic | local), uivision_tier (free | pro), openrouter_model / anthropic_model / local_model / local_base_url, cv_scope (browser | desktop), ocr_engine (1|2|3 OCR.Space, 90 AI provider, 98 built-in cross-platform, 99 OS reader). Only switches between providers the user already configured — API ",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "provider",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "uivision_tier",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "openrouter_model",
+          "type": "string",
+          "required": false,
+          "desc": "e.g. \"openai/gpt-5.6-luna\""
+        },
+        {
+          "name": "anthropic_model",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "local_model",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "local_base_url",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "cv_scope",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ocr_engine",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 300
+    },
+    {
+      "name": "set_macro",
+      "description": "Apply changes to the macro in the Ui.Vision editor — pass the complete Ui.Vision JSON. PREFER the JS script form {\"Name\": \"name\", \"Script\": \"<JavaScript using the uiv.* API>\"} over the classic Commands table (call get_authoring_guide for the uiv.* API before writing your first script). When fixing or extending a classic Commands-table macro, CONVERT it to a JS script in the same call and fix it th",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "macro_json",
+          "type": "string",
+          "required": true,
+          "desc": "The complete macro as a Ui.Vision JSON string."
+        },
+        {
+          "name": "allow_visual_to_dom",
+          "type": "boolean",
+          "required": false,
+          "desc": "Set true ONLY after the user explicitly agreed to convert a visual macro to DOM-selector commands."
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 284
+    },
+    {
+      "name": "create_macro",
+      "description": "Create a NEW macro from the given Ui.Vision JSON and save it in the \"AI Generated\" folder under a new, unique name. PREFER the JS script form {\"Name\": \"...\", \"Script\": \"<JavaScript using the uiv.* API>\"} over the classic Commands table — scripts are modern JS with real control flow and are the recommended way to build macros. Call get_authoring_guide for the uiv.* API before writing your first scr",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "macro_json",
+          "type": "string",
+          "required": true,
+          "desc": "The complete macro as a Ui.Vision JSON string, including a descriptive Name."
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 196
+    },
+    {
+      "name": "delete_macro",
+      "description": "Delete a macro from the \"AI Generated\" folder — cleanup for scratch and test macros this or an earlier session created there. Only macros inside \"AI Generated\" can be deleted; everything else is refused (the user deletes those in the panel). Returns a confirmation.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Macro name as returned by list_macros — must be under \"AI Generated/\"."
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 130
+    },
+    {
+      "name": "run_macro",
+      "description": "Run a macro against the browser tab and wait for it to finish (can take minutes). Three forms: pass \"macro\" (a name from list_macros) to open and run that stored macro; pass \"script\" (inline JavaScript) to run code directly without creating a macro; pass neither to run whatever is currently open in the editor — that last form depends on editor state, so prefer naming the target. Returns the execut",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "macro",
+          "type": "string",
+          "required": false,
+          "desc": "Name of a stored macro (as returned by list_macros, e.g. \"AI Generated/my_macro.js\") — it is opened into the editor and "
+        },
+        {
+          "name": "script",
+          "type": "string",
+          "required": false,
+          "desc": "Inline JS script to run directly — plain modern JavaScript with real newlines and real quotes, NO JSON escaping. The edi"
+        },
+        {
+          "name": "log_limit",
+          "type": "number",
+          "required": false,
+          "desc": "Max characters of run log (and of the final-variables dump) to return, 1000-40000; default 4000. When the log is longer,"
+        },
+        {
+          "name": "look",
+          "type": "string",
+          "required": false,
+          "desc": "What to return about the page AFTER the run, so one call acts and looks: \"delta\" (default) = the tree lines that appeare"
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 504
+    },
+    {
+      "name": "browser_snapshot",
+      "description": "Returns the structure of the browser tab Ui.Vision plays in. Default mode \"tree\": the page as an accessibility tree — one line per node with role, accessible name and state (value, checked, expanded, disabled, offscreen), nested by container. Every interactive node carries [ref=N], and ref=N is a LOCATOR: act on it right away with uiv.page.click('ref=12'), uiv.page.fill('ref=7', text) or uiv.$('re",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": "Optional. Navigate the tab here first, wait for the load, then inspect."
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "Optional. \"tree\" (default): structure with [ref=N] on interactive nodes, visible text owners and represented containers."
+        },
+        {
+          "name": "max_chars",
+          "type": "number",
+          "required": false,
+          "desc": "Optional, tree mode: character budget 2000-60000 (default 12000); the result reports how many nodes were cut."
+        },
+        {
+          "name": "find",
+          "type": "string",
+          "required": false,
+          "desc": "Optional, tree mode. Return nodes whose line contains this text (case-insensitive: a role, name or word), with their ref"
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 463
+    },
+    {
+      "name": "click_at",
+      "description": "EXPLORATION ONLY: click the point (x, y) read off the MOST RECENT screenshot — the extension converts the picture's pixels to the page or screen itself, so \"click the thing in the picture\" is one call. A browser screenshot clicks in the tab (trusted click, any frame); a desktop screenshot clicks on the screen through the XModule. Returns what changed on the page afterwards (like run_macro look: \"d",
+      "propCount": 4,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "required": true,
+          "desc": "Pixels from the left edge of the last screenshot (a zoomed view counts as the last screenshot)."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true,
+          "desc": "Pixels from the top edge of the last screenshot."
+        },
+        {
+          "name": "look",
+          "type": "string",
+          "required": false,
+          "desc": "What to return afterwards; default \"delta\"."
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 257
+    },
+    {
+      "name": "type_at",
+      "description": "EXPLORATION ONLY: click the point (x, y) of the MOST RECENT screenshot and type text there (key names like ${KEY_ENTER}, ${KEY_TAB}, ${KEY_CTRL+a} are honoured). Same conversion and same caveat as click_at. Returns what changed on the page afterwards.",
+      "propCount": 5,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "desc": "The text to type after the click."
+        },
+        {
+          "name": "look",
+          "type": "string",
+          "required": false,
+          "desc": "What to return afterwards; default \"delta\"."
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 179
+    },
+    {
+      "name": "screenshot",
+      "description": "Returns a screenshot of the visible part of the browser tab Ui.Vision plays in. Coordinates passed to save_element_image / save_relative_image are absolute pixels in this image. scope: \"desktop\" captures the WHOLE SCREEN instead (needs the RealUser XModule) — the way to see browser UI outside the page (toolbar, extension popups, native dialogs) and to verify desktop automation. ZOOM: pass x/y/widt",
+      "propCount": 8,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "desc": "Optional. \"browser\" (default) = the current tab; \"desktop\" = the whole screen via the XModule."
+        },
+        {
+          "name": "marks",
+          "type": "string",
+          "required": false,
+          "desc": "Optional. \"elements\" numbers the visible interactive elements of the tab (browser scope only) and returns a number -> lo"
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": false,
+          "desc": "Optional zoom region: left edge, in OVERVIEW pixels (the full screenshot's image), whatever view you last received. Give"
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": false,
+          "desc": "Zoom region: top edge."
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": false,
+          "desc": "Zoom region width. Include surroundings — a region tight around the target gives nothing to judge its identity by."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "desc": "Zoom region height."
+        },
+        {
+          "name": "frame",
+          "type": "string",
+          "required": false,
+          "desc": "Optional, with a region. \"full\" (default): overview pixels of the full screenshot. \"view\": pixels of the magnified image"
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 727
+    },
+    {
+      "name": "save_element_image",
+      "description": "Crop a rectangle from the MOST RECENT screenshot and save it as a Ui.Vision vision image, for image-based commands like \"XClick | Target: <name>.png\" or uiv.findImage('<name>.png') in a JS script. Coordinates are absolute pixels in the last screenshot (or in the last magnified view, which converts back itself — never scale by hand). SIZING: crop a normal control tightly with a few px of margin, bu",
+      "propCount": 6,
+      "requiredCount": 5,
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Base name for the image file (letters, digits, underscore)"
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 351
+    },
+    {
+      "name": "save_relative_image",
+      "description": "Create a green/pink RELATIVE vision image from the MOST RECENT screenshot, for commands like \"BClickRelative | Target: <name>.png\". The green box marks the anchor element that is searched on the page; the pink box marks where to click, relative to the anchor. Coordinates are absolute pixels in the last screenshot.",
+      "propCount": 10,
+      "requiredCount": 9,
+      "params": [
+        {
+          "name": "anchor_x",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "anchor_y",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "anchor_width",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "anchor_height",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target_x",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target_y",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target_width",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "target_height",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Base name for the image file (letters, digits, underscore)"
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 230
+    },
+    {
+      "name": "get_page",
+      "description": "Alias of browser_snapshot (the older Ui.Vision name) — identical behaviour. Returns the structure of the browser tab Ui.Vision plays in. Default mode \"tree\": the page as an accessibility tree — one line per node with role, accessible name and state (value, checked, expanded, disabled, offscreen), nested by container. Every interactive node carries [ref=N], and ref=N is a LOCATOR: act on it right a",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "desc": "Optional. Navigate the tab here first, wait for the load, then inspect."
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "Optional. \"tree\" (default): structure with [ref=N] on interactive nodes, visible text owners and represented containers."
+        },
+        {
+          "name": "max_chars",
+          "type": "number",
+          "required": false,
+          "desc": "Optional, tree mode: character budget 2000-60000 (default 12000); the result reports how many nodes were cut."
+        },
+        {
+          "name": "find",
+          "type": "string",
+          "required": false,
+          "desc": "Optional, tree mode. Return nodes whose line contains this text (case-insensitive: a role, name or word), with their ref"
+        },
+        {
+          "name": "why",
+          "type": "string",
+          "required": false,
+          "desc": "One short sentence shown in the Ui.Vision log: what this call does and why."
+        }
+      ],
+      "tokens": 479
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 26511,
+  "exact_tokens": 5973,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 5973,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y uivision-mcp-bridge  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "Ui.Vision RPA 的 MCP bridge（配 Ui.Vision 浏览器扩展）：25 个工具（bridge_status / run_status / select_browser / open_panel / list_macros / open_macro / get_authoring_guide / get_macro / send_chat / get_chat / reload_extension / run_selftest / get_ai_settings …）。实测 25 工具 / 5,973 token / 26.5KB schema / 2.1s。启动：npx -y uivision-mcp-bridge（先 npx uivision-mcp-bridge --setup 注册 MCP 客户端，再在 Ui.Vision → Settings → AI 启用 bridge）。",
+  "notes_en": "MCP bridge for Ui.Vision RPA (pairs with the Ui.Vision browser extension): 25 tools (bridge_status, run_status, select_browser, open_panel, list_macros, open_macro, get_authoring_guide, get_macro, send_chat, get_chat, reload_extension, run_selftest, get_ai_settings, ...). Measured 25 tools / 5,973 tokens / 26.5 KB schema / 2.1 s. Run: npx -y uivision-mcp-bridge (run npx uivision-mcp-bridge --setup first to register MCP clients, then enable the bridge in Ui.Vision → Settings → AI).",
+  "history": [
+    {
+      "probed_at": "2026-12-25T05:38:06.802Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 2084,
+      "real_tool_count": 25,
+      "schema_bytes": 26511,
+      "exact_tokens": 5973,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 5973,
+      "error": null
+    }
+  ]
+}

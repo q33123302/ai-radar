@@ -1,0 +1,1183 @@
+{
+  "slug": "flux159--mcp-server-kubernetes",
+  "repo": "Flux159/mcp-server-kubernetes",
+  "first_probed_at": "2026-12-25T05:38:06.802Z",
+  "probed_at": "2026-12-25T05:38:06.802Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 3272,
+  "real_tool_count": 23,
+  "real_tool_names": [
+    "cleanup",
+    "kubectl_get",
+    "kubectl_describe",
+    "kubectl_apply",
+    "kubectl_delete",
+    "kubectl_create",
+    "kubectl_logs",
+    "kubectl_scale",
+    "kubectl_patch",
+    "kubectl_rollout",
+    "kubectl_context",
+    "kubectl_reconnect",
+    "explain_resource",
+    "install_helm_chart",
+    "upgrade_helm_chart",
+    "uninstall_helm_chart",
+    "node_management",
+    "port_forward",
+    "stop_port_forward",
+    "exec_in_pod",
+    "list_api_resources",
+    "kubectl_generic",
+    "ping"
+  ],
+  "real_tool_details": [
+    {
+      "name": "cleanup",
+      "description": "Cleanup all managed resources",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 32
+    },
+    {
+      "name": "kubectl_get",
+      "description": "Get or list Kubernetes resources by resource type, name, and optionally namespace",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": true,
+          "desc": "Type of resource to get (e.g., pods, deployments, services, configmaps, events, etc.)"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Name of the resource (optional - if not provided, lists all resources of the specified type)"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "required": false,
+          "desc": "Output format"
+        },
+        {
+          "name": "allNamespaces",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, list resources across all namespaces"
+        },
+        {
+          "name": "labelSelector",
+          "type": "string",
+          "required": false,
+          "desc": "Filter resources by label selector (e.g. 'app=nginx')"
+        },
+        {
+          "name": "fieldSelector",
+          "type": "string",
+          "required": false,
+          "desc": "Filter resources by field selector (e.g. 'metadata.name=my-pod')"
+        },
+        {
+          "name": "sortBy",
+          "type": "string",
+          "required": false,
+          "desc": "Sort events by a field (default: lastTimestamp). Only applicable for events."
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        }
+      ],
+      "tokens": 286
+    },
+    {
+      "name": "kubectl_describe",
+      "description": "Describe Kubernetes resources by resource type, name, and optionally namespace",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": true,
+          "desc": "Type of resource to describe (e.g., pods, deployments, services, etc.)"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the resource to describe"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        },
+        {
+          "name": "allNamespaces",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, describe resources across all namespaces"
+        }
+      ],
+      "tokens": 161
+    },
+    {
+      "name": "kubectl_apply",
+      "description": "Apply a Kubernetes YAML manifest from a string or file",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "manifest",
+          "type": "string",
+          "required": false,
+          "desc": "YAML manifest to apply"
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": false,
+          "desc": "Path to a YAML file to apply (optional - use either manifest or filename). The path is read on the machine running the M"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "dryRun",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, only validate the resource, don't actually execute the operation"
+        },
+        {
+          "name": "force",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, immediately remove resources from API and bypass graceful deletion"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        }
+      ],
+      "tokens": 224
+    },
+    {
+      "name": "kubectl_delete",
+      "description": "Delete Kubernetes resources by resource type, name, labels, or from a manifest file",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": false,
+          "desc": "Type of resource to delete (e.g., pods, deployments, services, etc.)"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Name of the resource to delete"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "labelSelector",
+          "type": "string",
+          "required": false,
+          "desc": "Delete resources matching this label selector (e.g. 'app=nginx')"
+        },
+        {
+          "name": "manifest",
+          "type": "string",
+          "required": false,
+          "desc": "YAML manifest defining resources to delete (optional)"
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": false,
+          "desc": "Path to a YAML file to delete resources from (optional). The path is read on the machine running the MCP server, so it i"
+        },
+        {
+          "name": "allNamespaces",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, delete resources across all namespaces"
+        },
+        {
+          "name": "force",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, immediately remove resources from API and bypass graceful deletion"
+        },
+        {
+          "name": "gracePeriodSeconds",
+          "type": "number",
+          "required": false,
+          "desc": "Period of time in seconds given to the resource to terminate gracefully"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        }
+      ],
+      "tokens": 322
+    },
+    {
+      "name": "kubectl_create",
+      "description": "Create Kubernetes resources using various methods (from file or using subcommands)",
+      "propCount": 23,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "dryRun",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, only validate the resource, don't actually execute the operation"
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "required": false,
+          "desc": "Output format. One of: json|yaml|name|go-template|template|jsonpath|jsonpath-as-json. The template formats take their te"
+        },
+        {
+          "name": "validate",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, validate resource schema against server schema"
+        },
+        {
+          "name": "manifest",
+          "type": "string",
+          "required": false,
+          "desc": "YAML manifest to create resources from"
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": false,
+          "desc": "Path to a YAML file to create resources from. The path is read on the machine running the MCP server, so it is rejected "
+        },
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": false,
+          "desc": "Type of resource to create (namespace, configmap, deployment, service, etc.)"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Name of the resource to create"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "fromLiteral",
+          "type": "array",
+          "required": false,
+          "desc": "Key-value pair for creating configmap (e.g. [\"key1=value1\", \"key2=value2\"])"
+        },
+        {
+          "name": "fromFile",
+          "type": "array",
+          "required": false,
+          "desc": "Path to file for creating configmap/secret (e.g. [\"key1=/path/to/file1\", \"key2=/path/to/file2\"]). The path is read on th"
+        },
+        {
+          "name": "fromFileContent",
+          "type": "array",
+          "required": false,
+          "desc": "Inline file contents for creating a configmap/secret, provided by the client instead of a server-side path (e.g. [{\"key\""
+        },
+        {
+          "name": "secretType",
+          "type": "string",
+          "required": false,
+          "desc": "Type of secret to create (generic, docker-registry, tls)"
+        },
+        {
+          "name": "serviceType",
+          "type": "string",
+          "required": false,
+          "desc": "Type of service to create (clusterip, nodeport, loadbalancer, externalname)"
+        },
+        {
+          "name": "tcpPort",
+          "type": "array",
+          "required": false,
+          "desc": "Port pairs for tcp service (e.g. [\"80:8080\", \"443:8443\"])"
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "required": false,
+          "desc": "Image to use for the containers in the deployment"
+        },
+        {
+          "name": "replicas",
+          "type": "number",
+          "required": false,
+          "desc": "Number of replicas to create for the deployment"
+        },
+        {
+          "name": "port",
+          "type": "number",
+          "required": false,
+          "desc": "Port that the container exposes"
+        },
+        {
+          "name": "schedule",
+          "type": "string",
+          "required": false,
+          "desc": "Cron schedule expression for the CronJob (e.g. \"*/5 * * * *\")"
+        },
+        {
+          "name": "suspend",
+          "type": "boolean",
+          "required": false,
+          "desc": "Whether to suspend the CronJob"
+        },
+        {
+          "name": "command",
+          "type": "array",
+          "required": false,
+          "desc": "Command to run in the container"
+        },
+        {
+          "name": "labels",
+          "type": "array",
+          "required": false,
+          "desc": "Labels to apply to the resource (e.g. [\"key1=value1\", \"key2=value2\"])"
+        },
+        {
+          "name": "annotations",
+          "type": "array",
+          "required": false,
+          "desc": "Annotations to apply to the resource (e.g. [\"key1=value1\", \"key2=value2\"])"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        }
+      ],
+      "tokens": 921
+    },
+    {
+      "name": "kubectl_logs",
+      "description": "Get logs from Kubernetes resources like pods, deployments, or jobs",
+      "propCount": 12,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": true,
+          "desc": "Type of resource to get logs from"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the resource"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": true,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "container",
+          "type": "string",
+          "required": false,
+          "desc": "Container name (required when pod has multiple containers)"
+        },
+        {
+          "name": "tail",
+          "type": "number",
+          "required": false,
+          "desc": "Number of lines to show from end of logs"
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": "Show logs since relative time (e.g. '5s', '2m', '3h')"
+        },
+        {
+          "name": "sinceTime",
+          "type": "string",
+          "required": false,
+          "desc": "Show logs since absolute time (RFC3339)"
+        },
+        {
+          "name": "timestamps",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include timestamps in logs"
+        },
+        {
+          "name": "previous",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include logs from previously terminated containers"
+        },
+        {
+          "name": "follow",
+          "type": "boolean",
+          "required": false,
+          "desc": "Not supported: following never exits and would block the server. Use tail or since instead"
+        },
+        {
+          "name": "labelSelector",
+          "type": "string",
+          "required": false,
+          "desc": "Filter resources by label selector"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        }
+      ],
+      "tokens": 313
+    },
+    {
+      "name": "kubectl_scale",
+      "description": "Scale a Kubernetes deployment",
+      "propCount": 5,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the deployment to scale"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "replicas",
+          "type": "number",
+          "required": true,
+          "desc": "Number of replicas to scale to"
+        },
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": false,
+          "desc": "Resource type to scale (deployment, replicaset, statefulset)"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        }
+      ],
+      "tokens": 148
+    },
+    {
+      "name": "kubectl_patch",
+      "description": "Update field(s) of a resource using strategic merge patch, JSON merge patch, or JSON patch",
+      "propCount": 8,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": true,
+          "desc": "Type of resource to patch (e.g., pods, deployments, services)"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the resource to patch"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "patchType",
+          "type": "string",
+          "required": false,
+          "desc": "Type of patch to apply"
+        },
+        {
+          "name": "patchData",
+          "type": [
+            "object",
+            "array"
+          ],
+          "required": false,
+          "desc": "Patch data: a JSON object for 'strategic' and 'merge' patches, or an array of JSON Patch operations for patchType 'json'"
+        },
+        {
+          "name": "patchFile",
+          "type": "string",
+          "required": false,
+          "desc": "Path to a file containing the patch data (alternative to patchData). The path is read on the machine running the MCP ser"
+        },
+        {
+          "name": "dryRun",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, only validate the resource, don't actually execute the operation"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        }
+      ],
+      "tokens": 314
+    },
+    {
+      "name": "kubectl_rollout",
+      "description": "Manage the rollout of a resource (e.g., deployment, daemonset, statefulset)",
+      "propCount": 9,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "subCommand",
+          "type": "string",
+          "required": true,
+          "desc": "Rollout subcommand to execute"
+        },
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": true,
+          "desc": "Type of resource to manage rollout for"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the resource"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": true,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "revision",
+          "type": "number",
+          "required": false,
+          "desc": "Revision to rollback to (for undo subcommand)"
+        },
+        {
+          "name": "toRevision",
+          "type": "number",
+          "required": false,
+          "desc": "Revision to roll back to (for history subcommand)"
+        },
+        {
+          "name": "timeout",
+          "type": "string",
+          "required": false,
+          "desc": "The length of time to wait before giving up (e.g., '30s', '1m', '2m30s')"
+        },
+        {
+          "name": "watch",
+          "type": "boolean",
+          "required": false,
+          "desc": "Watch the rollout status in real-time until completion"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        }
+      ],
+      "tokens": 292
+    },
+    {
+      "name": "kubectl_context",
+      "description": "Manage Kubernetes contexts - list, get, or set the current context",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "operation",
+          "type": "string",
+          "required": true,
+          "desc": "Operation to perform: list contexts, get current context, or set current context"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Name of the context to set as current (required for set operation)"
+        },
+        {
+          "name": "showCurrent",
+          "type": "boolean",
+          "required": false,
+          "desc": "When listing contexts, highlight which one is currently active"
+        },
+        {
+          "name": "detailed",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include detailed information about the context"
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "required": false,
+          "desc": "Output format"
+        }
+      ],
+      "tokens": 191
+    },
+    {
+      "name": "kubectl_reconnect",
+      "description": "Reconnect to the Kubernetes API server by recreating all API clients. Use this after cluster upgrades (e.g., EKS control plane upgrades that rotate ENIs/IPs) to force fresh DNS resolution and new TCP connections.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 76
+    },
+    {
+      "name": "explain_resource",
+      "description": "Get documentation for a Kubernetes resource or field",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "resource",
+          "type": "string",
+          "required": true,
+          "desc": "Resource name or field path (e.g. 'pods' or 'pods.spec.containers')"
+        },
+        {
+          "name": "apiVersion",
+          "type": "string",
+          "required": false,
+          "desc": "API version to use (e.g. 'apps/v1')"
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "required": false,
+          "desc": "Print the fields of fields recursively"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "required": false,
+          "desc": "Output format (plaintext or plaintext-openapiv2)"
+        }
+      ],
+      "tokens": 177
+    },
+    {
+      "name": "install_helm_chart",
+      "description": "Install a Helm chart with support for both standard and template-based installation",
+      "propCount": 9,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the Helm release"
+        },
+        {
+          "name": "chart",
+          "type": "string",
+          "required": true,
+          "desc": "Chart name (e.g., 'bitnami/nginx'), OCI/HTTP(S) chart URL, or path to a local chart directory. Local filesystem paths ar"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": true,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": false,
+          "desc": "Helm repository URL (optional if using local chart path)"
+        },
+        {
+          "name": "values",
+          "type": "object",
+          "required": false,
+          "desc": "Custom values to override chart defaults"
+        },
+        {
+          "name": "valuesFile",
+          "type": "string",
+          "required": false,
+          "desc": "Path to values file (alternative to values object). The path is read on the machine running the MCP server, so it is rej"
+        },
+        {
+          "name": "useTemplate",
+          "type": "boolean",
+          "required": false,
+          "desc": "Use helm template + kubectl apply instead of helm install (bypasses auth issues)"
+        },
+        {
+          "name": "createNamespace",
+          "type": "boolean",
+          "required": false,
+          "desc": "Create namespace if it doesn't exist"
+        }
+      ],
+      "tokens": 340
+    },
+    {
+      "name": "upgrade_helm_chart",
+      "description": "Upgrade an existing Helm chart release",
+      "propCount": 7,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the Helm release to upgrade"
+        },
+        {
+          "name": "chart",
+          "type": "string",
+          "required": true,
+          "desc": "Chart name or path to chart directory"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": true,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "required": false,
+          "desc": "Helm repository URL (optional if using local chart path)"
+        },
+        {
+          "name": "values",
+          "type": "object",
+          "required": false,
+          "desc": "Custom values to override chart defaults"
+        },
+        {
+          "name": "valuesFile",
+          "type": "string",
+          "required": false,
+          "desc": "Path to values file (alternative to values object). The path is read on the machine running the MCP server, so it is rej"
+        }
+      ],
+      "tokens": 226
+    },
+    {
+      "name": "uninstall_helm_chart",
+      "description": "Uninstall a Helm chart release",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the Helm release to uninstall"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": true,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        }
+      ],
+      "tokens": 106
+    },
+    {
+      "name": "node_management",
+      "description": "Manage Kubernetes nodes with cordon, drain, and uncordon operations",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "operation",
+          "type": "string",
+          "required": true,
+          "desc": "Node operation to perform"
+        },
+        {
+          "name": "nodeName",
+          "type": "string",
+          "required": false,
+          "desc": "Name of the node to operate on (required for cordon, drain, uncordon)"
+        },
+        {
+          "name": "force",
+          "type": "boolean",
+          "required": false,
+          "desc": "Force the operation even if there are pods not managed by a ReplicationController, ReplicaSet, Job, DaemonSet or Statefu"
+        },
+        {
+          "name": "gracePeriod",
+          "type": "number",
+          "required": false,
+          "desc": "Period of time in seconds given to each pod to terminate gracefully (for drain operation). If set to -1, uses the kubect"
+        },
+        {
+          "name": "deleteLocalData",
+          "type": "boolean",
+          "required": false,
+          "desc": "Delete local data even if emptyDir volumes are used (for drain operation)"
+        },
+        {
+          "name": "ignoreDaemonsets",
+          "type": "boolean",
+          "required": false,
+          "desc": "Ignore DaemonSet-managed pods (for drain operation)"
+        },
+        {
+          "name": "timeout",
+          "type": "string",
+          "required": false,
+          "desc": "The length of time to wait before giving up (for drain operation, e.g., '5m', '1h')"
+        },
+        {
+          "name": "dryRun",
+          "type": "boolean",
+          "required": false,
+          "desc": "Show what would be done without actually doing it (for drain operation)"
+        },
+        {
+          "name": "confirmDrain",
+          "type": "boolean",
+          "required": false,
+          "desc": "Explicit confirmation to drain the node (required for drain operation)"
+        }
+      ],
+      "tokens": 341
+    },
+    {
+      "name": "port_forward",
+      "description": "Forward a local port to a port on a Kubernetes resource",
+      "propCount": 5,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "resourceName",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "localPort",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "targetPort",
+          "type": "number",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 91
+    },
+    {
+      "name": "stop_port_forward",
+      "description": "Stop a port-forward process",
+      "propCount": 1,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 45
+    },
+    {
+      "name": "exec_in_pod",
+      "description": "Execute a command in a Kubernetes pod or container and return the output. Command must be an array of strings where the first element is the executable and remaining elements are arguments. This executes directly without shell interpretation for security.",
+      "propCount": 6,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the pod to execute the command in"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "command",
+          "type": "array",
+          "required": true,
+          "desc": "Command to execute as an array of strings (e.g. [\"ls\", \"-la\", \"/app\"]). First element is the executable, remaining are a"
+        },
+        {
+          "name": "container",
+          "type": "string",
+          "required": false,
+          "desc": "Container name (required when pod has multiple containers)"
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "desc": "Timeout for command - 60000 milliseconds if not specified"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        }
+      ],
+      "tokens": 256
+    },
+    {
+      "name": "list_api_resources",
+      "description": "List the API resources available in the cluster",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "apiGroup",
+          "type": "string",
+          "required": false,
+          "desc": "API group to filter by"
+        },
+        {
+          "name": "namespaced",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, only show namespaced resources"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        },
+        {
+          "name": "verbs",
+          "type": "array",
+          "required": false,
+          "desc": "List of verbs to filter by"
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "required": false,
+          "desc": "Output format (wide, name, or no-headers)"
+        }
+      ],
+      "tokens": 159
+    },
+    {
+      "name": "kubectl_generic",
+      "description": "Execute any kubectl command with the provided arguments and flags",
+      "propCount": 10,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "command",
+          "type": "string",
+          "required": true,
+          "desc": "The kubectl command to execute (e.g. patch, rollout, top)"
+        },
+        {
+          "name": "subCommand",
+          "type": "string",
+          "required": false,
+          "desc": "Subcommand if applicable (e.g. 'history' for rollout)"
+        },
+        {
+          "name": "resourceType",
+          "type": "string",
+          "required": false,
+          "desc": "Resource type (e.g. pod, deployment)"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Resource name"
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "required": false,
+          "desc": "Kubernetes namespace"
+        },
+        {
+          "name": "allNamespaces",
+          "type": "boolean",
+          "required": false,
+          "desc": "If true, run the command across all namespaces"
+        },
+        {
+          "name": "outputFormat",
+          "type": "string",
+          "required": false,
+          "desc": "Output format (e.g. json, yaml, wide)"
+        },
+        {
+          "name": "flags",
+          "type": "object",
+          "required": false,
+          "desc": "Command flags as key-value pairs"
+        },
+        {
+          "name": "args",
+          "type": "array",
+          "required": false,
+          "desc": "Additional command arguments"
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "desc": "Kubeconfig Context to use for the command (optional - defaults to null)"
+        }
+      ],
+      "tokens": 272
+    },
+    {
+      "name": "ping",
+      "description": "Verify that the counterpart is still responsive and the connection is alive.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 43
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 24141,
+  "exact_tokens": 5338,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 5338,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y mcp-server-kubernetes  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "Kubernetes 管理 MCP Server：23 个工具（kubectl_get / kubectl_describe / kubectl_apply / kubectl_delete / kubectl_create / kubectl_logs / kubectl_scale / kubectl_patch / kubectl_rollout / kubectl_context …）。实测 23 工具 / 5,338 token / 24.1KB schema / 3.3s。启动：npx -y mcp-server-kubernetes（需要 kubeconfig，只读或允许写操作可配环境变量）。",
+  "notes_en": "Kubernetes management MCP server: 23 tools (kubectl_get, kubectl_describe, kubectl_apply, kubectl_delete, kubectl_create, kubectl_logs, kubectl_scale, kubectl_patch, kubectl_rollout, kubectl_context, ...). Measured 23 tools / 5,338 tokens / 24.1 KB schema / 3.3 s. Run: npx -y mcp-server-kubernetes (needs a kubeconfig; read-only/write permissions configurable via env).",
+  "history": [
+    {
+      "probed_at": "2026-12-25T05:38:06.802Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 3272,
+      "real_tool_count": 23,
+      "schema_bytes": 24141,
+      "exact_tokens": 5338,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 5338,
+      "error": null
+    }
+  ]
+}
