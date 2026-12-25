@@ -1,0 +1,19 @@
+{
+  "slug": "hetpatel-11-adobe-premiere-pro-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.812Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "CEP 브리지로 AI가 로컬 Premiere Pro를 조작하게 하는 MCP 서버",
+  "problem": "AI 에이전트는 로컬 Adobe Premiere Pro의 타임라인, 시퀀스, 미디어를 직접 편집할 수 없습니다. 이 MCP 브리지는 CEP 패널을 통해 Codex, Claude Code, Claude Desktop 등에 284개 Premiere 도구, 13개 컨텍스트 리소스, 10개 안내 프롬프트를 제공합니다.",
+  "features": [
+    "search_tools와 invoke_tool로 284개 Premiere 도구를 노출해 호스트 도구 목록을 간소화",
+    "13개 컨텍스트 리소스, 10개 안내 프롬프트, 설치와 연결 진단 명령 제공",
+    "CEP 패널을 정식 브리지로 사용하고 UXP 미리보기 컴패니언과 자막 기능 포함"
+  ],
+  "source_quote": "Operate local Adobe Premiere Pro projects through MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

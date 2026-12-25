@@ -1,0 +1,19 @@
+{
+  "slug": "danieljustus-symaira-vault",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.893Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "用 Rust 编写、内置 MCP 支持的现代命令行密码管理器",
+  "problem": "命令行场景下需要安全保存并取用凭证，同时希望 AI 代理也能以受控方式集成。Symaira Vault 使用 age 加密并内置 MCP 服务器支持，采用混合后量子接收者。",
+  "features": [
+    "使用 age 加密，支持 ML-KEM-768 与 X25519 混合后量子接收者",
+    "内置 MCP 服务器支持，便于 AI 代理集成",
+    "Rust 编写的 CLI 密码管理器，仓库已于 2026 年 12 月归档"
+  ],
+  "source_quote": "A modern, secure command-line password manager (`symvault`) written in Rust.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

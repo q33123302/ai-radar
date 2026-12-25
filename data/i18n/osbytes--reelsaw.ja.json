@@ -1,0 +1,19 @@
+{
+  "slug": "osbytes-reelsaw",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.891Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "長い動画をローカルで縦型ショートクリップに切り出すセルフホストツール",
+  "problem": "長い動画を投稿向けショートに加工するには、文字起こし、場面選び、縦型化、字幕入れを別々の道具で行う必要があります。Reelsaw はチェックポイント付きの工程でこれらを自動化し、Ollama と Whisper による完全ローカル実行にも対応します。",
+  "features": [
+    "取り込み、文字起こし、推敲、場面選定、レンダリングの中断再開可能な工程",
+    "各場面を評価基準で採点し、上位候補を総当たりで順位付け",
+    "顔追跡、話者検出、分割画面、単語単位ハイライト字幕、MCP ツール対応"
+  ],
+  "source_quote": "Turn long videos into short clips, on your own machine.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

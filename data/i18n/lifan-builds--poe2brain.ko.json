@@ -1,0 +1,19 @@
+{
+  "slug": "lifan-builds-poe2brain",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.832Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "e098b1a499f72352212efee36bd0c1550b661254",
+  "one_liner": "Path of Exile 2용 61개 MCP 도구를 갖춘 계산 엔진과 서버",
+  "problem": "범용 LLM은 Path of Exile 2 빌드와 제작을 물으면 1편 메커니즘을 뒤섞어 답하기 쉽습니다. poe2brain은 타입이 있는 Python 엔진에 61개 MCP 도구와 1대1 JSON CLI를 제공하며 헤드리스 PathOfBuilding-PoE2, 동기화된 오프라인 DB, 정확한 제작 확률 솔버로 뒷받침합니다.",
+  "features": [
+    "빌드, Trade2 시세, 제작 기대값, 루트 필터를 다루는 61개 MCP 도구와 1대1 JSON CLI",
+    "헤드리스 LuaJIT PathOfBuilding-PoE2, 오프라인 SQLite+FTS5 DB, 공식 GGG OAuth 시세 기반",
+    "353개 검증 빌드, 제작 확률 솔버, 루트 필터 스튜디오를 POESESSID 없이 제공"
+  ],
+  "source_quote": "a synced offline PoE2 SQLite + FTS5 database, official `trade2` pricing, exact crafting probability solvers, and a self-validating loot filter studio.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

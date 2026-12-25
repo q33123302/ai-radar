@@ -1,0 +1,19 @@
+{
+  "slug": "thetahealth-mirobody",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.790Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b07c79211514be19dd60c7288caeee707c705ac7",
+  "one_liner": "검사 결과·웨어러블·유전체 데이터를 통합하는 자체 호스팅 건강 기록",
+  "problem": "건강 데이터가 검사 보고서, 웨어러블, 유전 파일에 흩어져 있고 같은 검사도 이름과 단위가 제각각입니다. Mirobody는 이름과 단위를 표준화해 기록을 본인 기기에 보관하고, 내장 MCP 서버로 AI 에이전트에 제공합니다.",
+  "features": [
+    "번들된 오프라인 어휘로 다국어 검사명과 단위를 표준화하고 출처 추적 지원",
+    "검사 보고서, 웨어러블 데이터, 유전 파일을 자체 호스팅 건강 기록으로 통합",
+    "stdio MCP 서버 제공, Docker 또는 로컬 배포와 llama.cpp 로컬 모델 선택 가능"
+  ],
+  "source_quote": "This open-source edition keeps that record on your own machine: lab reports, wearables and genetic files flow into it, and your AI agent can query it over MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

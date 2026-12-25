@@ -1,0 +1,19 @@
+{
+  "slug": "iliaal-whetstone",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.886Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AI コーディングエージェントに開発規律を守らせる Claude Code プラグイン",
+  "problem": "AI エージェントは計画を飛ばし、検証せず完了と報告し、症状だけを直して根本原因を見落としがちです。Whetstone はエージェント、スキル、ワークフローコマンドをまとめて同梱し、規律を実践させます。",
+  "features": [
+    "計画してから実装、検証してから完了報告、修正前に根本原因を特定",
+    "ファイル種別とタスクの信号でスキルが自動的に有効化",
+    "PHP、Python、TypeScript、React、インフラ向けのスキルと Skill Distillery を同梱"
+  ],
+  "source_quote": "A Claude Code plugin that makes AI coding agents follow engineering discipline.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

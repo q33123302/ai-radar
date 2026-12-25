@@ -1,0 +1,19 @@
+{
+  "slug": "startodel-startodel",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.939Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AI 에이전트가 강의를 만들고 학습을 관리하는 개인 학습 플랫폼.",
+  "problem": "기성 강의 목록은 숙련 개발자의 목표와 맞지 않아, 이미 쓰는 Claude나 ChatGPT가 주제 그래프와 레슨을 만들고 숙련도와 복습을 추적하게 한다.",
+  "features": [
+    "문서, 모범 사례, 면접 질문, 저장소를 바탕으로 Track과 레슨 생성",
+    "토픽별 0~4 숙련도, 라이트너 복습 일정, Grill 질문",
+    "MCP 서버와 OAuth·개인 토큰으로 트랙과 진도 관리"
+  ],
+  "source_quote": "Your agent builds the course. Startodel makes you learn it.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

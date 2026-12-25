@@ -1,0 +1,19 @@
+{
+  "slug": "wolfe-jam-claude-faf-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.912Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "project.faf로 Claude에 지속적인 프로젝트 맥락을 제공하는 MCP 서버.",
+  "problem": "새 세션마다 프로젝트 설명을 반복하는 수고를 줄이려고, 저장소에서 스택을 감지해 project.faf를 만들고 CLAUDE.md와 MEMORY.md로 동기화한다.",
+  "features": [
+    "faf_auto가 기존 파일에서 언어·프레임워크·빌드 도구 감지",
+    "faf_go가 출처와 함께 제안하고 확인한 항목만 기록",
+    "faf_sync·faf_tri_sync로 CLAUDE.md와 MEMORY.md 생성, 기본 15개 도구"
+  ],
+  "source_quote": "FAF defines. AGENTS.md instructs. AI codes.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

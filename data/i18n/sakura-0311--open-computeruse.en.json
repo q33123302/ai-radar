@@ -1,0 +1,19 @@
+{
+  "slug": "sakura-0311-open-computeruse",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.884Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ede617c6704d88ca6ff8e7a57cf4b2b113876b32",
+  "one_liner": "Windows desktop automation over a single MCP endpoint powered by Gemini",
+  "problem": "Automating Windows desktops usually means stitching several scripts and interfaces together. open-computeruse lets Gemini navigate files, control apps, interact with UI and run QA testing through one MCP endpoint, with gated access modes.",
+  "features": [
+    "One MCP endpoint for file navigation, app control, UI interaction and QA testing",
+    "Safe daily mode plus a locally gated Full Access mode",
+    "Windows x64 releases in multiple languages, a macOS Beta and a PyPI --stdio CLI"
+  ],
+  "source_quote": "Let Gemini operate your Windows desktop — file navigation, app control, UI interaction and QA testing, through one MCP endpoint.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

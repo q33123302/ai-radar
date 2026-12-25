@@ -1,0 +1,19 @@
+{
+  "slug": "rehan-remade-universal-modder",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.762Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "7d762b1320094badc207b435548becbc2f85a276",
+  "one_liner": "Skills, tools, and fal MCP workflow that let coding agents mod almost any PC game you own.",
+  "problem": "Modding a PC game means locating it, identifying the engine and modding route, reading code, producing art and audio, and testing in the running game. Universal Modder packages these steps and a shared knowledge base, calling fal to generate art, 3D, and sound.",
+  "features": [
+    "The agent finds the game, works out the engine, reads code, builds the mod, generates assets, tests in-game, and cuts a showcase video.",
+    "Works with Claude Code, Codex, Gemini CLI, VS Code/Copilot, Cursor, and OpenCode, shipping skills, the fal MCP server, and the um CLI.",
+    "Writes down what it learned so later agents can reuse the knowledge."
+  ],
+  "source_quote": "Skills, tools and a shared knowledge base that let any AI coding agent mod almost any PC game you own.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

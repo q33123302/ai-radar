@@ -1,0 +1,19 @@
+{
+  "slug": "karanb192-reddit-mcp-buddy",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.814Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Reddit MCP server for browsing posts, comments and subreddit activity",
+  "problem": "AI assistants cannot browse Reddit natively without scraping or custom API code. Reddit MCP Buddy lets them search posts, read comment threads, find subreddits and check user activity through Reddit's API, with opt-in posting and commenting.",
+  "features": [
+    "Browse and search Reddit posts, comment threads, subreddits and user activity via Reddit's official API",
+    "Opt-in posting and commenting, with settings and NSFW content controls",
+    "Distributed as a Claude Desktop extension and an npm package requiring approved Reddit API credentials"
+  ],
+  "source_quote": "server that lets an AI assistant browse Reddit, search posts, read comment threads, find subreddits, and look at a user's activity through Reddit's own API.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

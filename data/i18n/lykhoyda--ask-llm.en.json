@@ -1,0 +1,19 @@
+{
+  "slug": "lykhoyda-ask-llm",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.914Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP server that lets coding agents get second opinions from another vendor's model.",
+  "problem": "A single coding assistant reviewing its own work has blind spots; Ask LLM uses existing model subscriptions so Claude Code can ask Codex to review changes or challenge a plan without API keys or copy-paste.",
+  "features": [
+    "Cross-vendor on-demand code reviews and plan challenges inside the session",
+    "Uses existing subscriptions with no API keys required",
+    "Optional skills-only install plus a doctor troubleshooting command"
+  ],
+  "source_quote": "Get a second opinion on your code or plan, inside your coding assistant, using the model subscriptions you already have.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

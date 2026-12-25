@@ -1,0 +1,19 @@
+{
+  "slug": "mason-levyy-garmin-personal-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.854Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "通过 Garmin 官方个人 API 让 AI 读取健康数据的 MCP 服务器",
+  "problem": "一些 Garmin MCP 方案依赖账号密码登录非官方库，容易随登录变更失效。该服务器改用 Garmin 官方 Personal API 的可吊销密钥，只读访问睡眠、HRV、压力与训练数据。",
+  "features": [
+    "无需 Garmin 密码，使用可吊销 Personal API 密钥换取短期令牌",
+    "只读访问睡眠、HRV、Body Battery、压力、训练负荷与体重",
+    "基于 Garmin 官方 Python 客户端，支持 Claude、Cursor、VS Code 等"
+  ],
+  "source_quote": "It runs on Garmin's official Personal API with a revocable key, so it never needs your Garmin password, and it's read-only.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

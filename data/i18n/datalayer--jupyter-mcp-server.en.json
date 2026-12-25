@@ -1,0 +1,19 @@
+{
+  "slug": "datalayer-jupyter-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.803Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "f33de9a2369b717436ee0df170a7759faf32ce5a",
+  "one_liner": "MCP server for AI to connect and manage Jupyter notebooks in real time",
+  "problem": "AI agents need a reliable way to inspect and run code inside Jupyter notebooks rather than guessing. This server connects MCP clients to local or JupyterHub notebooks, letting agents read cells, execute code and manage kernels.",
+  "features": [
+    "Connects any MCP client to Jupyter notebooks, including local, JupyterHub and cloud sandboxes",
+    "Supports OAuth with scoped agent permissions as well as personal access tokens",
+    "Distributed as open-source BSD-3 Python package with a Claude Code plugin"
+  ],
+  "source_quote": "point it at any Jupyter you already run, local or JupyterHub, no account needed.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "google-labs-code-stitch-skills",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:41.123Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "95ff2de416966107e224272a179deb689a60b51e",
+  "one_liner": "配合 Google Stitch MCP 服务器使用的 Agent 技能库，遵循 Agent Skills 开放标准。",
+  "problem": "不同编程代理的配置和技能格式不统一，接入 Google Stitch 需要重复设置。该仓库提供遵循开放标准的技能与插件，并附带主流客户端的 Stitch MCP 配置方法。",
+  "features": [
+    "技能与插件面向 Google Stitch 及 Stitch MCP 服务器，兼容 Antigravity、Claude Code、Codex、Cursor、GitHub Copilot 和 OpenCode。",
+    "需要 Stitch API Key 或 OAuth / Google Cloud 认证，并连接到 https://stitch.googleapis.com/mcp。",
+    "文档给出各客户端的接入步骤，也可让代理按仓库说明一次性安装全部技能。"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

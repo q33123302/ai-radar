@@ -1,0 +1,19 @@
+{
+  "slug": "unclecode-crawl4ai",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.753Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "9916f5b87c61864b027bf0c10debdea9ba1056ac",
+  "one_liner": "面向 AI 代理与数据管线的开源爬虫和托管抓取、提取、搜索 API。",
+  "problem": "把网页交给 RAG 或 AI 代理前，往往要先处理浏览器、代理和杂乱的 HTML。Crawl4AI 将网页转为干净的 Markdown，也可提取结构化 JSON 或搜索实时网页，并支持自托管这份 Apache-2.0 爬虫。",
+  "features": [
+    "托管 API 支持抓取为 Markdown、提取结构化 JSON、搜索网页，提供免费 API Key 与每月 1,000 积分。",
+    "同一密钥可用于 /extract、/search、/serp、/answer、批量抓取与任务接口，并支持托管 MCP。",
+    "本仓库是驱动云服务的 Apache-2.0 异步爬虫，可用 Python 或 Docker 自行运行。"
+  ],
+  "source_quote": "Crawl4AI Cloud is a hosted web scraping, extraction, and search API for AI agents and data pipelines.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

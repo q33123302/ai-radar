@@ -1,0 +1,19 @@
+{
+  "slug": "alphadl-mesh-repair-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.850Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "30da4c33b8f42e492e927cdfe45c855177c6f2be",
+  "one_liner": "CAD の STL 幾何を検証し、コピー上でメッシュ修復を試すローカル MCP サーバー",
+  "problem": "エージェントが書き出したメッシュは閉じていても穴位置がずれていることがあります。Mesh Repair は寸法や穴中心・径・間隔をローカルで検査し、コピー上で修復を試してから保存ファイルを再確認します。",
+  "features": [
+    "STL の形状、穴中心、径、間隔をローカルで検査",
+    "元の CAD ファイルを変えずにコピー上で修復をプレビュー",
+    "mesh_check・mesh_fix・mesh_compare・mesh_deliver の 4 ツールを提供"
+  ],
+  "source_quote": "Catch CAD mistakes in the STL your agent actually exported.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

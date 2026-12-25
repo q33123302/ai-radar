@@ -1,0 +1,19 @@
+{
+  "slug": "0xmassi-webclaw",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.781Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "웹사이트를 깔끔한 Markdown, JSON, LLM용 컨텍스트로 바꾸는 Rust CLI, MCP 서버, 자체 호스팅 서버.",
+  "problem": "많은 스크래핑 도구가 차단 페이지, 로그인 벽, 빈 앱 셸을 돌려주거나 내비, 스크립트, 광고가 가득한 원시 HTML을 쏟아냅니다. webclaw는 URL을 도구가 활용할 수 있는 깔끔한 콘텐츠로 바꾸며 CLI, MCP 서버, REST API, 자체 호스팅 서버로 제공합니다.",
+  "features": [
+    "터미널에서 URL을 깔끔한 Markdown으로 변환합니다(예: webclaw https://example.com --format markdown).",
+    "AI 에이전트와 RAG 파이프라인용 MCP 서버, REST API, SDK를 제공하며 Claude, Cursor, Windsurf 등에 연결합니다.",
+    "npx create-webclaw, Homebrew, 사전 빌드 바이너리, 자체 호스팅 서버로 설치할 수 있습니다."
+  ],
+  "source_quote": "Turn websites into clean markdown, JSON, and LLM-ready context.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

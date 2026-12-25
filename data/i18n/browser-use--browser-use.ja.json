@@ -1,0 +1,19 @@
+{
+  "slug": "browser-use-browser-use",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.749Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1249d334774f17a6d3be233b8341a0f683b0d4a0",
+  "one_liner": "AI モデルが Python で実 Chrome を操作するためのオープンソースブラウザエージェント。",
+  "problem": "AI エージェントは API だけでなく実サイトを操作する必要がありますが、自動クライアントを遮断するページやボット対策に直面します。Browser Use は Python REPL と Chrome DevTools Protocol で Chrome を動かし、ローカルまたはクラウドでステルスなブラウザ基盤を提供します。",
+  "features": [
+    "モデルは永続 REPL で Python を書き、browser-harness ヘルパーと生の Chrome DevTools Protocol を使います。",
+    "任意の LLM で動作し、ローカルまたは Browser Use Cloud で実行できます。",
+    "CLI と Python ライブラリの経路に加え、ステルス、CAPTCHA 解決、住宅用プロキシを備えたクラウドブラウザを提供します。"
+  ],
+  "source_quote": "Browser Use is stealth browser infrastructure for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

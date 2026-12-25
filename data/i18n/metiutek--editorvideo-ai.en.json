@@ -1,0 +1,19 @@
+{
+  "slug": "metiutek-editorvideo-ai",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.880Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Normal video editor that an AI agent can operate from plain-language requests",
+  "problem": "Standard video editing means dragging clips on a timeline by hand, which AI agents cannot drive. vedit is an ordinary editor with timeline, clips, cuts and transitions that an AI can operate while you watch and take over at any point.",
+  "features": [
+    "Familiar timeline, clips, cuts and transitions with manual mouse takeover anytime",
+    "Install vedit-mcp with uv, add ffmpeg and open the editor in a browser via vedit ui",
+    "Optional MCP hookup so Claude Code can edit the timeline for you"
+  ],
+  "source_quote": "A normal video editor — timeline, clips, cuts, transitions — except an AI can use it for you.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "sybil-solutions-skill-distill",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.797Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ddbb26f97ce1fd1ea1e3a5af40a4751530b0a60b",
+  "one_liner": "優れた開発セッションをオープンウェイトモデル向けスキルに蒸留",
+  "problem": "フロンティアモデルがうまくこなしたタスクも、オープンウェイトモデルや別のエージェント基盤では再現できないことがあります。skill-distill は教師セッションにスキルを書かせて改善し、tmux で生徒モデルを試して参照結果と一致するまで反復します。",
+  "features": [
+    "Claude Code や Codex のセッションを読み、指定した生徒モデルと基盤向けのスキルを作成",
+    "tmux で初期状態から生徒を実行し、参照出力と比較して最初の失敗点を特定",
+    "失敗点を修正して 1 バージョンにつき 3 回試行し、人が承認するまで反復"
+  ],
+  "source_quote": "A frontier model did a task well. Can an open-weight model do the same task, given the right instructions?",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

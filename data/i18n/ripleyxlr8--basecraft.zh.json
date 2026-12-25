@@ -1,0 +1,19 @@
+{
+  "slug": "ripleyxlr8-basecraft",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.932Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "用纯 Rust 从零编写的开源桌面数据库，可读写 FileMaker 文件。",
+  "problem": "希望不依赖 FileMaker Pro 也能设计、浏览和脚本化关系型数据库；BaseCraft 用 Rust 重建这一流程，可读写 .fmp12 文件并提供表、关系、布局、计算与脚本功能。",
+  "features": [
+    "支持读取和写入 FileMaker .fmp12 文件",
+    "使用 egui 提供 Browse、Find、Layout 与 Preview 模式",
+    "可在 Windows、macOS、Linux 与浏览器 WebAssembly 运行，并提供 CLI 与 MCP"
+  ],
+  "source_quote": "Databases you design, browse and script; an open-source desktop database built from scratch in pure Rust.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

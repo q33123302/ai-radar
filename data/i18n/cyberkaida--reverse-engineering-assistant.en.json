@@ -1,0 +1,19 @@
+{
+  "slug": "cyberkaida-reverse-engineering-assistant",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.813Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "9c35e465d11abdd074226092fcf9609fe4ed5e7f",
+  "one_liner": "Ghidra MCP server giving LLMs small tools for reverse engineering",
+  "problem": "Generic LLM prompts over large binaries suffer from context rot and hallucinations. ReVa is a Ghidra extension that exposes small, tool-driven MCP tools with schemas, cross-references and decompilation context to support long-form reverse engineering.",
+  "features": [
+    "Ghidra extension exposing an MCP server for AI-assisted binary analysis",
+    "Tool-driven design with small outputs, schemas, cross-references and guidance to reduce hallucination",
+    "Works alongside other MCP servers such as GitHub or web search for richer analysis"
+  ],
+  "source_quote": "enables AI language models to interact with Ghidra's powerful reverse engineering capabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

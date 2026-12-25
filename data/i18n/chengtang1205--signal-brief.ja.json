@@ -1,0 +1,19 @@
+{
+  "slug": "chengtang1205-signal-brief",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.928Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "同一ニュースを中英RSSからまとめて重複排除するバイリンガル早報。",
+  "problem": "同じ企業や出来事の報道が多数あり手動比較は誤統合しやすいため、ルールで見出しをイベントごとに分類し、独自の配信元で自動発行もできるようにする。",
+  "features": [
+    "同一イベントの中英RSS見出しを引用付きでグループ化",
+    "標準ライブラリのみで動くPython重複排除パッケージとCLI",
+    "独自フィードへの差し替えとGitHub Actionsによる自動公開に対応"
+  ],
+  "source_quote": "信号早报把同一事件的中英文 RSS 报道放在一起。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "deadinternetstudios-100x-engineer-skill",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.764Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "e912805a6cff34e82a309318d0533a4b65b105c2",
+  "one_liner": "Agent skill that makes coding agents plan, build, and actually try features until they work.",
+  "problem": "An agent says it is done, yet clicking the new button does nothing. 100x has the agent take plain-English requests, plan the work, build the feature, and try it out, keeping going if the button fails.",
+  "features": [
+    "Turns plain-language prompts into implemented features the agent actually exercises instead of just declaring done.",
+    "An evolution of Lauren Tan's pstack, built by a former Cursor engineer.",
+    "Runs as a coding-agent skill for agent workflows such as Claude Code and Codex."
+  ],
+  "source_quote": "With 100x, it plans the work, builds the feature and tries it out.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

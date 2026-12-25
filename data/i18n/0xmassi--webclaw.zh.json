@@ -1,0 +1,19 @@
+{
+  "slug": "0xmassi-webclaw",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.780Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "用 Rust 把网站转成干净 Markdown、JSON 与 LLM 可用上下文的 CLI、MCP 服务器和自托管服务。",
+  "problem": "多数网页抓取工具要么返回被拦截页面、登录墙或空壳应用，要么塞回夹杂导航、脚本和广告的原始 HTML。webclaw 把 URL 转成工具真正可用的干净内容，并提供 CLI、MCP、REST API 与可自托管服务。",
+  "features": [
+    "命令行可直接输出 Markdown，例如 webclaw https://example.com --format markdown。",
+    "提供可接入 Claude、Cursor、Windsurf 等的 MCP 服务器、REST API 和 SDK。",
+    "可用 npx create-webclaw 配置客户端，也支持 Homebrew、预编译二进制或自托管服务器。"
+  ],
+  "source_quote": "Turn websites into clean markdown, JSON, and LLM-ready context.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

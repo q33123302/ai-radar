@@ -1,0 +1,19 @@
+{
+  "slug": "sahenjp-mekiki",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.852Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b43604d1cb27aeb913f66bdfde9e117f5b6c96cc",
+  "one_liner": "インストール前に偽パッケージを遮断し依存を監査する Rust 製 CLI",
+  "problem": "AI エージェントは存在しない偽パッケージを入れてしまい、サプライチェーンリスクを生みます。mekiki はコードや秘密情報を外に出さず、インストール前に実在と安全性を読み取り専用で確認します。",
+  "features": [
+    "hook で疑わしいインストールコマンドを実行前にブロック",
+    "compare で候補の OSS プロジェクトを実データで比較",
+    "audit で Cargo.lock などの依存を一括監査"
+  ],
+  "source_quote": "AIエージェントのインストール前に実在と安全をmekikiがチェック！",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "openorangeai-openorange",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.941Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "用于连接与管理 OpenOrange 云端 AI 代理的官方命令行工具与技能。",
+  "problem": "从终端与云端 AI 代理对话、打开其计算机上的 shell 并追踪花费并不方便；OpenOrange CLI 提供登录、列出代理、打开 shell 和查看支出，并可为编码代理安装技能。",
+  "features": [
+    "支持与代理聊天、打开其计算机上的 shell 并查看花费",
+    "可通过 uv、npx、Homebrew 或自有 Sunport 安装",
+    "用 oo skill install 为 Claude Code、Codex 等代理安装 Agent Skill"
+  ],
+  "source_quote": "Chat with your AI agents, open a shell on their computers, and track spending from your terminal.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

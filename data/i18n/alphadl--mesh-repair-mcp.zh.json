@@ -1,0 +1,19 @@
+{
+  "slug": "alphadl-mesh-repair-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.849Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "30da4c33b8f42e492e927cdfe45c855177c6f2be",
+  "one_liner": "本地校验 CAD 导出的 STL 并在副本上修复网格的 MCP 工具",
+  "problem": "AI 代理导出的 CAD 网格可能封闭却存在孔位偏移、孔径错误等几何问题。mesh-repair-mcp 在本机检查尺寸、孔心距与直径，并在副本上预览修复后再复核导出文件。",
+  "features": [
+    "检查 STL 几何、孔心、直径与间距等尺寸条件",
+    "在副本上预览修复，保留原始 CAD 文件不变",
+    "面向代理提供 mesh_check、mesh_fix、mesh_compare、mesh_deliver 四个工具"
+  ],
+  "source_quote": "Catch CAD mistakes in the STL your agent actually exported.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

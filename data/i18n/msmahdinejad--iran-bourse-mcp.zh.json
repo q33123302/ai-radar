@@ -1,0 +1,19 @@
+{
+  "slug": "msmahdinejad-iran-bourse-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.856Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "7f2b330b65d6dc0655d00fca7df11b0dba70d614",
+  "one_liner": "提供德黑兰证券交易所与 Codal 数据的只读 MCP 服务器",
+  "problem": "代理用浏览器读取伊朗证券市场时，TSETMC 页面多为空壳、隐藏 JSON 接口充满代码字段与陷阱。该服务器提供带自研筛选语言的干净结构化数据，且不能下单。",
+  "features": [
+    "覆盖报价、盘口与队列、逐笔成交、真实/法人资金流向",
+    "支持期权期货、指数历史、基金、大股东与公司披露文件",
+    "自带过滤语言的股票筛选器，单位明确且禁止交易下单"
+  ],
+  "source_quote": "Units are explicit, derived numbers are labelled, and nothing can place an order.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

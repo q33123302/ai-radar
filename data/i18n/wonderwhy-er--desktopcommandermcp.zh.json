@@ -1,0 +1,19 @@
+{
+  "slug": "wonderwhy-er-desktopcommandermcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.760Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "a2a82eee8bd6a8b09b37f0c1190438213fa5c5dd",
+  "one_liner": "让 Claude 等 AI 助手获得终端控制、文件系统搜索与差异编辑能力的 MCP 服务器。",
+  "problem": "AI 编辑器通常只能处理局部文本，难以执行长时终端命令、管理进程和操作多种本地文件格式。Desktop Commander 在 MCP 之上提供终端执行、文件搜索与替换编辑、进程控制和本地审计日志。",
+  "features": [
+    "执行带输出流式返回、超时、后台运行和进程管理的终端命令，并支持分页读取避免上下文溢出。",
+    "提供文件读写、递归目录、ripgrep 搜索、精准替换编辑，并原生处理 Excel、PDF、DOCX 等格式。",
+    "支持在内存中运行 Python、Node.js、R 代码，提供文件预览 UI、远程 MCP 接入和本地工具调用历史。"
+  ],
+  "source_quote": "Search, update, manage files and run terminal commands with AI",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

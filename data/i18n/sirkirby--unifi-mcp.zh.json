@@ -1,0 +1,19 @@
+{
+  "slug": "sirkirby-unifi-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.797Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b7e020086540025d5a1e2826de941dfbc395f900",
+  "one_liner": "面向 UniFi Network、Protect、Access 等套件的 MCP 服务与 Graph API",
+  "problem": "管理 UniFi 部署中的网络、监控、门禁与存储应用通常要在多个界面间切换。该项目为各 UniFi 应用分别提供 MCP 服务，使 AI 代理和工作流能够查询与管理设备、摄像头、门禁与 NAS。",
+  "features": [
+    "为 Network（224 工具）、Protect（71）、Access（37）、Site Manager、InnerSpace 与 Drive 分别提供 MCP 服务",
+    "可连接指定控制台并支持单个服务管理多台控制台",
+    "附带代理技能与多种客户端插件，写操作多采用先预览后确认"
+  ],
+  "source_quote": "Leverage agents and agentic AI workflows to manage your UniFi deployment.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

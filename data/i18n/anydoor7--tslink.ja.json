@@ -1,0 +1,19 @@
+{
+  "slug": "anydoor7-tslink",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.872Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "ローカル開発サーバーに tailnet の専用 HTTPS アドレスを割り当てる CLI と MCP",
+  "problem": "エージェントが PC で開発サーバーを起動しても、スマホで確認するのは手間です。TSLink は各ローカルアプリに tailnet 内の専用 HTTPS アドレスを割り当て、同じ Tailscale ネットワークのスマホから開けるようにします。",
+  "features": [
+    "CLI と MCP サーバーが 5173 などのローカルポートを専用 HTTPS アドレスで共有",
+    "スマホ側には同じ tailnet にサインインした Tailscale アプリが必要",
+    "共有、サインインリンク待機、後片付けのサブコマンドを提供"
+  ],
+  "source_quote": "open-source CLI and MCP server that gives each app on your computer a private",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

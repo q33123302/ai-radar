@@ -1,0 +1,19 @@
+{
+  "slug": "culpritsql-culprit-sql-studio",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.889Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "データベースのボトルネックを証拠付きで特定するデスクトップアプリと CLI",
+  "problem": "データベースのボトルネック調査では、クエリ統計、実行計画、待機イベント、スキーマ情報が別々のツールに散らばっています。Culprit はこれらを一つのワークフローにまとめ、影響度順に根拠・修正案・検証手順とともに提示します。",
+  "features": [
+    "macOS、Linux、Windows 向けのデスクトップアプリと単体 CLI",
+    "SQL Server、PostgreSQL、TimescaleDB、YugabyteDB、MySQL などに対応",
+    "クエリ統計、実行計画、待機イベント、スキーマを統合し、エージェントや CI からも利用可能"
+  ],
+  "source_quote": "Find database bottlenecks, with the evidence to fix them.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

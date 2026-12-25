@@ -1,0 +1,19 @@
+{
+  "slug": "mcp-brasil-mcp-brasil",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.790Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "fef9cbca0d5ee2fc35f82d341a3a84d5d0e6af0e",
+  "one_liner": "MCP server exposing 522 tools across 69 Brazilian public data APIs",
+  "problem": "Accessing Brazilian government and public datasets usually means integrating many separate APIs and large local datasets. mcp-brasil connects AI agents to 69 features covering economy, legislation, elections, health, environment and more, including SQL queries over local DuckDB datasets.",
+  "features": [
+    "Exposes 522 tools, 126 resources and 97 prompts across Brazilian public APIs",
+    "Downloads large datasets such as TSE, ANP and INEP into local DuckDB for SQL querying",
+    "Uses BM25 tool search by default plus optional Anthropic-backed planning and parallel batch execution"
+  ],
+  "source_quote": "O mcp-brasil liga agentes de IA (Claude, GPT, Copilot e outros clientes MCP) a APIs e bases do governo brasileiro",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

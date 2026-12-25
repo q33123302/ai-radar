@@ -5,7 +5,7 @@
  * 避免出现 sitemap 提交了 noindex 页的自相矛盾。
  */
 import type { Lang } from '../i18n/site';
-import { projects, allProjects, byCategory, byClient, byTag, localized, indexable, thinContent, dailyDates, projectsOfDaily, allClients, isProbed, clientProjects } from './registry';
+import { projects, allProjects, byCategory, byClient, byTag, localized, indexable, thinContent, dailyDates, projectsOfDaily, allClients, isProbed, clientProjects, isProjectIndexable, projectLastmod } from './registry';
 import { approvedVsPairs } from './vs';
 import { loadLab } from './lab';
 import { isGscKeep } from './gsc-keep';
@@ -132,7 +132,8 @@ export function siteUrls(lang: Lang): SiteUrl[] {
   // 对比页：只有双方在该语言都可索引时才进 sitemap，否则是空壳
   // 对比页：只收白名单（人工核准过的同场景竞品），不做自动两两配对
   for (const vs of approvedVsPairs()) {
-    urls.push({ path: `vs/${vs.slug}`, lastmod: vs.a.last_seen, indexable: true });
+    const pairDates = [projectLastmod(vs.a), projectLastmod(vs.b)].filter(Boolean).sort();
+    urls.push({ path: `vs/${vs.slug}`, lastmod: pairDates.pop(), indexable: true });
   }
 
   /**
@@ -161,10 +162,9 @@ export function siteUrls(lang: Lang): SiteUrl[] {
     const text = localized(p.slug, lang);
     urls.push({
       path: `p/${p.slug}`,
-      lastmod: p.last_seen,
-      // 只有真机实测过（data/lab 有 ok 数据）的项目页才进的来 —— 未实测的一律 noindex + 移出 sitemap
-      // 例外：GSC 白名单（isGscKeep）里已有真实展示/点击的页面，放回 sitemap
-      indexable: (isProbed(p) && p.gate.tier !== 'C') || isGscKeep(p.slug, lang),
+      lastmod: projectLastmod(p),
+      // 只有真机实测 ok:true 的项目页（或 GSC 白名单页）才进 sitemap；其余 noindex
+      indexable: isProjectIndexable(p, lang),
     });
   }
 

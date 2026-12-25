@@ -1,0 +1,19 @@
+{
+  "slug": "leonxlnx-taste-skill",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.747Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0e5fc527f760df0657f352f1a50d826f67b723a0",
+  "one_liner": "让编程代理具备审美与网页质检能力的 Agent 技能，避免千篇一律的 AI 页面。",
+  "problem": "编程代理生成的公司官网常常缺乏美术指导，呈现千篇一律的 AI 落地页风格。Taste Skill 通过统一设计系统、真实图片与品牌图标，以及浏览器检查与完成门禁，把页面提升到专业官网水准。",
+  "features": [
+    "指导编程代理构建专业公司网站，而不是拼凑通用落地页。",
+    "要求直白文案、单一设计系统、左右边缘对齐、真实照片、品牌图标与克制的微交互。",
+    "在真实浏览器中由检查器和完成门禁逐项验证；运行需 Node 22+ 及 Chrome、Edge 或 Chromium。"
+  ],
+  "source_quote": "Every build uses plain copy, one design system, one section per screen",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

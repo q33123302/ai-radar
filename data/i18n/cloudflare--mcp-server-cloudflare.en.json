@@ -1,0 +1,19 @@
+{
+  "slug": "cloudflare-mcp-server-cloudflare",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.768Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "44283f9b60988afc3b74f1b474874de142c8e81d",
+  "one_liner": "Cloudflare's product-specific MCP servers for docs, containers, browser rendering, security checks, and more.",
+  "problem": "AI clients need a consistent way to read Cloudflare account configurations, fetch product knowledge, and take actions. This repository provides domain-specific remote MCP servers so clients like Cursor and Claude can use Cloudflare services through natural language.",
+  "features": [
+    "Includes dedicated MCP servers for documentation, containers, browser rendering, digital experience monitoring, CASB, and the Cloudflare Blog.",
+    "Every server exposes a stateless Streamable HTTP handler at /mcp; the retired /sse URL returns 410 Gone.",
+    "Points to the separate Cloudflare API MCP Server for broad API access and includes a minimal demo-day server."
+  ],
+  "source_quote": "In this repository, you can find several MCP servers allowing you to connect to Cloudflare's service from an MCP client",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

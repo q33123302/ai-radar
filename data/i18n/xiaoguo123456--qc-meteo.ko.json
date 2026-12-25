@@ -1,0 +1,19 @@
+{
+  "slug": "xiaoguo123456-qc-meteo",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.838Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "02301c37c031f4b55d950e7de4dfe878cf95d52a",
+  "one_liner": "중국 도시 날씨·실시간 경보·수치예보를 제공하는 무료 기상 플랫폼",
+  "problem": "AI 에이전트가 중국 도시 날씨, 전국 실시간 경보, 다중 모델 수치예보를 다루려면 통일되고 연결하기 쉬운 데이터원이 부족합니다. 청촨관상은 무료 개방 기상 플랫폼으로 의존성 없는 CLI, Agent Skill, 7개 도구의 원격 MCP를 제공합니다.",
+  "features": [
+    "전국 3,577개 성·시·구현의 상용급 날씨와 오프라인 지리 DB, 7~14일 예보, 시간별 예보, 생활지수",
+    "5분마다 중앙기상대의 전국 성·시·현 3급 실시간 기상재해 경보를 동기화해 본문과 대응 지침 반환",
+    "ECMWF IFS/AIFS, GFS, GRAPES 4모델 비교와 51멤버 앙상블, 1940년 이후 ERA5 이력 지원"
+  ],
+  "source_quote": "每 5 分钟同步中央气象台（`nmc.cn`）全国 1,100+ 条省/市/县三级实时预警（WMO SWIC CMA CAP 自动容灾兜底）",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

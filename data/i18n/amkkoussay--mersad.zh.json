@@ -1,0 +1,19 @@
+{
+  "slug": "amkkoussay-mersad",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.917Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "基于本地 SQLite、为多个 AI 代理提供共享记忆的 MCP 服务器。",
+  "problem": "多个代理协作时各自记各自的，聊天里做出的决定往往不会进入项目文件；MIRSAD 用双时态事实、带原因的决定和冲突队列，让 Claude、ChatGPT 等共享同一份本地记忆。",
+  "features": [
+    "双时态事实同时保存有效时间与记录时间，更新时保留历史",
+    "把决定作为独立单元，记录理由、证据与被否决方案",
+    "跨代理冲突队列由所有者裁决，并记录写入方的验证声明"
+  ],
+  "source_quote": "shared memory server for AI agents over MCP",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

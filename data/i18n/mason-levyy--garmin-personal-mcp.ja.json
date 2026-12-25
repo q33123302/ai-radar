@@ -1,0 +1,19 @@
+{
+  "slug": "mason-levyy-garmin-personal-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.855Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Garmin 公式パーソナル API で健康データを読む読み取り専用 MCP サーバー",
+  "problem": "多くの Garmin 向け MCP サーバーはパスワードで非公式ライブラリにログインするため、仕様変更で壊れやすいです。本サーバーは失効可能な公式 Personal API キーを使い、睡眠や HRV、ストレスを読み取り専用で取得します。",
+  "features": [
+    "Garmin パスワード不要、失効可能な Personal API キーで短期トークン交換",
+    "睡眠、HRV、Body Battery、ストレス、トレーニング負荷、体重を読み取り専用で取得",
+    "Garmin 公式 Python クライアントを使い Claude・Cursor・VS Code などに対応"
+  ],
+  "source_quote": "It runs on Garmin's official Personal API with a revocable key, so it never needs your Garmin password, and it's read-only.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

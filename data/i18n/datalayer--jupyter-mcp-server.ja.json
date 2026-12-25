@@ -1,0 +1,19 @@
+{
+  "slug": "datalayer-jupyter-mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.803Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "f33de9a2369b717436ee0df170a7759faf32ce5a",
+  "one_liner": "AI が Jupyter Notebook をリアルタイムに操作するための MCP サーバー",
+  "problem": "AI エージェントは推測ではなく、Jupyter Notebook 内のコードを確実に確認・実行できる手段を必要とします。本サーバーは MCP クライアントをローカルや JupyterHub の Notebook に接続し、セル閲覧、コード実行、カーネル管理を可能にします。",
+  "features": [
+    "ローカル、JupyterHub、クラウドサンドボックスの Jupyter Notebook に任意の MCP クライアントから接続",
+    "スコープ付き権限の OAuth 認証とパーソナルアクセストークンに対応",
+    "BSD-3 のオープンソース Python パッケージで、Claude Code プラグインも同梱"
+  ],
+  "source_quote": "point it at any Jupyter you already run, local or JupyterHub, no account needed.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

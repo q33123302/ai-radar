@@ -1,0 +1,19 @@
+{
+  "slug": "veelenga-claude-mermaid",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.835Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Mermaid 図をブラウザでリアルタイム描画・書き出す MCP サーバー",
+  "problem": "Claude Code などの MCP クライアントで Mermaid 図を書くと、即時の視覚フィードバックがなく手戻りが発生します。本サーバーは編集に合わせてブラウザで図をライブ更新し、SVG・PNG・PDF への書き出しやテーマ、複数プレビューに対応します。",
+  "features": [
+    "図の編集に合わせてブラウザ上のプレビューをリアルタイム更新",
+    "Artifact モードでローカルサーバーの代わりに共有可能な Claude アーティファクトとして公開",
+    "SVG・PNG・PDF 書き出し、テーマ、寸法・スケール調整、複数 preview_id の同時表示に対応"
+  ],
+  "source_quote": "Automatically renders diagrams in your browser with real-time updates as you refine them.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "xiangsi-max-antigravity-codex-conductor",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.945Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "从 Antigravity 向 OpenAI Codex CLI 委派任务并审阅差异的插件与服务器。",
+  "problem": "在 Antigravity 里把子任务交给 Codex 执行时，很难查看它收到的提示和改动是否可靠；该插件在本地运行，返回差异供审阅，并可把反馈发回同一线程。",
+  "features": [
+    "本地运行的 Antigravity 插件与 MCP 服务器，无 npm 运行时依赖",
+    "可查看 Codex 收到的提示并核验哪些文件发生了改动",
+    "支持把脱敏对话导出为 Markdown 或 JSON，含 19 个核心工具与 17 个界面工具"
+  ],
+  "source_quote": "Delegate a task to OpenAI Codex CLI from Antigravity, review the diff, and send feedback to the same thread.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

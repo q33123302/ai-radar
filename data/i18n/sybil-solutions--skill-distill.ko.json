@@ -1,0 +1,19 @@
+{
+  "slug": "sybil-solutions-skill-distill",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.797Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ddbb26f97ce1fd1ea1e3a5af40a4751530b0a60b",
+  "one_liner": "우수한 개발 세션을 오픈 웨이트 모델용 스킬로 증류하는 도구",
+  "problem": "프런티어 모델이 잘 해낸 작업도 오픈 웨이트 모델이나 다른 에이전트 하네스에서는 재현에 실패하기 쉽습니다. skill-distill은 교사 세션이 스킬을 작성·개선하게 하고 tmux에서 학생 모델을 반복 테스트해 참조 결과와 맞출 때까지 다듬습니다.",
+  "features": [
+    "Claude Code 또는 Codex 세션을 읽어 지정한 학생 모델과 하네스용 스킬 작성",
+    "tmux에서 깨끗한 초기 상태로 학생을 실행해 참조 출력과 비교하고 첫 실패 지점 식별",
+    "실패 지점을 고쳐 버전당 3회 시도하며 사람이 승인할 때까지 반복"
+  ],
+  "source_quote": "A frontier model did a task well. Can an open-weight model do the same task, given the right instructions?",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

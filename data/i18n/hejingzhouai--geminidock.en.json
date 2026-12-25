@@ -1,0 +1,19 @@
+{
+  "slug": "hejingzhouai-geminidock",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.816Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "87f9237f51decb06292531eb874f730566ec87a3",
+  "one_liner": "Turns macOS Gemini.app into a background CLI and MCP subagent",
+  "problem": "Calling the macOS Gemini app for coding subtasks interrupts the foreground with window popups. GeminiDock bridges to the logged-in Gemini.app in the background via Swift AXUIElement and a reusable session pool, exposing CLI and stdio MCP tools.",
+  "features": [
+    "Background, zero-popup dispatch using native Swift AXUIElement and a reusable session pool",
+    "Non-blocking stdio MCP server with concurrent status checks and configurable wait timeouts",
+    "Supports machine-wide model switching, multi-account isolation and optional Colab GPU extensions"
+  ],
+  "source_quote": "把 macOS 原生 Gemini.app（任务模式）封装成纯后台、零弹窗的 CLI 与标准 MCP 子代理工具。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

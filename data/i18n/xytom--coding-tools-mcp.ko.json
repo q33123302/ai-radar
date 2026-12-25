@@ -1,0 +1,19 @@
+{
+  "slug": "xytom-coding-tools-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.807Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "32340dfb8f9f64683bc7fd7aefdc902d8a07d23d",
+  "one_liner": "모든 채팅·에이전트 클라이언트에 저장소 작업을 제공하는 MCP 런타임",
+  "problem": "Claude Desktop 같은 채팅 앱은 보통 로컬 저장소를 읽거나 수정하고 테스트할 수 없습니다. Coding Tools MCP는 파일 검색, 구조화 패치, 명령 실행, 대화 세션, git용 18개 도구를 작업 공간에 가둬 제공합니다.",
+  "features": [
+    "파일 검색, 구조화 패치, 명령 실행, 대화 세션, git을 다루는 18개 도구",
+    "단일 작업 공간 루트로 제한하고 절대 경로, .. 이탈, 심볼릭 링크 탈출 차단",
+    "stdio와 Streamable HTTP 지원, 원격 접근용 Bearer 토큰과 OAuth 2.1 내장"
+  ],
+  "source_quote": "Give any AI chat or agent a safe pair of hands on your codebase.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

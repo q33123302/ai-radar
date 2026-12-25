@@ -1,0 +1,19 @@
+{
+  "slug": "danielwh2-sprite-stacking",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.779Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1ec8f6e4a7654b875737090fe4f8fe7c1fe01895",
+  "one_liner": "4 枚のピクセルアート視点から回転できる擬似 3D スプライトを作るエージェントスキル。",
+  "problem": "ゲーム用に回せるピクセルアートの小道具を作るには、複数視点からボクセルを切り出し、層に分けて描画する手間があります。このスキルは 4 方向の正投影図からボクセルを刻み、スライス帯を生成し、ビューアとスプライトシート書き出しを提供します。",
+  "features": [
+    "上・横・前・後の 4 正投影図を入力し、4 視点すべてに含まれるボクセルだけを残して地面側から層に切ります。",
+    "単体ビューアでターンテーブル、ジオラマ、スライス走査、分解表示、WASD 走行、風揺れ、破砕と再構築を楽しめます。",
+    "時間帯の照明や雨・雪を再現し、16 方向のベイク済み PNG スプライトシートを書き出します。Python、Pillow、NumPy が必要です。"
+  ],
+  "source_quote": "An agent skill that turns four pixel art views into fake-3D sprites you can spin.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

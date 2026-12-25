@@ -1,0 +1,19 @@
+{
+  "slug": "jkawamoto-go-pixeldrain",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.860Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Pixeldrain CLI, MCP server and Go SDK for uploading and sharing files",
+  "problem": "Sharing files from terminals, scripts or AI workflows usually requires opening a browser. pd provides a CLI, MCP server and Go SDK to upload, download and share Pixeldrain files and albums directly.",
+  "features": [
+    "One-command upload with an instantly shareable Pixeldrain link",
+    "Album support (--album), Unix stdin piping and tar directory streaming",
+    "Client-side end-to-end encryption with age or SSH public keys before upload"
+  ],
+  "source_quote": "upload, download, and share files or albums directly from your terminal, shell scripts, and AI workflows without needing to open a browser.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "arukaraz-synthseek",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.870Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "670061941beace3f83854bc5dfe3a88853b50cf5",
+  "one_liner": "自托管多用户音乐搜索、下载与整理的音乐库管理系统",
+  "problem": "搭建音乐库需要配置多个 API 密钥，还常出现重复文件和错误版本。Synthseek 以默认无需密钥的目录与七种下载源完成下载、校验与整理，并可通过 MCP 工具操作。",
+  "features": [
+    "提供商无关目录，默认使用 Deezer，首次运行无需注册密钥",
+    "七种下载源（P2P、Usenet、种子、Subsonic 及 YouTube 等回退）可自定义顺序",
+    "导入前校验文件，仅在同录音时回收重复项，且绝不直接删除库内文件"
+  ],
+  "source_quote": "Self-hosted, multi-user music library automation.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

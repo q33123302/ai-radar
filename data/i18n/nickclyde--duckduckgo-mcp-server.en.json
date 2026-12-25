@@ -1,0 +1,19 @@
+{
+  "slug": "nickclyde-duckduckgo-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.793Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "81df4b6bbd69cd33851917384bf63f1b985f9de6",
+  "one_liner": "MCP server adding DuckDuckGo web search and content fetching to AI",
+  "problem": "AI assistants need live web search and readable page content without exhausting context or hitting rate limits. This MCP server queries DuckDuckGo, fetches and parses webpages, and returns LLM-friendly output with built-in rate limiting.",
+  "features": [
+    "DuckDuckGo web search with configurable SafeSearch, region and rate limiting",
+    "Page fetching with text, main-content or markdown extraction and in-memory caching",
+    "Short ref:// tokens replace long result URLs to save context for fetch_content"
+  ],
+  "source_quote": "A Model Context Protocol (MCP) server that provides web search capabilities through DuckDuckGo, with additional features for content fetching and parsing.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "arabold-docs-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.788Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "51fc809a13f5c3e55e8c6a02a0f211e90afe4e29",
+  "one_liner": "按库版本索引文档并供 AI 编程助手查询的本地 MCP 服务",
+  "problem": "AI 编程助手常凭训练记忆回答，难以匹配项目实际使用的库版本。Grounded Docs 从网站、GitHub、npm、PyPI 与本地目录抓取文档，通过 MCP、CLI 和 Web UI 提供与版本对应的文档检索。",
+  "features": [
+    "支持网站、GitHub 仓库、npm/PyPI 包及本地文件夹，解析 HTML、Markdown、PDF、Office 等格式",
+    "按库版本分别存储，支持全文检索及 OpenAI、Ollama 等多种向量检索后端",
+    "在本机 SQLite 中保存索引，可通过 stdio 或 Streamable HTTP 接入任意 MCP 客户端"
+  ],
+  "source_quote": "Grounded Docs gives your AI coding assistant a documentation index that matches the library versions you use.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

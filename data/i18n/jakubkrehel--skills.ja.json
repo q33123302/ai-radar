@@ -1,0 +1,19 @@
+{
+  "slug": "jakubkrehel-skills",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.760Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1623cee334cd8ec029820bb4e4c5cdfa6d36498a",
+  "one_liner": "UI、モーション、タイポグラフィ、配色、アクセシビリティ、レイアウト、UI ライティングを扱うエージェントスキル集。",
+  "problem": "インターフェースの仕上げは、アクセシビリティ、文字組み、配色、動き、レイアウト、コピーの見落としが起きやすい作業です。このスキル群は各領域を具体的な数値と優先度付きレポートで点検・修正・構築させます。",
+  "features": [
+    "better-interface はアクセシビリティ、レイアウト、ライティング、タイポグラフィ、配色、UI の質感、モーションをレビューし、順位付けしたレポートを返します。",
+    "better-motion、better-typography、better-colors、better-accessibility、better-layout、better-writing が各領域を具体的な値と WCAG 2.2 に基づき扱います。",
+    "interface-review、explain-interface、break、state-machine、variant、viewport-audit、build-design、afk、upskill など必要なときだけ呼ぶスキルも含みます。"
+  ],
+  "source_quote": "A collection of agent skills that cover UI, motion, typography, colors, accessibility, layout, product writing and help you build a great interface.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

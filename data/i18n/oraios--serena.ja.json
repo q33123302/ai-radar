@@ -1,0 +1,19 @@
+{
+  "slug": "oraios-serena",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:41.120Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3370ac7db89c5d89599f869335056e35210058a1",
+  "one_liner": "コーディングエージェントに IDE 並みのシンボル単位の検索、編集、リファクタ、デバッグを提供する MCP ツールキット。",
+  "problem": "行番号や単純なテキスト検索に頼るコーディングエージェントは、大規模で複雑なコードベースでは誤りやすく非効率です。Serena は MCP を通じてシンボル単位のツールを提供し、ファイル横断のリネームや参照検索、リファクタを可能にします。",
+  "features": [
+    "MCP 経由で任意のクライアントと LLM に接続し、シンボル単位の意味的コード検索と編集を提供します。",
+    "行番号や原始的な検索パターンではなく、高レベルな抽象化を重視したエージェント優先の設計です。",
+    "v2 で REPL ベースのエージェントインターフェースを追加し、Claude Code、Cursor、VS Code、JetBrains などに対応します。"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

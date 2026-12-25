@@ -1,0 +1,19 @@
+{
+  "slug": "wonderwhy-er-desktopcommandermcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.761Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "a2a82eee8bd6a8b09b37f0c1190438213fa5c5dd",
+  "one_liner": "Claude 등 AI 클라이언트에 터미널 제어, 파일 시스템 검색, 차이 편집을 제공하는 MCP 서버.",
+  "problem": "AI 편집기는 국소 텍스트 편집에만 강해 장시간 터미널 명령, 프로세스 제어, 오피스 문서 형식 처리가 부족합니다. Desktop Commander는 MCP를 통해 터미널 실행, 파일 검색과 치환 편집, 프로세스 관리, 로컬 감사 로그를 제공합니다.",
+  "features": [
+    "출력 스트리밍, 타임아웃, 백그라운드 실행, 프로세스 관리, 페이지 단위 출력을 갖춘 터미널 명령 실행을 제공합니다.",
+    "검색과 치환 파일 편집, ripgrep 검색, Excel, PDF, DOCX의 네이티브 읽기와 편집을 처리합니다.",
+    "Python, Node.js, R 코드를 파일 없이 메모리에서 실행하며 파일 미리보기 UI, 원격 MCP 접근, 로컬 도구 호출 이력을 제공합니다."
+  ],
+  "source_quote": "Search, update, manage files and run terminal commands with AI",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

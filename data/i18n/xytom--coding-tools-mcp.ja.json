@@ -1,0 +1,19 @@
+{
+  "slug": "xytom-coding-tools-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.807Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "32340dfb8f9f64683bc7fd7aefdc902d8a07d23d",
+  "one_liner": "任意のチャット・エージェントにリポジトリ操作を与える MCP ランタイム",
+  "problem": "Claude Desktop などのチャットアプリは通常、ローカルリポジトリの読取・修正・テストができません。Coding Tools MCP はファイル検索、構造化パッチ、コマンド実行、対話セッション、git の 18 ツールをワークスペース内に制限して提供します。",
+  "features": [
+    "ファイル検索、構造化パッチ、コマンド実行、対話セッション、git を扱う 18 ツール",
+    "1 つのワークスペースルートに制限し、絶対パス・.. 逸脱・シンボリックリンク脱出を拒否",
+    "stdio と Streamable HTTP に対応し、リモート利用向けに Bearer トークンと OAuth 2.1 を内蔵"
+  ],
+  "source_quote": "Give any AI chat or agent a safe pair of hands on your codebase.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

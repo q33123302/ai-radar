@@ -1,0 +1,19 @@
+{
+  "slug": "deadinternetstudios-100x-engineer-skill",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.765Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "e912805a6cff34e82a309318d0533a4b65b105c2",
+  "one_liner": "코딩 에이전트가 계획하고 구현한 뒤 실제로 실행해 검증까지 하게 만드는 에이전트 스킬.",
+  "problem": "에이전트가 완료했다고 말해도 새 버튼을 누르면 아무 반응이 없을 때가 있습니다. 100x는 평문 요청을 받아 작업을 계획하고 기능을 구현하고 직접 사용해 보게 하며, 버튼이 동작하지 않으면 계속 진행합니다.",
+  "features": [
+    "평범한 언어 프롬프트를 완료 선언에 그치지 않고 실제로 시험해 본 기능 구현으로 이어 줍니다.",
+    "전직 Cursor 엔지니어가 만든 스킬로 Lauren Tan의 pstack을 발전시킨 것입니다.",
+    "Claude Code, Codex 등 코딩 에이전트 워크플로에서 스킬로 사용합니다."
+  ],
+  "source_quote": "With 100x, it plans the work, builds the feature and tries it out.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "leonxlnx-taste-skill",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.748Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0e5fc527f760df0657f352f1a50d826f67b723a0",
+  "one_liner": "汎用的な AI ページを避け、コーディングエージェントに美的判断とブラウザ検証を与えるスキル。",
+  "problem": "コーディングエージェントが作る企業サイトは、アートディレクションが弱く汎用的な AI ランディングページになりがちです。Taste Skill は単一のデザインシステム、実写真とブランドアイコン、ブラウザ検証を強制し、プロ品質に引き上げます。",
+  "features": [
+    "汎用ランディングページではなく、プロ水準の企業ウェブサイトを構築するよう導きます。",
+    "平易なコピー、単一デザインシステム、左右端の揃い、実写真、ブランドアイコン、控えめなマイクロインタラクションを徹底します。",
+    "チェッカーとフィニッシュゲートで実ブラウザ上で検証します。Node 22+ と Chrome、Edge、Chromium が必要です。"
+  ],
+  "source_quote": "Every build uses plain copy, one design system, one section per screen",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

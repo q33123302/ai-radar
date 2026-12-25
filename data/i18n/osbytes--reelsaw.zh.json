@@ -1,0 +1,19 @@
+{
+  "slug": "osbytes-reelsaw",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.890Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "在本机把长视频剪辑成竖屏短视频的开源工具",
+  "problem": "把长视频加工成可发布的短视频需要在多个工具间转录、选段、裁切与加字幕。Reelsaw 用检查点任务队列自动完成转录、评分选段、人像跟踪竖屏重构与字幕烧录，可本地 Ollama/Whisper 运行。",
+  "features": [
+    "阶段化队列：导入、转录、精修、选段、渲染，中断后可续跑",
+    "按评分标准挑选高光时刻并两两比较排序",
+    "人脸跟踪、说话人检测、分屏布局与逐词高亮字幕，支持 MCP 工具"
+  ],
+  "source_quote": "Turn long videos into short clips, on your own machine.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "johndfowler-burgee",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.949Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Host-agnostic blast-radius gate that runs, asks or refuses coding agent actions.",
+  "problem": "Coding agents can take actions with wide blast radius on your machine; burgee evaluates each step against fixed written rules and runs it, asks you or refuses it with no model and no network.",
+  "features": [
+    "Tier 1 runs, tier 2 waits for a person and tier 3 is refused with a reason",
+    "ACP proxy for fx plus hooks for Claude Code and Codex",
+    "Per-session budget limits and an optional signed decision ledger"
+  ],
+  "source_quote": "A host-agnostic blast-radius gate for coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

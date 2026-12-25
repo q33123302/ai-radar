@@ -1,0 +1,19 @@
+{
+  "slug": "dominikamann-agent-mail-gateway",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.921Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "让每个 AI 代理拥有独立邮箱密钥与白名单约束的自托管邮件网关。",
+  "problem": "把邮箱的 IMAP/SMTP 密码直接交给代理，代理就能读取全部邮件并任意发信；该网关为每个邮箱提供一把 API 密钥，并限制收发对象和检查外发内容。",
+  "features": [
+    "通过 MCP 或 REST API 读写邮件、处理附件与日历邀请",
+    "按邮箱设置收发件人白名单，拒绝伪造发件人并检查附件内容",
+    "把 HTML 邮件转换为 Markdown 以节省令牌"
+  ],
+  "source_quote": "Give every AI agent its own email address — without giving it the keys to the mailbox.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

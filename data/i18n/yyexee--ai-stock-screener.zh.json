@@ -1,0 +1,19 @@
+{
+  "slug": "yyexee-ai-stock-screener",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.830Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "a9cbb43d70dccbaecc6491aafb94c9aaf7279cd4",
+  "one_liner": "以 YAML 因子策略筛选美股的 AI 选股器与 MCP 服务",
+  "problem": "用自定义因子规则筛选美股通常需要昂贵数据订阅或脆弱脚本。yyexe 仅依赖四个库即可在 2500 多只美股快照上运行 YAML 因子策略，并通过 CLI、MCP 或代理技能输出结构化 JSON。",
+  "features": [
+    "因子策略以 YAML 定义，内置 us_momentum_quality 等策略预设",
+    "基于 2500 多只美股快照筛选并输出包含行业分散排名的结构化 JSON",
+    "可作为 CLI、stdio MCP 服务或 Claude Code、Codex、Gemini CLI 的代理技能运行"
+  ],
+  "source_quote": "factor strategies in YAML, 2,500+ ticker snapshot, sector-diversified picks, structured JSON out.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

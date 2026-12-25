@@ -1,0 +1,19 @@
+{
+  "slug": "olgasafonova-miro-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.896Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP로 Miro 보드, 스티키 노트, 프레임, 다이어그램을 관리하는 Go 서버.",
+  "problem": "Miro 워크숍과 회고, 기획 세션에서 반복되는 수작업을 줄이려고 Claude나 Cursor 같은 MCP 클라이언트가 보드를 직접 읽고 쓰게 한다.",
+  "features": [
+    "보드, 스티키 노트, 도형, 카드, 문서, 표, 태그, 그룹을 다루는 110개 도구",
+    "Mermaid로 플로우차트와 시퀀스 다이어그램을 생성하고 일괄 생성 지원",
+    "단일 바이너리로 전 플랫폼을 지원하며 stdio와 HTTP로 주요 AI 도구 연결"
+  ],
+  "source_quote": "Read boards, create stickies, organize frames, and generate diagrams through Claude, Cursor, or any MCP client.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

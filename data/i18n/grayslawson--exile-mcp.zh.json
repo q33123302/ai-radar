@@ -1,0 +1,19 @@
+{
+  "slug": "grayslawson-exile-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.950Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "面向《流放之路 2》的制作安全、比价与配装升级 MCP 服务器。",
+  "problem": "PoE 2 里的高价值制作容易毁装，查价和寻找升级也耗时；exile-mcp 在不读取游戏内存的前提下提供制作预警、Trade2 比价和 PoB2 升级路线。",
+  "features": [
+    "制作前判断剥离和无效石等操作的风险，避免毁掉高价装备",
+    "基于 Trade2 记录给出剔除同卖家后的价格区间与个别成交参考",
+    "结合 PoB2 排出一百神圣石预算内的伤害与防御升级路线"
+  ],
+  "source_quote": "Stop bricking 20 div crafts. Price items in seconds. Find your cheapest PoB2 upgrades.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

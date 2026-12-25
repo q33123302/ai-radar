@@ -1,0 +1,19 @@
+{
+  "slug": "xiangsi-max-antigravity-codex-conductor",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.946Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Antigravity plugin and MCP server for delegating tasks to OpenAI Codex CLI.",
+  "problem": "Delegating work to Codex from Antigravity makes it hard to see the prompt it received and verify edits; Conductor runs locally, returns the diff for review and lets feedback go to the same thread.",
+  "features": [
+    "Local Antigravity plugin and MCP server with no npm runtime dependencies",
+    "Inspect the prompt Codex received and verify which files changed",
+    "Export redacted transcripts as Markdown or JSON; 19 core tools plus 17 UI tools"
+  ],
+  "source_quote": "Delegate a task to OpenAI Codex CLI from Antigravity, review the diff, and send feedback to the same thread.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

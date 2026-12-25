@@ -1,0 +1,19 @@
+{
+  "slug": "juanfiguera-subsola",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.935Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b2ca58ac7b99b962bef7867e1db1fb3ed87cfd30",
+  "one_liner": "미국 10개 도시 지하 관로를 3D로 보여주는 지도와 MCP 서버.",
+  "problem": "공사 전에 도로 아래 어떤 관로가 있는지 과거 굴착 허가를 확인하기 어려워, 공개 데이터를 모아 주소로 찾는 3D 지하 거리 지도와 AI 서버를 제공한다.",
+  "features": [
+    "미국 10개 도시에서 주소로 관로와 예상 깊이 조회",
+    "굴착 허가, 관로도, 납 급수관 목록, 소화전, 빗물받이 통합",
+    "3D 지도, MCP 서버, 야간 데이터 파이프라인을 함께 제공"
+  ],
+  "source_quote": "Type an address. See what public records say is under the street.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

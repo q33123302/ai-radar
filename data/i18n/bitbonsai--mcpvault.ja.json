@@ -1,0 +1,19 @@
+{
+  "slug": "bitbonsai-mcpvault",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.792Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "d5e252b55189c9f94a3ff832fc05cd6d8b7ae910",
+  "one_liner": "Obsidian 保管庫を安全に読み書き検索するローカル MCP サーバー",
+  "problem": "AI アシスタントに Obsidian ノートを編集させると、パス逸脱や frontmatter の書式破壊が起きがちです。MCPVault は保管庫ファイルを直接扱い、設定したルート内にアクセスを制限して、ノート・検索・メタデータ・Wiki リンク向けの 18 ツールを提供します。",
+  "features": [
+    "ノートの読み書き・パッチ・移動、BM25 検索、frontmatter とタグ管理の 18 ツール",
+    "パス検査でトラバーサル、シンボリックリンク脱出、.obsidian・.git・node_modules を遮断",
+    "AST 対応の frontmatter 更新で書式を保持し、削除と移動は一致する確認パスを要求"
+  ],
+  "source_quote": "A local MCP server that lets compatible clients read, search, and edit notes in an Obsidian vault.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

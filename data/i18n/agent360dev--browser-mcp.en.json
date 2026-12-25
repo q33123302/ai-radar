@@ -1,0 +1,19 @@
+{
+  "slug": "agent360dev-browser-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.863Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Local MCP server and Chrome extension that lets agents drive your signed-in browser",
+  "problem": "Fresh automated browser profiles lack your logins and stall at two-factor prompts. Browser MCP drives the Chrome you are already signed into via an extension and local server, and can pause to ask you for a 2FA code.",
+  "features": [
+    "Uses the Chrome profile you are already signed into",
+    "Pauses and asks the user for a 2FA code when a login prompts one",
+    "MIT-licensed, runs on your machine with no account; pairs once per profile"
+  ],
+  "source_quote": "Your agent in the Chrome you're already signed into.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "unclecode-crawl4ai",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.753Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "9916f5b87c61864b027bf0c10debdea9ba1056ac",
+  "one_liner": "AI エージェントとデータパイプライン向けのオープンソースクローラ兼ホスト型スクレイピング・抽出・検索 API。",
+  "problem": "Web ページを RAG や AI エージェントに渡すには、ブラウザやプロキシ、雑多な HTML の扱いが手間です。Crawl4AI はページをきれいな Markdown に変換し、構造化 JSON 抽出やライブ Web 検索も行え、Apache-2.0 のクローラを自ホストできます。",
+  "features": [
+    "ホスト型 API は Markdown 化、構造化 JSON 抽出、Web 検索を提供し、無料 API キーと月 1,000 クレジットがあります。",
+    "同じキーで /extract、/search、/serp、/answer、一括スクレイピング、ジョブ、ホスト型 MCP を利用できます。",
+    "このリポジトリはクラウドを支える Apache-2.0 クローラで、Python や Docker で自己運用できます。"
+  ],
+  "source_quote": "Crawl4AI Cloud is a hosted web scraping, extraction, and search API for AI agents and data pipelines.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

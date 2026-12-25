@@ -1,0 +1,19 @@
+{
+  "slug": "containers-kubernetes-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:41.125Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "2273f79d4c2a09007a4f504d79d9df9b7cb77c3d",
+  "one_liner": "基于 Go 原生实现的 Kubernetes 与 OpenShift MCP 服务器，无需依赖 kubectl 或 Helm CLI。",
+  "problem": "部分 Kubernetes MCP 服务器只是包装 kubectl 或 helm 命令行，需要额外工具且有进程开销。该服务器直接与 Kubernetes API 交互，是单个原生二进制，支持多集群与丰富资源操作。",
+  "features": [
+    "直接与 Kubernetes API 通信，不包装 kubectl 或 helm，无需 Node、Python 等外部依赖。",
+    "支持任意 Kubernetes/OpenShift 资源 CRUD、Pod 日志与执行、命名空间、事件、Helm 与 Tekton 操作。",
+    "可同时管理多个集群，支持命令行、TOML 配置、环境变量以及 OpenTelemetry 观测。"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

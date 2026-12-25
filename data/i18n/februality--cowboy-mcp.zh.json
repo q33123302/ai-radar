@@ -1,0 +1,19 @@
+{
+  "slug": "februality-cowboy-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.912Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "把 WordPress 站点变为带撤销与审计日志的 216 工具 MCP 服务器。",
+  "problem": "让 AI 直接管理线上 WordPress 风险很高；Cowboy MCP 通过 Streamable HTTP 暴露 216 个工具，并提供逐次更改撤销、数据库检查点和审计日志，让改动可被信任和回退。",
+  "features": [
+    "216 个内置工具，覆盖内容、区块编辑器、WooCommerce、SEO、主题与文件",
+    "每次更改可撤销，支持一键数据库检查点与常开审计日志",
+    "安全模式、写入 dry run、范围受限的密钥与主流 AI 应用一键 OAuth 登录"
+  ],
+  "source_quote": "with per-change undo, database checkpoints and an audit log, so it can be trusted on a live site.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

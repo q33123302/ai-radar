@@ -1,0 +1,19 @@
+{
+  "slug": "morluto-rea",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.743Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "4d7aeb6c76754bad6de801c5cd08c1258fa2225f",
+  "one_liner": "ネイティブバイナリや JS/Electron、.NET、Web サイトを解析する AI エージェント向けリバースツール。",
+  "problem": "既存アプリやサイトの機能がどう実装されているか、ソースコードなしで調べるのは時間がかかります。REA はコーディングエージェントに解析ツールを接続し、根拠を示して仕組みを説明し、プロジェクト向けに再構築できるようにします。",
+  "features": [
+    "ネイティブバイナリ、JavaScript/Electron、.NET アセンブリ、Web サイトをソースなしで調査できます。",
+    "結果には根拠と制約が含まれ、ネイティブ解析では Hopper、Ghidra、IDA、Kuna を利用できます。",
+    "解析はローカルで実行され、AI エージェントだけでなくターミナルからも同じツールを使えます。"
+  ],
+  "source_quote": "See a feature you like. Understand how it works, down to the binary level.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

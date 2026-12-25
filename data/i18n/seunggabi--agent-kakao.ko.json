@@ -1,0 +1,19 @@
+{
+  "slug": "seunggabi-agent-kakao",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.898Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Windows와 macOS의 카카오톡 앱을 조작하는 CLI 겸 MCP 서버.",
+  "problem": "카카오톡에서 놓친 대화를 요약하고 답장을 준비하기 위해 Claude Code, Codex, Cursor 같은 AI 에이전트를 데스크톱 앱에 연결한다.",
+  "features": [
+    "unread, read, search 명령으로 방을 열지 않고 메시지 확인",
+    "방별 읽기 전용, 허용 목록, 안전 모드 등 권한 제어",
+    "doctor 명령으로 설정과 읽기 권한 상태 점검"
+  ],
+  "source_quote": "agent-kakao는 Windows와 macOS의 카카오톡 앱을 조작하는 CLI이자 MCP 서버입니다.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

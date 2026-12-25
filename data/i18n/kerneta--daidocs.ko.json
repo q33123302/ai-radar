@@ -1,0 +1,19 @@
+{
+  "slug": "kerneta-daidocs",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.873Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "대화 기록과 코드 그래프를 모두 평문으로 저장하는 로컬 우선 AI 메모리",
+  "problem": "대부분의 메모리 도구는 대화나 코드 중 한쪽만 기억합니다. daidocs는 기록과 코드 그래프를 열고 grep할 수 있는 로컬 텍스트 파일로 보관하며, 질문이 어느 쪽에 속하는지 라우터가 판단합니다.",
+  "features": [
+    ".dai에는 문서와 세션 기록, .cai에는 코드 그래프 저장",
+    "직접 열고 grep할 수 있는 개방형 평문 로컬 우선 형식",
+    "LongMemEval-S 리더보드 2위, 질문당 약 10분의 1 토큰 사용"
+  ],
+  "source_quote": "Your assistant's memory becomes files on your disk that you can open, grep and keep",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

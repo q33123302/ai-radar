@@ -1,0 +1,19 @@
+{
+  "slug": "fegone-claude-code-delegate-local",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.915Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "让 Claude Code 把子任务委派给本地模型或云端后端的 MCP 服务器。",
+  "problem": "所有任务都交由 Claude Code 执行可能成本高或延迟大；delegate-local 让它保持编排者角色，把单个任务发给本地模型、云 API、Codex CLI、Antigravity CLI 或 DeepSeek Harness。",
+  "features": [
+    "通过 HTTP 后端运行带文件工具和可选 shell 执行的 Markdown 智能体",
+    "支持同步批量运行独立智能体，或后台提交 CLI 任务并查看进度",
+    "支持 Bifrost 与 LiteLLM 网关、并发池、故障转移和完成通知"
+  ],
+  "source_quote": "Keep Claude Code as the orchestrator and send individual tasks to a local model, a cloud API, Codex CLI, Google Antigravity CLI, or a DeepSeek Harness launcher.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

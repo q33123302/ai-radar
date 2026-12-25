@@ -1,0 +1,19 @@
+{
+  "slug": "0xbreadguy-dolly",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.867Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3bdf17df99e819869f63d203488e87b6f8612d17",
+  "one_liner": "Local 3D cinema stage that renders app screenshots into deterministic 4K product films",
+  "problem": "Flat app screenshots lack depth and tactile texture for product films. Dolly mounts @2x/@4x UI frames or short recordings on a virtual display and shoots them with real lens optics, including shallow depth of field and visible subpixels.",
+  "features": [
+    "Five-pass RGBA16F HDR shader with lens blur, RGB subpixels, glass sheen and bloom",
+    "Single-window 60fps studio for live focus pulling, keyframes and undo",
+    "stage.json plus frames commit to Git; deterministic 4K 60fps export via ffmpeg and MCP control"
+  ],
+  "source_quote": "Turn flat screenshots of your app into close-up 3D product films.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

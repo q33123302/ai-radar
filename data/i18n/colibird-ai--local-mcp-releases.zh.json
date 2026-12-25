@@ -1,0 +1,19 @@
+{
+  "slug": "colibird-ai-local-mcp-releases",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.857Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "把邮件、消息、日历和文件汇总给 AI 助手的本地 MCP 桌面应用",
+  "problem": "答案常分散在邮件、消息、日历和文件等多个应用里，用户需反复搜索和复制。LMCP 通过 MCP 将受授权的应用连接起来，让 Claude、ChatGPT、Codex、Cursor 等直接调用上下文。",
+  "features": [
+    "连接邮件、消息、日历与文件等应用，汇集上下文",
+    "适用于 Mac 与 Windows 桌面客户端（LMCP 二进制发布）",
+    "兼容 Claude、ChatGPT、Codex、Cursor 等 MCP 客户端"
+  ],
+  "source_quote": "LMCP connects compatible assistants to your apps and accounts through the Model Context Protocol (MCP).",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

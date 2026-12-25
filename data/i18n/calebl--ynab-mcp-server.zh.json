@@ -1,0 +1,19 @@
+{
+  "slug": "calebl-ynab-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.844Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "用自然语言查询并谨慎修改 YNAB 预算的 MCP 服务器",
+  "problem": "用户希望用自然语言让 AI 助手分析 YNAB 预算，又担心凭证泄露和误改账本。该服务器默认只读、令牌仅保存在本地配置或环境变量中，只有显式开启后才向助手提供写入工具。",
+  "features": [
+    "默认只读，开启 YNAB_READ_ONLY=false 前不暴露 15 个写入工具",
+    "支持识别周期扣费、预算复盘、现金流预测与分类汇总",
+    "提供无账号体验的示例预算模式（--sample）"
+  ],
+  "source_quote": "It can't change your budget unless you set `YNAB_READ_ONLY=false`",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

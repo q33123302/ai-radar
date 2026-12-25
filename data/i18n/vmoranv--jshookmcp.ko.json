@@ -1,0 +1,19 @@
+{
+  "slug": "vmoranv-jshookmcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.785Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ffa9271e7142a99331d8374c49d1f7ab788c51f5",
+  "one_liner": "36개 영역 735개 도구를 하나의 MCP 서버에 담은 검색 우선·프로파일 기반 리버스 엔지니어링 워크스페이스.",
+  "problem": "프런트엔드와 바이너리 역분석 도구는 많아 모든 스키마를 한꺼번에 노출하면 모델 컨텍스트가 고갈됩니다. jshook은 검색 우선 메타 도구와 search, workflow, full 프로파일로 토큰 비용을 줄이면서 브라우저 자동화, 네트워크 가로채기, WASM 디스어셈블, 네이티브 브리지를 통합합니다.",
+  "features": [
+    "search 프로파일은 약 3K 토큰의 메타데이터만 불러오고 full 프로파일은 841개 도구 전체를 노출합니다.",
+    "Chromium과 Camoufox 탐지 회피 자동화, CDP 연결, HTTPS 가로채기 CA, HTTP/2 프레임 생성, WebSocket 캡처를 지원합니다.",
+    "wabt 기반 WASM 디스어셈블, Frida/Ghidra/IDA 브리지, FFI 스캔, 하드웨어 중단점, GraphQL/Burp Suite 브리지를 포함합니다."
+  ],
+  "source_quote": "A search-first, profile-aware reverse-engineering workspace for AI agents",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

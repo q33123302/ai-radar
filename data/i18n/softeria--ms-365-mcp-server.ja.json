@@ -1,0 +1,19 @@
+{
+  "slug": "softeria-ms-365-mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.808Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3144ae5ebeea180df9a9cd0de1cb2b54a70df114",
+  "one_liner": "Graph API 経由で Microsoft 365 と Office を扱う MCP サーバー",
+  "problem": "AI アシスタントは個別連携なしでは Outlook、OneDrive、Teams、SharePoint のデータに触れません。本 MCP サーバーは 300 以上のツールを Microsoft Graph エンドポイントに 1 対 1 で対応させ、個人・組織アカウント、読み取り専用モード、ツール絞り込みに対応します。",
+  "features": [
+    "メール、予定表、ファイル、Teams など Microsoft Graph エンドポイントに 1 対 1 対応する 300 以上のツール",
+    "MSAL 認証でグローバル、21Vianet 中国、GCC High の各クラウドに対応",
+    "読み取り専用モード、ツールプリセット、動的検出、任意の TOON 出力形式をサポート"
+  ],
+  "source_quote": "A Model Context Protocol (MCP) server for interacting with Microsoft 365 and Microsoft Office services through the Graph API.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

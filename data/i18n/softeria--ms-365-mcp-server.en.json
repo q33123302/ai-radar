@@ -1,0 +1,19 @@
+{
+  "slug": "softeria-ms-365-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.808Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3144ae5ebeea180df9a9cd0de1cb2b54a70df114",
+  "one_liner": "MCP server for Microsoft 365 and Office services via Graph API",
+  "problem": "AI assistants cannot reach Outlook, OneDrive, Teams or SharePoint data without custom integration. This MCP server maps 300+ tools one-to-one to Microsoft Graph endpoints and supports personal and organization accounts, read-only mode and tool filtering.",
+  "features": [
+    "300+ tools mapped one-to-one to Microsoft Graph endpoints for mail, calendar, files, Teams and more",
+    "MSAL authentication across global, China 21Vianet and GCC High cloud environments",
+    "Supports read-only mode, tool presets, dynamic discovery and optional TOON output format"
+  ],
+  "source_quote": "A Model Context Protocol (MCP) server for interacting with Microsoft 365 and Microsoft Office services through the Graph API.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "51bodila-quant-trading-math",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.770Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "80d1624d91c0844ae8cd4c0e9a61ee9486fd75ea",
+  "one_liner": "Quant trading math library and MCP server with 10 levels, 50 formulas, and tested Python functions.",
+  "problem": "LLMs guess when asked for option prices or Kelly sizing, and backtest significance is easily overstated. quant-trading-math provides tested Python functions and 150 MCP tools so agents call real formulas, plus a CLI that checks whether a strategy's Sharpe looks significant.",
+  "features": [
+    "Covers 10 modules: probability, statistics, linear algebra, optimization, time series, stochastic, derivatives, risk, microstructure, and research.",
+    "Serves 150 tested functions as MCP tools to Claude, Cursor, or Codex with formula, units, and example in each description and no API keys.",
+    "qtmath-check analyzes daily return CSVs for significance, probabilistic and deflated Sharpe, drawdown, VaR, and Kelly size, returning a plain verdict."
+  ],
+  "source_quote": "The core math behind quant trading bots, in one repo.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

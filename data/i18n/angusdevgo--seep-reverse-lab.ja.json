@@ -1,0 +1,19 @@
+{
+  "slug": "angusdevgo-seep-reverse-lab",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.776Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0847cc840d570937c7301efca0be9edbb69670bd",
+  "one_liner": "エージェントネイティブなマルチプラットフォーム逆解析と CWE-602 クライアント側認可監査のワークベンチ。",
+  "problem": "逆解析のツールチェーンは断片化し、セキュリティ監査ではエージェントの判断がぶれたり実行を拒否したりします。Seep は Radare2、JADX、Apktool、Frida、PE エンジンを 38 個の MCP ツールにまとめ、softseep がプラットフォームと作業種別でルートを選びます。",
+  "features": [
+    "Radare2、JADX、Apktool、Frida、依存なしの PE エンジンを 38 個の MCP ツールとして統合します。",
+    "softseep オーケストレータがプラットフォームとタスク種別を自動判定し、7 ゲートの判断木で経路を選びます。",
+    "294 本の技術記録と 14 の脱感作パラダイム、Lab Mode のセッション記憶、ワンクリック導入を備えます。"
+  ],
+  "source_quote": "Seep consolidates fragmented reverse engineering toolchains (Radare2 / JADX / Apktool / Frida / IDA)",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

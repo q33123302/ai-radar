@@ -1,0 +1,19 @@
+{
+  "slug": "maobao-ai-banana3-25d-parallax",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.804Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ba27c676986e221510bc5f7780bb5c6ddf041adf",
+  "one_liner": "Turns one flat image into a 60fps 2.5D parallax video with Nano Banana 3",
+  "problem": "Static illustrations and concept art lack depth and motion for social reels or wallpapers. This skill uses Nano Banana 3 to decompose an image into native RGBA layers, grafts original pixels back for fidelity, and renders 60fps 2.5D parallax camera moves.",
+  "features": [
+    "Dynamically splits an image into 3–6 RGBA layers using Nano Banana 3 with concurrency capped at three",
+    "Aligns layers and grafts original pixels back, with SSIM/PSNR/MAE QC reports and diff heatmaps",
+    "Renders 60fps MP4 via OpenCV multi-plane projection and FFmpeg with six camera presets"
+  ],
+  "source_quote": "Turn ONE flat image into a 60fps multi-plane 2.5D parallax reel with Nano Banana 3 native RGBA decomposition",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

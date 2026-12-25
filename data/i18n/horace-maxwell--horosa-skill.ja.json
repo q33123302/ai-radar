@@ -1,0 +1,19 @@
+{
+  "slug": "horace-maxwell-horosa-skill",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.821Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "122 種の占星術と中国術数をオフライン MCP・CLI で提供するローカルツール",
+  "problem": "AI アシスタントはローカルで検証可能な占星術や中国術数の計算手段を持ちません。Horosa Skill は星阙 Horosa の 122 技法をオフライン優先の MCP サーバーと JSON ファースト CLI としてまとめ、どの AI クライアントからも呼び出せるようにします。",
+  "features": [
+    "西洋占星術のネイタル・トランジット、四柱推命、紫微斗数、六爻、タロットなど 122 技法を収録",
+    "計算はローカルで完結してオフライン動作し、技法ごとに統一エンベロープを返す",
+    "stdio と HTTP の MCP サーバーに加え、JSON 優先の CLI も提供"
+  ],
+  "source_quote": "A local-first MCP server & CLI that exposes 122 real astrology & Chinese metaphysics techniques from Horosa (星阙) to any AI client.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

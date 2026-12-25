@@ -1,0 +1,19 @@
+{
+  "slug": "mirli-ai-soundbox",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.826Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "効果音・音楽・音声合成・声クローンをローカルで扱うオープンソース AI オーディオスタジオ",
+  "problem": "ElevenLabs や Suno などの商用 AI 音声ツールはアカウントやクレジットが必要で、音声データを外部に送ります。Mirli はオープンウェイトモデルをローカル実行し、効果音、音楽、音声合成、声クローン、ステム分離、マルチトラック編集を MCP からも操作できます。",
+  "features": [
+    "効果音、環境音ループ、音楽・楽曲、テキスト音声合成、声クローンをローカル生成",
+    "45 種の音声モデルに加え、音声変換、ストリーミング音声、HTDemucs・RoFormer によるステム分離",
+    "エフェクト、MIDI、ピアノロール、ミックスダウン対応のマルチトラック編集と 49 ツールの MCP サーバー"
+  ],
+  "source_quote": "Free, open-source, local alternative to ElevenLabs and Suno.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

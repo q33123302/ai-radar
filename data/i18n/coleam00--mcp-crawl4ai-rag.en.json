@@ -1,0 +1,19 @@
+{
+  "slug": "coleam00-mcp-crawl4ai-rag",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:41.127Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b0eaeab50ae8d879f94517d83ffb4b06297d2fe0",
+  "one_liner": "MCP server combining Crawl4AI and Supabase to give AI agents web crawling and RAG over crawled content.",
+  "problem": "AI coding assistants lack a persistent knowledge base they can populate by crawling websites and then query. This server crawls pages with Crawl4AI, stores chunks in a Supabase vector database, and offers optional RAG strategies to improve retrieval.",
+  "features": [
+    "Smart URL detection, recursive crawling, parallel processing, and header- and size-aware content chunking.",
+    "Stores crawled content in a Supabase vector database and performs RAG search with optional source filtering.",
+    "Optional strategies include contextual embeddings, hybrid search, agentic RAG, reranking, and a knowledge graph."
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

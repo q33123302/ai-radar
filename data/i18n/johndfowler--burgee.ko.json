@@ -1,0 +1,19 @@
+{
+  "slug": "johndfowler-burgee",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.950Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "고정 규칙으로 에이전트 동작을 실행·질문·거부하는 블라스트 반경 게이트.",
+  "problem": "코딩 에이전트 명령은 영향 범위가 커질 수 있어, 모델과 네트워크 없이 고정된 규칙으로 각 단계를 실행·확인·거부로 나눠 통제한다.",
+  "features": [
+    "1단계 실행, 2단계 사람 확인 대기, 3단계 사유와 함께 거부",
+    "fx용 ACP 프록시와 Claude Code·Codex용 훅 지원",
+    "세션별 예산 상한과 선택적 서명 결정 원장"
+  ],
+  "source_quote": "A host-agnostic blast-radius gate for coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "softeria-ms-365-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.807Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3144ae5ebeea180df9a9cd0de1cb2b54a70df114",
+  "one_liner": "基于 Graph API 打通 Microsoft 365 与 Office 服务的 MCP 服务",
+  "problem": "AI 助手若没有专门集成，就无法访问 Outlook、OneDrive、Teams 或 SharePoint 数据。该 MCP 服务将 300 多个工具一一映射到 Microsoft Graph 接口，支持个人与组织账号、只读模式和工具过滤。",
+  "features": [
+    "300 多个工具与 Microsoft Graph 接口一一对应，覆盖邮件、日历、文件、Teams 等",
+    "通过 MSAL 认证，支持全球版、世纪互联中国版与 GCC High 云环境",
+    "支持只读模式、工具预设、动态发现以及可选的 TOON 输出格式"
+  ],
+  "source_quote": "A Model Context Protocol (MCP) server for interacting with Microsoft 365 and Microsoft Office services through the Graph API.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

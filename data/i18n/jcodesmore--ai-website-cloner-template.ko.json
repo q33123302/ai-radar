@@ -1,0 +1,19 @@
+{
+  "slug": "jcodesmore-ai-website-cloner-template",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.756Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "002e0439104f5a1cdf6529ff1f2e9fa76a31a6e9",
+  "one_liner": "한 명령으로 임의 웹사이트를 깔끔한 Next.js 앱으로 복제하는 AI 코딩 에이전트 템플릿.",
+  "problem": "기존 사이트를 수작업으로 이전하거나 재현하려면 에셋과 스타일, 상호작용을 일일이 추출해야 합니다. 이 템플릿은 AI 에이전트가 경로를 매핑하고 원본 페이지를 관찰해 실제 에셋과 글꼴을 추출하고 편집 가능한 컴포넌트를 구현한 뒤 원본과 비교해 수정하게 합니다.",
+  "features": [
+    "/clone-website 스킬로 경로 매핑, 관찰, 구축, 원본과 로컬 페이지 비교를 수행합니다.",
+    "Next.js 16, React 19, 엄격한 TypeScript, shadcn/ui, Tailwind CSS v4 기반입니다.",
+    "Claude Code를 권장하며 Codex CLI, OpenCode, Cursor도 지원합니다. Node.js 24 이상이 필요합니다."
+  ],
+  "source_quote": "Give your AI coding agent a URL and watch it recreate the website as a clean Next.js app.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

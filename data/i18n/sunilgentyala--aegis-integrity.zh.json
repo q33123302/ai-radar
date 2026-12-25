@@ -5,11 +5,12 @@
   "model": "deepseek-v4.1-flash",
   "readme_sha": "0bb9a089940f1358b77d96741c1290f3882a07ed",
   "one_liner": "本地检测论文虚构引用与AI文本信号",
-  "problem": "没有它，论文中虚构的引用和抄袭信号可能在审稿阶段才被发现。",
+  "problem": "没有它，论文中虚构的引用和抄袭信号可能在审稿时才被发现。",
   "features": [
     "引用幻觉检测",
-    "AI文本信号识别",
-    "文档本地处理不外传"
+    "AI 文本信号识别",
+    "文档本地处理不外传",
+    "支持常见学术文稿自查"
   ],
   "source_quote": "Catch invented citations, AI-text signals and self-plagiarism in a manuscript before a reviewer does.",
   "quality": {

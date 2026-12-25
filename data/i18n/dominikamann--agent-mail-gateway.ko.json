@@ -1,0 +1,19 @@
+{
+  "slug": "dominikamann-agent-mail-gateway",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.922Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AI 에이전트마다 사서함 하나만 안전하게 개방하는 자가 호스팅 메일 게이트웨이.",
+  "problem": "에이전트에 사서함 비밀번호를 넘기면 모든 메일을 읽고 누구에게나 보낼 수 있어, 사서함별 API 키와 송수신 허용 목록으로 권한을 제한한다.",
+  "features": [
+    "MCP 또는 REST로 메일 조회, 검색, 답장, 전달 및 일정 초대 관리",
+    "사서함별 송수신 허용 목록, 위조 발신자 거부, 첨부 내용 검사",
+    "HTML 메일을 Markdown으로 변환해 토큰 소비 절감"
+  ],
+  "source_quote": "Give every AI agent its own email address — without giving it the keys to the mailbox.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

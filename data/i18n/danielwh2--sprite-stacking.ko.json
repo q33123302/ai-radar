@@ -1,0 +1,19 @@
+{
+  "slug": "danielwh2-sprite-stacking",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.779Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1ec8f6e4a7654b875737090fe4f8fe7c1fe01895",
+  "one_liner": "네 방향 픽셀 아트 뷰를 회전 가능한 가짜 3D 스프라이트로 바꾸는 에이전트 스킬.",
+  "problem": "게임용으로 돌릴 수 있는 픽셀 아트 소품을 만들려면 여러 시점에서 복셀을 깎고 층으로 잘라 렌더링해야 합니다. 이 스킬은 네 개의 정투영 뷰에서 복셀을 깎아 슬라이스 띠를 만들고 뷰어와 스프라이트 시트 내보내기를 제공합니다.",
+  "features": [
+    "위, 옆, 앞, 뒤 정투영 뷰를 입력받아 네 뷰 모두에 겹치는 복셀만 남기고 바닥부터 층으로 자릅니다.",
+    "단독 뷰어가 턴테이블, 디오라마 장면, 슬라이스 스캔, 분해 보기, WASD 주행, 바람 흔들림, 부서짐 재구성을 제공합니다.",
+    "시간대별 조명과 비·눈을 표현하고 16방향 베이크 PNG 스프라이트 시트를 내보냅니다. Python, Pillow, NumPy가 필요합니다."
+  ],
+  "source_quote": "An agent skill that turns four pixel art views into fake-3D sprites you can spin.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

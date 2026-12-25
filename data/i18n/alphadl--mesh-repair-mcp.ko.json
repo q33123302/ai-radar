@@ -1,0 +1,19 @@
+{
+  "slug": "alphadl-mesh-repair-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.850Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "30da4c33b8f42e492e927cdfe45c855177c6f2be",
+  "one_liner": "CAD STL 형상을 검증하고 복사본에서 메시 수리를 미리 보는 로컬 MCP 서버",
+  "problem": "에이전트가 내보낸 메시는 닫혀 있어도 구멍 위치가 어긋날 수 있습니다. Mesh Repair는 치수, 보어 중심, 직경, 간격을 로컬에서 점검하고 복사본에서 수리를 미리 본 뒤 저장된 STL을 재확인합니다.",
+  "features": [
+    "STL 형상, 보어 중심, 직경과 간격을 로컬에서 검사",
+    "원본 CAD 파일을 건드리지 않고 복사본에서 수리 미리보기",
+    "mesh_check, mesh_fix, mesh_compare, mesh_deliver 네 가지 도구 제공"
+  ],
+  "source_quote": "Catch CAD mistakes in the STL your agent actually exported.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

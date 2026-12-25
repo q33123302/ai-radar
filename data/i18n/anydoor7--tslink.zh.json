@@ -1,0 +1,19 @@
+{
+  "slug": "anydoor7-tslink",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.871Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "为本地开发服务器分配私有地址以便手机访问的 CLI 与 MCP",
+  "problem": "编码代理在电脑上启动开发服务器后，难以直接在手机浏览器查看效果。TSLink 为每个本地应用分配私有的 tailnet 地址，让手机在同一 Tailscale 网络下打开。",
+  "features": [
+    "提供 CLI 与 MCP 服务器，可为指定端口如 5173 生成私有 HTTPS 地址",
+    "依赖手机端 Tailscale 应用并登录同一 tailnet",
+    "支持分享、获取等待登录链接、完成后移除地址等子命令"
+  ],
+  "source_quote": "open-source CLI and MCP server that gives each app on your computer a private",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

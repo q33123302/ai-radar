@@ -1,0 +1,19 @@
+{
+  "slug": "fan-pier-labs-openrecord",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.858Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "连接 Epic 等电子健康记录系统的 MCP 服务器",
+  "problem": "Claude Desktop 与命令行客户端难以直接访问个人电子健康记录。该项目以 MCP 服务器和 MCPB 包形式提供健康记录（EHR/Epic）接入入口。",
+  "features": [
+    "面向 Claude Desktop 与 CLI 的 MCP 服务器（stdio 传输）",
+    "提供 MCPB 打包形式，关联 EHR 与 Epic 健康记录标签",
+    "支持命令行方式启动与配置"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": false,
+    "review": "manual_batch_pass"
+  }
+}

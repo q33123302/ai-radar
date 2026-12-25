@@ -1,0 +1,19 @@
+{
+  "slug": "coleam00-mcp-crawl4ai-rag",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:41.128Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b0eaeab50ae8d879f94517d83ffb4b06297d2fe0",
+  "one_liner": "Crawl4AI와 Supabase를 결합해 AI 에이전트에 웹 크롤링과 RAG 기능을 제공하는 MCP 서버.",
+  "problem": "AI 코딩 어시스턴트에는 웹사이트를 크롤링해 내용을 저장하고 다시 검색할 지속적 지식 기반이 없습니다. 이 서버는 Crawl4AI로 페이지를 수집해 Supabase 벡터 데이터베이스에 저장하고 검색 품질을 높이는 여러 RAG 전략을 제공합니다.",
+  "features": [
+    "스마트 URL 감지, 재귀 크롤링, 병렬 처리, 제목과 크기 기반 콘텐츠 분할을 지원합니다.",
+    "크롤링한 내용을 Supabase 벡터 데이터베이스에 저장하고 데이터 소스 필터링이 가능한 RAG 검색을 수행합니다.",
+    "컨텍스트 임베딩, 하이브리드 검색, 에이전트형 RAG, 재정렬, 지식 그래프를 선택적으로 활성화할 수 있습니다."
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

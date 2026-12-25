@@ -1,0 +1,19 @@
+{
+  "slug": "jcodesmore-ai-website-cloner-template",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.756Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "002e0439104f5a1cdf6529ff1f2e9fa76a31a6e9",
+  "one_liner": "1 コマンドで任意の Web サイトをきれいな Next.js アプリに再構築する AI エージェント用テンプレート。",
+  "problem": "既存サイトの移行や再現を手作業で行うと、素材やスタイル、操作の抽出に手間がかかります。このテンプレートは AI エージェントにルート対応、元ページの調査、実素材とフォントの取得、編集可能なコンポーネント実装、元サイトとの比較修正を行わせます。",
+  "features": [
+    "/clone-website スキルでルート対応、観察、構築、元サイトとローカルページの比較を順に実行します。",
+    "Next.js 16、React 19、厳格な TypeScript、shadcn/ui、Tailwind CSS v4 を採用しています。",
+    "Claude Code を推奨し、Codex CLI、OpenCode、Cursor にも対応。Node.js 24 以上が必要です。"
+  ],
+  "source_quote": "Give your AI coding agent a URL and watch it recreate the website as a clean Next.js app.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

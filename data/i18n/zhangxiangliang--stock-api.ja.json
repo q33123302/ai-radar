@@ -1,0 +1,19 @@
+{
+  "slug": "zhangxiangliang-stock-api",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.787Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3737bc306435f567f38185fb4fb7b014be260e6d",
+  "one_liner": "Node.js、ブラウザ、CLI、MCP から A 株、香港株、米国株、上場投資信託を調べる依存ゼロの株価ツール。",
+  "problem": "スクリプトや Web ページ、AI アシスタントから A 株、香港株、米国株の相場を取得するには複数のデータ源を個別接続する必要があります。stock-api は Tencent、Sina、Eastmoney のデータ源を内蔵し自動フォールバックで相場、K 線、検索、診断を統一的に提供します。",
+  "features": [
+    "既定の stocks.auto は tencent、sina、eastmoney の順にフォールバックし、単一データ源も指定できます。",
+    "Node.js/ブラウザ API、CLI コマンド、MCP ツール（get_stock、get_stocks、get_klines、search_stocks、inspect_stock）を提供します。",
+    "SH/SZ/HK/US プレフィックス付きの銘柄コードと TypeScript 型に対応し、実行時依存はありません。"
+  ],
+  "source_quote": "`stock-api` 是一个零运行时依赖的股票行情工具，支持 Node.js、浏览器、CLI 和 MCP。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

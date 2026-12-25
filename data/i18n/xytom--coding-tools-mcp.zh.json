@@ -1,0 +1,19 @@
+{
+  "slug": "xytom-coding-tools-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.806Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "32340dfb8f9f64683bc7fd7aefdc902d8a07d23d",
+  "one_liner": "让任意聊天或代理客户端安全操作代码仓库的 MCP 运行时",
+  "problem": "Claude Desktop 等聊天应用通常无法读取、修改或测试本地代码仓库。Coding Tools MCP 提供 18 个受工作区限制的工具，覆盖文件读写、结构化补丁、命令执行、交互会话与 git，并由权限模式把关。",
+  "features": [
+    "18 个工具覆盖文件读取与搜索、多文件补丁、命令执行、交互会话和 git 操作",
+    "限定单一工作区根目录，拦截绝对路径、.. 穿越与符号链接逃逸并按权限模式限制命令",
+    "支持 stdio 与 Streamable HTTP，远程访问内建 Bearer Token 与 OAuth 2.1"
+  ],
+  "source_quote": "Give any AI chat or agent a safe pair of hands on your codebase.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

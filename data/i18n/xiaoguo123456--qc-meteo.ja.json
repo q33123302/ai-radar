@@ -1,0 +1,19 @@
+{
+  "slug": "xiaoguo123456-qc-meteo",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.838Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "02301c37c031f4b55d950e7de4dfe878cf95d52a",
+  "one_liner": "中国都市の天気・リアルタイム警報・数値予報を提供する無料気象プラットフォーム",
+  "problem": "AI エージェントが中国各都市の天気、全国の気象警報、複数モデルの数値予報を扱うには、統一され接入しやすいデータ源が不足しています。晴川観象は無料の開放気象プラットフォームとして、依存ゼロの CLI、Agent Skill、7 ツールのリモート MCP を提供します。",
+  "features": [
+    "全国 3,577 の省・市・区県をカバーする天気、オフライン地理庫、7〜14 日予報、時間予報、生活指数",
+    "5 分ごとに中央気象台から全国の省・市・県 3 級のリアルタイム気象災害警報を同期し、本文と防災指針を返す",
+    "ECMWF IFS/AIFS、GFS、GRAPES の 4 モデル比較に加え、51 メンバーアンサンブルと 1940 年以降の ERA5 履歴に対応"
+  ],
+  "source_quote": "每 5 分钟同步中央气象台（`nmc.cn`）全国 1,100+ 条省/市/县三级实时预警（WMO SWIC CMA CAP 自动容灾兜底）",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

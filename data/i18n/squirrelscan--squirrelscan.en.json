@@ -1,0 +1,19 @@
+{
+  "slug": "squirrelscan-squirrelscan",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.824Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Website QA audit CLI and MCP server for coding agents",
+  "problem": "Website QA checks for SEO, accessibility, performance and security are scattered across tools that coding agents cannot easily consume. squirrelscan provides 380+ deterministic checks with agent-ready fix instructions through CLI, coding agents, cloud or MCP.",
+  "features": [
+    "380+ rules across 15 categories including SEO, accessibility, performance, security and agent experience",
+    "LLM-optimized findings with concrete fixes that coding agents can apply in an audit-fix-reaudit loop",
+    "Runs via CLI, hosted or local MCP server, API, and cloud browser rendering for JavaScript-heavy sites"
+  ],
+  "source_quote": "380+ checks across performance, security, accessibility, SEO, agent experience and 10 more categories, with exact fixes for your coding agent.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

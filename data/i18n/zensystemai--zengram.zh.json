@@ -1,0 +1,19 @@
+{
+  "slug": "zensystemai-zengram",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.864Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "为多智能体系统提供共享记忆的 MCP 服务器",
+  "problem": "多个 AI 代理各自维护上下文，会话结束后遗忘一切，彼此也无法学习对方发现。Zengram 用统一存储与标量检索，让不同机器和会话中的代理读写同一份记忆。",
+  "features": [
+    "类型化不可变记忆事件：事实 upsert、状态与决策各自有生命周期",
+    "单一 Postgres 加 pgvector HNSW 统一存储与全文检索",
+    "支持多路径搜索与多种代理适配器"
+  ],
+  "source_quote": "Shared memory for multi-agent AI systems.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

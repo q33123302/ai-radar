@@ -1,0 +1,19 @@
+{
+  "slug": "lymvista-deskdive",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.800Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "173de0e9689de7657608c01b4003bdc6574a4159",
+  "one_liner": "16 MB 原生 Rust 桌面代理，毫秒级截屏并支持 stdio MCP",
+  "problem": "桌面操作代理常以笨重的 Electron 应用分发，截屏慢且绑定单一模型。DeskDive 是单个 Rust 二进制程序，能在数毫秒内捕获桌面，并支持 DeepSeek、Gemini Live、Ollama 等任意模型。",
+  "features": [
+    "16.3 MB 原生 Rust 二进制，1080p 截屏低于 6 毫秒，点击约 10–15 毫秒",
+    "可接入 DeepSeek、Gemini Live、Ollama 或任何 OpenAI 兼容模型",
+    "提供 stdio MCP 服务，可供 Claude Code、Codex、Cursor、OpenCode 驱动桌面"
+  ],
+  "source_quote": "16.3 MB native Rust open-source alternative to OpenAI Skydive. Millisecond local clicks with any model.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

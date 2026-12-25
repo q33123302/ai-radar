@@ -1,0 +1,19 @@
+{
+  "slug": "0xbreadguy-dolly",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.867Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3bdf17df99e819869f63d203488e87b6f8612d17",
+  "one_liner": "アプリのスクリーンショットを 4K の 3D 製品映像に変えるローカル撮影スタジオ",
+  "problem": "平面のアプリ画像は奥行きや質感に欠け、製品紹介映像に向きません。Dolly は @2x/@4x の画面フレームや短い録画を仮想ディスプレイに載せ、実レンズ光学で被写界深度やサブピクセルまで描画します。",
+  "features": [
+    "RGBA16F HDR の 5 パスシェーダーでレンズボケ、RGB サブピクセル、ブルームを描画",
+    "単一ウィンドウ 60fps のスタジオでライブ合焦、キーフレーム編集、取り消し",
+    "stage.json とフレームを Git 管理し、ffmpeg で 4K 60fps 書き出し、MCP 操作も対応"
+  ],
+  "source_quote": "Turn flat screenshots of your app into close-up 3D product films.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

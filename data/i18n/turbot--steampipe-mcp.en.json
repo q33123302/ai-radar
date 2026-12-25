@@ -1,0 +1,19 @@
+{
+  "slug": "turbot-steampipe-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.883Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP server bridging AI assistants to Steampipe cloud infrastructure data",
+  "problem": "Cloud assets span many services, making natural-language analysis of infrastructure and spend difficult. Steampipe MCP connects AI assistants to Steampipe data for read-only exploration of AWS, Azure, GCP and 100+ services.",
+  "features": [
+    "Natural-language queries across AWS, Azure, GCP and 100+ cloud services",
+    "Security and compliance analysis, cost optimization, query development help",
+    "Works with local Steampipe installations or Turbot Pipes workspaces, read-only"
+  ],
+  "source_quote": "providing safe, read-only access to all your cloud and SaaS data.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -230,6 +230,21 @@ export function rankScore(p: Project): number {
 }
 
 /**
+ * 该语言的项目页最终是否允许被索引（页面 noindex 判定与 sitemap 共用同一套规则）。
+ *
+ * 2026-12-25 回到既定策略（止血）：
+ *   1. GSC 白名单（真实展现/点击）直接放行；
+ *   2. 只有真机实测 ok:true 且该语种有本地化文案的项目页才 index；
+ *      新实测但该语种文案还没生成前保持 noindex，文案补齐后自动转正；
+ *   3. 其余未实测项目页（含 tier A/B 齐全译文）一律 noindex + follow、移出 sitemap。
+ */
+export function isProjectIndexable(p: Project, lang: Lang): boolean {
+  if (isGscKeep(p.slug, lang)) return true;
+  if (!isProbed(p)) return false;
+  return localized(p.slug, lang) !== null;
+}
+
+/**
  * 薄页兜底：正文去重后不足阈值 → 不索引。
  *
  * 阈值按语种给，不按字符数一刀切：中文/日文/韩文一个汉字承载的信息量约等于
@@ -356,6 +371,7 @@ export function probedIndex(): Map<string, any> {
     if (!file.endsWith('.json') || file === 'linux-batch.json') continue;
     try {
       const j = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+      if (!j || Array.isArray(j) || typeof j !== 'object') continue;
       const key = (j.repo ?? file.replace(/\.json$/, '').replace('--', '/')).toLowerCase();
       map.set(key, j);
     } catch {}
@@ -368,16 +384,10 @@ export function probedIndex(): Map<string, any> {
 export function isProbed(p: Project): boolean {
   const idx = probedIndex();
   const key = p.repo.full_name.toLowerCase();
-  /**
-   * 必须和 probeOf 一样走 REPO_ALIAS。
-   *
-   * 仓库改过名的项目（getsentry/toolkit ← sentry-mcp）在 lab 里存的是旧包名，
-   * 只查 key 会让 isProbed 返回 false —— 结果 /p/ 页标 noindex、
-   * 不进 sitemap，明明实测过却当没测过。
-   */
-  if (idx.has(key)) return true;
   const alias = REPO_ALIAS[key];
-  return alias ? idx.has(alias) : false;
+  const hit = idx.get(key) ?? (alias ? idx.get(alias) : null);
+  // 只有 ok:true 才算「真机实测跑通」；失败记录（ok:false）不能当实测豁免薄页/noindex
+  return hit?.ok === true;
 }
 
 /**
@@ -406,6 +416,29 @@ export function probeOf(p: Project): any | null {
   const key = p.repo.full_name.toLowerCase();
   const alias = REPO_ALIAS[key];
   return idx.get(key) ?? (alias ? (idx.get(alias) ?? null) : null);
+}
+
+/**
+ * 项目页 lastmod：只取真实内容事件日期（入库 first_seen + 实测/复测日期），
+ * 不再用 radar 每天都会刷新的 last_seen，避免重新构建或每日抓取把大批页面
+ * 的 lastmod 刷成同一天。
+ */
+export function projectLastmod(p: Project): string | undefined {
+  const dates: string[] = [];
+  const add = (v: unknown) => {
+    const s = typeof v === 'string' ? v.slice(0, 10) : '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) dates.push(s);
+  };
+  add(p.first_seen);
+  const probe = probeOf(p);
+  if (probe?.ok === true) {
+    add(probe.first_probed_at);
+    add(probe.probed_at);
+    if (Array.isArray(probe.history)) {
+      for (const h of probe.history) if (h?.ok === true) add(h.probed_at);
+    }
+  }
+  return dates.length ? dates.sort().pop() : undefined;
 }
 
 export function byCategory(): Map<string, Project[]> {

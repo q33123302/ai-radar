@@ -1,0 +1,19 @@
+{
+  "slug": "tonyzedginidze-svgdiagram",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.835Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1ce7001f011d0849bba538d879d5c60308c043bc",
+  "one_liner": "从 JSON 本地渲染 1073 套出版级 SVG 图表的 MCP 工具",
+  "problem": "编程代理手写 SVG 布局或把 Mermaid 图做得像出版级插图都很吃力。svgdiagram 让代理从 1073 个模板中挑选并按 JSON 填内容，由确定性布局代码按真实字体度量在本地渲染内嵌字体的 SVG。",
+  "features": [
+    "内置 27 个类别共 1073 套模板，覆盖架构图、流程图、时间线、路线图、图表等",
+    "完全本地运行，无需联网或 API 密钥，按真实字体度量排版并内嵌 WOFF2 字体与图标",
+    "提供 stdio MCP 服务、CLI、Agent Skill 与 JS SDK，支持亮色、暗色与透明导出"
+  ],
+  "source_quote": "1,073 publication-grade SVG diagram templates your AI agent can render locally from JSON.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "loumalouomega-meshioplusplus",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.910Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "多言語バインディングとWebAssemblyを備えたメッシュファイルI/Oライブラリ。",
+  "problem": "有限要素解析や深層学習、GPU計算の工程で複数形式のメッシュデータを扱う際、多言語から共通の読み書き手段を提供する。",
+  "features": [
+    "C++で実装されたメッシュファイルの入出力",
+    "Python、C、Fortran、Julia、R、Octave/MATLAB、Rust、WebAssembly向けバインディング",
+    "TypeScriptビューアとBlender連携を同梱"
+  ],
+  "source_quote": "@meshioplusplus/wasm",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

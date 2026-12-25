@@ -1,0 +1,19 @@
+{
+  "slug": "erayendes-app-store-connect-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.861Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP server covering App Store Connect and StoreKit 2 Server APIs",
+  "problem": "Clicking through App Store Connect to handle reviews, builds and subscription pricing is slow. Heimdall builds on Apple's OpenAPI specification, exposing 790 tools across 14 profiles for AI assistants to act on your account.",
+  "features": [
+    "Covers the App Store Connect API and App Store Server API (StoreKit 2)",
+    "14 profiles, 51 sub-profiles and 790 tools generated from Apple's specs",
+    "Handles review summaries, stuck builds, subscription pricing and TestFlight groups"
+  ],
+  "source_quote": "Your whole App Store Connect account, in one app.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

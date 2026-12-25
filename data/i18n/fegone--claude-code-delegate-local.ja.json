@@ -1,0 +1,19 @@
+{
+  "slug": "fegone-claude-code-delegate-local",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.916Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Claude Codeからローカルモデルや他バックエンドへ作業を委任するMCP。",
+  "problem": "すべてをClaude Codeに任せると費用と時間がかかるため、オーケストレーターに留めて個別タスクをローカルモデルやクラウドAPI、Codex CLIなどへ送る。",
+  "features": [
+    "HTTPバックエンド経由でファイル操作や任意のシェル実行を行うMarkdownエージェント",
+    "独立エージェントの同期バッチ実行やCLIジョブのバックグラウンド監視",
+    "Bifrost・LiteLLMゲートウェイ、並列プール、フェイルオーバー、完了通知に対応"
+  ],
+  "source_quote": "Keep Claude Code as the orchestrator and send individual tasks to a local model, a cloud API, Codex CLI, Google Antigravity CLI, or a DeepSeek Harness launcher.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

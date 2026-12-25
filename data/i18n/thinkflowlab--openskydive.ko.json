@@ -1,0 +1,19 @@
+{
+  "slug": "thinkflowlab-openskydive",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.841Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0e439c6b58aea3fac0f07e370eb460b296e92b17",
+  "one_liner": "음성·텍스트·MCP로 데스크톱 앱을 조작하는 오픈소스 데스크톱 에이전트",
+  "problem": "컴퓨터 사용 에이전트는 폐쇄적이고 특정 벤더 모델에 묶이는 경우가 많습니다. openSkydive는 macOS, Windows, Linux용 무료 데스크톱 에이전트로 접근성 트리와 스크린샷을 읽고 Ollama, LM Studio 로컬 모델을 포함한 아무 모델로 앱을 클릭·입력합니다.",
+  "features": [
+    "단축키로 화면 상단 오버레이를 띄워 음성이나 텍스트로 작업 지시, Esc 두 번으로 중지",
+    "openJiuwen DeepAgent와 네이티브 computer-use 드라이버 기반 자체 v2 에이전트 내장",
+    "Ollama·LM Studio 로컬 모델을 포함한 모든 모델 지원, Claude Code·Codex·Cursor에서 MCP로 구동 가능"
+  ],
+  "source_quote": "openSkydive is a free desktop agent for macOS, Windows and Linux.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

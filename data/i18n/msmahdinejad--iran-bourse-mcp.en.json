@@ -1,0 +1,19 @@
+{
+  "slug": "msmahdinejad-iran-bourse-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.856Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "7f2b330b65d6dc0655d00fca7df11b0dba70d614",
+  "one_liner": "Read-only MCP server serving Tehran Stock Exchange and Codal data to AI agents",
+  "problem": "An agent browsing Iran's market hits empty page shells and cryptic JSON fields from TSETMC. This server returns clean, explicit-unit structured data with a stock screener filter language, and cannot place orders.",
+  "features": [
+    "Quotes, order book and queues, tick trades, real-vs-legal money flow",
+    "Options and futures, index history, funds, major shareholders and filings",
+    "Stock screener with its own filter language; informational and order-free"
+  ],
+  "source_quote": "Units are explicit, derived numbers are labelled, and nothing can place an order.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

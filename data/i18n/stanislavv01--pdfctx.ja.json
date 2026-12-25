@@ -1,0 +1,19 @@
+{
+  "slug": "stanislavv01-pdfctx",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.820Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "d2c01c81286e66f762579afb6f3a3777681156c4",
+  "one_liner": "PDF や Office 文書を章ツリー化しエージェントに検索提供するローカル MCP サーバー",
+  "problem": "長い PDF や決算資料を扱うエージェントは、高価な LLM 索引なしで証拠ページを素早く見つける必要があります。pdfctx はページと境界ボックス付きの章ツリーを構築し、ナビゲーション、検索、引用、コンテキスト梱包のツールを提供します。",
+  "features": [
+    "PDF、Word、PowerPoint、HTML、Markdown をページ・境界ボックス付きの段落と表の章ツリーに変換",
+    "ローカル MCP サーバーで約 50 ms の検索を実現し、索引時にモデル呼び出し不要",
+    "ナビゲーション、検索、引用、コンテキスト梱包のツールと罫線なし SEC 形式表の行単位読み取り"
+  ],
+  "source_quote": "Document retrieval for AI agents: PDF, Word, PowerPoint, HTML and Markdown.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

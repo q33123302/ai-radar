@@ -1,0 +1,19 @@
+{
+  "slug": "seunggabi-agent-kakao",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.897Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "让 AI 代理用命令行与 MCP 协议操作 KakaoTalk 桌面应用的智能工具。",
+  "problem": "用户常错过 KakaoTalk 里的对话；该工具把桌面端 KakaoTalk 接入 Claude Code、Codex、Cursor，便于读取未读房间并准备回复。",
+  "features": [
+    "通过 unread、read、search 等命令读取和搜索消息，可不打开房间",
+    "支持按房间只读、允许列表、安全模式与更严格的默认权限",
+    "提供 doctor 命令检查配置和读取权限是否正确"
+  ],
+  "source_quote": "agent-kakao는 Windows와 macOS의 카카오톡 앱을 조작하는 CLI이자 MCP 서버입니다.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

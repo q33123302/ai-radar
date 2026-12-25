@@ -1,0 +1,19 @@
+{
+  "slug": "oraios-serena",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:41.118Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3370ac7db89c5d89599f869335056e35210058a1",
+  "one_liner": "面向编程代理的 MCP 工具集，在符号层面提供语义检索、编辑、重构与调试能力。",
+  "problem": "编程代理依赖行号或简单文本搜索来修改代码，在大型复杂代码库中容易出错且低效。Serena 通过 MCP 提供类似 IDE 的符号级工具，支持跨文件重命名、引用查找和重构，让代理更准确、高效地工作。",
+  "features": [
+    "通过模型上下文协议（MCP）接入任意客户端或 LLM，提供符号级语义代码检索与编辑工具。",
+    "代理优先的工具设计，抽象层级高于行号与基础文本搜索。",
+    "v2 引入基于 REPL 的代理接口，并适配 Claude Code、Cursor、VS Code、JetBrains 等多种客户端。"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

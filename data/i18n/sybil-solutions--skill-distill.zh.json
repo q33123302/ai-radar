@@ -1,0 +1,19 @@
+{
+  "slug": "sybil-solutions-skill-distill",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.796Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ddbb26f97ce1fd1ea1e3a5af40a4751530b0a60b",
+  "one_liner": "把前沿模型的优质会话蒸馏为开源模型可复用的技能",
+  "problem": "前沿模型完成得好的任务，换用开源模型或其他代理框架时往往复现失败。skill-distill 让教师会话编写并迭代技能，在 tmux 中反复测试学生模型，直到其产出与参考结果一致。",
+  "features": [
+    "教师循环读取 Claude Code 或 Codex 会话，为目标学生模型与框架编写技能",
+    "在 tmux 中以干净初始状态运行学生模型，并与参考产出逐项对比",
+    "定位首个出错点并修订技能，每个版本跑三次试验，最终由人工确认验收"
+  ],
+  "source_quote": "A frontier model did a task well. Can an open-weight model do the same task, given the right instructions?",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

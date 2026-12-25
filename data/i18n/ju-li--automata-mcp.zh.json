@@ -1,0 +1,19 @@
+{
+  "slug": "ju-li-automata-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.886Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "为 WhatsApp、Telegram、PostgreSQL 与邮箱提供访问控制的 MCP 层",
+  "problem": "许多 MCP 服务器一旦接入就把账号可达的全部数据暴露给 AI。Automata 为每个连接签发独立令牌，默认只读并按聊天、数据表、文件夹和工具细粒度受限，可过期、轮换或撤销。",
+  "features": [
+    "PostgreSQL 令牌按表白名单校验查询计划，默认只读",
+    "WhatsApp 与 Telegram 令牌可按单个聊天范围限制",
+    "支持托管版或自托管，MIT 许可"
+  ],
+  "source_quote": "Automata is a free, open-source MCP access control layer for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

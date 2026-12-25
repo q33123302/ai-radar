@@ -1,0 +1,19 @@
+{
+  "slug": "minglink-dsh-infinite-gen-5",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.767Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "5cb276ee562702755d35537d87cf4d253b97abac",
+  "one_liner": "面向 DeepSeek Harness、Claude Code、Antigravity 与 Codex 的全自动 AI 开源逆向工程工作台与 MCP 服务器。",
+  "problem": "逆向分析常需在静态反编译、动态调试、仿真脱壳与流量分析工具间来回切换。IG5 把 Ghidra、内置 xdec、无头 x64dbg、Unicorn 仿真与容器解包整合进统一 MCP 工作流，提供 44 个分析工具与可视化工作台。",
+  "features": [
+    "整合 Ghidra 静态分析、内置 xdec、无头 x64dbg 动调与 Unicorn 仿真脱壳，并支持 PyInstaller/ASAR 解包。",
+    "通过同一套 Stdio MCP 服务适配 DeepSeek Harness、Claude Code、Antigravity、Codex 及通用 MCP 客户端。",
+    "提供 Windows x64 自包含安装包共享同一运行时，不需要商业 IDA。"
+  ],
+  "source_quote": "Infinite Gen 5 (IG5, v1.6.3) is a full-auto, multi-host open-source reverse-engineering workbench & MCP platform supporting",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

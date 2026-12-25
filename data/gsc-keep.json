@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18",
-  "note": "GSC 有真实点击/展示的 /p/<slug>/ 页面晋升白名单（数据层规则）：GSC 逐页效果数据出现展示/点击 → 该语种页恢复 index，并进对应语种 sitemap 与 hreflang 组；其余未实测页仍 noindex。由 src/lib/gsc-keep.ts 读取，勿在代码里硬编码 slug。/for/* 等聚合页本就四语 index，无需登记。",
+  "updated_at": "2026-12-25",
+  "note": "GSC 有真实点击/展示的 /p/<slug>/ 页面晋升白名单（数据层规则）：GSC 逐页效果数据出现展示/点击 → 该语种页恢复 index，并进对应语种 sitemap 与 hreflang 组；其余未实测页仍 noindex。由 src/lib/gsc-keep.ts 读取，勿在代码里硬编码 slug。/for/* 等聚合页本就四语 index，无需登记。2026-12-25：按近3个月 GSC 逐页数据补充 clicks>0 或 impressions>=4 的页面；1-3 次展示长尾不保留。",
   "project": [
     {
       "slug": "asobeast--asobeast",
@@ -70,6 +70,195 @@
       "clicks": 0,
       "window": "2026-11-25~2026-12-12",
       "evidence": "GSC 逐页数据展示 9（用户 2026-12-18 提供）"
+    },
+    {
+      "slug": "harshnexx--tokenms",
+      "lang": "zh",
+      "path": "/p/harshnexx--tokenms/",
+      "impressions": 6,
+      "clicks": 1,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 6 / 点击 1（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "pickausernaame--pasternak",
+      "lang": "en",
+      "path": "/en/p/pickausernaame--pasternak/",
+      "impressions": 4,
+      "clicks": 1,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 4 / 点击 1（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "clickhouse--loom",
+      "lang": "en",
+      "path": "/en/p/clickhouse--loom/",
+      "impressions": 4,
+      "clicks": 1,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 4 / 点击 1（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "timoncool--art-studio",
+      "lang": "zh",
+      "path": "/p/timoncool--art-studio/",
+      "impressions": 2,
+      "clicks": 1,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 2 / 点击 1（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "dollarkillerx--nexadesk",
+      "lang": "zh",
+      "path": "/p/dollarkillerx--nexadesk/",
+      "impressions": 2,
+      "clicks": 1,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 2 / 点击 1（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "tobocop2--lilbee",
+      "lang": "en",
+      "path": "/en/p/tobocop2--lilbee/",
+      "impressions": 1,
+      "clicks": 1,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 1 / 点击 1（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "dagucloud--dagu",
+      "lang": "ja",
+      "path": "/ja/p/dagucloud--dagu/",
+      "impressions": 8,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 8（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "ffroliva--gflow-cli",
+      "lang": "ja",
+      "path": "/ja/p/ffroliva--gflow-cli/",
+      "impressions": 8,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 8（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "tiwe0--runidbg",
+      "lang": "en",
+      "path": "/en/p/tiwe0--runidbg/",
+      "impressions": 7,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 7（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "heymrun--heym",
+      "lang": "zh",
+      "path": "/p/heymrun--heym/",
+      "impressions": 6,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 6（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "ffroliva--gflow-cli",
+      "lang": "ko",
+      "path": "/ko/p/ffroliva--gflow-cli/",
+      "impressions": 6,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 6（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "ethanplusai--designtaste",
+      "lang": "en",
+      "path": "/en/p/ethanplusai--designtaste/",
+      "impressions": 6,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 6（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "maneek21--deft",
+      "lang": "en",
+      "path": "/en/p/maneek21--deft/",
+      "impressions": 5,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 5（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "subclip-app--community-video-editing-skills",
+      "lang": "en",
+      "path": "/en/p/subclip-app--community-video-editing-skills/",
+      "impressions": 5,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 5（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "diygod--pinky",
+      "lang": "zh",
+      "path": "/p/diygod--pinky/",
+      "impressions": 5,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 5（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "speicherstadt--abgeholt",
+      "lang": "en",
+      "path": "/en/p/speicherstadt--abgeholt/",
+      "impressions": 4,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 4（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "euzohn--zfundpilot",
+      "lang": "zh",
+      "path": "/p/euzohn--zfundpilot/",
+      "impressions": 4,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 4（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "ghost1412--shortsflow",
+      "lang": "en",
+      "path": "/en/p/ghost1412--shortsflow/",
+      "impressions": 4,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 4（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "nvidia--elements",
+      "lang": "en",
+      "path": "/en/p/nvidia--elements/",
+      "impressions": 4,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 4（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "everyinfra--everyinfra-agent-plugins",
+      "lang": "en",
+      "path": "/en/p/everyinfra--everyinfra-agent-plugins/",
+      "impressions": 4,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 4（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "ffroliva--gflow-cli",
+      "lang": "en",
+      "path": "/en/p/ffroliva--gflow-cli/",
+      "impressions": 4,
+      "clicks": 0,
+      "window": "GSC 近3个月（截至 2026-12-25）",
+      "evidence": "GSC 逐页数据展示 4（3 个月，2026-12-25 拉取）"
     }
   ]
 }

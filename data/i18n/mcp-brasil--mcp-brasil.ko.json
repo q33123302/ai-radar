@@ -1,0 +1,19 @@
+{
+  "slug": "mcp-brasil-mcp-brasil",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.791Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "fef9cbca0d5ee2fc35f82d341a3a84d5d0e6af0e",
+  "one_liner": "브라질 공공 데이터 API 69개 기능과 522개 도구를 묶은 MCP 서버",
+  "problem": "브라질 정부·공공 데이터를 쓰려면 여러 API와 대용량 데이터셋을 각각 연동해야 합니다. mcp-brasil은 경제, 입법, 선거, 보건, 환경 등 69개 기능을 AI 에이전트에 연결하며 로컬 DuckDB SQL 조회도 지원합니다.",
+  "features": [
+    "브라질 공공 API 전반에 522개 도구, 126개 리소스, 97개 프롬프트 제공",
+    "TSE, ANP, INEP 등 대용량 데이터셋을 로컬 DuckDB로 내려받아 SQL로 조회",
+    "기본 BM25 도구 검색에 더해 Anthropic 기반 쿼리 계획과 병렬 배치 실행 선택 가능"
+  ],
+  "source_quote": "O mcp-brasil liga agentes de IA (Claude, GPT, Copilot e outros clientes MCP) a APIs e bases do governo brasileiro",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "minglink-dsh-infinite-gen-5",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.767Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "5cb276ee562702755d35537d87cf4d253b97abac",
+  "one_liner": "DeepSeek Harness、Claude Code、Antigravity、Codex 向けの全自動オープンソース逆解析ワークベンチ兼 MCP サーバー。",
+  "problem": "リバースエンジニアリングでは静的逆コンパイル、動的デバッグ、エミュレーションによるアンパック、通信解析のツールを行き来します。IG5 は Ghidra、内蔵 xdec、ヘッドレス x64dbg、Unicorn エミュレーション、コンテナ展開を 1 つの MCP ワークフローにまとめ、44 ツールと可視化ワークベンチを提供します。",
+  "features": [
+    "Ghidra の静的解析、内蔵 xdec、ヘッドレス x64dbg デバッグ、Unicorn エミュレーションによるアンパック、PyInstaller/ASAR 展開を統合します。",
+    "1 つの Stdio MCP サーバーで DeepSeek Harness、Claude Code、Google Antigravity、Codex、汎用 MCP クライアントに対応します。",
+    "Windows x64 向け自己完結インストーラに共通ランタイムを同梱し、商用 IDA を必要としません。"
+  ],
+  "source_quote": "Infinite Gen 5 (IG5, v1.6.3) is a full-auto, multi-host open-source reverse-engineering workbench & MCP platform supporting",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

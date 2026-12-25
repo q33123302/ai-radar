@@ -1,0 +1,19 @@
+{
+  "slug": "loumalouomega-meshioplusplus",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.909Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "提供多语言绑定与 WebAssembly 包的网格文件读写库 meshio++。",
+  "problem": "有限元、深度学习与 GPU 计算流程需要在多种网格文件格式和语言之间流转；meshioplusplus 提供统一的网格文件读写工具与转换支持。",
+  "features": [
+    "以 C++ 实现网格文件读写核心",
+    "提供 Python、C、Fortran、Julia、R、Octave/MATLAB、Rust 与 WebAssembly 接口",
+    "附带 TypeScript 查看器与 Blender 集成"
+  ],
+  "source_quote": "@meshioplusplus/wasm",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "nickclyde-duckduckgo-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.794Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "81df4b6bbd69cd33851917384bf63f1b985f9de6",
+  "one_liner": "DuckDuckGo 검색과 웹 문서 본문 추출을 AI에 붙이는 MCP 서버",
+  "problem": "AI 도우미는 실시간 웹 검색과 읽기 쉬운 본문이 필요하지만 컨텍스트 소모와 속도 제한이 문제입니다. 이 MCP 서버는 DuckDuckGo 검색과 페이지 수집·파싱을 수행하고 LLM에 맞춘 출력과 내장 속도 제한을 제공합니다.",
+  "features": [
+    "SafeSearch, 지역, 속도 제한을 설정할 수 있는 DuckDuckGo 웹 검색",
+    "text, main, markdown 추출과 메모리 캐시를 지원하는 페이지 수집·파싱",
+    "긴 결과 URL을 짧은 ref:// 토큰으로 바꿔 컨텍스트 절약"
+  ],
+  "source_quote": "A Model Context Protocol (MCP) server that provides web search capabilities through DuckDuckGo, with additional features for content fetching and parsing.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

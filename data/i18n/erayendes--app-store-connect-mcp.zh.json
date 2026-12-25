@@ -1,0 +1,19 @@
+{
+  "slug": "erayendes-app-store-connect-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.861Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "覆盖 App Store Connect 与 StoreKit 2 接口的 MCP 服务器",
+  "problem": "在 App Store Connect 后台逐项点击处理评论、构建与订阅定价效率低下。Heimdall 基于苹果官方 OpenAPI 规范，将大量操作封装为可分档使用的 MCP 工具供 AI 调用。",
+  "features": [
+    "涵盖 App Store Connect API 与 App Store Server API（StoreKit 2）",
+    "提供 14 个配置档、51 个子档与 790 个工具",
+    "可总结评论、查看卡住的构建、批量调整订阅价格与分组"
+  ],
+  "source_quote": "Your whole App Store Connect account, in one app.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

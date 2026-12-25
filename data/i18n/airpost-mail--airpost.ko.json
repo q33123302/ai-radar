@@ -1,0 +1,19 @@
+{
+  "slug": "airpost-mail-airpost",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.925Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "dec1062d6331dca60da209667f4dc8035eebcad5",
+  "one_liner": "Rust 동기화 엔진과 CLI, MCP 서버를 갖춘 데스크톱 메일 클라이언트.",
+  "problem": "자체 클라우드 계정을 요구하는 메일 클라이언트가 많은 가운데, Mailspring을 기반으로 Rust 엔진을 새로 써 Gmail과 Microsoft 365, IMAP을 직접 동기화하고 CLI와 AI 에이전트에도 개방한다.",
+  "features": [
+    "Gmail, Microsoft 365, Outlook.com, 임의 IMAP/SMTP 지원",
+    "airpost-engine이 데스크톱, CLI, MCP 서버, 게이트웨이에 동시 제공",
+    "airpost-mcp의 3단계 접근 권한, 계정별 제한, 감사 로그"
+  ],
+  "source_quote": "Airpost is a desktop email client for macOS and Linux, forked from Mailspring, with its sync engine rewritten in Rust.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

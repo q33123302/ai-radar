@@ -1,0 +1,19 @@
+{
+  "slug": "qwinkletee-fastsh",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.833Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "06155ef02a301a6153e93291446cf99af0bdf155",
+  "one_liner": "为 Windows 上的 AI 代理加速命令执行的独立 Rust 工具与 MCP 服务",
+  "problem": "Windows 上的 AI 编程代理往往很慢：每条命令都要启动新 shell，且后台子进程占用管道会让输出等待 25–60 秒。fastsh 以常驻的单个 Rust 程序接收命令，立即返回输出并在 150 毫秒后关闭泄漏句柄。",
+  "features": [
+    "内置 rg、fd、awk、jq、sed、fetch 等 50 多个命令，配合 64 MB 内存缓存无需启动子进程",
+    "支持 run_batch 单次调用并行执行 10–15 条独立命令",
+    "smart_digest 将长网页压缩为 8.8 KB 以内的结构摘要，并提供 stdio MCP 服务"
+  ],
+  "source_quote": "Run AI coding agents on Windows at Linux speed — in one standalone `.exe`.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "iliaal-whetstone",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.885Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "让 AI 编码代理遵循工程纪律的 Claude Code 插件",
+  "problem": "AI 编码代理常跳过规划、未验证就宣称完成、只修补症状而忽略根因。Whetstone 通过自动激活的技能与工作流命令，让代理先规划、先验证、先查根因再合并。",
+  "features": [
+    "规划后再编码，验证通过后再声明完成，修复前先定位根因",
+    "技能按文件类型与任务信号自动激活，无需手动开关",
+    "内置面向 PHP、Python、TypeScript、React 与基础设施的技能与提炼器"
+  ],
+  "source_quote": "A Claude Code plugin that makes AI coding agents follow engineering discipline.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

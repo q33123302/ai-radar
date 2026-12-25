@@ -1,0 +1,19 @@
+{
+  "slug": "maobao-ai-banana3-25d-parallax",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.805Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ba27c676986e221510bc5f7780bb5c6ddf041adf",
+  "one_liner": "단일 정지 이미지를 Nano Banana 3로 60fps 2.5D 패럴랙스 영상으로 변환",
+  "problem": "정적 일러스트와 콘셉트 아트는 깊이와 움직임이 없어 전환이나 숏폼 영상에 쓰기 어렵습니다. 이 스킬은 Nano Banana 3로 이미지를 네이티브 RGBA 레이어로 분해하고 원본 픽셀을 되입혀 60fps 2.5D 패럴랙스 영상을 렌더링합니다.",
+  "features": [
+    "Nano Banana 3로 화면 구조에 따라 3~6개 RGBA 레이어로 분해, 최대 3개 동시 실행",
+    "레이어 자동 정렬과 원본 픽셀 재합성, SSIM·PSNR·MAE 리포트와 차이 히트맵 생성",
+    "OpenCV와 FFmpeg로 60fps MP4 렌더링, 6가지 카메라 프리셋 내장"
+  ],
+  "source_quote": "Turn ONE flat image into a 60fps multi-plane 2.5D parallax reel with Nano Banana 3 native RGBA decomposition",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

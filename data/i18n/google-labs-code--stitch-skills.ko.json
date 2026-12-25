@@ -1,0 +1,19 @@
+{
+  "slug": "google-labs-code-stitch-skills",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:41.124Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "95ff2de416966107e224272a179deb689a60b51e",
+  "one_liner": "Google Stitch MCP 서버와 개방형 Agent Skills 표준에 맞춘 스킬 및 플러그인 모음.",
+  "problem": "코딩 에이전트마다 설정과 스킬 형식이 달라 Google Stitch 연결을 반복하기 번거롭습니다. 이 저장소는 개방형 표준 스킬과 플러그인을 제공하고 주요 에이전트에서 Stitch MCP 서버로 연결하는 방법을 안내합니다.",
+  "features": [
+    "Google Stitch와 Stitch MCP 서버용 스킬 및 플러그인으로 Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, OpenCode를 지원합니다.",
+    "Stitch API 키 또는 OAuth/Google Cloud 인증이 필요하며 https://stitch.googleapis.com/mcp에 연결합니다.",
+    "클라이언트별 MCP 설정 조각과 모든 스킬을 설치하는 에이전트 프롬프트를 제공합니다."
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

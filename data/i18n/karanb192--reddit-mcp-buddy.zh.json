@@ -1,0 +1,19 @@
+{
+  "slug": "karanb192-reddit-mcp-buddy",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.814Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "浏览 Reddit 帖子、评论与社区动态的 MCP 服务",
+  "problem": "AI 助手无法原生浏览 Reddit，除非自行抓取或编写 API 代码。Reddit MCP Buddy 通过 Reddit 官方 API 让其搜索帖子、阅读评论串、查找子版块和查看用户动态，发帖评论默认需主动开启。",
+  "features": [
+    "通过 Reddit 官方 API 搜索帖子、读取评论串、查找子版块与查看用户活动",
+    "发帖和评论为可选开启，并提供设置项与 NSFW 内容控制",
+    "以 Claude Desktop 扩展与 npm 包形式分发，需已获批的 Reddit API 凭据"
+  ],
+  "source_quote": "server that lets an AI assistant browse Reddit, search posts, read comment threads, find subreddits, and look at a user's activity through Reddit's own API.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

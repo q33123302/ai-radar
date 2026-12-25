@@ -1,0 +1,19 @@
+{
+  "slug": "cathrynlavery-diagram-design",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.754Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "f6d9aaa8f5559174a909a07f8f3f22d146507d16",
+  "one_liner": "把图表绘成单个自包含 HTML + SVG 文件的编辑风格设计 Agent 技能，支持 54 种图表。",
+  "problem": "很多代理生成的图表千篇一律、依赖模板且缺少品牌感。diagram-design 用编辑级设计输出单文件 HTML + SVG 图表，可匹配站点品牌字体与配色，也支持导入现有格式。",
+  "features": [
+    "支持 54 种图表类型，直接生成可用双击打开的单个 .html 文件。",
+    "不依赖阴影效果与 Mermaid 模板，可导入 draw.io、Mermaid、Excalidraw 或 PlantUML，并导出 PNG/SVG。",
+    "可接入站点拉取配色与字体，让后续图表符合品牌；兼容 Cursor、Claude Code、Codex、Copilot 等多种宿主。"
+  ],
+  "source_quote": "An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

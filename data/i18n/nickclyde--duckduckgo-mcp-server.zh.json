@@ -1,0 +1,19 @@
+{
+  "slug": "nickclyde-duckduckgo-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.793Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "81df4b6bbd69cd33851917384bf63f1b985f9de6",
+  "one_liner": "为 AI 助手接入 DuckDuckGo 搜索与网页正文抓取的 MCP 服务",
+  "problem": "AI 助手需要实时联网搜索与可读的网页内容，但容易耗尽上下文或触发限流。该 MCP 服务通过 DuckDuckGo 搜索、抓取并解析网页，以适合大模型的格式返回结果并内置限流保护。",
+  "features": [
+    "DuckDuckGo 网页搜索，可配置 SafeSearch、地区与限流策略",
+    "抓取并解析网页正文，支持 text、main、markdown 提取与内存缓存",
+    "用短 ref:// 令牌替代过长结果 URL，节省上下文并便于继续抓取"
+  ],
+  "source_quote": "A Model Context Protocol (MCP) server that provides web search capabilities through DuckDuckGo, with additional features for content fetching and parsing.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

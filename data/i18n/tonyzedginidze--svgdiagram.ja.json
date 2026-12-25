@@ -1,0 +1,19 @@
+{
+  "slug": "tonyzedginidze-svgdiagram",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.836Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1ce7001f011d0849bba538d879d5c60308c043bc",
+  "one_liner": "JSON から出版品質の SVG 図をローカル描画する 1,073 テンプレートの MCP ツール",
+  "problem": "コーディングエージェントは SVG を手でレイアウトしたり、Mermaid 図を出版レベルに見せたりするのが苦手です。svgdiagram は 1,073 のテンプレートから選んで JSON を渡すだけで、決定的なレイアウトコードが実フォントの寸法を測り、フォント埋め込み SVG をローカル描画します。",
+  "features": [
+    "アーキテクチャ図、フローチャート、タイムライン、チャートなど 27 カテゴリ・1,073 テンプレート",
+    "Node.js や Bun で完全ローカル実行、実フォント寸法に基づく決定的レイアウトとフォント・アイコン同梱",
+    "stdio MCP サーバー、CLI、Agent Skill、JS SDK として利用可能で、ライト・ダーク・透過の書き出しに対応"
+  ],
+  "source_quote": "1,073 publication-grade SVG diagram templates your AI agent can render locally from JSON.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

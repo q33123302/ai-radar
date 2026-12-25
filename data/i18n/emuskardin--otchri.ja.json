@@ -1,0 +1,19 @@
+{
+  "slug": "emuskardin-otchri",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.944Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "ブラックボックスシステムの状態機械を能動学習するMCPサーバー。",
+  "problem": "Web APIやプロトコル、CLIの実際の状態遷移は未文書化なことが多く、エージェントが書いた抽象化をもとにMealy機械を学習し、破綻箇所を根拠付きで示す。",
+  "features": [
+    "エージェントが書くアダプタとマッパーをワーカーで実行",
+    "AALpyによる学習と根拠に基づく細分化、クエリキャッシュ",
+    "安全性検査、差分テスト、実システムでの再生"
+  ],
+  "source_quote": "Otchri: let the AI agent learn the state machine of any stateful system.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

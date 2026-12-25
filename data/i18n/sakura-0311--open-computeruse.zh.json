@@ -1,0 +1,19 @@
+{
+  "slug": "sakura-0311-open-computeruse",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.883Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ede617c6704d88ca6ff8e7a57cf4b2b113876b32",
+  "one_liner": "通过单一 MCP 端点让 Gemini 操控 Windows 桌面的自动化工具",
+  "problem": "在 Windows 上实现桌面自动化往往需要拼接多种脚本与接口。open-computeruse 让 Gemini 通过一个 MCP 端点完成文件导航、应用控制、界面交互与 QA 测试，并提供安全的日常模式与本地门控的完全访问模式。",
+  "features": [
+    "通过单一 MCP 端点执行文件导航、应用控制、界面交互与自动化测试",
+    "提供安全日常模式与本地门控的 Full Access 模式",
+    "发布 Windows x64 多语言包，另有 macOS Beta 版，并提供 PyPI CLI --stdio"
+  ],
+  "source_quote": "Let Gemini operate your Windows desktop — file navigation, app control, UI interaction and QA testing, through one MCP endpoint.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

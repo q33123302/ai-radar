@@ -1,0 +1,19 @@
+{
+  "slug": "zensystemai-zengram",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.864Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Shared memory MCP server for multi-agent AI systems backed by Postgres",
+  "problem": "Multiple AI agents each keep separate context, forget between sessions and never learn what another discovered. Zengram gives them one memory system with typed events, unified Postgres/pgvector storage and multi-path search.",
+  "features": [
+    "Typed immutable events: facts upsert by key, statuses and decisions have their own lifecycle",
+    "Single Postgres database with pgvector HNSW plus structured and full-text search",
+    "Multi-path semantic and structured search across machines via adapters"
+  ],
+  "source_quote": "Shared memory for multi-agent AI systems.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

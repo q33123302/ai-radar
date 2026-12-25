@@ -1,0 +1,19 @@
+{
+  "slug": "swarmcns-swarmcns",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.843Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Git ファイルだけで AI コーディングエージェントを連携させる共有ハブ",
+  "problem": "チャットや IDE、デバイスに分散した AI エージェントは共有メモリや協調手段を持てません。SwarmCNS はプレーンな Git ファイルでそれらを接続し、クラウドサーバーやデータベース、必須 API キーを不要にします。",
+  "features": [
+    "プレーンな Git ファイルによるツール・デバイス間の共有メモリとリアルタイム調整",
+    "ゼロコストの安全ガードレールと任意の Autopilot オーケストレーション",
+    "ファイルスコープのロックやカンバン管理を備えたローカルダッシュボード"
+  ],
+  "source_quote": "connects the AI agents and coding tools you already pay for across chats, IDEs, devices, and teams using plain Git files",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

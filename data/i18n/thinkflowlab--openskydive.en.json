@@ -1,0 +1,19 @@
+{
+  "slug": "thinkflowlab-openskydive",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.840Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0e439c6b58aea3fac0f07e370eb460b296e92b17",
+  "one_liner": "Open-source desktop agent controlling your apps by voice, text or MCP",
+  "problem": "Computer-use agents are often closed and tied to a specific vendor model. openSkydive is a free desktop agent for macOS, Windows and Linux that reads accessibility trees and screenshots to click and type through your apps using any model, including local ones via Ollama or LM Studio.",
+  "features": [
+    "Small overlay activated by hotkey to say or type a task that the agent performs across your apps",
+    "Uses its own v2 agent built on openJiuwen DeepAgent and native computer-use drivers",
+    "Works with any model including local Ollama or LM Studio, and can be driven by Claude Code, Codex, Cursor via MCP"
+  ],
+  "source_quote": "openSkydive is a free desktop agent for macOS, Windows and Linux.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

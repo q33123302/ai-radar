@@ -1,0 +1,19 @@
+{
+  "slug": "qdrant-mcp-server-qdrant",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.794Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "2abc77c1df4e70f0f910df2efc547bb6ad2ca657",
+  "one_liner": "以 Qdrant 向量库为 LLM 提供语义记忆的官方 MCP 服务",
+  "problem": "大模型应用需要在单次对话之外持久保存并检索相关信息。Qdrant 官方 MCP 服务提供存储与查找工具，借助向量嵌入在 Qdrant 向量库中保存和召回记忆。",
+  "features": [
+    "提供 qdrant-store 与 qdrant-find 工具，支持附带元数据保存和检索信息",
+    "可连接远程 Qdrant（URL 与 API Key）或使用本地数据库路径",
+    "基于 fastembed 生成向量，可配置默认集合名与嵌入模型"
+  ],
+  "source_quote": "An official Model Context Protocol server for keeping and retrieving memories in the Qdrant vector search engine.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

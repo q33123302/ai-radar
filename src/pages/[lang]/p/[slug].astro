@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import ProjectView from '../../../components/ProjectView.astro';
 import { ui, langPrefix, LANGS, type Lang } from '../../../i18n/site';
-import { projects, projectBySlug, localized, indexable, thinContent, dailyDates , allProjects, probeOf , isProbed } from '../../../lib/registry';
+import { projects, projectBySlug, localized, indexable, thinContent, dailyDates , allProjects, probeOf , isProbed, isProjectIndexable } from '../../../lib/registry';
 import { isRedirectedAlias } from '../../../lib/urls';
 import { projectSeo } from '../../../lib/seo';
 import { isGscKeep } from '../../../lib/gsc-keep';
@@ -25,7 +25,7 @@ const site = 'https://ai.dengwolai.com';
  * 而且 hreflang 只声明自己，四语互不成组。
  */
 // GSC 白名单：有真实展示/点击的页（数据 data/gsc-keep.json）不被 !isProbed 与 tier C 规则一刀切挡住
-const noindex = isRedirectedAlias(p.slug) || (!isGscKeep(p.slug, lang) && (!isProbed(p) || !indexable(p, lang)));
+const noindex = isRedirectedAlias(p.slug) || !isProjectIndexable(p, lang);
 const seo = projectSeo(p.repo.full_name, lang, probeOf(p), p.category);
 const title = `${seo.title} — ${t.siteName}`;
 const desc = seo.desc;
@@ -37,8 +37,8 @@ const desc = seo.desc;
  * 其余仍 noindex 的语言版本继续过滤，绝不把 alternate 指向 noindex 页。
  */
 const altLangs: Lang[] = noindex
-  ? [lang]
-  : LANGS.map((l) => l.code).filter((code) => isGscKeep(p.slug, code) || (isProbed(p) && indexable(p, code)));
+  ? []
+  : LANGS.map((l) => l.code).filter((code) => !isRedirectedAlias(p.slug) && isProjectIndexable(p, code));
 
 const pageUrl = `${site}${langPrefix(lang)}/p/${slug}/`;
 const jsonLd = [

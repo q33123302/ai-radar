@@ -1,0 +1,19 @@
+{
+  "slug": "juanfiguera-subsola",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.935Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b2ca58ac7b99b962bef7867e1db1fb3ed87cfd30",
+  "one_liner": "米国10都市の地下埋設物を3D表示する地図とMCPサーバー。",
+  "problem": "工事前に道路下の管路や過去の掘削許可を調べるのは手間がかかるため、公開データを集め、住所検索可能な3D地下街路図とAI向けサーバーを提供する。",
+  "features": [
+    "米国10都市で住所から管路を想定深度で立体的に表示",
+    "掘削許可、管路図、鉛給水管台帳、消火栓、雨水ますのデータを統合",
+    "3D地図、MCPサーバー、夜間更新パイプラインを同梱し自分で運用可能"
+  ],
+  "source_quote": "Type an address. See what public records say is under the street.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

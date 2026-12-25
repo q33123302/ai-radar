@@ -1,0 +1,19 @@
+{
+  "slug": "destrayon-connapse",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.908Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "可自托管、支持混合检索与代理记忆的知识库 MCP 服务器。",
+  "problem": "AI 代理每次会话都会遗忘，企业文档又分散在各处；Connapse 自托管连接文件、S3、GitHub、Confluence、Jira 等来源，让代理通过 MCP 或 REST 检索并记住带出处的信息。",
+  "features": [
+    "基于 .NET 10、PostgreSQL 与 pgvector，提供混合检索与重排序",
+    "连接文件、SFTP、S3、Azure Blob、GitHub、Confluence 和 Jira",
+    "代理记忆保留带日期的事实与来源，并按人员访问权限裁剪结果"
+  ],
+  "source_quote": "Connapse is a self-hosted knowledge base for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

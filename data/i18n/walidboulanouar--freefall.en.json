@@ -1,0 +1,19 @@
+{
+  "slug": "walidboulanouar-freefall",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.766Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Voice and screen agent that acts on your screen while you speak, working with any model.",
+  "problem": "Traditional voice assistants wait for a finished command and tie you to one model provider. Freefall streams your screen and voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the main model only plans.",
+  "features": [
+    "A voice and screen agent for Mac, Windows, and Linux (Windows and Linux in preview).",
+    "Works with OpenAI, Anthropic, Google Gemini, OpenRouter, or a model running locally.",
+    "Streams screen and voice input, acts during speech, and uses a fast decision model for quick judgments."
+  ],
+  "source_quote": "Freefall is a voice and screen agent for Mac, Windows and Linux (Windows and Linux in preview) that works with any model",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

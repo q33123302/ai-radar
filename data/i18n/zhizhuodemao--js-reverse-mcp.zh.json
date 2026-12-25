@@ -1,0 +1,19 @@
+{
+  "slug": "zhizhuodemao-js-reverse-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.773Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "7a1904cfb4d396870d857918205694d661ec653d",
+  "one_liner": "面向 AI Agent 的浏览器 JavaScript 逆向取证与动态调试 MCP 服务，内置协议层反检测。",
+  "problem": "在真实浏览器里追踪 JS 流量、定位源码和设置断点时，工具常暴露调试信号并把大量数据灌进模型上下文。js-reverse-mcp 将 Chrome DevTools 能力重构为 39 个正交工具，采用渐进式取证并按需激活调试域。",
+  "features": [
+    "网络与协议取证：HTTP 请求筛选、Set-Cookie 变更溯源、Initiator 调用栈和 WebSocket 帧分析。",
+    "源码定位与调试：搜索外链、内联与 eval 脚本，支持五类断点、单步控制与无损导出。",
+    "基于 @zhizhuodemao/patchright 的反检测，可选 CloakBrowser 指纹方案，支持多页与跨站 iframe 交互。"
+  ],
+  "source_quote": "面向 AI Agent 的浏览器 JavaScript 逆向取证与动态调试 MCP 服务。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

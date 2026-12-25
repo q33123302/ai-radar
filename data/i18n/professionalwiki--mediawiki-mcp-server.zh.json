@@ -1,0 +1,19 @@
+{
+  "slug": "professionalwiki-mediawiki-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.848Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "让大语言模型安全读写任意 MediaWiki 站点的 MCP 服务器",
+  "problem": "LLM 客户端难以直接检索和编辑维基内容。该服务器把页面读取、搜索、比较、解析与受权限保护的写入操作封装为标准 MCP 工具，并可同时对接多个 wiki。",
+  "features": [
+    "页面读取工具集：获取、搜索、比较版本、解析维基文本等",
+    "写入工具受 OAuth 权限控制，可创建、删除、移动和保护页面",
+    "支持多 wiki 配置，可按 wiki 键或 URI 指定目标站点"
+  ],
+  "source_quote": "An MCP (Model Context Protocol) server that enables Large Language Model (LLM) clients to interact with any MediaWiki wiki.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

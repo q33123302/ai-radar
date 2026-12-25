@@ -1,0 +1,19 @@
+{
+  "slug": "klosk-adloop",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.829Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "承認付きで Google など複数広告プラットフォームを操作するオープンソース MCP サーバー",
+  "problem": "AI で広告運用を行うと、安全な制御やプラットフォーム横断のレポートが不足しがちです。AdLoop は Claude、ChatGPT、Cursor から入札やキャンペーンを作成・レポートし、変更前に必ずプレビューと承認を挟みます。",
+  "features": [
+    "Google Ads、Microsoft Advertising、Reddit Ads の管理と LinkedIn Ads・GA4 のレポート",
+    "変更はすべてプレビューと既定のテスト実行後に承認され、予算上限と操作ログを備える",
+    "pip による自己ホストまたは AdLoop Cloud で利用でき、無駄な支出分析や計測診断に対応"
+  ],
+  "source_quote": "The free, open-source Google Ads MCP server. Let your AI run your ads; you approve every change.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

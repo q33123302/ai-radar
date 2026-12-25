@@ -1,0 +1,19 @@
+{
+  "slug": "hetpatel-11-adobe-premiere-pro-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.811Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP bridge letting AI agents operate local Adobe Premiere Pro projects",
+  "problem": "AI agents cannot directly edit timelines, sequences or media in local Adobe Premiere Pro. This MCP bridge uses a CEP panel to expose 284 Premiere tools, 13 context resources and 10 guided prompts to clients like Codex, Claude Code and Claude Desktop.",
+  "features": [
+    "284 Premiere tools exposed through search_tools and invoke_tool to keep the MCP host surface small",
+    "13 context resources and 10 guided prompts plus an installer and doctor command for setup checks",
+    "CEP panel as the production bridge, with a UXP companion preview and transcript companion"
+  ],
+  "source_quote": "Operate local Adobe Premiere Pro projects through MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

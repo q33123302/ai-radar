@@ -1,0 +1,19 @@
+{
+  "slug": "monteslu-romdev",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.874Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "用编码代理开发、调试与重编译复古主机游戏的工具服务器",
+  "problem": "复古主机开发涉及多种交叉编译器、模拟器和分析工具，环境配置繁琐。romdev 将编译器、模拟器核心与分析引擎全部以 WebAssembly 形式随 npm 分发，无需额外安装。",
+  "features": [
+    "支持 29 个游戏平台（含 PICO-8）及 wasmcart、jsgame 运行时",
+    "可构建、运行、调试、逆向分析与重编译复古主机游戏",
+    "在 127.0.0.1:7331 启动服务，跨 Linux、Windows、macOS 一致运行"
+  ],
+  "source_quote": "build, run, debug, reverse-engineer and recompile retro console games",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

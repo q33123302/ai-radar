@@ -1,0 +1,19 @@
+{
+  "slug": "fan-pier-labs-openrecord",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.859Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Claude Desktop や CLI から Epic の電子カルテに接続する MCP サーバー",
+  "problem": "Claude Desktop や CLI クライアントは個人の電子カルテに直接アクセスできません。本プロジェクトは EHR や Epic の健康記録に接続するための MCP サーバーと MCPB パッケージを提供します。",
+  "features": [
+    "Claude Desktop と CLI 向けの stdio 経由 MCP サーバー",
+    "EHR・Epic の健康記録を対象とする MCPB バンドル",
+    "ローカルで使うためのコマンドライン起動手段を同梱"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": false,
+    "review": "manual_batch_pass"
+  }
+}

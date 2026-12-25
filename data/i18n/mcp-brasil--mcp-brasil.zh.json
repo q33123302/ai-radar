@@ -1,0 +1,19 @@
+{
+  "slug": "mcp-brasil-mcp-brasil",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.790Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "fef9cbca0d5ee2fc35f82d341a3a84d5d0e6af0e",
+  "one_liner": "聚合 69 项巴西公共数据接口、提供 522 个工具的 MCP 服务",
+  "problem": "访问巴西政府与公共数据通常需要分别对接大量接口和本地大型数据集。mcp-brasil 面向 AI 代理接入 69 项功能，覆盖经济、立法、选举、卫生、环境等领域，并支持对本地 DuckDB 数据集执行 SQL 查询。",
+  "features": [
+    "在巴西公共 API 之上暴露 522 个工具、126 个资源与 97 个提示词",
+    "将 TSE、ANP、INEP 等大数据集下载到本地 DuckDB 并以 SQL 查询",
+    "默认使用 BM25 筛选相关工具，并可选接入 Anthropic 进行查询规划与批量并行执行"
+  ],
+  "source_quote": "O mcp-brasil liga agentes de IA (Claude, GPT, Copilot e outros clientes MCP) a APIs e bases do governo brasileiro",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

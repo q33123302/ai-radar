@@ -1,0 +1,19 @@
+{
+  "slug": "recallium-ai-recallium",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.870Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "코딩 에이전트 팀에 지속형 엔지니어링 기억을 제공하는 MCP 서버",
+  "problem": "코딩 에이전트가 도출한 결정, 근본 원인, 수정 사항은 세션마다 사라지고 팀 동료에게 전달되지 않습니다. Recallium은 작업이 반영될 때 이를 자동으로 기록해 프로젝트 단위로 팀과 공유합니다.",
+  "features": [
+    "Claude Code, Codex, Cursor, GitHub Copilot 등 60여 개 MCP 클라이언트 지원",
+    "에이전트가 남긴 내용만 저장하며 전체 세션과 소스 파일 내용은 전송하지 않음",
+    "Google Cloud의 Recallium Cloud 또는 Docker 기반 셀프 호스팅 커뮤니티 에디션 제공"
+  ],
+  "source_quote": "Persistent memory for Claude Code, Codex, Cursor and GitHub Copilot, served as an MCP memory server.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

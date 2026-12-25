@@ -1,0 +1,19 @@
+{
+  "slug": "seunggabi-agent-kakao",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.897Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "CLI and MCP server that lets AI agents operate the KakaoTalk desktop app.",
+  "problem": "Users miss conversations on KakaoTalk; this tool connects Claude Code, Codex or Cursor to the desktop app so agents can summarize chats and draft replies.",
+  "features": [
+    "Commands such as unread, read and search without opening rooms",
+    "Per-room read-only mode, allowlists, safe mode and strict defaults",
+    "Built-in doctor command to verify configuration and read permissions"
+  ],
+  "source_quote": "agent-kakao는 Windows와 macOS의 카카오톡 앱을 조작하는 CLI이자 MCP 서버입니다.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

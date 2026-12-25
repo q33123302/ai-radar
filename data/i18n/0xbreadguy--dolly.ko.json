@@ -1,0 +1,19 @@
+{
+  "slug": "0xbreadguy-dolly",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.867Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3bdf17df99e819869f63d203488e87b6f8612d17",
+  "one_liner": "앱 스크린샷을 결정론적 4K 3D 제품 영상으로 만드는 로컬 촬영 스튜디오",
+  "problem": "평면 앱 스크린샷은 깊이와 질감이 부족해 제품 홍보 영상으로 쓰기 어렵습니다. Dolly는 @2x/@4x UI 프레임이나 짧은 녹화를 가상 디스플레이에 올려 실제 렌즈 광학으로 얕은 심도와 RGB 서브픽셀까지 렌더링합니다.",
+  "features": [
+    "RGBA16F HDR 5패스 셰이더로 렌즈 블러, RGB 서브픽셀, 유리 반사, 블룸 구현",
+    "단일 창 60fps 스튜디오에서 실시간 초점 이동, 키프레임 편집, 실행 취소",
+    "stage.json과 프레임을 Git에 커밋하고 ffmpeg로 4K 60fps 내보내기, MCP 제어 지원"
+  ],
+  "source_quote": "Turn flat screenshots of your app into close-up 3D product films.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

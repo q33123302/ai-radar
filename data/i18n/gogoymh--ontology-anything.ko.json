@@ -1,0 +1,19 @@
+{
+  "slug": "gogoymh-ontology-anything",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.818Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "텍스트·문서·이미지·오디오·비디오에서 근거 있는 온톨로지를 추출하는 Rust 서비스",
+  "problem": "문서, 이미지, 오디오, 비디오가 섞인 데이터로 지식 그래프를 만들려면 전처리기, 프롬프트, 스키마 검증을 이어 붙여야 합니다. Ontology Anything은 무상태 Rust 마이크로서비스로 스키마에 맞는 개체와 관계를 추출하고 모든 사실의 출처를 보존합니다.",
+  "features": [
+    "PDF, Office, 표, 코드, 채팅, 이미지, 오디오, 비디오에서 개체와 관계 추출",
+    "모델 호출 없이 읽을 수 있는 부분은 먼저 처리하고 나머지를 LLM에 넘기며 출처 기록",
+    "HTTP·gRPC·MCP 제공, JSON·JSON-LD·Turtle·Neo4j·GraphML·Mermaid 출력 지원"
+  ],
+  "source_quote": "An ontology gives a domain one shared model: what kinds of things exist, how they relate, and which rules they follow.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

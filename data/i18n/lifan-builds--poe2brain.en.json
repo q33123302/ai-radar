@@ -1,0 +1,19 @@
+{
+  "slug": "lifan-builds-poe2brain",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.832Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "e098b1a499f72352212efee36bd0c1550b661254",
+  "one_liner": "Path of Exile 2 intelligence engine with 61 MCP tools and live PoB2 math",
+  "problem": "General-purpose LLMs hallucinate Path of Exile 1 mechanics when asked about Path of Exile 2 builds and crafting. poe2brain exposes a typed Python engine with 61 MCP tools and a matching JSON CLI, backed by headless PathOfBuilding-PoE2, a synced PoE2 SQLite database and exact crafting solvers.",
+  "features": [
+    "61 MCP tools and 1:1 JSON CLI commands for builds, Trade2 prices, crafting EV and loot filters",
+    "Backed by headless LuaJIT PathOfBuilding-PoE2, a synced offline SQLite + FTS5 database and official GGG OAuth pricing",
+    "Includes 353 audited sleeper builds, crafting probability solvers and a loot filter studio without needing POESESSID"
+  ],
+  "source_quote": "a synced offline PoE2 SQLite + FTS5 database, official `trade2` pricing, exact crafting probability solvers, and a self-validating loot filter studio.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

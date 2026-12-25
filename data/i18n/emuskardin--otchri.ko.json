@@ -1,0 +1,19 @@
+{
+  "slug": "emuskardin-otchri",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.945Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "블랙박스 시스템의 상태 기계를 능동 학습하는 MCP 서버.",
+  "problem": "웹 API, 네트워크 프로토콜, CLI의 실제 상태 기계는 문서화되지 않은 경우가 많아, 에이전트가 쓴 추상화 위에서 Mealy 기계를 학습하고 어디서 깨지는지 증거로 보고한다.",
+  "features": [
+    "에이전트가 작성한 어댑터와 매퍼를 워커 프로세스에서 실행",
+    "AALpy 기반 학습과 증거 중심 정제, 쿼리 캐시",
+    "안전 속성 검사, 차등 테스트, 실제 시스템 재생"
+  ],
+  "source_quote": "Otchri: let the AI agent learn the state machine of any stateful system.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

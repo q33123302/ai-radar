@@ -1,0 +1,19 @@
+{
+  "slug": "opensendhq-opensend",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.868Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "兼容 Resend API 的开源邮件发送、接收与营销平台",
+  "problem": "应用、代理与营销团队发送和接收邮件往往要拼凑多个付费服务。OpenSend 以 MIT 许可提供兼容 Resend API 的发信、收信、模板、群发、受众和自动化，可自托管或使用其云服务。",
+  "features": [
+    "一次请求发信，支持附件、模板、定时发送与幂等重试",
+    "收信入站、模板变量、受众分组与事件触发的邮件自动化流程",
+    "提供 API、SDK、命令行、MCP 服务器与可视化仪表盘，支持 Webhook"
+  ],
+  "source_quote": "OpenSend is an open source email platform: an API, an SDK, a command line and an MCP server for sending and receiving email",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "qiao-openpiano",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.847Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "47cf391ee4a9783319138297c2e940c6706e0417",
+  "one_liner": "ブラウザでピアノ MIDI を立体的に演奏表示する WebGL プレーヤー",
+  "problem": "一般的な MIDI プレーヤーは音しか出ず、鍵盤や運指の動きが見えません。OpenPiano はブラウザ上で前面開放型アップライトを描画し、楽譜に沿って鍵・ハンマー・指先を 48 kHz オーディオと同期させます。",
+  "features": [
+    "88 鍵のアップライト機構と 6 種類の調整済みカメラアングル",
+    "Web Worker で動く二本指の動的計画法フィンガリング求解",
+    "ローカル 48 kHz ピアノ音源、332 曲と 4K 動画書き出し"
+  ],
+  "source_quote": "Watch and hear any piano MIDI file played on an open-front upright piano in your browser.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "tt-a1i-archify",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.751Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "aff3d186b5924aca3e5fcc7b53de598f79c848bf",
+  "one_liner": "把想法、方案或代码库转成可交互图表与单页可视化回答的 Agent 技能。",
+  "problem": "复杂系统、方案或代码改动很难只靠纯文本讲清楚。Archify 让 AI 代理根据描述或仓库生成可交互 HTML 图表、结论先行的单页解释和视频走查。",
+  "features": [
+    "支持 10 种图表类型与 4 种风格的单页答案，先给结论再分栏展开。",
+    "提供架构诊断、1080p 讲解视频与 PR/MR 走查。",
+    "兼容 Cursor、Claude Code、Codex CLI 与 OpenCode，没有代码仓库也可从描述开始。"
+  ],
+  "source_quote": "Turn anything you want to understand, plan, or share into an interactive visual.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

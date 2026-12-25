@@ -1,0 +1,19 @@
+{
+  "slug": "classfang-ssh-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.810Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "a560aaef253245ab5d24de73c54e2d20b4dedf16",
+  "one_liner": "SSH로 원격 명령 실행, 파일 전송, 백그라운드 작업을 다루는 MCP 서버",
+  "problem": "AI 클라이언트는 안전한 SSH 통로 없이는 원격 서버를 다룰 수 없습니다. 이 MCP 서버는 명령 실행, SFTP 파일 읽기·쓰기와 전송, 백그라운드 작업 관리를 제공하며 명령 허용 목록과 경로 제한을 갖춥니다.",
+  "features": [
+    "서버 목록, 명령 실행, 텍스트 읽기·쓰기, 업로드·다운로드, 백그라운드 작업 도구 제공",
+    "명령 허용 목록, SFTP 경로 제한, 호스트 키 검사, 다중 호스트 설정 지원",
+    "개인 키, 비밀번호, 점프 호스트, 다중 인증, 자격 증명 암호화 저장 지원"
+  ],
+  "source_quote": "让 MCP 客户端通过 SSH 执行命令、读写文件和管理后台任务。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

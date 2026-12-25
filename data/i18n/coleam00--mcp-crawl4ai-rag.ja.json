@@ -1,0 +1,19 @@
+{
+  "slug": "coleam00-mcp-crawl4ai-rag",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:41.127Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b0eaeab50ae8d879f94517d83ffb4b06297d2fe0",
+  "one_liner": "Crawl4AI と Supabase を組み合わせ、AI エージェントに Web クロールと RAG を提供する MCP サーバー。",
+  "problem": "AI コーディングアシスタントは、Web サイトをクロールして内容を保存し後から検索できる知識基盤を持ちません。このサーバーは Crawl4AI でページを収集し、Supabase のベクトルデータベースに保存して、検索品質を高める複数の RAG 戦略を提供します。",
+  "features": [
+    "賢い URL 判定、再帰クロール、並列処理、見出しやサイズに基づくコンテンツ分割に対応します。",
+    "取得した内容を Supabase ベクトルデータベースに保存し、データソースで絞り込める RAG 検索を行います。",
+    "文脈付き埋め込み、ハイブリッド検索、エージェント型 RAG、再ランキング、知識グラフを任意で有効にできます。"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

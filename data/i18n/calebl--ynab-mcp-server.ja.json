@@ -1,0 +1,19 @@
+{
+  "slug": "calebl-ynab-mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.845Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "自然言語で YNAB 予算を調べ、必要時のみ変更できる MCP サーバー",
+  "problem": "AI アシスタントに YNAB の家計データを分析させたい一方、トークン漏洩や誤変更が心配だという課題があります。このサーバーは既定で読み取り専用で、トークンはアプリ設定や環境に留め、明示的に有効化するまで書き込みツールを公開しません。",
+  "features": [
+    "既定は読み取り専用で、YNAB_READ_ONLY=false を設定するまで 15 の書き込みツールを非公開",
+    "定期請求の検出、浪費チェック、キャッシュフロー予測、カテゴリ分析",
+    "YNAB アカウント不要のお試し用サンプル予算（--sample）"
+  ],
+  "source_quote": "It can't change your budget unless you set `YNAB_READ_ONLY=false`",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

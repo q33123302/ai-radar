@@ -1,0 +1,19 @@
+{
+  "slug": "wolfe-jam-claude-faf-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.911Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "FAF MCP server that gives Claude persistent project context via project.faf.",
+  "problem": "Users re-explain their project to Claude every session; this server detects the stack from the repository, writes a scored project.faf and syncs it into CLAUDE.md and MEMORY.md.",
+  "features": [
+    "faf_auto detects language, framework and build tools from existing files",
+    "faf_go offers each suggestion with its source and writes only what you confirm",
+    "faf_sync and faf_tri_sync generate CLAUDE.md and MEMORY.md; 15 core tools, 30 with FAF_TOOLS=all"
+  ],
+  "source_quote": "FAF defines. AGENTS.md instructs. AI codes.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

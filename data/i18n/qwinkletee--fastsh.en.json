@@ -1,0 +1,19 @@
+{
+  "slug": "qwinkletee-fastsh",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.833Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "06155ef02a301a6153e93291446cf99af0bdf155",
+  "one_liner": "Standalone Windows command runner and MCP server that speeds up AI agents",
+  "problem": "AI coding agents on Windows stall because every command starts a new shell and orphaned child pipes hold stdout open for 25–60 seconds. fastsh runs as a single persistent Rust executable, returning command output immediately and closing leaked handles after 150 ms.",
+  "features": [
+    "50+ built-in commands such as rg, fd, awk, jq, sed and fetch run inside fastsh with a 64 MB RAM cache",
+    "Parallel batch execution lets agents send 10–15 independent commands in one call",
+    "smart_digest trims fetched pages into a compact structural map under 8.8 KB inline, plus a stdio MCP server"
+  ],
+  "source_quote": "Run AI coding agents on Windows at Linux speed — in one standalone `.exe`.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

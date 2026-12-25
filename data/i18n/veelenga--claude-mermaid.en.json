@@ -1,0 +1,19 @@
+{
+  "slug": "veelenga-claude-mermaid",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.834Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP server rendering Mermaid diagrams live in the browser with export",
+  "problem": "Drafting Mermaid diagrams inside Claude Code and other MCP clients is slow without immediate visual feedback. This server renders diagrams in the browser with live reload as they are edited and can export to SVG, PNG or PDF with themes and multiple previews.",
+  "features": [
+    "Live reload previews that refresh in the browser as the diagram is edited",
+    "Artifact mode can publish diagrams as shareable Claude artifacts instead of a local server",
+    "Export to SVG, PNG or PDF with themes, custom dimensions, pan/zoom and multiple preview_ids"
+  ],
+  "source_quote": "Automatically renders diagrams in your browser with real-time updates as you refine them.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

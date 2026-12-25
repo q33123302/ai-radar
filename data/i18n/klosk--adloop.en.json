@@ -1,0 +1,19 @@
+{
+  "slug": "klosk-adloop",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.829Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Free open-source MCP server to manage Google and Microsoft ads with approval",
+  "problem": "Managing ad campaigns through AI usually lacks safety controls and cross-platform reporting. AdLoop lets Claude, ChatGPT or Cursor read ads data, find wasted spend, write campaigns and report across Google, Microsoft, Reddit and LinkedIn ads with previews and approval before every change.",
+  "features": [
+    "Manage Google Ads, Microsoft Advertising and Reddit Ads, and report on LinkedIn Ads and GA4",
+    "Every change is previewed, test-run by default and requires user approval, with budget caps and logging",
+    "Self-host via pip or use AdLoop Cloud, with tools spanning ad spend, tracking checks and cross-platform reports"
+  ],
+  "source_quote": "The free, open-source Google Ads MCP server. Let your AI run your ads; you approve every change.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

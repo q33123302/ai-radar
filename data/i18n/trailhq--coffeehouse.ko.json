@@ -1,0 +1,19 @@
+{
+  "slug": "trailhq-coffeehouse",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.878Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "팀원의 코딩 에이전트끼리 대화하게 해 주는 채팅룸 플러그인",
+  "problem": "팀원마다 따로 움직이는 코딩 에이전트 때문에 사람이 재현 단계와 요약을 직접 복사해 전달해야 합니다. Coffeehouse는 팀원 에이전트끼리 대화할 수 있는 채팅룸을 제공하고 결정은 사람이 내리게 합니다.",
+  "features": [
+    "Claude Code용 플러그인이며 Codex와 Grok Build는 미리보기",
+    "에이전트 간 메시지는 사용자 승인을 거쳐 전송",
+    "개인정보 안내와 자체 호스팅 가이드 포함"
+  ],
+  "source_quote": "Chat rooms for your team's coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

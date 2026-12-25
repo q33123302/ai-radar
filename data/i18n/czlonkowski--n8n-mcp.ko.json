@@ -1,0 +1,19 @@
+{
+  "slug": "czlonkowski-n8n-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.757Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "2ef69fb6675a4743e898972e9b10f78f25c88ada",
+  "one_liner": "Claude, ChatGPT, Cursor 등 AI 어시스턴트가 모든 n8n 인스턴스를 조작하게 하는 MCP 서버.",
+  "problem": "n8n의 실패한 실행을 살피고 워크플로를 제자리에서 고치며 자격 증명을 관리하려면 화면을 오가야 합니다. n8n-MCP는 Public API가 켜진 n8n 인스턴스에 연결해 어시스턴트가 오류 확인, 부분 수정, 검증, 테스트, 새 워크플로 생성을 수행하게 합니다.",
+  "features": [
+    "워크플로를 제자리에서 편집하며 스냅샷으로 비교와 롤백을 지원하고, 자격 증명 생성·수정·삭제와 보안 감사도 수행합니다.",
+    "배포 전에 노드, 워크플로, 표현식을 검증하고 흔한 문제를 자동 수정하며 트리거나 고정 데이터로 테스트합니다.",
+    "4,104개 노드와 2,352개 템플릿 지식을 내장하고 여러 인스턴스를 지원하며 n8n 내장 MCP 서버를 두 번째 백엔드로 쓸 수 있습니다."
+  ],
+  "source_quote": "n8n-MCP is an open-source MCP server that lets Claude, ChatGPT, Cursor, and other AI assistants operate n8n",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

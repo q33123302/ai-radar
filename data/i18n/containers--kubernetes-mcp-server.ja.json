@@ -1,0 +1,19 @@
+{
+  "slug": "containers-kubernetes-mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:41.126Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "2273f79d4c2a09007a4f504d79d9df9b7cb77c3d",
+  "one_liner": "kubectl や Helm CLI を包まず Kubernetes API と直接通信する Go ネイティブの MCP サーバー。",
+  "problem": "一部の Kubernetes MCP サーバーは kubectl や helm をラップするだけで、外部ツールの導入とプロセスオーバーヘッドが発生します。このサーバーは Go でネイティブ実装され、Kubernetes API と直接やり取りし、単一バイナリで複数クラスタを扱えます。",
+  "features": [
+    "kubectl や helm を経由せず Kubernetes API サーバーと直接通信し、Node や Python も不要です。",
+    "任意の Kubernetes/OpenShift リソースの CRUD、Pod ログと exec、名前空間、イベント、Helm、Tekton を操作できます。",
+    "複数クラスタを同時に扱い、CLI 引数、TOML 設定、環境変数、OpenTelemetry による監視に対応します。"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

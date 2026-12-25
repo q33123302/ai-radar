@@ -1,0 +1,19 @@
+{
+  "slug": "jcodesmore-ai-website-cloner-template",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.755Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "002e0439104f5a1cdf6529ff1f2e9fa76a31a6e9",
+  "one_liner": "用 AI 编程代理一条命令克隆任意网站并重建为干净的 Next.js 应用。",
+  "problem": "从现有网站迁移或复刻设计时，手工提取素材、组件和交互非常繁琐。该模板让 AI 代理映射页面、抓取真实资源与字体、实现可编辑组件，再对比源站与本地页面修正差异。",
+  "features": [
+    "提供 /clone-website 技能：映射路由、观察桌面与移动页面、构建组件、对比源站与本地页面。",
+    "技术栈为 Next.js 16、React 19、TypeScript、shadcn/ui 与 Tailwind CSS v4。",
+    "推荐配合 Claude Code，也支持 Codex CLI、OpenCode 和 Cursor，需要 Node.js 24+。"
+  ],
+  "source_quote": "Give your AI coding agent a URL and watch it recreate the website as a clean Next.js app.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

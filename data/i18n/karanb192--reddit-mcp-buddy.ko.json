@@ -1,0 +1,19 @@
+{
+  "slug": "karanb192-reddit-mcp-buddy",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.815Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Reddit 게시물, 댓글, 서브레딧 활동을 탐색하는 MCP 서버",
+  "problem": "AI 도우미는 스크래핑이나 별도 API 코드 없이는 Reddit을 탐색하지 못합니다. Reddit MCP Buddy는 Reddit 공식 API로 게시물 검색, 댓글 스레드 읽기, 서브레딧 찾기, 사용자 활동 조회를 제공하며 글·댓글 작성은 선택적으로 켭니다.",
+  "features": [
+    "Reddit 공식 API로 게시물 검색, 댓글 스레드·서브레딧·사용자 활동 조회",
+    "게시·댓글 작성은 선택 활성화이며 설정과 NSFW 콘텐츠 제어 제공",
+    "Claude Desktop 확장과 npm 패키지로 배포, 승인된 Reddit API 자격 증명 필요"
+  ],
+  "source_quote": "server that lets an AI assistant browse Reddit, search posts, read comment threads, find subreddits, and look at a user's activity through Reddit's own API.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "aaryanrwt-athena",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.898Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "为编码代理提供本地 Git 与 AST 智能审计的 MCP 服务器。",
+  "problem": "编码代理可能悄悄破坏调用方或删掉测试来伪造通过的构建；Athena 用 AST 和代码图审计改动并验证修复。",
+  "features": [
+    "覆盖 14 种语言的 AST 与代码图分析，共 18 个工具",
+    "执行影响范围与破坏性变更审计，给出经验证的修复",
+    "本地优先运行，也可作为 GitHub Action 使用"
+  ],
+  "source_quote": "Stop Claude Code and Cursor from silently breaking callers or deleting tests to fake a green build.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

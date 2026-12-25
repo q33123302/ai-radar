@@ -1,0 +1,19 @@
+{
+  "slug": "zhizhuodemao-js-reverse-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.774Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "7a1904cfb4d396870d857918205694d661ec653d",
+  "one_liner": "AI 에이전트 우선 브라우저 JavaScript 역분석 및 동적 디버깅 MCP 서버로 프로토콜 수준 탐지 회피를 내장합니다.",
+  "problem": "실제 브라우저에서 JS 트래픽을 추적하고 소스를 찾고 중단점을 걸면 디버거 신호가 노출되고 큰 응답이 모델 컨텍스트를 넘치게 합니다. js-reverse-mcp는 Chrome DevTools 기능을 39개 직교 도구로 재구성해 점진적 증거 수집과 지연 디버거 활성화를 지원합니다.",
+  "features": [
+    "네트워크·프로토콜 포렌식: HTTP 요청 필터링, Set-Cookie 변경 추적, Initiator 호출 스택, WebSocket 프레임 분석.",
+    "소스 위치·디버깅: 외부·인라인·eval 스크립트 검색, 다섯 가지 중단점, 단계 실행, 무손실 내보내기.",
+    "@zhizhuodemao/patchright 기반 탐지 회피와 선택적 CloakBrowser 지문, 다중 페이지와 iframe 제어를 지원합니다."
+  ],
+  "source_quote": "面向 AI Agent 的浏览器 JavaScript 逆向取证与动态调试 MCP 服务。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

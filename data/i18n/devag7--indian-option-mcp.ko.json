@@ -1,0 +1,19 @@
+{
+  "slug": "devag7-indian-option-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.902Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AI 어시스턴트 안에서 NSE F&O 옵션 체인과 전략을 다루는 MCP 서버.",
+  "problem": "인도 NSE 파생상품 분석에는 여러 도구를 오가야 하지만, 이 서버는 실시간 옵션 체인과 그리스 값, 34개 전략, 변동성 비교를 자연어 질의로 제공한다.",
+  "features": [
+    "옵션 체인, 그리스 값, 블랙-숄즈 계산을 위한 36개 도구",
+    "34개 전략 구성과 미결제약정·최대 고통 분석",
+    "API 키 없이 내재·실현 변동성을 비교하며 네트워크 차단 시에도 동작"
+  ],
+  "source_quote": "Free, open source, no API key, and it keeps working when NSE blocks your network.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

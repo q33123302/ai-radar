@@ -1,0 +1,19 @@
+{
+  "slug": "stormhop-kurlo",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.853Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Fast, free open-source API client with Git-friendly YAML requests",
+  "problem": "Electron-based API clients are heavy, slow to start and lock workspaces behind accounts. Kurlo uses Go and the system WebView for HTTP, GraphQL, gRPC and more, saved as readable YAML in your Git repo.",
+  "features": [
+    "HTTP, GraphQL, gRPC, WebSocket, SSE, Kafka, MQTT, SOAP, MCP and AI requests",
+    "Import from Postman, Insomnia, Bruno, OpenAPI, HAR or cURL",
+    "Mock server, capture proxy, k6 load tests and code snippets in 14 targets"
+  ],
+  "source_quote": "Every request is a readable YAML file, reviewed in the same pull request as the API change.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "datalayer-jupyter-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.803Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "f33de9a2369b717436ee0df170a7759faf32ce5a",
+  "one_liner": "AI가 Jupyter Notebook을 실시간으로 연결·관리하는 MCP 서버",
+  "problem": "AI 에이전트는 추측 대신 Jupyter Notebook 안의 코드를 확인하고 실행할 수단이 필요합니다. 이 서버는 MCP 클라이언트를 로컬 또는 JupyterHub Notebook에 연결해 셀 읽기, 코드 실행, 커널 관리를 지원합니다.",
+  "features": [
+    "로컬, JupyterHub, 클라우드 샌드박스의 Jupyter Notebook에 모든 MCP 클라이언트 연결",
+    "범위 기반 권한의 OAuth 인증과 개인 액세스 토큰 지원",
+    "BSD-3 오픈소스 Python 패키지이며 Claude Code 플러그인 제공"
+  ],
+  "source_quote": "point it at any Jupyter you already run, local or JupyterHub, no account needed.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

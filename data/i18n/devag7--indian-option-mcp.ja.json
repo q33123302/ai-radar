@@ -1,0 +1,19 @@
+{
+  "slug": "devag7-indian-option-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.902Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AIアシスタント内でNSEのオプションチェーンと戦略を扱えるMCPサーバー。",
+  "problem": "インドNSEのF&O分析は複数ツールの往復が必要で、リアルタイムのチェーン、ギリシャ値、34戦略、ボラティリティ比較を自然な質問から使えるようにする。",
+  "features": [
+    "オプションチェーン、ギリシャ値、ブラック・ショールズ計算の36ツール",
+    "34種類の戦略構築と建玉・最大ペインの分析",
+    "APIキー不要でIVと実現ボラティリティを比較し、NSEに遮断されても動作"
+  ],
+  "source_quote": "Free, open source, no API key, and it keeps working when NSE blocks your network.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

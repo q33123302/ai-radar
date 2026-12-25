@@ -1,0 +1,19 @@
+{
+  "slug": "sai2fast-zword",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.771Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0d375b3a43154bcfaa2febbc6abc65297f48fd88",
+  "one_liner": "为 AI 代理打造的反向工程引擎，可在数秒内反编译整个二进制并以原始字节为答案提供依据。",
+  "problem": "分析大型二进制时逐个函数反编译很慢，模型上下文也容易被冗长结果撑满。Zword 用 Rust 实现，可快速反编译整个文件并跟踪引用，每次回答都标注直接读取与推断的内容及原始字节依据。",
+  "features": [
+    "全二进制速度：在 18 秒内将五个真实二进制的 34,063 个函数转为伪代码。",
+    "原生 MCP 支持，一次调用即可查找、反编译、查调用者、查看字符串与差异，结果分页且支持多代理共享。",
+    "自包含 Rust，无 JVM 或 Python 依赖，可处理 IPSW、kernelcache、dyld 共享缓存、APK、IPA、磁盘镜像等包内代码。"
+  ],
+  "source_quote": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

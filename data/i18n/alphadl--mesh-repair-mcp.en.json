@@ -1,0 +1,19 @@
+{
+  "slug": "alphadl-mesh-repair-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.849Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "30da4c33b8f42e492e927cdfe45c855177c6f2be",
+  "one_liner": "Local MCP server and CLI to verify CAD STL geometry and preview mesh repairs",
+  "problem": "A mesh exported by an agent can be closed yet still have a mounting hole in the wrong place. Mesh Repair checks dimensions, bore centers, diameter and spacing locally, previews fixes on copies and rechecks the saved STL.",
+  "features": [
+    "Local checks on STL geometry, bore centers, diameter and spacing",
+    "Preview repairs on copies while leaving original CAD files untouched",
+    "Four focused agent tools: mesh_check, mesh_fix, mesh_compare and mesh_deliver"
+  ],
+  "source_quote": "Catch CAD mistakes in the STL your agent actually exported.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

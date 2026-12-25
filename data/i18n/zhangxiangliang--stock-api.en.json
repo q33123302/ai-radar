@@ -1,0 +1,19 @@
+{
+  "slug": "zhangxiangliang-stock-api",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.787Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3737bc306435f567f38185fb4fb7b014be260e6d",
+  "one_liner": "Zero-runtime-dependency stock quote tool for A-shares, HK and US stocks, ETFs via Node.js, browser, CLI, and MCP.",
+  "problem": "Checking A-share, Hong Kong, and US stock quotes from scripts, web pages, or AI assistants often means integrating several data sources. stock-api bundles Tencent, Sina, and Eastmoney sources with automatic fallback, offering quotes, klines, search, and diagnostics under one API.",
+  "features": [
+    "Default stocks.auto falls back Tencent to Sina to Eastmoney, or you can pin a single source.",
+    "Ships a Node.js/browser API, CLI commands, and MCP tools (get_stock, get_stocks, get_klines, search_stocks, inspect_stock).",
+    "Supports SH/SZ/HK/US prefixed stock codes with TypeScript types and zero runtime dependencies."
+  ],
+  "source_quote": "`stock-api` 是一个零运行时依赖的股票行情工具，支持 Node.js、浏览器、CLI 和 MCP。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "chengtang1205-signal-brief",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.928Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "같은 사건을 다룬 중영 RSS 보도를 묶어 중복 제거하는 바이링구얼 뉴스 브리핑.",
+  "problem": "같은 기업이나 사건을 여러 매체가 보도해 수동 비교는 느리고 잘못 묶기 쉬워, 규칙으로 제목을 사건별로 분류하고 자체 소스로 자동 발행할 수 있게 한다.",
+  "features": [
+    "같은 사건의 중영 RSS 헤드라인을 출처와 함께 그룹화",
+    "표준 라이브러리만 쓰는 Python 중복 제거 패키지와 CLI",
+    "사용자 피드 교체와 GitHub Actions 자동 게시 지원"
+  ],
+  "source_quote": "信号早报把同一事件的中英文 RSS 报道放在一起。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

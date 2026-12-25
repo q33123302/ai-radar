@@ -1,0 +1,19 @@
+{
+  "slug": "yyexee-ai-stock-screener",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.831Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "a9cbb43d70dccbaecc6491aafb94c9aaf7279cd4",
+  "one_liner": "YAML のファクター戦略で米国株を選定する AI スクリーナーと MCP サーバー",
+  "problem": "独自のファクター条件で米国株をスクリーニングするには高価なデータ契約や壊れやすいスクリプトが必要でした。yyexe は 4 依存だけで 2,500 銘柄超のスナップショットに YAML 戦略を適用し、CLI・MCP・エージェントスキルで JSON を返します。",
+  "features": [
+    "YAML で定義するファクター戦略と us_momentum_quality などの組み込みプリセット",
+    "2,500 銘柄超の米国株スナップショットを篩い、業種分散した順位付き JSON を出力",
+    "CLI、stdio MCP サーバー、Claude Code・Codex・Gemini CLI 向けエージェントスキルとして動作"
+  ],
+  "source_quote": "factor strategies in YAML, 2,500+ ticker snapshot, sector-diversified picks, structured JSON out.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

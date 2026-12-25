@@ -1,0 +1,19 @@
+{
+  "slug": "qiao-openpiano",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.847Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "47cf391ee4a9783319138297c2e940c6706e0417",
+  "one_liner": "WebGL MIDI piano player with photorealistic upright rendering and agent control",
+  "problem": "Ordinary MIDI players output sound only, with no visible key action or fingering. OpenPiano renders an open-front upright piano in the browser, driving keys, hammers and fingers from the score in sync with 48 kHz audio.",
+  "features": [
+    "88-key open-front upright mechanics with six calibrated camera angles",
+    "Dynamic-programming two-hand fingering solver running in a Web Worker",
+    "Local 48 kHz piano audio, 332 classical works and 4K video export"
+  ],
+  "source_quote": "Watch and hear any piano MIDI file played on an open-front upright piano in your browser.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

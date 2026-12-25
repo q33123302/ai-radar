@@ -1,0 +1,19 @@
+{
+  "slug": "google-labs-code-stitch-skills",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:41.124Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "95ff2de416966107e224272a179deb689a60b51e",
+  "one_liner": "Google Stitch MCP サーバー向けに作られた Agent Skills とプラグインのライブラリ。",
+  "problem": "コーディングエージェントごとに設定やスキル形式が異なり、Google Stitch への接続は手間がかかります。このリポジトリはオープン標準のスキルとプラグインを提供し、主要エージェントから Stitch MCP サーバーへ接続する手順を示します。",
+  "features": [
+    "Google Stitch と Stitch MCP サーバー向けのスキルとプラグインで、Antigravity、Claude Code、Codex、Cursor、GitHub Copilot、OpenCode に対応します。",
+    "Stitch API キーまたは OAuth/Google Cloud 認証が必要で、https://stitch.googleapis.com/mcp に接続します。",
+    "クライアント別の MCP 設定例と、エージェントに全スキルをインストールさせるプロンプトを掲載しています。"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

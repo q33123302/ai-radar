@@ -1,0 +1,19 @@
+{
+  "slug": "jaydev-27-claude-desktop-ditto",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.923Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "モデルとの会話、コーディングエージェントの実行、差分レビューを1つにしたmacOSアプリ。",
+  "problem": "ローカルモデルや複数のコーディングエージェントが別々のターミナルに分散しているため、会話と実行、差分確認を1つのmacOSアプリに統合する。",
+  "features": [
+    "OpenCode、Claude Code、Codex、DeepSeek Harness、Ditto Codeをセッションごとに切替",
+    "Ollama、LM Studio、OpenRouter、NVIDIA NIM、Gemini、独自エンドポイントに接続",
+    "差分への行コメント、任意メッセージ前への復元、リモートからの操作に対応"
+  ],
+  "source_quote": "Chat with local or hosted models, run coding agents in your projects, and review their work in one macOS app.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

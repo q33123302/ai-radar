@@ -1,0 +1,19 @@
+{
+  "slug": "destrayon-connapse",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.908Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "ハイブリッド検索とエージェント記憶を備えた自己ホスト型ナレッジベース。",
+  "problem": "AIエージェントはセッションごとに記憶を失い、社内文書も分散しているため、自ホスト環境で各種ソースを取り込み、出典付きで検索・記憶できるようにする。",
+  "features": [
+    ".NET 10、PostgreSQL、pgvectorによるハイブリッド検索と再ランキング",
+    "ファイル、SFTP、S3、Azure Blob、GitHub、Confluence、Jiraに接続",
+    "日付付きの記憶を出典付きで保持し、閲覧権限に応じて結果を絞り込み"
+  ],
+  "source_quote": "Connapse is a self-hosted knowledge base for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

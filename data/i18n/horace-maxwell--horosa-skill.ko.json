@@ -1,0 +1,19 @@
+{
+  "slug": "horace-maxwell-horosa-skill",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.822Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "122가지 점성술·중국 술수를 오프라인 MCP와 CLI로 제공하는 로컬 도구",
+  "problem": "AI 도우미는 로컬에서 검증 가능한 점성술과 중국 술수 계산 수단이 마땅치 않습니다. Horosa Skill은 Horosa(星阙)의 122가지 실제 기법을 오프라인 우선 MCP 서버와 JSON 우선 CLI로 묶어 어떤 AI 클라이언트에서도 호출할 수 있게 합니다.",
+  "features": [
+    "서양 출생·트랜짓, 사주팔자, 자미두수, 육효, 타로 등 122가지 기법 포함",
+    "알고리즘이 로컬에서 동작해 오프라인 사용 가능하며 기법마다 통일된 응답 구조 반환",
+    "stdio와 HTTP MCP 서버, JSON 우선 명령행 인터페이스 모두 제공"
+  ],
+  "source_quote": "A local-first MCP server & CLI that exposes 122 real astrology & Chinese metaphysics techniques from Horosa (星阙) to any AI client.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

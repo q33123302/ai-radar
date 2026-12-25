@@ -1,0 +1,19 @@
+{
+  "slug": "openosint-openosint",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.785Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "37f6d7d9988dcbd812f2fcbcec80dff7384eb3a7",
+  "one_liner": "开源 OSINT 代理：21 个公开来源工具，可通过自然语言聊天、MCP 服务器和 Claude Code 插件使用。",
+  "problem": "公开来源情报调查需要组合多种查询工具，起步门槛高。OpenOSINT 将域名暴露面、邮箱与用户名核查等公开来源工具整合为默认被动、无需 API Key 即可开始的自然语言代理。",
+  "features": [
+    "提供本地 Web 应用（含聊天、关系图与地球视图）、直接检查命令和 MCP 服务器。",
+    "默认被动查询，使用 --allow-active 或暴露面检查时会接触目标（TLS、HTTP 头等）。",
+    "也可作为 Claude Code 插件使用；可选接入 Bright Data 获取实时搜索结果的 dork 与足迹查询。"
+  ],
+  "source_quote": "OpenOSINT is an open-source OSINT agent for investigators and security researchers",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

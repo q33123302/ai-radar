@@ -1,0 +1,19 @@
+{
+  "slug": "cathrynlavery-diagram-design",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.754Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "f6d9aaa8f5559174a909a07f8f3f22d146507d16",
+  "one_liner": "Editorial diagram-design agent skill producing one self-contained HTML + SVG file across 54 diagram types.",
+  "problem": "Many agent-made diagrams look like generic templated output without brand character. diagram-design draws editorially styled diagrams as a single HTML and SVG file, can match a site's palette and fonts, and imports existing diagram formats.",
+  "features": [
+    "Draws 54 diagram types into one self-contained .html file you open by double-clicking.",
+    "Avoids shadows and Mermaid template styling; imports draw.io, Mermaid, Excalidraw, or PlantUML and exports PNG or SVG.",
+    "Onboards a site to pull palette and fonts so later diagrams match the brand; works across Cursor, Claude Code, Codex, Copilot, and more."
+  ],
+  "source_quote": "An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

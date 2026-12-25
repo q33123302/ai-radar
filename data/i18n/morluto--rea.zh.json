@@ -1,0 +1,19 @@
+{
+  "slug": "morluto-rea",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.742Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "4d7aeb6c76754bad6de801c5cd08c1258fa2225f",
+  "one_liner": "面向 AI 编程代理的逆向工具：分析原生二进制、JS 与 Electron 应用、.NET 程序集和网站。",
+  "problem": "想弄清现有应用或网站某个功能如何实现，但没有源码时，排查和验证都很耗时。REA 让编程代理在不依赖源码的情况下检查应用、给出证据、解释功能原理，并在你的项目中重建一版。",
+  "features": [
+    "可检查原生二进制、JavaScript 与 Electron 应用、.NET 程序集和网站，无需源码。",
+    "结论附带取证依据与局限性；原生分析可调用 Hopper、Ghidra、IDA 或 Kuna。",
+    "分析在本机运行，除 AI 代理外也可直接在终端使用同一套工具。"
+  ],
+  "source_quote": "See a feature you like. Understand how it works, down to the binary level.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

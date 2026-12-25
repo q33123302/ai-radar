@@ -1,0 +1,19 @@
+{
+  "slug": "destrayon-connapse",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.908Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Self-hosted knowledge base with hybrid search and agent memory over MCP.",
+  "problem": "AI agents forget everything between sessions and company documents are scattered; Connapse indexes your own sources so agents can search cited passages and keep dated memories over MCP or REST.",
+  "features": [
+    "Hybrid search and reranking built on .NET 10, PostgreSQL and pgvector",
+    "Connects local files, SFTP, S3, Azure Blob, GitHub, Confluence and Jira",
+    "Keeps dated agent memories with sources and trims results by per-person access"
+  ],
+  "source_quote": "Connapse is a self-hosted knowledge base for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

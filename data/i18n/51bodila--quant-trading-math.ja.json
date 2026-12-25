@@ -1,0 +1,19 @@
+{
+  "slug": "51bodila-quant-trading-math",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.770Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "80d1624d91c0844ae8cd4c0e9a61ee9486fd75ea",
+  "one_liner": "10 レベル・50 数式・テスト済み Python 関数を備えたクオンツ取引数学ライブラリ兼 MCP サーバー。",
+  "problem": "LLM にオプション価格やケリー比率を尋ねると推測になりがちで、バックテストの有意性も見落としやすいです。quant-trading-math はテスト済みの Python 関数と 150 の MCP ツールを提供し、戦略のシャープ比が本当に有意かを CLI で確認できます。",
+  "features": [
+    "確率、統計、線形代数、最適化、時系列、確率過程、デリバティブ、リスク、市場マイクロ構造、リサーチの 10 モジュールを収録します。",
+    "150 の関数を MCP ツールとして Claude、Cursor、Codex に提供し、説明に数式、単位、例を含みます。API キー不要です。",
+    "qtmath-check が日次リターン CSV から有意性、確率的・縮小シャープ比、ドローダウン、VaR、ケリー比率を分析し結論を返します。"
+  ],
+  "source_quote": "The core math behind quant trading bots, in one repo.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

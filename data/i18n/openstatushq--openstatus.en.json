@@ -1,0 +1,19 @@
+{
+  "slug": "openstatushq-openstatus",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.763Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Open-source status page and uptime monitoring platform backed by real checks, with incident response and infra as code.",
+  "problem": "When services go down, teams juggle separate tools for monitoring, public status pages, and incident updates. openstatus combines branded status pages, uptime checks from 27 regions, and incident communication, all manageable via YAML, Terraform, CLI, CI, or MCP.",
+  "features": [
+    "Publishes branded status pages on custom domains with password protection, maintenance windows, and email, RSS, and webhook notifications.",
+    "Monitors servers, websites, and APIs from 27 global regions across 3 cloud providers and alerts via Slack, Discord, PagerDuty, email, and more.",
+    "Handles incident response in the dashboard or Slack and over MCP for Claude, ChatGPT, or Cursor; available managed or self-hosted under AGPL-3.0."
+  ],
+  "source_quote": "The open-source status page, backed by real checks.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

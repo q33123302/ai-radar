@@ -1,0 +1,19 @@
+{
+  "slug": "calebl-ynab-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.844Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP server to query and cautiously update your YNAB budget in plain English",
+  "problem": "Users want AI assistants to analyze their YNAB budget without leaking tokens or accidentally changing it. The server is read-only by default and keeps your YNAB token in app config or environment until writes are explicitly enabled.",
+  "features": [
+    "Read-only by default; the 15 write tools stay hidden unless YNAB_READ_ONLY=false",
+    "Recurring-charge detection, overspending checks, cash-flow forecasts and category reviews",
+    "A built-in made-up sample budget (--sample) for trying it without a YNAB account"
+  ],
+  "source_quote": "It can't change your budget unless you set `YNAB_READ_ONLY=false`",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "arabold-docs-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.788Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "51fc809a13f5c3e55e8c6a02a0f211e90afe4e29",
+  "one_liner": "Local docs MCP server indexing libraries and APIs by version",
+  "problem": "AI coding assistants often answer from stale training memory instead of the exact library versions a project uses. Grounded Docs indexes docs from websites, repos, npm, PyPI and local folders to supply version-matched context over MCP, CLI and a web UI.",
+  "features": [
+    "Indexes websites, GitHub repos, npm/PyPI packages and local folders across HTML, Markdown, PDF and Office formats",
+    "Stores each library version separately with full-text search plus optional vector search via OpenAI, Ollama and other providers",
+    "Runs locally in SQLite and serves stdio or Streamable HTTP to any MCP client"
+  ],
+  "source_quote": "Grounded Docs gives your AI coding assistant a documentation index that matches the library versions you use.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

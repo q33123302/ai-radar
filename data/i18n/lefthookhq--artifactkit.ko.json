@@ -1,0 +1,19 @@
+{
+  "slug": "lefthookhq-artifactkit",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.937Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AI가 만든 HTML 결과물을 자체 도메인에 호스팅하는 헥사고날 코어.",
+  "problem": "AI 생성 페이지는 외부 호스트에 두기 쉬워 버전과 접근 제어가 어려우므로, MCP·HTTP·CLI로 자체 도메인에 게시하고 공유 링크와 버전을 직접 관리한다.",
+  "features": [
+    "버전은 추가 전용이며 오래된 업데이트는 조용히 덮어쓰지 않고 거부",
+    "취소·교체 가능한 공유 링크와 선택적 패스프레이즈 보호",
+    "CSP connect-src none, 샌드박스, 기본 512KB 이하 단일 파일 페이지"
+  ],
+  "source_quote": "Give the pages you make with AI a home on your own domain.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

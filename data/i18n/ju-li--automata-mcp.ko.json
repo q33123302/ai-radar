@@ -1,0 +1,19 @@
+{
+  "slug": "ju-li-automata-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.887Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "WhatsApp·Telegram·PostgreSQL·이메일을 위한 MCP 접근 제어 계층",
+  "problem": "많은 MCP 서버가 연결만 하면 계정이 닿는 모든 데이터를 AI에 넘깁니다. Automata는 연결마다 별도 토큰을 발급해 표, 채팅, 폴더, 도구 단위로 범위를 제한하며 만료·회전·폐기가 가능합니다.",
+  "features": [
+    "PostgreSQL은 쿼리 계획을 테이블 허용 목록으로 검사하며 기본 읽기 전용",
+    "WhatsApp과 Telegram 토큰은 채팅별로 범위 제한",
+    "호스팅 버전 또는 자체 호스팅 선택 가능, MIT 라이선스"
+  ],
+  "source_quote": "Automata is a free, open-source MCP access control layer for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

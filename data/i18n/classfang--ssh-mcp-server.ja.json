@@ -1,0 +1,19 @@
+{
+  "slug": "classfang-ssh-mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.810Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "a560aaef253245ab5d24de73c54e2d20b4dedf16",
+  "one_liner": "SSH でコマンド実行・ファイル授受・バックグラウンドジョブを操作する MCP サーバー",
+  "problem": "AI クライアントは安全な SSH 経路なしにリモートサーバーを操作できません。本 MCP サーバーはコマンド実行、SFTP でのファイル読み書きと転送、バックグラウンドジョブ管理を可能にし、コマンド許可リストとパス制限を備えます。",
+  "features": [
+    "接続一覧、コマンド実行、テキスト読書き、アップロード・ダウンロード、ジョブ管理の MCP ツール",
+    "コマンド許可リスト、SFTP パス制限、ホスト鍵検証、複数ホスト設定に対応",
+    "秘密鍵・パスワード・踏み台・多要素認証・資格情報の暗号化保存をサポート"
+  ],
+  "source_quote": "让 MCP 客户端通过 SSH 执行命令、读写文件和管理后台任务。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

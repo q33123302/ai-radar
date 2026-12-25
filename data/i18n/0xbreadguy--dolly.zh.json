@@ -1,0 +1,19 @@
+{
+  "slug": "0xbreadguy-dolly",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.866Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3bdf17df99e819869f63d203488e87b6f8612d17",
+  "one_liner": "把应用截图渲染成 4K 3D 产品短片的本地电影舞台",
+  "problem": "普通界面截图缺乏景深与质感，难以做出产品宣传片。Dolly 将 @2x/@4x 界面帧或录屏放到虚拟屏幕上，用真实镜头光学渲染浅景深、亚像素与玻璃反光。",
+  "features": [
+    "五通道 RGBA16F HDR 着色管线，渲染镜头模糊、子像素与光晕",
+    "单窗口 60fps 工作室，可实时光焦、检查亚像素并编辑关键帧",
+    "stage.json 与帧文件可提交 Git，经 ffmpeg 导出并支持 MCP 代理控制"
+  ],
+  "source_quote": "Turn flat screenshots of your app into close-up 3D product films.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

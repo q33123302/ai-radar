@@ -1,0 +1,19 @@
+{
+  "slug": "microsoft-markitdown",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.744Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "8395168cb81caaf198c7c78a63b46447168287d2",
+  "one_liner": "面向 LLM 的 Python 工具：把 PDF、Office 文档、图片、音频、HTML 等转换为 Markdown。",
+  "problem": "大模型和文本分析流程需要结构清晰、节省 token 的文本，但原始文件格式繁杂。MarkItDown 将常见文档和媒体转换为 Markdown，同时保留标题、列表、表格和链接等结构。",
+  "features": [
+    "支持 PDF、PowerPoint、Word、Excel、HTML、CSV、JSON、XML、ZIP、EPub、图片、音频和 YouTube 链接。",
+    "转换时保留标题、列表、表格与链接等文档结构，便于后续文本分析。",
+    "提供命令行用法，可读取文件或管道输入，并按格式安装可选依赖。"
+  ],
+  "source_quote": "MarkItDown is a lightweight Python utility for converting various files to Markdown for use with LLMs and related text analysis pipelines.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

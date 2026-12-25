@@ -1,0 +1,19 @@
+{
+  "slug": "sahenjp-mekiki",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.853Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b43604d1cb27aeb913f66bdfde9e117f5b6c96cc",
+  "one_liner": "설치 전에 위조 패키지를 차단하고 의존성을 감사하는 Rust CLI",
+  "problem": "AI 에이전트는 존재하지 않는 위조 패키지를 설치해 공급망 위험을 만들기 쉽습니다. mekiki는 코드나 비밀 정보를 외부로 보내지 않고 설치 전에 패키지 실재와 안전성을 읽기 전용으로 확인합니다.",
+  "features": [
+    "hook으로 의심스러운 설치 명령을 실행 전에 차단",
+    "compare로 후보 오픈소스 프로젝트를 실제 데이터로 비교",
+    "audit로 Cargo.lock 등 의존성을 일괄 감사"
+  ],
+  "source_quote": "AIエージェントのインストール前に実在と安全をmekikiがチェック！",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

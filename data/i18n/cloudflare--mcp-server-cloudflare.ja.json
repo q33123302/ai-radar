@@ -1,0 +1,19 @@
+{
+  "slug": "cloudflare-mcp-server-cloudflare",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.769Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "44283f9b60988afc3b74f1b474874de142c8e81d",
+  "one_liner": "ドキュメント、コンテナ、ブラウザ描画、セキュリティ監査などを担う Cloudflare の製品別 MCP サーバー群。",
+  "problem": "AI クライアントから Cloudflare の設定確認や製品情報の取得、操作を行うには共通の入口が必要です。このリポジトリは分野別のリモート MCP サーバーを提供し、Cursor や Claude などのクライアントが自然言語で Cloudflare の各サービスを利用できるようにします。",
+  "features": [
+    "ドキュメント検索、コンテナ、ブラウザ描画、デジタル体験モニタリング、CASB、ブログなどの専用 MCP サーバーを含みます。",
+    "各サーバーは /mcp でステートレスな Streamable HTTP を提供し、廃止された /sse は 410 Gone を返します。",
+    "広範な API アクセスには別リポジトリの Cloudflare API MCP Server を推奨し、デモ用の最小サーバーも含みます。"
+  ],
+  "source_quote": "In this repository, you can find several MCP servers allowing you to connect to Cloudflare's service from an MCP client",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

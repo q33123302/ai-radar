@@ -1,0 +1,19 @@
+{
+  "slug": "stormhop-kurlo",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.853Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "基于 Go 与系统 WebView 的轻量开源 API 客户端",
+  "problem": "Electron 架构的 API 客户端通常体积大、启动慢、内存占用高。Kurlo 用 Go 和系统 WebView 实现 HTTP、GraphQL、gRPC 等多协议调试，并以纯 YAML 文件保存到 Git 仓库。",
+  "features": [
+    "支持 HTTP、GraphQL、gRPC、WebSocket、Kafka、MQTT、SOAP 等协议",
+    "请求以可读 YAML 文件存于 Git，支持导入 Postman/OpenAPI/HAR/cURL",
+    "内置模拟服务器、抓包代理、k6 压测与 14 种代码片段生成"
+  ],
+  "source_quote": "Every request is a readable YAML file, reviewed in the same pull request as the API change.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

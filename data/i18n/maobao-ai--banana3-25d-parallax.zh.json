@@ -1,0 +1,19 @@
+{
+  "slug": "maobao-ai-banana3-25d-parallax",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.804Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ba27c676986e221510bc5f7780bb5c6ddf041adf",
+  "one_liner": "把单张平面图转为 60fps 2.5D 视差视频的 Nano Banana 3 技能",
+  "problem": "静态插画和概念图缺少景深与运动感，难以直接用于转场或社媒短视频。该技能调用 Nano Banana 3 将图像拆成原生 RGBA 图层，并把原图像素回贴以保真，再用多平面透视投影渲染 60fps 视差运镜。",
+  "features": [
+    "调用 Nano Banana 3 按画面结构拆分为 3–6 个原生 RGBA 图层，最多三路并发",
+    "自动对齐并回贴原图像素，输出 SSIM、PSNR、MAE 报告与差异热力图",
+    "基于 OpenCV 与 FFmpeg 渲染 60fps 视频，内置推拉、横摇、希区柯克变焦等六种运镜"
+  ],
+  "source_quote": "Turn ONE flat image into a 60fps multi-plane 2.5D parallax reel with Nano Banana 3 native RGBA decomposition",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

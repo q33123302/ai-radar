@@ -1,0 +1,19 @@
+{
+  "slug": "walidboulanouar-freefall",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.765Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "支持任意模型的语音与屏幕代理，用户开口说话时它就开始在屏幕上执行操作。",
+  "problem": "传统语音助手需要等待指令说完再处理，且容易受限于特定模型。Freefall 持续传输屏幕和语音，在你说话时就开始操作，并把快速判断交给小型决策模型，大模型只负责规划。",
+  "features": [
+    "适用于 macOS、Windows 和 Linux（后两者为预览），支持 OpenAI、Anthropic、Google Gemini、OpenRouter 或本地模型。",
+    "实时传输屏幕画面与语音，边说边执行，并将即时判断交给快速决策模型。",
+    "定位为 OpenAI Skydive 的开源替代方案，安装包会校验 SHA-256。"
+  ],
+  "source_quote": "Freefall is a voice and screen agent for Mac, Windows and Linux (Windows and Linux in preview) that works with any model",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

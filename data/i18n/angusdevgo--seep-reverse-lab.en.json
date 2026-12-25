@@ -1,0 +1,19 @@
+{
+  "slug": "angusdevgo-seep-reverse-lab",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.776Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0847cc840d570937c7301efca0be9edbb69670bd",
+  "one_liner": "Agent-native multi-platform reverse-engineering and CWE-602 client-side authorization audit workbench.",
+  "problem": "Reverse-engineering toolchains are fragmented, and agents can drift or refuse during security audit tasks. Seep wraps Radare2, JADX, Apktool, Frida, and a PE engine into 38 MCP tools, then routes work by platform and task type through a softseep orchestrator.",
+  "features": [
+    "Unifies Radare2, JADX, Apktool, Frida, and a dependency-free PE engine behind 38 MCP tools.",
+    "softseep orchestrator auto-classifies platform and task type, then follows a seven-gate decision tree.",
+    "Ships 294 technical field journals, 14 desensitized paradigms, Lab Mode session memory, and one-click setup."
+  ],
+  "source_quote": "Seep consolidates fragmented reverse engineering toolchains (Radare2 / JADX / Apktool / Frida / IDA)",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

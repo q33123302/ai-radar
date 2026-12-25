@@ -1,0 +1,19 @@
+{
+  "slug": "johndfowler-burgee",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.949Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "固定ルールでエージェントの操作を実行・確認・拒否する門番ツール。",
+  "problem": "コーディングエージェントのコマンドは影響範囲が大きく、モデルやネットワークなしで各操作を事前に判定し、実行・確認・拒否へ振り分ける必要がある。",
+  "features": [
+    "ティア1は実行、ティア2は人の確認待ち、ティア3は理由付きで拒否",
+    "fx向けACPプロキシとClaude Code・Codex向けフック",
+    "セッション単位の予算上限と任意の署名付き判断台帳"
+  ],
+  "source_quote": "A host-agnostic blast-radius gate for coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

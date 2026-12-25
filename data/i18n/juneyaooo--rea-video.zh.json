@@ -1,0 +1,19 @@
+{
+  "slug": "juneyaooo-rea-video",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.758Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "af0fe6416a67558864d57b1e68b497c0acfbe2f7",
+  "one_liner": "逐镜头逆向分析视频是实拍、AI 生成还是代码制作，并给出复刻思路的 Agent 技能。",
+  "problem": "想学习或复刻一条热门视频的拍摄手法与生成方式，往往只能凭感觉猜测。rea-video 逐个镜头判断画面来源，输出适合人读的报告和分层 VIDEO.md 拆解，并提供复刻方案。",
+  "features": [
+    "区分实拍素材、AI 生成与代码制作，并分析机位、布光、镜头运动等拆解信息。",
+    "同时输出 report.html/PDF 报告与分层 VIDEO.md，让 AI 只读取回答问题所需部分。",
+    "可用 Gemini 或 Doubao 等视频模型提高判断准确度并为每个镜头生成复刻提示词；需 ffmpeg 和 Python 3.10+。"
+  ],
+  "source_quote": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

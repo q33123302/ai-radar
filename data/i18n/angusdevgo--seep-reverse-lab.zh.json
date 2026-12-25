@@ -1,0 +1,19 @@
+{
+  "slug": "angusdevgo-seep-reverse-lab",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.774Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0847cc840d570937c7301efca0be9edbb69670bd",
+  "one_liner": "Agent 原生多平台逆向工程与 CWE-602 客户端授权审计工作台，整合多种逆向工具链。",
+  "problem": "逆向工具链分散，代理在安全审计任务中容易决策漂移或拒绝执行。Seep 将 Radare2、JADX、Apktool、Frida 和 PE 引擎封装为 38 个 MCP 工具，并用 softseep 编排器按平台与任务类型自动路由。",
+  "features": [
+    "通过 38 个 MCP 工具统一封装 Radare2、JADX、Apktool、Frida 与 PE 引擎。",
+    "softseep 编排器先识别平台与任务类型，再按 7 道门控决策树选择路径。",
+    "内置 294 篇技术实录与 14 个脱敏范式，提供 Lab Mode 会话记忆与一键安装脚本。"
+  ],
+  "source_quote": "Seep consolidates fragmented reverse engineering toolchains (Radare2 / JADX / Apktool / Frida / IDA)",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

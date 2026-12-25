@@ -1,0 +1,19 @@
+{
+  "slug": "stormhop-kurlo",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.854Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Go와 시스템 WebView로 만든 가볍고 무료인 오픈소스 API 클라이언트",
+  "problem": "Electron 기반 API 클라이언트는 무겁고 시작이 느리며 계정에 묶이기 쉽습니다. Kurlo는 Go와 시스템 WebView로 HTTP, GraphQL, gRPC 등을 처리하고 요청을 읽기 쉬운 YAML로 Git 저장소에 보관합니다.",
+  "features": [
+    "HTTP, GraphQL, gRPC, WebSocket, Kafka, MQTT, SOAP 등 지원",
+    "Postman, Insomnia, Bruno, OpenAPI, HAR, cURL 컬렉션 가져오기",
+    "모의 서버, 캡처 프록시, k6 부하 테스트, 14개 대상 코드 스니펫"
+  ],
+  "source_quote": "Every request is a readable YAML file, reviewed in the same pull request as the API change.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

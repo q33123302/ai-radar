@@ -1,0 +1,19 @@
+{
+  "slug": "cloudflare-mcp-server-cloudflare",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.769Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "44283f9b60988afc3b74f1b474874de142c8e81d",
+  "one_liner": "문서, 컨테이너, 브라우저 렌더링, 보안 점검 등을 다루는 Cloudflare 제품별 MCP 서버 모음.",
+  "problem": "AI 클라이언트가 Cloudflare 계정 설정을 읽고 제품 정보를 얻고 작업을 실행하려면 일관된 연결 방식이 필요합니다. 이 저장소는 영역별 원격 MCP 서버를 제공해 Cursor, Claude 등이 자연어로 Cloudflare 서비스를 사용하게 합니다.",
+  "features": [
+    "문서 검색, 컨테이너, 브라우저 렌더링, 디지털 경험 모니터링, CASB, 블로그 등 전용 MCP 서버를 포함합니다.",
+    "각 서버는 /mcp에서 무상태 Streamable HTTP를 제공하며 폐기된 /sse 경로는 410 Gone을 반환합니다.",
+    "광범위한 API 접근에는 별도의 Cloudflare API MCP Server를 권장하며 최소 데모 서버도 포함합니다."
+  ],
+  "source_quote": "In this repository, you can find several MCP servers allowing you to connect to Cloudflare's service from an MCP client",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

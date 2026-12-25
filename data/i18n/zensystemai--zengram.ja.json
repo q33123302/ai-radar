@@ -1,0 +1,19 @@
+{
+  "slug": "zensystemai-zengram",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.865Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "マルチエージェント AI に共有記憶を与える Postgres ベースの MCP サーバー",
+  "problem": "複数の AI エージェントは別々に文脈を持ち、セッションをまたぐと忘れ、他者の発見を学べません。Zengram は型付きイベント、単一の Postgres と pgvector、複数経路の検索を備えた共通記憶を提供します。",
+  "features": [
+    "型付き不変イベント：キーによる事実更新、状態、意思決定を別ライフサイクルで管理",
+    "単一 Postgres に pgvector HNSW、構造化検索と全文検索を統合",
+    "アダプタ経由でマシンをまたいだ複数経路の意味検索が可能"
+  ],
+  "source_quote": "Shared memory for multi-agent AI systems.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

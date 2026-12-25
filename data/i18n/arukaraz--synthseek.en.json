@@ -1,0 +1,19 @@
+{
+  "slug": "arukaraz-synthseek",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.870Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "670061941beace3f83854bc5dfe3a88853b50cf5",
+  "one_liner": "Self-hosted multi-user music discovery and library automation with MCP tools",
+  "problem": "Setting up a music library often needs several API keys and still yields duplicates or wrong versions. Synthseek searches provider-agnostic catalogs, downloads from seven configurable sources, verifies files and keeps the library tidy, with MCP tools.",
+  "features": [
+    "Provider-agnostic catalog running on Deezer by default, so no API keys are needed to start",
+    "Seven download sources (P2P, Usenet, torrent, Subsonic, YouTube, SoundCloud, Internet Archive)",
+    "Files are checked before import; duplicates are recycled only when they sound like the same recording"
+  ],
+  "source_quote": "Self-hosted, multi-user music library automation.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

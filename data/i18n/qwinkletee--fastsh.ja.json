@@ -1,0 +1,19 @@
+{
+  "slug": "qwinkletee-fastsh",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.833Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "06155ef02a301a6153e93291446cf99af0bdf155",
+  "one_liner": "Windows 上の AI エージェント向けにコマンド実行を高速化する単体 exe と MCP サーバー",
+  "problem": "Windows の AI コーディングエージェントは、コマンドごとに新しいシェルを起動し、子プロセスがパイプを握ると 25〜60 秒待たされるため遅くなります。fastsh は常駐する 1 つの Rust 実行ファイルとしてコマンドを受け、出力を即時に返し 150 ms でハンドルを閉じます。",
+  "features": [
+    "rg、fd、awk、jq、sed、fetch など 50 以上の内蔵コマンドを 64 MB の RAM キャッシュ付きで実行",
+    "run_batch で 10〜15 件の独立コマンドを 1 回の呼び出しで並列実行",
+    "smart_digest で取得ページを 8.8 KB 未満の構造マップに要約し、stdio MCP サーバーも内蔵"
+  ],
+  "source_quote": "Run AI coding agents on Windows at Linux speed — in one standalone `.exe`.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

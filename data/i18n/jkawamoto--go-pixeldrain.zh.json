@@ -1,0 +1,19 @@
+{
+  "slug": "jkawamoto-go-pixeldrain",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.860Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Pixeldrain 的命令行工具、MCP 服务器与 Go SDK",
+  "problem": "在终端、脚本或 AI 工作流中分享文件时，往往需要打开浏览器操作。pd 提供命令行与 MCP 接口，可直接向 Pixeldrain 上传、下载和分享文件或相册。",
+  "features": [
+    "一键上传并生成可分享的 Pixeldrain 链接",
+    "支持相册合并（--album）、管道与 tar 目录流式上传",
+    "上传前可用 age 或 SSH 公钥做端到端加密"
+  ],
+  "source_quote": "upload, download, and share files or albums directly from your terminal, shell scripts, and AI workflows without needing to open a browser.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

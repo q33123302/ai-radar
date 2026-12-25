@@ -1,0 +1,19 @@
+{
+  "slug": "erayendes-app-store-connect-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.862Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "App Store Connect와 StoreKit 2를 한곳에서 다루는 MCP 서버",
+  "problem": "App Store Connect에서 리뷰, 빌드, 구독 가격을 하나씩 클릭해 처리하는 일은 번거롭습니다. Heimdall은 Apple 공식 OpenAPI 규격으로 790개 도구를 생성해 AI가 계정 작업을 수행하게 합니다.",
+  "features": [
+    "App Store Connect API와 App Store Server API(StoreKit 2) 모두 지원",
+    "14개 프로필, 51개 하위 프로필, 790개 도구 제공",
+    "리뷰 요약, 멈춘 빌드 확인, 구독 가격 변경, TestFlight 그룹 추가"
+  ],
+  "source_quote": "Your whole App Store Connect account, in one app.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "xytom-coding-tools-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.806Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "32340dfb8f9f64683bc7fd7aefdc902d8a07d23d",
+  "one_liner": "Model-neutral MCP coding runtime giving any chat client repo access",
+  "problem": "Chat apps like Claude Desktop usually cannot read, patch or run tests on a local repository. Coding Tools MCP exposes 18 workspace-confined tools for files, patches, commands, sessions and git, gated by permission modes.",
+  "features": [
+    "18 tools for file search, structured patches, command execution, interactive sessions and git",
+    "Confines operations to one workspace root and blocks traversal, symlink escapes and unsafe commands",
+    "Supports stdio or Streamable HTTP plus bearer tokens and OAuth 2.1 for remote access"
+  ],
+  "source_quote": "Give any AI chat or agent a safe pair of hands on your codebase.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

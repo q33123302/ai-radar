@@ -1,0 +1,19 @@
+{
+  "slug": "vmoranv-jshookmcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.784Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ffa9271e7142a99331d8374c49d1f7ab788c51f5",
+  "one_liner": "36 領域・735 ツールを 1 台の MCP サーバーに収めた、検索優先・プロファイル対応の逆解析ワークスペース。",
+  "problem": "フロントエンドやバイナリの逆解析ツールは多く、全スキーマを最初から公開するとモデルの文脈を圧迫します。jshook は検索優先のメタツールと search、workflow、full のプロファイルでトークン消費を抑えつつ、ブラウザ自動化、通信傍受、WASM 逆アセンブル、ネイティブ連携をまとめます。",
+  "features": [
+    "search プロファイルは約 3K トークンのメタデータのみを読み込み、full は全 841 ツールを公開します。",
+    "Chromium と Camoufox の検出回避自動化、CDP 接続、HTTPS 傍受用 CA、HTTP/2 フレーム生成、WebSocket 取得に対応します。",
+    "wabt による WASM 逆アセンブル、Frida/Ghidra/IDA 連携、FFI スキャン、ハードウェアブレークポイント、GraphQL/Burp Suite ブリッジを備えます。"
+  ],
+  "source_quote": "A search-first, profile-aware reverse-engineering workspace for AI agents",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

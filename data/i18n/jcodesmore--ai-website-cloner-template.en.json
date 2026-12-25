@@ -1,0 +1,19 @@
+{
+  "slug": "jcodesmore-ai-website-cloner-template",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.756Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "002e0439104f5a1cdf6529ff1f2e9fa76a31a6e9",
+  "one_liner": "Template and agent skill that clones any website into a clean Next.js app with one command.",
+  "problem": "Migrating or recreating an existing site by hand means tediously extracting assets, styles, and interactions. This template lets an AI coding agent map routes, observe source pages, extract real assets and fonts, implement editable components, and compare the rebuild against the source.",
+  "features": [
+    "Provides a /clone-website skill that maps, observes, builds, and compares source and local pages.",
+    "Built on Next.js 16, React 19, strict TypeScript, shadcn/ui, and Tailwind CSS v4.",
+    "Recommended with Claude Code and also supports Codex CLI, OpenCode, and Cursor; requires Node.js 24+."
+  ],
+  "source_quote": "Give your AI coding agent a URL and watch it recreate the website as a clean Next.js app.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

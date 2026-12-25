@@ -1,0 +1,19 @@
+{
+  "slug": "sahenjp-mekiki",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.852Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b43604d1cb27aeb913f66bdfde9e117f5b6c96cc",
+  "one_liner": "在安装前拦截伪造开源包并做依赖审计的 Rust 安全 CLI",
+  "problem": "AI 代理容易安装不存在的伪造包（slopsquatting），带来供应链风险。mekiki 以只读方式在安装前核验包的真实性与安全性，同时不把代码或机密发到外部。",
+  "features": [
+    "以 hook 拦截可疑包安装命令，例如伪包的 npm install",
+    "compare 子命令基于真实数据对比候选开源项目",
+    "audit 批量审计 Cargo.lock 等依赖锁文件"
+  ],
+  "source_quote": "AIエージェントのインストール前に実在と安全をmekikiがチェック！",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

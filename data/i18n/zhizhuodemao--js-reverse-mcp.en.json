@@ -1,0 +1,19 @@
+{
+  "slug": "zhizhuodemao-js-reverse-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.773Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "7a1904cfb4d396870d857918205694d661ec653d",
+  "one_liner": "Agent-first JS reverse-engineering MCP server with headed Chrome debugging, breakpoints, network analysis, and anti-detection.",
+  "problem": "Tracing JavaScript traffic, locating source, and setting breakpoints in a real browser often exposes debugger signals and dumps huge payloads into model context. js-reverse-mcp refactors Chrome DevTools into 39 orthogonal tools with progressive evidence retrieval and lazy debugger activation.",
+  "features": [
+    "Network and protocol forensics: HTTP request filtering, Set-Cookie change tracing, initiator stacks, and WebSocket frame analysis.",
+    "Source location and debugging: search external, inline, and eval scripts plus five breakpoint types, stepping, and lossless export.",
+    "Uses @zhizhuodemao/patchright for protocol-level anti-detection with optional CloakBrowser fingerprinting and multi-page/iframe control."
+  ],
+  "source_quote": "面向 AI Agent 的浏览器 JavaScript 逆向取证与动态调试 MCP 服务。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

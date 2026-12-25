@@ -1,0 +1,19 @@
+{
+  "slug": "openstatushq-openstatus",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.764Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "実際のチェックに基づくオープンソースのステータスページと稼働監視、インシデント対応基盤。",
+  "problem": "障害時には監視、公開ステータスページ、インシデント通知を別々のツールで扱いがちです。openstatus はブランド付きステータスページ、27 リージョンからの稼働監視、インシデント連絡を統合し、YAML、Terraform、CLI、CI、MCP から操作できます。",
+  "features": [
+    "独自ドメインでステータスページを公開し、パスワード保護、メンテナンス時間、メールや RSS、Webhook 通知に対応します。",
+    "27 のグローバルリージョン・3 クラウド事業者からサーバー、Web サイト、API を並行監視し、Slack、Discord、PagerDuty、メールなどで通知します。",
+    "ダッシュボードや Slack でインシデント対応でき、MCP 経由で Claude、ChatGPT、Cursor からも管理可能です。AGPL-3.0 でセルフホストできます。"
+  ],
+  "source_quote": "The open-source status page, backed by real checks.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

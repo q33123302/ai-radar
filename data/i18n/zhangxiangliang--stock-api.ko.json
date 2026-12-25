@@ -1,0 +1,19 @@
+{
+  "slug": "zhangxiangliang-stock-api",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.787Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3737bc306435f567f38185fb4fb7b014be260e6d",
+  "one_liner": "Node.js, 브라우저, CLI, MCP에서 A주와 홍콩·미국 주식, 상장 ETF를 조회하는 무의존성 시세 도구.",
+  "problem": "스크립트나 웹 페이지, AI 어시스턴트에서 A주와 홍콩, 미국 주식 시세를 조회하려면 여러 데이터 소스를 따로 연동해야 합니다. stock-api는 Tencent, Sina, Eastmoney 데이터 소스를 내장하고 자동 폴백으로 시세, 캔들, 검색, 진단을 하나의 API로 제공합니다.",
+  "features": [
+    "기본 stocks.auto는 tencent, sina, eastmoney 순으로 폴백하며 단일 데이터 소스를 지정할 수도 있습니다.",
+    "Node.js/브라우저 API, CLI 명령, MCP 도구(get_stock, get_stocks, get_klines, search_stocks, inspect_stock)를 제공합니다.",
+    "SH/SZ/HK/US 접두사 종목 코드와 TypeScript 타입을 지원하며 런타임 의존성이 없습니다."
+  ],
+  "source_quote": "`stock-api` 是一个零运行时依赖的股票行情工具，支持 Node.js、浏览器、CLI 和 MCP。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

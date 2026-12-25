@@ -1,0 +1,19 @@
+{
+  "slug": "stanislavv01-pdfctx",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.819Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "d2c01c81286e66f762579afb6f3a3777681156c4",
+  "one_liner": "Local document retrieval MCP server turning PDFs and Office files into section trees",
+  "problem": "Agents answering questions over long PDFs and financial filings need to find the right evidence page without expensive LLM indexing. pdfctx builds a section tree with page and bounding box metadata and gives agents navigation, search and context packing tools.",
+  "features": [
+    "Turns PDF, Word, PowerPoint, HTML and Markdown into a section tree of paragraphs and tables with page and bounding boxes",
+    "Local MCP server answering searches in about 50 ms with no LLM at indexing time",
+    "Tools to navigate, search, cite and pack context, with row-by-row reading of borderless SEC-style tables"
+  ],
+  "source_quote": "Document retrieval for AI agents: PDF, Word, PowerPoint, HTML and Markdown.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

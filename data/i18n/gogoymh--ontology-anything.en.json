@@ -1,0 +1,19 @@
+{
+  "slug": "gogoymh-ontology-anything",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.817Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Rust microservice extracting verified ontologies from text, media and video",
+  "problem": "Building a knowledge graph from mixed documents, images, audio and video usually requires gluing preprocessors, prompts and schema checks together. Ontology Anything is a stateless Rust microservice and MCP server that extracts schema-grounded entities and relations with provenance for every fact.",
+  "features": [
+    "Extracts entities and relations from PDF, Office, tables, code, chats, images, audio and video",
+    "Keeps provenance for every fact and reads what it can without model calls, sending the rest to an LLM",
+    "Exposes HTTP, gRPC and MCP interfaces and outputs JSON, JSON-LD, Turtle, Neo4j, GraphML or Mermaid"
+  ],
+  "source_quote": "An ontology gives a domain one shared model: what kinds of things exist, how they relate, and which rules they follow.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

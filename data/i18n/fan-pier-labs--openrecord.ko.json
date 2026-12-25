@@ -1,0 +1,19 @@
+{
+  "slug": "fan-pier-labs-openrecord",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.859Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Claude Desktop과 CLI에서 Epic 전자의무기록에 접속하는 MCP 서버",
+  "problem": "Claude Desktop과 CLI 클라이언트는 개인 전자의무기록에 바로 접근하기 어렵습니다. 이 프로젝트는 EHR 및 Epic 건강 기록 접근을 위한 MCP 서버와 MCPB 번들을 제공합니다.",
+  "features": [
+    "Claude Desktop과 CLI용 stdio 방식 MCP 서버",
+    "EHR 및 Epic 건강 기록을 대상으로 하는 MCPB 번들 패키징",
+    "로컬 실행을 위한 명령줄 진입점 포함"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": false,
+    "review": "manual_batch_pass"
+  }
+}

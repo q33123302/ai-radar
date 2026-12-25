@@ -1,0 +1,19 @@
+{
+  "slug": "destrayon-connapse",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.909Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "하이브리드 검색과 에이전트 기억을 갖춘 자가 호스팅 지식베이스.",
+  "problem": "AI 에이전트는 세션마다 기억을 잃고 기업 문서는 흩어져 있어, 자가 호스팅으로 여러 소스를 색인하고 출처가 붙은 검색과 기억을 MCP로 제공한다.",
+  "features": [
+    ".NET 10, PostgreSQL, pgvector 기반 하이브리드 검색과 재정렬",
+    "파일, SFTP, S3, Azure Blob, GitHub, Confluence, Jira 연동",
+    "날짜가 붙은 에이전트 기억과 출처 보존, 사용자 권한별 결과 축소"
+  ],
+  "source_quote": "Connapse is a self-hosted knowledge base for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

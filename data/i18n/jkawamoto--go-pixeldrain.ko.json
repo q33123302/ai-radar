@@ -1,0 +1,19 @@
+{
+  "slug": "jkawamoto-go-pixeldrain",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.861Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Pixeldrain 파일 공유를 CLI와 MCP로 처리하는 도구 및 Go SDK",
+  "problem": "터미널, 스크립트, AI 워크플로에서 파일을 공유하려면 브라우저를 열어야 했습니다. pd는 CLI, MCP 서버, Go SDK로 Pixeldrain에 파일과 앨범을 직접 업로드하고 공유합니다.",
+  "features": [
+    "명령 한 번으로 업로드하고 공유 링크 즉시 생성",
+    "앨범 병합(--album), stdin 파이프, tar 디렉터리 스트리밍 지원",
+    "업로드 전 age 또는 SSH 공개키로 클라이언트 측 종단간 암호화"
+  ],
+  "source_quote": "upload, download, and share files or albums directly from your terminal, shell scripts, and AI workflows without needing to open a browser.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

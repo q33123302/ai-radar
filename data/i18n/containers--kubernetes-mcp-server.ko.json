@@ -1,0 +1,19 @@
+{
+  "slug": "containers-kubernetes-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:41.126Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "2273f79d4c2a09007a4f504d79d9df9b7cb77c3d",
+  "one_liner": "kubectl이나 Helm CLI를 감싸지 않고 Kubernetes API와 직접 통신하는 Go 네이티브 MCP 서버.",
+  "problem": "일부 Kubernetes MCP 서버는 kubectl이나 helm을 감싸기만 해 외부 도구 설치와 프로세스 오버헤드가 생깁니다. 이 서버는 Go 네이티브 구현으로 Kubernetes API와 직접 상호작용하며 단일 바이너리로 여러 클러스터를 다룹니다.",
+  "features": [
+    "kubectl이나 helm을 거치지 않고 Kubernetes API 서버와 직접 통신하며 Node나 Python이 필요 없습니다.",
+    "모든 Kubernetes/OpenShift 리소스 CRUD, Pod 로그와 exec, 네임스페이스, 이벤트, Helm, Tekton 작업을 지원합니다.",
+    "여러 클러스터를 동시에 다루고 CLI 인자, TOML 설정, 환경 변수, OpenTelemetry 관측을 지원합니다."
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

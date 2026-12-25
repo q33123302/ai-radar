@@ -1,0 +1,19 @@
+{
+  "slug": "oraios-serena",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:41.119Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3370ac7db89c5d89599f869335056e35210058a1",
+  "one_liner": "MCP toolkit giving coding agents IDE-like semantic code retrieval, editing, refactoring, and debugging.",
+  "problem": "Coding agents that rely on line numbers or plain text search make error-prone, inefficient changes in larger codebases. Serena works at the symbol level over MCP, offering IDE-grade retrieval, cross-file renames, reference lookups, and refactoring tools.",
+  "features": [
+    "Connects to any client and LLM through MCP, providing symbol-level semantic code retrieval and editing.",
+    "Agent-first tool design with high-level abstractions instead of line numbers or primitive search patterns.",
+    "v2 adds a REPL-based agent interface and supports Claude Code, Cursor, VS Code, JetBrains, and other clients."
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

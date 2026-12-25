@@ -1,0 +1,19 @@
+{
+  "slug": "es-ine-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.828Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "37935acae83d316dc05366fc150dcce2409ce08e",
+  "one_liner": "스페인 통계청 INE 공개 통계 API를 조회하는 MCP 서버",
+  "problem": "스페인 관련 질문에 답하는 AI는 공식 수치 대신 오래된 학습 데이터에 의존하기 쉽습니다. 이 MCP 서버는 INE JSON API를 조회해 통계 작업 찾기, 필터 해석, 공식 표 링크가 포함된 수치 반환을 돕습니다.",
+  "features": [
+    "INE 통계 작업, 표, 필터를 단계적으로 안내하고 출처 포함 수치를 반환하는 도구 5개",
+    "스페인 전역과 지역 구분을 아우르는 INE 통계 작업 166개(표 제공 110개) 지원",
+    "모든 결과에 표 ID, 공개 URL, 적용 필터, 기간, INE 공식 출처 문구 포함"
+  ],
+  "source_quote": "Official statistics of Spain, straight from the source, for any AI assistant.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

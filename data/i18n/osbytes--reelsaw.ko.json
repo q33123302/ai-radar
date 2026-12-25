@@ -1,0 +1,19 @@
+{
+  "slug": "osbytes-reelsaw",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.893Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "긴 영상을 로컬에서 세로형 숏클립으로 잘라주는 셀프 호스팅 도구",
+  "problem": "긴 영상을 게시용 숏클립으로 만들려면 전사, 장면 선별, 세로 재구성, 자막 입히기를 여러 도구에서 해야 합니다. Reelsaw는 체크포인트 파이프라인으로 이를 자동화하며 Ollama와 Whisper로 완전 로컬 실행도 지원합니다.",
+  "features": [
+    "수집·전사·다듬기·장면 선정·렌더링으로 이어지며 중단 후 재개하는 파이프라인",
+    "장면마다 기준표로 점수를 매기고 상위 후보를 맞대결로 순위화",
+    "얼굴 추적, 화자 감지, 분할 화면, 깔끔한 자막과 MCP 도구 제공"
+  ],
+  "source_quote": "Turn long videos into short clips, on your own machine.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

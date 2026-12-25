@@ -1,0 +1,19 @@
+{
+  "slug": "lymvista-deskdive",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.801Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "173de0e9689de7657608c01b4003bdc6574a4159",
+  "one_liner": "6 ms 未満の画面取得と stdio MCP を備えた 16 MB の Rust 製デスクトップエージェント",
+  "problem": "コンピュータ操作エージェントは重い Electron アプリが多く、画面取得も遅く、特定モデルに縛られがちです。DeskDive は単一の Rust バイナリでミリ秒単位の画面取得を行い、DeepSeek や Gemini Live、Ollama など任意のモデルで動きます。",
+  "features": [
+    "16.3 MB のネイティブ Rust バイナリ、1080p 取得 6 ms 未満・クリック 10〜15 ms",
+    "DeepSeek、Gemini Live、Ollama、OpenAI 互換モデルなど任意のモデルに対応",
+    "stdio MCP サーバーを公開し、Claude Code・Codex・Cursor・OpenCode からデスクトップを操作"
+  ],
+  "source_quote": "16.3 MB native Rust open-source alternative to OpenAI Skydive. Millisecond local clicks with any model.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

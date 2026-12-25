@@ -1,0 +1,19 @@
+{
+  "slug": "openorangeai-openorange",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.942Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "OpenOrangeのクラウドAIエージェントを操作する公式CLIとスキル。",
+  "problem": "ターミナルからクラウドのAIエージェントと会話し、その計算機のシェルを開き利用額を確認するのが手間であり、CLIとスキルでこれを統一する。",
+  "features": [
+    "エージェントとのチャット、計算機上のシェル、利用額の追跡",
+    "uv、npx、Homebrew、自前のSunportからの導入に対応",
+    "oo skill installでClaude CodeやCodexなどにAgent Skillを追加"
+  ],
+  "source_quote": "Chat with your AI agents, open a shell on their computers, and track spending from your terminal.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

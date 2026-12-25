@@ -1,0 +1,19 @@
+{
+  "slug": "51bodila-quant-trading-math",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.770Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "80d1624d91c0844ae8cd4c0e9a61ee9486fd75ea",
+  "one_liner": "量化交易核心数学库与 MCP 服务器，包含 10 个层级、50 个公式和经测试的 Python 函数。",
+  "problem": "大模型做量化数学时常靠猜，交易策略的统计显著性也容易被忽略。quant-trading-math 提供经单元测试的 Python 函数和 150 个 MCP 工具，并用命令行检查策略夏普比是否稳健。",
+  "features": [
+    "涵盖概率、统计、线性代数、优化、时间序列、随机过程、衍生品、风险、市场微观结构与研究 10 个层级。",
+    "作为 MCP 服务器向 Claude、Cursor 或 Codex 暴露 150 个带公式与示例说明的函数工具，无需 API Key。",
+    "提供 qtmath-check 命令，对日收益率 CSV 计算显著性、概率与缩减夏普比、回撤、VaR、凯利仓位并给出结论。"
+  ],
+  "source_quote": "The core math behind quant trading bots, in one repo.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "yyexee-ai-stock-screener",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.830Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "a9cbb43d70dccbaecc6491aafb94c9aaf7279cd4",
+  "one_liner": "AI stock screener for US equities with YAML factor strategies and MCP",
+  "problem": "Screening US equities with custom factor rules often requires heavy data subscriptions or brittle scripts. yyexe runs YAML-defined factor strategies over a 2,500+ ticker snapshot with only four dependencies and outputs structured JSON via CLI, MCP or agent skill.",
+  "features": [
+    "Factor strategies defined in YAML with built-in presets such as us_momentum_quality",
+    "Screens a 2,500+ ticker US snapshot and returns ranked sector-diversified JSON picks",
+    "Runs as a CLI, stdio MCP server or agent skill for Claude Code, Codex and Gemini CLI"
+  ],
+  "source_quote": "factor strategies in YAML, 2,500+ ticker snapshot, sector-diversified picks, structured JSON out.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

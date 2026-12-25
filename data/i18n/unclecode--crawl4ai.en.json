@@ -1,0 +1,19 @@
+{
+  "slug": "unclecode-crawl4ai",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.753Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "9916f5b87c61864b027bf0c10debdea9ba1056ac",
+  "one_liner": "Open-source crawler plus hosted scraping, extraction, and search API for AI agents and data pipelines.",
+  "problem": "Feeding web pages into RAG or AI agents means juggling browsers, proxies, and noisy HTML first. Crawl4AI turns pages into clean Markdown, extracts structured JSON, or searches the live web, and this Apache-2.0 crawler can be self-hosted.",
+  "features": [
+    "Hosted API scrapes pages to Markdown, extracts structured JSON, and searches the web with a free API key and 1,000 monthly credits.",
+    "One key covers /extract, /search, /serp, /answer, batch scraping, jobs, and a hosted MCP endpoint.",
+    "The repo holds the Apache-2.0 crawler powering the cloud service, runnable via Python or Docker."
+  ],
+  "source_quote": "Crawl4AI Cloud is a hosted web scraping, extraction, and search API for AI agents and data pipelines.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "softeria-ms-365-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.809Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3144ae5ebeea180df9a9cd0de1cb2b54a70df114",
+  "one_liner": "Graph API로 Microsoft 365와 Office 서비스를 연결하는 MCP 서버",
+  "problem": "AI 도우미는 별도 연동 없이는 Outlook, OneDrive, Teams, SharePoint 데이터에 접근하지 못합니다. 이 MCP 서버는 300개 넘는 도구를 Microsoft Graph 엔드포인트에 1대1 매핑하고 개인·조직 계정, 읽기 전용 모드, 도구 필터링을 지원합니다.",
+  "features": [
+    "메일, 캘린더, 파일, Teams 등 Microsoft Graph 엔드포인트에 1대1 매핑된 300여 개 도구",
+    "MSAL 인증으로 글로벌, 21Vianet 중국, GCC High 클라우드 환경 지원",
+    "읽기 전용 모드, 도구 프리셋, 동적 검색, 선택적 TOON 출력 형식 지원"
+  ],
+  "source_quote": "A Model Context Protocol (MCP) server for interacting with Microsoft 365 and Microsoft Office services through the Graph API.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

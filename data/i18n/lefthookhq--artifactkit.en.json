@@ -1,0 +1,19 @@
+{
+  "slug": "lefthookhq-artifactkit",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.936Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Hexagonal core for self-hosting AI-made HTML artifacts with versions and share links.",
+  "problem": "Pages made by AI often live on third-party hosts with little control over versions or access; ArtifactKit lets agents publish and update HTML artifacts on your own domain through MCP, HTTP or CLI.",
+  "features": [
+    "Append-only versions with stale-write refusal instead of silent overwrite",
+    "Revocable, rotatable share links as capability tokens with optional passphrases",
+    "CSP with connect-src none and sandboxed single-file pages under 512 KB by default"
+  ],
+  "source_quote": "Give the pages you make with AI a home on your own domain.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

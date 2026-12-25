@@ -1,0 +1,19 @@
+{
+  "slug": "olgasafonova-miro-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.895Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "通过 MCP 在命令行管理 Miro 看板、便签、框架与图表的 Go 服务器。",
+  "problem": "团队在 Miro 上开展工作坊、回顾和规划会议时需要大量手动点击；该服务器让 Claude、Cursor 等 MCP 客户端直接读写看板内容。",
+  "features": [
+    "提供 110 个工具，覆盖看板、便签、形状、卡片、文档、表格与分组",
+    "支持从 Mermaid 生成流程图和时序图，并可批量创建条目",
+    "单一二进制、覆盖全平台，支持 stdio 与 HTTP 接入主流 AI 工具"
+  ],
+  "source_quote": "Read boards, create stickies, organize frames, and generate diagrams through Claude, Cursor, or any MCP client.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

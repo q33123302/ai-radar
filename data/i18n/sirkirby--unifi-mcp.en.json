@@ -1,0 +1,19 @@
+{
+  "slug": "sirkirby-unifi-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.798Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b7e020086540025d5a1e2826de941dfbc395f900",
+  "one_liner": "MCP servers and Graph API for UniFi Network, Protect, Access and more",
+  "problem": "Managing a UniFi deployment across Network, Protect, Access and storage apps usually requires separate interfaces. This project provides MCP servers for each UniFi application so agents and workflows can query and manage devices, protect cameras, access and NAS.",
+  "features": [
+    "Separate MCP servers for Network (224 tools), Protect (71), Access (37), Site Manager, InnerSpace and Drive",
+    "Connects to named consoles and supports serving multiple consoles per server",
+    "Ships agent skills, Claude Code/Codex/OpenClaw plugins and preview-first write operations"
+  ],
+  "source_quote": "Leverage agents and agentic AI workflows to manage your UniFi deployment.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

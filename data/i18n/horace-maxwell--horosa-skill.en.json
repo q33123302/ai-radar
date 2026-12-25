@@ -1,0 +1,19 @@
+{
+  "slug": "horace-maxwell-horosa-skill",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.821Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Local MCP server and CLI exposing 122 astrology and Chinese metaphysics techniques",
+  "problem": "AI assistants lack reliable, locally runnable astrology and Chinese divination calculations. Horosa Skill packages 122 Horosa techniques as an offline-first MCP server and JSON-first CLI so any AI client can call them without network access.",
+  "features": [
+    "122 astrology and Chinese metaphysics techniques including Western natal, BaZi, Zi Wei, Liu Yao and Tarot",
+    "Runs locally and offline with a unified envelope output per technique",
+    "Available as an MCP server over stdio or HTTP and as a JSON-first CLI"
+  ],
+  "source_quote": "A local-first MCP server & CLI that exposes 122 real astrology & Chinese metaphysics techniques from Horosa (星阙) to any AI client.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

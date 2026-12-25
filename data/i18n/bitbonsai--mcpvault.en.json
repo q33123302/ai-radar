@@ -1,0 +1,19 @@
+{
+  "slug": "bitbonsai-mcpvault",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.791Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "d5e252b55189c9f94a3ff832fc05cd6d8b7ae910",
+  "one_liner": "Local MCP server for safe reading, searching and editing of Obsidian vaults",
+  "problem": "AI assistants cannot safely edit Obsidian notes without risking path escapes or mangled frontmatter. MCPVault works directly on vault files, confines access to the configured vault root, and exposes 18 tools for notes, search, metadata and wiki links.",
+  "features": [
+    "18 tools for reading, writing, patching, moving notes, searching with BM25 and managing frontmatter and tags",
+    "Path checks block traversal, symlink escapes, dotfiles, .obsidian, .git and node_modules",
+    "AST-aware frontmatter updates preserve formatting and destructive actions require matching confirmation paths"
+  ],
+  "source_quote": "A local MCP server that lets compatible clients read, search, and edit notes in an Obsidian vault.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

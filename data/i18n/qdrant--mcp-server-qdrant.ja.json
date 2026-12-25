@@ -1,0 +1,19 @@
+{
+  "slug": "qdrant-mcp-server-qdrant",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.796Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "2abc77c1df4e70f0f910df2efc547bb6ad2ca657",
+  "one_liner": "Qdrant を LLM の意味記憶層にする公式 MCP サーバー",
+  "problem": "LLM アプリケーションは会話をまたいで情報を保存・検索する仕組みを必要とします。Qdrant 公式の MCP サーバーは保存と検索のツールを提供し、埋め込みベクトルを使って Qdrant データベースに記憶を保存・想起します。",
+  "features": [
+    "情報を保存・取得する qdrant-store と qdrant-find ツール（メタデータ付き保存に対応）",
+    "URL と API キーによるリモート Qdrant、またはローカルデータベースパスに対応",
+    "fastembed による埋め込み生成と、コレクション名・モデルの設定が可能"
+  ],
+  "source_quote": "An official Model Context Protocol server for keeping and retrieving memories in the Qdrant vector search engine.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

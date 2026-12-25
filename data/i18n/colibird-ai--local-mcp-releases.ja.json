@@ -1,0 +1,19 @@
+{
+  "slug": "colibird-ai-local-mcp-releases",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.857Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "メール・メッセージ・カレンダー・ファイルを AI にまとめて渡すローカル MCP アプリ",
+  "problem": "答えがメールやメッセージ、カレンダー、ファイルに分散し、検索とコピーを繰り返す羽目になります。LMCP は許可したアプリを MCP で接続し、Claude や ChatGPT、Codex、Cursor が文脈を集めて行動できるようにします。",
+  "features": [
+    "メール、メッセージ、カレンダー、ファイルを一つの文脈に集約",
+    "macOS・Windows 向けデスクトップ版と npm ラッパーを配布",
+    "Claude、ChatGPT、Codex、Cursor などの MCP クライアントに対応"
+  ],
+  "source_quote": "LMCP connects compatible assistants to your apps and accounts through the Model Context Protocol (MCP).",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "veelenga-claude-mermaid",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.834Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "在浏览器中实时渲染并导出 Mermaid 图表的 MCP 服务",
+  "problem": "在 Claude Code 等 MCP 客户端里绘制 Mermaid 图表时，缺少即时可视化反馈很不方便。该服务在浏览器中渲染图表并随编辑实时刷新，支持导出 SVG、PNG 或 PDF，并可配置主题与同时预览多张图。",
+  "features": [
+    "编辑图表时在浏览器中实时刷新预览，无需手动重新渲染",
+    "可选 Artifact 模式，将图表发布为可分享的 Claude Artifact 而非启动本地服务",
+    "支持导出 SVG、PNG、PDF，内置主题、尺寸缩放与多 preview_id 同时预览"
+  ],
+  "source_quote": "Automatically renders diagrams in your browser with real-time updates as you refine them.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "walidboulanouar-freefall",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.766Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "話している途中から画面上で動作し、任意のモデルで動く音声・画面エージェント。",
+  "problem": "従来の音声アシスタントは指示が終わるのを待ち、特定モデルに縛られがちです。Freefall は画面と音声をストリーミングし、話している間に動き始め、素早い判断を高速な判断モデルへ任せて大きいモデルは計画に集中させます。",
+  "features": [
+    "Mac、Windows、Linux 向けの音声・画面エージェントです（Windows と Linux はプレビュー）。",
+    "OpenAI、Anthropic、Google Gemini、OpenRouter、またはローカル実行モデルで動作します。",
+    "画面と音声をストリームし、発話中から操作を開始し、即時の判断を高速モデルに処理させます。"
+  ],
+  "source_quote": "Freefall is a voice and screen agent for Mac, Windows and Linux (Windows and Linux in preview) that works with any model",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

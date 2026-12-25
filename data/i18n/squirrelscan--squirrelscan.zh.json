@@ -1,0 +1,19 @@
+{
+  "slug": "squirrelscan-squirrelscan",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.824Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "面向编程代理的网站质量审计 CLI 与 MCP 服务",
+  "problem": "网站的 SEO、无障碍、性能与安全检测常分散在多个工具中，编程代理难以消费其结果。squirrelscan 提供 380 多条确定性检查规则，并通过 CLI、代理、云端或 MCP 给出可直接执行的修复建议。",
+  "features": [
+    "覆盖 SEO、无障碍、性能、安全与代理体验等 15 类共 380 多条规则",
+    "面向大模型优化的检查结论与具体修复建议，便于代理完成审计、修复、复审循环",
+    "支持 CLI、托管或本地 MCP 服务、API 以及面向 JS 站点的云端浏览器渲染"
+  ],
+  "source_quote": "380+ checks across performance, security, accessibility, SEO, agent experience and 10 more categories, with exact fixes for your coding agent.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

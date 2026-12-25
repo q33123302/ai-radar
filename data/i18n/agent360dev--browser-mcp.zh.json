@@ -1,0 +1,19 @@
+{
+  "slug": "agent360dev-browser-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.862Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "在已登录的 Chrome 中操控浏览器的本地 MCP 工具",
+  "problem": "新的自动化浏览器实例往往没有登录态，遇到两步验证就会中断。Browser MCP 通过 Chrome 扩展与本机服务器，让代理直接操作用户已登录的 Chrome，并可停下来向用户索取 2FA 验证码。",
+  "features": [
+    "复用已登录的 Chrome，无需重新登录各站点",
+    "遇到 2FA 时暂停并向用户询问验证码后继续",
+    "采用 MIT 许可，本机运行且无需账号，通过一次性配对码绑定"
+  ],
+  "source_quote": "Your agent in the Chrome you're already signed into.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

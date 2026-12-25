@@ -1,0 +1,19 @@
+{
+  "slug": "sai2fast-zword",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.772Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0d375b3a43154bcfaa2febbc6abc65297f48fd88",
+  "one_liner": "AI エージェント向けに作られた逆解析エンジン。バイナリ全体を数秒で逆コンパイルし、元バイトに裏付けられた回答を返します。",
+  "problem": "大きなバイナリを関数ごとに解析すると時間がかかり、モデルの文脈も冗長な出力で埋まりがちです。Zword は Rust 製の自己完結エンジンで、ファイル全体を素早く逆コンパイルし、参照をたどり、ファイルから直接読んだ内容と推測を区別して示します。",
+  "features": [
+    "バイナリ全体の速度：5 つの実バイナリの 34,063 関数を 18 秒で擬似コード化し、失敗はありませんでした。",
+    "ネイティブ MCP で検索、逆コンパイル、呼び出し元、文字列、差分を 1 回の呼び出しで提供。ページ分割され複数エージェントで共有できます。",
+    "JVM も Python も不要な Rust 実装で、IPSW、kernelcache、dyld 共有キャッシュ、APK、IPA、ディスクイメージ内でも動作します。"
+  ],
+  "source_quote": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

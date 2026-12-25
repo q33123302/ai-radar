@@ -1,0 +1,19 @@
+{
+  "slug": "51bodila-quant-trading-math",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.771Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "80d1624d91c0844ae8cd4c0e9a61ee9486fd75ea",
+  "one_liner": "10개 레벨, 50개 공식, 테스트된 Python 함수를 담은 퀀트 트레이딩 수학 라이브러리 및 MCP 서버.",
+  "problem": "LLM에 옵션 가격이나 켈리 비중을 물으면 추측하기 쉽고 백테스트 유의성도 과대평가되기 쉽습니다. quant-trading-math는 테스트된 Python 함수와 150개 MCP 도구를 제공해 에이전트가 실제 공식을 호출하게 하고, 전략의 샤프 비율이 유의한지 CLI로 확인합니다.",
+  "features": [
+    "확률, 통계, 선형대수, 최적화, 시계열, 확률과정, 파생상품, 리스크, 시장 미시구조, 연구의 10개 모듈을 포함합니다.",
+    "150개 함수를 MCP 도구로 Claude, Cursor, Codex에 제공하며 각 설명에 공식, 단위, 예제가 있고 API 키가 필요 없습니다.",
+    "qtmath-check가 일별 수익률 CSV로 유의성, 확률적·디플레이티드 샤프, 낙폭, VaR, 켈리 비중을 계산하고 결론을 제시합니다."
+  ],
+  "source_quote": "The core math behind quant trading bots, in one repo.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

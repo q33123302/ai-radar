@@ -1,0 +1,19 @@
+{
+  "slug": "lykhoyda-ask-llm",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.914Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "让编码助手调用另一家厂商模型获取第二意见的 MCP 服务器。",
+  "problem": "单个助手自审代码容易有盲点；Ask LLM 利用你已有的模型订阅，让 Claude Code 请 Codex 评审改动或由 Codex 请 Claude 挑战方案，无需 API 密钥或复制粘贴。",
+  "features": [
+    "支持跨厂商模型按需评审代码改动与挑战计划",
+    "使用现有订阅登录，不需要申请 API 密钥",
+    "提供仅安装技能的方式和 doctor 诊断命令"
+  ],
+  "source_quote": "Get a second opinion on your code or plan, inside your coding assistant, using the model subscriptions you already have.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

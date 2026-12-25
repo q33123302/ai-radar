@@ -1,0 +1,19 @@
+{
+  "slug": "mnemoverse-mcp-memory-server",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.903Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Hosted long-term memory MCP server shared across AI coding and chat tools.",
+  "problem": "Each AI tool keeps its own isolated memory; Mnemoverse stores decisions and preferences in a hosted engine reachable over MCP so one memory follows you across Claude Code, Cursor, VS Code and ChatGPT.",
+  "features": [
+    "Core tools for writing, natural-language recall, feedback reranking and shared rooms",
+    "Per-user domain namespaces plus memory graph and stats tools",
+    "Free tier with OAuth sign-in on the hosted endpoint or local API key setup"
+  ],
+  "source_quote": "Hosted long-term memory for AI agents over MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

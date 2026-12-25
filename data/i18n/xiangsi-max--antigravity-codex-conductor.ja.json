@@ -1,0 +1,19 @@
+{
+  "slug": "xiangsi-max-antigravity-codex-conductor",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.946Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AntigravityからOpenAI Codex CLIへ作業を委任するプラグインとMCPサーバー。",
+  "problem": "AntigravityからCodexに作業を渡すと提示内容や変更確認が追いにくいため、ローカルで動くプラグインが差分を返し、同じスレッドへフィードバックできるようにする。",
+  "features": [
+    "npm実行時依存なしで動くローカルなAntigravityプラグイン兼MCPサーバー",
+    "Codexが受け取ったプロンプトと変更されたファイルを確認",
+    "会話記録をMarkdownやJSONで出力、コア19ツールとUI17ツール"
+  ],
+  "source_quote": "Delegate a task to OpenAI Codex CLI from Antigravity, review the diff, and send feedback to the same thread.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

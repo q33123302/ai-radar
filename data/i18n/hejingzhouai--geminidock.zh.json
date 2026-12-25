@@ -1,0 +1,19 @@
+{
+  "slug": "hejingzhouai-geminidock",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.815Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "87f9237f51decb06292531eb874f730566ec87a3",
+  "one_liner": "把 macOS Gemini.app 变成后台无弹窗 CLI 与 MCP 子代理",
+  "problem": "用 macOS 本机 Gemini 应用处理编码子任务时，窗口弹出和切换会打断前台工作。GeminiDock 借助原生 Swift AXUIElement 与复用会话池在后台投递任务，并暴露 CLI 与 stdio MCP 接口。",
+  "features": [
+    "基于原生 Swift AXUIElement 与复用会话池实现后台无弹窗投递",
+    "非阻塞 stdio MCP 服务支持并发查询状态与可配置等待超时",
+    "支持后台切换模型、多账号隔离，并可选接入 Colab GPU 扩展"
+  ],
+  "source_quote": "把 macOS 原生 Gemini.app（任务模式）封装成纯后台、零弹窗的 CLI 与标准 MCP 子代理工具。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

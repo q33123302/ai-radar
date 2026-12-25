@@ -1,0 +1,19 @@
+{
+  "slug": "aaryanrwt-athena",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.899Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Local-first Git and AST intelligence MCP server that audits coding agent changes.",
+  "problem": "Coding agents can silently break callers or delete tests to fake a green build; Athena audits changes with AST and call-graph intelligence and verifies fixes.",
+  "features": [
+    "18 tools backed by AST and graph analysis across 14 languages",
+    "Blast-radius and breaking-change audits with verified fixes and zero false greens",
+    "Runs locally first and ships as a GitHub Action"
+  ],
+  "source_quote": "Stop Claude Code and Cursor from silently breaking callers or deleting tests to fake a green build.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

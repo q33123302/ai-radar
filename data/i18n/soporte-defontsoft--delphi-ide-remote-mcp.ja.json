@@ -1,0 +1,19 @@
+{
+  "slug": "soporte-defontsoft-delphi-ide-remote-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.905Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "RAD Studio（Delphi IDE）を遠隔操作するMCPサーバー。",
+  "problem": "Delphiコードベースを扱うAIエージェントはgrep頼みになりがちで、公式DelphiLSPやビルド・展開チェーンをMCP経由で提供し、理解から編集、ビルド、実行まで一貫して行えるようにする。",
+  "features": [
+    "公式DelphiLSP、安全編集、MSBuild、Git、展開を含む44ツール",
+    "Windows、Linuxデスクトップ（GNOME/KDE）、Android実機を操作可能",
+    "Windowsサービス、ターミナル、トレイの3モードとstdio・HTTPに対応"
+  ],
+  "source_quote": "An MCP server that remote-controls a full RAD Studio (Delphi IDE) installation",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

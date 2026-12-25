@@ -1,0 +1,19 @@
+{
+  "slug": "hetpatel-11-adobe-premiere-pro-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.811Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "让 AI 代理通过 CEP 桥接操作本地 Premiere Pro 工程的 MCP 服务",
+  "problem": "AI 代理无法直接操作本地 Adobe Premiere Pro 的时间线、序列和媒体。该 MCP 桥接通过 CEP 面板向 Codex、Claude Code、Claude Desktop 等客户端开放 284 个 Premiere 工具、13 个上下文资源与 10 个引导提示词。",
+  "features": [
+    "通过 search_tools 与 invoke_tool 暴露 284 个 Premiere 工具，保持宿主工具列表精简",
+    "提供 13 个上下文资源、10 个引导提示词，以及安装与连接诊断命令",
+    "以 CEP 面板作为生产桥接，另附 UXP 预览组件与原生字幕组件"
+  ],
+  "source_quote": "Operate local Adobe Premiere Pro projects through MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

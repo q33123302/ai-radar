@@ -1,0 +1,19 @@
+{
+  "slug": "datalayer-jupyter-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.802Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "f33de9a2369b717436ee0df170a7759faf32ce5a",
+  "one_liner": "让 AI 实时连接并操作 Jupyter Notebook 的 MCP 服务",
+  "problem": "AI 代理需要可靠地查看并运行 Notebook 中的代码，而不是凭空猜测。该服务将 MCP 客户端连接到本地或 JupyterHub 中的 Notebook，让代理读取单元格、执行代码并管理内核。",
+  "features": [
+    "把任意 MCP 客户端连接到本地、JupyterHub 或云端沙箱中的 Jupyter Notebook",
+    "支持带作用域权限的 OAuth 授权，也支持个人访问令牌",
+    "以 BSD-3 开源 Python 包发布，并提供 Claude Code 插件"
+  ],
+  "source_quote": "point it at any Jupyter you already run, local or JupyterHub, no account needed.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

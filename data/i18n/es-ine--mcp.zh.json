@@ -1,0 +1,19 @@
+{
+  "slug": "es-ine-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.827Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "37935acae83d316dc05366fc150dcce2409ce08e",
+  "one_liner": "查询西班牙国家统计局 INE 公开统计接口的 MCP 服务",
+  "problem": "AI 助手回答西班牙相关问题时常依赖过时的训练数据，而非官方数字。该 MCP 服务查询 INE 的 JSON API，帮助助手定位统计操作、解析筛选条件，并返回带官方表格链接的数据。",
+  "features": [
+    "提供五个按序引导的工具，用于查找 INE 统计操作、表格与筛选条件并返回带来源的数字",
+    "覆盖 166 项 INE 统计操作（其中 110 项含数据表）及西班牙各地区细分",
+    "每条结果均附带表格 ID、公开链接、筛选条件、统计周期与 INE 官方来源说明"
+  ],
+  "source_quote": "Official statistics of Spain, straight from the source, for any AI assistant.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

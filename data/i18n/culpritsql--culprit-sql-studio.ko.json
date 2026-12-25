@@ -1,0 +1,19 @@
+{
+  "slug": "culpritsql-culprit-sql-studio",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.890Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "데이터베이스 병목을 근거와 함께 찾아주는 데스크톱 앱과 CLI",
+  "problem": "데이터베이스 병목을 진단하려면 쿼리 통계, 실행 계획, 대기 이벤트, 스키마 맥락이 여러 도구에 흩어져 있습니다. Culprit은 이를 한 워크플로로 모아 영향도 순으로 근거, 수정 제안, 검증 단계를 함께 제시합니다.",
+  "features": [
+    "macOS, Linux, Windows용 데스크톱 앱과 독립 실행 CLI",
+    "SQL Server, PostgreSQL, TimescaleDB, YugabyteDB, MySQL 등 지원",
+    "쿼리 통계, 실행 계획, 대기 이벤트, 스키마 맥락을 통합해 에이전트와 CI에서도 활용"
+  ],
+  "source_quote": "Find database bottlenecks, with the evidence to fix them.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

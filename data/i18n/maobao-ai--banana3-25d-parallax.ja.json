@@ -1,0 +1,19 @@
+{
+  "slug": "maobao-ai-banana3-25d-parallax",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.805Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ba27c676986e221510bc5f7780bb5c6ddf041adf",
+  "one_liner": "1 枚の静止画を Nano Banana 3 で 60fps の 2.5D パララックス動画に変換",
+  "problem": "静止イラストやコンセプトアートは奥行きと動きがなく、トランジションや SNS 用ショート動画に使いにくいです。本スキルは Nano Banana 3 で画像をネイティブ RGBA レイヤーに分解し、原画ピクセルを貼り戻して 60fps の 2.5D パララックス映像を描画します。",
+  "features": [
+    "Nano Banana 3 で画面構造に応じて 3〜6 層のネイティブ RGBA に分解、同時実行は最大 3 本",
+    "レイヤーを自動整列し原画ピクセルを貼り戻し、SSIM・PSNR・MAE レポートと差分ヒートマップを出力",
+    "OpenCV と FFmpeg で 60fps 動画を描画し、6 種類のカメラプリセットを内蔵"
+  ],
+  "source_quote": "Turn ONE flat image into a 60fps multi-plane 2.5D parallax reel with Nano Banana 3 native RGBA decomposition",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

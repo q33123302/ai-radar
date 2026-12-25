@@ -1,0 +1,19 @@
+{
+  "slug": "erayendes-app-store-connect-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.862Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "App Store Connect と StoreKit 2 をまとめて操作できる MCP サーバー",
+  "problem": "App Store Connect の管理画面でレビューやビルド、サブスク価格を一件ずつ操作するのは手間です。Heimdall は Apple 公式 OpenAPI 仕様から 790 のツールを生成し、AI からアカウント操作を行えるようにします。",
+  "features": [
+    "App Store Connect API と App Store Server API（StoreKit 2）に対応",
+    "14 プロファイル・51 サブプロファイル・790 ツールを収録",
+    "レビュー要約、止まったビルド確認、サブスク価格変更、TestFlight グループ操作"
+  ],
+  "source_quote": "Your whole App Store Connect account, in one app.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

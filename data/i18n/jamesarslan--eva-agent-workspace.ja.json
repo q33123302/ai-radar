@@ -1,0 +1,19 @@
+{
+  "slug": "jamesarslan-eva-agent-workspace",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.926Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "フォルダ、モデル、コーディングエージェントを束ねるRust製ワークスペース。",
+  "problem": "プロジェクトやモデル、複数のコーディングエージェントを使い分ける入口が分散しているため、ブラウザやターミナルから一元的に設定・実行できるようにする。",
+  "features": [
+    "CodexやClaude Code、内蔵Eva Native、ローカルモデルに対応",
+    "エージェントの役割、権限、スキルマーケット、/teamによる並列計画",
+    "Chat、Work、Build、Watch、Todayの各ビューをmacOS・Linux・Windowsで提供"
+  ],
+  "source_quote": "One workspace for your folders, models and coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

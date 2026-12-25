@@ -1,0 +1,19 @@
+{
+  "slug": "ripleyxlr8-basecraft",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.933Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Open-source desktop database written from scratch in pure Rust with .fmp12 support.",
+  "problem": "Users who want to design, browse and script relational databases without FileMaker Pro had no open alternative; BaseCraft recreates the workflow in pure Rust and reads and writes .fmp12 files.",
+  "features": [
+    "Reads and writes FileMaker .fmp12 files with tables, relationships, layouts and scripts",
+    "Browse, Find, Layout and Preview modes in an egui desktop GUI",
+    "Runs natively on Windows, macOS and Linux or in the browser via WebAssembly, plus CLI and MCP for agents"
+  ],
+  "source_quote": "Databases you design, browse and script; an open-source desktop database built from scratch in pure Rust.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

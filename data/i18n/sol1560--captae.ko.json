@@ -1,0 +1,19 @@
+{
+  "slug": "sol1560-captae",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.783Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "054f9b69dcabab0351f0e125fd326e9220e20d03",
+  "one_liner": "브라우저 확장과 MCP 서버를 갖춘 macOS, Windows, Linux용 로컬 미디어 다운로더 및 자막 검색 라이브러리.",
+  "problem": "영상 다운로드, 소재 정리, 자막 검색, 음성 전사에는 여러 도구가 필요하고 데이터가 외부로 나갈 우려도 있습니다. Captae는 링크·브라우저 다운로드, 로컬 미디어 라이브러리, 기기 내 전사, AI 어시스턴트용 MCP를 합치고 파일과 로그인 상태를 내 컴퓨터에 둡니다.",
+  "features": [
+    "YouTube, Bilibili, X, Douyin/TikTok, Instagram 등 동영상과 오디오, HLS/M3U8 스트림, 직접 링크를 다운로드합니다.",
+    "라이브러리를 제목, 태그, 자막 발화 내용으로 검색하고 자르기, 형식 변환, 이어 붙이기, 오디오 교체, 자막 생성과 입히기를 지원합니다.",
+    "faster-whisper로 로컬 전사하며 브라우저 확장의 페이지 내 버튼으로 저장하고 MCP로 Claude나 Cursor에 연결합니다."
+  ],
+  "source_quote": "A local media downloader and manager for macOS, Windows, and Linux.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

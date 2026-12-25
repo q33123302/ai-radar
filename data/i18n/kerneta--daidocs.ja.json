@@ -1,0 +1,19 @@
+{
+  "slug": "kerneta-daidocs",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.873Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "履歴とコードの両方をプレーンテキストで記憶する AI 向けローカルメモリ",
+  "problem": "多くのメモリツールは会話かコードの片方しか記憶できません。daidocs は履歴とコードグラフを開いて grep できるローカルテキストファイルとして保存し、質問がどちらの記憶に属するかをルーターが判断します。",
+  "features": [
+    ".dai にドキュメントとセッション履歴、.cai にコードのグラフを保存",
+    "オープンで grep 可能なプレーンテキスト・ローカルファースト形式",
+    "LongMemEval-S で 2 位、質問ごとの読み込みトークンが約 10 分の 1"
+  ],
+  "source_quote": "Your assistant's memory becomes files on your disk that you can open, grep and keep",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

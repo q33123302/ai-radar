@@ -1,0 +1,19 @@
+{
+  "slug": "hetpatel-11-adobe-premiere-pro-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.812Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "CEP ブリッジ経由で AI がローカル Premiere Pro を操作する MCP サーバー",
+  "problem": "AI エージェントはローカルの Adobe Premiere Pro のタイムラインやシーケンス、メディアを直接編集できません。本 MCP ブリッジは CEP パネルを通じて Codex、Claude Code、Claude Desktop などに 284 の Premiere ツール、13 のコンテキストリソース、10 のガイド付きプロンプトを公開します。",
+  "features": [
+    "search_tools と invoke_tool で 284 の Premiere ツールを呼び出し、ホスト側のツール数を抑制",
+    "13 のコンテキストリソースと 10 のガイド付きプロンプト、導入と接続確認コマンドを提供",
+    "CEP パネルを本番ブリッジとし、プレビュー段階の UXP コンパニオンと文字起こし機能を同梱"
+  ],
+  "source_quote": "Operate local Adobe Premiere Pro projects through MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

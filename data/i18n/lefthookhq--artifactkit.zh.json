@@ -1,0 +1,19 @@
+{
+  "slug": "lefthookhq-artifactkit",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.936Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "把 AI 生成的 HTML 页面托管到自有域名的六边形架构核心。",
+  "problem": "AI 生成的网页工件通常放在第三方域名，版本与访问控制难以掌握；ArtifactKit 让代理通过 MCP、HTTP 或 CLI 发布和更新 HTML，并由你自己控制分享链接、版本与服务策略。",
+  "features": [
+    "版本只增不改，过期更新会被拒绝而非静默覆盖",
+    "分享链接是可撤销、可轮换的能力令牌，可选口令保护",
+    "通过 CSP 限制 connect-src none 并沙箱化，单文件默认不超过 512 KB"
+  ],
+  "source_quote": "Give the pages you make with AI a home on your own domain.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

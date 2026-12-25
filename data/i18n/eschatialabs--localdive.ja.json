@@ -1,0 +1,19 @@
+{
+  "slug": "eschatialabs-localdive",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.846Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "ローカルモデルだけで PC を操作する無料オープンソースのデスクトップエージェント",
+  "problem": "クラウド型のコンピューター操作ツールは画面や操作を外部へ送る必要があります。localdive は Mac、Windows、Linux 上のローカルモデルだけで聞き、応答し、指し示してクリックします。",
+  "features": [
+    "完全ローカル動作で外部 API 不要のデスクトップエージェント",
+    "手元の Mac・Windows・Linux マシン上のモデルで実行",
+    "音声に応答し、スクリーン上で指し示しクリックして作業を完了"
+  ],
+  "source_quote": "localdive listens, answers, points and clicks with models that run on your own Mac, Windows or Linux machine.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

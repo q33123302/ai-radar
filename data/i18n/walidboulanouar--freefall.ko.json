@@ -1,0 +1,19 @@
+{
+  "slug": "walidboulanouar-freefall",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.766Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "말하는 도중 화면에서 동작하며 어떤 모델과도 작동하는 음성·화면 에이전트.",
+  "problem": "기존 음성 비서는 명령이 끝나기를 기다리고 특정 모델 제공자에 묶이기 쉽습니다. Freefall은 화면과 음성을 스트리밍하고 말하는 중에 행동을 시작하며, 빠른 판단을 작은 결정 모델에 맡겨 큰 모델은 계획에 집중하게 합니다.",
+  "features": [
+    "Mac, Windows, Linux용 음성·화면 에이전트입니다(Windows와 Linux는 프리뷰).",
+    "OpenAI, Anthropic, Google Gemini, OpenRouter 또는 로컬 실행 모델과 함께 동작합니다.",
+    "화면과 음성을 스트리밍하고 말하는 동안 동작하며 즉석 판단을 빠른 결정 모델에 맡깁니다."
+  ],
+  "source_quote": "Freefall is a voice and screen agent for Mac, Windows and Linux (Windows and Linux in preview) that works with any model",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

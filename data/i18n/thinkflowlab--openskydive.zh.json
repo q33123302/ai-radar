@@ -1,0 +1,19 @@
+{
+  "slug": "thinkflowlab-openskydive",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.840Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0e439c6b58aea3fac0f07e370eb460b296e92b17",
+  "one_liner": "可通过语音、文本或 MCP 操控桌面应用的开源桌面代理",
+  "problem": "桌面操作代理往往是闭源的，并绑定特定厂商模型。openSkydive 是面向 macOS、Windows 与 Linux 的免费桌面代理，读取应用的无障碍树与截图，可使用包括 Ollama、LM Studio 本地模型在内的任意模型来点击和输入。",
+  "features": [
+    "通过快捷键呼出屏幕顶部小浮层，语音或文字下任务，随时按两次 Esc 中止",
+    "内置基于 openJiuwen DeepAgent 与原生 computer-use 驱动的自研 v2 代理",
+    "支持任意模型及 Ollama、LM Studio 本地模型，也可通过 MCP 由 Claude Code、Codex、Cursor 调用"
+  ],
+  "source_quote": "openSkydive is a free desktop agent for macOS, Windows and Linux.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

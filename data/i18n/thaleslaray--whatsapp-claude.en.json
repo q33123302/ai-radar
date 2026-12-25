@@ -1,0 +1,19 @@
+{
+  "slug": "thaleslaray-whatsapp-claude",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.940Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Unofficial WhatsApp bridge that lets Claude read chats and draft replies on your computer.",
+  "problem": "Checking who is waiting for a reply on WhatsApp is tedious; this tool links your phone as a companion device on the computer, letting Claude read chats and draft responses while every send needs your approval.",
+  "features": [
+    "Connects as a linked device via Baileys without an API key",
+    "Sending, editing, deleting and file transfers all pass through a confirmation form",
+    "Encrypts data on the computer with keys stored in the system vault"
+  ],
+  "source_quote": "Seu Claude lendo o seu WhatsApp e deixando as respostas prontas.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "mcp-brasil-mcp-brasil",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.791Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "fef9cbca0d5ee2fc35f82d341a3a84d5d0e6af0e",
+  "one_liner": "ブラジルの公共データ API 69 機能・522 ツールを束ねる MCP サーバー",
+  "problem": "ブラジルの政府・公共データを使うには多数の API や大規模なローカルデータセットを個別に扱う必要があります。mcp-brasil は経済・立法・選挙・保健・環境など 69 機能を AI エージェントに接続し、ローカル DuckDB の SQL 照会にも対応します。",
+  "features": [
+    "ブラジルの公共 API にまたがり 522 ツール、126 リソース、97 プロンプトを公開",
+    "TSE、ANP、INEP などの大規模データセットをローカル DuckDB に取り込み SQL で検索",
+    "既定で BM25 によるツール選択を行い、任意で Anthropic を使ったクエリ計画と並列バッチ実行が可能"
+  ],
+  "source_quote": "O mcp-brasil liga agentes de IA (Claude, GPT, Copilot e outros clientes MCP) a APIs e bases do governo brasileiro",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

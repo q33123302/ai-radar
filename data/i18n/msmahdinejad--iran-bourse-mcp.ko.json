@@ -1,0 +1,19 @@
+{
+  "slug": "msmahdinejad-iran-bourse-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.856Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "7f2b330b65d6dc0655d00fca7df11b0dba70d614",
+  "one_liner": "테헤란 증권거래소와 Codal 데이터를 제공하는 읽기 전용 MCP 서버",
+  "problem": "에이전트가 브라우저로 이란 시장을 조회하면 TSETMC 페이지는 빈 껍데기이고 JSON은 암호 같은 필드로 가득합니다. 이 서버는 자체 필터 언어를 갖춘 스크리너와 단위가 명시된 깨끗한 구조화 데이터를 제공하며 주문은 불가능합니다.",
+  "features": [
+    "호가, 주문장과 대기열, 체결 틱, 실수요/법인 자금 흐름",
+    "옵션·선물, 지수 이력, 펀드, 주요 주주, 공시 문서",
+    "자체 필터 언어 기반 종목 스크리너, 정보 제공 전용이며 주문 불가"
+  ],
+  "source_quote": "Units are explicit, derived numbers are labelled, and nothing can place an order.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

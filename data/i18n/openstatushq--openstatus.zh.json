@@ -1,0 +1,19 @@
+{
+  "slug": "openstatushq-openstatus",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.763Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "由真实拨测支撑的开源状态页与正常运行时间监控平台，支持事件响应和基础设施即代码。",
+  "problem": "对外服务中断时，团队需要分散使用监控、状态页和事件通知工具。openstatus 把品牌化状态页、来自 27 个区域的可用性监控与事件沟通整合在一起，并可通过 YAML、Terraform、CLI、CI 或 MCP 操作。",
+  "features": [
+    "在自有域名发布状态页，支持自定义域名、密码保护、维护窗口以及邮件、RSS 和 Webhook 通知。",
+    "从 27 个区域跨 3 家云厂商并行检查服务器、网站和 API，异常时通过 Slack、Discord、PagerDuty、邮件等通知。",
+    "支持仪表盘和 Slack 内事件响应，也可经由 MCP 交由 Claude、ChatGPT 或 Cursor 管理；AGPL-3.0 可自托管。"
+  ],
+  "source_quote": "The open-source status page, backed by real checks.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

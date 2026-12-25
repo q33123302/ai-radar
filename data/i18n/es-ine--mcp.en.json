@@ -1,0 +1,19 @@
+{
+  "slug": "es-ine-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.828Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "37935acae83d316dc05366fc150dcce2409ce08e",
+  "one_liner": "MCP server querying Spain's INE public statistics API",
+  "problem": "AI assistants answering questions about Spain often rely on stale training data instead of official figures. This MCP server queries the INE JSON API so assistants can find statistical operations, resolve filters and return figures with official table links.",
+  "features": [
+    "Five guided tools that find INE operations, tables, filters and return sourced figures",
+    "Covers 166 INE operations, 110 with tables, across Spain and its territorial breakdowns",
+    "Every result includes table ID, public URL, filters, period and INE's source message"
+  ],
+  "source_quote": "Official statistics of Spain, straight from the source, for any AI assistant.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

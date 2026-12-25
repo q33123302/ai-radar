@@ -1,0 +1,19 @@
+{
+  "slug": "aaryanrwt-athena",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.899Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "코딩 에이전트를 위한 로컬 우선 Git·AST 지능 감사 MCP 서버.",
+  "problem": "에이전트가 호출부를 조용히 깨뜨리거나 테스트를 삭제해 초록 빌드를 위조하는 문제를 AST와 호출 그래프 감사로 막는다.",
+  "features": [
+    "14개 언어를 지원하는 AST·그래프 분석 기반 18개 도구",
+    "영향 범위와 파괴적 변경 감사 및 검증된 수정 제시",
+    "로컬 우선 실행과 GitHub Action 지원"
+  ],
+  "source_quote": "Stop Claude Code and Cursor from silently breaking callers or deleting tests to fake a green build.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "google-labs-code-stitch-skills",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:41.124Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "95ff2de416966107e224272a179deb689a60b51e",
+  "one_liner": "Library of Agent Skills and plugins built for the Google Stitch MCP server and open Agent Skills standard.",
+  "problem": "Coding agents differ in configuration and skill format, so connecting Google Stitch repeatedly is tedious. This repository provides open-standard skills and plugins plus setup instructions for major agents to reach the Stitch MCP server.",
+  "features": [
+    "Skills and plugins for Google Stitch and the Stitch MCP server, compatible with Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, and OpenCode.",
+    "Requires a Stitch API key or OAuth/Google Cloud auth and connecting to https://stitch.googleapis.com/mcp.",
+    "Includes per-client MCP configuration snippets and an agent prompt that installs all skills."
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "angusdevgo-seep-reverse-lab",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.777Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0847cc840d570937c7301efca0be9edbb69670bd",
+  "one_liner": "에이전트 네이티브 멀티플랫폼 리버스 엔지니어링 및 CWE-602 클라이언트 측 권한 감사 워크벤치.",
+  "problem": "리버스 엔지니어링 도구 체인이 분산되어 있고 보안 감사 중 에이전트의 판단이 흔들리거나 실행을 거부하기 쉽습니다. Seep는 Radare2, JADX, Apktool, Frida, PE 엔진을 38개 MCP 도구로 묶고 softseep 오케스트레이터가 플랫폼과 작업 유형에 따라 경로를 정합니다.",
+  "features": [
+    "Radare2, JADX, Apktool, Frida, 의존성 없는 PE 엔진을 38개 MCP 도구로 통합합니다.",
+    "softseep 오케스트레이터가 플랫폼과 작업 유형을 자동 분류한 뒤 7개 게이트 결정 트리로 경로를 선택합니다.",
+    "294편의 기술 기록과 14개 비식별 패러다임, Lab Mode 세션 기억, 원클릭 설치 스크립트를 제공합니다."
+  ],
+  "source_quote": "Seep consolidates fragmented reverse engineering toolchains (Radare2 / JADX / Apktool / Frida / IDA)",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

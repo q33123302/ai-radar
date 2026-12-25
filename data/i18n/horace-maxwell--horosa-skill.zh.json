@@ -1,0 +1,19 @@
+{
+  "slug": "horace-maxwell-horosa-skill",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.820Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "将 122 种占星与中式术数技法做成离线 MCP 与 CLI 的本地工具",
+  "problem": "AI 助手通常缺少可本地运行、可核对的占星与中式术数计算能力。Horosa Skill 把星阙的 122 种真实技法封装为离线优先的 MCP 服务与 JSON 优先 CLI，任何 AI 客户端都能直接调用。",
+  "features": [
+    "覆盖 122 种技法，含西洋本命与推运、八字、紫微、六爻、塔罗等",
+    "算法在本机运行，断网可用，各技法返回统一信封结构",
+    "同时提供 stdio 与 HTTP 的 MCP 服务以及 JSON-first 命令行接口"
+  ],
+  "source_quote": "A local-first MCP server & CLI that exposes 122 real astrology & Chinese metaphysics techniques from Horosa (星阙) to any AI client.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

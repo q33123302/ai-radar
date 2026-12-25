@@ -1,0 +1,19 @@
+{
+  "slug": "johndfowler-burgee",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.948Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "为编码代理提供基于固定规则的爆炸半径门禁工具。",
+  "problem": "编码代理在本地执行的命令可能造成超出预期的破坏；burgee 在每步动作前用固定书面规则判断是直接运行、询问用户还是拒绝，且不依赖模型与网络。",
+  "features": [
+    "三级门禁：一级直接运行、二级等待人工确认、三级带理由拒绝",
+    "纯固定规则，支持 fx 的 ACP 代理以及 Claude Code 和 Codex 钩子",
+    "提供会话预算上限和可选的签名决策账本"
+  ],
+  "source_quote": "A host-agnostic blast-radius gate for coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

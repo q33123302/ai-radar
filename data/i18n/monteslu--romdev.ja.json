@@ -1,0 +1,19 @@
+{
+  "slug": "monteslu-romdev",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.874Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "レトロコンソールゲームのビルド・デバッグ・再コンパイルを行うツールサーバー",
+  "problem": "レトロ機種の開発では複数のクロスコンパイラやエミュレータ、解析ツールを揃える必要があります。romdev はコンパイラ、エミュレータコア、解析エンジンをすべて WebAssembly として npm で配布するため、追加インストールは不要です。",
+  "features": [
+    "PICO-8 を含む 29 プラットフォームと wasmcart、jsgame ランタイムに対応",
+    "レトロコンソールゲームのビルド、実行、デバッグ、リバース、再コンパイル",
+    "127.0.0.1:7331 で起動し、Linux・Windows・macOS で同じ動作"
+  ],
+  "source_quote": "build, run, debug, reverse-engineer and recompile retro console games",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

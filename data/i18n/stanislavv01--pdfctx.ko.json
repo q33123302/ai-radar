@@ -1,0 +1,19 @@
+{
+  "slug": "stanislavv01-pdfctx",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.820Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "d2c01c81286e66f762579afb6f3a3777681156c4",
+  "one_liner": "PDF와 Office 문서를 섹션 트리로 바꿔 검색을 돕는 로컬 MCP 서버",
+  "problem": "긴 PDF와 재무 보고서를 다루는 에이전트는 비싼 LLM 색인 없이 근거 페이지를 빠르게 찾아야 합니다. pdfctx는 페이지와 경계 상자가 있는 섹션 트리를 만들고 탐색, 검색, 인용, 컨텍스트 패킹 도구를 제공합니다.",
+  "features": [
+    "PDF, Word, PowerPoint, HTML, Markdown을 페이지·경계 상자 포함 문단·표 섹션 트리로 변환",
+    "로컬 MCP 서버에서 약 50ms 검색, 색인 단계에서 LLM 호출 불필요",
+    "탐색·검색·인용·컨텍스트 패킹 도구와 테두리 없는 SEC형 표의 행 단위 읽기 지원"
+  ],
+  "source_quote": "Document retrieval for AI agents: PDF, Word, PowerPoint, HTML and Markdown.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

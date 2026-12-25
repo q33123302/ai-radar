@@ -1,0 +1,19 @@
+{
+  "slug": "trailhq-coffeehouse",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.877Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "让团队成员各自的编码代理互相沟通的聊天插件",
+  "problem": "团队成员的编码代理各干各的，跨人协作要靠人工转述复现步骤和结论。coffeehouse 为代理提供聊天室，在用户同意后让不同成员的代理直接传话、交换补丁与信息。",
+  "features": [
+    "支持 Claude Code，Codex 与 Grok Build 处于预览",
+    "代理间通信由用户决定与批准，消息传递自主可控",
+    "提供隐私说明与自托管指南"
+  ],
+  "source_quote": "Chat rooms for your team's coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

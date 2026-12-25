@@ -1,0 +1,19 @@
+{
+  "slug": "anydoor7-tslink",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.872Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "CLI and MCP server giving local dev servers private tailnet HTTPS addresses",
+  "problem": "Once a coding agent starts a dev server on your computer, opening it on your phone is awkward. TSLink gives each local app a private tailnet HTTPS address that your phone can reach on the same Tailscale network.",
+  "features": [
+    "CLI and MCP server share any local port, such as 5173, under a private HTTPS address",
+    "Phone needs the Tailscale app signed in to the same tailnet",
+    "Subcommands to share, wait for sign-in links and remove addresses afterwards"
+  ],
+  "source_quote": "open-source CLI and MCP server that gives each app on your computer a private",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

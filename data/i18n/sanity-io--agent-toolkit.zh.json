@@ -1,0 +1,19 @@
+{
+  "slug": "sanity-io-agent-toolkit",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.838Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "为 Cursor、Claude Code 等提供 Sanity 项目访问与最佳实践的 MCP 工具包",
+  "problem": "基于 Sanity 开发的 AI 代理需要最新的最佳实践与项目直接访问能力，而不是过时的本地文档。Sanity Agent Toolkit 打包了面向项目的 MCP 服务、代理技能以及适用于 Cursor、Claude Code、Codex 等客户端的插件。",
+  "features": [
+    "MCP 服务让代理访问 Sanity 项目的内容、数据集、发布、模式与代理规则",
+    "代理技能涵盖 Sanity 开发、内容建模、SEO/AEO 与实验，包含 25 篇指南和 26 条规则",
+    "提供 Cursor、Claude Code、Codex 及兼容 Agent Plugins 客户端插件，也支持手动安装"
+  ],
+  "source_quote": "Direct access to your Sanity projects (content, datasets, releases, schemas) and agent rules.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

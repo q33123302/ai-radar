@@ -1,0 +1,19 @@
+{
+  "slug": "kerneta-daidocs",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.873Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "用 .dai 与 .cai 纯文本文件实现本地优先 AI 记忆的系统",
+  "problem": "多数记忆工具只记住对话或只记住代码，难以同时反映历史与代码结构。daidocs 把会话文档与代码图谱都保存为可直接打开、grep 的本地文本文件。",
+  "features": [
+    ".dai 保存文档与会话历史，.cai 保存代码调用与重命名影响图",
+    "统一纯文本、本地优先格式，路由判断问题属于哪一半记忆",
+    "在 LongMemEval-S 排行榜表现靠前，每问读取的 token 显著更少"
+  ],
+  "source_quote": "Your assistant's memory becomes files on your disk that you can open, grep and keep",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

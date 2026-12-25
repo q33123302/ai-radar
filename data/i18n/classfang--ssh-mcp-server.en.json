@@ -1,0 +1,19 @@
+{
+  "slug": "classfang-ssh-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.809Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "a560aaef253245ab5d24de73c54e2d20b4dedf16",
+  "one_liner": "MCP server for running SSH commands, transferring files and jobs",
+  "problem": "AI clients cannot operate remote servers without a safe SSH bridge. This MCP server lets them execute commands, read and write files over SFTP, transfer directories and manage background jobs, with command allowlists and path restrictions.",
+  "features": [
+    "Tools for listing servers, executing commands, SFTP read/write/upload/download and background jobs",
+    "Command whitelist, allowed remote path limits, host key checking and multi-host configs",
+    "Supports private keys, passwords, jump hosts, MFA and encrypted credential storage"
+  ],
+  "source_quote": "让 MCP 客户端通过 SSH 执行命令、读写文件和管理后台任务。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

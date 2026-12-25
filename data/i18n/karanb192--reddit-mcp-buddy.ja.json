@@ -1,0 +1,19 @@
+{
+  "slug": "karanb192-reddit-mcp-buddy",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.815Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Reddit の投稿・コメント・サブレディット情報を閲覧する MCP サーバー",
+  "problem": "AI アシスタントはスクレイピングや独自の API 実装なしに Reddit を閲覧できません。Reddit MCP Buddy は Reddit 公式 API を通じて投稿検索、コメントスレッド閲覧、サブレディット検索、ユーザー活動確認を提供し、投稿とコメントは任意で有効化します。",
+  "features": [
+    "Reddit 公式 API で投稿検索、コメントスレッド閲覧、サブレディット検索、ユーザー活動閲覧",
+    "投稿とコメントはオプトイン制で、設定項目と NSFW コンテンツ制御を備える",
+    "Claude Desktop 拡張と npm パッケージで配布、承認済み Reddit API 資格情報が必要"
+  ],
+  "source_quote": "server that lets an AI assistant browse Reddit, search posts, read comment threads, find subreddits, and look at a user's activity through Reddit's own API.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -29,7 +29,7 @@ const lastmods = [...idx.text.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) 
 const today = new Date().toISOString().slice(0, 10);
 check(idx.status === 200, 'HTTP 200');
 check(lastmods.length > 0, `lastmod 存在`, lastmods[0] ?? '(无)');
-check(lastmods.some((d) => d.startsWith(today)), `含今日 ${today}`, lastmods[0] ?? '');
+check(lastmods.every((d) => /^\d{4}-\d{2}-\d{2}/.test(d)), `lastmod 为真实日期（非构建日强制刷新）`, lastmods[0] ?? '');
 
 /* ── 2. 四语 sitemap 内容 ── */
 console.log('\n=== 2) 四语 sitemap 必含/必不含 ===');

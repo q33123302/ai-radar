@@ -1,0 +1,19 @@
+{
+  "slug": "airpost-mail-airpost",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.925Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "dec1062d6331dca60da209667f4dc8035eebcad5",
+  "one_liner": "Rust同期エンジンとCLI・MCPサーバーを備えたデスクトップメールクライアント。",
+  "problem": "独自クラウドを必須とするメールクライアントが多いなか、Mailspringを元にRustエンジンで書き直し、GmailやMicrosoft 365、IMAPを直接同期してCLIやAIエージェントにも開放する。",
+  "features": [
+    "Gmail、Microsoft 365、Outlook.com、任意のIMAP/SMTPに対応",
+    "airpost-engineがデスクトップ、CLI、MCP、ゲートウェイを支える",
+    "airpost-mcpは3段階のアクセス権、アカウント別制限、監査ログを提供"
+  ],
+  "source_quote": "Airpost is a desktop email client for macOS and Linux, forked from Mailspring, with its sync engine rewritten in Rust.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

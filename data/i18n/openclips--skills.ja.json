@@ -1,0 +1,19 @@
+{
+  "slug": "openclips-skills",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.866Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "複数の生成モデルを広告制作パイプラインに編成するエージェントスキルと MCP",
+  "problem": "動画や画像モデルの API を直接呼んでも断片的な素材しか得られず、完成した広告にはなりません。OpenClips Skills は最先端モデルとオフラインモーションを一つの制作工程に組み、有料レンダリング前に価格を表示します。",
+  "features": [
+    "5 つのワークフロースキルと 9 ツールの oc-mcp サーバーを同梱",
+    "永続的な Brand Memory と、有料レンダリング前の料金表示",
+    "インストーラが Claude Code と Codex に登録し、ローカルレンダリングにも対応"
+  ],
+  "source_quote": "Raw model APIs make clips. OpenClips Skills ship finished campaigns.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "wolfe-jam-claude-faf-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.911Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "project.fafでClaudeに永続的なプロジェクト文脈を与えるMCPサーバー。",
+  "problem": "セッションごとにプロジェクト説明を繰り返す負担を減らすため、リポジトリから技術スタックを検出してproject.fafを書き出し、CLAUDE.mdなどに同期する。",
+  "features": [
+    "faf_autoが既存ファイルから言語・フレームワーク・構成を検出",
+    "faf_goが出典付きで候補を提示し確認した項目のみ書き込み",
+    "faf_syncとfaf_tri_syncでCLAUDE.mdとMEMORY.mdを生成、既定15ツール"
+  ],
+  "source_quote": "FAF defines. AGENTS.md instructs. AI codes.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

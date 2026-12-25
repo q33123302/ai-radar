@@ -1,0 +1,19 @@
+{
+  "slug": "oraios-serena",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:41.120Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "3370ac7db89c5d89599f869335056e35210058a1",
+  "one_liner": "코딩 에이전트에 IDE 수준의 심볼 기반 코드 검색, 편집, 리팩터링, 디버깅을 제공하는 MCP 툴킷.",
+  "problem": "행 번호나 단순 텍스트 검색에 의존하는 코딩 에이전트는 크고 복잡한 코드베이스에서 실수하기 쉽고 비효율적입니다. Serena는 MCP를 통해 심볼 수준 도구를 제공해 파일 간 이름 변경, 참조 조회, 리팩터링을 가능하게 합니다.",
+  "features": [
+    "MCP를 통해 모든 클라이언트와 LLM에 연결되며 심볼 수준의 의미 기반 코드 검색과 편집을 제공합니다.",
+    "행 번호나 단순 검색 패턴 대신 고수준 추상화를 쓰는 에이전트 우선 도구 설계입니다.",
+    "v2에서 REPL 기반 에이전트 인터페이스를 추가했고 Claude Code, Cursor, VS Code, JetBrains 등 다양한 클라이언트를 지원합니다."
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

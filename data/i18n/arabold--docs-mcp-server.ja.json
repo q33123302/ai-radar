@@ -1,0 +1,19 @@
+{
+  "slug": "arabold-docs-mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.788Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "51fc809a13f5c3e55e8c6a02a0f211e90afe4e29",
+  "one_liner": "ライブラリのバージョン別にドキュメントを索引し AI に提供する MCP サーバー",
+  "problem": "AI コーディングアシスタントが学習時の記憶で回答し、プロジェクトの実際のライブラリバージョンと食い違う問題を解決します。ウェブサイト、GitHub、npm、PyPI、ローカルフォルダから文書を取り込み、MCP・CLI・Web UI でバージョンに合った検索を提供します。",
+  "features": [
+    "ウェブサイト、GitHub リポジトリ、npm/PyPI パッケージ、ローカルフォルダを対象に HTML・Markdown・PDF・Office などに対応",
+    "ライブラリのバージョンごとに個別保存し、全文検索と OpenAI・Ollama などの任意のベクトル検索を組み合わせ可能",
+    "ローカルの SQLite に索引を保存し、stdio または Streamable HTTP で任意の MCP クライアントに接続"
+  ],
+  "source_quote": "Grounded Docs gives your AI coding assistant a documentation index that matches the library versions you use.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

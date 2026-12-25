@@ -1,0 +1,19 @@
+{
+  "slug": "openosint-openosint",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.785Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "37f6d7d9988dcbd812f2fcbcec80dff7384eb3a7",
+  "one_liner": "Open-source OSINT agent with 21 public-source tools behind chat, an MCP server, and a Claude Code plugin.",
+  "problem": "Open-source intelligence investigations require stitching together many query tools and often start with steep setup. OpenOSINT packages public-source tools for domain exposure, email, and username checks into a natural-language agent that is passive by default and needs no keys to start.",
+  "features": [
+    "Runs as a local web app with chat, graph, and globe views, as a direct check command, and as an MCP server.",
+    "Passive by default; --allow-active or exposure checks contact the target for TLS and HTTP headers.",
+    "Works as a Claude Code plugin and optionally connects Bright Data for live dork and footprint search results."
+  ],
+  "source_quote": "OpenOSINT is an open-source OSINT agent for investigators and security researchers",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

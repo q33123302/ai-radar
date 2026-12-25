@@ -1,0 +1,19 @@
+{
+  "slug": "metiutek-editorvideo-ai",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.880Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AI が言葉で操作できる通常の動画編集エディタ",
+  "problem": "一般的な動画編集はタイムラインを手作業で触る必要があり、AI エージェントは操作できません。vedit はタイムラインやクリップ、カット、トランジションを備えた普通のエディタで、AI が代行し、人間はいつでもマウスで修正できます。",
+  "features": [
+    "タイムライン、クリップ、カット、トランジションを備え、途中から手動操作も可能",
+    "uv で vedit-mcp と ffmpeg を導入し、vedit ui でブラウザから開く",
+    "任意で MCP を接続し Claude Code に編集させることも可能"
+  ],
+  "source_quote": "A normal video editor — timeline, clips, cuts, transitions — except an AI can use it for you.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

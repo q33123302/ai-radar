@@ -1,0 +1,19 @@
+{
+  "slug": "amkkoussay-mersad",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.918Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "여러 AI 에이전트가 공유하는 로컬 SQLite 기억 MCP 서버.",
+  "problem": "여러 에이전트가 같은 프로젝트에서 일하면 대화 속 결정이 파일에 남지 않고 정해진 문제를 다시 논의하므로, 사실과 결정을 담는 공용 로컬 저장소를 제공한다.",
+  "features": [
+    "유효 시간과 기록 시간을 함께 갖는 이중 시간적 사실",
+    "이유, 증거, 기각된 대안을 포함해 결정을 일급 단위로 저장",
+    "소유자가 판정하는 교차 에이전트 충돌 큐와 검증 주장 기록"
+  ],
+  "source_quote": "shared memory server for AI agents over MCP",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

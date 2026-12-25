@@ -1,0 +1,19 @@
+{
+  "slug": "recallium-ai-recallium",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.869Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "为编码代理团队提供持久化共享记忆的 MCP 服务器",
+  "problem": "编码代理做出的决策、根因和修复方法会随会话消失，团队成员间也难以延续。Recallium 在工作落地时自动记录这些记忆，并按项目与团队共享。",
+  "features": [
+    "面向 Claude Code、Codex、Cursor、GitHub Copilot 等 60 多个 MCP 客户端",
+    "仅保存代理保留下来的决策与修复，不录制完整会话或源文件内容",
+    "支持 Recallium Cloud 托管或基于 Docker 的自托管社区版"
+  ],
+  "source_quote": "Persistent memory for Claude Code, Codex, Cursor and GitHub Copilot, served as an MCP memory server.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

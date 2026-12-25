@@ -1,0 +1,19 @@
+{
+  "slug": "stanislavv01-pdfctx",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.819Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "d2c01c81286e66f762579afb6f3a3777681156c4",
+  "one_liner": "把 PDF 与 Office 文档转成章节树、供代理检索的本地 MCP 服务",
+  "problem": "代理回答长篇 PDF 与财报问题时，需要低成本地定位正确证据页，而不必依赖昂贵的 LLM 索引。pdfctx 把文档构建成带页码与边界框的章节树，并向代理提供导航、搜索与上下文打包工具。",
+  "features": [
+    "将 PDF、Word、PowerPoint、HTML 与 Markdown 解析为段落和表格的章节树，并记录页码与边界框",
+    "本地 MCP 服务约 50 毫秒返回搜索，索引阶段无需调用大模型",
+    "提供导航、检索、引用与上下文打包工具，可逐行读取无边框的 SEC 风格表格"
+  ],
+  "source_quote": "Document retrieval for AI agents: PDF, Word, PowerPoint, HTML and Markdown.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

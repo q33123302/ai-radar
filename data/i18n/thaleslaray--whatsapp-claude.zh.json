@@ -1,0 +1,19 @@
+{
+  "slug": "thaleslaray-whatsapp-claude",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.939Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "让 Claude 在电脑上读取 WhatsApp 聊天并起草回复的桌面工具。",
+  "problem": "在手机上逐个确认谁在等回复很耗时；该工具把手机 WhatsApp 作为已关联设备接入电脑，让 Claude 读取会话并准备草稿，而所有发送操作都需要你确认。",
+  "features": [
+    "通过 Baileys 以已关联设备方式接入，无需 API 密钥",
+    "回复、发送、编辑、删除和文件传输都必须经过确认表单",
+    "数据在本机加密，密钥保存在系统钥匙串中"
+  ],
+  "source_quote": "Seu Claude lendo o seu WhatsApp e deixando as respostas prontas.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

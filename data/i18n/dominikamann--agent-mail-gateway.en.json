@@ -1,0 +1,19 @@
+{
+  "slug": "dominikamann-agent-mail-gateway",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.921Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Self-hosted gateway giving each AI agent scoped access to one mailbox.",
+  "problem": "Handing an agent a mailbox password lets it read everything and write to anyone; this one-container service gives each agent one key for one mailbox with sender and recipient allowlists and outgoing checks.",
+  "features": [
+    "Read, search, reply, forward and manage calendar invitations over MCP or REST",
+    "Per-mailbox allowlists, forged-sender rejection and attachment content checks",
+    "Converts HTML mail to Markdown to save tokens on incoming messages"
+  ],
+  "source_quote": "Give every AI agent its own email address — without giving it the keys to the mailbox.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

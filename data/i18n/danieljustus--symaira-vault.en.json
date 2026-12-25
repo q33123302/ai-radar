@@ -1,0 +1,19 @@
+{
+  "slug": "danieljustus-symaira-vault",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.894Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Modern Rust command-line password manager with built-in MCP server support",
+  "problem": "Managing credentials from the terminal while giving AI agents controlled access is awkward. Symaira Vault is a Rust CLI password manager using age encryption with hybrid post-quantum recipients and built-in MCP server support.",
+  "features": [
+    "age encryption with hybrid post-quantum recipients (ML-KEM-768 + X25519)",
+    "Built-in MCP server support for AI agent integration",
+    "Rust CLI password manager; repository archived in December 2026 into the Symaira monorepo"
+  ],
+  "source_quote": "A modern, secure command-line password manager (`symvault`) written in Rust.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

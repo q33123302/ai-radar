@@ -1,0 +1,19 @@
+{
+  "slug": "sai2fast-zword",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.772Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0d375b3a43154bcfaa2febbc6abc65297f48fd88",
+  "one_liner": "Reverse-engineering engine built for AI agents that decompiles whole binaries in seconds with byte-backed evidence.",
+  "problem": "Analyzing large binaries function by function is slow and floods model context with noisy output. Zword is a self-contained Rust engine that decompiles entire files quickly, follows references, and states what was read directly from bytes versus inferred.",
+  "features": [
+    "Whole-binary speed: turned 34,063 functions across five real binaries into pseudocode in 18 seconds with no failures.",
+    "Native MCP server with one-call find, decompile, callers, strings, and diffs; answers are paginated and shareable by many agents.",
+    "Self-contained Rust with no JVM or Python, working inside IPSWs, kernelcaches, dyld shared caches, APKs, IPAs, and disk images."
+  ],
+  "source_quote": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "culpritsql-culprit-sql-studio",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.888Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "把数据库性能诊断证据与修复建议整合的桌面应用和 CLI",
+  "problem": "排查数据库瓶颈时，查询统计、执行计划、等待事件与表结构往往散落在不同工具。Culprit 将这些信息汇聚到一个工作流，按影响排序结论并附上证据、修复建议与验证步骤。",
+  "features": [
+    "适用于 macOS、Linux、Windows 的桌面应用与独立 CLI",
+    "支持 SQL Server、PostgreSQL、TimescaleDB、YugabyteDB、MySQL 等多种数据库",
+    "结合查询统计、执行计划、等待事件与模式上下文，并可从代理或 CI 使用"
+  ],
+  "source_quote": "Find database bottlenecks, with the evidence to fix them.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

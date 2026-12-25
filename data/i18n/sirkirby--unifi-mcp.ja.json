@@ -1,0 +1,19 @@
+{
+  "slug": "sirkirby-unifi-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.798Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b7e020086540025d5a1e2826de941dfbc395f900",
+  "one_liner": "UniFi Network・Protect・Access などを操作する MCP サーバー群",
+  "problem": "UniFi のネットワーク、監視カメラ、アクセス制御、ストレージを管理するには複数の画面を行き来する必要があります。本プロジェクトは各 UniFi アプリ向けの MCP サーバーを提供し、エージェントやワークフローから機器・カメラ・入退室・NAS を扱えるようにします。",
+  "features": [
+    "Network（224 ツール）、Protect（71）、Access（37）、Site Manager、InnerSpace、Drive 用の個別 MCP サーバー",
+    "指定したコンソールに接続し、1 サーバーで複数コンソールを扱う構成に対応",
+    "エージェントスキルと各クライアント向けプラグインを同梱し、書き込みはプレビュー先行"
+  ],
+  "source_quote": "Leverage agents and agentic AI workflows to manage your UniFi deployment.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

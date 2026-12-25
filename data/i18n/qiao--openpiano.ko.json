@@ -1,0 +1,19 @@
+{
+  "slug": "qiao-openpiano",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.848Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "47cf391ee4a9783319138297c2e940c6706e0417",
+  "one_liner": "브라우저에서 피아노 MIDI를 입체적으로 연주하는 WebGL 플레이어",
+  "problem": "일반 MIDI 플레이어는 소리만 내고 건반과 운지 움직임을 보여주지 못합니다. OpenPiano는 브라우저에서 개방형 업라이트 피아노를 렌더링하고 악보에 따라 건반, 해머, 손가락을 48kHz 오디오와 동기화해 움직입니다.",
+  "features": [
+    "88건 개방형 업라이트 메커니즘과 6개 캘리브레이션 카메라 앵글",
+    "Web Worker에서 실행되는 양손 운지 동적계획법 솔버",
+    "로컬 48kHz 피아노 오디오, 332곡 클래식과 4K 영상 내보내기"
+  ],
+  "source_quote": "Watch and hear any piano MIDI file played on an open-front upright piano in your browser.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

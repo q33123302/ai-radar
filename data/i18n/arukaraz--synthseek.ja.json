@@ -1,0 +1,19 @@
+{
+  "slug": "arukaraz-synthseek",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.871Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "670061941beace3f83854bc5dfe3a88853b50cf5",
+  "one_liner": "セルフホスト型の多人数向け楽曲探索・ダウンロード・整理ツール",
+  "problem": "音楽ライブラリを構築するには複数の API キーが必要で、重複や誤った音源も混入しがちです。Synthseek は既定でキー不要のカタログと 7 種のダウンロード元を使い、検証と整理まで行い、MCP ツールからも操作できます。",
+  "features": [
+    "プロバイダー非依存のカタログで既定は Deezer、初期設定に API キー不要",
+    "P2P、Usenet、トレント、Subsonic、YouTube、SoundCloud、Internet Archive の 7 経路",
+    "取り込み前にファイルを検証し、同じ録音と判定した場合のみ重複をリサイクル"
+  ],
+  "source_quote": "Self-hosted, multi-user music library automation.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

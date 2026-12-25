@@ -1,0 +1,19 @@
+{
+  "slug": "loadwise-dev-loadwise",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.931Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "d2a428b65bc63a9a738fd7fa993a60a84f3777c6",
+  "one_liner": "TypeScriptとJavaScript向けのローカル静的解析・自動修正ツール。",
+  "problem": "tscやESLintを通過しても残る性能・信頼性・セキュリティ問題があり、N+1クエリや接続プール漏れ、未処理の非同期エラーなどをローカルで検出して修正を提示する。",
+  "features": [
+    "性能、信頼性、保守性、セキュリティ、アクセシビリティの検査",
+    "テイント追跡でSQLi、SSRF、XSS、弱い暗号、unsafe anyを検出",
+    "CLI、言語サーバー、MCPサーバー、GitHub Actionとして設定不要で動作"
+  ],
+  "source_quote": "Loadwise is a command-line checker for TypeScript and JavaScript projects.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

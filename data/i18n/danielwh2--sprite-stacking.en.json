@@ -1,0 +1,19 @@
+{
+  "slug": "danielwh2-sprite-stacking",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.779Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1ec8f6e4a7654b875737090fe4f8fe7c1fe01895",
+  "one_liner": "Agent skill that turns four pixel art views into rotatable fake-3D sprites you can spin.",
+  "problem": "Building spinnable pixel art props for a game means carving voxels from multiple views, slicing layers, and rendering them. This skill carves voxels from four orthographic views, outputs slice strips, and ships a viewer plus sprite-sheet export.",
+  "features": [
+    "Takes top, side, front, and back orthographic views, keeps voxels covered by all four, and cuts them into ground-first layers.",
+    "Standalone viewer offers turntable, diorama scenes, slice scan, exploded view, drive mode with WASD, wind sway, and shatter rebuild.",
+    "Adds time-of-day lighting, rain and snow, and exports 16-direction baked PNG sprite sheets; requires Python, Pillow, and NumPy."
+  ],
+  "source_quote": "An agent skill that turns four pixel art views into fake-3D sprites you can spin.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

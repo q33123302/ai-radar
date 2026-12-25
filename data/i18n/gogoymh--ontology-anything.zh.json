@@ -1,0 +1,19 @@
+{
+  "slug": "gogoymh-ontology-anything",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.817Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "从文本、文档、图像、音频与视频抽取可溯源本体的 Rust 微服务",
+  "problem": "把混合的文档、图像、音频和视频整理成知识图谱，往往需要拼接预处理器、提示词与模式校验。Ontology Anything 是一个无状态 Rust 微服务，按模式抽取实体与关系，并为每条事实保留来源。",
+  "features": [
+    "支持 PDF、Office、表格、代码、聊天记录、图像、音频与视频输入",
+    "先做无需模型调用的解析，再交给 LLM 抽取，并为每条事实保留出处",
+    "提供 HTTP、gRPC 与 MCP 接口，可输出 JSON、JSON-LD、Turtle、Neo4j、GraphML 或 Mermaid"
+  ],
+  "source_quote": "An ontology gives a domain one shared model: what kinds of things exist, how they relate, and which rules they follow.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

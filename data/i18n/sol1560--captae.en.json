@@ -1,0 +1,19 @@
+{
+  "slug": "sol1560-captae",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.782Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "054f9b69dcabab0351f0e125fd326e9220e20d03",
+  "one_liner": "Local media downloader and subtitle-searchable library for macOS, Windows, and Linux with browser extension and MCP server.",
+  "problem": "Downloading videos, organizing footage, searching subtitles, and transcribing audio usually takes several tools and may upload private data. Captae combines link and browser downloads, a local media library, on-device transcription, and MCP access for AI assistants while keeping files and login sessions on your machine.",
+  "features": [
+    "Downloads video and audio from YouTube, Bilibili, X, Douyin/TikTok, Instagram, and more, plus HLS/M3U8 streams and direct links.",
+    "Searches the library by title, tag, and spoken subtitle text, with trimming, format conversion, concatenation, audio swaps, and subtitle generation or burn-in.",
+    "Transcribes locally with faster-whisper, offers a browser extension for in-page download buttons, and connects to Claude or Cursor over MCP."
+  ],
+  "source_quote": "A local media downloader and manager for macOS, Windows, and Linux.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

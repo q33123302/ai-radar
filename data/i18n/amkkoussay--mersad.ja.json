@@ -1,0 +1,19 @@
+{
+  "slug": "amkkoussay-mersad",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.918Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "複数のAIエージェントが共有するローカルSQLite記憶MCPサーバー。",
+  "problem": "複数エージェントが同じプロジェクトで作業すると決定が会話に埋もれ同じ議論を繰り返すため、事実と決定を共有するローカル記憶を提供する。",
+  "features": [
+    "有効時間と記録時間を持つ双時間的事実を保持",
+    "理由や証拠、却下された代替案を含む決定を一次単位で保存",
+    "所有者が裁定するエージェント間の競合キューと検証主張の記録"
+  ],
+  "source_quote": "shared memory server for AI agents over MCP",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

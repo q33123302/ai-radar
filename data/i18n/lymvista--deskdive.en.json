@@ -1,0 +1,19 @@
+{
+  "slug": "lymvista-deskdive",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.800Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "173de0e9689de7657608c01b4003bdc6574a4159",
+  "one_liner": "16 MB native Rust desktop agent with sub-6 ms capture and stdio MCP",
+  "problem": "Computer-use agents often ship as heavy Electron apps with slow capture and lock users to one model. DeskDive is a single Rust binary that captures the desktop in milliseconds and works with DeepSeek, Gemini Live, Ollama or any OpenAI-compatible model.",
+  "features": [
+    "16.3 MB native Rust binary with under 6 ms 1080p capture and 10–15 ms clicks",
+    "Supports DeepSeek, Gemini Live, Ollama and any OpenAI-compatible model",
+    "Exposes a stdio MCP server so Claude Code, Codex, Cursor or OpenCode can drive the desktop"
+  ],
+  "source_quote": "16.3 MB native Rust open-source alternative to OpenAI Skydive. Millisecond local clicks with any model.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

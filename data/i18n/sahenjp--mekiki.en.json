@@ -1,0 +1,19 @@
+{
+  "slug": "sahenjp-mekiki",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.852Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b43604d1cb27aeb913f66bdfde9e117f5b6c96cc",
+  "one_liner": "Read-only Rust CLI and MCP server that blocks fake packages before install",
+  "problem": "AI agents can install hallucinated or typo-squatted packages, creating supply-chain risk. Mekiki verifies that packages exist and are safe before installation, without sending your code or secrets out.",
+  "features": [
+    "Hook mode blocks suspicious install commands before they run",
+    "compare subcommand benchmarks candidate open-source projects on real data",
+    "audit checks dependency lockfiles such as Cargo.lock in one pass"
+  ],
+  "source_quote": "AIエージェントのインストール前に実在と安全をmekikiがチェック！",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

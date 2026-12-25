@@ -1,0 +1,19 @@
+{
+  "slug": "turbot-steampipe-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.883Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Steampipe のクラウド基盤データを AI アシスタントに橋渡しする MCP サーバー",
+  "problem": "クラウド資産は多数のサービスに分散し、インフラやコストを自然言語で分析するのは簡単ではありません。Steampipe MCP は AI アシスタントを Steampipe に接続し、AWS・Azure・GCP など 100 超のサービスを読み取り専用で探索させます。",
+  "features": [
+    "AWS、Azure、GCP と 100 以上のクラウドサービスを自然言語で横断検索",
+    "セキュリティとコンプライアンス分析、コスト最適化、クエリ開発支援",
+    "ローカル Steampipe と Turbot Pipes ワークスペースの両方に対応、読み取り専用"
+  ],
+  "source_quote": "providing safe, read-only access to all your cloud and SaaS data.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

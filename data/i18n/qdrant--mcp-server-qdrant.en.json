@@ -1,0 +1,19 @@
+{
+  "slug": "qdrant-mcp-server-qdrant",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.795Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "2abc77c1df4e70f0f910df2efc547bb6ad2ca657",
+  "one_liner": "Official Qdrant MCP server acting as semantic memory layer for LLMs",
+  "problem": "LLM applications need a persistent way to store and retrieve relevant information beyond a single conversation. This official Qdrant server exposes store and find tools that keep and recall memories in a Qdrant vector database using embeddings.",
+  "features": [
+    "qdrant-store and qdrant-find tools for saving and retrieving information with optional metadata",
+    "Supports remote Qdrant via URL and API key or a local database path",
+    "Uses fastembed embeddings with configurable collection name and model"
+  ],
+  "source_quote": "An official Model Context Protocol server for keeping and retrieving memories in the Qdrant vector search engine.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

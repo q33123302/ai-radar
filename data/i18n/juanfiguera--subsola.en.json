@@ -1,0 +1,19 @@
+{
+  "slug": "juanfiguera-subsola",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.935Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b2ca58ac7b99b962bef7867e1db1fb3ed87cfd30",
+  "one_liner": "3D underground utility map, MCP server and nightly pipeline for ten US cities.",
+  "problem": "Checking which utilities run under a street and who dug there before is tedious; Subsola collects public permits, pipe maps and lead service line inventories into an address-searchable 3D street view and AI assistant.",
+  "features": [
+    "Address lookup across ten US cities with lines drawn at expected depths",
+    "Combines excavation permits, pipe maps, lead service line inventories, hydrants and catch basins",
+    "Ships the 3D map, an MCP server for AI assistants and a nightly data pipeline"
+  ],
+  "source_quote": "Type an address. See what public records say is under the street.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

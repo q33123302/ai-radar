@@ -1,0 +1,19 @@
+{
+  "slug": "wonderwhy-er-desktopcommandermcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.761Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "a2a82eee8bd6a8b09b37f0c1190438213fa5c5dd",
+  "one_liner": "Claude などにターミナル操作、ファイル検索、差分編集を提供する MCP サーバー。",
+  "problem": "AI エディタは局所的なテキスト編集に限られ、長時間のターミナルコマンドやプロセス管理、Office 文書の扱いが苦手です。Desktop Commander は MCP 経由でターミナル実行、ファイル検索と置換編集、プロセス管理、ローカル監査ログを追加します。",
+  "features": [
+    "出力ストリーミング、タイムアウト、バックグラウンド実行、プロセス管理、ページ分割出力を備えたターミナルコマンド実行を提供します。",
+    "検索と置換によるファイル編集、ripgrep 検索、Excel、PDF、DOCX のネイティブな読み書きと編集に対応します。",
+    "Python、Node.js、R をファイル保存なしでメモリ内実行でき、ファイルプレビュー UI、リモート MCP、ローカル呼び出し履歴も備えます。"
+  ],
+  "source_quote": "Search, update, manage files and run terminal commands with AI",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

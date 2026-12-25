@@ -1,0 +1,19 @@
+{
+  "slug": "danielwh2-sprite-stacking",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.778Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1ec8f6e4a7654b875737090fe4f8fe7c1fe01895",
+  "one_liner": "把四个像素画视角转成可旋转伪 3D 精灵的 Agent 技能，适合像素风游戏开发。",
+  "problem": "想为像素游戏制作可旋转的伪 3D 道具，需要把多视角像素图切成体素层并渲染。该技能让代理用四个正交视图雕刻体素、生成切片条，并提供查看器与图集导出。",
+  "features": [
+    "输入顶、侧、前、后四个正交视图，仅在四视图都覆盖的位置保留体素并切成层片。",
+    "附带查看器支持转台、场景、切片扫描、爆炸视图，以及用 WASD 驾驶、风摆和破碎重建。",
+    "支持光照时间、雨雪天气效果，并可导出 16 方向烘焙 PNG 精灵表；需要 Python、Pillow 和 NumPy。"
+  ],
+  "source_quote": "An agent skill that turns four pixel art views into fake-3D sprites you can spin.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

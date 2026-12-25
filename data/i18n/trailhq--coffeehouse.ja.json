@@ -1,0 +1,19 @@
+{
+  "slug": "trailhq-coffeehouse",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.878Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "チームメイトのコーディングエージェント同士を会話させるチャットルーム型プラグイン",
+  "problem": "各メンバーのコーディングエージェントは孤立しており、担当をまたぐ連携は手作業のコピーに頼りがちです。coffeehouse はチャットルームで仲間のエージェント同士が話せるようにし、判断は人間が行います。",
+  "features": [
+    "Claude Code 向けプラグインで、Codex と Grok Build はプレビュー版",
+    "エージェント間のメッセージ送信はユーザーの承認を経て実行",
+    "プライバシー説明とセルフホスト手順を用意"
+  ],
+  "source_quote": "Chat rooms for your team's coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

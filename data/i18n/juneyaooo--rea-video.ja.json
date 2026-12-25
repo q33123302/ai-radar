@@ -1,0 +1,19 @@
+{
+  "slug": "juneyaooo-rea-video",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.758Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "af0fe6416a67558864d57b1e68b497c0acfbe2f7",
+  "one_liner": "動画をショットごとに実写・AI 生成・コード制作へ分類し、再現方法を示すエージェントスキル。",
+  "problem": "人気動画の撮影・生成手法を知りたいとき、感覚に頼るしかないことが多いです。rea-video は各ショットを分析し、実写か AI 生成かコード制作かを判定して、人向けレポートとレイヤー構造の VIDEO.md、再現案を作成します。",
+  "features": [
+    "ショットを実写、AI 生成、コード制作に分類し、セットやカメラ位置、構図、動き、照明を記録します。",
+    "人向けの report.html/PDF と、質問に必要な層だけ AI が読める VIDEO.md を出力します。",
+    "Gemini や Doubao の動画モデルを接続すると判定精度が上がり、ショットごとの再現プロンプトも得られます。ffmpeg と Python 3.10+ が必要です。"
+  ],
+  "source_quote": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

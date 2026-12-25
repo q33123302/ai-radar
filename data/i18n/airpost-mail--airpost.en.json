@@ -1,0 +1,19 @@
+{
+  "slug": "airpost-mail-airpost",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.925Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "dec1062d6331dca60da209667f4dc8035eebcad5",
+  "one_liner": "Desktop email client with a Rust sync engine, CLI and MCP server for AI agents.",
+  "problem": "Many desktop mail clients depend on their own cloud accounts; Airpost forks Mailspring with a Rust engine and syncs Gmail, Microsoft 365 or IMAP directly, while exposing the same engine to a CLI, MCP server and self-hosted web client.",
+  "features": [
+    "Unified inbox, calendar and contacts with CalDAV and CardDAV sync",
+    "Rust airpost-engine serves the desktop app, CLI, MCP server and gateway",
+    "airpost-mcp offers three access levels, per-account limits and audit logs"
+  ],
+  "source_quote": "Airpost is a desktop email client for macOS and Linux, forked from Mailspring, with its sync engine rewritten in Rust.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

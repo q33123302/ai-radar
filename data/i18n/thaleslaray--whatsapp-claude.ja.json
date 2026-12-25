@@ -1,0 +1,19 @@
+{
+  "slug": "thaleslaray-whatsapp-claude",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.940Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "ClaudeがWhatsAppの会話を読み下書きを作る非公式ツール。",
+  "problem": "返信待ちの相手を確認する手間を減らすため、スマホのWhatsAppをリンク端末としてPCにつなぎ、Claudeが読み取りと下書き作成を行い送信前に承認を求める。",
+  "features": [
+    "Baileysでリンク端末として接続しAPIキー不要",
+    "返信、送信、編集、削除、ファイル送信は確認フォームを経る",
+    "データはPC上で暗号化し鍵はシステムの保管庫に保存"
+  ],
+  "source_quote": "Seu Claude lendo o seu WhatsApp e deixando as respostas prontas.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "dominikamann-agent-mail-gateway",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.921Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AIエージェントに1つのメールボックスだけを安全に開放するゲートウェイ。",
+  "problem": "IMAPやSMTPのパスワードを渡すと全メールの読み取りと任意送信ができてしまうため、エージェントごとにAPIキーと許可リストで権限を絞る。",
+  "features": [
+    "MCPまたはRESTでメールの閲覧・返信・転送とカレンダー招待を操作",
+    "メールボックス単位の送受信許可リスト、偽装送信者の拒否、添付検査",
+    "HTMLメールをMarkdownに変換してトークン消費を抑制"
+  ],
+  "source_quote": "Give every AI agent its own email address — without giving it the keys to the mailbox.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

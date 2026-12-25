@@ -1,0 +1,19 @@
+{
+  "slug": "ju-li-automata-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.887Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Open-source MCP access control layer for WhatsApp, Telegram, PostgreSQL and email",
+  "problem": "Many MCP servers hand an AI everything the account can reach. Automata issues a scoped, revocable connector token per connection, limited table by table, chat by chat, folder by folder and to the tools you grant.",
+  "features": [
+    "PostgreSQL tokens check each query plan against table allowlists; read-only by default",
+    "WhatsApp and Telegram tokens can be scoped chat by chat",
+    "Use the hosted version or self-host; MIT-licensed"
+  ],
+  "source_quote": "Automata is a free, open-source MCP access control layer for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

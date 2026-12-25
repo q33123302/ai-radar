@@ -1,0 +1,19 @@
+{
+  "slug": "czlonkowski-n8n-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.756Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "2ef69fb6675a4743e898972e9b10f78f25c88ada",
+  "one_liner": "让 Claude、ChatGPT、Cursor 等 AI 助手操作任意 n8n 实例的 MCP 服务器。",
+  "problem": "在 n8n 中排查失败执行、原地修改工作流和管理凭据往往要反复切换界面。n8n-MCP 通过 Public API 让 AI 助手能读取失败执行、局部更新工作流、校验并测试流程，还支持跨多个实例操作。",
+  "features": [
+    "可原地编辑工作流并自动保存快照，支持差异对比与回滚，也能创建、更新、删除凭据及执行安全审计。",
+    "在发布前校验节点、工作流与表达式并自动修复常见问题，还可通过触发方式测试工作流。",
+    "内置 4,104 个节点与 2,352 个模板的知识，可多实例使用，并兼容 n8n 自带 MCP 服务器作为第二后端。"
+  ],
+  "source_quote": "n8n-MCP is an open-source MCP server that lets Claude, ChatGPT, Cursor, and other AI assistants operate n8n",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

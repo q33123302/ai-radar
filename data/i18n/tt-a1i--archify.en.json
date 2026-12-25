@@ -1,0 +1,19 @@
+{
+  "slug": "tt-a1i-archify",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.752Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "aff3d186b5924aca3e5fcc7b53de598f79c848bf",
+  "one_liner": "Agent skill that turns ideas, plans, or codebases into interactive diagrams and one-page visual answers.",
+  "problem": "Complex systems, plans, and pull requests are hard to explain with plain text or raw code alone. Archify lets an AI agent turn a description or repository into interactive HTML diagrams, one-page explainers, and video walkthroughs.",
+  "features": [
+    "Supports 10 diagram types plus one-page answers in four styles, with the conclusion first.",
+    "Includes Architecture Diagnosis, 1080p story walkthroughs, and PR/MR walkthroughs.",
+    "Works with Cursor, Claude Code, Codex CLI, and OpenCode; can start from a description without a repository."
+  ],
+  "source_quote": "Turn anything you want to understand, plan, or share into an interactive visual.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

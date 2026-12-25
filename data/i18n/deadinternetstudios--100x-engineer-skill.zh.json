@@ -1,0 +1,19 @@
+{
+  "slug": "deadinternetstudios-100x-engineer-skill",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.764Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "e912805a6cff34e82a309318d0533a4b65b105c2",
+  "one_liner": "让编程代理不只是写完代码，还会实际构建、运行并验证功能是否可用的 Agent 技能。",
+  "problem": "代理声称任务完成，但用户点击新按钮却毫无反应。100x 让代理用自然语言理解需求，规划工作、构建功能并亲自试用，按钮不工作就继续排查修复。",
+  "features": [
+    "把自然语言需求转为可运行并经过尝试的功能，而不是停留在“已完成”的声明。",
+    "源自 Cursor 工程师 Lauren Tan 的 pstack 并进行演进。",
+    "以 Agent 技能形式运行于 Claude Code 等编程代理工作流中。"
+  ],
+  "source_quote": "With 100x, it plans the work, builds the feature and tries it out.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

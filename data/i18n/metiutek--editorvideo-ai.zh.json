@@ -1,0 +1,19 @@
+{
+  "slug": "metiutek-editorvideo-ai",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.879Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "能用自然语言指挥 AI 剪辑并实时查看时间线的视频编辑器",
+  "problem": "常规视频剪辑需手动拖拽时间线，AI 往往无法直接操作。vedit 是带时间线、片段、剪切与转场的普通编辑器，同时允许 AI 用自然语言代劳，用户可随时接管鼠标修正。",
+  "features": [
+    "普通剪辑界面：时间线、片段、剪切与转场，可随时手动接管",
+    "通过 uv 安装 vedit-mcp 与 ffmpeg，运行 vedit ui 在浏览器打开",
+    "可选通过 MCP 连接 Claude Code 实现代理剪辑"
+  ],
+  "source_quote": "A normal video editor — timeline, clips, cuts, transitions — except an AI can use it for you.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

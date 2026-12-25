@@ -1,0 +1,19 @@
+{
+  "slug": "metiutek-editorvideo-ai",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.882Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AI가 말로 편집을 대행하는 일반 동영상 편집기",
+  "problem": "일반 동영상 편집은 타임라인을 직접 조작해야 해 AI 에이전트가 다루기 어렵습니다. vedit는 타임라인, 클립, 컷, 트랜지션을 갖춘 평범한 편집기이면서 AI가 대신 편집하고 사용자는 언제든 마우스로 개입할 수 있습니다.",
+  "features": [
+    "타임라인·클립·컷·트랜지션 등 익숙한 편집 기능과 언제든 수동 개입",
+    "uv로 vedit-mcp와 ffmpeg를 설치하고 vedit ui로 브라우저에서 실행",
+    "선택적으로 MCP를 연결해 Claude Code가 편집을 대행"
+  ],
+  "source_quote": "A normal video editor — timeline, clips, cuts, transitions — except an AI can use it for you.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

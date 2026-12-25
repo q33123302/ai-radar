@@ -1,0 +1,19 @@
+{
+  "slug": "chengtang1205-signal-brief",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.927Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "把同一事件的中英文 RSS 报道分组去重的双语早报项目。",
+  "problem": "同一家公司或事件常被多家媒体反复报道，手动比对既慢又容易误合并；信号早报用规则把中英文标题按事件分组，提供固定样本审计，也可自建信源自动发布早报。",
+  "features": [
+    "把同一事件的中英文 RSS 标题分组并标注引用来源",
+    "提供仅依赖标准库的 Python 去重包与命令行工具",
+    "支持替换自有信源并用 GitHub Actions 自动发布每日早报"
+  ],
+  "source_quote": "信号早报把同一事件的中英文 RSS 报道放在一起。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

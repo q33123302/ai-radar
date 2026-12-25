@@ -1,0 +1,19 @@
+{
+  "slug": "mason-levyy-garmin-personal-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.855Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Read-only MCP server reading Garmin Connect data via Garmin's official Personal API",
+  "problem": "Many Garmin MCP servers sign in with your password through unofficial libraries, which breaks when login changes. This one uses a revocable Garmin Personal API key for read-only access to sleep, HRV, stress and training data.",
+  "features": [
+    "No Garmin password; a revocable Personal API key is exchanged for short-lived tokens",
+    "Read-only queries for sleep, HRV, Body Battery, stress, training load and weight",
+    "Built on Garmin's own Python client for Claude, Cursor, VS Code and other MCP clients"
+  ],
+  "source_quote": "It runs on Garmin's official Personal API with a revocable key, so it never needs your Garmin password, and it's read-only.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

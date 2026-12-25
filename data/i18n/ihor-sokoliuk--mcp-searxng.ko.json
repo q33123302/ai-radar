@@ -1,0 +1,19 @@
+{
+  "slug": "ihor-sokoliuk-mcp-searxng",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.800Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "프라이버시 중심 SearXNG 검색을 AI에 연결하는 MCP 서버",
+  "problem": "AI 도우미는 통제 가능하고 개인정보를 존중하는 웹 검색 기능이 부족한 경우가 많습니다. 이 MCP 서버는 직접 운영하거나 신뢰하는 SearXNG 인스턴스와 연결해 Claude, Cursor 등에서 페이지 단위 검색과 제한된 본문 읽기를 제공합니다.",
+  "features": [
+    "페이지 이동, 필터, 직접 응답, 간결·전체 JSON/텍스트 출력을 지원하는 SearXNG 검색",
+    "이미지 URL, 썸네일, 해상도를 반환하는 이미지 검색",
+    "결과 페이지의 HTML, 구조화 텍스트, 길이 제한 PDF 텍스트 읽기 지원"
+  ],
+  "source_quote": "Privacy-respecting web search for AI assistants — use an operator-controlled or trusted SearXNG instance with Claude, Cursor, and more.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

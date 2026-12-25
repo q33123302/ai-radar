@@ -1,0 +1,19 @@
+{
+  "slug": "recallium-ai-recallium",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.869Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "コーディングエージェントのチームに永続メモリを提供する MCP サーバー",
+  "problem": "コーディングエージェントが導いた意思決定や根本原因、修正はセッションごとに消え、チームにも共有されません。Recallium は作業の完了時にそれらを自動記録し、プロジェクト単位でチームと共有します。",
+  "features": [
+    "Claude Code、Codex、Cursor、GitHub Copilot など 60 以上の MCP クライアントに対応",
+    "保存するのはエージェントが残した内容のみで、会話全体やソース内容は送信しない",
+    "Google Cloud 上の Recallium Cloud、または Docker のセルフホスト版を利用可能"
+  ],
+  "source_quote": "Persistent memory for Claude Code, Codex, Cursor and GitHub Copilot, served as an MCP memory server.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

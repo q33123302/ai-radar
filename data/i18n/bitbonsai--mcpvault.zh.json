@@ -1,0 +1,19 @@
+{
+  "slug": "bitbonsai-mcpvault",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.791Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "d5e252b55189c9f94a3ff832fc05cd6d8b7ae910",
+  "one_liner": "安全读写与搜索 Obsidian 笔记库的本地 MCP 服务",
+  "problem": "AI 助手直接修改 Obsidian 笔记时容易发生路径越界或破坏 frontmatter 格式。MCPVault 直接操作笔记库文件，将访问限制在配置的库根目录内，并提供 18 个笔记、搜索、元数据与双链工具。",
+  "features": [
+    "提供 18 个 MCP 工具，涵盖笔记增删改移、BM25 搜索、frontmatter 与标签管理",
+    "路径检查可拦截目录穿越、符号链接逃逸及 .obsidian、.git、node_modules 等目录",
+    "基于 AST 更新 frontmatter 以保留格式，删除与移动需匹配确认路径"
+  ],
+  "source_quote": "A local MCP server that lets compatible clients read, search, and edit notes in an Obsidian vault.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

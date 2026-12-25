@@ -1,0 +1,19 @@
+{
+  "slug": "amkkoussay-mersad",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.918Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Shared local SQLite memory server for multiple AI agents over MCP.",
+  "problem": "When several agents work on the same project without a shared repository, chat decisions never reach project files and settled questions get re-decided; MIRSAD gives them one local store of facts and decisions.",
+  "features": [
+    "Bi-temporal facts that invalidate on update instead of deleting history",
+    "Decisions stored as first-class units with reasons, evidence and rejected alternatives",
+    "Cross-agent conflict queue resolved by the owner, with writer-claimed verification"
+  ],
+  "source_quote": "shared memory server for AI agents over MCP",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

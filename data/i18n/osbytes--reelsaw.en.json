@@ -1,0 +1,19 @@
+{
+  "slug": "osbytes-reelsaw",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.891Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Self-hosted tool that turns long videos into vertical short clips with captions",
+  "problem": "Turning a long video into postable shorts means transcribing, picking moments, reframing and captioning across separate tools. Reelsaw runs a checkpointed pipeline through transcribe, scoring, speaker tracking and rendering, locally with Ollama and Whisper or any AI vendor.",
+  "features": [
+    "Checkpointed pipeline: ingest, transcribe, refine, pick moments, render; resumes after crashes",
+    "Scores every moment on a rubric, then ranks top clips head to head",
+    "Face tracking, active-speaker detection, split-screen layouts, clean captions and MCP tools"
+  ],
+  "source_quote": "Turn long videos into short clips, on your own machine.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "monteslu-romdev",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.874Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Tool server to build, debug, reverse-engineer and recompile retro console games",
+  "problem": "Retro console development requires assembling many toolchains, emulators and analysis tools. romdev ships every compiler, emulator core and analysis engine as WebAssembly through npm, so there is nothing else to install.",
+  "features": [
+    "29 game platforms including PICO-8, plus wasmcart and jsgame runtimes",
+    "Build, run, debug, reverse-engineer and recompile retro console games",
+    "Starts a local server on 127.0.0.1:7331, identical on Linux, Windows and macOS"
+  ],
+  "source_quote": "build, run, debug, reverse-engineer and recompile retro console games",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

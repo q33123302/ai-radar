@@ -1,0 +1,19 @@
+{
+  "slug": "hejingzhouai-geminidock",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.816Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "87f9237f51decb06292531eb874f730566ec87a3",
+  "one_liner": "macOS Gemini.app을 백그라운드 CLI·MCP 서브에이전트로 바꾸는 도구",
+  "problem": "macOS 네이티브 Gemini 앱에 코딩 하위 작업을 맡기면 창이 앞으로 튀어나와 작업 흐름을 방해합니다. GeminiDock은 Swift AXUIElement와 재사용 세션 풀을 이용해 백그라운드로 작업을 넘기고 CLI와 stdio MCP로 노출합니다.",
+  "features": [
+    "네이티브 Swift AXUIElement와 재사용 세션 풀로 팝업 없는 백그라운드 실행",
+    "비차단 stdio MCP 서버로 상태 조회를 동시 처리하고 대기 시간 초과 설정 가능",
+    "모델 전환, 다중 계정 격리, 선택적 Colab GPU 확장 지원"
+  ],
+  "source_quote": "把 macOS 原生 Gemini.app（任务模式）封装成纯后台、零弹窗的 CLI 与标准 MCP 子代理工具。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

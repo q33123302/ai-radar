@@ -1,0 +1,19 @@
+{
+  "slug": "jamesarslan-eva-agent-workspace",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.926Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "用 Rust 编写的跨平台工作区，统一管理项目、模型与编码代理。",
+  "problem": "开发者在不同项目和模型间切换代理时缺少统一入口；Eva 用一个工作区组织项目文件夹、模型连接、技能与多种编码代理，可在浏览器或终端中使用。",
+  "features": [
+    "接入 Codex、Claude Code 等代理，也支持内置 Eva Native 与本地模型",
+    "可配置代理角色、技能、文件夹与权限，并用 /team 并排审阅多个任务",
+    "支持 Windows、Linux、macOS，提供 Chat、Work、Build、Watch、Today 等视图"
+  ],
+  "source_quote": "One workspace for your folders, models and coding agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

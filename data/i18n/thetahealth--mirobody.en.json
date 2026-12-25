@@ -1,0 +1,19 @@
+{
+  "slug": "thetahealth-mirobody",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.789Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b07c79211514be19dd60c7288caeee707c705ac7",
+  "one_liner": "Self-hosted health record unifying labs, wearables and genetics with MCP",
+  "problem": "Health data is scattered across lab reports, wearables and genetic files under inconsistent test names and units. Mirobody standardizes names and units, keeps the record on your own machine, and exposes it to AI agents through a built-in MCP server.",
+  "features": [
+    "Resolves test names and units across languages from a bundled offline vocabulary",
+    "Collects lab reports, wearable data and genetic files into a self-hosted record with source tracing",
+    "Provides a stdio MCP server and full Docker or local deployment with optional llama.cpp models"
+  ],
+  "source_quote": "This open-source edition keeps that record on your own machine: lab reports, wearables and genetic files flow into it, and your AI agent can query it over MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

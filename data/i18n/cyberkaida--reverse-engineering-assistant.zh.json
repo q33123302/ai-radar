@@ -1,0 +1,19 @@
+{
+  "slug": "cyberkaida-reverse-engineering-assistant",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.812Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "9c35e465d11abdd074226092fcf9609fe4ed5e7f",
+  "one_liner": "为 Ghidra 提供 MCP 工具、辅助 AI 逆向分析的大型二进制插件",
+  "problem": "大模型直接分析大型二进制文件时容易出现上下文退化与幻觉。ReVa 是一个 Ghidra 扩展，通过工具驱动的方式向模型提供小粒度工具、模式提示、交叉引用与反编译上下文，以支持长时间逆向任务。",
+  "features": [
+    "作为 Ghidra 扩展提供 MCP 服务，让 AI 模型调用 Ghidra 逆向能力",
+    "工具设计强调小输出、容错输入与交叉引用上下文，降低幻觉并节省上下文",
+    "可与其他 MCP 服务协作，如用 GitHub 查源码或用搜索服务补充资料"
+  ],
+  "source_quote": "enables AI language models to interact with Ghidra's powerful reverse engineering capabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

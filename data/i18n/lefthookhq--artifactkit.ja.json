@@ -1,0 +1,19 @@
+{
+  "slug": "lefthookhq-artifactkit",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.937Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AIが作ったHTML成果物を自ドメインで公開するヘキサゴナルコア。",
+  "problem": "AI生成のページは外部ホストに置かれがちで版管理や公開制御が難しいため、MCPやHTTP、CLI経由で自ドメインに公開し共有リンクと版を自分で管理する。",
+  "features": [
+    "追記のみのバージョン管理で古い更新をサイレント上書きせず拒否",
+    "取り消し・ローテーション可能な共有リンクと任意のパスフレーズ保護",
+    "CSPでネットワーク接続を禁じた単一ファイル・512KB以下の公開ページ"
+  ],
+  "source_quote": "Give the pages you make with AI a home on your own domain.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

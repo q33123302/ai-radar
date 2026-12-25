@@ -1,0 +1,19 @@
+{
+  "slug": "mnemoverse-mcp-memory-server",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.904Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AIエージェント向けのホスト型長期記憶をMCPで提供するサーバー。",
+  "problem": "AIツールごとに記憶が分断される問題を、書き込み・検索・フィードバック再順位付けを備えたホスト型エンジンで統合し、複数クライアント間で記憶を共有する。",
+  "features": [
+    "memory_writeやmemory_read、フィードバック再順位付け、共有ルーム",
+    "ユーザー単位のドメイン名前空間と記憶グラフ・統計",
+    "無料枠がありOAuthやAPIキーで主要クライアントに接続"
+  ],
+  "source_quote": "Hosted long-term memory for AI agents over MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

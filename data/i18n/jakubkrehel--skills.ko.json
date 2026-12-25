@@ -1,0 +1,19 @@
+{
+  "slug": "jakubkrehel-skills",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.760Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1623cee334cd8ec029820bb4e4c5cdfa6d36498a",
+  "one_liner": "UI, 모션, 타이포그래피, 색상, 접근성, 레이아웃, 제품 문구를 다루는 에이전트 스킬 모음.",
+  "problem": "인터페이스를 다듬으려면 접근성, 타이포그래피, 색상, 모션, 레이아웃, 문구까지 신경 써야 해 디테일을 놓치기 쉽습니다. 이 스킬들은 각 영역을 구체적인 값과 순위 보고서로 검토, 수정, 구축하게 합니다.",
+  "features": [
+    "better-interface가 접근성, 레이아웃, 문구, 타이포그래피, 색상, UI 디테일, 모션을 검토해 하나의 순위 보고서를 반환합니다.",
+    "better-motion, better-typography, better-colors, better-accessibility, better-layout, better-writing이 각각 모션, 활자, 색상, WCAG 2.2 접근성, 배치, 문구를 구체적 값으로 다룹니다.",
+    "interface-review, explain-interface, break, state-machine, variant, viewport-audit, build-design, afk, upskill 등 사용자가 호출하는 스킬도 포함합니다."
+  ],
+  "source_quote": "A collection of agent skills that cover UI, motion, typography, colors, accessibility, layout, product writing and help you build a great interface.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

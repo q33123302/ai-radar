@@ -1,0 +1,19 @@
+{
+  "slug": "browser-use-browser-use",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.749Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1249d334774f17a6d3be233b8341a0f683b0d4a0",
+  "one_liner": "Open-source browser agent and stealth browser infrastructure that lets AI models control a real Chrome via Python.",
+  "problem": "AI agents need to browse real websites, including pages that block automated clients, rather than only call APIs. Browser Use gives the model a Python REPL over Chrome DevTools Protocol plus stealth browser infrastructure, locally or as a hosted cloud service.",
+  "features": [
+    "The model writes Python in a persistent REPL using browser-harness helpers and raw Chrome DevTools Protocol.",
+    "Works with any LLM and can run locally or on Browser Use Cloud.",
+    "Offers CLI and Python library paths, plus cloud browsers with stealth, CAPTCHA solving, and residential proxies."
+  ],
+  "source_quote": "Browser Use is stealth browser infrastructure for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

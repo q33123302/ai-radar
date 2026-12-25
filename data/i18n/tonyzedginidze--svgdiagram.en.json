@@ -1,0 +1,19 @@
+{
+  "slug": "tonyzedginidze-svgdiagram",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.836Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1ce7001f011d0849bba538d879d5c60308c043bc",
+  "one_liner": "1,073 local SVG diagram templates rendered from JSON by AI agents",
+  "problem": "Coding agents are poor at hand-laying out SVG or making Mermaid diagrams look publication-ready. svgdiagram lets the agent pick one of 1,073 templates and supply JSON content while deterministic layout code measures real font metrics and renders embedded-font SVG locally.",
+  "features": [
+    "1,073 curated templates across 27 categories including architecture, flowcharts, timelines and charts",
+    "Runs 100% locally in Node.js or Bun with deterministic layout and real typography, fonts and icons",
+    "Available as a stdio MCP server, CLI, Agent Skill and JS SDK with light, dark and transparent exports"
+  ],
+  "source_quote": "1,073 publication-grade SVG diagram templates your AI agent can render locally from JSON.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

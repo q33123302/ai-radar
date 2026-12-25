@@ -1,0 +1,19 @@
+{
+  "slug": "devag7-indian-option-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.901Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "在 AI 助手里查询印度 NSE 期权链、希腊值与策略的 MCP 服务器。",
+  "problem": "分析 NSE F&O 期权需要在多个数据工具间切换；该服务器把实时期权链、希腊值、34 种策略和波动率对比直接放进 AI 助手，且无需 API 密钥。",
+  "features": [
+    "提供 36 个工具，涵盖期权链、希腊值与 Black-Scholes 定价",
+    "支持 34 种策略构建，并给出未平仓量与最大痛点",
+    "对比隐含波动率与已实现波动率，在网络受限时仍可使用"
+  ],
+  "source_quote": "Free, open source, no API key, and it keeps working when NSE blocks your network.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

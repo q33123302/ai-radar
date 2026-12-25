@@ -1,0 +1,19 @@
+{
+  "slug": "lifan-builds-poe2brain",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.831Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "e098b1a499f72352212efee36bd0c1550b661254",
+  "one_liner": "面向流放之路 2 的智能计算引擎与 61 个 MCP 工具",
+  "problem": "通用大模型在回答《流放之路 2》构筑与制作问题时，常把初代机制张冠李戴。poe2brain 以类型化的 Python 引擎提供 61 个 MCP 工具与对应的 JSON 命令行，背后依托无头 PathOfBuilding-PoE2、离线同步的 PoE2 数据库和精确制作概率求解器。",
+  "features": [
+    "61 个 MCP 工具与 1:1 对应的 JSON CLI 命令，覆盖构筑、Trade2 查价、制作期望与掉落过滤器",
+    "依托无头 LuaJIT PathOfBuilding-PoE2、离线同步的 SQLite+FTS5 数据库及官方 OAuth 查价",
+    "内置 353 个经 PoB2 审计的冷门构筑、制作概率求解器与过滤器工作室，无需 POESESSID"
+  ],
+  "source_quote": "a synced offline PoE2 SQLite + FTS5 database, official `trade2` pricing, exact crafting probability solvers, and a self-validating loot filter studio.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

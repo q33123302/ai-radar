@@ -1,0 +1,19 @@
+{
+  "slug": "culpritsql-culprit-sql-studio",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.888Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Database performance analysis desktop app and CLI that ranks findings with evidence",
+  "problem": "Diagnosing database bottlenecks scatters query stats, execution plans, waits and schema context across separate tools. Culprit unifies them in one workflow, ranking findings by impact with evidence, a suggested fix and verification steps.",
+  "features": [
+    "Desktop app and standalone CLI for macOS, Linux and Windows",
+    "Supports SQL Server, PostgreSQL, TimescaleDB, YugabyteDB and MySQL among others",
+    "Combines query statistics, execution plans, waits and schema context for agents and CI"
+  ],
+  "source_quote": "Find database bottlenecks, with the evidence to fix them.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

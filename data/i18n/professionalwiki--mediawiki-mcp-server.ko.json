@@ -1,0 +1,19 @@
+{
+  "slug": "professionalwiki-mediawiki-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.849Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "LLM 클라이언트가 어떤 MediaWiki든 읽고 편집하는 MCP 서버",
+  "problem": "LLM 클라이언트는 위키 내용을 직접 검색하거나 편집하기 어렵습니다. 이 서버는 페이지 조회, 전문 검색, 판 비교, 위키텍스트 파싱, 권한 기반 쓰기를 MCP 도구로 제공하며 여러 위키를 함께 다룹니다.",
+  "features": [
+    "페이지 조회·검색·버전 비교·위키텍스트 파싱 등 읽기 도구",
+    "OAuth 권한으로 제한된 페이지 생성·삭제·이동·보호 쓰기 도구",
+    "위키 키나 URI로 호출마다 대상 위키를 고르는 다중 위키 설정"
+  ],
+  "source_quote": "An MCP (Model Context Protocol) server that enables Large Language Model (LLM) clients to interact with any MediaWiki wiki.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "februality-cowboy-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.913Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "WordPress 사이트를 실행 취소 가능한 216개 도구 MCP 서버로 만드는 플러그인.",
+  "problem": "AI 클라이언트가 운영 중인 WordPress를 직접 관리하는 것은 위험하므로, 변경별 실행 취소와 DB 체크포인트, 감사 로그로 신뢰할 수 있게 한다.",
+  "features": [
+    "콘텐츠, WooCommerce, SEO, 테마, 파일을 아우르는 216개 내장 도구",
+    "변경별 되돌리기 저널, 원클릭 DB 체크포인트, 상시 감사 로그",
+    "세이프 모드, 드라이런, 범위 제한 키, 주요 AI 앱 원클릭 OAuth 로그인"
+  ],
+  "source_quote": "with per-change undo, database checkpoints and an audit log, so it can be trusted on a live site.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

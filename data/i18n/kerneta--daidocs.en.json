@@ -1,0 +1,19 @@
+{
+  "slug": "kerneta-daidocs",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.873Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Open plain-text memory for AI covering both session history and a code graph",
+  "problem": "Most memory tools remember either conversations or code, not both. daidocs stores history and a code graph as plain-text files on your disk that you can open, grep and keep, with a router deciding which half answers a question.",
+  "features": [
+    ".dai holds documents and session history; .cai holds a graph of your code",
+    "Plain-text, local-first format you can open, grep and inspect directly",
+    "Second on the LongMemEval-S leaderboard, reading about 10x fewer tokens per question"
+  ],
+  "source_quote": "Your assistant's memory becomes files on your disk that you can open, grep and keep",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

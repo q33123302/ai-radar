@@ -1,0 +1,19 @@
+{
+  "slug": "rehan-remade-universal-modder",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.762Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "7d762b1320094badc207b435548becbc2f85a276",
+  "one_liner": "让 AI 编程代理逆向并修改几乎任何自有 PC 游戏的技能、工具与 MCP 方案。",
+  "problem": "为 PC 游戏制作模组需要定位游戏、判断引擎、阅读代码、制作素材并在游戏中测试，步骤繁琐。Universal Modder 把这些步骤和共享知识库串成代理工作流，并调用 fal 生成美术、3D 和音频素材。",
+  "features": [
+    "代理定位游戏、判断引擎与路线、阅读代码、构建模组、生成素材、进入游戏测试并录制展示视频。",
+    "支持 Claude Code、Codex、Gemini CLI、VS Code/Copilot、Cursor、OpenCode，提供技能、fal MCP 与 um CLI。",
+    "把每次学习记录写入共享知识库，供后续代理复用。"
+  ],
+  "source_quote": "Skills, tools and a shared knowledge base that let any AI coding agent mod almost any PC game you own.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

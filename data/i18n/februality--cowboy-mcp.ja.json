@@ -1,0 +1,19 @@
+{
+  "slug": "februality-cowboy-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.913Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "WordPressサイトを元に戻せる216ツールのMCPサーバーにするプラグイン。",
+  "problem": "AIクライアントが本番のWordPressを直接管理するのは危険であり、変更ごとの取り消しやデータベースチェックポイント、監査ログを備えて信頼できるようにする。",
+  "features": [
+    "コンテンツ、WooCommerce、SEO、テーマ、ファイル等216の組み込みツール",
+    "変更単位のアンドゥ履歴、ワンクリックのチェックポイント、監査ログ",
+    "セーフモード、ドライラン、読み取り専用キー、主要AI向けワンクリックOAuth"
+  ],
+  "source_quote": "with per-change undo, database checkpoints and an audit log, so it can be trusted on a live site.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

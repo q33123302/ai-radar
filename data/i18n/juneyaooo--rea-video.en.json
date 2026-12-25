@@ -1,0 +1,19 @@
+{
+  "slug": "juneyaooo-rea-video",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.758Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "af0fe6416a67558864d57b1e68b497c0acfbe2f7",
+  "one_liner": "Agent skill that reverse-engineers any video shot by shot, judging filmed, AI-generated, or coded, and explains how to remake it.",
+  "problem": "Learning how a popular video was shot or generated usually comes down to guesswork. rea-video analyzes each shot, classifies whether it is live footage, AI-generated, or coded, and produces a human report, a layered VIDEO.md breakdown, and remake guidance.",
+  "features": [
+    "Classifies shots as filmed, AI-generated, or coded and documents setups, camera positions, framing, movement, and lighting.",
+    "Outputs both a report.html/PDF for people and a layered VIDEO.md that lets an AI read only what a question needs.",
+    "Can plug in a Gemini or Doubao model for more accurate calls and per-shot remake prompts; needs ffmpeg and Python 3.10+."
+  ],
+  "source_quote": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

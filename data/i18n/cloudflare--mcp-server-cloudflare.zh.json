@@ -1,0 +1,19 @@
+{
+  "slug": "cloudflare-mcp-server-cloudflare",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.768Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "44283f9b60988afc3b74f1b474874de142c8e81d",
+  "one_liner": "Cloudflare 官方按产品划分的 MCP 服务器集合，覆盖文档、容器、浏览器渲染与安全审计等。",
+  "problem": "AI 客户端需要以统一方式读取 Cloudflare 账户配置、获取产品资料并执行操作。该仓库提供多个按领域划分的远程 MCP 服务器，让 Cursor、Claude 等客户端通过自然语言使用 Cloudflare 服务。",
+  "features": [
+    "包含文档搜索、容器、浏览器渲染、数字体验监控、CASB、博客等专用 MCP 服务器。",
+    "每个服务器通过 /mcp 暴露无状态 Streamable HTTP 处理器，旧的 /sse 路径返回 410 Gone。",
+    "推荐使用独立的 Cloudflare API MCP 服务器获得更广泛的 API 访问；仓库内也含演示用最小服务器。"
+  ],
+  "source_quote": "In this repository, you can find several MCP servers allowing you to connect to Cloudflare's service from an MCP client",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

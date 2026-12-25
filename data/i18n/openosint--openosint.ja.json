@@ -1,0 +1,19 @@
+{
+  "slug": "openosint-openosint",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.786Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "37f6d7d9988dcbd812f2fcbcec80dff7384eb3a7",
+  "one_liner": "自然言語チャット、MCP サーバー、Claude Code プラグインとして使える 21 の公開情報ツールを備えたオープンソース OSINT エージェント。",
+  "problem": "公開情報調査は多数の検索ツールを組み合わせる必要があり、導入の敷居も高いです。OpenOSINT はドメイン露出、メール、ユーザー名の確認などの公開情報ツールをまとめ、既定ではパッシブで API キーなしに始められる自然言語エージェントにしました。",
+  "features": [
+    "チャット、グラフ、地球儀を備えたローカル Web アプリ、直接チェック用コマンド、MCP サーバーとして動きます。",
+    "既定はパッシブで、--allow-active や露出チェック時のみ TLS や HTTP ヘッダ取得のため対象へ接触します。",
+    "Claude Code プラグインとしても使え、Bright Data を接続するとライブの dork 検索やフットプリント検索が利用できます。"
+  ],
+  "source_quote": "OpenOSINT is an open-source OSINT agent for investigators and security researchers",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

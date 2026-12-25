@@ -1,0 +1,19 @@
+{
+  "slug": "devag7-indian-option-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.902Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP server bringing NSE F&O option chains, Greeks and strategies into your AI assistant.",
+  "problem": "Analyzing Indian NSE derivatives usually means juggling separate data tools; this server puts live option chains, Greeks, 34 strategies and volatility comparisons into plain English queries without an API key.",
+  "features": [
+    "36 tools for option chains, Greeks and Black-Scholes pricing",
+    "Builds 34 strategies and reports open interest and max pain",
+    "Compares implied versus realized volatility and keeps working when NSE blocks your network"
+  ],
+  "source_quote": "Free, open source, no API key, and it keeps working when NSE blocks your network.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

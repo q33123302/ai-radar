@@ -1,0 +1,19 @@
+{
+  "slug": "fan-pier-labs-openrecord",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.858Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP server connecting Claude Desktop and CLI clients to Epic electronic health records",
+  "problem": "Claude Desktop and CLI clients cannot readily access personal electronic health records. This project provides an MCP server and MCPB bundle for EHR and Epic health-record access.",
+  "features": [
+    "MCP server over stdio for Claude Desktop and CLI clients",
+    "Packaged as an MCPB bundle targeting EHR and Epic health records",
+    "Includes a command-line entry point for local setup"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": false,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "seunggabi-agent-kakao",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.898Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "WindowsとmacOSのKakaoTalkアプリを操作するCLI兼MCPサーバー。",
+  "problem": "KakaoTalkの未読や返信漏れを減らすため、Claude CodeやCodex、Cursorからデスクトップアプリの会話を読み取り、要約や下書き作成につなげる。",
+  "features": [
+    "unread、read、searchでルームを開かずにメッセージを取得",
+    "ルームごとの読み取り専用、許可リスト、セーフモードなどの権限設定",
+    "doctorコマンドで設定と読み取り状態を診断"
+  ],
+  "source_quote": "agent-kakao는 Windows와 macOS의 카카오톡 앱을 조작하는 CLI이자 MCP 서버입니다.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "wonderwhy-er-desktopcommandermcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.761Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "a2a82eee8bd6a8b09b37f0c1190438213fa5c5dd",
+  "one_liner": "MCP server giving Claude and other clients terminal control, filesystem search, and diff-style file editing.",
+  "problem": "AI editors often handle only local text edits and struggle with long-running terminal commands, process control, and office file formats. Desktop Commander adds terminal execution, filesystem search with replace editing, process management, and local audit logs through MCP.",
+  "features": [
+    "Runs terminal commands with output streaming, timeouts, background execution, process management, and paginated output.",
+    "Handles search and replace file editing, ripgrep search, and native reading or editing of Excel, PDF, and DOCX files.",
+    "Executes Python, Node.js, and R code in memory, adds a file preview UI, remote MCP access, and local tool-call history."
+  ],
+  "source_quote": "Search, update, manage files and run terminal commands with AI",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

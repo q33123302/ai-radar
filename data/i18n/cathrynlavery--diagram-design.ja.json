@@ -1,0 +1,19 @@
+{
+  "slug": "cathrynlavery-diagram-design",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.755Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "f6d9aaa8f5559174a909a07f8f3f22d146507d16",
+  "one_liner": "1 つの自己完結 HTML + SVG ファイルとして図を描く、54 種類対応のエディトリアル図デザインエージェントスキル。",
+  "problem": "エージェントが作る図はテンプレート的でブランド感に欠けがちです。diagram-design はエディトリアルなデザインの図を単一の HTML と SVG ファイルで出力し、サイトの配色とフォントに合わせられ、既存の図形式も取り込めます。",
+  "features": [
+    "54 種類の図を、ダブルクリックで開ける自己完結の .html ファイル 1 つに描画します。",
+    "影や Mermaid 的なテンプレート表現を避け、draw.io、Mermaid、Excalidraw、PlantUML を取り込み PNG や SVG に書き出せます。",
+    "サイトを取り込んで配色とフォントを取得し、以後の図をブランドに揃えます。Cursor、Claude Code、Codex、Copilot などで動作します。"
+  ],
+  "source_quote": "An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

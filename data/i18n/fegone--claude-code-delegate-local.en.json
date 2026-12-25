@@ -1,0 +1,19 @@
+{
+  "slug": "fegone-claude-code-delegate-local",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.916Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP server letting Claude Code delegate tasks to local models or other backends.",
+  "problem": "Running every task through Claude Code can be costly or slow; delegate-local keeps it as orchestrator and sends individual tasks to a local model, a cloud API, Codex CLI, Google Antigravity CLI or a DeepSeek Harness launcher.",
+  "features": [
+    "Runs Markdown agents with file tools and optional shell execution through an HTTP backend",
+    "Synchronous batches of independent agents or background CLI jobs",
+    "Works with Bifrost or LiteLLM gateways, concurrency pools, failover and completion notifications"
+  ],
+  "source_quote": "Keep Claude Code as the orchestrator and send individual tasks to a local model, a cloud API, Codex CLI, Google Antigravity CLI, or a DeepSeek Harness launcher.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

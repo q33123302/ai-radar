@@ -1,0 +1,19 @@
+{
+  "slug": "chengtang1205-signal-brief",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.927Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Bilingual news briefing that groups and deduplicates RSS headlines by event.",
+  "problem": "The same company or event gets covered by many outlets in Chinese and English; Signal Brief groups matching headlines by event, audits the grouping and lets you publish your own briefing from chosen sources.",
+  "features": [
+    "Groups Chinese and English RSS headlines for the same event with cited sources",
+    "Ships a standard-library-only Python dedup package and CLI",
+    "Supports custom feeds and automatic daily publishing through GitHub Actions"
+  ],
+  "source_quote": "信号早报把同一事件的中英文 RSS 报道放在一起。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

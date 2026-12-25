@@ -1,0 +1,19 @@
+{
+  "slug": "containers-kubernetes-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:41.125Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "2273f79d4c2a09007a4f504d79d9df9b7cb77c3d",
+  "one_liner": "Go-native MCP server for Kubernetes and OpenShift that talks directly to the API server without kubectl or Helm CLI.",
+  "problem": "Some Kubernetes MCP servers just wrap kubectl or helm, adding external tool requirements and process overhead. This server is a native Go implementation that interacts directly with the Kubernetes API, ships as a single binary, and handles multiple clusters.",
+  "features": [
+    "Interacts directly with the Kubernetes API server without wrapping kubectl or helm, and needs no Node or Python installed.",
+    "Supports CRUD on any Kubernetes or OpenShift resource, pod logs and exec, namespaces, events, Helm charts, and Tekton pipelines.",
+    "Works with multiple clusters simultaneously and supports CLI flags, TOML config, env vars, and optional OpenTelemetry."
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "juneyaooo-rea-video",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.759Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "af0fe6416a67558864d57b1e68b497c0acfbe2f7",
+  "one_liner": "영상을 장면별로 실사, AI 생성, 코드 제작으로 판별하고 재현 방법을 알려주는 에이전트 스킬.",
+  "problem": "인기 영상의 촬영과 생성 방식을 알아내려면 감으로 추측하기 쉽습니다. rea-video는 장면마다 실사인지 AI 생성인지 코드 제작인지 분석하고, 사람용 보고서와 레이어 구조의 VIDEO.md, 재현 계획을 만듭니다.",
+  "features": [
+    "장면을 실사, AI 생성, 코드 제작으로 분류하고 세트, 카메라 위치, 구도, 움직임, 조명을 정리합니다.",
+    "사람용 report.html/PDF와 질문에 필요한 층만 AI가 읽는 VIDEO.md를 함께 출력합니다.",
+    "Gemini나 Doubao 영상 모델을 연결하면 판별이 정확해지고 장면별 재현 프롬프트를 얻습니다. ffmpeg와 Python 3.10+가 필요합니다."
+  ],
+  "source_quote": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

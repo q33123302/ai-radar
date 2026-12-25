@@ -1,0 +1,19 @@
+{
+  "slug": "0xmassi-webclaw",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.781Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Rust CLI, MCP server, and self-hostable server that turns websites into clean markdown, JSON, and LLM-ready context.",
+  "problem": "Many scraping tools return a blocked page, login wall, or empty app shell, or dump raw HTML full of nav, scripts, ads, and boilerplate. webclaw turns a URL into clean content usable by tools, available as CLI, MCP server, REST API, and self-hostable server.",
+  "features": [
+    "Converts a URL to clean markdown from the terminal, e.g. webclaw https://example.com --format markdown.",
+    "Provides an MCP server, REST API, and SDKs for AI agents and RAG pipelines, connecting to Claude, Cursor, Windsurf, and more.",
+    "Installs via npx create-webclaw, Homebrew, prebuilt binaries, or self-hosted server."
+  ],
+  "source_quote": "Turn websites into clean markdown, JSON, and LLM-ready context.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

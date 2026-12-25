@@ -1,0 +1,19 @@
+{
+  "slug": "emuskardin-otchri",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.943Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "通过主动自动机学习推断黑盒系统状态机的 MCP 服务器。",
+  "problem": "Web API、网络协议或 CLI 的真实状态机往往没有文档；Otchri 让代理编写抽象层，由它学习 Mealy 机并给出抽象在哪里失效的具体证据。",
+  "features": [
+    "代理编写的适配器与映射器在独立工作进程中运行",
+    "基于 AALpy 学习 Mealy 机，支持证据驱动的细化和查询缓存",
+    "提供安全检查、差分测试以及针对真实系统的回放"
+  ],
+  "source_quote": "Otchri: let the AI agent learn the state machine of any stateful system.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

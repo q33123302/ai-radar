@@ -1,0 +1,19 @@
+{
+  "slug": "openclips-skills",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.865Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "把多种生成模型串成广告制作流程的开源代理技能与 MCP",
+  "problem": "直接调用原始视频、图像模型只能得到零散片段，难以形成完整广告成片。OpenClips Skills 将前沿模型与离线动态模型编排成制作管线，并在付费渲染前给出价格。",
+  "features": [
+    "包含五个工作流技能与九工具 oc-mcp MCP 服务器",
+    "具备持久 Brand Memory，并在每次付费渲染前展示费用",
+    "可通过安装脚本注册到 Claude Code 与 Codex，支持本地渲染"
+  ],
+  "source_quote": "Raw model APIs make clips. OpenClips Skills ship finished campaigns.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

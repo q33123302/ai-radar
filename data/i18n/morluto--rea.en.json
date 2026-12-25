@@ -1,0 +1,19 @@
+{
+  "slug": "morluto-rea",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.743Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "4d7aeb6c76754bad6de801c5cd08c1258fa2225f",
+  "one_liner": "Agent toolkit for reverse-engineering binaries, JavaScript apps, .NET assemblies, and websites.",
+  "problem": "When you want to understand how an existing app or website implements a feature, inspecting it without source code is slow and hard to verify. REA gives coding agents tools to inspect apps, explain how a feature works with evidence, and rebuild a version for your project.",
+  "features": [
+    "Inspects native binaries, JavaScript and Electron apps, .NET assemblies, and websites without source code.",
+    "Returns analysis evidence and stated limitations; native analysis can use Hopper, Ghidra, IDA, or Kuna.",
+    "Analysis runs locally and the same tools are available from your terminal as well as an AI agent."
+  ],
+  "source_quote": "See a feature you like. Understand how it works, down to the binary level.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

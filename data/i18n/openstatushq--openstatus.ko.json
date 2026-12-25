@@ -1,0 +1,19 @@
+{
+  "slug": "openstatushq-openstatus",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.764Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "실제 체크 기반의 오픈소스 상태 페이지, 가동 시간 모니터링, 인시던트 대응 및 코드형 인프라 플랫폼.",
+  "problem": "서비스 장애가 나면 팀은 모니터링, 공개 상태 페이지, 인시던트 알림을 서로 다른 도구에서 다루기 쉽습니다. openstatus는 브랜드 상태 페이지, 27개 리전 모니터링, 인시던트 소통을 통합하고 YAML, Terraform, CLI, CI, MCP로 운영합니다.",
+  "features": [
+    "자체 도메인에 상태 페이지를 공개하며 비밀번호 보호, 점검 시간, 이메일·RSS·웹훅 알림을 지원합니다.",
+    "27개 글로벌 리전과 3개 클라우드 제공자에서 서버, 웹사이트, API를 병렬 점검하고 Slack, Discord, PagerDuty, 이메일 등으로 알립니다.",
+    "대시보드나 Slack에서 인시던트를 처리하고 MCP로 Claude, ChatGPT, Cursor에서도 관리할 수 있습니다. AGPL-3.0으로 자체 호스팅할 수 있습니다."
+  ],
+  "source_quote": "The open-source status page, backed by real checks.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

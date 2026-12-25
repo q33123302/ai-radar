@@ -1,0 +1,19 @@
+{
+  "slug": "calebl-ynab-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.845Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "자연어로 YNAB 예산을 조회하고 필요할 때만 수정하는 MCP 서버",
+  "problem": "AI 비서로 YNAB 예산을 분석하고 싶지만 토큰 유출과 실수 변경이 걱정됩니다. 이 서버는 기본 읽기 전용이며 토큰은 앱 설정이나 환경에만 보관하고, 명시적으로 허용하기 전까지 쓰기 도구를 노출하지 않습니다.",
+  "features": [
+    "기본 읽기 전용이며 YNAB_READ_ONLY=false 전까지 15개 쓰기 도구 미노출",
+    "정기 결제 감지, 지출 점검, 현금 흐름 예측, 카테고리 분석 제공",
+    "YNAB 계정 없이 체험 가능한 샘플 예산 모드(--sample) 내장"
+  ],
+  "source_quote": "It can't change your budget unless you set `YNAB_READ_ONLY=false`",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "arukaraz-synthseek",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.871Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "670061941beace3f83854bc5dfe3a88853b50cf5",
+  "one_liner": "셀프 호스팅 다중 사용자 음악 탐색·다운로드·정리 시스템",
+  "problem": "음악 라이브러리를 구축하려면 여러 API 키가 필요하고 중복이나 잘못된 음원이 섞이기 쉽습니다. Synthseek는 기본으로 키가 필요 없는 카탈로그와 일곱 가지 다운로드 소스로 검증과 정리를 수행하며 MCP 도구로도 조작할 수 있습니다.",
+  "features": [
+    "공급자 중립 카탈로그로 기본은 Deezer 사용, 시작 시 API 키 불필요",
+    "P2P, Usenet, 토렌트, Subsonic, YouTube, SoundCloud, Internet Archive 일곱 소스",
+    "가져오기 전에 파일을 검사하고 같은 녹음으로 판단될 때만 중복을 재활용"
+  ],
+  "source_quote": "Self-hosted, multi-user music library automation.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "jaydev-27-claude-desktop-ditto",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.922Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "在一个 macOS 应用中与模型聊天、运行编码代理并审阅改动。",
+  "problem": "本地模型、多个编码代理和审查流程分散在不同终端里；Ditto 把聊天、五种编码代理、差异审阅与侧边面板工具整合进一个 Apple 芯片 macOS 应用。",
+  "features": [
+    "每个会话可选 OpenCode、Claude Code、Codex、DeepSeek Harness 或 Ditto Code",
+    "可连接 Ollama、LM Studio、OpenRouter、NVIDIA NIM、Gemini 或自定义端点",
+    "支持差异行评论、恢复消息前状态以及从手机远程控制会话"
+  ],
+  "source_quote": "Chat with local or hosted models, run coding agents in your projects, and review their work in one macOS app.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

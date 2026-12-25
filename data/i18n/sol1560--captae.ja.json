@@ -1,0 +1,19 @@
+{
+  "slug": "sol1560-captae",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.782Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "054f9b69dcabab0351f0e125fd326e9220e20d03",
+  "one_liner": "ブラウザ拡張と MCP サーバーを備え、macOS、Windows、Linux で動くローカルメディアダウンローダ兼ライブラリ。",
+  "problem": "動画の保存、素材整理、字幕検索、音声文字起こしは複数ツールにまたがり、データを外部へ送る懸念もあります。Captae はリンクやブラウザからの保存、ローカル素材ライブラリ、端末内文字起こし、AI アシスタント向け MCP をまとめ、ファイルとログイン状態を手元に置きます。",
+  "features": [
+    "YouTube、Bilibili、X、Douyin/TikTok、Instagram などの動画と音声、HLS/M3U8 ストリーム、直リンクを保存できます。",
+    "素材ライブラリをタイトル、タグ、字幕の発話内容で検索でき、切り出し、形式変換、結合、音声差し替え、字幕生成や焼き込みに対応します。",
+    "faster-whisper でローカル文字起こしし、ブラウザ拡張のページ内ボタンから保存でき、MCP 経由で Claude や Cursor に接続します。"
+  ],
+  "source_quote": "A local media downloader and manager for macOS, Windows, and Linux.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

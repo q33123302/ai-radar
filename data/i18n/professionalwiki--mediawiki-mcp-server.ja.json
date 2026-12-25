@@ -1,0 +1,19 @@
+{
+  "slug": "professionalwiki-mediawiki-mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.849Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "LLM クライアントが任意の MediaWiki を閲覧・編集できる MCP サーバー",
+  "problem": "LLM クライアントはウィキの内容を直接検索・編集できません。このサーバーはページ取得、全文検索、版比較、ウィキテキスト解析、権限付き書き込みを MCP ツールとして提供し、複数ウィキにも対応します。",
+  "features": [
+    "ページ取得・検索・版差分・ウィキテキスト解析などの読み取りツール",
+    "OAuth 権限で制御されるページ作成・削除・移動・保護の書き込みツール",
+    "wiki キーや URI で呼び出しごとに選べるマルチウィキ設定"
+  ],
+  "source_quote": "An MCP (Model Context Protocol) server that enables Large Language Model (LLM) clients to interact with any MediaWiki wiki.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

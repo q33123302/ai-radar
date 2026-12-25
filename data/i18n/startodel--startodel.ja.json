@@ -1,0 +1,19 @@
+{
+  "slug": "startodel-startodel",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.939Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "AIエージェントが講座を組み立てる個人向け学習プラットフォーム。",
+  "problem": "既製の講座カタログは経験者の目的に合わないため、既存のAIエージェントにテーマのグラフとレッスンを生成させ、習熟度と復習を管理する。",
+  "features": [
+    "文書、ベストプラクティス、面接問題、リポジトリからTrackとレッスンを生成",
+    "トピックごとに0〜4の習熟度とライトナー式復習スケジュール、Grill質問",
+    "MCPサーバーとOAuthまたは個人トークンで学習進捗を操作"
+  ],
+  "source_quote": "Your agent builds the course. Startodel makes you learn it.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

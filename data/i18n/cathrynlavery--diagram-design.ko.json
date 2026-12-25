@@ -1,0 +1,19 @@
+{
+  "slug": "cathrynlavery-diagram-design",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.755Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "f6d9aaa8f5559174a909a07f8f3f22d146507d16",
+  "one_liner": "하나의 자체 완결 HTML + SVG 파일로 54종 다이어그램을 그리는 에디토리얼 디자인 에이전트 스킬.",
+  "problem": "에이전트가 만든 다이어그램은 템플릿 같고 브랜드 감도 떨어지기 쉽습니다. diagram-design은 에디토리얼 스타일 도형을 단일 HTML과 SVG 파일로 그리고 사이트의 색상과 글꼴에 맞추며 기존 다이어그램 형식도 가져옵니다.",
+  "features": [
+    "54가지 다이어그램 유형을 더블클릭으로 여는 자체 완결 .html 파일 하나로 그립니다.",
+    "그림자와 Mermaid식 템플릿을 피하고 draw.io, Mermaid, Excalidraw, PlantUML을 가져와 PNG 또는 SVG로 내보냅니다.",
+    "사이트를 등록해 색상과 글꼴을 가져와 이후 다이어그램을 브랜드에 맞춥니다. Cursor, Claude Code, Codex, Copilot 등에서 동작합니다."
+  ],
+  "source_quote": "An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

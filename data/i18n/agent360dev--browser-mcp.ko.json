@@ -1,0 +1,19 @@
+{
+  "slug": "agent360dev-browser-mcp",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.863Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "이미 로그인된 Chrome을 에이전트가 조작하는 로컬 MCP와 확장 프로그램",
+  "problem": "새 자동화 브라우저에는 로그인 상태가 없어 2단계 인증에서 막히기 쉽습니다. Browser MCP는 확장 프로그램과 로컬 서버로 이미 로그인된 Chrome을 조작하고, 필요하면 사용자에게 2FA 코드를 묻고 기다립니다.",
+  "features": [
+    "이미 로그인된 Chrome 프로필을 그대로 활용",
+    "2FA가 필요하면 멈춰 사용자에게 코드를 묻고 계속 진행",
+    "MIT 라이선스, 로컬 실행·계정 불필요, 프로필당 일회 페어링"
+  ],
+  "source_quote": "Your agent in the Chrome you're already signed into.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

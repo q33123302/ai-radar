@@ -1,0 +1,19 @@
+{
+  "slug": "zensystemai-zengram",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.865Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "멀티 에이전트 AI에 공유 기억을 제공하는 Postgres 기반 MCP 서버",
+  "problem": "여러 AI 에이전트는 각자 맥락을 유지하다 세션이 끝나면 잊어버리고 서로의 발견을 배우지 못합니다. Zengram은 타입 있는 이벤트, 단일 Postgres와 pgvector, 다중 경로 검색을 갖춘 공통 기억을 제공합니다.",
+  "features": [
+    "타입 있는 불변 이벤트: 키별 사실 갱신, 상태, 결정에 각기 다른 수명주기 적용",
+    "단일 Postgres에 pgvector HNSW, 구조화 검색과 전문 검색 통합",
+    "어댑터를 통해 여러 기기에서 다중 경로 의미 검색 수행"
+  ],
+  "source_quote": "Shared memory for multi-agent AI systems.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

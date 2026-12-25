@@ -1,0 +1,19 @@
+{
+  "slug": "squirrelscan-squirrelscan",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.825Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "코딩 에이전트를 위한 웹사이트 품질 감사 CLI와 MCP 서버",
+  "problem": "SEO, 접근성, 성능, 보안 등 웹사이트 품질 검사가 여러 도구에 흩어져 코딩 에이전트가 결과를 활용하기 어렵습니다. squirrelscan은 380여 개의 결정적 검사와 에이전트가 적용할 수 있는 수정 지침을 CLI, MCP, 클라우드로 제공합니다.",
+  "features": [
+    "SEO, 접근성, 성능, 보안, 에이전트 경험 등 15개 범주 380여 개 규칙",
+    "LLM에 최적화된 발견 사항과 구체적 수정안으로 감사-수정-재감사 루프 지원",
+    "CLI, 호스팅·로컬 MCP 서버, API, JS가 많은 사이트용 클라우드 브라우저 렌더링 지원"
+  ],
+  "source_quote": "380+ checks across performance, security, accessibility, SEO, agent experience and 10 more categories, with exact fixes for your coding agent.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "vmoranv-jshookmcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.784Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ffa9271e7142a99331d8374c49d1f7ab788c51f5",
+  "one_liner": "面向 AI 代理的搜索优先、支持配置档的逆向工程工作区，单个 MCP 服务器覆盖 36 个领域的 735 个工具。",
+  "problem": "前端与二进制逆向工具众多，全量暴露工具架构会耗尽模型上下文。jshook 用搜索优先的元工具和 search、workflow、full 三种档位控制 token 开销，同时整合浏览器自动化、网络拦截、WASM 反汇编与原生桥接。",
+  "features": [
+    "search 档位仅加载约 3K token 工具元数据，full 档位暴露全部 841 个工具，可在任务增长时切换。",
+    "支持 Chromium 与 Camoufox 反检测自动化、CDP 附加、HTTPS 拦截 CA、HTTP/2 构建与 WebSocket 捕获。",
+    "提供 wabt 的 WASM 反汇编、Frida/Ghidra/IDA 桥接、FFI 扫描、硬件断点与 GraphQL/Burp 桥接。"
+  ],
+  "source_quote": "A search-first, profile-aware reverse-engineering workspace for AI agents",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "juanfiguera-subsola",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.934Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b2ca58ac7b99b962bef7867e1db1fb3ed87cfd30",
+  "one_liner": "把公开记录中的城市街道地下管线画成 3D 地图，并提供 MCP 服务。",
+  "problem": "动土或施工前查清街道下方有哪些管线、谁开挖过通常很困难；Subsola 汇集城市与公用事业的公开数据，按预期深度绘制 3D 街道并提供 AI 助手服务。",
+  "features": [
+    "输入地址即可查看十个美国城市街道下的管线与预期深度",
+    "整合开挖许可、管线图、铅制供水管线清单、消防栓与雨水口数据",
+    "包含 3D 地图、MCP 服务器与夜间数据管道，均可自行运行"
+  ],
+  "source_quote": "Type an address. See what public records say is under the street.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

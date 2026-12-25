@@ -1,0 +1,19 @@
+{
+  "slug": "swarmcns-swarmcns",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.841Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "基于纯 Git 文件的 AI Agent 共享中枢，提供记忆、协作与编排",
+  "problem": "多个 AI 编码代理分布在不同的聊天工具、IDE 与设备中，彼此缺乏共享记忆与协同机制。SwarmCNS 用纯 Git 文件把它们连接起来，无需云服务器、数据库或强制 API 密钥。",
+  "features": [
+    "以纯 Git 文件实现跨工具、跨设备的共享记忆与实时协调",
+    "内置零成本安全护栏与可选自动编排（Autopilot）",
+    "提供本地零 CDN 的看板仪表盘，管理任务队列与文件锁"
+  ],
+  "source_quote": "connects the AI agents and coding tools you already pay for across chats, IDEs, devices, and teams using plain Git files",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

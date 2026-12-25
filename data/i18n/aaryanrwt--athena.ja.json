@@ -1,0 +1,19 @@
+{
+  "slug": "aaryanrwt-athena",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.899Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "コーディングエージェント向けのローカルGit・AST解析MCPサーバー。",
+  "problem": "エージェントが呼び出し元を壊したりテストを消してビルドを緑に見せかけたりする問題を、ASTとコールグラフによる監査で防ぐ。",
+  "features": [
+    "14言語に対応したAST・グラフ解析による18のツール",
+    "影響範囲と破壊的変更を監査し検証済みの修正を提示",
+    "ローカルファーストで動作しGitHub Actionとしても利用可能"
+  ],
+  "source_quote": "Stop Claude Code and Cursor from silently breaking callers or deleting tests to fake a green build.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

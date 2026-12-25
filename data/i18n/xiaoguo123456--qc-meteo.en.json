@@ -1,0 +1,19 @@
+{
+  "slug": "xiaoguo123456-qc-meteo",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.837Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "02301c37c031f4b55d950e7de4dfe878cf95d52a",
+  "one_liner": "China weather API, zero-dependency CLI, Agent Skill and remote MCP server",
+  "problem": "AI agents need reliable weather data for Chinese cities, live national warnings and multi-model forecasts without building their own pipelines. qc-meteo offers a free open platform with a zero-dependency CLI, SKILL.md and a remote MCP server exposing seven weather tools.",
+  "features": [
+    "Commercial-grade weather for 3,577 Chinese cities with offline geo database, 7–14 day forecasts and life indices",
+    "Live national meteorological warnings synced every 5 minutes from the China Meteorological Administration",
+    "Compares ECMWF IFS/AIFS, GFS and GRAPES models plus 51-member ECMWF ensemble and ERA5 history from 1940"
+  ],
+  "source_quote": "每 5 分钟同步中央气象台（`nmc.cn`）全国 1,100+ 条省/市/县三级实时预警（WMO SWIC CMA CAP 自动容灾兜底）",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

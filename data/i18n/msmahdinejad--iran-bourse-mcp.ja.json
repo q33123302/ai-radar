@@ -1,0 +1,19 @@
+{
+  "slug": "msmahdinejad-iran-bourse-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.856Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "7f2b330b65d6dc0655d00fca7df11b0dba70d614",
+  "one_liner": "テヘラン証券取引所と Codal のデータを提供する読み取り専用 MCP サーバー",
+  "problem": "エージェントがイランの市場サイトを見ても、TSETMC のページは空に近く、JSON は難解なコードだらけです。このサーバーは独自フィルター言語付きのスクリーナーと単位数が明示された構造化データを返し、発注は行えません。",
+  "features": [
+    "気配値、板と注文キュー、ティック約定、実体・法人の資金フロー",
+    "オプション・先物、指数履歴、ファンド、大株主、開示書類",
+    "独自フィルター言語のスクリーナーを搭載し、発注機能は持たない"
+  ],
+  "source_quote": "Units are explicit, derived numbers are labelled, and nothing can place an order.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

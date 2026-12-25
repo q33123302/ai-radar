@@ -1,0 +1,19 @@
+{
+  "slug": "emuskardin-otchri",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.944Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP server for active automata learning of black-box systems.",
+  "problem": "The real state machine of a web API, protocol or CLI is often undocumented; Otchri lets the agent write an abstraction while it learns a Mealy machine and reports where that abstraction breaks with concrete evidence.",
+  "features": [
+    "Agent-written adapters and mappers run in worker processes",
+    "AALpy-based learning with evidence-driven refinement and query caching",
+    "Safety checks, differential testing and replay against the real system"
+  ],
+  "source_quote": "Otchri: let the AI agent learn the state machine of any stateful system.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

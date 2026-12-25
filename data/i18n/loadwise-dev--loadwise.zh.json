@@ -1,0 +1,19 @@
+{
+  "slug": "loadwise-dev-loadwise",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.930Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "d2a428b65bc63a9a738fd7fa993a60a84f3777c6",
+  "one_liner": "面向 TypeScript 与 JavaScript 项目的本地静态检查与自动修复工具。",
+  "problem": "有些性能与安全问题能通过 tsc 和 ESLint 却仍会出事；Loadwise 在本地检查 N+1 查询、连接池泄漏、不安全的迁移、未处理异步错误和污点安全问题，并预览可应用的修复。",
+  "features": [
+    "检查覆盖性能、可靠性、可维护性、安全与可访问性问题",
+    "用污点追踪检测 SQL 注入、SSRF、XSS、弱加密与不安全的 any",
+    "无需配置或 API 密钥，可作为 CLI、语言服务器、MCP 服务器和 GitHub Action 运行"
+  ],
+  "source_quote": "Loadwise is a command-line checker for TypeScript and JavaScript projects.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

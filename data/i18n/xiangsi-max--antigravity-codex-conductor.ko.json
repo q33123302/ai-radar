@@ -1,0 +1,19 @@
+{
+  "slug": "xiangsi-max-antigravity-codex-conductor",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.946Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "Antigravity에서 OpenAI Codex CLI로 작업을 위임하는 플러그인과 MCP 서버.",
+  "problem": "Antigravity에서 Codex에 작업을 맡기면 전달된 프롬프트와 수정 내역을 확인하기 어려워, 로컬 플러그인이 diff를 돌려주고 같은 스레드로 피드백을 보낸다.",
+  "features": [
+    "npm 런타임 의존성 없이 동작하는 로컬 Antigravity 플러그인·MCP 서버",
+    "Codex에 전달된 프롬프트와 변경된 파일 검증",
+    "대화 기록을 Markdown·JSON으로 내보내기, 핵심 19개·UI 17개 도구"
+  ],
+  "source_quote": "Delegate a task to OpenAI Codex CLI from Antigravity, review the diff, and send feedback to the same thread.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

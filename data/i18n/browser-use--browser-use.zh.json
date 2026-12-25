@@ -1,0 +1,19 @@
+{
+  "slug": "browser-use-browser-use",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.748Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1249d334774f17a6d3be233b8341a0f683b0d4a0",
+  "one_liner": "开源浏览器代理与隐蔽浏览器基础设施，让 AI 通过 Python 控制真实 Chrome。",
+  "problem": "AI 代理需要操作真实网站，而不是只调用 API，但常会遇到拦截自动化客户端与机器人验证。Browser Use 通过 Python REPL 和 Chrome DevTools Protocol 驱动 Chrome，并提供可本地或云端运行的隐蔽浏览器基础设施。",
+  "features": [
+    "模型在持久 REPL 中编写 Python，借助 browser-harness 辅助函数与原生 Chrome DevTools Protocol 操作浏览器。",
+    "支持任意 LLM，可本地运行或使用 Browser Use Cloud。",
+    "提供 CLI 与 Python 库接入方式，云端浏览器含隐身、验证码求解和住宅代理能力。"
+  ],
+  "source_quote": "Browser Use is stealth browser infrastructure for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

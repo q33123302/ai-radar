@@ -1,0 +1,19 @@
+{
+  "slug": "thetahealth-mirobody",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.789Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b07c79211514be19dd60c7288caeee707c705ac7",
+  "one_liner": "把化验单、穿戴设备与基因数据整合为可溯源的自托管健康档案",
+  "problem": "个人健康数据分散在化验报告、可穿戴设备和基因文件中，同一指标常对应不同名称与单位。Mirobody 统一名称与单位，在本机保存健康档案，并通过内置 MCP 服务供 AI 代理查询。",
+  "features": [
+    "内置离线词库，跨语言将检验项目名称与单位标准化并可追溯来源",
+    "汇总化验报告、穿戴设备和遗传文件到自托管健康记录中",
+    "提供 stdio MCP 服务，支持 Docker 或本地部署，可选 llama.cpp 本地模型"
+  ],
+  "source_quote": "This open-source edition keeps that record on your own machine: lab reports, wearables and genetic files flow into it, and your AI agent can query it over MCP.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

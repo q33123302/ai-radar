@@ -1,0 +1,19 @@
+{
+  "slug": "sol1560-captae",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.782Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "054f9b69dcabab0351f0e125fd326e9220e20d03",
+  "one_liner": "面向 macOS、Windows 和 Linux 的本地媒体下载与素材库工具，带浏览器插件和 MCP 服务器。",
+  "problem": "下载视频、整理素材、搜字幕和转写文字常需多个工具，还涉及上传隐私。Captae 把链接下载、本地素材库、语音转文字与 AI 助手 MCP 接入整合在一起，文件与登录状态都留在本机。",
+  "features": [
+    "支持 YouTube、B 站、X、抖音/TikTok、Instagram 等网站视频与音频，以及 M3U8 流和直链。",
+    "素材库可按标题、标签和字幕内容搜索，支持剪辑、转换格式、合并、音轨替换、生成和烧录字幕。",
+    "本地用 faster-whisper 语音转文字，浏览器插件可直接在网页按钮旁下载，并通过 MCP 供 Claude、Cursor 使用。"
+  ],
+  "source_quote": "A local media downloader and manager for macOS, Windows, and Linux.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

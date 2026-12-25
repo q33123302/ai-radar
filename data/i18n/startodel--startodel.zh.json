@@ -1,0 +1,19 @@
+{
+  "slug": "startodel-startodel",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.938Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "由你自己的 AI 代理按需生成课程并跟踪进度的个人学习平台。",
+  "problem": "现成课程目录很难贴合有经验开发者的具体目标；Startodel 让你接入已有的 Claude 或 ChatGPT 等代理，按需生成 Topic 图谱与课程，并由平台跟踪掌握度与复习计划。",
+  "features": [
+    "代理可依据文档、最佳实践、面试题或仓库生成 Track 与课程",
+    "每个 Topic 具有 0 到 4 级掌握度和 Leitner 复习计划，并配 Grill 提问",
+    "提供 MCP 服务器，可用 OAuth 或个人令牌管理课程、进度与复习"
+  ],
+  "source_quote": "Your agent builds the course. Startodel makes you learn it.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

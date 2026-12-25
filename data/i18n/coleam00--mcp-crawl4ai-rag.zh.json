@@ -1,0 +1,19 @@
+{
+  "slug": "coleam00-mcp-crawl4ai-rag",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:41.127Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "b0eaeab50ae8d879f94517d83ffb4b06297d2fe0",
+  "one_liner": "结合 Crawl4AI 与 Supabase 的 MCP 服务器，为 AI 代理和编程助手提供网页抓取与 RAG 能力。",
+  "problem": "AI 编程助手缺少可随时抓取网站并检索已爬内容的长期知识库。该服务器使用 Crawl4AI 抓取网页、存入 Supabase 向量数据库，并提供多种可选 RAG 策略提升检索质量。",
+  "features": [
+    "支持智能 URL 识别、递归爬取、并行处理与按标题和大小分块。",
+    "可将爬取内容存入 Supabase 向量库并进行向量检索，支持按数据源过滤。",
+    "可选上下文嵌入、混合搜索、代理式 RAG、重排序与知识图谱等增强策略。"
+  ],
+  "source_quote": "",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

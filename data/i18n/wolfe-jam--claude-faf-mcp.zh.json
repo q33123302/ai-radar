@@ -1,0 +1,19 @@
+{
+  "slug": "wolfe-jam-claude-faf-mcp",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.911Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "为 Claude 自动生成持久项目上下文文件的 MCP 服务器。",
+  "problem": "每次新会话都要向 AI 重复说明项目背景；claude-faf-mcp 从仓库自动识别技术栈并写入 project.faf，再同步出 CLAUDE.md 与 MEMORY.md。",
+  "features": [
+    "faf_auto 自动检测项目语言、框架与工具链并评分",
+    "faf_go 给出每条建议的来源，只写入你确认的内容",
+    "faf_sync 与 faf_tri_sync 生成 CLAUDE.md 和 MEMORY.md，默认 15 个核心工具"
+  ],
+  "source_quote": "FAF defines. AGENTS.md instructs. AI codes.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "sai2fast-zword",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.773Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "0d375b3a43154bcfaa2febbc6abc65297f48fd88",
+  "one_liner": "AI 에이전트를 위해 만든 리버스 엔지니어링 엔진. 바이너리 전체를 몇 초에 디컴파일하고 원본 바이트로 근거를 제시합니다.",
+  "problem": "큰 바이너리를 함수 단위로 분석하면 느리고 모델 컨텍스트도 잡음으로 차기 쉽습니다. Zword는 Rust로 만든 자체 완결 엔진으로 파일 전체를 빠르게 디컴파일하고 참조를 추적하며, 파일에서 직접 읽은 내용과 추론을 구분해 표시합니다.",
+  "features": [
+    "전체 바이너리 속도: 실제 바이너리 5개에서 34,063개 함수를 18초 만에 의사코드로 변환했고 실패가 없었습니다.",
+    "네이티브 MCP로 검색, 디컴파일, 호출자, 문자열, 차이를 한 번에 제공하며 결과가 페이지로 나뉘고 여러 에이전트가 공유합니다.",
+    "JVM이나 Python 없이 Rust만으로 동작하며 IPSW, kernelcache, dyld 공유 캐시, APK, IPA, 디스크 이미지 내부를 다룹니다."
+  ],
+  "source_quote": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

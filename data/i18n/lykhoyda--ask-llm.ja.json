@@ -1,0 +1,19 @@
+{
+  "slug": "lykhoyda-ask-llm",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.914Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "コーディングエージェントが他社モデルの第二意見を得るMCPサーバー。",
+  "problem": "1つのアシスタントで自己レビューすると見落としが生じるため、契約済みの別モデルに変更のレビューや計画への反論を依頼できるようにする。",
+  "features": [
+    "セッション内で他社モデルによるコードレビューと計画の検証を実行",
+    "既存サブスクリプションを使いAPIキー不要",
+    "スキルのみの導入手順とdoctorによる診断に対応"
+  ],
+  "source_quote": "Get a second opinion on your code or plan, inside your coding assistant, using the model subscriptions you already have.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

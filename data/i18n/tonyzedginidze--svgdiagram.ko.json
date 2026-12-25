@@ -1,0 +1,19 @@
+{
+  "slug": "tonyzedginidze-svgdiagram",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.837Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "1ce7001f011d0849bba538d879d5c60308c043bc",
+  "one_liner": "JSON으로 출판급 SVG 다이어그램을 로컬 렌더링하는 1,073개 템플릿 MCP 도구",
+  "problem": "코딩 에이전트는 SVG를 직접 배치하거나 Mermaid 도식을 출판급으로 다듬는 데 서툽니다. svgdiagram은 1,073개 템플릿 중 고르고 JSON만 넣으면 결정적 레이아웃 코드가 실제 폰트 계측으로 폰트 내장 SVG를 로컬 렌더링합니다.",
+  "features": [
+    "아키텍처, 순서도, 타임라인, 차트 등 27개 범주 1,073개 템플릿 내장",
+    "Node.js·Bun에서 100% 로컬 실행, 실제 폰트 계측 기반 결정적 레이아웃과 폰트·아이콘 포함",
+    "stdio MCP 서버, CLI, Agent Skill, JS SDK 제공, 라이트·다크·투명 내보내기 지원"
+  ],
+  "source_quote": "1,073 publication-grade SVG diagram templates your AI agent can render locally from JSON.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

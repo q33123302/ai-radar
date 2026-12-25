@@ -1,0 +1,19 @@
+{
+  "slug": "cyberkaida-reverse-engineering-assistant",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.814Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "9c35e465d11abdd074226092fcf9609fe4ed5e7f",
+  "one_liner": "Ghidra에 작은 도구를 노출해 AI 역공학을 돕는 MCP 확장",
+  "problem": "큰 바이너리를 LLM에 직접 맡기면 컨텍스트 오염과 환각이 생기기 쉽습니다. ReVa는 Ghidra 확장으로 MCP 서버를 제공하며 작은 도구, 스키마, 교차 참조, 디컴파일 맥락을 함께 전달해 장시간 역공학을 지원합니다.",
+  "features": [
+    "Ghidra 확장으로 MCP 서버를 제공해 AI 기반 바이너리 분석 수행",
+    "작은 출력, 스키마, 교차 참조, 안내 문맥으로 환각과 컨텍스트 소모 감소",
+    "GitHub MCP나 웹 검색 MCP 등 다른 서버와 함께 활용 가능"
+  ],
+  "source_quote": "enables AI language models to interact with Ghidra's powerful reverse engineering capabilities.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

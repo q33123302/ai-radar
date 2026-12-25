@@ -1,0 +1,19 @@
+{
+  "slug": "ju-li-automata-mcp",
+  "lang": "ja",
+  "generated_at": "2026-12-24T06:40:12.887Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "WhatsApp・Telegram・PostgreSQL・メール向け MCP アクセス制御レイヤー",
+  "problem": "多くの MCP サーバーは接続するだけでアカウントが辿れる全データを AI に渡してしまいます。Automata は接続ごとに独立したトークンを発行し、テーブル単位・チャット単位・フォルダ単位・ツール単位で制限し、失効やローテーションも可能にします。",
+  "features": [
+    "PostgreSQL はクエリ計画をテーブル許可リストで検査し、既定は読み取り専用",
+    "WhatsApp と Telegram のトークンはチャット単位で範囲を限定",
+    "ホスト版またはセルフホストのどちらも利用可能、MIT ライセンス"
+  ],
+  "source_quote": "Automata is a free, open-source MCP access control layer for AI agents.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

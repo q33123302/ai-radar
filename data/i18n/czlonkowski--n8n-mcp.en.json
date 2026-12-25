@@ -1,0 +1,19 @@
+{
+  "slug": "czlonkowski-n8n-mcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.757Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "2ef69fb6675a4743e898972e9b10f78f25c88ada",
+  "one_liner": "MCP server letting Claude, ChatGPT, Cursor, and other AI assistants operate any n8n instance.",
+  "problem": "Debugging failed n8n executions, editing workflows in place, and managing credentials usually means bouncing between UI screens. n8n-MCP connects to any n8n instance with the Public API enabled so assistants can inspect errors, patch workflows, validate, test, and create new ones.",
+  "features": [
+    "Edits workflows in place with automatic snapshots for diffing and rollback, and creates, updates, or deletes credentials plus runs a security audit.",
+    "Validates nodes, workflows, and expressions before going live and autofixes common issues; tests workflows through triggers or pinned data.",
+    "Bundles knowledge of 4,104 nodes and 2,352 templates, works across multiple instances, and can use n8n's built-in MCP server as a backend."
+  ],
+  "source_quote": "n8n-MCP is an open-source MCP server that lets Claude, ChatGPT, Cursor, and other AI assistants operate n8n",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

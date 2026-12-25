@@ -1,0 +1,19 @@
+{
+  "slug": "classfang-ssh-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.809Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "a560aaef253245ab5d24de73c54e2d20b4dedf16",
+  "one_liner": "通过 SSH 执行远程命令、读写文件和后台任务的 MCP 服务",
+  "problem": "AI 客户端缺少安全的通道来操作远程服务器。该 MCP 服务让客户端通过 SSH 执行命令、用 SFTP 读写与传输文件，并管理后台任务，同时提供命令白名单与路径限制。",
+  "features": [
+    "提供查看连接、执行命令、读写文本、上传下载与后台任务管理等 MCP 工具",
+    "支持命令白名单、SFTP 路径限制、主机密钥校验与多主机配置",
+    "支持私钥、密码、跳板机、多因素认证以及凭据加密存储"
+  ],
+  "source_quote": "让 MCP 客户端通过 SSH 执行命令、读写文件和管理后台任务。",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

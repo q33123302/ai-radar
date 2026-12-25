@@ -1,0 +1,19 @@
+{
+  "slug": "sybil-solutions-skill-distill",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.797Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ddbb26f97ce1fd1ea1e3a5af40a4751530b0a60b",
+  "one_liner": "Turns a strong coding session into a skill that open-weight models can follow",
+  "problem": "Tasks done well by a frontier model often fail when an open-weight model or different agent harness tries to repeat them. skill-distill has a teacher session write and iterate on a skill, testing a student in tmux until it matches the reference.",
+  "features": [
+    "Teacher loop reads a Claude Code or Codex session and drafts a skill for a chosen student model and harness",
+    "Runs the student in tmux on a fresh copy of the starting state and compares outputs against the reference",
+    "Fixes the first failure point and repeats three trials per skill version until a human accepts the result"
+  ],
+  "source_quote": "A frontier model did a task well. Can an open-weight model do the same task, given the right instructions?",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

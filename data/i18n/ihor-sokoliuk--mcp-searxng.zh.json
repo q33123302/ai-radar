@@ -1,0 +1,19 @@
+{
+  "slug": "ihor-sokoliuk-mcp-searxng",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.799Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "把 AI 助手接入自控 SearXNG 隐私搜索的 MCP 服务",
+  "problem": "AI 助手往往缺少可控且注重隐私的网页搜索能力。该 MCP 服务对接你自建或可信的 SearXNG 实例，让 Claude、Cursor 等客户端执行分页搜索并读取有限长度的页面内容。",
+  "features": [
+    "SearXNG 网页搜索，支持分页、过滤、直接答案及精简或完整 JSON/文本输出",
+    "图片搜索可返回图片地址、缩略图与分辨率",
+    "可读取结果页的 HTML、结构化文本与有长度限制的 PDF 文本"
+  ],
+  "source_quote": "Privacy-respecting web search for AI assistants — use an operator-controlled or trusted SearXNG instance with Claude, Cursor, and more.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

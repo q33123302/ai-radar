@@ -1,0 +1,19 @@
+{
+  "slug": "ripleyxlr8-basecraft",
+  "lang": "ko",
+  "generated_at": "2026-12-24T06:40:12.934Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "FileMaker 파일을 지원하며 순수 Rust로 처음부터 만든 데스크톱 DB.",
+  "problem": "FileMaker Pro 없이도 관계형 데이터베이스를 설계하고 탐색하며 스크립트를 쓰려는 요구를 위해, .fmp12 읽기·쓰기와 계산 엔진, 레이아웃을 Rust로 재구현한다.",
+  "features": [
+    "FileMaker .fmp12 파일 읽기 및 쓰기 지원",
+    "Browse, Find, Layout, Preview 모드와 egui 데스크톱 UI",
+    "Windows·macOS·Linux·브라우저 WebAssembly 실행, CLI와 MCP 제공"
+  ],
+  "source_quote": "Databases you design, browse and script; an open-source desktop database built from scratch in pure Rust.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -326,7 +326,7 @@ export function projectSeo(
     return probed
       ? {
           title: `${short} 実測：${tools} ツール / ${tokStr} トークン`,
-          desc: `実測 ${tools} ツール / 常駐 ${tokStr} トークン（o200k_base）。mcpServers 設定、Cursor / Claude / Codex 対応、ツール一覧付き。`,
+          desc: `${short} 実測 ${tools} ツール / 常駐 ${tokStr} トークン（o200k_base）。mcpServers 設定、Cursor / Claude / Codex 対応、ツール一覧付き。`,
         }
       : {
           title: `${short}${nameHasMcp ? '' : ' — MCP'} 設定と導入手順${catSuffixJa}`,
@@ -338,7 +338,7 @@ export function projectSeo(
     return probed
       ? {
           title: `${short} 실측: ${tools}개 도구 / ${tokStr} 토큰`,
-          desc: `실측 ${tools}개 도구 / 상주 ${tokStr} 토큰(o200k_base). mcpServers 설정, Cursor / Claude / Codex 대응, 도구 목록 포함.`,
+          desc: `${short} 실측 ${tools}개 도구 / 상주 ${tokStr} 토큰(o200k_base). mcpServers 설정, Cursor / Claude / Codex 대응, 도구 목록 포함.`,
         }
       : {
           title: `${short}${nameHasMcp ? '' : ' MCP'} 설정 및 설치${catSuffixKo}`,
@@ -349,7 +349,7 @@ export function projectSeo(
   return probed
     ? {
         title: `${short} MCP: ${tools} ${tools === 1 ? 'Tool' : 'Tools'}, ${tokStr} Tokens`,
-        desc: `Measured live: ${tools} ${tools === 1 ? 'tool' : 'tools'}, ${tokStr} tokens (o200k_base). Copy-ready mcpServers JSON for Cursor / Claude / Codex, plus the full tool list.`,
+        desc: `${short} measured live: ${tools} ${tools === 1 ? 'tool' : 'tools'}, ${tokStr} tokens (o200k_base). Copy-ready mcpServers JSON for Cursor / Claude / Codex, plus the full tool list.`,
       }
     : {
         title: `${short}${nameHasMcp ? ':' : ' MCP:'} Setup & Config${catSuffixEn}`,

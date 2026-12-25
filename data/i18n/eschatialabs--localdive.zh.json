@@ -1,0 +1,19 @@
+{
+  "slug": "eschatialabs-localdive",
+  "lang": "zh",
+  "generated_at": "2026-12-24T06:40:12.845Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "用本地模型在电脑上实现桌面操控的免费开源智能体",
+  "problem": "云端桌面控制方案需要把屏幕和操作交由外部服务处理，存在隐私依赖。localdive 让模型完全在本地 Mac、Windows 或 Linux 上运行，负责监听、应答、指向与点击。",
+  "features": [
+    "完全本地运行的桌面代理，无需外部 API 或云端服务",
+    "支持 Mac、Windows 与 Linux 本地模型推理",
+    "可听、可答，并通过指针定位与点击完成桌面任务"
+  ],
+  "source_quote": "localdive listens, answers, points and clicks with models that run on your own Mac, Windows or Linux machine.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

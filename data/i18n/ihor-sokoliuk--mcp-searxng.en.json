@@ -1,0 +1,19 @@
+{
+  "slug": "ihor-sokoliuk-mcp-searxng",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.799Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "",
+  "one_liner": "MCP server connecting AI assistants to privacy-respecting SearXNG search",
+  "problem": "AI assistants often lack private, controllable web search. This MCP server integrates a SearXNG instance you operate or trust, letting clients such as Claude and Cursor run paginated searches and read bounded page content.",
+  "features": [
+    "SearXNG web search with pagination, filters, direct answers and compact or full JSON/text output",
+    "Image search results with URLs, thumbnails and resolutions",
+    "Reads HTML, structured text and bounded PDF text from results"
+  ],
+  "source_quote": "Privacy-respecting web search for AI assistants — use an operator-controlled or trusted SearXNG instance with Claude, Cursor, and more.",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "vmoranv-jshookmcp",
+  "lang": "en",
+  "generated_at": "2026-12-24T06:40:12.784Z",
+  "model": "manual-batch-grounded",
+  "readme_sha": "ffa9271e7142a99331d8374c49d1f7ab788c51f5",
+  "one_liner": "Search-first, profile-aware reverse-engineering MCP server with 735 tools across 36 domains in one server.",
+  "problem": "Front-end and binary reverse-engineering tools are numerous, and exposing every tool schema at once drowns the model's context. jshook uses a search-first meta-tool and search, workflow, and full profiles to control token cost while covering browser automation, network interception, WASM disassembly, and native bridges.",
+  "features": [
+    "The search profile loads about 3K tokens of metadata, while the full profile exposes all 841 tools as tasks grow.",
+    "Supports Chromium and Camoufox anti-detection automation, CDP attach, an on-demand HTTPS interception CA, HTTP/2 frame building, and WebSocket capture.",
+    "Includes WASM disassembly via wabt, Frida/Ghidra/IDA bridges, native FFI scanning, hardware breakpoints, and GraphQL/Burp Suite bridges."
+  ],
+  "source_quote": "A search-first, profile-aware reverse-engineering workspace for AI agents",
+  "quality": {
+    "grounded": true,
+    "review": "manual_batch_pass"
+  }
+}
