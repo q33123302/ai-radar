@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ListView from '../../components/ListView.astro';
 import { ui, langPrefix, catHref, categoryLabel } from '../../i18n/site';
-import { byCategory, dailyDates, isTrueMcp, isProbed } from '../../lib/registry';
+import { byCategory, dailyDates, isTrueMcp, isProbed, isProjectIndexable } from '../../lib/registry';
 import { categorySeo } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -31,6 +31,8 @@ const sortProjects = (a: (typeof list)[number], b: (typeof list)[number]) => {
 };
 
 const list = (byCategory().get(cat) ?? []).slice().sort(sortProjects);
+// JSON-LD ItemList 只放索引口径内的项目（实测 ok + 该语种本地化），避免结构化数据声明 noindex 页
+const indexableList = list.filter((p) => isProjectIndexable(p, lang));
 
 const seo = categorySeo(cat, list.length, list.filter((p) => p.install.configs.length > 0).length, lang);
 
@@ -64,8 +66,8 @@ const jsonLd = [
     isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${SITE}/` },
     mainEntity: {
       '@type': 'ItemList',
-      numberOfItems: list.length,
-      itemListElement: list.slice(0, 20).map((p, i) => ({
+      numberOfItems: indexableList.length,
+      itemListElement: indexableList.slice(0, 20).map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         url: `${SITE}/p/${p.slug}/`,

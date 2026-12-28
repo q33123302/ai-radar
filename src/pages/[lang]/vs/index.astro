@@ -1,0 +1,96 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { ui, type Lang } from '../../../i18n/site';
+import { VS_UI } from '../../../i18n/vs';
+import { approvedVsPairs } from '../../../lib/vs';
+import { dailyDates } from '../../../lib/registry';
+
+export function getStaticPaths() {
+  return (['en', 'ja', 'ko'] as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = ui(lang);
+const v = VS_UI[lang];
+const site = 'https://ai.dengwolai.com';
+const pairs = approvedVsPairs();
+const pageUrl = `${site}/${lang}/vs/`;
+
+const COPY: Record<string, { title: string; h1: string; lead: string; hub: string; links: string[] }> = {
+  en: {
+    title: `MCP Server Comparisons: head-to-head from real probes`,
+    h1: 'MCP Server comparisons',
+    lead: `Head-to-head pages built on real probe data (initialize + tools/list, exact o200k_base counts): tool count, resident tokens and config differences. ${pairs.length} pair(s).`,
+    hub: 'Comparisons',
+    links: ['Browse by category', 'Measured lab', 'All projects'],
+  },
+  ja: {
+    title: `MCP Server 比較：実機実測ベースの横断比較`,
+    h1: 'MCP Server の比較',
+    lead: `実機実測（initialize + tools/list、o200k_base で厳密計数）のデータを使った比較ページ。ツール数・常駐トークン・設定の違いが一目で分かります。${pairs.length} 組。`,
+    hub: '比較',
+    links: ['カテゴリから探す', '実測ランキング', 'すべてのプロジェクト'],
+  },
+  ko: {
+    title: `MCP Server 비교: 실측 기반 비교 페이지`,
+    h1: 'MCP Server 비교',
+    lead: `실제 실측 데이터(initialize + tools/list, o200k_base 정확 집계)로 만든 비교 페이지: 도구 수, 상주 토큰, 설정 차이를 한눈에. ${pairs.length}쌍.`,
+    hub: '비교',
+    links: ['카테고리별 보기', '실측 랭킹', '전체 프로젝트'],
+  },
+};
+const c = COPY[lang];
+const title = `${c.title} — ${t.siteName}`;
+const desc = c.lead;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: desc,
+    url: pageUrl,
+    inLanguage: lang === 'en' ? 'en' : lang === 'ja' ? 'ja' : 'ko',
+    isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${site}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: pairs.length,
+      itemListElement: pairs.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${site}/${lang}/vs/${p.slug}/`,
+        name: `${p.a.repo.full_name} vs ${p.b.repo.full_name}`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${site}/${lang}/` },
+      { '@type': 'ListItem', position: 2, name: v.nav, item: pageUrl },
+    ],
+  },
+];
+---
+<Base lang={lang} path="vs" title={title} desc={desc} jsonLd={jsonLd} latestDaily={dailyDates()[0] ?? null}>
+  <section class="hero">
+    <h1>{c.h1}</h1>
+    <p class="lead">{desc}</p>
+  </section>
+  <section class="block">
+    <h2>{c.hub} ({pairs.length})</h2>
+    <ul>
+      {pairs.map((p) => (
+        <li>
+          <a href={`/${lang}/vs/${p.slug}/`}>
+            {p.a.repo.full_name} vs {p.b.repo.full_name}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="muted">
+      <a href={`/${lang}/c/browser/`}>{c.links[0]} →</a> · <a href={`/${lang}/lab/`}>{c.links[1]} →</a> · <a href={`/${lang}/all/`}>{c.links[2]} →</a>
+    </p>
+  </section>
+</Base>

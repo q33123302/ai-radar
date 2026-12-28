@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ListView from '../components/ListView.astro';
 import { ui } from '../i18n/site';
-import { projects, dailyDates } from '../lib/registry';
+import { projects, dailyDates, isProjectIndexable } from '../lib/registry';
 import { loadLab } from '../lib/lab';
 
 const lang = 'zh' as const;
@@ -17,7 +17,7 @@ const desc = t.list.desc(list.length, probedCount);
  * ItemList 取前 30 个项目 —— 全量会让 JSON-LD 膨胀到几十 KB，
  * 而 Google 对超长 ItemList 本来就只采信前几十条。
  */
-const topN = list.slice(0, 30);
+const topN = list.filter((p) => isProjectIndexable(p, lang)).slice(0, 30);
 const site = 'https://ai.dengwolai.com';
 const jsonLd = [
   {
@@ -32,7 +32,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    numberOfItems: list.length,
+    numberOfItems: list.filter((p) => isProjectIndexable(p, lang)).length,
     itemListElement: topN.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,

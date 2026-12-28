@@ -82,6 +82,10 @@ export function siteUrls(lang: Lang): SiteUrl[] {
     { path: 'token', indexable: true },
     { path: 'lab', indexable: true },
     { path: 'about', indexable: true },
+    // 内链枢纽：分类 / 客户端 / 对比（2026-12-28）
+    { path: 'c', indexable: true },
+    { path: 'for', indexable: true },
+    { path: 'vs', indexable: true },
   ];
 
   /**

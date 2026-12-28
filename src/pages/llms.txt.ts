@@ -41,10 +41,13 @@ export const GET: APIRoute = async ({ site }) => {
 - [配置互转](https://ai.dengwolai.com/convert/)：Claude/Cursor/VS Code/Codex 互转
 - [组合生成器](https://ai.dengwolai.com/builder/)：按客户端 + 场景推荐 3-5 个
 - [全部项目](https://ai.dengwolai.com/all/)
-- [分类](https://ai.dengwolai.com/c/dev-tools/)：dev-tools / data / browser / search / productivity
+- [全部分类](https://ai.dengwolai.com/c/)：按用途浏览（dev-tools / data / browser / search / productivity …）
+- [按客户端](https://ai.dengwolai.com/for/)：Claude / Cursor / VS Code / Codex …
+- [实测对比](https://ai.dengwolai.com/vs/)：同场景竞品横评（工具数 / token / 配置差异）
 
 ## 索引口径
-仅真机实测跑通（ok:true）且四语文案齐全的项目页四语进 sitemap（另保留少量 GSC 有真实展示/点击的页面）；未实测暂 noindex，实测通过并补齐文案即升档。
+只有真机实测跑通（ok:true）且该语种本地化文案存在的项目页，才在该语种进 sitemap 并 index（另保留少量 GSC 有真实展示/点击的页面）；未实测或该语种缺文案的页面维持 noindex，实测通过并补齐文案后自动转正。
+对比页只收录人工白名单核准的同场景竞品，且双方在该语种均可索引时才 index。
 纯训练爬虫（GPTBot / ClaudeBot / CCBot）禁止，搜索引用爬虫放行。
 `;
 

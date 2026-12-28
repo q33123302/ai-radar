@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui, catHref, categoryLabel } from '../../i18n/site';
+import { byCategory, dailyDates } from '../../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+const site = 'https://ai.dengwolai.com';
+const cats = [...byCategory().entries()]
+  .filter(([c]) => c !== 'other')
+  .map(([c, l]) => ({ c, label: categoryLabel(c, lang), n: l.filter((p) => p.gate.tier !== 'C').length, href: catHref(c, lang) }));
+const pageUrl = `${site}/c/`;
+const title = `MCP Server 分类：按用途浏览全部项目 — ${t.siteName}`;
+const desc = `按用途浏览开源 MCP Server / AI 工具：${cats.length} 个分类（${cats.map((x) => x.label).join('、')}），项目页标注真机实测的工具数与 token。`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: desc,
+    url: pageUrl,
+    inLanguage: 'zh-Hans',
+    isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${site}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: cats.length,
+      itemListElement: cats.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/c/${x.c}/`, name: x.label })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: '分类', item: pageUrl },
+    ],
+  },
+];
+---
+<Base lang={lang} path="c" title={title} desc={desc} jsonLd={jsonLd} latestDaily={dailyDates()[0] ?? null}>
+  <section class="hero">
+    <h1>MCP Server 分类</h1>
+    <p class="lead">{desc}</p>
+  </section>
+  <section class="block">
+    <ul>
+      {cats.map((x) => (
+        <li><a href={x.href}>{x.label}</a> <span class="muted">({x.n})</span></li>
+      ))}
+    </ul>
+    <p class="muted"><a href="/for/">按客户端找 →</a> · <a href="/vs/">实测对比 →</a> · <a href="/all/">全部项目 →</a></p>
+  </section>
+</Base>

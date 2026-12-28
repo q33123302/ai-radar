@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { ui, clientHref, type Lang } from '../../../i18n/site';
+import { allClients, clientProjects, dailyDates } from '../../../lib/registry';
+import { clientLabel } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return (['en', 'ja', 'ko'] as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = ui(lang);
+const site = 'https://ai.dengwolai.com';
+const clients = allClients().map((c) => ({ c, label: clientLabel(c), n: clientProjects(c).length, href: clientHref(c, lang) }));
+const pageUrl = `${site}/${lang}/for/`;
+const COPY: Record<string, { h1: string; lead: string; crumbs: string; links: string[] }> = {
+  en: { h1: 'MCP Servers by client', lead: `Filter installable MCP servers by client (Claude, Cursor, VS Code, Codex and more) — ${clients.length} entry points with copy-ready mcpServers config.`, crumbs: 'By client', links: ['By category', 'Measured comparisons', 'All projects'] },
+  ja: { h1: 'クライアント別 MCP Server', lead: `クライアント（Claude / Cursor / VS Code / Codex など）別に MCP Server を探す — ${clients.length} 件の入口、mcpServers 設定付き。`, crumbs: 'クライアント別', links: ['カテゴリ別', '実測比較', 'すべてのプロジェクト'] },
+  ko: { h1: '클라이언트별 MCP Server', lead: `클라이언트(Claude / Cursor / VS Code / Codex 등)별로 MCP Server 찾기 — ${clients.length}개 입구, mcpServers 설정 포함.`, crumbs: '클라이언트별', links: ['카테고리별', '실측 비교', '전체 프로젝트'] },
+};
+const c = COPY[lang];
+const title = `${c.h1} — ${t.siteName}`;
+const desc = c.lead;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url: pageUrl,
+    inLanguage: lang === 'en' ? 'en' : lang === 'ja' ? 'ja' : 'ko',
+    isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${site}/` },
+    mainEntity: { '@type': 'ItemList', numberOfItems: clients.length, itemListElement: clients.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/${lang}/for/${x.c}/`, name: x.label })) },
+  },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${site}/${lang}/` },
+    { '@type': 'ListItem', position: 2, name: c.crumbs, item: pageUrl },
+  ] },
+];
+---
+<Base lang={lang} path="for" title={title} desc={desc} jsonLd={jsonLd} latestDaily={dailyDates()[0] ?? null}>
+  <section class="hero">
+    <h1>{c.h1}</h1>
+    <p class="lead">{desc}</p>
+  </section>
+  <section class="block">
+    <ul>
+      {clients.map((x) => (<li><a href={x.href}>{x.label}</a> <span class="muted">({x.n})</span></li>))}
+    </ul>
+    <p class="muted"><a href={`/${lang}/c/`}>{c.links[0]} →</a> · <a href={`/${lang}/vs/`}>{c.links[1]} →</a> · <a href={`/${lang}/all/`}>{c.links[2]} →</a></p>
+  </section>
+</Base>

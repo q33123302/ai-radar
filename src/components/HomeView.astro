@@ -196,6 +196,13 @@ const top = (today.length ? today : all)
   {(cats.get('other')?.length ?? 0) > 0 && (
     <p class="clients-note">{t.home.otherNote.replace('{n}', String(cats.get('other')!.length))}</p>
   )}
+  <p class="clients-note">
+    <a href={`${langPrefix(lang)}/c/`}>{lang === 'zh' ? '全部分类 →' : lang === 'ja' ? 'すべてのカテゴリ →' : lang === 'ko' ? '전체 카테고리 →' : 'All categories →'}</a>
+    {' · '}
+    <a href={`${langPrefix(lang)}/for/`}>{lang === 'zh' ? '按客户端 →' : lang === 'ja' ? 'クライアント別 →' : lang === 'ko' ? '클라이언트별 →' : 'By client →'}</a>
+    {' · '}
+    <a href={`${langPrefix(lang)}/vs/`}>{lang === 'zh' ? '实测对比 →' : lang === 'ja' ? '実測比較 →' : lang === 'ko' ? '실측 비교 →' : 'Measured comparisons →'}</a>
+  </p>
 </section>
 
 {/*

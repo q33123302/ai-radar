@@ -1,0 +1,49 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { ui, catHref, categoryLabel, type Lang } from '../../../i18n/site';
+import { byCategory, dailyDates } from '../../../lib/registry';
+
+export function getStaticPaths() {
+  return (['en', 'ja', 'ko'] as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = ui(lang);
+const site = 'https://ai.dengwolai.com';
+const cats = [...byCategory().entries()]
+  .filter(([c]) => c !== 'other')
+  .map(([c, l]) => ({ c, label: categoryLabel(c, lang), n: l.filter((p) => p.gate.tier !== 'C').length, href: catHref(c, lang) }));
+const pageUrl = `${site}/${lang}/c/`;
+const COPY: Record<string, { h1: string; lead: string; crumbs: string; links: string[] }> = {
+  en: { h1: 'MCP Server categories', lead: `Browse open-source MCP servers and AI tools by use case — ${cats.length} categories, with measured tool counts and tokens on project pages.`, crumbs: 'Categories', links: ['By client', 'Measured comparisons', 'All projects'] },
+  ja: { h1: 'MCP Server カテゴリ', lead: `用途別にオープンソース MCP Server / AI ツールを探す — ${cats.length} カテゴリ。プロジェクトページに実機実測のツール数とトークン。`, crumbs: 'カテゴリ', links: ['クライアント別', '実測比較', 'すべてのプロジェクト'] },
+  ko: { h1: 'MCP Server 카테고리', lead: `용도별로 오픈소스 MCP Server / AI 도구 찾기 — ${cats.length}개 카테고리, 프로젝트 페이지에 실측 도구 수·토큰 표시.`, crumbs: '카테고리', links: ['클라이언트별', '실측 비교', '전체 프로젝트'] },
+};
+const c = COPY[lang];
+const title = `${c.h1} — ${t.siteName}`;
+const desc = c.lead;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url: pageUrl,
+    inLanguage: lang === 'en' ? 'en' : lang === 'ja' ? 'ja' : 'ko',
+    isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${site}/` },
+    mainEntity: { '@type': 'ItemList', numberOfItems: cats.length, itemListElement: cats.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/${lang}/c/${x.c}/`, name: x.label })) },
+  },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${site}/${lang}/` },
+    { '@type': 'ListItem', position: 2, name: c.crumbs, item: pageUrl },
+  ] },
+];
+---
+<Base lang={lang} path="c" title={title} desc={desc} jsonLd={jsonLd} latestDaily={dailyDates()[0] ?? null}>
+  <section class="hero">
+    <h1>{c.h1}</h1>
+    <p class="lead">{desc}</p>
+  </section>
+  <section class="block">
+    <ul>
+      {cats.map((x) => (<li><a href={x.href}>{x.label}</a> <span class="muted">({x.n})</span></li>))}
+    </ul>
+    <p class="muted"><a href={`/${lang}/for/`}>{c.links[0]} →</a> · <a href={`/${lang}/vs/`}>{c.links[1]} →</a> · <a href={`/${lang}/all/`}>{c.links[2]} →</a></p>
+  </section>
+</Base>

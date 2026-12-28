@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui } from '../../i18n/site';
+import { VS_UI } from '../../i18n/vs';
+import { approvedVsPairs } from '../../lib/vs';
+import { dailyDates } from '../../lib/registry';
+
+const lang = 'zh' as const;
+const t = ui(lang);
+const v = VS_UI[lang];
+const site = 'https://ai.dengwolai.com';
+const pairs = approvedVsPairs();
+const pageUrl = `${site}/vs/`;
+const title = `MCP Server 实测对比：同场景竞品横评 — ${t.siteName}`;
+const desc =
+  `基于真机实测数据（initialize + tools/list，o200k_base 精确计数）的 MCP Server 对比页合集，共 ${pairs.length} 组：工具数、常驻 token、配置差异一次看清。`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description: desc,
+    url: pageUrl,
+    inLanguage: 'zh-Hans',
+    isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${site}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: pairs.length,
+      itemListElement: pairs.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${site}/vs/${p.slug}/`,
+        name: `${p.a.repo.full_name} vs ${p.b.repo.full_name}`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: v.nav, item: pageUrl },
+    ],
+  },
+];
+---
+<Base lang={lang} path="vs" title={title} desc={desc} jsonLd={jsonLd} latestDaily={dailyDates()[0] ?? null}>
+  <section class="hero">
+    <h1>MCP Server 实测对比</h1>
+    <p class="lead">{desc}</p>
+  </section>
+  <section class="block">
+    <h2>{v.nav}（{pairs.length}）</h2>
+    <ul>
+      {pairs.map((p) => (
+        <li>
+          <a href={`/vs/${p.slug}/`}>
+            {p.a.repo.full_name} vs {p.b.repo.full_name}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="muted">
+      <a href="/c/browser/">按分类找项目 →</a> · <a href="/lab/">真机实测榜 →</a> · <a href="/all/">全部项目 →</a>
+    </p>
+  </section>
+</Base>
