@@ -1,0 +1,19 @@
+{
+  "slug": "flux159--mcp-server-kubernetes",
+  "lang": "zh",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "封装 kubectl 常用管理命令的 Kubernetes MCP 服务，覆盖查询、诊断、部署与清理，实测 23 个工具。",
+  "problem": "让 AI 直接拼接 shell 版 kubectl 命令容易误写命名空间、YAML 参数或破坏性选项，缺少结构化参数约束和清晰的读写边界。",
+  "features": [
+    "内置 kubectl_get、kubectl_describe、kubectl_apply、kubectl_create、kubectl_delete 与 cleanup",
+    "覆盖集群资源查看、故障排查、清单应用和生命周期清理等日常运维动作",
+    "真机实测 23 个工具，常驻开销 5,338 token，适合搭配 Claude Code / Cursor 排查集群"
+  ],
+  "source_quote": "MCP Server for kubernetes management commands",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "flux159--mcp-server-kubernetes",
+  "lang": "en",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "Kubernetes MCP server wrapping core kubectl management workflows—get, describe, apply, create, delete, and cleanup—across 23 tools.",
+  "problem": "Letting agents compose raw shell kubectl invocations increases the risk of wrong namespaces, malformed flags, and accidental destructive commands without structured tool schemas.",
+  "features": [
+    "Exposes kubectl_get, kubectl_describe, kubectl_apply, kubectl_create, kubectl_delete, and cleanup",
+    "Covers cluster inspection, pod troubleshooting, manifest application, and resource cleanup workflows",
+    "Verified live with 23 tools totaling 5,338 tokens for structured Kubernetes operations"
+  ],
+  "source_quote": "MCP Server for kubernetes management commands",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

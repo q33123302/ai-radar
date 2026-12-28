@@ -1,0 +1,19 @@
+{
+  "slug": "awdr74100--figwright",
+  "lang": "zh",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "免费双向 Figma MCP 服务，既能将设计稿转为框架代码，也能把代码写回画布，实测 147 个工具。",
+  "problem": "多数 Figma 集成只能单向读取设计稿元数据，改完界面代码后仍需设计师手工同步回画布；且商业工具通常有配额与订阅限制。",
+  "features": [
+    "支持节点选择、文档树、矢量图与组件属性读取（get_selection / get_document / get_node 等）",
+    "支持双向工作流：设计转框架感知代码，并可将代码修改反向推送回 Figma 画布",
+    "实测 147 个工具、常驻 72,733 token（上下文开销偏大，建议按需单独挂载）"
+  ],
+  "source_quote": "Free, two-way Figma MCP server. Turn designs into framework-aware code, and push code back to the canvas. Works with Claude Code, Cursor, Codex, and any MCP client.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

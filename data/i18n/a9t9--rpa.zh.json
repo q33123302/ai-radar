@@ -1,0 +1,19 @@
+{
+  "slug": "a9t9--rpa",
+  "lang": "zh",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "结合浏览器与桌面自动化的 MCP 服务，支持宏录制、JS 脚本、OCR 与图像识别，实测 25 个工具。",
+  "problem": "纯 DOM 自动化难以处理桌面软件、Canvas 界面和无结构化标签的后台页面，AI 助手需要一套打通浏览器与桌面的统一操作通道。",
+  "features": [
+    "提供 bridge_status、run_status、select_browser、open_panel、list_macros 等状态与宏控制工具",
+    "支持录制宏或编写 JavaScript 自动化网页、抽取数据并借助 OCR/图像识别操作桌面应用",
+    "真机实测 25 个工具，常驻开销 5,973 token，可同时覆盖网页与桌面端流程"
+  ],
+  "source_quote": "Browser and desktop automation with an MCP server for AI assistants. Record macros or write JavaScript to automate websites, extract data, and control desktop apps with OCR and image recognition.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

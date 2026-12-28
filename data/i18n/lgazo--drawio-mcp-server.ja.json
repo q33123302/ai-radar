@@ -1,0 +1,19 @@
+{
+  "slug": "lgazo--drawio-mcp-server",
+  "lang": "ja",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "Draw.io キャンバスと連携する MCP サーバー。選択要素の取得や図形・接続線の追加・削除など 31 ツールで図を直接編集できます。",
+  "problem": "LLM に Draw.io の生 XML を手書きさせると座標崩れや配線切れが起きやすく、既存図面に対する段階的な修正が困難です。",
+  "features": [
+    "選択中セルの取得、矩形やエッジの追加、ID 指定での削除に対応",
+    "図形カテゴリの探索と検索ツール（get-shape-categories 等）を内蔵",
+    "実機検証済み：31 ツール、常駐 8,394 token（37.3KB schema）、起動約 1.6 秒"
+  ],
+  "source_quote": "Draw.io Model Context Protocol (MCP) Server",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

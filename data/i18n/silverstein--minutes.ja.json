@@ -1,0 +1,19 @@
+{
+  "slug": "silverstein--minutes",
+  "lang": "ja",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "オープンソース・ローカルファーストの会議文字起こし MCP（Rust 製）。端末内で Markdown 化し、37 ツールで検索・操作できます。",
+  "problem": "クラウド型の議事録サービスは音声と記録を外部に保存し独自形式に閉じ込めるため、AI エージェントから過去の会議内容を直接参照しにくくなります。",
+  "features": [
+    "start_recording / stop_recording / get_status / list_meetings / search_meetings などを提供",
+    "会議・通話・音声メモを端末内で文字起こしし、自分が所有する Markdown に保存",
+    "実機検証済み：37 ツール、常駐 8,186 token で Claude Code・Codex・Cursor から直接参照可能"
+  ],
+  "source_quote": "Open-source, local-first Granola/Otter alternative that Claude Code, Codex, Cursor, and any MCP client can query. Meetings, calls, and voice memos transcribed on-device into markdown you own.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

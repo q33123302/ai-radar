@@ -1,0 +1,19 @@
+{
+  "slug": "context-dot-dev--blood-browser",
+  "lang": "ko",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "단일 파일로 구성된 헤드리스 브라우저 MCP 서버로 탐색, HTML/Markdown 추출, 스크린샷 등 24개 도구를 제공합니다.",
+  "problem": "기존 브라우저 자동화 스택은 무거운 Chromium 런타임과 복잡한 래퍼가 필요해 가벼운 컨테이너나 로컬 에이전트 환경에서 설정이 번거롭습니다.",
+  "features": [
+    "goto, search, markdown, html, screenshot, links 등 웹 수집 및 탐색 도구 제공",
+    "Playwright, Puppeteer, Selenium 및 MCP 인터페이스를 단일 파일에 통합",
+    "실측 검증 완료: 24개 도구, 상주 4,518 token(19.6KB 스키마), 구동 약 1.0초"
+  ],
+  "source_quote": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

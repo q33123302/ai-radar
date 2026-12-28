@@ -1,0 +1,19 @@
+{
+  "slug": "context-dot-dev--blood-browser",
+  "lang": "en",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "Single-file headless browser MCP server built from scratch with 24 tools for navigation, Markdown/HTML extraction, and screenshots.",
+  "problem": "Conventional browser automation stacks require heavy Chromium binaries and layered wrappers, making setup fragile and slow in lightweight containers or local agent environments.",
+  "features": [
+    "Provides goto, search, markdown, html, screenshot, links, and page inspection tools",
+    "Bundles Playwright, Puppeteer, Selenium, and MCP interfaces inside one standalone file",
+    "Verified live with 24 tools totaling 4,518 tokens (19.6KB schema) and ~1.0s startup"
+  ],
+  "source_quote": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

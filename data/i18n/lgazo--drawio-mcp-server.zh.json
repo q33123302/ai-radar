@@ -1,0 +1,19 @@
+{
+  "slug": "lgazo--drawio-mcp-server",
+  "lang": "zh",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "连接 Draw.io 画布的 MCP 服务，让 AI 直接读写图形节点、连线和形状库，实测 31 个工具。",
+  "problem": "让模型直接手写 Draw.io XML 容易出现坐标错位、样式损坏和连线悬空，无法边看当前画布选中项边增量修改架构图。",
+  "features": [
+    "支持读取选中元素、添加矩形与连线、按 ID 删除节点等画布编辑操作",
+    "内置形状分类与检索接口（get-shape-categories / get-shapes-in-category）",
+    "真机实测 31 个工具，常驻开销 8,394 token（37.3KB schema），启动约 1.6 秒"
+  ],
+  "source_quote": "Draw.io Model Context Protocol (MCP) Server",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "silverstein--minutes",
+  "lang": "en",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "Open-source, local-first meeting recorder and transcript MCP server in Rust (Granola/Otter alternative) with 37 tools over local Markdown.",
+  "problem": "Cloud meeting note tools lock audio and transcripts inside proprietary accounts, preventing coding agents from querying your past calls, decisions, and voice memos locally.",
+  "features": [
+    "Offers start_recording, stop_recording, get_status, list_processing_jobs, list_meetings, and search_meetings",
+    "Transcribes meetings, calls, and voice memos on-device into portable Markdown files you own",
+    "Verified live with 37 tools totaling 8,186 tokens queryable from Claude Code, Codex, and Cursor"
+  ],
+  "source_quote": "Open-source, local-first Granola/Otter alternative that Claude Code, Codex, Cursor, and any MCP client can query. Meetings, calls, and voice memos transcribed on-device into markdown you own.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

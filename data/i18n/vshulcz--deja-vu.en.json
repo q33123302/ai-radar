@@ -1,0 +1,19 @@
+{
+  "slug": "vshulcz--deja-vu",
+  "lang": "en",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "Zero-cloud local memory MCP server in Go that indexes on-disk session logs from 50+ coding agents using a single 564-token tool.",
+  "problem": "Debugging context and past decisions stay trapped inside separate session logs across Claude Code, Cursor, and Codex, while cloud memory tools introduce privacy and sync overhead.",
+  "features": [
+    "Indexes local session logs on disk with sub-millisecond search and zero cloud dependency",
+    "Exposes just 1 compact tool (deja) costing only 564 tokens (2.3KB schema) at rest",
+    "Supports Claude Code, Codex, Cursor, OpenCode, Gemini CLI, and 50+ other agent clients"
+  ],
+  "source_quote": "Zero-cloud local memory for Claude Code, Codex, Cursor, OpenCode, Gemini CLI (+50 more). Indexes session logs on disk, local MCP server, sub-ms search.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

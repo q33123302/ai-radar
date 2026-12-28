@@ -1,0 +1,19 @@
+{
+  "slug": "context-dot-dev--blood-browser",
+  "lang": "ja",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "単一ファイル構成のヘッドレスブラウザ MCP。ナビゲーション、HTML/Markdown 抽出、スクリーンショットなど 24 ツールを提供。",
+  "problem": "従来のブラウザ自動化は重い Chromium 実行環境や多層ラッパーが必要になり、軽量コンテナやローカル環境での導入が煩雑になりがちです。",
+  "features": [
+    "goto / search / markdown / html / screenshot / links など Web 取得・操作に対応",
+    "Playwright・Puppeteer・Selenium・MCP 互換インターフェースを 1 ファイルに統合",
+    "実機検証済み：24 ツール、常駐 4,518 token（19.6KB schema）、起動約 1.0 秒"
+  ],
+  "source_quote": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

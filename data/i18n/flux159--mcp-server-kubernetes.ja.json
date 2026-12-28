@@ -1,0 +1,19 @@
+{
+  "slug": "flux159--mcp-server-kubernetes",
+  "lang": "ja",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "kubectl 管理コマンドを構造化した Kubernetes MCP サーバー。参照・診断・適用・削除まで 23 ツールを提供します。",
+  "problem": "AI に生の kubectl シェルコマンドを組み立てさせると、名前空間ミスやフラグ誤指定、意図しない削除操作のリスクが高まります。",
+  "features": [
+    "kubectl_get・describe・apply・create・delete・cleanup の主要管理ツールを内蔵",
+    "リソース確認、障害調査、マニフェスト適用、クリーンアップなどの日常運用に対応",
+    "実機検証済み：23 ツール、常駐 5,338 token で安全かつ構造化されたクラスター操作を実現"
+  ],
+  "source_quote": "MCP Server for kubernetes management commands",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

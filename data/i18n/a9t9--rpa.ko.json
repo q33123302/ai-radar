@@ -1,0 +1,19 @@
+{
+  "slug": "a9t9--rpa",
+  "lang": "ko",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "매크로 녹화, JavaScript, OCR 및 이미지 인식을 결합해 브라우저와 데스크톱을 모두 제어하는 25개 도구 기반 MCP 서버입니다.",
+  "problem": "DOM 전용 자동화만으로는 네이티브 데스크톱 앱이나 캔버스 기반 화면을 제어하기 어려워 여러 스크립트 도구를 따로 엮어야 합니다.",
+  "features": [
+    "bridge_status, run_status, select_browser, open_panel, list_macros 등 상태·매크로 도구 제공",
+    "매크로 녹화와 JavaScript, OCR·이미지 인식으로 웹 데이터 추출 및 데스크톱 제어 지원",
+    "실측 검증 완료: 25개 도구, 상주 5,973 token으로 웹과 데스크톱 워크플로우 통합"
+  ],
+  "source_quote": "Browser and desktop automation with an MCP server for AI assistants. Record macros or write JavaScript to automate websites, extract data, and control desktop apps with OCR and image recognition.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

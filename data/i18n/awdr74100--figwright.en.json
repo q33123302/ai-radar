@@ -1,0 +1,19 @@
+{
+  "slug": "awdr74100--figwright",
+  "lang": "en",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "Free two-way Figma MCP server that turns designs into framework-aware code and pushes code changes back to the canvas via 147 tools.",
+  "problem": "Most Figma integrations are read-only and gated behind paid seats, forcing teams to manually recreate coded UI changes back inside the design canvas.",
+  "features": [
+    "Reads selections, documents, nodes, vectors, and metadata via get_selection, get_document, and get_node",
+    "Enables bidirectional sync between framework-aware frontend code and the live Figma canvas",
+    "Verified live with 147 tools totaling 72,733 tokens (heavy schema—best enabled only when needed)"
+  ],
+  "source_quote": "Free, two-way Figma MCP server. Turn designs into framework-aware code, and push code back to the canvas. Works with Claude Code, Cursor, Codex, and any MCP client.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

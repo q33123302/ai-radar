@@ -1,0 +1,19 @@
+{
+  "slug": "vshulcz--deja-vu",
+  "lang": "zh",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "零云端本地会话记忆 MCP，索引 50+ AI 编码工具的磁盘日志，单工具仅 564 token。",
+  "problem": "跨 Claude Code、Cursor、Codex 切换时，历史排查过程与决策分散在各客户端本地日志里，既难复用又不想把对话上传到第三方云端记忆服务。",
+  "features": [
+    "纯本地 Go 实现，索引本机磁盘上的会话日志，支持亚毫秒级关键词检索",
+    "仅暴露 1 个聚合工具 deja，常驻成本极低（564 token / 2.3KB schema）",
+    "兼容 Claude Code、Codex、Cursor、OpenCode、Gemini CLI 等 50 余款工具"
+  ],
+  "source_quote": "Zero-cloud local memory for Claude Code, Codex, Cursor, OpenCode, Gemini CLI (+50 more). Indexes session logs on disk, local MCP server, sub-ms search.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

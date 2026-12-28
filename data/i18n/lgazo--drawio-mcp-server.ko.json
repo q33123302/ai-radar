@@ -1,0 +1,19 @@
+{
+  "slug": "lgazo--drawio-mcp-server",
+  "lang": "ko",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "Draw.io 캔버스에 연결하는 MCP 서버로 선택 요소 조회, 도형·연결선 추가 및 삭제 등 31개 도구로 다이어그램을 직접 편집합니다.",
+  "problem": "LLM이 Draw.io 원본 XML을 직접 작성하면 좌표 깨짐과 연결선 오류가 잦아 기존 다이어그램을 점진적으로 수정하기 어렵습니다.",
+  "features": [
+    "선택된 셀 조회, 사각형·연결선 추가, ID 기반 삭제 등 직접 편집 기능 지원",
+    "도형 카테고리 및 검색 도구(get-shape-categories 등) 내장",
+    "실측 검증 완료: 31개 도구, 상주 8,394 token(37.3KB 스키마), 구동 약 1.6초"
+  ],
+  "source_quote": "Draw.io Model Context Protocol (MCP) Server",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

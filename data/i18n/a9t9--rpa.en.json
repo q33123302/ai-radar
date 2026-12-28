@@ -1,0 +1,19 @@
+{
+  "slug": "a9t9--rpa",
+  "lang": "en",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "Browser and desktop automation MCP server combining macro recording, JavaScript workflows, OCR, and image recognition across 25 tools.",
+  "problem": "DOM-only automation breaks down on native desktop apps, canvas UIs, and unlabeled legacy pages, forcing agents to juggle disconnected scripting tools.",
+  "features": [
+    "Provides bridge_status, run_status, select_browser, open_panel, list_macros, and open_macro tools",
+    "Automates websites, extracts data, and drives desktop applications via macros, JS, OCR, and image matching",
+    "Verified live with 25 tools totaling 5,973 tokens in a unified browser-plus-desktop MCP bridge"
+  ],
+  "source_quote": "Browser and desktop automation with an MCP server for AI assistants. Record macros or write JavaScript to automate websites, extract data, and control desktop apps with OCR and image recognition.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

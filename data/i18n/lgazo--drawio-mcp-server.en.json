@@ -1,0 +1,19 @@
+{
+  "slug": "lgazo--drawio-mcp-server",
+  "lang": "en",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "Draw.io MCP server that lets AI agents inspect selected cells, insert shapes and edges, and edit diagrams directly across 31 tools.",
+  "problem": "Asking an LLM to hand-craft raw Draw.io XML frequently breaks coordinates, styles, and connectors, making iterative edits on an existing diagram error-prone.",
+  "features": [
+    "Reads selected cells, creates rectangles and edges, and deletes cells by ID directly on the canvas",
+    "Exposes shape category discovery and lookup via get-shape-categories and get-shapes-in-category",
+    "Verified live with 31 tools totaling 8,394 tokens (37.3KB schema) and ~1.6s startup"
+  ],
+  "source_quote": "Draw.io Model Context Protocol (MCP) Server",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

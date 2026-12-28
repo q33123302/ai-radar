@@ -1,0 +1,19 @@
+{
+  "slug": "vshulcz--deja-vu",
+  "lang": "ja",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "クラウド不要のローカル記憶 MCP（Go 製）。50 以上の AI 開発ツールのセッションログを索引化し、1 ツール・564 token で高速検索します。",
+  "problem": "Claude Code・Cursor・Codex をまたぐ過去の調査履歴や判断が各ツールのログに散らばり、クラウド記憶サービスではプライバシー面の懸念も生じます。",
+  "features": [
+    "ディスク上のセッションログをローカルで索引化し、サブミリ秒で検索可能",
+    "公開ツールは deja の 1 個のみで、常駐 564 token（2.3KB schema）と極めて軽量",
+    "Claude Code / Codex / Cursor / OpenCode / Gemini CLI など 50 以上のクライアントに対応"
+  ],
+  "source_quote": "Zero-cloud local memory for Claude Code, Codex, Cursor, OpenCode, Gemini CLI (+50 more). Indexes session logs on disk, local MCP server, sub-ms search.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

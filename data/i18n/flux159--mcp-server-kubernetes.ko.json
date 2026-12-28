@@ -1,0 +1,19 @@
+{
+  "slug": "flux159--mcp-server-kubernetes",
+  "lang": "ko",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "kubectl 핵심 관리 명령(조회·진단·적용·생성·삭제·정리)을 구조화한 23개 도구 기반 Kubernetes MCP 서버입니다.",
+  "problem": "에이전트가 raw 셸 kubectl 명령을 직접 조합하면 네임스페이스 실수나 옵션 오류, 의도치 않은 삭제 위험이 커집니다.",
+  "features": [
+    "kubectl_get, kubectl_describe, kubectl_apply, kubectl_create, kubectl_delete, cleanup 도구 제공",
+    "클러스터 리소스 조회, 장애 진단, 매니페스트 적용 및 리소스 정리 작업 지원",
+    "실측 검증 완료: 23개 도구, 상주 5,338 token으로 구조화된 쿠버네티스 운영 가능"
+  ],
+  "source_quote": "MCP Server for kubernetes management commands",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

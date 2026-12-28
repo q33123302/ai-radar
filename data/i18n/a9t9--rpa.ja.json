@@ -1,0 +1,19 @@
+{
+  "slug": "a9t9--rpa",
+  "lang": "ja",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "ブラウザとデスクトップ自動化を統合した MCP サーバー。マクロ記録・JS・OCR・画像認識に対応し、実測 25 ツールを提供。",
+  "problem": "DOM ベースの自動化だけではデスクトップアプリや Canvas 画面を扱いにくく、複数の自動化手段を個別に組み合わせる必要があります。",
+  "features": [
+    "bridge_status・run_status・select_browser・list_macros など状態確認とマクロ操作に対応",
+    "マクロ記録や JavaScript、OCR・画像認識を組み合わせて Web とデスクトップを操作",
+    "実機検証済み：25 ツール、常駐 5,973 token でブラウザ・デスクトップ両方をカバー"
+  ],
+  "source_quote": "Browser and desktop automation with an MCP server for AI assistants. Record macros or write JavaScript to automate websites, extract data, and control desktop apps with OCR and image recognition.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "context-dot-dev--blood-browser",
+  "lang": "zh",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "单文件零外部依赖的无头浏览器 MCP，内置网页导航、HTML/Markdown 提取与截图等 24 个工具。",
+  "problem": "传统浏览器自动化往往需要安装庞大的 Chromium 运行时和多层封装，配置重且在轻量环境或容器里难以部署。",
+  "features": [
+    "支持 goto、search、markdown、html、screenshot、links 等网页抓取与交互",
+    "单文件同时兼容 MCP 与 Playwright / Puppeteer / Selenium 调用方式",
+    "真机实测 24 个工具，常驻开销 4,518 token（19.6KB schema），启动约 1.0 秒"
+  ],
+  "source_quote": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

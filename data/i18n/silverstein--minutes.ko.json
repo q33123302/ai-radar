@@ -1,0 +1,19 @@
+{
+  "slug": "silverstein--minutes",
+  "lang": "ko",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "Rust로 구현한 오픈소스 로컬 우선 회의 녹음·전사 MCP 서버(Granola/Otter 대안)로 37개 도구로 로컬 Markdown을 검색합니다.",
+  "problem": "클라우드 회의록 도구는 음성과 전사본을 외부 서버와 독점 포맷에 가두어 코딩 에이전트가 과거 회의 내용과 메모를 로컬에서 조회하기 어렵습니다.",
+  "features": [
+    "start_recording, stop_recording, get_status, list_meetings, search_meetings 등 도구 제공",
+    "회의·통화·음성 메모를 기기 내에서 전사해 사용자가 소유한 Markdown 파일로 저장",
+    "실측 검증 완료: 37개 도구, 상주 8,186 token으로 Claude Code, Codex, Cursor에서 즉시 검색 가능"
+  ],
+  "source_quote": "Open-source, local-first Granola/Otter alternative that Claude Code, Codex, Cursor, and any MCP client can query. Meetings, calls, and voice memos transcribed on-device into markdown you own.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

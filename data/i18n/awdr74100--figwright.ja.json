@@ -1,0 +1,19 @@
+{
+  "slug": "awdr74100--figwright",
+  "lang": "ja",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "無料の双方向 Figma MCP サーバー。デザインをフレームワーク対応コードへ変換し、コード変更もキャンバスへ戻せます（実測 147 ツール）。",
+  "problem": "従来の Figma 連携は読み取り専用や有料制限が多く、コード側で調整した UI をデザインキャンバスへ反映する作業が手戻りになりがちです。",
+  "features": [
+    "get_selection / get_document / get_node / get_vector など設計情報とノードの取得に対応",
+    "デザインからコード生成と、コード変更の Figma キャンバスへの書き戻しの双方向に対応",
+    "実機検証済み：147 ツール、常駐 72,733 token（高コストなため必要時のみ有効化推奨）"
+  ],
+  "source_quote": "Free, two-way Figma MCP server. Turn designs into framework-aware code, and push code back to the canvas. Works with Claude Code, Cursor, Codex, and any MCP client.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}

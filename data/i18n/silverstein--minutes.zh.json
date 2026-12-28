@@ -1,0 +1,19 @@
+{
+  "slug": "silverstein--minutes",
+  "lang": "zh",
+  "generated_at": "2026-12-28T05:45:13.262Z",
+  "model": "manual-grounded (from registry + lab probe)",
+  "readme_sha": null,
+  "one_liner": "开源本地优先会议转写与检索 MCP（Granola/Otter 替代），音频端侧转 Markdown，实测 37 个工具。",
+  "problem": "商业会议纪要工具通常把录音上传云端并锁定在私有格式里，AI 编程助手无法直接检索你本机的会议结论、通话记录和语音备忘。",
+  "features": [
+    "提供 start_recording、stop_recording、get_status、list_meetings、search_meetings 等工具",
+    "Rust 编写、端侧完成转写并输出归属用户自己的本地 Markdown 文件",
+    "真机实测 37 个工具，常驻开销 8,186 token，支持 Claude Code / Codex / Cursor 直接查询"
+  ],
+  "source_quote": "Open-source, local-first Granola/Otter alternative that Claude Code, Codex, Cursor, and any MCP client can query. Meetings, calls, and voice memos transcribed on-device into markdown you own.",
+  "quality": {
+    "grounded": true,
+    "review": "manual"
+  }
+}
