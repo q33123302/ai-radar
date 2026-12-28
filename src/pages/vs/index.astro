@@ -10,10 +10,15 @@ const t = ui(lang);
 const v = VS_UI[lang];
 const site = 'https://ai.dengwolai.com';
 const pairs = approvedVsPairs();
+const MANUAL = [{ slug: 'playwright-mcp-vs-chrome-devtools-mcp', name: 'Playwright MCP vs Chrome DevTools MCP' }];
+const entries: { slug: string; name: string }[] = [
+  ...pairs.map((p) => ({ slug: p.slug, name: `${p.a.repo.full_name} vs ${p.b.repo.full_name}` })),
+  ...MANUAL.filter((m) => !pairs.some((p) => p.slug === m.slug)),
+];
 const pageUrl = `${site}/vs/`;
 const title = `MCP Server 实测对比：同场景竞品横评 — ${t.siteName}`;
 const desc =
-  `基于真机实测数据（initialize + tools/list，o200k_base 精确计数）的 MCP Server 对比页合集，共 ${pairs.length} 组：工具数、常驻 token、配置差异一次看清。`;
+  `基于真机实测数据（initialize + tools/list，o200k_base 精确计数）的 MCP Server 对比页合集，共 ${entries.length} 组：工具数、常驻 token、配置差异一次看清。`;
 
 const jsonLd = [
   {
@@ -26,12 +31,12 @@ const jsonLd = [
     isPartOf: { '@type': 'WebSite', name: t.siteName, url: `${site}/` },
     mainEntity: {
       '@type': 'ItemList',
-      numberOfItems: pairs.length,
-      itemListElement: pairs.map((p, i) => ({
+      numberOfItems: entries.length,
+      itemListElement: entries.map((e, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        url: `${site}/vs/${p.slug}/`,
-        name: `${p.a.repo.full_name} vs ${p.b.repo.full_name}`,
+        url: `${site}/vs/${e.slug}/`,
+        name: e.name,
       })),
     },
   },
@@ -51,13 +56,11 @@ const jsonLd = [
     <p class="lead">{desc}</p>
   </section>
   <section class="block">
-    <h2>{v.nav}（{pairs.length}）</h2>
+    <h2>{v.nav}（{entries.length}）</h2>
     <ul>
-      {pairs.map((p) => (
+      {entries.map((e) => (
         <li>
-          <a href={`/vs/${p.slug}/`}>
-            {p.a.repo.full_name} vs {p.b.repo.full_name}
-          </a>
+          <a href={`/vs/${e.slug}/`}>{e.name}</a>
         </li>
       ))}
     </ul>

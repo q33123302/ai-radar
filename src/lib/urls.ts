@@ -85,8 +85,9 @@ export function siteUrls(lang: Lang): SiteUrl[] {
     // 内链枢纽：分类 / 客户端 / 对比（2026-12-28）
     { path: 'c', indexable: true },
     { path: 'for', indexable: true },
-    { path: 'vs', indexable: true },
   ];
+  // /vs/ hub：只有存在已批准对比页的语言才有内容（手工页仅 zh/en）
+  if (lang === 'zh' || lang === 'en') urls.push({ path: 'vs', indexable: true });
 
   /**
    * 两个独立工具页（配置互转器 / 安全体检）已升级为四语 Astro 页面。
