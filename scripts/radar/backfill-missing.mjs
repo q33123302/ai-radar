@@ -151,6 +151,10 @@ const TARGETS = [
   'awdr74100/figwright',
   'A9T9/RPA',
   'Taxuspt/garmin_mcp',
+  // 2026-12-28 今日实测（3 个 MCP）
+  'context-dot-dev/blood-browser',
+  'lgazo/drawio-mcp-server',
+  'vshulcz/deja-vu',
 ];
 
 function normalizeRepo(r) {

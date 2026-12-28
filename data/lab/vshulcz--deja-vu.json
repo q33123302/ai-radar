@@ -1,0 +1,117 @@
+{
+  "slug": "vshulcz--deja-vu",
+  "repo": "vshulcz/deja-vu",
+  "first_probed_at": "2026-12-28T05:35:21.414Z",
+  "probed_at": "2026-12-28T05:35:21.414Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 173,
+  "real_tool_count": 1,
+  "real_tool_names": [
+    "deja"
+  ],
+  "real_tool_details": [
+    {
+      "name": "deja",
+      "description": "This user's past sessions across AI coding tools here. Skip for general docs/stdlib unrelated to this repo or history. Call BEFORE your first edit in a task (blame/how/recall), BEFORE any plan/review or recommendation (inline constraints), BEFORE claiming absence, AFTER failures (fix), and BEFORE calling work done (recall). Mid-task on concrete names/errors, batch recall with reads. Modes: - recal",
+      "propCount": 11,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "desc": "Team Markdown body."
+        },
+        {
+          "name": "harness",
+          "type": "string",
+          "required": false,
+          "desc": "Optional filter, the agent that wrote it: claude, codearts, doubao, codex and 51 more (`deja doctor --sources`)."
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "desc": "Team card kind."
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "desc": "Max hits (~4 KB)."
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": false,
+          "desc": "Project filter or remember target."
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "desc": "Query terms, session id, path/rev, error, or fact."
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "desc": "Read/write store scope."
+        },
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "required": false,
+          "desc": "Revision topic key."
+        }
+      ],
+      "tokens": 562
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 2295,
+  "exact_tokens": 564,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 564,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "deja mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "本地会话历史记忆 MCP Server（deja-vu，Go）：1 个多路复用工具 deja（按 mode 选 recall / blame / show / ctx 等），读取 ~/.claude、~/.codex 等 AI 编码工具的本地会话索引。实测 1 工具 / 564 token / 2.3KB schema / 173ms。安装：go install github.com/vshulcz/deja-vu/cmd/deja@latest（或 install.sh / brew）；启动：deja mcp。",
+  "notes_en": "Local session-history memory MCP server (deja-vu, Go): 1 multiplexed tool deja (choosing mode: recall, blame, show, ctx, ...) over local session indexes from ~/.claude, ~/.codex and other AI coding tools. Measured 1 tool / 564 tokens / 2.3 KB schema / 173 ms. Install: go install github.com/vshulcz/deja-vu/cmd/deja@latest (or install.sh / brew); run: deja mcp.",
+  "history": [
+    {
+      "probed_at": "2026-12-28T05:35:21.414Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 173,
+      "real_tool_count": 1,
+      "schema_bytes": 2295,
+      "exact_tokens": 564,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 564,
+      "error": null
+    }
+  ]
+}

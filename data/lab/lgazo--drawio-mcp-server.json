@@ -1,0 +1,1110 @@
+{
+  "slug": "lgazo--drawio-mcp-server",
+  "repo": "lgazo/drawio-mcp-server",
+  "first_probed_at": "2026-12-28T05:35:21.414Z",
+  "probed_at": "2026-12-28T05:35:21.414Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 1556,
+  "real_tool_count": 31,
+  "real_tool_names": [
+    "get-selected-cell",
+    "add-rectangle",
+    "add-edge",
+    "delete-cell-by-id",
+    "get-shape-categories",
+    "get-shapes-in-category",
+    "get-shape-by-name",
+    "add-cell-of-shape",
+    "set-cell-shape",
+    "set-cell-data",
+    "edit-cell",
+    "edit-edge",
+    "list-paged-model",
+    "list-layers",
+    "set-active-layer",
+    "move-cell-to-layer",
+    "set-cell-parent",
+    "get-active-layer",
+    "create-layer",
+    "export-diagram",
+    "import-diagram",
+    "import-mermaid",
+    "list-documents",
+    "list-pages",
+    "get-current-page",
+    "create-page",
+    "copy-page",
+    "rename-page",
+    "set-document-title",
+    "save-document",
+    "show-diagram"
+  ],
+  "real_tool_details": [
+    {
+      "name": "get-selected-cell",
+      "description": "This tool retrieves the selected cell on the target page of the current Draw.io document. If the target page is not currently visible, Draw.io may switch the visible page first because selection is UI-bound.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 221
+    },
+    {
+      "name": "add-rectangle",
+      "description": "This tool allows you to add a new Rectangle vertex cell on the target page of the current Draw.io document.",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": false,
+          "desc": "X-axis position of the Rectangle vertex cell"
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": false,
+          "desc": "Y-axis position of the Rectangle vertex cell"
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": false,
+          "desc": "Width of the Rectangle vertex cell"
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "desc": "Height of the Rectangle vertex cell"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Text content placed inside of the Rectangle vertex cell"
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "required": false,
+          "desc": "Semi-colon separated list of Draw.io visual styles, in the form of `key=value`. Example: `whiteSpace=wrap;html=1;fillCol"
+        },
+        {
+          "name": "parent_id",
+          "type": "string",
+          "required": false,
+          "desc": "ID of the parent cell. If provided, the new rectangle will be created as a child of this cell. If omitted, the rectangle"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 442
+    },
+    {
+      "name": "add-edge",
+      "description": "This tool creates an edge, sometimes called also a relation, between two vertexes (cells). When source and target are the same shape (self-connector), a loop edge style is automatically applied if no custom style is provided.",
+      "propCount": 8,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "source_id",
+          "type": "string",
+          "required": true,
+          "desc": "Source ID of a cell. It is represented by `id` attribute."
+        },
+        {
+          "name": "target_id",
+          "type": "string",
+          "required": true,
+          "desc": "Target ID of a cell. It is represented by `id` attribute."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Text content placed over the edge cell"
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "required": false,
+          "desc": "Semi-colon separated list of Draw.io visual styles, in the form of `key=value`. Example: `edgeStyle=orthogonalEdgeStyle;"
+        },
+        {
+          "name": "points",
+          "type": "array",
+          "required": false,
+          "desc": "Array of {x, y} waypoints to control edge routing. Useful for custom paths or self-connectors where straight lines are b"
+        },
+        {
+          "name": "parent_id",
+          "type": "string",
+          "required": false,
+          "desc": "ID of the parent cell. If provided, the new edge will be created as a child of this cell. If omitted, the edge is create"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 607
+    },
+    {
+      "name": "delete-cell-by-id",
+      "description": "Deletes a cell from the target page, whether it is a vertex or edge.",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": true,
+          "desc": "The ID of a cell to delete. The cell can be either vertex or edge. The ID is located in `id` attribute."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 238
+    },
+    {
+      "name": "get-shape-categories",
+      "description": "Retrieves available shape categories from the diagram's library. Library is split into multiple categories.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 108
+    },
+    {
+      "name": "get-shapes-in-category",
+      "description": "Retrieve all shapes in the provided category from the diagram's library. A shape primarily contains `style` based on which you can create new vertex cells.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "category_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier (ID / key) of the category from which all the shapes should be retrieved."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 154
+    },
+    {
+      "name": "get-shape-by-name",
+      "description": "Retrieve a specific shape by its name from all available shapes in the diagram's library. It returns the shape and also the category it belongs.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "shape_name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the shape to retrieve from the shape library of the current diagram."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 149
+    },
+    {
+      "name": "add-cell-of-shape",
+      "description": "This tool allows you to add a new vertex cell on the target page of the current Draw.io document by its shape name.",
+      "propCount": 10,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "shape_name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the shape to retrieved from the shape library of the current diagram."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": false,
+          "desc": "X-axis position of the vertex cell of the shape"
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": false,
+          "desc": "Y-axis position of the vertex cell of the shape"
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": false,
+          "desc": "Width of the vertex cell of the shape"
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "desc": "Height of the vertex cell of the shape"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Text content placed inside of the vertex cell of the shape"
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "required": false,
+          "desc": "Semi-colon separated list of Draw.io visual styles, in the form of `key=value`. Example: `whiteSpace=wrap;html=1;fillCol"
+        },
+        {
+          "name": "parent_id",
+          "type": "string",
+          "required": false,
+          "desc": "ID of the parent cell. If provided, the new cell will be created as a child of this cell. If omitted, the cell is create"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 452
+    },
+    {
+      "name": "set-cell-shape",
+      "description": "Updates the visual style of an existing vertex cell to match a library shape by name.",
+      "propCount": 4,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier (`id` attribute) of the cell whose shape should change."
+        },
+        {
+          "name": "shape_name",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the library shape whose style should be applied to the existing cell."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 254
+    },
+    {
+      "name": "set-cell-data",
+      "description": "Sets or updates a custom attribute on an existing cell.",
+      "propCount": 5,
+      "requiredCount": 4,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier (`id` attribute) of the cell to update with custom data."
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "desc": "Name of the attribute to set on the cell."
+        },
+        {
+          "name": "value",
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "required": true,
+          "desc": "Value to store for the attribute. Non-string values are stringified before storage."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 272
+    },
+    {
+      "name": "edit-cell",
+      "description": "Update properties of an existing vertex/shape cell by its ID. Only provided fields are modified; unspecified properties remain unchanged.",
+      "propCount": 9,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier (`id` attribute) of the cell to update. Applies to vertex/shape cells."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Replace the cell's text/label content."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": false,
+          "desc": "Set a new X-axis position for the cell."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": false,
+          "desc": "Set a new Y-axis position for the cell."
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": false,
+          "desc": "Set a new width for the cell."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "desc": "Set a new height for the cell."
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "required": false,
+          "desc": "Replace the cell's style string (semi-colon separated `key=value` pairs)."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 353
+    },
+    {
+      "name": "edit-edge",
+      "description": "Update properties of an existing edge by its ID. Only provided fields are modified; unspecified properties remain unchanged. Supports setting waypoints for edge geometry control.",
+      "propCount": 8,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": true,
+          "desc": "Identifier (`id` attribute) of the edge cell to update. The ID must reference an edge."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Replace the edge's label text."
+        },
+        {
+          "name": "source_id",
+          "type": "string",
+          "required": false,
+          "desc": "Reassign the edge's source terminal to a different cell ID."
+        },
+        {
+          "name": "target_id",
+          "type": "string",
+          "required": false,
+          "desc": "Reassign the edge's target terminal to a different cell ID."
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "required": false,
+          "desc": "Replace the edge's style string (semi-colon separated `key=value` pairs)."
+        },
+        {
+          "name": "points",
+          "type": "array",
+          "required": false,
+          "desc": "Array of {x, y} waypoints to set as edge geometry control points. Replaces existing waypoints. Use an empty array to cle"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 418
+    },
+    {
+      "name": "list-paged-model",
+      "description": "Retrieves a paginated view of all cells (vertices and edges) on the target page. This tool provides access to the complete model data with essential fields only, sanitized to remove circular dependencies and excessive data.",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "desc": "Zero-based page number for pagination. Page 0 returns the first batch of cells, page 1 returns the next batch, etc. Defa"
+        },
+        {
+          "name": "page_size",
+          "type": "number",
+          "required": false,
+          "desc": "Maximum number of cells to return in a single page. Controls response size and performance. Must be between 1 and 1000. "
+        },
+        {
+          "name": "filter",
+          "type": "object",
+          "required": false,
+          "desc": "Optional filter criteria to apply to cells before pagination"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 596
+    },
+    {
+      "name": "list-layers",
+      "description": "Lists all available layers on the target page with their IDs and names.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 195
+    },
+    {
+      "name": "set-active-layer",
+      "description": "Sets the active layer for creating new elements. All subsequent element creation will happen in this layer. If the target page is not currently visible, Draw.io may switch the visible page first because active-layer state is UI-bound.",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "layer_id",
+          "type": "string",
+          "required": true,
+          "desc": "ID of the layer to set as active"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 247
+    },
+    {
+      "name": "move-cell-to-layer",
+      "description": "Moves a cell from its current layer to a target layer.",
+      "propCount": 4,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": true,
+          "desc": "ID of the cell to move"
+        },
+        {
+          "name": "target_layer_id",
+          "type": "string",
+          "required": true,
+          "desc": "ID of the target layer where the cell will be moved"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 241
+    },
+    {
+      "name": "set-cell-parent",
+      "description": "Sets the parent of a cell, making it a child of the specified parent cell. This allows creating hierarchical relationships where moving the parent also moves its children.",
+      "propCount": 4,
+      "requiredCount": 3,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": true,
+          "desc": "ID of the cell to reparent"
+        },
+        {
+          "name": "parent_id",
+          "type": "string",
+          "required": true,
+          "desc": "ID of the new parent cell"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 253
+    },
+    {
+      "name": "get-active-layer",
+      "description": "Gets the currently active layer information for the target page. If the target page is not currently visible, Draw.io may switch the visible page first because active-layer state is UI-bound.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 217
+    },
+    {
+      "name": "create-layer",
+      "description": "Creates a new layer on the target page.",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Name for the new layer"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 206
+    },
+    {
+      "name": "export-diagram",
+      "description": "Export the target page or current diagram as SVG, PNG, or XML. Returns the diagram data as base64 (PNG) or text (SVG/XML). Optionally saves to a file.",
+      "propCount": 14,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": true,
+          "desc": "Export format: svg for vector graphics, png for raster image, xml for raw diagram data"
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "required": false,
+          "desc": "Zoom factor for the export (1 = 100%)"
+        },
+        {
+          "name": "border",
+          "type": "number",
+          "required": false,
+          "desc": "Border width in pixels around the diagram"
+        },
+        {
+          "name": "background",
+          "type": "string",
+          "required": false,
+          "desc": "Background color in hex format (e.g., #ffffff)"
+        },
+        {
+          "name": "shadow",
+          "type": "boolean",
+          "required": false,
+          "desc": "Include shadow effects in the export"
+        },
+        {
+          "name": "crop",
+          "type": "boolean",
+          "required": false,
+          "desc": "Crop the export to diagram bounds (true) or full page (false)"
+        },
+        {
+          "name": "selection_only",
+          "type": "boolean",
+          "required": false,
+          "desc": "Export only the currently selected cells"
+        },
+        {
+          "name": "transparent",
+          "type": "boolean",
+          "required": false,
+          "desc": "Use transparent background (overrides background color)"
+        },
+        {
+          "name": "dpi",
+          "type": "number",
+          "required": false,
+          "desc": "DPI for PNG export (affects quality)"
+        },
+        {
+          "name": "embed_xml",
+          "type": "boolean",
+          "required": false,
+          "desc": "Embed the diagram XML data in SVG/PNG so it can be reopened in draw.io"
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "required": false,
+          "desc": "What to export: 'selection' for selected cells only, 'page' for the target page, 'diagram' for the entire model"
+        },
+        {
+          "name": "output_path",
+          "type": "string",
+          "required": false,
+          "desc": "File path to save the exported file. Relative paths resolve inside, and absolute paths must stay inside, the configured "
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 576
+    },
+    {
+      "name": "import-diagram",
+      "description": "Import a diagram from XML, SVG with embedded XML, or PNG with embedded XML into the current Draw.io instance. `target_page` is required for `replace` and `add`, and optional for `new-page`.",
+      "propCount": 6,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": false,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "data",
+          "type": "string",
+          "required": true,
+          "desc": "The diagram data: raw XML string, or base64-encoded SVG/PNG with embedded XML"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": true,
+          "desc": "Input format: xml for raw Draw.io XML, svg for SVG with embedded XML, png for PNG with embedded XML"
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "Import mode: replace clears current diagram and loads new one, add merges imported cells into current diagram, new-page "
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": false,
+          "desc": "Optional original filename for context"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 365
+    },
+    {
+      "name": "import-mermaid",
+      "description": "Insert a Mermaid diagram into the target Draw.io page. Conversion runs inside the Draw.io editor via its bundled Mermaid pipeline (EditorUi.parseMermaidDiagram). mode='native' converts supported Mermaid types into native mxGraph cells; unsupported types fall back to an embedded image cell. mode='embed' always emits a single image cell that preserves the Mermaid source for re-editing inside Draw.io",
+      "propCount": 5,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": false,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "mermaid_source",
+          "type": "string",
+          "required": true,
+          "desc": "Raw Mermaid syntax. Examples: 'graph TD; A-->B;', 'sequenceDiagram\\nA->>B: hi'."
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "desc": "native = convert to native mxGraph cells when the diagram type is supported (best editability). embed = single image cel"
+        },
+        {
+          "name": "insert_mode",
+          "type": "string",
+          "required": false,
+          "desc": "How the resulting XML is merged into the diagram: replace, add, or new-page."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 423
+    },
+    {
+      "name": "list-documents",
+      "description": "Lists all connected Draw.io document instances with their stable instance IDs and basic metadata.",
+      "propCount": 0,
+      "requiredCount": 0,
+      "params": [],
+      "tokens": 45
+    },
+    {
+      "name": "list-pages",
+      "description": "Lists all pages in the current Draw.io document with their index, id, name, and current-page flag.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 109
+    },
+    {
+      "name": "get-current-page",
+      "description": "Gets the currently visible page metadata, including index, id, name, and whether it is active.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 108
+    },
+    {
+      "name": "create-page",
+      "description": "Adds a new blank page at the end of the current Draw.io document without changing the visible page when the runtime supports background page insertion.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "Name for the new page"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 134
+    },
+    {
+      "name": "copy-page",
+      "description": "Creates a copy of an existing page in the target/current Draw.io document, adds the copy at the end of the page list, and returns the copied page metadata. When possible, the previously visible page is restored after the copy is created.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "page",
+          "type": "object",
+          "required": true,
+          "desc": "Source page selector for the page to copy. Provide exactly one of `{ index }` or `{ id }`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Optional name for the copied page."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 242
+    },
+    {
+      "name": "rename-page",
+      "description": "Renames the selected page without changing the visible page.",
+      "propCount": 3,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "page",
+          "type": "object",
+          "required": true,
+          "desc": "Page selector for the page to rename. Provide exactly one of `{ index }` or `{ id }`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "desc": "New page name"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 203
+    },
+    {
+      "name": "set-document-title",
+      "description": "Renames the current Draw.io document through its active storage provider while preserving the existing file extension when one is present.",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "desc": "New document title, with or without the existing extension"
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 141
+    },
+    {
+      "name": "save-document",
+      "description": "Triggers Draw.io's existing File > Save action for the current document. The active storage provider may display an authentication, conflict, or Save As prompt that requires user interaction.",
+      "propCount": 1,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 121
+    },
+    {
+      "name": "show-diagram",
+      "description": "Returns the current diagram XML. On MCP Apps-capable hosts the diagram is shown as an interactive draw.io editor inside the conversation, enabling live editing and collaboration; on other clients the raw XML text is returned. Works without a connected document: if no Draw.io documents are open (and no target_document is passed), a blank diagram is returned so the editor opens an empty canvas to st",
+      "propCount": 2,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "target_page",
+          "type": "object",
+          "required": true,
+          "desc": "Target page selector. Provide exactly one of `{ index }` or `{ id }` from `list-pages`."
+        },
+        {
+          "name": "target_document",
+          "type": "object",
+          "required": false,
+          "desc": "Target document selector. Provide `{ id }` from `list-documents`."
+        }
+      ],
+      "tokens": 302
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 37342,
+  "exact_tokens": 8394,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 8394,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y drawio-mcp-server --editor  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "Draw.io 图表 MCP Server：31 个工具（get-selected-cell / add-rectangle / add-edge / delete-cell-by-id / get-shape-categories / get-shapes-in-category / get-shape-by-name / add-cell-of-shape / set-cell-shape / set-cell-data / edit-cell / edit-edge / list-paged-model / list-layers / set-active-layer / move-cell-to-layer / set-cell-parent / get-active-layer / create-layer / export-diagram / import-diagram / import-mermaid / list-documents / list-pages / get-current-page / create-page / copy-page / rename-page / set-document-title / save-document 等）。实测 31 工具 / 8,394 token / 37.3KB schema / 1.6s。启动：npx -y drawio-mcp-server --editor（编辑器占端口 3333，被占用会 exit 1）。",
+  "notes_en": "Draw.io diagram MCP server: 31 tools (get-selected-cell, add-rectangle, add-edge, delete-cell-by-id, get-shape-categories, get-shapes-in-category, get-shape-by-name, add-cell-of-shape, set-cell-shape, set-cell-data, edit-cell, edit-edge, list-paged-model, list-layers, set-active-layer, move-cell-to-layer, set-cell-parent, get-active-layer, create-layer, export-diagram, import-diagram, import-mermaid, list-documents, list-pages, get-current-page, create-page, copy-page, rename-page, set-document-title, save-document, ...). Measured 31 tools / 8,394 tokens / 37.3 KB schema / 1.6 s. Run: npx -y drawio-mcp-server --editor (the editor listens on port 3333; exits 1 if taken).",
+  "history": [
+    {
+      "probed_at": "2026-12-28T05:35:21.414Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1556,
+      "real_tool_count": 31,
+      "schema_bytes": 37342,
+      "exact_tokens": 8394,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 8394,
+      "error": null
+    }
+  ]
+}

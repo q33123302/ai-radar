@@ -1,0 +1,1217 @@
+{
+  "slug": "context-dot-dev--blood-browser",
+  "repo": "context-dot-dev/blood-browser",
+  "first_probed_at": "2026-12-28T05:35:21.414Z",
+  "probed_at": "2026-12-28T05:35:21.414Z",
+  "probe_count": 1,
+  "ok": true,
+  "phase": "done",
+  "elapsed_ms": 1024,
+  "real_tool_count": 24,
+  "real_tool_names": [
+    "goto",
+    "search",
+    "markdown",
+    "html",
+    "screenshot",
+    "links",
+    "tree",
+    "elements",
+    "forms",
+    "structured_data",
+    "find",
+    "click",
+    "hover",
+    "fill",
+    "select",
+    "check",
+    "press",
+    "scroll",
+    "wait",
+    "extract",
+    "evaluate",
+    "cookies",
+    "tabs",
+    "upload"
+  ],
+  "real_tool_details": [
+    {
+      "name": "goto",
+      "description": "Open an absolute HTTP(S) URL in the current tab. Wait for load.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 118
+    },
+    {
+      "name": "search",
+      "description": "Navigate to web search results. The query goes to the configured search provider.",
+      "propCount": 3,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 117
+    },
+    {
+      "name": "markdown",
+      "description": "Read the rendered page or a CSS subtree as Markdown.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        }
+      ],
+      "tokens": 187
+    },
+    {
+      "name": "html",
+      "description": "Read serialized live HTML, optionally scoped by CSS selector.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        }
+      ],
+      "tokens": 187
+    },
+    {
+      "name": "screenshot",
+      "description": "Capture the visible viewport as a PNG image.",
+      "propCount": 2,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 104
+    },
+    {
+      "name": "links",
+      "description": "List page links with resolved destinations.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        }
+      ],
+      "tokens": 183
+    },
+    {
+      "name": "tree",
+      "description": "Inspect the rendered page, frames and shadow roots. Reuse short element refs until navigation.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        }
+      ],
+      "tokens": 187
+    },
+    {
+      "name": "elements",
+      "description": "List interactive controls, accessible names and stable refs.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        }
+      ],
+      "tokens": 179
+    },
+    {
+      "name": "forms",
+      "description": "Inspect forms and their controls without exposing field values.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        }
+      ],
+      "tokens": 179
+    },
+    {
+      "name": "structured_data",
+      "description": "Read metadata and embedded structured data.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        }
+      ],
+      "tokens": 177
+    },
+    {
+      "name": "find",
+      "description": "Find matching nodes by CSS, exact role and accessible name, or visible text.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ref",
+          "type": "string",
+          "required": false,
+          "desc": "Short reference from tree or elements, e.g. e3."
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Exact accessible name, optionally with role."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Visible text to locate, not the value to enter."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        }
+      ],
+      "tokens": 258
+    },
+    {
+      "name": "click",
+      "description": "Click a unique element. May submit a form, download or change remote data.",
+      "propCount": 8,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ref",
+          "type": "string",
+          "required": false,
+          "desc": "Short reference from tree or elements, e.g. e3."
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Exact accessible name, optionally with role."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Visible text to locate, not the value to enter."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        }
+      ],
+      "tokens": 207
+    },
+    {
+      "name": "hover",
+      "description": "Move the pointer over a unique element.",
+      "propCount": 8,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ref",
+          "type": "string",
+          "required": false,
+          "desc": "Short reference from tree or elements, e.g. e3."
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Exact accessible name, optionally with role."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Visible text to locate, not the value to enter."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        }
+      ],
+      "tokens": 199
+    },
+    {
+      "name": "fill",
+      "description": "Replace a field with value, or pass secret as an allowed environment NAME, never a password.",
+      "propCount": 10,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ref",
+          "type": "string",
+          "required": false,
+          "desc": "Short reference from tree or elements, e.g. e3."
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Exact accessible name, optionally with role."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Visible text to locate, not the value to enter."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "secret",
+          "type": "string",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 223
+    },
+    {
+      "name": "select",
+      "description": "Choose an option by its exact value in a select control.",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ref",
+          "type": "string",
+          "required": false,
+          "desc": "Short reference from tree or elements, e.g. e3."
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Exact accessible name, optionally with role."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Visible text to locate, not the value to enter."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 211
+    },
+    {
+      "name": "check",
+      "description": "Set a checkbox or radio control. Defaults to checked.",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ref",
+          "type": "string",
+          "required": false,
+          "desc": "Short reference from tree or elements, e.g. e3."
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Exact accessible name, optionally with role."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Visible text to locate, not the value to enter."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 208
+    },
+    {
+      "name": "press",
+      "description": "Press a key such as Enter or Tab, optionally focusing a target first.",
+      "propCount": 9,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ref",
+          "type": "string",
+          "required": false,
+          "desc": "Short reference from tree or elements, e.g. e3."
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Exact accessible name, optionally with role."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Visible text to locate, not the value to enter."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 214
+    },
+    {
+      "name": "scroll",
+      "description": "Scroll by x and y CSS pixels, down one viewport step by default.",
+      "propCount": 4,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "x",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "y",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 147
+    },
+    {
+      "name": "wait",
+      "description": "Wait for a selector, role, text or ref, or delay for ms. Use timeoutMs to bound the wait.",
+      "propCount": 9,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ref",
+          "type": "string",
+          "required": false,
+          "desc": "Short reference from tree or elements, e.g. e3."
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Exact accessible name, optionally with role."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Visible text to locate, not the value to enter."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        },
+        {
+          "name": "ms",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        }
+      ],
+      "tokens": 230
+    },
+    {
+      "name": "extract",
+      "description": "Apply a field schema: {title: 'h1', links: {selector:'a',attr:'href',all:true}}. Returns JSON data.",
+      "propCount": 7,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "schema",
+          "type": "object",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        }
+      ],
+      "tokens": 216
+    },
+    {
+      "name": "evaluate",
+      "description": "Evaluate page JavaScript and await its result as JSON. No host APIs. Code can change data.",
+      "propCount": 6,
+      "requiredCount": 1,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "expression",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        }
+      ],
+      "tokens": 198
+    },
+    {
+      "name": "cookies",
+      "description": "List cookie names and scopes without values, or clear this browser's cookies.",
+      "propCount": 5,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        }
+      ],
+      "tokens": 173
+    },
+    {
+      "name": "tabs",
+      "description": "List, open, switch or close tabs in this browser. Use tab IDs from list.",
+      "propCount": 6,
+      "requiredCount": 0,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "tab",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "desc": "Continue at nextOffset from the previous result."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "desc": "UTF-8 byte budget, default 8000."
+        }
+      ],
+      "tokens": 187
+    },
+    {
+      "name": "upload",
+      "description": "Attach supplied base64 bytes and a filename to a file input. Never reads a host path.",
+      "propCount": 10,
+      "requiredCount": 2,
+      "params": [
+        {
+          "name": "browser",
+          "type": "string",
+          "required": false,
+          "desc": "Modern HTTP only: return the opaque browser handle from a previous call to continue it."
+        },
+        {
+          "name": "timeoutMs",
+          "type": "integer",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "ref",
+          "type": "string",
+          "required": false,
+          "desc": "Short reference from tree or elements, e.g. e3."
+        },
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "desc": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "desc": "Exact accessible name, optionally with role."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "desc": "Visible text to locate, not the value to enter."
+        },
+        {
+          "name": "frame",
+          "type": "integer",
+          "required": false,
+          "desc": "Frame number from tree; main frame is 0."
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": true,
+          "desc": null
+        },
+        {
+          "name": "data",
+          "type": "string",
+          "required": true,
+          "desc": null
+        }
+      ],
+      "tokens": 227
+    }
+  ],
+  "server_info": null,
+  "schema_bytes": 19599,
+  "exact_tokens": 4518,
+  "tokenizer": "o200k_base",
+  "approx_tokens": 4518,
+  "readme_tool_count": null,
+  "used_placeholder_env": null,
+  "command": "npx -y @context-dot-dev/blood-browser mcp  [cloud]",
+  "error": null,
+  "stderr": "",
+  "notes": "无头浏览器 MCP Server（单文件 ~26MB）：24 个工具（goto / search / markdown / html / screenshot / links / tree / elements / forms / structured_data / find / click / hover / fill / select / check / press / scroll / wait / extract / evaluate / cookies / tabs / upload）。实测 24 工具 / 4,518 token / 19.6KB schema / 1.0s。启动：npx -y @context-dot-dev/blood-browser mcp。",
+  "notes_en": "Headless browser MCP server (~26 MB single file): 24 tools (goto, search, markdown, html, screenshot, links, tree, elements, forms, structured_data, find, click, hover, fill, select, check, press, scroll, wait, extract, evaluate, cookies, tabs, upload). Measured 24 tools / 4,518 tokens / 19.6 KB schema / 1.0 s. Run: npx -y @context-dot-dev/blood-browser mcp.",
+  "history": [
+    {
+      "probed_at": "2026-12-28T05:35:21.414Z",
+      "ok": true,
+      "phase": "done",
+      "elapsed_ms": 1024,
+      "real_tool_count": 24,
+      "schema_bytes": 19599,
+      "exact_tokens": 4518,
+      "tokenizer": "o200k_base",
+      "approx_tokens": 4518,
+      "error": null
+    }
+  ]
+}
