@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ui, projectHref, labHref, categoryLabel, langPrefix, type Lang } from '../i18n/site';
 import { LAB_UI } from '../i18n/lab';
-import { localized } from '../lib/registry';
+import { localized, projectBySlug } from '../lib/registry';
 import { mdInline } from '../lib/md';
 
 interface Props {
@@ -21,6 +21,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui(lang);
 const l = LAB_UI[lang];
+/** 只在项目仍在 registry（真机实测收录集合）时给 /p/ 链接 —— 失败样本可能已从 registry 移出 */
+const hasProject = (slug: string) => !!projectBySlug(slug);
 
 interface Sample {
   slug: string;
@@ -144,7 +146,7 @@ const combo = comboItems.length
           {todaySamples.map((s) => {
             const text = localized(s.slug, lang);
             return (
-              <a class="lab-today-card" href={labHref(s.slug, lang)}>
+              <a class="lab-today-card" href={hasProject(s.slug) ? labHref(s.slug, lang) : undefined}>
                 <div class="lab-today-head">
                   <b>{s.repo}</b>
                   <span class={s.ok ? 'conf-yes' : 'conf-no'}>{s.ok ? l.ok : l.fail}</span>
@@ -244,7 +246,7 @@ const combo = comboItems.length
             return (
               <tr data-status={s.ok ? 'pass' : 'fail'}>
                 <td class="col-proj">
-                  <a href={labHref(s.slug, lang)}>{s.repo}</a>
+                  {hasProject(s.slug) ? <a href={labHref(s.slug, lang)}>{s.repo}</a> : <span>{s.repo}</span>}
                   {isToday && <span class="tier tier-a">NEW</span>}
                   <span class="lab-date">{day(s.probed_at)}</span>
                 </td>
@@ -316,7 +318,7 @@ const combo = comboItems.length
         <ul class="lab-changes">
           {changes.slice(0, 20).map((c) => (
             <li>
-              <a href={labHref(c.slug, lang)}>{c.repo}</a>
+              {hasProject(c.slug) ? <a href={labHref(c.slug, lang)}>{c.repo}</a> : <span>{c.repo}</span>}
               <span class="muted">{day(c.at)}</span>
               {c.diffs.map((d) => (
                 <span class="lab-diff">

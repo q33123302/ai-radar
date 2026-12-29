@@ -170,23 +170,30 @@ function toRegistryEntry(x) {
   }
   if (promoted) console.log(`emit: 已实测项目强制升 A ${promoted} 个（gate 未覆盖的手工导入项）`);
 
+  /**
+   * 2026-12-29：只收录真机实测（lab ok:true）的项目。
+   * 未实测的一律不写入 registry —— 站点 /all/ /c/ /for/ /p/ 与 sitemap 都只基于 registry，
+   * 这样未实测项目不会再以 noindex 薄页形式留在站内。
+   */
+  const probedProjects = projects.filter((p) => isLabProbed(p.repo?.full_name));
+
   const counts = {
-    total: projects.length,
-    tier_a: projects.filter((p) => p.gate.tier === 'A').length,
-    tier_b: projects.filter((p) => p.gate.tier === 'B').length,
-    pending: projects.filter((p) => p.gate.tier === 'C').length,
+    total: probedProjects.length,
+    tier_a: probedProjects.filter((p) => p.gate.tier === 'A').length,
+    tier_b: probedProjects.filter((p) => p.gate.tier === 'B').length,
+    pending: probedProjects.filter((p) => p.gate.tier === 'C').length,
   };
 
   writeJson(REGISTRY, {
     schema: 1,
     generated_at: new Date().toISOString(),
     counts,
-    projects,
+    projects: probedProjects,
   });
 
   // 当日增量：只有真正新入库的项目
   if (added.length) {
-    const newOnes = projects.filter((p) => added.includes(p.slug));
+    const newOnes = probedProjects.filter((p) => added.includes(p.slug));
 
     /**
      * 按质量分排序，不再按 owner 字母序 ——

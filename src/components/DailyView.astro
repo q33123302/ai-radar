@@ -141,11 +141,13 @@ const L = {
   </>
 )}
 
-{d && d.highlights.length > 0 && (
+{d && d.highlights.some((h) => list.some((p) => p.slug === h.slug)) && (
   <section>
     <h2 class="sec">{t.daily.highlights}</h2>
     <ul>
-      {d.highlights.map((h) => <li>{h.reason} · <a href={projectHref(h.slug, lang)}>{h.slug}</a></li>)}
+      {d.highlights
+        .filter((h) => list.some((p) => p.slug === h.slug))
+        .map((h) => <li>{h.reason} · <a href={projectHref(h.slug, lang)}>{h.slug}</a></li>)}
     </ul>
   </section>
 )}
