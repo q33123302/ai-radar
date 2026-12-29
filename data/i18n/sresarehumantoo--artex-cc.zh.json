@@ -1,19 +1,19 @@
 {
-  "slug": "sresarehumantoo-ARTEX-CC",
+  "slug": "sresarehumantoo--artex-cc",
   "lang": "zh",
-  "generated_at": "2026-12-24T06:40:12.822Z",
-  "model": "manual-batch-grounded",
-  "readme_sha": "",
-  "one_liner": "借助现有 Claude 订阅即可运行自动化渗透测试的 MCP 平台",
-  "problem": "自动化渗透测试通常需要单独的 LLM API 密钥、Token 预算和自建代理循环。ARTEX-CC 将上游 ARTEX 的渗透模型封装为 73 个 MCP 工具，由 Claude Code 使用现有订阅调用，并用 PostgreSQL 保存资产图。",
+  "generated_at": "2026-12-08T07:20:38.479Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "222ff7dedff9e143e9cd16140183aea8bf8efdb4",
+  "one_liner": "把渗透测试流程封装为 71 个 MCP 工具，由 Claude Code 通过现有订阅驱动执行",
+  "problem": "没有它，Claude Code 缺少资产图谱、探索追踪与证据留存，长时间测试难以延续，发现与流量也无处沉淀。",
   "features": [
-    "提供 73 个 MCP 工具，覆盖资产图、探索跟踪、发现管理、覆盖记录、流量捕获与报告",
-    "内置记录代理捕获 HTTP 流量，并在 PostgreSQL 中维护渗透项目状态",
-    "通过 Claude Code 运行，无需额外 API 密钥或代理循环，中断后可续跑"
+    "71 个 MCP 工具",
+    "资产图谱与探索追踪",
+    "流量录制与报告生成"
   ],
-  "source_quote": "Use your Claude subscription to run pentests. No API key needed.",
+  "source_quote": "ARTEX is an autonomous penetration testing platform that exposes [upstream ARTEX](https://github.com/BaaRai/ARTEX)'s pentest model as MCP tools Claude Code calls through your existing Claude subscription.",
   "quality": {
     "grounded": true,
-    "review": "manual_batch_pass"
+    "review": "auto_pass"
   }
 }

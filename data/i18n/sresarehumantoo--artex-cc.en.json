@@ -1,19 +1,19 @@
 {
-  "slug": "sresarehumantoo-ARTEX-CC",
+  "slug": "sresarehumantoo--artex-cc",
   "lang": "en",
-  "generated_at": "2026-12-24T06:40:12.822Z",
-  "model": "manual-batch-grounded",
-  "readme_sha": "",
-  "one_liner": "MCP pentest platform run through your existing Claude subscription",
-  "problem": "Autonomous pentesting usually requires a separate LLM API key, token budget and agent loop. ARTEX-CC exposes upstream ARTEX's pentest model as 73 MCP tools that Claude Code calls using your existing subscription, backed by a PostgreSQL asset graph.",
+  "generated_at": "2026-12-08T07:20:38.479Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "222ff7dedff9e143e9cd16140183aea8bf8efdb4",
+  "one_liner": "71 MCP pentest tools that let Claude Code run autonomous pentests on your Claude subscription",
+  "problem": "Without it, Claude Code has no asset graph, exploration tracking, or evidence capture, so long engagements lose context and findings.",
   "features": [
-    "73 MCP tools for asset graph, exploration tracking, findings, coverage, traffic capture and reports",
-    "Built-in recording proxy captures HTTP traffic and keeps engagement state in PostgreSQL",
-    "Runs through Claude Code with no separate API key or agent loop, resumable across sessions"
+    "71 MCP tools",
+    "Asset & exploration graph",
+    "Traffic capture & reports"
   ],
-  "source_quote": "Use your Claude subscription to run pentests. No API key needed.",
+  "source_quote": "ARTEX is an autonomous penetration testing platform that exposes [upstream ARTEX](https://github.com/BaaRai/ARTEX)'s pentest model as MCP tools Claude Code calls through your existing Claude subscription.",
   "quality": {
     "grounded": true,
-    "review": "manual_batch_pass"
+    "review": "auto_pass"
   }
 }

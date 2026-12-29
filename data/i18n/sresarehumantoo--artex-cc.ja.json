@@ -1,19 +1,19 @@
 {
-  "slug": "sresarehumantoo-ARTEX-CC",
+  "slug": "sresarehumantoo--artex-cc",
   "lang": "ja",
-  "generated_at": "2026-12-24T06:40:12.823Z",
-  "model": "manual-batch-grounded",
-  "readme_sha": "",
-  "one_liner": "既存の Claude サブスクリプションで実行できるペネトレーションテスト用 MCP ツール",
-  "problem": "自律型ペネトレーションテストには通常、別途 LLM の API キーやトークン予算、独自のエージェントループが必要です。ARTEX-CC は上流 ARTEX のペンテストモデルを 73 の MCP ツールとして公開し、既存の Claude サブスクリプションで実行します。",
+  "generated_at": "2026-12-08T07:20:38.479Z",
+  "model": "deepseek-v4.1-flash",
+  "readme_sha": "222ff7dedff9e143e9cd16140183aea8bf8efdb4",
+  "one_liner": "ペネトレーションテストを 71 個の MCP ツール化し、Claude Code が既存サブスクで実行",
+  "problem": "これがないと資産グラフや探索追跡、証拠の記録が残らず、長期のテストで文脈と発見が失われます。",
   "features": [
-    "資産グラフ、探索追跡、発見管理、カバレッジ記録、通信取得、レポートの 73 MCP ツール",
-    "内蔵の記録プロキシで HTTP 通信を捕捉し、PostgreSQL にエンゲージメント状態を保存",
-    "Claude Code 経由で動作し別の API キーやループ不要、セッションをまたいで再開可能"
+    "MCP ツール 71 個",
+    "資産グラフと探索追跡",
+    "通信記録とレポート生成"
   ],
-  "source_quote": "Use your Claude subscription to run pentests. No API key needed.",
+  "source_quote": "ARTEX is an autonomous penetration testing platform that exposes [upstream ARTEX](https://github.com/BaaRai/ARTEX)'s pentest model as MCP tools Claude Code calls through your existing Claude subscription.",
   "quality": {
     "grounded": true,
-    "review": "manual_batch_pass"
+    "review": "auto_pass"
   }
 }
