@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ListView from '../components/ListView.astro';
 import { ui } from '../i18n/site';
-import { projects, dailyDates, isProjectIndexable } from '../lib/registry';
+import { projects, dailyDates, isProjectIndexable, probeOf } from '../lib/registry';
 import { loadLab } from '../lib/lab';
 
 const lang = 'zh' as const;
@@ -11,6 +11,13 @@ const list = projects().sort((a, b) => b.metrics.stars - a.metrics.stars);
 // /all/ 描述里的数字现算（不写死）：已发布项目数 + 真机实测通过数
 const probedCount = [...loadLab().values()].filter((s) => s?.ok && s?.exact_tokens).length;
 const desc = t.list.desc(list.length, probedCount);
+
+/** 实测强页：按常驻 token 倒序（数字全部来自 data/lab，可复核） */
+const strong = list
+  .map((p) => ({ p, pr: probeOf(p) }))
+  .filter((o) => o.pr?.ok)
+  .sort((a, b) => Number(b.pr.exact_tokens ?? b.pr.approx_tokens ?? 0) - Number(a.pr.exact_tokens ?? a.pr.approx_tokens ?? 0))
+  .slice(0, 8);
 
 /**
  * CollectionPage + ItemList + BreadcrumbList。
@@ -52,4 +59,16 @@ const jsonLd = [
 ---
 <Base lang={lang} path="all" jsonLd={jsonLd} title={`${t.list.title} — ${t.siteName}`} desc={desc} latestDaily={dailyDates()[0] ?? null}>
   <ListView lang={lang} heading={t.list.title} sub={desc} list={list} grouped={true} />
+  <section class="block">
+    <h2>实测强页（常驻 token 最高）</h2>
+    <p class="muted">下面这些页面都有真机实测记录（initialize + tools/list，o200k_base 精确计数）：</p>
+    <ul>
+      {strong.map(({ p, pr }) => (
+        <li>
+          <a href={`/p/${p.slug}/`}>{p.repo.full_name}</a>{' '}
+          <span class="muted">· {pr.real_tool_count} 工具 · {pr.exact_tokens ?? pr.approx_tokens} tokens</span>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>

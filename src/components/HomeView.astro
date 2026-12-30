@@ -55,6 +55,12 @@ const latestProbes = [...labAll.entries()]
   .sort((a, b) => String(b[1].probed_at).localeCompare(String(a[1].probed_at)))
   .slice(0, 6);
 
+/** 实测强页：常驻 token 最高的 5 个（都是 ok 的真机实测） */
+const strongProbes = [...labAll.entries()]
+  .filter(([, s]) => s?.ok && s?.exact_tokens)
+  .sort((a, b) => Number(b[1].exact_tokens) - Number(a[1].exact_tokens))
+  .slice(0, 5);
+
 /** 实测条目的短名（去掉 owner） */
 const probeName = (repo: string) => {
   const [, name] = repo.split('/');
@@ -136,6 +142,28 @@ const top = (today.length ? today : all)
         </a>
       ))}
     </div>
+  </section>
+)}
+
+{strongProbes.length > 0 && (
+  <section>
+    <h2 class="sec">
+      {lang === 'zh' ? '实测强页：常驻 token 最高' : lang === 'ja' ? '実測強ページ：常駐トークン上位' : lang === 'ko' ? '실측 강페이지: 상주 토큰 상위' : 'Strongest measured pages: highest resident tokens'}
+      <a class="sec-more" href={`${langPrefix(lang)}/lab/`}>
+        {lang === 'zh' ? '实测榜 →' : lang === 'ja' ? '実測ランキング →' : lang === 'ko' ? '실측 랭킹 →' : 'leaderboard →'}
+      </a>
+    </h2>
+    <ul class="probe-strong">
+      {strongProbes.map(([slug, s]) => (
+        <li>
+          <a href={`${langPrefix(lang)}/p/${slug}/`}>{probeName(s.repo)}</a>
+          <span class="probe-metrics">
+            {' '}· {s.real_tool_count} {s.real_tool_count === 1 ? 'tool' : 'tools'} ·{' '}
+            {s.exact_tokens >= 1000 ? `${(s.exact_tokens / 1000).toFixed(1)}k` : s.exact_tokens} tok
+          </span>
+        </li>
+      ))}
+    </ul>
   </section>
 )}
 

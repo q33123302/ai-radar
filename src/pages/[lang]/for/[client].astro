@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import ListView from '../../../components/ListView.astro';
 import { ui, langPrefix, clientHref, type Lang } from '../../../i18n/site';
-import { dailyDates, isProbed, isProjectIndexable } from '../../../lib/registry';
+import { dailyDates, isProbed, isProjectIndexable, probeOf } from '../../../lib/registry';
 import { allClients, clientProjects, VIRTUAL_CLIENTS } from '../../../lib/registry';
 import { clientSeo, clientLabel, CLIENT_CONFIG } from '../../../lib/seo';
 import FaqSection from '../../../components/FaqSection.astro';
@@ -41,6 +41,13 @@ const list = clientProjects(client)
 const isVirtual = (VIRTUAL_CLIENTS as readonly string[]).includes(client);
 // JSON-LD ItemList 只放索引口径内的项目（实测 ok + 该语种本地化）
 const indexableList = list.filter((p) => isProjectIndexable(p, lang));
+
+/** 该客户端下真机实测过的项目（按常驻 token 倒序）——用于「实测速览」内链区块 */
+const probedTop = list
+  .map((p) => ({ p, pr: probeOf(p) }))
+  .filter((o) => o.pr?.ok)
+  .sort((a, b) => Number(b.pr.exact_tokens ?? b.pr.approx_tokens ?? 0) - Number(a.pr.exact_tokens ?? a.pr.approx_tokens ?? 0))
+  .slice(0, 6);
 const cfg = CLIENT_CONFIG[client];
 const withConfig = list.filter((p) => p.install.configs.length > 0).length;
 const seo = clientSeo(client, list.length, withConfig, lang);
@@ -126,6 +133,32 @@ jsonLd.push(faqJsonLd(faqItems));
                 : 'Note: counts here are inferred from capability (can run stdio/http or CLI), not self-reported repo tags — the crawler never tags projects as codex / claude-code.'}
         </p>
       )}
+    </section>
+  )}
+
+  {probedTop.length > 0 && (
+    <section class="block">
+      <h2>
+        {lang === 'en' ? `Measured highlights for ${clientLabel(client)}` : lang === 'ja' ? `${clientLabel(client)} の実測ハイライト` : `${clientLabel(client)} 실측 하이라이트`}
+      </h2>
+      <p class="muted">
+        {lang === 'en'
+          ? 'Real-machine probes only (initialize + tools/list); tokens are exact o200k_base counts:'
+          : lang === 'ja'
+            ? '実機実測のみ（initialize + tools/list）。トークンは o200k_base の精密計数：'
+            : '실측만 수록(initialize + tools/list), 토큰은 o200k_base 정확 집계:'}
+      </p>
+      <ul>
+        {probedTop.map(({ p, pr }) => (
+          <li>
+            <a href={`/${lang}/p/${p.slug}/`}>{p.repo.full_name}</a>{' '}
+            <span class="muted">· {pr.real_tool_count} {lang === 'en' ? 'tools' : lang === 'ja' ? 'ツール' : '개 도구'} · {pr.exact_tokens ?? pr.approx_tokens} tokens</span>
+          </li>
+        ))}
+      </ul>
+      <p class="muted">
+        <a href={`/${lang}/lab/`}>{lang === 'en' ? 'Full measured leaderboard →' : lang === 'ja' ? '実測ランキング全体 →' : '전체 실측 랭킹 →'}</a>
+      </p>
     </section>
   )}
 

@@ -41,6 +41,43 @@ const toolDetails = Array.isArray(probe?.real_tool_details)
 const text = localized(p.slug, lang);
 const rel = siblings(p, 3);
 
+/* ── 实测证据（2026-12-30）：全部字段取自 data/lab/<slug>.json，不写死数字 ── */
+const evFails = probeHistory.filter((h: any) => h && h.ok === false);
+const evCmdFromLab = !!(probe?.command && String(probe.command).trim());
+const evCmd = evCmdFromLab
+  ? String(probe!.command).replace(/\s*\[cloud\]\s*$/, '').trim()
+  : (p.install?.commands?.[0]?.cmd ?? '');
+const evServer = probe?.server_info?.name
+  ? `${probe.server_info.name}${probe.server_info.version ? ' ' + probe.server_info.version : ''}`
+  : '';
+const evProto = probe?.server_info?.protocolVersion ?? '';
+const evPeers = rel.map((x) => ({ x, pr: probeOf(x) })).filter((o) => o.pr && o.pr.ok);
+const evClients = (p.clients ?? []).join(' / ');
+const evNeedsKey = p.security?.needs_api_key === true;
+const evLocal = p.security?.runs_local === true;
+const evN = probe?.real_tool_count ?? 0;
+const evFit = lang === 'zh'
+  ? `在 ${evClients || '任意 MCP 客户端'} 里直接用这 ${evN} 个工具；${evNeedsKey ? '需要自备 API key' : '不需要 API key'}${evLocal ? '，可本地运行' : ''}。`
+  : lang === 'ja'
+    ? `${evClients || '任意の MCP クライアント'} からこの ${evN} ツールを直接利用。${evNeedsKey ? 'API キーは別途用意' : 'API キー不要'}${evLocal ? '・ローカル実行可' : ''}。`
+    : lang === 'ko'
+      ? `${evClients || '아무 MCP 클라이언트'}에서 이 ${evN}개 도구를 바로 사용. ${evNeedsKey ? 'API 키 필요' : 'API 키 불필요'}${evLocal ? ', 로컬 실행 가능' : ''}.`
+      : `Call the ${evN} tool${evN === 1 ? '' : 's'} directly from ${evClients || 'any MCP client'}; ${evNeedsKey ? 'bring your own API key' : 'no API key needed'}${evLocal ? ', runs locally' : ''}.`;
+const evUnfit = lang === 'zh'
+  ? `${evNeedsKey ? '拿不到对应 API key、' : ''}不接 MCP 客户端（只用网页聊天）的用户；只想读 README 摘要、不打算实际运行配置的人。`
+  : lang === 'ja'
+    ? `${evNeedsKey ? 'API キーを用意できない人、' : ''}MCP クライアントに接続せず Web チャットだけを使う人、README の要約だけで十分な人。`
+    : lang === 'ko'
+      ? `${evNeedsKey ? 'API 키를 마련할 수 없는 사람, ' : ''}MCP 클라이언트 없이 웹 채팅만 쓰는 사람, README 요약만 필요한 사람.`
+      : `${evNeedsKey ? 'people without the required API key, ' : ''}people who only use web chat without an MCP client, and those who only want a README summary rather than a runnable config.`;
+const EV = {
+  zh: { h2: '实测记录（可复核）', shot: '实测输出回放截图 · 由 data/lab 记录生成', steps: '实测步骤', pitfalls: '踩坑记录', noFail: '首测通过，没有失败重试。', compare: '同类实测对比', audience: '适合谁 / 不适合谁', fit: '适合：', unfit: '不适合：', tools: '个工具', cmdNote: '安装命令（历史批次未留探测命令日志）' },
+  en: { h2: 'Probe record (verifiable)', shot: 'Probe output replay — generated from the data/lab record', steps: 'How it was measured', pitfalls: 'Failures & pitfalls', noFail: 'Passed on the first attempt — no failed retries.', compare: 'Compared with peers (measured)', audience: 'Who it suits / who it does not', fit: 'Suits: ', unfit: 'Does not suit: ', tools: 'tools', cmdNote: 'install command (older batch: no command log)' },
+  ja: { h2: '実測記録（検証可能）', shot: '実測出力の再生画面 — data/lab の記録から生成', steps: '実測手順', pitfalls: '失敗・つまずき', noFail: '初回で成功、再試行の失敗なし。', compare: '同類との実測比較', audience: '向く人 / 向かない人', fit: '向く：', unfit: '向かない：', tools: 'ツール', cmdNote: 'インストールコマンド（旧バッチは実測コマンドログなし）' },
+  ko: { h2: '실측 기록(검증 가능)', shot: '실측 출력 재생 화면 — data/lab 기록으로 생성', steps: '실측 단계', pitfalls: '실패·막힌 점', noFail: '첫 시도 성공, 실패 재시도 없음.', compare: '동종 도구 실측 비교', audience: '맞는 사용자 / 맞지 않는 사용자', fit: '맞음: ', unfit: '맞지 않음: ', tools: '개 도구', cmdNote: '설치 명령(초기 배치는 실측 명령 로그 없음)' },
+} as const;
+const ev = EV[lang];
+
 const tri = (v: boolean | null) => (v === true ? t.detail.yes : v === false ? t.detail.no : t.detail.unknown);
 const days = Math.floor((Date.now() - new Date(p.metrics.pushed_at).getTime()) / 86400000);
 const fetched = p.last_seen;
@@ -272,6 +309,77 @@ const actionBarConfig =
         </p>
       </>
     )}
+  </section>
+)}
+
+{/* ── 实测证据：截图回放 + 步骤 + 踩坑 + 同类对比 + 适用人群（全取自 lab 记录） ── */}
+{probe?.ok && (
+  <section class="block probe-evidence" id="probe-evidence">
+    <h2>{ev.h2}</h2>
+    <figure class="probe-shot">
+      <img
+        src={`/probe/${probe.slug}.svg`}
+        width="880"
+        height="268"
+        loading="lazy"
+        decoding="async"
+        alt={`${p.repo.full_name} — ${ev.shot}`}
+      />
+      <figcaption>{ev.shot}</figcaption>
+    </figure>
+
+    <h3>{ev.steps}</h3>
+    <ol class="probe-steps">
+      <li>
+        <code>$ {evCmd || '—'}</code>
+        {!evCmdFromLab && <span class="muted"> · {ev.cmdNote}</span>}
+      </li>
+      <li>initialize → {evServer || 'server'}{evProto ? ` (protocol ${evProto})` : ''}</li>
+      <li>tools/list → <b>{probe.real_tool_count}</b> {lang === 'en' && probe.real_tool_count === 1 ? 'tool' : ev.tools}</li>
+      <li>{probe.tokenizer ?? 'bytes/3.6'} → <b>{probe.exact_tokens ?? probe.approx_tokens}</b> tokens · schema {probe.schema_bytes} B</li>
+      <li>{probe.elapsed_ms} ms · {String(probe.probed_at).slice(0, 10)}</li>
+    </ol>
+
+    <h3>{ev.pitfalls}</h3>
+    {evFails.length > 0 ? (
+      <ul class="probe-fails">
+        {evFails.map((f: any) => (
+          <li>
+            <code>{String(f.error ?? f.phase ?? 'failed')}</code>
+            <span class="muted"> · {String(f.probed_at ?? '').slice(0, 10)}</span>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>{ev.noFail}</p>
+    )}
+
+    {evPeers.length > 0 && (
+      <>
+        <h3>{ev.compare}</h3>
+        <table class="lab-tooltable">
+          <thead>
+            <tr><th>project</th><th>tools</th><th>tokens</th><th>ms</th></tr>
+          </thead>
+          <tbody>
+            {evPeers.map(({ x, pr }) => (
+              <tr>
+                <td><a href={projectHref(x.slug, lang)}>{x.repo.full_name}</a></td>
+                <td>{pr.real_tool_count}</td>
+                <td>{pr.exact_tokens ?? pr.approx_tokens}</td>
+                <td>{pr.elapsed_ms}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    )}
+
+    <h3>{ev.audience}</h3>
+    <ul class="probe-audience">
+      <li>{ev.fit}{evFit}</li>
+      <li>{ev.unfit}{evUnfit}</li>
+    </ul>
   </section>
 )}
 
