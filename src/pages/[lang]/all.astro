@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ListView from '../../components/ListView.astro';
+import StartHere from '../../components/StartHere.astro';
 import { ui, langPrefix, type Lang } from '../../i18n/site';
 import { projects, dailyDates, isProjectIndexable, probeOf } from '../../lib/registry';
 import { loadLab } from '../../lib/lab';
@@ -62,6 +63,7 @@ const jsonLd = [
 ];
 ---
 <Base lang={lang} path="all" jsonLd={jsonLd} title={`${t.list.title} — ${t.siteName}`} desc={desc} latestDaily={dailyDates()[0] ?? null}>
+  <StartHere lang={lang} />
   <ListView lang={lang} heading={t.list.title} sub={desc} list={list} grouped={true} />
   <section class="block">
     <h2>{lang === 'en' ? 'Strongest measured pages (highest resident tokens)' : lang === 'ja' ? '実測強ページ（常駐トークン上位）' : '실측 강페이지(상주 토큰 상위)'}</h2>

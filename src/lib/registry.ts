@@ -74,6 +74,8 @@ export interface LocalizedText {
   problem: string;
   features: string[];
   source_quote: string;
+  /** 关键页「解决什么问题 / 怎么配置 / 踩坑结论」——仅有手工核过的页（目前 gemini-local-master-hub）才填 */
+  deep?: { solves?: string; setup?: string; pitfalls?: string };
   quality?: { overlap_with_source?: number; review?: string };
 }
 

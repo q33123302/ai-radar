@@ -4,10 +4,10 @@
   "generated_at": "2026-12-09T06:30:03.642Z",
   "model": "deepseek-v4.1-flash",
   "readme_sha": "0c2b79ac617acd01b3aa327d34af073a129d6467",
-  "one_liner": "让 Gemini 网页版/桌面端调用本机 48 个工具，读写代码、跑脚本、控浏览器与桌面",
+  "one_liner": "让 Gemini 网页版/桌面端调用本机 53 个工具，读写代码、跑脚本、控浏览器与桌面",
   "problem": "没有它，Gemini 只能停留在云端聊天，读不到硬盘里的代码、跑不了脚本、看不到浏览器报错，也无法和本机其他 AI 编程工具协同。",
   "features": [
-    "48 个本地工具统一接入",
+    "53 个本地工具统一接入",
     "多智能体异步派活与验收",
     "隧道接入加双重鉴权门禁"
   ],
@@ -15,5 +15,10 @@
   "quality": {
     "grounded": true,
     "review": "auto_pass"
+  },
+  "deep": {
+    "solves": "让 Gemini 网页版/桌面端不止聊天：能调用本机 53 个工具（9 组：文件读写、Shell/脚本、桌面控制、浏览器/DevTools、视觉、Python、Ripgrep、多智能体、Cocos），读代码、跑命令、看浏览器报错、驱动桌面窗口。",
+    "setup": "MCP 客户端配置：command 用 \"npx\"，args 用 [\"-y\", \"gemini-local-master-hub\", \"--stdio\"]（实测走 stdio；项目也标了 HTTP）。接入后 initialize + tools/list 返回 53 个工具。",
+    "pitfalls": "实测 53 个工具常驻 13,324 token（单工具均 251），属重上下文型 —— 同时接多个客户端前先算 token 预算；冷启动 2.6 秒（含 npx 下载）。本次探测只存了结果、没有 history 命令日志。2026-12-31 复查 GitHub 仓库返回 404（可能已删或转私有），装前确认 npm 包仍可拉取。注意：12-29 自动生成的 one_liner 把工具数写成 48，实测为 53，本页以实测为准。"
   }
 }

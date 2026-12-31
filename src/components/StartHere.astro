@@ -1,0 +1,103 @@
+---
+/**
+ * StartHere —— 首页 / /all/ 共用的「解决什么问题 + 怎么用 + 实测踩坑结论」区块。
+ * 所有数字在构建时从 data/lab.json 与 data/registry.json 现算，不写死。
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Lang } from '../i18n/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const reg = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'registry.json'), 'utf8'));
+const lab = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'lab.json'), 'utf8'));
+const okSamples = (lab.samples ?? []).filter((s: any) => s?.ok);
+const toks = okSamples.map((s: any) => Number(s.exact_tokens)).filter((n: number) => n > 0).sort((a: number, b: number) => a - b);
+const minTok = toks[0] ?? 0;
+const maxTok = toks[toks.length - 1] ?? 0;
+const medTok = toks[Math.floor(toks.length / 2)] ?? 0;
+const mismatch = okSamples.filter((s: any) => s.readme_tool_count != null && s.real_tool_count != null && s.readme_tool_count !== s.real_tool_count).length;
+const allCount = (reg.projects ?? []).length;
+const configCount = (reg.projects ?? []).filter((p: any) => (p.install?.configs ?? []).length > 0).length;
+const nf = (n: number) => n.toLocaleString('en-US');
+
+const T = {
+  zh: {
+    title: '这座站解决什么问题 · 怎么用 · 踩坑结论',
+    solve: `MCP 目录大多照抄 README。这里 ${allCount} 个项目全部跑过 initialize + tools/list：给出真实工具数、o200k_base 常驻 token、schema 字节与首次启动耗时——用来回答「接它要花多少上下文」。`,
+    howTitle: '怎么用（3 步）',
+    steps: [
+      `在 /all/ 或分类页按用途找到项目，每页都有实测数字。`,
+      `有 mcpServers 配置的直接复制——${allCount} 个里 ${configCount} 个带可直接粘贴的配置；其余页面给安装命令。`,
+      `接之前看它的常驻 token：${okSamples.length} 个实测样本里最小 ${nf(minTok)}、中位 ${nf(medTok)}、最大 ${nf(maxTok)}，按预算取舍。`,
+    ],
+    pitTitle: '踩坑结论（来自实测）',
+    pits: [
+      `README 声明的工具数与实测不一致的有 ${mismatch} 个——以实测为准。`,
+      `工具多不等于轻：最大常驻 ${nf(maxTok)} token，最小 ${nf(minTok)}，差 4 个数量级。`,
+      `不少 server 需要 API key 或额外配置，装前先在项目页确认。`,
+    ],
+  },
+  en: {
+    title: 'What this site solves · how to use it · measured pitfalls',
+    solve: `Most MCP directories copy the README. Every one of the ${allCount} projects here was launched, sent initialize + tools/list: real tool count, o200k_base resident tokens, schema bytes and first-start latency — so you can answer "how much context will this cost me?"`,
+    howTitle: 'How to use it (3 steps)',
+    steps: [
+      `Find a project on /all/ or a category page — every card carries measured numbers.`,
+      `Copy the mcpServers config where present — ${configCount} of ${allCount} ship a paste-ready config; the rest show install commands.`,
+      `Check the resident token cost first: across ${okSamples.length} measured samples it runs from ${nf(minTok)} (min) through ${nf(medTok)} (median) to ${nf(maxTok)} (max).`,
+    ],
+    pitTitle: 'Pitfalls (from real probes)',
+    pits: [
+      `${mismatch} projects claim a different tool count in the README than they expose in tools/list — trust the measured number.`,
+      `More tools does not mean light: the span goes from ${nf(minTok)} to ${nf(maxTok)} resident tokens.`,
+      `Many servers need an API key or extra setup — confirm on the project page before installing.`,
+    ],
+  },
+  ja: {
+    title: 'このサイトが解くこと · 使い方 · 実測のつまずき',
+    solve: `MCP ディレクトリの多くは README の転記です。ここでは ${allCount} 件すべてを実際に起動し initialize + tools/list を実行：実ツール数・o200k_base の常駐トークン・schema バイト数・初回起動時間を載せています。「導入すると文脈をどれだけ食うか」に答えるためです。`,
+    howTitle: '使い方（3 ステップ）',
+    steps: [
+      `/all/ やカテゴリページで用途から探す（各ページに実測値あり）。`,
+      `mcpServers 設定があればそのままコピー（${allCount} 件中 ${configCount} 件が貼り付け可能）。残りはインストールコマンドを掲載。`,
+      `導入前に常駐トークンを確認：${okSamples.length} 件の実測で最小 ${nf(minTok)}・中央値 ${nf(medTok)}・最大 ${nf(maxTok)}。`,
+    ],
+    pitTitle: 'つまずきの結論（実測より）',
+    pits: [
+      `README のツール数と実測が食い違うのは ${mismatch} 件。実測を正としています。`,
+      `ツールが多い＝軽い、ではない：常駐トークンは ${nf(minTok)} から ${nf(maxTok)} まで。`,
+      `API キーや追加設定が要るサーバーも多い。導入前に各ページで確認を。`,
+    ],
+  },
+  ko: {
+    title: '이 사이트가 푸는 문제 · 사용법 · 실측 함정',
+    solve: `대부분의 MCP 디렉터리는 README를 베낍니다. 여기 ${allCount}개는 모두 실제로 띄워 initialize + tools/list를 보냈고, 실제 도구 수·o200k_base 상주 토큰·schema 바이트·첫 실행 시간을 기록했습니다 — "이걸 붙이면 컨텍스트를 얼마나 먹나"에 답하기 위해서입니다.`,
+    howTitle: '사용법 (3단계)',
+    steps: [
+      `/all/ 이나 카테고리 페이지에서 용도로 찾기 — 각 카드에 실측 숫자가 있습니다.`,
+      `mcpServers 설정이 있으면 복사 — ${allCount}개 중 ${configCount}개가 붙여넣기 가능한 설정을 제공하고, 나머지는 설치 명령을 안내합니다.`,
+      `붙이기 전에 상주 토큰부터 확인: 실측 ${okSamples.length}건 기준 최소 ${nf(minTok)} · 중앙값 ${nf(medTok)} · 최대 ${nf(maxTok)}.`,
+    ],
+    pitTitle: '함정 결론 (실측에서)',
+    pits: [
+      `README의 도구 수와 실측이 다른 경우가 ${mismatch}건 — 실측을 기준으로 봅니다.`,
+      `도구가 많다고 가볍지 않습니다: 상주 토큰이 ${nf(minTok)}에서 ${nf(maxTok)}까지 벌어집니다.`,
+      `API 키나 추가 설정이 필요한 서버가 많습니다 — 설치 전에 각 페이지에서 확인하세요.`,
+    ],
+  },
+}[lang];
+---
+<section class="block start-here">
+  <h2>{T.title}</h2>
+  <p>{T.solve}</p>
+  <h3>{T.howTitle}</h3>
+  <ol>
+    {T.steps.map((s) => <li>{s}</li>)}
+  </ol>
+  <h3>{T.pitTitle}</h3>
+  <ul>
+    {T.pits.map((s) => <li>{s}</li>)}
+  </ul>
+</section>

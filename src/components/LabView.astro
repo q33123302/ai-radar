@@ -59,7 +59,9 @@ try {
 }
 
 const samples = lab?.samples ?? [];
-const todayProbed = new Set(lab?.todayProbed ?? []);
+// 2026-12-31：今日新测按 probed_at 当天实时算（lab.json.todayProbed 是上次重建快照，会过期）
+const todayStr = new Date().toISOString().slice(0, 10);
+const todayProbed = new Set(samples.filter((s) => String(s.probed_at ?? '').slice(0, 10) === todayStr).map((s) => s.slug));
 const changes = lab?.changes ?? [];
 const okCount = samples.filter((s) => s.ok).length;
 const mismatch = samples.filter(

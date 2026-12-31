@@ -78,6 +78,20 @@ const EV = {
 } as const;
 const ev = EV[lang];
 
+/** 2026-12-31：实测证据最完整的 10 个页（history 重测次数最多 / 带 notes）——额外写同类导语 */
+const TOP_EVIDENCE = new Set([
+  'modelcontextprotocol--server-sequential-thinking',
+  'chromedevtools--chrome-devtools-mcp',
+  'modelcontextprotocol--servers',
+  'modelcontextprotocol--server-github',
+  'microsoft--playwright-mcp',
+  'firecrawl--firecrawl-mcp-server',
+  'makenotion--notion-mcp-server',
+  'modelcontextprotocol--server-memory',
+  'supabase-community--supabase-mcp',
+  'upstash--context7',
+]);
+
 const tri = (v: boolean | null) => (v === true ? t.detail.yes : v === false ? t.detail.no : t.detail.unknown);
 const days = Math.floor((Date.now() - new Date(p.metrics.pushed_at).getTime()) / 86400000);
 const fetched = p.last_seen;
@@ -372,6 +386,17 @@ const actionBarConfig =
             ))}
           </tbody>
         </table>
+        {TOP_EVIDENCE.has(p.slug) && (
+          <p class="muted probe-peer-note">
+            {lang === 'zh'
+              ? `同类说明：${evPeers[0].x.repo.full_name}（${evPeers[0].pr.real_tool_count} 工具 / ${evPeers[0].pr.exact_tokens ?? evPeers[0].pr.approx_tokens} token）与本页（${evN} 工具 / ${probe!.exact_tokens ?? probe!.approx_tokens} token）属同一类；要更轻的上下文看前者，要更全的工具面看本页。`
+              : lang === 'ja'
+                ? `同類メモ：${evPeers[0].x.repo.full_name}（${evPeers[0].pr.real_tool_count} ツール / ${evPeers[0].pr.exact_tokens ?? evPeers[0].pr.approx_tokens} token）と本ページ（${evN} ツール / ${probe!.exact_tokens ?? probe!.approx_tokens} token）は同類。軽い文脈なら前者、広いツール面なら本ページ。`
+                : lang === 'ko'
+                  ? `동종 메모: ${evPeers[0].x.repo.full_name}(${evPeers[0].pr.real_tool_count}개 도구 / ${evPeers[0].pr.exact_tokens ?? evPeers[0].pr.approx_tokens} token)와 이 페이지(${evN}개 도구 / ${probe!.exact_tokens ?? probe!.approx_tokens} token)는 같은 부류. 더 가벼운 컨텍스트면 전자, 넓은 도구면 이 페이지.`
+                  : `Peer note: ${evPeers[0].x.repo.full_name} (${evPeers[0].pr.real_tool_count} ${evPeers[0].pr.real_tool_count === 1 ? 'tool' : 'tools'} / ${evPeers[0].pr.exact_tokens ?? evPeers[0].pr.approx_tokens} tokens) sits in the same niche as this page (${evN} ${evN === 1 ? 'tool' : 'tools'} / ${probe!.exact_tokens ?? probe!.approx_tokens} tokens) — pick the former for a lighter context bill, this page for a wider tool surface.`}
+          </p>
+        )}
       </>
     )}
 
@@ -392,6 +417,30 @@ const actionBarConfig =
         {text.features.map((f) => <li>{f}</li>)}
       </ul>
     ) : null}
+  </section>
+)}
+
+{text?.deep && (text.deep.solves || text.deep.setup || text.deep.pitfalls) && (
+  <section class="block probe-deep">
+    <h2>{lang === 'zh' ? '深挖：解决什么问题 / 怎么配置 / 踩坑结论' : lang === 'ja' ? '深掘り：解く問題 / 設定 / つまずき' : lang === 'ko' ? '심층: 해결하는 문제 / 설정 / 함정' : 'Deep dive: the problem, the config, the pitfalls'}</h2>
+    {text.deep.solves && (
+      <>
+        <h3>{lang === 'zh' ? '解决什么问题' : lang === 'ja' ? '解く問題' : lang === 'ko' ? '해결하는 문제' : 'The problem it solves'}</h3>
+        <p>{text.deep.solves}</p>
+      </>
+    )}
+    {text.deep.setup && (
+      <>
+        <h3>{lang === 'zh' ? '怎么配置' : lang === 'ja' ? '設定方法' : lang === 'ko' ? '설정 방법' : 'How to configure'}</h3>
+        <p>{text.deep.setup}</p>
+      </>
+    )}
+    {text.deep.pitfalls && (
+      <>
+        <h3>{lang === 'zh' ? '踩坑结论' : lang === 'ja' ? 'つまずきの結論' : lang === 'ko' ? '함정 결론' : 'Pitfall conclusions'}</h3>
+        <p>{text.deep.pitfalls}</p>
+      </>
+    )}
   </section>
 )}
 

@@ -88,7 +88,9 @@ export function hasProbe(slug: string): boolean {
 export function todayProbedCount(): number {
   try {
     const f = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'lab.json'), 'utf8'));
-    return Array.isArray(f?.todayProbed) ? f.todayProbed.length : 0;
+    // 2026-12-31：不再依赖会过期的 lab.json.todayProbed（上次重建快照），改为按当天日期实时算
+    const today = new Date().toISOString().slice(0, 10);
+    return (f?.samples ?? []).filter((s: any) => s?.ok && String(s.probed_at ?? '').slice(0, 10) === today).length;
   } catch {
     return 0;
   }
