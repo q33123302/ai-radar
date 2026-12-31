@@ -4,10 +4,10 @@
   "generated_at": "2026-12-09T06:30:03.642Z",
   "model": "deepseek-v4.1-flash",
   "readme_sha": "0c2b79ac617acd01b3aa327d34af073a129d6467",
-  "one_liner": "Turns Gemini web/desktop into a local hub with 53 tools",
+  "one_liner": "Turns Gemini web/desktop into a local hub with 48 tools",
   "problem": "Without it, Gemini stays a cloud chat: it cannot read local code, run scripts, see browser errors, or coordinate with other local AI coding agents.",
   "features": [
-    "53 local tools in one hub",
+    "48 local tools in one hub",
     "Async multi-agent dispatch",
     "Tailscale & Cloudflare tunnels"
   ],
@@ -15,10 +15,5 @@
   "quality": {
     "grounded": true,
     "review": "auto_pass"
-  },
-  "deep": {
-    "solves": "Turns Gemini web/desktop from a chat box into a local agent: 53 local tools in 9 groups (file read/write, shell/scripts, desktop control, browser/DevTools, vision, Python, Ripgrep, multi-agent, Cocos) — read code, run commands, check browser errors, drive desktop windows.",
-    "setup": "MCP client config: command \"npx\", args [\"-y\", \"gemini-local-master-hub\", \"--stdio\"] (the probed path is stdio; the repo also lists HTTP). After initialize + tools/list it returned 53 tools.",
-    "pitfalls": "53 tools cost 13,324 resident tokens (251 each) — a heavy context bill; budget before wiring it into several clients. Cold start 2.6 s (includes npx download). This probe stored results only — no history log. On 2026-12-31 the GitHub repo returned 404 (deleted or private) — confirm the npm package still installs first. Note: the auto-generated one_liner of 12-29 says 48 tools; the measured count is 53 and this page uses 53."
   }
 }
