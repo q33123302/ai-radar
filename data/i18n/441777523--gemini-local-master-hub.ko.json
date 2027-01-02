@@ -4,10 +4,10 @@
   "generated_at": "2026-12-09T06:30:03.642Z",
   "model": "deepseek-v4.1-flash",
   "readme_sha": "0c2b79ac617acd01b3aa327d34af073a129d6467",
-  "one_liner": "Gemini 웹/데스크톱에서 로컬 53개 도구를 실행",
+  "one_liner": "Gemini 웹/데스크톱에서 로컬 48개 도구를 실행",
   "problem": "이것이 없으면 Gemini는 클라우드 채팅에 머물러 로컬 코드 열람, 스크립트 실행, 브라우저 오류 확인, 다른 로컬 AI 에이전트와의 협업이 불가능하다.",
   "features": [
-    "로컬 53개 도구 통합",
+    "로컬 48개 도구 통합",
     "다중 에이전트 비동기 위임",
     "Tailscale/Cloudflare 터널"
   ],
@@ -15,10 +15,5 @@
   "quality": {
     "grounded": true,
     "review": "auto_pass"
-  },
-  "deep": {
-    "solves": "Gemini 웹/데스크톱을 채팅창에서 로컬 에이전트로: 로컬 도구 53개(9개 그룹: 파일 읽기/쓰기, 셸/스크립트, 데스크톱 제어, 브라우저/DevTools, 비전, Python, Ripgrep, 멀티 에이전트, Cocos)로 코드 읽기·명령 실행·브라우저 오류 확인·창 제어를 합니다.",
-    "setup": "MCP 클라이언트 설정: command \"npx\", args [\"-y\", \"gemini-local-master-hub\", \"--stdio\"] (실측 경로는 stdio; 저장소는 HTTP도 표기). initialize + tools/list 후 53개 도구 반환.",
-    "pitfalls": "도구 53개 상주 13,324 토큰(도구당 251) — 무거운 편이라 여러 클라이언트에 붙이기 전 토큰 예산 계산 필요. 콜드 스타트 2.6초(npx 다운로드 포함). 이번 실측은 결과만 있고 history 로그 없음. 2026-12-31 기준 GitHub 저장소 404(삭제/비공개 가능) — 설치 전 npm 패키지 확인 필요. 참고: 12-29 자동 생성 one_liner는 48 도구로 적었지만 실측은 53이라 이 페이지는 53을 사용."
   }
 }

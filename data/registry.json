@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T09:57:53.926Z",
+  "generated_at": "2027-01-02T09:21:17.712Z",
   "counts": {
     "total": 93,
     "tier_a": 93,
@@ -22,9 +22,9 @@
         "size_kb": 497089
       },
       "metrics": {
-        "stars": 518715,
-        "forks": 122459,
-        "open_issues": 1105,
+        "stars": 519964,
+        "forks": 122609,
+        "open_issues": 1136,
         "created_at": "2026-04-14T00:51:32Z",
         "pushed_at": "2026-12-30T17:27:47Z",
         "archived": false,
@@ -67,7 +67,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-17",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 888092115,
@@ -452,9 +452,9 @@
         "size_kb": 40445
       },
       "metrics": {
-        "stars": 43300,
-        "forks": 3330,
-        "open_issues": 293,
+        "stars": 43927,
+        "forks": 3399,
+        "open_issues": 303,
         "created_at": "2026-12-02T18:09:07Z",
         "pushed_at": "2026-12-29T09:22:53Z",
         "archived": false,
@@ -497,7 +497,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-05",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 902100004,
@@ -637,9 +637,9 @@
         "size_kb": 13561
       },
       "metrics": {
-        "stars": 32659,
-        "forks": 2257,
-        "open_issues": 187,
+        "stars": 32690,
+        "forks": 2262,
+        "open_issues": 191,
         "created_at": "2025-03-23T22:35:24Z",
         "pushed_at": "2026-12-28T13:31:03Z",
         "archived": false,
@@ -682,7 +682,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-16",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1015815983,
@@ -759,9 +759,9 @@
         "size_kb": 1130376
       },
       "metrics": {
-        "stars": 23490,
-        "forks": 3705,
-        "open_issues": 74,
+        "stars": 23495,
+        "forks": 3706,
+        "open_issues": 77,
         "created_at": "2025-06-07T12:15:57Z",
         "pushed_at": "2026-12-28T09:39:56Z",
         "archived": false,
@@ -800,7 +800,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-16",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 911256711,
@@ -947,14 +947,14 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "JavaScript",
-        "size_kb": 77082
+        "size_kb": 77087
       },
       "metrics": {
-        "stars": 10745,
-        "forks": 1283,
-        "open_issues": 432,
+        "stars": 10752,
+        "forks": 1284,
+        "open_issues": 438,
         "created_at": "2024-12-04T08:26:08Z",
-        "pushed_at": "2026-12-29T14:23:13Z",
+        "pushed_at": "2027-01-02T02:35:16Z",
         "archived": false,
         "fork": false
       },
@@ -995,7 +995,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-16",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1466635339,
@@ -1008,56 +1008,68 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "Rust",
-        "size_kb": 9352
+        "size_kb": 11210
       },
       "metrics": {
-        "stars": 8783,
-        "forks": 703,
-        "open_issues": 5,
+        "stars": 8857,
+        "forks": 714,
+        "open_issues": 12,
         "created_at": "2026-11-21T14:40:27Z",
-        "pushed_at": "2026-12-31T18:20:41Z",
+        "pushed_at": "2027-01-01T21:17:24Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
-        "score": 75,
+        "score": 81,
         "tier": "A",
         "reasons": [
           "readme",
           "active",
-          "substance"
+          "substance",
+          "config"
         ]
       },
-      "category": "data",
+      "category": "agent",
       "tags": [
         "agent-skills",
         "ai-agents",
         "benchmark",
         "claude-code",
-        "claude-code-plugin",
         "cli",
         "codex",
-        "developer-tools"
+        "developer-tools",
+        "golang"
       ],
-      "clients": [],
+      "clients": [
+        "cli"
+      ],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": null,
+        "runs_local": true,
         "network_access": true,
         "needs_root": false
       },
       "install": {
-        "commands": [],
+        "commands": [
+          {
+            "label": "npm",
+            "cmd": "npm i -g @el4cteo/fast-anything"
+          },
+          {
+            "label": "npx",
+            "cmd": "npx @el4cteo/fast-anything"
+          }
+        ],
         "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-05",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1432859403,
@@ -1193,14 +1205,14 @@
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "Rust",
-        "size_kb": 21795
+        "size_kb": 22106
       },
       "metrics": {
-        "stars": 7510,
-        "forks": 849,
-        "open_issues": 48,
+        "stars": 7651,
+        "forks": 867,
+        "open_issues": 37,
         "created_at": "2026-12-15T09:45:49Z",
-        "pushed_at": "2027-01-01T09:45:41Z",
+        "pushed_at": "2027-01-01T19:27:35Z",
         "archived": false,
         "fork": false
       },
@@ -1251,7 +1263,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-15",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1486665636,
@@ -1267,9 +1279,9 @@
         "size_kb": 42531
       },
       "metrics": {
-        "stars": 7497,
-        "forks": 960,
-        "open_issues": 124,
+        "stars": 7583,
+        "forks": 973,
+        "open_issues": 122,
         "created_at": "2026-12-07T06:58:03Z",
         "pushed_at": "2026-12-28T21:30:58Z",
         "archived": false,
@@ -1302,7 +1314,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-17",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1463683138,
@@ -1318,9 +1330,9 @@
         "size_kb": 5468
       },
       "metrics": {
-        "stars": 6663,
-        "forks": 339,
-        "open_issues": 17,
+        "stars": 6733,
+        "forks": 343,
+        "open_issues": 19,
         "created_at": "2026-11-19T04:58:46Z",
         "pushed_at": "2026-12-26T14:36:11Z",
         "archived": false,
@@ -1363,7 +1375,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-05",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1414685342,
@@ -1446,6 +1458,67 @@
       "i18n_status": {},
       "first_seen": "2026-12-05",
       "last_seen": "2026-12-31"
+    },
+    {
+      "id": 1511877451,
+      "slug": "context-dot-dev--blood-browser",
+      "kind": "ai-tool",
+      "repo": {
+        "full_name": "context-dot-dev/blood-browser",
+        "html_url": "https://github.com/context-dot-dev/blood-browser",
+        "homepage": "https://bloodbrowser.context.dev",
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "JavaScript",
+        "size_kb": 21186
+      },
+      "metrics": {
+        "stars": 6476,
+        "forks": 551,
+        "open_issues": 461,
+        "created_at": "2026-12-25T22:36:33Z",
+        "pushed_at": "2027-01-02T08:50:09Z",
+        "archived": false,
+        "fork": false
+      },
+      "gate": {
+        "passed": true,
+        "score": 56,
+        "tier": "A",
+        "reasons": [
+          "active",
+          "substance"
+        ]
+      },
+      "category": "browser",
+      "tags": [
+        "automation",
+        "blood",
+        "browser",
+        "cdp",
+        "headless-browser",
+        "mcp",
+        "playwright",
+        "puppeteer"
+      ],
+      "clients": [],
+      "transport": [
+        "stdio"
+      ],
+      "security": {
+        "needs_api_key": null,
+        "runs_local": null,
+        "network_access": null,
+        "needs_root": false
+      },
+      "install": {
+        "commands": [],
+        "configs": []
+      },
+      "tool_count": null,
+      "i18n_status": {},
+      "first_seen": "2026-12-28",
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1047320420,
@@ -1538,67 +1611,6 @@
       "i18n_status": {},
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-28"
-    },
-    {
-      "id": 1511877451,
-      "slug": "context-dot-dev--blood-browser",
-      "kind": "mcp-server",
-      "repo": {
-        "full_name": "context-dot-dev/blood-browser",
-        "html_url": "https://github.com/context-dot-dev/blood-browser",
-        "homepage": "https://bloodbrowser.context.dev",
-        "default_branch": "main",
-        "license": "MIT",
-        "language": "JavaScript",
-        "size_kb": 20558
-      },
-      "metrics": {
-        "stars": 6045,
-        "forks": 495,
-        "open_issues": 294,
-        "created_at": "2026-12-25T22:36:33Z",
-        "pushed_at": "2027-01-01T09:44:48Z",
-        "archived": false,
-        "fork": false
-      },
-      "gate": {
-        "passed": true,
-        "score": 56,
-        "tier": "A",
-        "reasons": [
-          "active",
-          "substance"
-        ]
-      },
-      "category": "browser",
-      "tags": [
-        "automation",
-        "blood",
-        "browser",
-        "cdp",
-        "headless-browser",
-        "mcp",
-        "playwright",
-        "puppeteer"
-      ],
-      "clients": [],
-      "transport": [
-        "stdio"
-      ],
-      "security": {
-        "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
-        "needs_root": false
-      },
-      "install": {
-        "commands": [],
-        "configs": []
-      },
-      "tool_count": null,
-      "i18n_status": {},
-      "first_seen": "2026-12-28",
-      "last_seen": "2027-01-01"
     },
     {
       "id": 1497050842,
@@ -1699,8 +1711,8 @@
         "size_kb": 51847
       },
       "metrics": {
-        "stars": 5487,
-        "forks": 822,
+        "stars": 5500,
+        "forks": 828,
         "open_issues": 4,
         "created_at": "2026-08-15T15:47:15Z",
         "pushed_at": "2026-12-31T05:44:28Z",
@@ -1744,7 +1756,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-17",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1453006141,
@@ -1971,8 +1983,8 @@
         "size_kb": 5419
       },
       "metrics": {
-        "stars": 4565,
-        "forks": 601,
+        "stars": 4568,
+        "forks": 604,
         "open_issues": 70,
         "created_at": "2024-11-27T22:07:30Z",
         "pushed_at": "2026-12-21T10:57:48Z",
@@ -2006,7 +2018,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-16",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 931365873,
@@ -2083,8 +2095,8 @@
         "size_kb": 1239
       },
       "metrics": {
-        "stars": 4236,
-        "forks": 912,
+        "stars": 4297,
+        "forks": 921,
         "open_issues": 9,
         "created_at": "2026-12-09T22:03:13Z",
         "pushed_at": "2026-12-10T17:31:23Z",
@@ -2125,7 +2137,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-19",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1106612431,
@@ -2141,8 +2153,8 @@
         "size_kb": 7124
       },
       "metrics": {
-        "stars": 3179,
-        "forks": 431,
+        "stars": 3183,
+        "forks": 432,
         "open_issues": 15,
         "created_at": "2025-11-29T15:42:31Z",
         "pushed_at": "2026-12-29T16:43:48Z",
@@ -2186,7 +2198,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-17",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1119492821,
@@ -2297,8 +2309,8 @@
         "size_kb": 229452
       },
       "metrics": {
-        "stars": 3066,
-        "forks": 1063,
+        "stars": 3075,
+        "forks": 1064,
         "open_issues": 5,
         "created_at": "2026-09-23T18:05:31Z",
         "pushed_at": "2026-12-28T12:48:27Z",
@@ -2332,7 +2344,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-17",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1485631459,
@@ -2348,9 +2360,9 @@
         "size_kb": 7244
       },
       "metrics": {
-        "stars": 2970,
-        "forks": 210,
-        "open_issues": 87,
+        "stars": 2992,
+        "forks": 212,
+        "open_issues": 94,
         "created_at": "2026-12-06T10:15:16Z",
         "pushed_at": "2026-12-23T06:18:20Z",
         "archived": false,
@@ -2383,7 +2395,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-17",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1153178500,
@@ -2566,20 +2578,20 @@
         "default_branch": "main",
         "license": "AGPL-3.0",
         "language": "Rust",
-        "size_kb": 31698
+        "size_kb": 27691
       },
       "metrics": {
-        "stars": 2771,
-        "forks": 312,
-        "open_issues": 9,
+        "stars": 2782,
+        "forks": 313,
+        "open_issues": 14,
         "created_at": "2026-11-26T17:28:47Z",
-        "pushed_at": "2026-12-31T20:46:03Z",
+        "pushed_at": "2027-01-01T19:56:42Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
-        "score": 73,
+        "score": 53,
         "tier": "A",
         "reasons": [
           "active",
@@ -2597,16 +2609,14 @@
         "video-downloader",
         "yt-dlp"
       ],
-      "clients": [
-        "cursor"
-      ],
+      "clients": [],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
         "runs_local": null,
-        "network_access": true,
+        "network_access": null,
         "needs_root": false
       },
       "install": {
@@ -2616,7 +2626,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-16",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 902100005,
@@ -2772,8 +2782,8 @@
       },
       "metrics": {
         "stars": 2204,
-        "forks": 474,
-        "open_issues": 46,
+        "forks": 475,
+        "open_issues": 47,
         "created_at": "2026-02-21T15:58:16Z",
         "pushed_at": "2026-12-31T03:44:23Z",
         "archived": false,
@@ -2816,7 +2826,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-17",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1230831838,
@@ -2829,14 +2839,14 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
-        "size_kb": 104631
+        "size_kb": 105007
       },
       "metrics": {
-        "stars": 2167,
-        "forks": 338,
-        "open_issues": 36,
+        "stars": 2175,
+        "forks": 340,
+        "open_issues": 38,
         "created_at": "2026-05-06T11:12:42Z",
-        "pushed_at": "2026-12-31T11:43:35Z",
+        "pushed_at": "2027-01-01T15:12:51Z",
         "archived": false,
         "fork": false
       },
@@ -2877,7 +2887,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-24",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 99379143,
@@ -2893,7 +2903,7 @@
         "size_kb": 13647
       },
       "metrics": {
-        "stars": 2127,
+        "stars": 2129,
         "forks": 428,
         "open_issues": 52,
         "created_at": "2017-08-04T20:57:43Z",
@@ -2938,7 +2948,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-25",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 281355218,
@@ -2958,7 +2968,7 @@
         "forks": 235,
         "open_issues": 0,
         "created_at": "2020-07-21T09:33:51Z",
-        "pushed_at": "2027-01-01T03:06:53Z",
+        "pushed_at": "2027-01-02T08:23:57Z",
         "archived": false,
         "fork": false
       },
@@ -2995,7 +3005,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-24",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1300173275,
@@ -3008,14 +3018,14 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Go",
-        "size_kb": 72163
+        "size_kb": 72241
       },
       "metrics": {
-        "stars": 2067,
-        "forks": 342,
-        "open_issues": 24,
+        "stars": 2069,
+        "forks": 341,
+        "open_issues": 29,
         "created_at": "2026-07-14T07:45:44Z",
-        "pushed_at": "2027-01-01T09:14:12Z",
+        "pushed_at": "2027-01-01T11:10:55Z",
         "archived": false,
         "fork": false
       },
@@ -3056,7 +3066,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-28",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1192168837,
@@ -3074,7 +3084,7 @@
       "metrics": {
         "stars": 1915,
         "forks": 303,
-        "open_issues": 23,
+        "open_issues": 24,
         "created_at": "2026-03-26T00:38:54Z",
         "pushed_at": "2026-12-21T16:31:50Z",
         "archived": false,
@@ -3117,7 +3127,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-23",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1273558528,
@@ -3130,14 +3140,14 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
-        "size_kb": 36684
+        "size_kb": 36687
       },
       "metrics": {
-        "stars": 1877,
+        "stars": 1882,
         "forks": 118,
-        "open_issues": 5,
+        "open_issues": 17,
         "created_at": "2026-06-18T16:34:43Z",
-        "pushed_at": "2027-01-01T06:48:30Z",
+        "pushed_at": "2027-01-02T05:10:56Z",
         "archived": false,
         "fork": false
       },
@@ -3178,7 +3188,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-25",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1061403997,
@@ -3194,9 +3204,9 @@
         "size_kb": 6160
       },
       "metrics": {
-        "stars": 1780,
-        "forks": 143,
-        "open_issues": 4,
+        "stars": 1783,
+        "forks": 144,
+        "open_issues": 5,
         "created_at": "2025-09-21T20:50:15Z",
         "pushed_at": "2027-01-01T07:07:21Z",
         "archived": false,
@@ -3229,7 +3239,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-23",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1184996128,
@@ -3290,7 +3300,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-25",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 937346388,
@@ -3306,8 +3316,8 @@
         "size_kb": 169
       },
       "metrics": {
-        "stars": 1624,
-        "forks": 209,
+        "stars": 1628,
+        "forks": 210,
         "open_issues": 6,
         "created_at": "2025-02-22T21:19:19Z",
         "pushed_at": "2026-12-23T19:03:14Z",
@@ -3342,7 +3352,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-24",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 900130551,
@@ -3355,20 +3365,20 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
-        "size_kb": 3137
+        "size_kb": 2998
       },
       "metrics": {
         "stars": 1622,
-        "forks": 298,
+        "forks": 299,
         "open_issues": 19,
         "created_at": "2024-12-08T00:01:28Z",
-        "pushed_at": "2026-12-24T07:18:31Z",
+        "pushed_at": "2027-01-02T07:00:33Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
-        "score": 46,
+        "score": 47,
         "tier": "A",
         "reasons": [
           "active",
@@ -3399,7 +3409,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-25",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 897308110,
@@ -3416,7 +3426,7 @@
       },
       "metrics": {
         "stars": 1594,
-        "forks": 320,
+        "forks": 321,
         "open_issues": 70,
         "created_at": "2024-12-02T12:07:39Z",
         "pushed_at": "2026-12-22T18:13:09Z",
@@ -3459,7 +3469,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-23",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 970267776,
@@ -3472,24 +3482,26 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
-        "size_kb": 19937
+        "size_kb": 20981
       },
       "metrics": {
-        "stars": 1572,
-        "forks": 212,
-        "open_issues": 31,
+        "stars": 1582,
+        "forks": 213,
+        "open_issues": 24,
         "created_at": "2025-04-21T18:41:43Z",
-        "pushed_at": "2027-01-01T04:54:12Z",
+        "pushed_at": "2027-01-02T07:14:46Z",
         "archived": false,
         "fork": false
       },
       "gate": {
         "passed": true,
-        "score": 53,
+        "score": 81,
         "tier": "A",
         "reasons": [
+          "readme",
           "active",
-          "substance"
+          "substance",
+          "config"
         ]
       },
       "category": "other",
@@ -3503,24 +3515,33 @@
         "unifi-network",
         "unifi-protect"
       ],
-      "clients": [],
+      "clients": [
+        "claude-desktop",
+        "cursor",
+        "cli"
+      ],
       "transport": [
         "stdio"
       ],
       "security": {
         "needs_api_key": null,
-        "runs_local": null,
-        "network_access": null,
+        "runs_local": true,
+        "network_access": true,
         "needs_root": false
       },
       "install": {
-        "commands": [],
+        "commands": [
+          {
+            "label": "npx",
+            "cmd": "npx unifi-mcp-worker connect"
+          }
+        ],
         "configs": []
       },
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-22",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 970201112,
@@ -3537,7 +3558,7 @@
       },
       "metrics": {
         "stars": 1517,
-        "forks": 143,
+        "forks": 144,
         "open_issues": 4,
         "created_at": "2025-04-21T16:33:55Z",
         "pushed_at": "2026-12-27T07:38:48Z",
@@ -3546,7 +3567,7 @@
       },
       "gate": {
         "passed": true,
-        "score": 47,
+        "score": 46,
         "tier": "A",
         "reasons": [
           "active",
@@ -3572,7 +3593,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-28",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1245329241,
@@ -3644,7 +3665,7 @@
         "size_kb": 4345
       },
       "metrics": {
-        "stars": 1245,
+        "stars": 1246,
         "forks": 446,
         "open_issues": 1,
         "created_at": "2025-04-02T19:55:54Z",
@@ -3680,7 +3701,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-22",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1473841698,
@@ -3696,7 +3717,7 @@
         "size_kb": 4785
       },
       "metrics": {
-        "stars": 1206,
+        "stars": 1202,
         "forks": 24,
         "open_issues": 7,
         "created_at": "2026-11-27T01:20:32Z",
@@ -3741,7 +3762,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-18",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 967328515,
@@ -3757,7 +3778,7 @@
         "size_kb": 3477
       },
       "metrics": {
-        "stars": 1179,
+        "stars": 1183,
         "forks": 136,
         "open_issues": 0,
         "created_at": "2025-04-16T09:34:26Z",
@@ -3802,7 +3823,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-22",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 960484071,
@@ -4029,9 +4050,9 @@
         "size_kb": 25695
       },
       "metrics": {
-        "stars": 389,
-        "forks": 27,
-        "open_issues": 2,
+        "stars": 398,
+        "forks": 31,
+        "open_issues": 3,
         "created_at": "2026-12-14T22:35:15Z",
         "pushed_at": "2026-12-26T06:31:04Z",
         "archived": false,
@@ -4074,7 +4095,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-21",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1472874299,
@@ -4090,7 +4111,7 @@
         "size_kb": 267
       },
       "metrics": {
-        "stars": 328,
+        "stars": 327,
         "forks": 20,
         "open_issues": 0,
         "created_at": "2026-11-26T08:25:48Z",
@@ -4126,7 +4147,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-20",
-      "last_seen": "2026-12-29"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1475579358,
@@ -4139,14 +4160,14 @@
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
-        "size_kb": 28256
+        "size_kb": 29316
       },
       "metrics": {
-        "stars": 256,
-        "forks": 1,
-        "open_issues": 1,
+        "stars": 257,
+        "forks": 6,
+        "open_issues": 14,
         "created_at": "2026-11-28T12:56:37Z",
-        "pushed_at": "2027-01-01T06:35:11Z",
+        "pushed_at": "2027-01-01T16:14:14Z",
         "archived": false,
         "fork": false
       },
@@ -4191,19 +4212,19 @@
         "commands": [
           {
             "label": "uvx",
-            "cmd": "uvx --from mesh-repair-mcp==0.14.1 mesh-repair auto part.stl"
+            "cmd": "uvx --from mesh-repair-mcp==0.14.2 mesh-repair auto part.stl"
           },
           {
             "label": "uvx",
-            "cmd": "uvx --from mesh-repair-mcp==0.14.1 mesh-repair auto damaged.stl --reference approved.stl --inspect-only"
+            "cmd": "uvx --from mesh-repair-mcp==0.14.2 mesh-repair glb-demo --out glb-demo"
           },
           {
             "label": "uvx",
-            "cmd": "uvx --from mesh-repair-mcp==0.14.1 mesh-repair auto damaged.stl --reference approved.stl --restore-missing"
+            "cmd": "uvx --from mesh-repair-mcp==0.14.2 mesh-repair auto glb-demo/seam.glb --geometry-copy --out-dir pair"
           },
           {
-            "label": "npx",
-            "cmd": "npx skills add alphadl/mesh-repair-mcp --skill mesh-repair"
+            "label": "uvx",
+            "cmd": "uvx --from 'mesh-repair-mcp[untangle]==0.14.2' mesh-repair auto glb-demo/crossing.glb --untangle --out-dir checked"
           }
         ],
         "configs": []
@@ -4211,7 +4232,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-20",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1155237595,
@@ -4303,7 +4324,7 @@
         "size_kb": 1220
       },
       "metrics": {
-        "stars": 211,
+        "stars": 212,
         "forks": 6,
         "open_issues": 0,
         "created_at": "2026-12-04T17:18:46Z",
@@ -4348,7 +4369,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-21",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1497378788,
@@ -4364,8 +4385,8 @@
         "size_kb": 301817
       },
       "metrics": {
-        "stars": 187,
-        "forks": 27,
+        "stars": 191,
+        "forks": 30,
         "open_issues": 5,
         "created_at": "2026-12-15T06:45:22Z",
         "pushed_at": "2026-12-18T22:46:35Z",
@@ -4374,7 +4395,7 @@
       },
       "gate": {
         "passed": true,
-        "score": 42,
+        "score": 41,
         "tier": "A",
         "reasons": [
           "active",
@@ -4409,7 +4430,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-31"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1161268529,
@@ -4484,7 +4505,7 @@
     {
       "id": 1491100116,
       "slug": "kevinke1203--a-share-mcp",
-      "kind": "ai-tool",
+      "kind": "mcp-server",
       "repo": {
         "full_name": "kevinke1203/a-share-mcp",
         "html_url": "https://github.com/kevinke1203/a-share-mcp",
@@ -4495,7 +4516,7 @@
         "size_kb": 5485
       },
       "metrics": {
-        "stars": 153,
+        "stars": 154,
         "forks": 8,
         "open_issues": 0,
         "created_at": "2026-12-10T09:46:09Z",
@@ -4540,7 +4561,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-21",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1451558825,
@@ -4648,7 +4669,7 @@
         "size_kb": 62474
       },
       "metrics": {
-        "stars": 134,
+        "stars": 135,
         "forks": 33,
         "open_issues": 1,
         "created_at": "2026-11-03T20:49:45Z",
@@ -4693,7 +4714,7 @@
       "tool_count": null,
       "i18n_status": {},
       "first_seen": "2026-12-20",
-      "last_seen": "2027-01-01"
+      "last_seen": "2027-01-02"
     },
     {
       "id": 1377893932,
