@@ -58,7 +58,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base lang={lang} path="all" jsonLd={jsonLd} title={`${t.list.title} — ${t.siteName}`} desc={desc} latestDaily={dailyDates()[0] ?? null}>
+<Base lang={lang} path="all" altLangs={['zh']} jsonLd={jsonLd} title={`${t.list.title} — ${t.siteName}`} desc={desc} latestDaily={dailyDates()[0] ?? null}>
   <StartHere lang={lang} />
   <ListView lang={lang} heading={t.list.title} sub={desc} list={list} grouped={true} />
   <section class="block">

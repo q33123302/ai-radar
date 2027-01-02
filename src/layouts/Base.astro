@@ -7,6 +7,7 @@
  * 不会出现某语缺页却仍声明 alternate 的断链。
  */
 import { LANGS, langAlternates, langPrefix, homeHref, dailyHref, ui, type Lang } from '../i18n/site';
+import { isWhitelistedIndexPath } from '../lib/index-policy';
 import { BUILDER_UI } from '../i18n/builder';
 import { CONVERT_UI } from '../i18n/convert';
 import { LAB_UI } from '../i18n/lab';
@@ -40,7 +41,11 @@ const site = Astro.site?.origin ?? 'https://ai.dengwolai.com';
 const TITLE_MAX = 30;
 const bareTitle = title.replace(new RegExp(`\\s*[—–-]\\s*${t.siteName}\\s*$`), '');
 const displayTitle = [...title].length <= TITLE_MAX ? title : bareTitle;
-const alternates = langAlternates(site, path, altLangs);
+// 2027-01-02 止血：索引白名单之外一律 noindex,follow；noindex 页不再声明 hreflang
+// （hreflang 不得指向 noindex 页）。白名单判定见 src/lib/index-policy.ts。
+const whitelisted = isWhitelistedIndexPath(lang, path);
+const forceNoindex = noindex || !whitelisted;
+const alternates = forceNoindex ? [] : langAlternates(site, path, altLangs);
 // canonical 必须与 hreflang 同形（带尾斜杠），否则 Cloudflare Pages 会 308，
 // 而 GSC 里 canonical 与实际 URL 不一致会被判为「重复网页」。
 const cleanPath = path.replace(/^\/+/, '').replace(/\/+$/, '');
@@ -57,7 +62,7 @@ const canonical = cleanPath
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    {forceNoindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={displayTitle} />
     <meta property="og:description" content={desc} />

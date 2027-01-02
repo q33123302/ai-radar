@@ -241,9 +241,9 @@ export function rankScore(p: Project): number {
  *   3. 其余未实测项目页（含 tier A/B 齐全译文）一律 noindex + follow、移出 sitemap。
  */
 export function isProjectIndexable(p: Project, lang: Lang): boolean {
-  if (isGscKeep(p.slug, lang)) return true;
-  if (!isProbed(p)) return false;
-  return localized(p.slug, lang) !== null;
+  // 2027-01-02 止血：严格白名单——只有 GSC 有真实展示/点击（data/gsc-keep.json）的页面才 index。
+  // 其余项目页一律 noindex,follow（页面仍 200 可访问，不删除）。
+  return isGscKeep(p.slug, lang);
 }
 
 /**

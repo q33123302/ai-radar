@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25",
-  "note": "GSC 有真实点击/展示的 /p/<slug>/ 页面晋升白名单（数据层规则）：GSC 逐页效果数据出现展示/点击 → 该语种页恢复 index，并进对应语种 sitemap 与 hreflang 组；其余未实测页仍 noindex。由 src/lib/gsc-keep.ts 读取，勿在代码里硬编码 slug。/for/* 等聚合页本就四语 index，无需登记。2026-12-25：按近3个月 GSC 逐页数据补充 clicks>0 或 impressions>=4 的页面；1-3 次展示长尾不保留。",
+  "updated_at": "2027-01-02",
+  "note": "GSC 白名单（数据层规则）：GSC 逐页效果数据有真实展示/点击的页面可索引；其余项目页一律 noindex,follow（2027-01-02 止血：严格白名单）。由 src/lib/gsc-keep.ts 读取，勿在代码里硬编码 slug。2027-01-02 补入历史展示 Top 且现存的两页（en gemini-local-master-hub 108 展示、en modelcontextprotocol--server-fetch 14 展示）；历史白名单里已下线的 29 条保留原样（对应页面已 301 到 /all/）。",
   "project": [
     {
       "slug": "asobeast--asobeast",
@@ -259,6 +259,24 @@
       "clicks": 0,
       "window": "GSC 近3个月（截至 2026-12-25）",
       "evidence": "GSC 逐页数据展示 4（3 个月，2026-12-25 拉取）"
+    },
+    {
+      "slug": "441777523--gemini-local-master-hub",
+      "lang": "en",
+      "path": "/en/p/441777523--gemini-local-master-hub/",
+      "impressions": 108,
+      "clicks": 0,
+      "window": "近3个月（2026-12-25 用户提供）",
+      "evidence": "GSC 历史展示最高页：108 展示、0 点击；仍存在于 registry"
+    },
+    {
+      "slug": "modelcontextprotocol--server-fetch",
+      "lang": "en",
+      "path": "/en/p/modelcontextprotocol--server-fetch/",
+      "impressions": 14,
+      "clicks": 0,
+      "window": "近3个月（2026-12-25 用户提供）",
+      "evidence": "GSC 历史展示 Top 页：14 展示；仍存在于 registry"
     }
   ]
 }

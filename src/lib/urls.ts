@@ -9,6 +9,7 @@ import { projects, allProjects, byCategory, byClient, byTag, localized, indexabl
 import { approvedVsPairs } from './vs';
 import { loadLab } from './lab';
 import { isGscKeep } from './gsc-keep';
+import { isWhitelistedIndexPath } from './index-policy';
 
 export interface SiteUrl {
   /** 无语言前缀，如 'p/foo--bar'；首页为 '' */
@@ -196,7 +197,9 @@ export function siteUrls(lang: Lang): SiteUrl[] {
    * 只作为站内导航存在，不占 sitemap 和抓取配额。
    */
 
-  return urls;
+  // 2027-01-02 止血：sitemap 只保留白名单核心页（与 Base 的 noindex 判定同源）。
+  // 白名单 = 4 个语种首页 + 中文 /all/ + data/gsc-keep.json 命中的项目页。
+  return urls.map((u) => ({ ...u, indexable: u.indexable && isWhitelistedIndexPath(lang, u.path) }));
 }
 
 /** 该语言下所有可索引的完整路径（带前缀），供 IndexNow 使用 */

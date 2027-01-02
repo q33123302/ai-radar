@@ -304,6 +304,15 @@ export function projectSeo(
   const catSuffixKo = catLabel ? ` (${catLabel})` : '';
   const catSuffixEn = catLabel ? ` · ${catLabel}` : '';
 
+  // 2027-01-02：GSC 曝光最高页（108 展示 / 0 点击 / 均位 7.3）——标题按搜索词
+  // "gemini local master hub" 重写，突出「让 Gemini 用上本地 53 个工具」。
+  if (lang === 'en' && repoFullName === '441777523/gemini-local-master-hub') {
+    return {
+      title: 'gemini local master hub: 53 local tools for Gemini',
+      desc: 'gemini local master hub turns Gemini web/desktop into a local agent: 53 tools for files, shell, browser and desktop. npx setup, 13.3k tokens, measured pitfalls.',
+    };
+  }
+
   if (lang === 'zh') {
     return probed
       ? {
